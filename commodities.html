@@ -5,17 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>黄金与石油</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=1">
 <style>
   :root {
-    color-scheme: light;
-    --page: #f9f9f7;
-    --surface: #fcfcfb;
-    --ink: #0b0b0b;
-    --ink-2: #52514e;
-    --muted: #898781;
-    --grid: #e1e0d9;
-    --axis: #c3c2b7;
-    --border: rgba(11,11,11,0.10);
+    /* 全站共用的颜色（--page、--ink 等）在 assets/site.css；这里只放这一页专用的 */
     --series-1: #2a78d6;   /* 布伦特 */
     --series-2: #eb6834;   /* WTI */
     --series-3: #1baf7a;   /* 金油比 */
@@ -26,38 +20,17 @@
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7;
-      --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
       --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
       --up: #0ca30c; --down: #e66767;
       --event-line: rgba(255,255,255,0.30); --event-badge: #1a1a19; --event-band: rgba(230,103,103,0.10);
     }
   }
   :root[data-theme="dark"] {
-    color-scheme: dark;
-    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7;
-    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
     --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
     --up: #0ca30c; --down: #e66767;
     --event-line: rgba(255,255,255,0.30); --event-badge: #1a1a19; --event-band: rgba(230,103,103,0.10);
   }
 
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--page); color: var(--ink);
-    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  }
-  main { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; }
-  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  h2 { font-size: 18px; margin: 0 0 4px; }
-  .sub { color: var(--ink-2); margin: 0 0 20px; }
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    padding: 20px; margin-bottom: 20px;
-  }
-  .card-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-  .hint { color: var(--muted); font-size: 13px; margin: 0; }
   .strip-hint { margin-top: 10px; }
   /* 去外部网站查看的链接（Trading Economics / Barchart） */
   .ext-col { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
@@ -73,17 +46,6 @@
     .ext > span { min-width: 0; text-align: left; flex-basis: 100%; }
   }
 
-  /* 页面切换 */
-  .tabs {
-    position: sticky; top: 0; z-index: 20; display: flex; gap: 4px;
-    margin: 0 -16px 24px; padding: 10px 16px; background: var(--page); border-bottom: 1px solid var(--grid);
-  }
-  .tabs a {
-    padding: 6px 14px; border-radius: 8px; color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 500;
-  }
-  .tabs a:hover { background: var(--surface); color: var(--ink); }
-  .tabs a[aria-current="page"] { background: var(--ink); color: var(--surface); }
-
   /* 顶部数字 */
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
   .tiles .card { margin-bottom: 0; }
@@ -97,20 +59,13 @@
 
   /* 按钮和下拉框 */
   .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; font-size: 14px; color: var(--ink-2); }
-  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-  .seg button {
-    font: inherit; font-size: 13px; padding: 5px 12px; border: 0; background: transparent;
-    color: var(--ink-2); cursor: pointer; white-space: nowrap;
-  }
-  .seg button + button { border-left: 1px solid var(--border); }
-  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
   select {
     font: inherit; font-size: 14px; padding: 5px 8px; border-radius: 8px;
     border: 1px solid var(--border); background: var(--surface); color: var(--ink);
   }
-  .check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); cursor: pointer; }
-  .tabs .nav-cur { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); }
-  .tabs .nav-cur select { font-size: 13px; padding: 4px 6px; }
+  /* 货币选择（在顶部导航栏的右边） */
+  .nav-cur { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+  .nav-cur select { font-size: 13px; padding: 4px 6px; }
 
   .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); margin-bottom: 8px; }
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -147,36 +102,28 @@
   .ev-pop b { color: var(--ink); font-weight: 600; }
   .ev-badge:hover .ev-pop, .ev-badge:focus .ev-pop { display: block; }
 
-  footer { color: var(--muted); font-size: 13px; line-height: 1.7; }
-  footer p { margin: 0 0 10px; }
-  footer a { color: var(--ink-2); }
   .error { color: var(--down); }
 
   @media (max-width: 520px) {
-    h1 { font-size: 24px; }
     .tile .value { font-size: 26px; }
     .chart-box { height: 260px; }
-    .card { padding: 16px; }
-    .seg button { padding: 5px 9px; }
   }
 </style>
 </head>
 <body>
+<header class="site-header" id="siteHeader" data-page="commodities">
+  <label class="nav-cur">货币
+    <select id="currency" aria-label="货币">
+      <option value="USD">美元 USD</option>
+      <option value="AUD">澳元 AUD</option>
+      <option value="CNY">人民币 CNY</option>
+      <option value="EUR">欧元 EUR</option>
+    </select>
+  </label>
+</header>
+<script src="assets/tools.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
 <main>
-  <nav class="tabs" aria-label="切换页面">
-    <a href="index.html">房价</a>
-    <a href="commodities.html" aria-current="page">黄金与石油</a>
-    <a href="househunt.html">找房</a>
-    <label class="nav-cur">货币
-      <select id="currency" aria-label="货币">
-        <option value="USD">美元 USD</option>
-        <option value="AUD">澳元 AUD</option>
-        <option value="CNY">人民币 CNY</option>
-        <option value="EUR">欧元 EUR</option>
-      </select>
-    </label>
-  </nav>
-
   <h1>黄金与石油</h1>
   <p class="sub" id="latest">加载中…</p>
 
@@ -229,7 +176,7 @@
     <p class="hint strip-hint" id="rangeHint"></p>
   </section>
 
-  <section class="card">
+  <section class="card" id="gold">
     <div class="card-head">
       <div>
         <h2>黄金价格</h2>
@@ -245,7 +192,7 @@
     <div class="chart-box"><canvas id="goldChart"></canvas></div>
   </section>
 
-  <section class="card">
+  <section class="card" id="oil">
     <div class="card-head">
       <div>
         <h2>原油价格</h2>
