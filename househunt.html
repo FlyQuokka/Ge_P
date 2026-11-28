@@ -5,18 +5,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>澳洲找房助手</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
   :root {
-    color-scheme: light;
-    --page: #f9f9f7;
-    --surface: #fcfcfb;
-    --ink: #0b0b0b;
-    --ink-2: #52514e;
-    --muted: #898781;
-    --grid: #e1e0d9;
-    --axis: #c3c2b7;
-    --border: rgba(11,11,11,0.10);
+    /* 全站共用的颜色（--page、--ink 等）在 assets/site.css；这里只放这一页专用的 */
     /* 体检结果的颜色：正常 / 注意 / 风险 / 信息（每个都配了符号和文字，不只靠颜色） */
     --good: #1a7f37;
     --warn: #b25e00;
@@ -26,47 +20,15 @@
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7;
-      --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
       --good: #3fb950; --warn: #d29922; --bad: #f85149; --info: #58a6ff; --on-status: #0d0d0d;
     }
   }
   :root[data-theme="dark"] {
-    color-scheme: dark;
-    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7;
-    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
     --good: #3fb950; --warn: #d29922; --bad: #f85149; --info: #58a6ff; --on-status: #0d0d0d;
   }
 
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--page); color: var(--ink);
-    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  }
-  main { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; }
-  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  h2 { font-size: 18px; margin: 0 0 4px; }
   h3 { font-size: 15px; margin: 18px 0 8px; }
-  .sub { color: var(--ink-2); margin: 0 0 20px; }
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    padding: 20px; margin-bottom: 20px;
-  }
-  .card-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-  .hint { color: var(--muted); font-size: 13px; margin: 0; }
   .error { color: var(--bad); }
-
-  /* 页面切换 */
-  .tabs {
-    position: sticky; top: 0; z-index: 1000; display: flex; gap: 4px;
-    margin: 0 -16px 24px; padding: 10px 16px; background: var(--page); border-bottom: 1px solid var(--grid);
-  }
-  .tabs a {
-    padding: 6px 14px; border-radius: 8px; color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 500;
-  }
-  .tabs a:hover { background: var(--surface); color: var(--ink); }
-  .tabs a[aria-current="page"] { background: var(--ink); color: var(--surface); }
 
   /* 表单 */
   .form { display: grid; gap: 12px; }
@@ -79,20 +41,13 @@
     border: 1px solid var(--border); background: var(--surface); color: var(--ink); min-width: 0;
   }
   input[type="checkbox"] { padding: 0; }
-  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; flex-wrap: nowrap; max-width: 100%; }
-  .seg button {
-    font: inherit; font-size: 13px; padding: 5px 12px; border: 0; background: transparent;
-    color: var(--ink-2); cursor: pointer; white-space: nowrap;
-  }
-  .seg button + button { border-left: 1px solid var(--border); }
-  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+  .seg { flex-wrap: nowrap; max-width: 100%; }
   .toggle { display: flex; flex-wrap: wrap; gap: 6px; }
   .toggle button {
     font: inherit; font-size: 13px; padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px;
     background: transparent; color: var(--ink-2); cursor: pointer;
   }
   .toggle button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-  .check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); cursor: pointer; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip {
     display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 12px; font-size: 14px;
@@ -240,30 +195,21 @@
   .narrow { width: 90px; }
 
   .later-list { margin: 8px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
-  footer { color: var(--muted); font-size: 13px; line-height: 1.7; }
-  footer p { margin: 0 0 10px; }
-  footer a { color: var(--ink-2); }
 
   @media (max-width: 520px) {
-    h1 { font-size: 24px; }
-    .card { padding: 16px; }
     .row { grid-template-columns: 1fr; gap: 6px; }
     #map { height: 340px; }
     /* 手机上输入框字号至少 16px，避免 iPhone 自动放大页面 */
     input, select, textarea { font-size: 16px; }
-    .seg button { padding: 5px 9px; }
     .add-row { flex-direction: column; }
   }
 </style>
 </head>
 <body>
+<header class="site-header" id="siteHeader" data-page="househunt"></header>
+<script src="assets/tools.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
 <main>
-  <nav class="tabs" aria-label="切换页面">
-    <a href="index.html">房价</a>
-    <a href="commodities.html">黄金与石油</a>
-    <a href="househunt.html" aria-current="page">找房</a>
-  </nav>
-
   <div class="title-row">
     <h1 id="pageTitle">找房助手</h1>
     <div class="seg region-seg" id="regionSeg" role="group" aria-label="选择州">
@@ -527,7 +473,7 @@
   <section class="card">
     <h2>以后会加的 <span class="later-tag">预留</span></h2>
     <ul class="later-list">
-      <li><b>风水</b>：位置已经留好（地图图层和每个候选房源里都有），以后按你的要求添加。</li>
+      <li><b>风水</b>：位置已经留好（地图图层和每个候选房源里都有），罗盘的基础（二十四山、八卦、磁偏角校正）也准备好了，下一步按你的要求添加。</li>
       <li><b>区域房价</b>：每个区的成交中位价和走势。</li>
     </ul>
   </section>
@@ -629,6 +575,7 @@
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="assets/fengshui.js?v=1"></script>
 <script>
 // ============================================================
 //  设置
@@ -791,7 +738,12 @@ const REGIONS = {
         mapHint: "南澳政府没有公开的航拍图和地块数据：「地块图」是南澳政府的街道图，放大后能看到每块地的边界和门牌号。洪水区：深蓝 = 有详细洪水研究的地方，浅蓝 = 一般洪水风险。山火区颜色越深越危险，遗产要放大到街区才会显示。圆圈数字是候选房源：绿 = 符合条件，红 = 不符合。" },
 };
 
-// 地图上可以打开的图层（以后加风水、犯罪率等，在这里加一行即可）
+// 风水：具体内容在 assets/fengshui.js。那边的 FengShui.ready 还是 false 时，这里显示「以后添加」
+const FS = window.FengShui || null;
+const FS_READY = !!(FS && FS.ready);
+const FENGSHUI_LAYER = { id: "fengshui", name: "风水", later: !FS_READY, custom: "fengshui", minZoom: 15 };
+
+// 地图上可以打开的图层（以后加犯罪率等，在这里加一行即可）
 // style：自己定颜色（政府地图默认的洪水颜色太淡，看不清）。颜色是 [红, 绿, 蓝, 透明度 0–255]
 const fillSym = (fill, line, width = 1) => ({ type: "esriSFS", style: "esriSFSSolid", color: fill,
   outline: { type: "esriSLS", style: "esriSLSSolid", color: line, width } });
@@ -818,7 +770,7 @@ const OVERLAYS_WA = [
   // custom：不是政府地图图片，而是网页自己用 data/househunt/ 里的数据画的
   { id: "crime", name: "犯罪率（警区）", custom: "crime", color: "#e34948" },
   { id: "schools", name: "学校", custom: "schools", color: "#2a78d6", minZoom: 12 },
-  { id: "fengshui", name: "风水", later: true },
+  FENGSHUI_LAYER,
 ];
 const OVERLAYS_NSW = [
   { id: "flood", name: "洪水规划区", url: NSW_PLAN + "/ePlanning/Planning_Portal_Hazard/MapServer", color: "#2f6fd6", style: [
@@ -830,7 +782,7 @@ const OVERLAYS_NSW = [
       { layer: 0, renderer: simple(fillSym([141, 90, 43, 60], [110, 70, 30, 210], 1)) }] },
   { id: "cadastre", name: "地块边界", url: NSW_SPATIAL + "/NSW_Land_Parcel_Property_Theme/MapServer", layers: "8", minZoom: 16 },
   { id: "schools", name: "学校", custom: "schools", color: "#2a78d6", minZoom: 12 },
-  { id: "fengshui", name: "风水", later: true },
+  FENGSHUI_LAYER,
 ];
 // 维州：图层来自 Vicmap 的 WMS。cql = 只画哪些（例如只画洪水覆盖区），sld = 自己定颜色
 const VIC_FLOOD_CODES = ["LSIO", "SBO", "FO", "RFO"];
@@ -847,7 +799,7 @@ const OVERLAYS_VIC = [
   { id: "heritage", name: "遗产", color: "#8d5a2b", minZoom: 15, wms: { layers: PLAN_OV, cql: cqlCodes(["HO"]), sld: vicSld(PLAN_OV, "#8d5a2b", "#6e461e", 0.3) } },
   { id: "cadastre", name: "地块边界", minZoom: 16, wms: { layers: VIC_PARCEL, sld: vicSld(VIC_PARCEL, "#ffffff", "#f59f00", 0) } },
   { id: "schools", name: "学校", custom: "schools", color: "#2a78d6", minZoom: 12 },
-  { id: "fengshui", name: "风水", later: true },
+  FENGSHUI_LAYER,
 ];
 // 昆州：几种图层叠在一起（parts）：州政府地图图片、山火易发区瓦片、布里斯班市政府的要素（放大后按地图范围下载来画）
 const OVERLAYS_QLD = [
@@ -862,7 +814,7 @@ const OVERLAYS_QLD = [
       { feature: LYB.character, color: "#b08850", fill: 0.12, minZoom: 15 }] },
   { id: "cadastre", name: "地块边界", url: QLPPF, layers: "8", minZoom: 16 },
   { id: "schools", name: "学校", custom: "schools", color: "#2a78d6", minZoom: 12 },
-  { id: "fengshui", name: "风水", later: true },
+  FENGSHUI_LAYER,
 ];
 // 南澳：洪水、分区是政府地图图片；山火、遗产按 data/househunt/sa/overlays/ 里的数据自己画（local = 覆盖区简写 → 颜色）
 const SA_FIRE_COLORS = { BH: "#8b0000", BM: "#e60000", BG: "#ff8c00", BU: "#ffb347", BR: "#f0d080", BO: "#f2e2a0" };
@@ -876,7 +828,7 @@ const OVERLAYS_SA = [
   { id: "zoning", name: "规划分区", url: LYS.base, layers: "2", minZoom: 15 },
   { id: "heritage", name: "遗产和风貌", color: "#8d5a2b", parts: [{ local: SA_HERITAGE_COLORS, minZoom: 14, fill: 0.35 }] },
   { id: "schools", name: "学校", custom: "schools", color: "#2a78d6", minZoom: 12 },
-  { id: "fengshui", name: "风水", later: true },
+  FENGSHUI_LAYER,
 ];
 const overlaysFor = code => ({ WA: OVERLAYS_WA, NSW: OVERLAYS_NSW, VIC: OVERLAYS_VIC, QLD: OVERLAYS_QLD, SA: OVERLAYS_SA })[code];
 // 新州"洪水规划图"图层里还混有文化景观区等其他类别，只取跟洪水有关的
@@ -1758,8 +1710,8 @@ const CHECKS = [
   // ---------- 犯罪率和学校：不用去政府服务器查，直接用 data/househunt/ 里的数据现算（live），所以总是最新的 ----------
   { id: "crime", name: "犯罪率", main: true, live: c => crimeCheck(c) },
   { id: "school", name: "学校", main: true, live: c => schoolCheck(c) },
-  // ---------- 以后添加（预留位置） ----------
-  { id: "fengshui", name: "风水", later: true },
+  // ---------- 风水（assets/fengshui.js 做好以后才显示） ----------
+  { id: "fengshui", name: "风水", later: !FS_READY, live: c => FS.check(c, { state }) },
 ];
 // 当前州要做的检查
 const activeChecks = () => CHECKS.filter(c => !c.later && (!c.region || c.region === state.region));
@@ -2567,6 +2519,7 @@ function setupOverlays() {
       `${o.color ? `<i style="background:${o.color}; opacity:.55; border:1px solid ${o.color}"></i>` : ""}${o.name}</label>`).join("");
   for (const o of list.filter(x => !x.later)) {
     overlayLayers[o.id] = o.custom === "crime" ? buildCrimeLayer() : o.custom === "schools" ? buildSchoolLayer()
+      : o.custom === "fengshui" ? (FS.mapLayer({ map, state, L }) || L.layerGroup())
       : o.parts ? buildParts(o)
       : o.wms ? L.tileLayer.wms(`${VIC_GEO}/wms`, { layers: o.wms.layers, styles: "", format: "image/png", transparent: true,
           ...(o.wms.cql ? { CQL_FILTER: o.wms.cql } : {}), ...(o.wms.sld ? { SLD_BODY: o.wms.sld } : {}),
