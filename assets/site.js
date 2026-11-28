@@ -1,0 +1,55 @@
+// 全站共用：顶部导航（按 assets/tools.js 的 GEP_PAGES 生成）、图标、标志。
+// 放置位置：仓库里的 assets/site.js
+//
+// 每个页面在 <body> 后面放：
+//   <header class="site-header" id="siteHeader" data-page="这一页的 id"></header>
+//   <script src="assets/tools.js?v=1"></script>
+//   <script src="assets/site.js?v=1"></script>
+// header 里原来放的东西（例如黄金石油页的货币选择）会被移到导航栏的右边。
+(function () {
+  "use strict";
+  const GEP = (window.GEP = window.GEP || {});
+
+  // 线条图标（24×24，颜色跟文字走）
+  const ICONS = {
+    "house-chart": '<path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.6V20h13V9.6"/><path d="M9.5 17v-2.5M12 17v-4.5M14.5 17v-3.2"/>',
+    "search-house": '<path d="M3 11 11 4.5l5.2 4.2"/><path d="M5 9.4V19.5h5"/><circle cx="16.3" cy="15.3" r="3.6"/><path d="m19 18 2.4 2.4"/>',
+    "luopan": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21"/><path d="m12 8.2 1.5 3.8-1.5 3.8-1.5-3.8z" fill="currentColor" stroke="none"/>',
+    "gold": '<path d="M3 20 4.6 15h6.8L13 20z"/><path d="M11 20l1.6-5h6.8L21 20z"/><path d="M7 15l1.6-5h6.8L17 15"/>',
+    "drop": '<path d="M12 3.5c3.4 4.2 6.2 7.5 6.2 10.8a6.2 6.2 0 0 1-12.4 0c0-3.3 2.8-6.6 6.2-10.8z"/><path d="M9.2 14.6A2.8 2.8 0 0 0 12 17.4"/>',
+    "candles": '<path d="M7 3.5v3M7 15.5v5M17 3.5v5.5M17 17v3.5"/><rect x="5" y="6.5" width="4" height="9" rx="1"/><rect x="15" y="9" width="4" height="8" rx="1"/>',
+    "swap": '<path d="M5 8h13.5L15 4.5"/><path d="M19 16H5.5L9 19.5"/>',
+    "arrow-right": '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+    "check": '<path d="m5 12.5 4.2 4.2L19 7"/>',
+    "alert": '<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 16.8v.2"/>'
+  };
+  GEP.icon = (name, cls) =>
+    `<svg class="ic${cls ? " " + cls : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ` +
+    `stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ""}</svg>`;
+
+  // 网站标志：一条往上走的线（和 assets/favicon.svg 一样）
+  GEP.logo = () =>
+    '<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="gepLogoGrad" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="#2a78d6"/><stop offset="1" stop-color="#1baf7a"/></linearGradient></defs>' +
+    '<rect width="32" height="32" rx="9" fill="url(#gepLogoGrad)"/>' +
+    '<path d="M7.5 20.5l5.2-5.2 4.1 3.4 7.6-8.1" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="24.4" cy="10.6" r="2.3" fill="#fff"/></svg>';
+
+  // 顶部导航
+  const header = document.getElementById("siteHeader");
+  if (!header) return;
+  const extra = Array.from(header.children);   // 页面自己放在 header 里的控件
+  const current = header.dataset.page;
+  const links = (window.GEP_PAGES || []).map(p =>
+    `<a href="${p.href}"${p.id === current ? ' aria-current="page"' : ""}>${p.label}</a>`).join("");
+  header.innerHTML =
+    `<div class="site-bar">` +
+      `<a class="brand" href="index.html" title="Ge_P 工具箱首页">${GEP.logo()}<span class="brand-name">Ge_P<small>工具箱</small></span></a>` +
+      `<nav class="site-nav" aria-label="切换页面">${links}</nav>` +
+      `<div class="site-slot"></div>` +
+    `</div>`;
+  header.querySelector(".site-slot").append(...extra);
+  // 手机上导航可以左右滑：让当前页的按钮露出来
+  const nav = header.querySelector(".site-nav"), on = nav.querySelector('[aria-current="page"]');
+  if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, on.offsetLeft - nav.offsetLeft - 24);
+})();
