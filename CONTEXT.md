@@ -9,7 +9,7 @@
 
 最早做的是 **Perth（珀斯）房价监控网页**（现在的 `houseprices.html`），同时对比澳洲八大首府城市的房价。
 「黄金与石油」页监控 **黄金和石油**（2026-11-13 加入），可换算成美元 / 澳元 / 人民币 / 欧元。
-「找房助手」页（2026-11-14 加入，现在支持五个州）：按条件去 Domain / realestate 找房，自动查候选房子的
+「找房助手」页（2026-11-14 加入，现在支持六个州）：按条件去 Domain / realestate 找房，自动查候选房子的
 strata、洪水、山火等隐藏信息，并算贷款和印花税。
 
 - 网页部署在 **GitHub Pages**（免费、无需服务器）
@@ -23,7 +23,7 @@ Ge_P/                              ← 仓库根目录
 ├── index.html                     ← 首页：各种查询工具的集合（卡片按 assets/tools.js 生成，显示各工具的最新数字）
 ├── houseprices.html               ← 房价（2026-11-28 以前叫 index.html；页面、样式、图表都在这一个文件里）
 ├── commodities.html               ← 黄金与石油（同样是一个文件）
-├── househunt.html                 ← 找房助手（西澳 / 新州 / 维州 / 昆州 / 南澳，页面上方切换；同样是一个文件）
+├── househunt.html                 ← 找房助手（西澳 / 新州 / 维州 / 昆州 / 南澳 / 塔州，页面上方切换；同样是一个文件）
 ├── CONTEXT.md                     ← 本文件：项目说明
 ├── assets/                        ← 全站共用的文件（2026-11-28 加入）
 │   ├── i18n.js                    ← 中英文切换：选语言、T()、data-en、日期写法（每页 <head> 里最先引用，2026-11-29 加入）
@@ -53,7 +53,7 @@ Ge_P/                              ← 仓库根目录
 │   │   ├── gold_daily.csv         ← 每日金价（美元/盎司），每天记一笔，从 2026-11-13 开始积累（gold-api.com）
 │   │   ├── fx_daily.csv           ← 每日汇率：1 美元兑澳元 / 人民币 / 欧元，1999 年起（欧洲央行）
 │   │   └── fx_monthly.csv         ← 月平均汇率，1957 年起（BIS）
-│   └── househunt/                 ← 找房（第三页用，全部自动更新；新州、维州、昆州、南澳的在 househunt/nsw/、vic/、qld/、sa/ 里）
+│   └── househunt/                 ← 找房（第三页用，全部自动更新；新州、维州、昆州、南澳、塔州的在 househunt/nsw/、vic/、qld/、sa/、tas/ 里）
 │       ├── suburbs.json           ← 珀斯和皮尔地区 465 个区域：名称、邮编、范围（Landgate）
 │       └── rates.json             ← 平均房贷利率和现金利率（澳洲储备银行）
 ├── scripts/
@@ -66,6 +66,7 @@ Ge_P/                              ← 仓库根目录
 │   ├── update_househunt_vic.rb    ← 更新找房页面维州数据的脚本（由 Actions 运行）
 │   ├── update_househunt_qld.rb    ← 更新找房页面昆州数据的脚本（由 Actions 运行）
 │   ├── update_househunt_sa.rb     ← 更新找房页面南澳数据的脚本（由 Actions 运行）
+│   ├── update_househunt_tas.rb    ← 更新找房页面塔州区域名单的脚本（由 Actions 运行；其他资料网页直接查 theLIST）
 │   └── track_failures.rb          ← 记录各数据源连续失败几天，连续 3 天才报警（写 data/run_status.json）
 └── .github/
     └── workflows/
@@ -84,7 +85,7 @@ Ge_P/                              ← 仓库根目录
 4. 第 ③ 步运行 `scripts/update_longrun.rb`：按 `countries.json` 和 `cities.json` 下载各国全国指数、汇率、物价、
    外国城市指数，并把历史数据和刚更新的 ABS 数据合并成 `data/longrun/cities.csv`（所以必须排在第 ② 步之后）
 5. 第 ④ 步运行 `scripts/update_commodities.rb`：下载黄金、石油价格和汇率（见下方第 ⑦ 部分）
-6. 第 ⑤ 步运行 `scripts/update_househunt.rb`（西澳），第 ⑥ 步运行 `scripts/update_househunt_nsw.rb`（新州），第 ⑦ 步运行 `scripts/update_househunt_vic.rb`（维州），第 ⑧ 步运行 `scripts/update_househunt_qld.rb`（昆州），第 ⑨ 步运行 `scripts/update_househunt_sa.rb`（南澳）：更新找房页面用的区域名单和平均房贷利率（见下方第 ⑧ 部分）
+6. 第 ⑤ 步运行 `scripts/update_househunt.rb`（西澳），第 ⑥ 步运行 `scripts/update_househunt_nsw.rb`（新州），第 ⑦ 步运行 `scripts/update_househunt_vic.rb`（维州），第 ⑧ 步运行 `scripts/update_househunt_qld.rb`（昆州），第 ⑨ 步运行 `scripts/update_househunt_sa.rb`（南澳），第 ⑩ 步运行 `scripts/update_househunt_tas.rb`（塔州）：更新找房页面用的区域名单和平均房贷利率（见下方第 ⑧ 部分）
 7. 各步互不影响：一个失败，其他照常更新，失败的那一项保留旧数据不动。
    `scripts/track_failures.rb` 把每个数据源连续失败的天数记在 `data/run_status.json`；**连续失败 3 天**才让运行显示红色 ✗（GitHub 发邮件），
    偶尔一天的网站故障不再报警（2026-11-27 改，之前 11 月 16、19、24 日的三次失败都是外部网站临时故障）
@@ -415,6 +416,29 @@ Ge_P/                              ← 仓库根目录
     没有车内财物、家暴、毒品这几类（`c` 里是 null，网页不显示）。人口 = 2021 年人口普查 × SA2 估计人口增长。
   - 印花税：RevenueSA 现行税率（直接按比例，不按每 $100 取整）；南澳没有自住优惠；首次置业买新房或买地（2024 年 6 月 6 日起）免、不限价，买二手房没有减免；外国买家附加 7%。
   - `arcQuery` 第一次连不上（政府服务器刚醒来）会等一秒再试一次（所有州通用）。
+- **塔州（TAS）版（2026-11-29 加入）**：`REGIONS.TAS` 里 `crimeBy: "none"`（没有犯罪数据）、`zones: false`（学校按最近的算，跟西澳一样）、`liveSchools: true`。
+  - **几乎全部在网页上直接查** Land Tasmania 的 theLIST 公开地图服务（`services.thelist.tas.gov.au`，页面里的 `LYT`，不需要账号）。
+    使用条款（LIST Web Services Terms and Conditions，2014 年 12 月）：用了就算接受，没有保证，许可以每个服务 / 图层写的版权说明为准。
+    地址、地块、区边界是 CC BY 3.0 AU；遗产名录、应急管理图层 CC BY 3.0 AU；**航拍图（Basemaps/Orthophoto）是 CC BY-NC-ND 3.0 AU：只能非商业使用、不能改图**，网站以后要是放广告或收费，要换掉航拍图。
+  - `scripts/update_househunt_tas.rb` 只生成 `data/househunt/tas/suburbs.json`（773 个区：名称、邮编、范围，来自 Localities 图层；4 个没有邮编的无人小岛不放）。
+  - 地址：Address Geocodes（图层 43，街道类型是全称，例如 ROAD；PID = 产权编号）。地块：Cadastral Parcels（图层 38），`TENURE_TY` 直接写产权类型：
+    Freehold Title 独立产权；Vertical / Horizontal Strata 是 strata 的单位（`VOLUME` = strata plan 编号，**是文字字段，查询要加引号**；`FOLIO` = 单位号）；
+    Body Corporate 是 strata 的公共部分（整个 strata 的土地，`FOLIO` 0）；Share Title 是公司产权。单位数 = 同一个 VOLUME、FOLIO > 0 的 strata 地块数。
+    "Parent Property Centroid" 的门牌（一块地上分成几户）没有自己的地块，用地址点所在的地块（`tasLand`）。
+  - 规划：28 个市政府用全州统一的 Tasmanian Planning Scheme（PlanningOnline 13 分区、14 规划覆盖区 code overlay、15 特定地区规划等）；
+    **Kingborough 还在用临时规划**（图层 4 分区、3 覆盖区，代码 120.FRE 山火、120.LDS 滑坡、120.HER 遗产、120.CEH / 120.SLR 海岸等）。`tasPlan` 每个地址只查一次，几项检查共用。
+    覆盖区按 `CODE_NO`：3 道路铁路（含未来主要道路）、4 输电线路、6 本地遗产、7 自然资产、8 风景、9 attenuation、10 海岸侵蚀、11 海水淹没、12 洪水易发区、13 山火易发区、14 可能污染、15 滑坡、16 机场。
+  - 洪水：规划的洪水易发区（code 12）+ 特定地区规划里跟洪水有关的（例如 Launceston 的 Flood Levee Protected Areas、Flood Risk Precincts）+
+    **SES 全州洪水图**（Tasmanian Strategic Flood Map，栅格，用 identify 按点查：2/3 = 50 年一遇深度，12/13 = 百年一遇，22/23 = 两百年一遇，10/11 = 危险等级 H1–H6；
+    地块取中间和四边共 5 个点，`tasFloodMap`）。地图上 SES 洪水图把河口也画成深蓝，所以调淡了（opacity 0.45）。
+  - 其他检查：山火（规划的山火易发区 + 最近 10 个火季烧过的山火 EmergencyManagementPublic/14）、规划、遗产（塔州遗产名录 HT_Public/0 + 本地遗产）、
+    滑坡（矿产资源局的危险等级）、海岸、可能污染的土地、道路铁路噪音、机场噪音、沿海酸性硫酸盐土（GeologicalAndSoils/20）。
+  - 学校：网页直接查 theLIST 的 Education 服务（5 公立、10 天主教、11 独立学校），**不转存**（没有写明许可）。公立学校名字是全大写，网页里换成一般写法。
+    High School 是 7–10 年级，College 是 11–12 年级（不算"最近的中学"），District School 是小学到中学；infant school 只到 2 年级。
+    **学区图层不能用**：2024 年的学区图层（Education/13）注明"只限教育部内部使用"，旧的（2005 年）已经过时，所以按最近的学校算，并链接教育部的 Find your local school。
+  - 犯罪率：塔州警察局只公布全州的年度统计（Crime Statistics Supplement，PDF），没有按区的数据，所以塔州不显示犯罪率条件，检查结果写明没有数据。
+  - 印花税：SRO Tasmania 现行税率（2013 年 10 月 21 日起没变，每 $100 或不足 $100 计，`transferDutyTAS`）；没有自住优惠；
+    首次置业买二手房的免税只到 2026 年 6 月 30 日交割（已结束）；买新房有 $20,000 首次置业补助（2026/27 年度）；外国买家附加 8%。
 - **推广到全澳的可行性（2026-11-14 测试）**：本地测试页 `states_test.html`（不上传）从浏览器实时查询各州政府地图服务，32 项全部通过。
   新州、维州、昆州、塔州、首都领地都有可以让网页直接查的地块 / strata / 分区 / 洪水 / 山火服务（维州是 WFS，其余是 ArcGIS）；
   南澳的服务在线但地块和分区图层还没找全；北领地没有找到。每个州的图层名、字段名、印花税、犯罪和学区数据都不一样，
@@ -474,7 +498,7 @@ Ge_P/                              ← 仓库根目录
   header 里原来放的控件（例如黄金石油页的货币选择）会被移到导航栏右边，旁边是「中文 / EN」切换；手机上导航换到单独一行。
   各页自己的 `<style>` 只放这一页专用的样式（图表颜色等）。基础颜色（`--page`、`--ink` 等）只在 `site.css` 里，图表的对比度是按这些颜色检查过的，改之前要重新检查。
 - **改了 `assets/` 里的文件**：把所有页面引用它的版本号加 1（例如 `?v=3` 改成 `?v=4`），否则浏览器可能要 10 分钟后才会用新的。
-  2026-11-29 起：`site.css`、`site.js`、`tools.js`、`fengshui.js` 是 `?v=3`，`i18n.js` 是 `?v=1`。
+  2026-11-29 起：`site.css`、`site.js`、`fengshui.js` 是 `?v=3`，`tools.js` 是 `?v=4`（加塔州时改过），`i18n.js` 是 `?v=1`。
 - **加一个新工具**（例如股票）：① 新建页面（照着现有页面的开头和 header）；② 在 `tools.js` 的 `GEP_PAGES` 加一行，`GEP_TOOLS` 里那一项改成 `live` 并填上 `href`；
   ③ 想在首页卡片上显示数字，就在 `index.html` 的 `METRICS` 里加一个同名函数；④ 需要每天更新数据的话，照着其他 `scripts/update_*.rb` 写脚本，
   在 `.github/workflows/update-data.yml` 加一步，并在 `scripts/track_failures.rb` 的 `SOURCES` 里登记（首页卡片的 `sources` 也填上）；
@@ -591,6 +615,8 @@ ruby scripts/update_longrun.rb
   三个页面的切换栏加了「找房」，自动任务加了第 ⑤ 步。当天已上传 GitHub；`data/househunt/` 的两个文件由自动任务第一次运行时生成。
 - 2026-11-28：找房页加入南澳（SA）：新增 `scripts/update_househunt_sa.rb`、`data/househunt/sa/`、自动任务第 ⑨ 步；页面加了没有地块边界的地址（`_pt`）、`LocalTiles` 覆盖区图层、`arcQuery` 自动重试一次。
 - 2026-11-28（下午）：首页改成各种查询工具的集合（新的 `index.html`），房价页改名为 `houseprices.html`；新增 `assets/`（共用样式、顶部导航、工具清单、网站图标），三个页面去掉重复的样式、换成共用的顶部导航；黄金石油页的黄金图、原油图加了 `#gold`、`#oil` 位置；新增 `assets/fengshui.js`（风水地基：二十四山、八卦、WMM2025 磁偏角、坐向、罗盘图），找房页的风水预留位置接到这个模块（还没打开）。
+- 2026-11-29（下午）：找房页加入塔州（TAS）：新增 `scripts/update_househunt_tas.rb`、`data/househunt/tas/suburbs.json`、自动任务第 ⑩ 步；页面加了 `LYT`（theLIST）、
+  塔州的 11 项检查、SES 全州洪水图按点查、学校名单网页现查、没有犯罪数据时的说明；首页找房卡片变成 6 个州；`tools.js` 升到 `?v=4`。
 - 2026-11-29：全站加入中英文切换（新增 `assets/i18n.js`；四个页面、`site.js`、`site.css`、`tools.js`、`fengshui.js`、`events.json`、`cities.json` 加了英文），
   共用文件升到 `?v=3`；找房页手机上选州按钮放不下（看不到「南澳」）的问题修好了。
 - 2026-11-27（深夜）：找房页加入昆州（QLD）：新增 `scripts/update_househunt_qld.rb`、`data/househunt/qld/`、自动任务第 ⑧ 步；页面加了 `parts` 组合图层和 `FeatureLite`（布里斯班要素）。
