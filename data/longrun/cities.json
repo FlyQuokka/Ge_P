@@ -17,8 +17,8 @@
   { "country": "US", "city": "Miami",         "name": "迈阿密", "source": "fhfa", "id": "33124" },
   { "country": "US", "city": "San Francisco", "name": "旧金山", "source": "fhfa", "id": "41884" },
 
-  { "country": "CN", "city": "China average", "name": "全国新房均价（年度）", "source": "local" },
-  { "country": "CN", "city": "Beijing",       "name": "北京（二手住宅）", "source": "bis_dpp", "id": "M.CN.2.8.1.1.1.0" },
+  { "country": "CN", "city": "China average", "name": "全国新房均价（年度）", "name_en": "China new-home average (annual)", "source": "local" },
+  { "country": "CN", "city": "Beijing",       "name": "北京（二手住宅）", "name_en": "Beijing (existing homes)", "source": "bis_dpp", "id": "M.CN.2.8.1.1.1.0" },
 
   { "country": "XM", "city": "Paris",     "name": "巴黎",       "source": "bis_dpp", "id": "Q.FR.2.8.1.1.0.0" },
   { "country": "XM", "city": "Berlin",    "name": "柏林",       "source": "bis_dpp", "id": "Q.DE.2.1.0.2.6.0" },
