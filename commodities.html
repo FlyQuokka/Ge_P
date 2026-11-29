@@ -4,9 +4,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>黄金与石油</title>
+<script src="assets/i18n.js?v=1"></script>
+<title data-en="Gold and oil prices">黄金与石油</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <style>
   :root {
     /* 全站共用的颜色（--page、--ink 等）在 assets/site.css；这里只放这一页专用的 */
@@ -112,34 +113,34 @@
 </head>
 <body>
 <header class="site-header" id="siteHeader" data-page="commodities">
-  <label class="nav-cur">货币
-    <select id="currency" aria-label="货币">
-      <option value="USD">美元 USD</option>
-      <option value="AUD">澳元 AUD</option>
-      <option value="CNY">人民币 CNY</option>
-      <option value="EUR">欧元 EUR</option>
+  <label class="nav-cur"><span data-en="Currency">货币</span>
+    <select id="currency" aria-label="货币" data-en-aria-label="Currency">
+      <option value="USD" data-en="USD US$">美元 USD</option>
+      <option value="AUD" data-en="AUD A$">澳元 AUD</option>
+      <option value="CNY" data-en="CNY ¥">人民币 CNY</option>
+      <option value="EUR" data-en="EUR €">欧元 EUR</option>
     </select>
   </label>
 </header>
-<script src="assets/tools.js?v=1"></script>
-<script src="assets/site.js?v=1"></script>
+<script src="assets/tools.js?v=3"></script>
+<script src="assets/site.js?v=3"></script>
 <main>
-  <h1>黄金与石油</h1>
-  <p class="sub" id="latest">加载中…</p>
+  <h1 data-en="Gold and oil">黄金与石油</h1>
+  <p class="sub" id="latest" data-en="Loading…">加载中…</p>
 
   <!-- 设置：单位，对整页生效（货币在页面最上方的栏里） -->
   <section class="card settings">
     <div class="controls">
-      <label class="controls">黄金：
+      <label class="controls"><span data-en="Gold:">黄金：</span>
         <div class="seg" id="goldUnit">
-          <button data-v="oz" aria-pressed="true">每盎司</button>
-          <button data-v="g">每克</button>
+          <button data-v="oz" aria-pressed="true" data-en="per ounce">每盎司</button>
+          <button data-v="g" data-en="per gram">每克</button>
         </div>
       </label>
-      <label class="controls">石油：
+      <label class="controls"><span data-en="Oil:">石油：</span>
         <div class="seg" id="oilUnit">
-          <button data-v="bbl" aria-pressed="true">每桶</button>
-          <button data-v="l">每升</button>
+          <button data-v="bbl" aria-pressed="true" data-en="per barrel">每桶</button>
+          <button data-v="l" data-en="per litre">每升</button>
         </div>
       </label>
     </div>
@@ -150,13 +151,13 @@
   <section class="card">
     <div class="card-head">
       <div>
-        <h2>四种货币下的最新价格</h2>
+        <h2 data-en="Latest prices in four currencies">四种货币下的最新价格</h2>
         <p class="hint" id="tableHint"></p>
       </div>
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th></th><th data-cur="USD">美元</th><th data-cur="AUD">澳元</th><th data-cur="CNY">人民币</th><th data-cur="EUR">欧元</th></tr></thead>
+        <thead><tr><th></th><th data-cur="USD" data-en="USD">美元</th><th data-cur="AUD" data-en="AUD">澳元</th><th data-cur="CNY" data-en="CNY">人民币</th><th data-cur="EUR" data-en="EUR">欧元</th></tr></thead>
         <tbody id="priceTable"></tbody>
       </table>
     </div>
@@ -165,13 +166,13 @@
   <section class="card">
     <div class="controls">
       <div class="seg" id="range">
-        <button data-v="1">1 年</button>
-        <button data-v="5" aria-pressed="true">5 年</button>
-        <button data-v="20">20 年</button>
-        <button data-v="0">全部（1960 起）</button>
+        <button data-v="1" data-en="1 yr">1 年</button>
+        <button data-v="5" aria-pressed="true" data-en="5 yrs">5 年</button>
+        <button data-v="20" data-en="20 yrs">20 年</button>
+        <button data-v="0" data-en="All (since 1960)">全部（1960 起）</button>
       </div>
-      <label class="check"><input type="checkbox" id="logScale"> 对数坐标</label>
-      <label class="check"><input type="checkbox" id="evShow" checked> 历史事件</label>
+      <label class="check"><input type="checkbox" id="logScale"> <span data-en="Log scale">对数坐标</span></label>
+      <label class="check"><input type="checkbox" id="evShow" checked> <span data-en="Historical events">历史事件</span></label>
     </div>
     <p class="hint strip-hint" id="rangeHint"></p>
   </section>
@@ -179,13 +180,13 @@
   <section class="card" id="gold">
     <div class="card-head">
       <div>
-        <h2>黄金价格</h2>
+        <h2 data-en="Gold price">黄金价格</h2>
         <p class="hint" id="goldHint"></p>
       </div>
       <div class="ext-col">
-        <div class="ext"><span>实时行情</span>
-          <a href="https://tradingeconomics.com/commodity/gold" target="_blank" rel="noopener" title="在 Trading Economics 查看黄金（新窗口）">Trading Economics ↗</a>
-          <a href="https://www.barchart.com/futures/quotes/GC*0/overview" target="_blank" rel="noopener" title="在 Barchart 查看黄金期货（新窗口）">Barchart ↗</a>
+        <div class="ext"><span data-en="Live prices">实时行情</span>
+          <a href="https://tradingeconomics.com/commodity/gold" target="_blank" rel="noopener" title="在 Trading Economics 查看黄金（新窗口）" data-en-title="Gold on Trading Economics (new window)">Trading Economics ↗</a>
+          <a href="https://www.barchart.com/futures/quotes/GC*0/overview" target="_blank" rel="noopener" title="在 Barchart 查看黄金期货（新窗口）" data-en-title="Gold futures on Barchart (new window)">Barchart ↗</a>
         </div>
       </div>
     </div>
@@ -195,23 +196,23 @@
   <section class="card" id="oil">
     <div class="card-head">
       <div>
-        <h2>原油价格</h2>
+        <h2 data-en="Crude oil prices">原油价格</h2>
         <p class="hint" id="oilHint"></p>
       </div>
       <div class="ext-col">
-        <div class="ext"><span>布伦特实时</span>
-          <a href="https://tradingeconomics.com/commodity/brent-crude-oil" target="_blank" rel="noopener" title="在 Trading Economics 查看布伦特原油（新窗口）">Trading Economics ↗</a>
-          <a href="https://www.barchart.com/futures/quotes/CB*0/overview" target="_blank" rel="noopener" title="在 Barchart 查看布伦特原油期货（新窗口）">Barchart ↗</a>
+        <div class="ext"><span data-en="Brent live">布伦特实时</span>
+          <a href="https://tradingeconomics.com/commodity/brent-crude-oil" target="_blank" rel="noopener" title="在 Trading Economics 查看布伦特原油（新窗口）" data-en-title="Brent crude on Trading Economics (new window)">Trading Economics ↗</a>
+          <a href="https://www.barchart.com/futures/quotes/CB*0/overview" target="_blank" rel="noopener" title="在 Barchart 查看布伦特原油期货（新窗口）" data-en-title="Brent crude futures on Barchart (new window)">Barchart ↗</a>
         </div>
-        <div class="ext"><span>WTI 实时</span>
-          <a href="https://tradingeconomics.com/commodity/crude-oil" target="_blank" rel="noopener" title="在 Trading Economics 查看 WTI 原油（新窗口）">Trading Economics ↗</a>
-          <a href="https://www.barchart.com/futures/quotes/CL*0/overview" target="_blank" rel="noopener" title="在 Barchart 查看 WTI 原油期货（新窗口）">Barchart ↗</a>
+        <div class="ext"><span data-en="WTI live">WTI 实时</span>
+          <a href="https://tradingeconomics.com/commodity/crude-oil" target="_blank" rel="noopener" title="在 Trading Economics 查看 WTI 原油（新窗口）" data-en-title="WTI crude on Trading Economics (new window)">Trading Economics ↗</a>
+          <a href="https://www.barchart.com/futures/quotes/CL*0/overview" target="_blank" rel="noopener" title="在 Barchart 查看 WTI 原油期货（新窗口）" data-en-title="WTI crude futures on Barchart (new window)">Barchart ↗</a>
         </div>
       </div>
     </div>
     <div class="legend">
-      <span><i style="background:var(--series-1)"></i>布伦特 Brent（国际基准）</span>
-      <span><i style="background:var(--series-2)"></i>WTI（美国基准）</span>
+      <span><i style="background:var(--series-1)"></i><span data-en="Brent (global benchmark)">布伦特 Brent（国际基准）</span></span>
+      <span><i style="background:var(--series-2)"></i><span data-en="WTI (US benchmark)">WTI（美国基准）</span></span>
     </div>
     <div class="chart-box"><canvas id="oilChart"></canvas></div>
   </section>
@@ -219,30 +220,46 @@
   <section class="card">
     <div class="card-head">
       <div>
-        <h2>金油比</h2>
-        <p class="hint">1 盎司黄金能换几桶布伦特原油。和货币无关，常被用来看两者谁相对更贵：数字高 = 黄金相对贵 / 石油相对便宜</p>
+        <h2 data-en="Gold-to-oil ratio">金油比</h2>
+        <p class="hint" data-en="How many barrels of Brent crude one ounce of gold buys. It does not depend on currency and is often used to see which of the two is relatively expensive: higher = gold relatively dear, oil relatively cheap.">1 盎司黄金能换几桶布伦特原油。和货币无关，常被用来看两者谁相对更贵：数字高 = 黄金相对贵 / 石油相对便宜</p>
       </div>
     </div>
     <div class="chart-box"><canvas id="ratioChart"></canvas></div>
   </section>
 
   <footer>
-    <p><b>月度价格（1960 年起）</b>来自世界银行
+    <p data-l="zh"><b>月度价格（1960 年起）</b>来自世界银行
     <a href="https://www.worldbank.org/en/research/commodity-markets" target="_blank" rel="noopener">Commodity Markets（Pink Sheet）</a>，
     每月初更新上个月的月平均价：黄金是伦敦金价，原油是布伦特和 WTI 现货。</p>
-    <p><b>每日原油价格（1986 年起）</b>来自美国能源信息署
+    <p data-l="en"><b>Monthly prices (since 1960)</b> come from the World Bank's
+    <a href="https://www.worldbank.org/en/research/commodity-markets" target="_blank" rel="noopener">Commodity Markets (Pink Sheet)</a>,
+    updated early each month with the previous month's average: gold is the London price, crude oil is Brent and WTI spot.</p>
+    <p data-l="zh"><b>每日原油价格（1986 年起）</b>来自美国能源信息署
     <a href="https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm" target="_blank" rel="noopener">EIA</a>，
     现货价，通常每周三发布到上周。<b>每日金价</b>来自
     <a href="https://gold-api.com" target="_blank" rel="noopener">gold-api.com</a> 的现货价，每天自动记一次，从 2026 年 11 月 13 日开始积累，
     所以更早的金价只有月平均价。</p>
-    <p><b>换算成其他货币</b>：每日价格用欧洲央行 (ECB) 当天的参考汇率，月平均价用国际清算银行 (BIS) 的月平均汇率。
+    <p data-l="en"><b>Daily oil prices (since 1986)</b> come from the US Energy Information Administration
+    (<a href="https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm" target="_blank" rel="noopener">EIA</a>): spot prices, usually published
+    each Wednesday up to the previous week. <b>Daily gold prices</b> are the spot price from
+    <a href="https://gold-api.com" target="_blank" rel="noopener">gold-api.com</a>, recorded automatically once a day since 13 November 2026,
+    so earlier gold prices are monthly averages only.</p>
+    <p data-l="zh"><b>换算成其他货币</b>：每日价格用欧洲央行 (ECB) 当天的参考汇率，月平均价用国际清算银行 (BIS) 的月平均汇率。
     这是"国际价格折算成本地货币"，不是当地市场的实际成交价：例如中国国内金价（上海黄金交易所）常有几美元到几十美元的溢价或折价，
     澳洲、欧洲的金店零售价还要加上加工费和税。1 盎司（金衡盎司）= 31.1035 克；1 桶 = 158.987 升（这是原油价，不是加油站的汽油价）。</p>
-    <p><b>图表旁的「实时行情」链接</b>会在新窗口打开 Trading Economics 或 Barchart 的页面，方便看盘中实时价格。
+    <p data-l="en"><b>Other currencies</b>: daily prices use the European Central Bank (ECB) reference rate for that day, monthly averages use the
+    Bank for International Settlements (BIS) monthly average rate. This is the international price converted into a local currency, not what you would
+    actually pay locally: the domestic gold price in China (Shanghai Gold Exchange), for example, often sits a few to tens of dollars above or below it,
+    and retail gold in Australia or Europe adds making charges and tax. 1 troy ounce = 31.1035 g; 1 barrel = 158.987 L (this is the crude oil price, not the petrol price at the pump).</p>
+    <p data-l="zh"><b>图表旁的「实时行情」链接</b>会在新窗口打开 Trading Economics 或 Barchart 的页面，方便看盘中实时价格。
     那里显示的多是最近月份的期货价格（Barchart 会自动跳到最近的合约），和这里的现货价可能差几美元；本网页没有使用这两个网站的数据。</p>
-    <p>数据由 GitHub Actions 每天自动检查更新 · 上次检查：<span id="lastChecked">—</span></p>
+    <p data-l="en"><b>The live-price links</b> next to the charts open Trading Economics or Barchart in a new window, for intraday prices.
+    Those sites mostly show the nearest futures contract (Barchart jumps to it automatically), which can differ from the spot prices here by a few dollars.
+    This page does not use data from either site.</p>
+    <p><span data-en="Data is checked and updated daily by GitHub Actions · last checked: ">数据由 GitHub Actions 每天自动检查更新 · 上次检查：</span><span id="lastChecked">—</span></p>
   </footer>
 </main>
+<script>GEP.applyLang();</script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
@@ -252,13 +269,13 @@
 const GRAMS_PER_OZ = 31.1034768;      // 1 金衡盎司 = 多少克
 const LITRES_PER_BBL = 158.987294928; // 1 桶 = 多少升
 const CUR = {
-  USD: { name: "美元", sym: "US$" }, AUD: { name: "澳元", sym: "A$" },
-  CNY: { name: "人民币", sym: "¥" }, EUR: { name: "欧元", sym: "€" }
+  USD: { name: "美元", name_en: "US dollars", sym: "US$" }, AUD: { name: "澳元", name_en: "Australian dollars", sym: "A$" },
+  CNY: { name: "人民币", name_en: "Chinese yuan", sym: "¥" }, EUR: { name: "欧元", name_en: "euros", sym: "€" }
 };
 const ITEMS = {
-  gold:  { name: "黄金", color: "--series-4", kind: "gold" },
-  brent: { name: "布伦特原油", color: "--series-1", kind: "oil" },
-  wti:   { name: "WTI 原油", color: "--series-2", kind: "oil" }
+  gold:  { name: T("黄金", "Gold"), color: "--series-4", kind: "gold" },
+  brent: { name: T("布伦特原油", "Brent crude"), color: "--series-1", kind: "oil" },
+  wti:   { name: T("WTI 原油", "WTI crude"), color: "--series-2", kind: "oil" }
 };
 
 // ============================================================
@@ -274,7 +291,7 @@ const charts = {};
 
 async function readCsv(path) {
   const res = await fetch(path, { cache: "no-store" });
-  if (!res.ok) throw new Error("无法读取 " + path);
+  if (!res.ok) throw new Error(T("无法读取 ", "Could not load ") + path);
   const lines = (await res.text()).trim().split(/\r?\n/);
   return lines.slice(1).map(l => l.split(","));
 }
@@ -289,12 +306,7 @@ function periodX(p) {
   const start = Date.UTC(y, 0, 1), end = Date.UTC(y + 1, 0, 1);
   return y + (d - start + 43200000) / (end - start);
 }
-function periodLabel(p) {
-  if (p.length === 4) return p + " 年";
-  if (p[5] === "Q") return p.replace("-Q", " 年第 ") + " 季度";
-  if (p.length === 7) return p.slice(0, 4) + " 年 " + Number(p.slice(5)) + " 月";
-  return p.slice(0, 4) + " 年 " + Number(p.slice(5, 7)) + " 月 " + Number(p.slice(8)) + " 日";
-}
+const periodLabel = p => GEP.fmt.period(p);   // 2026 年 10 月 / Oct 2026（assets/i18n.js）
 
 async function loadData() {
   const num = v => (v === "" || v == null ? null : Number(v));
@@ -320,14 +332,14 @@ async function loadData() {
   }
   try {
     const res = await fetch("data/longrun/events.json", { cache: "no-store" });
-    if (res.ok) events = (await res.json()).map(e => ({ ...e, x: periodX(e.date) }))
+    if (res.ok) events = (await res.json()).map(e => ({ ...e, title: T(e.title, e.title_en), note: T(e.note, e.note_en), x: periodX(e.date) }))
       .sort((a, b) => a.x - b.x).map((e, i) => ({ ...e, n: i + 1 }));
   } catch (e) {}
   try {
     const t = await fetch("data/last_checked.txt", { cache: "no-store" });
     const d = t.ok ? new Date((await t.text()).trim()) : null;
     if (d && !isNaN(d)) document.getElementById("lastChecked").textContent =
-      d.toLocaleString("zh-CN", { timeZone: "Australia/Perth" }) + "（珀斯时间）";
+      d.toLocaleString(GEP.en ? "en-AU" : "zh-CN", { timeZone: "Australia/Perth" }) + T("（珀斯时间）", " (Perth time)");
   } catch (e) {}
 }
 
@@ -356,7 +368,7 @@ function fxRate(cur, p) {
 const unitFactor = kind => kind === "gold"
   ? (state.goldUnit === "g" ? 1 / GRAMS_PER_OZ : 1)
   : (state.oilUnit === "l" ? 1 / LITRES_PER_BBL : 1);
-const unitName = kind => kind === "gold" ? (state.goldUnit === "g" ? "克" : "盎司") : (state.oilUnit === "l" ? "升" : "桶");
+const unitName = kind => kind === "gold" ? (state.goldUnit === "g" ? T("克", "g") : T("盎司", "oz")) : (state.oilUnit === "l" ? T("升", "L") : T("桶", "bbl"));
 // 把一个美元价格换成所选货币和单位；换不了时返回 null
 function convert(kind, o, cur = state.currency) {
   const r = fxRate(cur, o.p);
@@ -413,26 +425,27 @@ function renderTiles() {
     return `<div class="card tile">
       <div class="label"><i style="background:var(${it.color})"></i>${it.name}</div>
       <div class="value">${fmtMoney(now)}<span class="unit">/ ${unitName(it.kind)}</span></div>
-      <div class="when">${periodLabel(info.now.p)}${info.now.p.length === 7 ? "（月平均）" : ""}</div>
+      <div class="when">${periodLabel(info.now.p)}${info.now.p.length === 7 ? T("（月平均）", " (monthly average)") : ""}</div>
       <div class="deltas">
-        <span>约 1 个月 <b>${pct(ch(now, m))}</b></span>
-        <span>约 1 年 <b>${pct(ch(now, y))}</b></span>
+        <span>${T("约 1 个月", "~1 month")} <b>${pct(ch(now, m))}</b></span>
+        <span>${T("约 1 年", "~1 year")} <b>${pct(ch(now, y))}</b></span>
       </div>
     </div>`;
   }).join("");
 
   const g = latestInfo("gold").now, b = latestInfo("brent").now;
   document.getElementById("latest").textContent =
-    "最新：黄金 " + periodLabel(g.p) + "，原油 " + periodLabel(b.p) + " · 涨跌幅按所选货币计算";
+    T("最新：黄金 " + periodLabel(g.p) + "，原油 " + periodLabel(b.p) + " · 涨跌幅按所选货币计算",
+      "Latest: gold " + periodLabel(g.p) + ", oil " + periodLabel(b.p) + " · changes are in the selected currency");
 }
 
 function renderTable() {
   const rows = [
-    ["gold", "黄金", "oz"], ["gold", "黄金", "g"],
-    ["brent", "布伦特原油", "bbl"], ["brent", "布伦特原油", "l"],
-    ["wti", "WTI 原油", "bbl"], ["wti", "WTI 原油", "l"]
+    ["gold", ITEMS.gold.name, "oz"], ["gold", ITEMS.gold.name, "g"],
+    ["brent", ITEMS.brent.name, "bbl"], ["brent", ITEMS.brent.name, "l"],
+    ["wti", ITEMS.wti.name, "bbl"], ["wti", ITEMS.wti.name, "l"]
   ];
-  const unitText = { oz: "每盎司", g: "每克", bbl: "每桶", l: "每升" };
+  const unitText = GEP.en ? { oz: "per ounce", g: "per gram", bbl: "per barrel", l: "per litre" } : { oz: "每盎司", g: "每克", bbl: "每桶", l: "每升" };
   const saved = { goldUnit: state.goldUnit, oilUnit: state.oilUnit };
   document.getElementById("priceTable").innerHTML = rows.map(([item, name, unit]) => {
     const it = ITEMS[item];
@@ -446,13 +459,14 @@ function renderTable() {
   document.querySelectorAll("thead th[data-cur]").forEach(th => th.classList.toggle("sel", th.dataset.cur === state.currency));
   const g = latestInfo("gold").now, b = latestInfo("brent").now;
   document.getElementById("tableHint").textContent =
-    "黄金 " + periodLabel(g.p) + "、原油 " + periodLabel(b.p) + " 的国际价格，按当天汇率折算。灰底是当前选择的货币";
+    T("黄金 " + periodLabel(g.p) + "、原油 " + periodLabel(b.p) + " 的国际价格，按当天汇率折算。灰底是当前选择的货币",
+      "International prices for gold (" + periodLabel(g.p) + ") and oil (" + periodLabel(b.p) + "), converted at that day's exchange rate. The shaded column is the selected currency.");
 }
 
 // ============================================================
 //  历史事件标记（和房价页一样，读同一份 data/longrun/events.json）
 // ============================================================
-const eventWhen = e => periodLabel(e.date) + (e.end === "ongoing" ? "起（持续中）" : e.end ? " – " + periodLabel(e.end) : "");
+const eventWhen = e => periodLabel(e.date) + (e.end === "ongoing" ? T("起（持续中）", " – ongoing") : e.end ? " – " + periodLabel(e.end) : "");
 const visibleEvents = () => state.events ? events : [];
 
 const eventPlugin = {
@@ -521,7 +535,7 @@ const eventPlugin = {
       const popLeft = Math.max(4, Math.min(boxWidth - popWidth - 4, wanted)) - left;
       const pop = g.list.map(e => `<p><b>${e.n}. ${eventWhen(e)} · ${e.title}</b><br>${e.note}</p>`).join("");
       return `<button type="button" class="ev-badge" style="left:${left.toFixed(1)}px;width:${g.w}px;top:${(a.top - 24 - g.row * 23).toFixed(1)}px"` +
-             ` aria-label="历史事件 ${text}">${text}<span class="ev-pop" style="left:${popLeft.toFixed(1)}px;width:${popWidth}px">${pop}</span></button>`;
+             ` aria-label="${T("历史事件", "Historical event")} ${text}">${text}<span class="ev-pop" style="left:${popLeft.toFixed(1)}px;width:${popWidth}px">${pop}</span></button>`;
     }).join("");
   }
 };
@@ -559,7 +573,7 @@ function timeChart(canvasId, sets, opt) {
   const tickLabel = v => {
     if (span <= 2) {
       const y = Math.floor(v + 1e-9), m = Math.round((v - y) * 12);
-      return Math.abs(v * 12 - Math.round(v * 12)) < 1e-6 ? String(y).slice(2) + "年" + (m + 1) + "月" : "";
+      return Math.abs(v * 12 - Math.round(v * 12)) < 1e-6 ? T(String(y).slice(2) + "年" + (m + 1) + "月", GEP.fmt.monthName(m + 1) + " " + String(y).slice(2)) : "";
     }
     return Number.isInteger(v) ? String(v) : "";
   };
@@ -602,7 +616,7 @@ function timeChart(canvasId, sets, opt) {
           usePointStyle: true,
           callbacks: {
             title: () => "",
-            label: item => " " + item.dataset.label + "（" + periodLabel(item.raw.p) + (item.raw.p.length === 7 ? "，月平均" : "") + "）：" + opt.value(item.raw.y)
+            label: item => " " + item.dataset.label + T("（", " (") + periodLabel(item.raw.p) + (item.raw.p.length === 7 ? T("，月平均", ", monthly average") : "") + T("）：", "): ") + opt.value(item.raw.y)
           }
         }
       },
@@ -654,17 +668,18 @@ function renderCharts() {
 
   const useDaily = state.years > 0 && state.years <= 5;
   document.getElementById("rangeHint").textContent = (useDaily
-    ? "最近几年：原油用每日价格；黄金在每日数据开始（2026 年 11 月）之前用月平均价。"
-    : "长期视图：用月平均价，最近几周接上每日价格。") +
-    (state.log ? " 对数坐标：纵轴按倍数排列，同样的坡度代表同样的涨跌幅。" : "") +
-    " 选人民币时，2005 年以前用的是 BIS 月平均汇率。";
+    ? T("最近几年：原油用每日价格；黄金在每日数据开始（2026 年 11 月）之前用月平均价。",
+        "Recent years: oil uses daily prices; gold uses monthly averages until its daily data begins (November 2026).")
+    : T("长期视图：用月平均价，最近几周接上每日价格。", "Long-run view: monthly averages, with daily prices for the last few weeks.")) +
+    (state.log ? T(" 对数坐标：纵轴按倍数排列，同样的坡度代表同样的涨跌幅。", " Log scale: the vertical axis is in multiples, so the same slope means the same percentage change.") : "") +
+    T(" 选人民币时，2005 年以前用的是 BIS 月平均汇率。", " In Chinese yuan, figures before 2005 use BIS monthly average exchange rates.");
 
-  const unitLabel = kind => CUR[cur].name + " / " + unitName(kind);
-  document.getElementById("goldHint").textContent = "单位：" + unitLabel("gold");
-  document.getElementById("oilHint").textContent = "单位：" + unitLabel("oil");
+  const unitLabel = kind => T(CUR[cur].name, CUR[cur].name_en) + " / " + unitName(kind);
+  document.getElementById("goldHint").textContent = T("单位：", "Unit: ") + unitLabel("gold");
+  document.getElementById("oilHint").textContent = T("单位：", "Unit: ") + unitLabel("oil");
 
-  timeChart("goldChart", [toSet("gold", "黄金")], { start, value: v => fmtMoney(v), axis: shortAxis });
-  timeChart("oilChart", [toSet("brent", "布伦特"), toSet("wti", "WTI")], { start, value: v => fmtMoney(v), axis: shortAxis });
+  timeChart("goldChart", [toSet("gold", T("黄金", "Gold"))], { start, value: v => fmtMoney(v), axis: shortAxis });
+  timeChart("oilChart", [toSet("brent", T("布伦特", "Brent")), toSet("wti", "WTI")], { start, value: v => fmtMoney(v), axis: shortAxis });
 
   // 金油比：同一个时间点的金价 ÷ 布伦特油价（都用美元、都按"每盎司 / 每桶"）。月度数据都有，最近几周用每日数据
   const goldPts = itemSeries("gold", start), brentPts = itemSeries("brent", start);
@@ -679,8 +694,8 @@ function renderCharts() {
     }
     return oil ? { x: o.x, p: o.p, y: o.v / oil } : null;
   }).filter(Boolean);
-  timeChart("ratioChart", [{ label: "金油比", color: "--series-3", points: ratio }],
-    { start, value: v => v.toFixed(1) + " 桶", axis: v => v.toFixed(0) });
+  timeChart("ratioChart", [{ label: T("金油比", "Gold/oil ratio"), color: "--series-3", points: ratio }],
+    { start, value: v => v.toFixed(1) + T(" 桶", " barrels"), axis: v => v.toFixed(0) });
 }
 
 function renderAll() {
@@ -705,7 +720,7 @@ function segButtons(id, onPick) {
   try {
     await loadData();
   } catch (e) {
-    document.getElementById("latest").innerHTML = `<span class="error">数据加载失败：${e.message}</span>`;
+    document.getElementById("latest").innerHTML = `<span class="error">${T("数据加载失败：", "Could not load the data: ")}${e.message}</span>`;
     return;
   }
   // 记住上次选的货币（只存在这台设备的浏览器里）
