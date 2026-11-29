@@ -109,13 +109,14 @@
   .title-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-bottom: 4px; }
   .title-row h1 { margin: 0; }
   .region-seg button { font-size: 14px; padding: 6px 14px; }
-  /* 手机：中文按钮只显示"西澳"（不显示 WA），五个州（以后加塔州是六个）一行放得下 */
+  /* 手机：中文按钮只显示"西澳"（不显示 WA），六个州一行放得下 */
   @media (max-width: 520px) { .region-seg .rc { display: none; } .region-seg button { padding: 6px 11px; } }
   /* data-region 可以写几个州（例如 "WA VIC"）：不包括当前州的就隐藏 */
   body[data-region="WA"] [data-region]:not([data-region~="WA"]), body[data-region="NSW"] [data-region]:not([data-region~="NSW"]),
   body[data-region="VIC"] [data-region]:not([data-region~="VIC"]),
   body[data-region="QLD"] [data-region]:not([data-region~="QLD"]),
-  body[data-region="SA"] [data-region]:not([data-region~="SA"]) { display: none !important; }
+  body[data-region="SA"] [data-region]:not([data-region~="SA"]),
+  body[data-region="TAS"] [data-region]:not([data-region~="TAS"]) { display: none !important; }
   .pop-checks { margin: 8px 0; display: grid; gap: 4px; }
 
   /* 候选房源 */
@@ -210,7 +211,7 @@
 </head>
 <body>
 <header class="site-header" id="siteHeader" data-page="househunt"></header>
-<script src="assets/tools.js?v=3"></script>
+<script src="assets/tools.js?v=4"></script>
 <script src="assets/site.js?v=3"></script>
 <main>
   <div class="title-row">
@@ -221,6 +222,7 @@
       <button type="button" data-v="VIC" data-en="VIC">维州<span class="rc"> VIC</span></button>
       <button type="button" data-v="QLD" data-en="QLD">昆州<span class="rc"> QLD</span></button>
       <button type="button" data-v="SA" data-en="SA">南澳<span class="rc"> SA</span></button>
+      <button type="button" data-v="TAS" data-en="TAS">塔州<span class="rc"> TAS</span></button>
     </div>
   </div>
   <p class="sub"><span data-l="zh">① 设好条件，一键去 Domain / realestate.com.au 看房源 → ② 在地图上看洪水区、山火区 → ③ 把看中的地址加进候选清单，自动查 strata、洪水、山火、规划、犯罪率、学校等隐藏信息 → ④ 算贷款和买房成本。
@@ -325,7 +327,7 @@
           <button type="button" data-v="exclude" data-en="Exclude">排除</button>
         </div>
       </div>
-      <div class="row">
+      <div class="row" data-region="WA NSW VIC QLD SA">
         <span class="lbl" data-en="Crime">犯罪率</span>
         <div class="seg" id="crimeRule">
           <button type="button" data-v="any" data-en="Any">不限</button>
@@ -600,9 +602,30 @@
     <p data-region="SA" data-l="zh"><b>印花税</b>按 <a href="https://www.revenuesa.sa.gov.au/stampduty/calculate-stamp-duty" target="_blank" rel="noopener">RevenueSA</a>
       现行税率计算：南澳没有自住优惠；首次置业买新房或买地自建（2024 年 6 月 6 日起）免印花税、不限房价，买二手房没有减免；外国买家另有 7% 附加税。</p>
     <p data-region="SA" data-l="en"><b>Stamp duty</b> uses current <a href="https://www.revenuesa.sa.gov.au/stampduty/calculate-stamp-duty" target="_blank" rel="noopener">RevenueSA</a> rates: SA has no concession for a home you will live in; first home buyers of a new home or vacant land to build on (from 6 June 2024) pay no duty, with no price cap, but there is no concession for an established home; foreign buyers pay an extra 7% surcharge.</p>
+    <p data-region="TAS" data-l="zh"><b>隐藏信息</b>：查地址时，网页直接查询塔州政府 Land Tasmania 的公开地图服务 <a href="https://www.thelist.tas.gov.au/" target="_blank" rel="noopener">theLIST</a>：
+      地址和地块（产权类型：独立产权、strata、body corporate 公共部分、公司产权）、Tasmanian Planning Scheme 的规划分区和覆盖区
+      （洪水易发区、山火易发区、滑坡、海岸侵蚀和海水淹没、本地遗产、可能污染的土地、道路铁路和机场噪音、特定地区规划等；Kingborough 用它的临时规划）、
+      塔州遗产名录（Tasmanian Heritage Register）、SES 全州洪水图（Tasmanian Strategic Flood Map：50 年、百年、两百年一遇）、
+      最近 10 个火季的山火范围、沿海酸性硫酸盐土。数据 © State of Tasmania。</p>
+    <p data-region="TAS" data-l="en"><b>Hidden information</b>: address checks query Land Tasmania's public map service <a href="https://www.thelist.tas.gov.au/" target="_blank" rel="noopener">theLIST</a> directly: addresses and lots (tenure: freehold, strata, body corporate common property, share title), Tasmanian Planning Scheme zones and overlays (flood-prone areas, bushfire-prone areas, landslip, coastal erosion and inundation, local heritage, potentially contaminated land, road, railway and airport noise, specific area plans and more; Kingborough uses its interim planning scheme), the Tasmanian Heritage Register, the SES Tasmanian Strategic Flood Map (1-in-50, 1-in-100 and 1-in-200-year floods), bushfires in the last 10 fire seasons and coastal acid sulfate soils. Data © State of Tasmania.</p>
+    <p data-region="TAS" data-l="zh">这些是政府规划用的参考图层，<b>不能代替产权调查</b>：买之前请律师或 conveyancer 查产权和市政府的
+      section 337 证书（规划、建筑许可、通知等），买 strata 要看 body corporate 的资料（管理费、维修基金、规章），并做建筑和白蚁检查。
+      全州洪水图是按模型算的，市政府可能有更详细的资料。</p>
+    <p data-region="TAS" data-l="en">These are reference layers for government planning and <b>are no substitute for property searches</b>: before you buy, have a lawyer or conveyancer check the title and the council's section 337 certificate (planning, building approvals, notices and more); for strata, read the body corporate's records (contributions, sinking fund, by-laws); and get building and pest inspections. The statewide flood map is modelled, and the council may have more detailed information.</p>
+    <p data-region="TAS" data-l="zh"><b>犯罪率</b>：<a href="https://www.police.tas.gov.au/about-us/corporate-documents/crime-statistics-supplement/" target="_blank" rel="noopener">塔州警察局</a>
+      只公布全州的年度犯罪统计，没有按区（suburb）的公开数据，所以塔州版不能比较区域的犯罪率。</p>
+    <p data-region="TAS" data-l="en"><b>Crime</b>: <a href="https://www.police.tas.gov.au/about-us/corporate-documents/crime-statistics-supplement/" target="_blank" rel="noopener">Tasmania Police</a> only publish yearly statewide crime statistics and no public figures by suburb, so the Tasmanian version can't compare crime between areas.</p>
+    <p data-region="TAS" data-l="zh"><b>学校</b>：公立、天主教和独立学校的位置直接查询 theLIST（教育部资料），距离是直线距离。公立学校按学区（intake area）招生，
+      塔州的学区图没有公开，最近的学校不一定是学区学校，请用教育部的 <a href="https://www.decyp.tas.gov.au/learning/find-your-local-school/" target="_blank" rel="noopener">Find your local school</a> 核对。
+      公立高中（High School）大多是 7–10 年级，11–12 年级在 college。学校成绩可以到 <a href="https://www.myschool.edu.au" target="_blank" rel="noopener">My School</a> 查看，本页不转载。</p>
+    <p data-region="TAS" data-l="en"><b>Schools</b>: government, Catholic and independent school locations are queried directly from theLIST (Department for Education data); distances are straight-line. Government schools enrol by intake area, and Tasmania's intake area map isn't published, so the nearest school is not always your local school; check with the department's <a href="https://www.decyp.tas.gov.au/learning/find-your-local-school/" target="_blank" rel="noopener">Find your local school</a>. Government high schools mostly cover Years 7–10, with Years 11–12 at a college. School results are on <a href="https://www.myschool.edu.au" target="_blank" rel="noopener">My School</a>, which this page does not republish.</p>
+    <p data-region="TAS" data-l="zh"><b>印花税</b>按 <a href="https://www.sro.tas.gov.au/property-transfer-duties" target="_blank" rel="noopener">SRO Tasmania</a>
+      现行税率计算（2013 年 10 月起没变，每 $100 或不足 $100 计）：塔州没有自住优惠；首次置业买二手房的免印花税只适用于 2026 年 6 月 30 日或以前交割的，现在已经结束；
+      首次置业买新房有 $20,000 的 First Home Owner Grant（2026/27 年度开始的交易）；外国买家另有 8% 附加税。</p>
+    <p data-region="TAS" data-l="en"><b>Stamp duty</b> uses current <a href="https://www.sro.tas.gov.au/property-transfer-duties" target="_blank" rel="noopener">SRO Tasmania</a> rates (unchanged since October 2013, charged per $100 or part): Tasmania has no concession for a home you will live in; the first home buyer exemption for established homes only applied to settlements up to 30 June 2026 and has ended; first home buyers of a new home can get the $20,000 First Home Owner Grant (transactions starting in 2026–27); foreign buyers pay an extra 8% surcharge.</p>
     <p data-l="zh"><b>默认利率</b>来自<a href="https://www.rba.gov.au/statistics/tables/" target="_blank" rel="noopener">澳洲储备银行</a>统计表 F6。
-      底图 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 贡献者；航拍图 © Landgate（西澳）、© Spatial Services NSW（新州）、© Vicmap（维州）、© State of Queensland（昆州）；南澳地块图 © Location SA。</p>
-    <p data-l="en"><b>Default interest rate</b> from the <a href="https://www.rba.gov.au/statistics/tables/" target="_blank" rel="noopener">Reserve Bank of Australia</a> statistical table F6. Base map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors; aerial photos © Landgate (WA), © Spatial Services NSW (NSW), © Vicmap (VIC), © State of Queensland (QLD); SA lot map © Location SA.</p>
+      底图 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 贡献者；航拍图 © Landgate（西澳）、© Spatial Services NSW（新州）、© Vicmap（维州）、© State of Queensland（昆州）、© State of Tasmania（塔州，theLIST，CC BY-NC-ND 3.0 AU，非商业使用）；南澳地块图 © Location SA。</p>
+    <p data-l="en"><b>Default interest rate</b> from the <a href="https://www.rba.gov.au/statistics/tables/" target="_blank" rel="noopener">Reserve Bank of Australia</a> statistical table F6. Base map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors; aerial photos © Landgate (WA), © Spatial Services NSW (NSW), © Vicmap (VIC), © State of Queensland (QLD), © State of Tasmania (TAS, theLIST, CC BY-NC-ND 3.0 AU, non-commercial use); SA lot map © Location SA.</p>
   </footer>
 </main>
 <script>GEP.applyLang();</script>
@@ -725,6 +748,24 @@ const LYS = {
   street:   SAGEO + "/BaseMaps/StreetMapCased_wmas/MapServer/tile/{z}/{y}/{x}",  // 南澳政府街道图（有地块边界和门牌号）
 };
 
+// 塔州：Land Tasmania 的 theLIST 公开地图服务（不需要账号）。地址、地块、strata、规划、洪水、学校都在网页上直接查
+const LIST_TAS = "https://services.thelist.tas.gov.au/arcgis/rest/services";
+const LYT = {
+  parcel:   LIST_TAS + "/Public/CadastreAndAdministrative/MapServer/38",  // 地块（TENURE_TY 产权类型：Freehold Title、Vertical / Horizontal Strata、Body Corporate = strata 的公共部分）
+  address:  LIST_TAS + "/Public/CadastreAndAdministrative/MapServer/43",  // 门牌地址（点；PID = 产权编号，和地块对应）
+  locality: LIST_TAS + "/Public/CadastreAndAdministrative/MapServer/7",   // 区（locality）边界
+  cadastre: LIST_TAS + "/Public/CadastreAndAdministrative/MapServer",     // 地图上的地块边界（图层 38）
+  planning: LIST_TAS + "/Public/PlanningOnline/MapServer",                // 13 分区、14 规划覆盖区（code overlay）、15 特定地区规划等；Kingborough 还在用临时规划：4 分区、3 覆盖区
+  heritage: LIST_TAS + "/HT/HT_Public/MapServer",                         // 0 塔州遗产名录（Tasmanian Heritage Register）
+  fires:    LIST_TAS + "/Public/EmergencyManagementPublic/MapServer/14",  // 最近 10 个火季烧过的范围（FIRE_TYPE：Bushfire 山火 / Planned Burn 计划烧除）
+  acid:     LIST_TAS + "/Public/GeologicalAndSoils/MapServer/20",         // 沿海酸性硫酸盐土（ASS_PROBAB：High / Low / Extremely Low）
+  flood:    LIST_TAS + "/Public/SES_FloodMapping/MapServer",              // SES 全州洪水图（栅格，按点查）：2/3 = 50 年一遇的深度（河流 / 地表径流），12/13 = 百年一遇，22/23 = 两百年一遇；10/11 = 百年一遇的危险等级 H1–H6
+  schools:  LIST_TAS + "/Public/Education/MapServer",                     // 5 公立学校、10 天主教学校、11 独立学校（只现查位置，不转存）
+  ortho:    LIST_TAS + "/Basemaps/Orthophoto/MapServer/tile/{z}/{y}/{x}", // 航拍图（CC BY-NC-ND 3.0 AU：只能非商业使用、不能改图）
+};
+const TAS_ADDR_FIELDS = "PID,UNIT_NUMB,ST_NO_FROM,NO1_SUFFIX,ST_NO_TO,NO2_SUFFIX,STREET,ST_TYPE,ST_SUFFIX,LOCALITY,POSTCODE,GEO_TYPE";
+const TAS_STRATA = /^(Vertical Strata|Horizontal Strata|Body Corporate)$/;   // strata 的单位和公共部分
+
 // 每个州的设置。加一个州：在这里加一项，再加它的检查（CHECKS 里 region 是这个州的）和地图图层（OVERLAYS 里）
 // crimeBy：犯罪统计按警区（district）还是按区（suburb）；zones：有没有学区边界（catchments/）；finder：教育部查学区的网站
 const REGIONS = {
@@ -769,6 +810,16 @@ const REGIONS = {
         suburbExample: T("例如 Norwood", "e.g. Norwood"), addrExample: T("地址，例如 12 Fisher St, Norwood 或 4/5A Fisher Street Norwood", "Address, e.g. 12 Fisher St, Norwood or 4/5A Fisher Street Norwood"), schoolExample: T("公立学校名，例如 Glenunga International", "Government school name, e.g. Glenunga International"),
         schoolHint: T("只留下在这所学校学区里的房子（南澳只有一部分热门学校有学区；没有学区的学校按最近的算）", "Only keep homes in this school's zone (only some popular SA schools have zones; for schools without one, the nearest school counts)"),
         mapHint: T("南澳政府没有公开的航拍图和地块数据：「地块图」是南澳政府的街道图，放大后能看到每块地的边界和门牌号。洪水区：深蓝 = 有详细洪水研究的地方，浅蓝 = 一般洪水风险。山火区颜色越深越危险，遗产要放大到街区才会显示。圆圈数字是候选房源：绿 = 符合条件，红 = 不符合。", "The SA Government doesn't publish aerial photos or lot data: the \"Lot map\" is the SA Government's street map, which shows each lot's boundary and street number when you zoom in. Flood areas: dark blue = places with a detailed flood study, light blue = general flood risk. Darker bushfire colours mean higher risk; heritage appears when you zoom in to street level. Numbered circles are your shortlist: green = matches, red = doesn't match.") },
+  TAS: { code: "TAS", label: T("塔州 TAS", "TAS"), title: T("塔州找房助手", "Tasmania home finder"), slug: "tas", avgName: T("塔州平均", "Tasmanian average"), revenue: "SRO Tasmania", crimeBy: "none", zones: false,
+        liveSchools: true, edu: T("塔州教育部", "Tasmanian Department for Education"),
+        finder: { t: "Find your local school", u: "https://www.decyp.tas.gov.au/learning/find-your-local-school/" },
+        crimeLink: { t: T("塔州警察局犯罪统计（只有全州的）", "Tasmania Police crime statistics (statewide only)"), u: "https://www.police.tas.gov.au/about-us/corporate-documents/crime-statistics-supplement/" },
+        center: [-42.88, 147.32], dir: "data/househunt/tas/",
+        files: { suburbs: "suburbs.json" },
+        suburbExample: T("例如 Sandy Bay", "e.g. Sandy Bay"), addrExample: T("地址，例如 1 Queen St, Sandy Bay 或 13/5 Beach Road Sandy Bay", "Address, e.g. 1 Queen St, Sandy Bay or 13/5 Beach Road Sandy Bay"), schoolExample: T("公立学校名，例如 Taroona High", "Government school name, e.g. Taroona High"),
+        schoolHint: T("只留下「最近的公立学校就是它」的房子（按直线距离；塔州的学区图没有公开）", "Only keep homes whose nearest government school is this one (straight-line distance; Tasmania's intake area map isn't published)"),
+        mapHint: T("洪水区：深蓝 = 市政府规划的洪水易发区，浅蓝 = SES 全州洪水图里百年一遇洪水淹到的范围（按模型计算）。规划分区、遗产、滑坡和地块边界要放大到街区才会显示，学校要放大一点才显示。圆圈数字是候选房源：绿 = 符合条件，红 = 不符合。",
+                   "Flood areas: dark blue = council flood-prone areas in the planning scheme, light blue = land reached by a 1-in-100-year flood on the SES statewide flood map (modelled). Zoning, heritage, landslip and lot boundaries appear when you zoom in to street level; schools appear when you zoom in a little. Numbered circles are your shortlist: green = matches, red = doesn't match.") },
 };
 
 // 风水：具体内容在 assets/fengshui.js。那边的 FengShui.ready 还是 false 时，这里显示「以后添加」
@@ -863,7 +914,32 @@ const OVERLAYS_SA = [
   { id: "schools", name: T("学校", "Schools"), custom: "schools", color: "#2a78d6", minZoom: 12 },
   FENGSHUI_LAYER,
 ];
-const overlaysFor = code => ({ WA: OVERLAYS_WA, NSW: OVERLAYS_NSW, VIC: OVERLAYS_VIC, QLD: OVERLAYS_QLD, SA: OVERLAYS_SA })[code];
+// 塔州：都是 theLIST 的地图图片。规划覆盖区（图层 14）按 CODE_NO 选画哪一种：12 洪水易发区、13 山火易发区、15 滑坡、6 本地遗产；
+// Kingborough 的临时规划（图层 3）一起画。SES 洪水图是栅格，用服务自己的颜色
+const OVERLAYS_TAS = [
+  { id: "flood", name: T("洪水区", "Flood areas"), color: "#2f6fd6", parts: [
+      { url: LYT.flood, layers: "12,13", opacity: 0.45 },   // SES 洪水图把河口也画成深蓝，淡一点
+      { url: LYT.planning, style: [{ layer: 14, where: "CODE_NO=12", renderer: simple(fillSym([25, 60, 170, 110], [20, 50, 150, 220], 1)) }] }] },
+  { id: "fire", name: T("山火易发区", "Bushfire prone"), color: "#e000b0", parts: [{ url: LYT.planning, style: [
+      { layer: 14, where: "CODE_NO=13", renderer: simple(fillSym([224, 0, 176, 60], [190, 0, 150, 190], 0.8)) },
+      { layer: 3, where: "O_CODE='120.FRE'", renderer: simple(fillSym([224, 0, 176, 60], [190, 0, 150, 190], 0.8)) }] }] },
+  { id: "zoning", name: T("规划分区", "Zoning"), url: LYT.planning, layers: "13,4", minZoom: 15 },
+  { id: "landslip", name: T("滑坡区", "Landslip"), color: "#a0522d", parts: [{ url: LYT.planning, minZoom: 13, style: [
+      { layer: 14, where: "CODE_NO=15", renderer: { type: "uniqueValue", field1: "OV_NAME", defaultSymbol: fillSym([190, 120, 60, 60], [160, 90, 30, 170], 0.6),
+          uniqueValueInfos: [{ value: "High landslip hazard band", symbol: fillSym([140, 40, 20, 140], [110, 30, 10, 230], 1) },
+                             { value: "Medium-active landslip hazard band", symbol: fillSym([170, 70, 30, 110], [140, 50, 20, 220], 0.8) },
+                             { value: "Medium landslip hazard band", symbol: fillSym([185, 100, 45, 90], [160, 80, 30, 200], 0.8) }] } },
+      { layer: 3, where: "O_CODE='120.LDS'", renderer: simple(fillSym([170, 70, 30, 90], [140, 50, 20, 200], 0.8)) }] }] },
+  { id: "heritage", name: T("遗产", "Heritage"), color: "#8d5a2b", parts: [
+      { url: LYT.heritage, minZoom: 15, style: [{ layer: 0, renderer: simple(fillSym([141, 90, 43, 100], [110, 70, 30, 230], 1)) }] },
+      { url: LYT.planning, minZoom: 15, style: [
+        { layer: 14, where: "CODE_NO=6", renderer: simple(fillSym([141, 90, 43, 50], [110, 70, 30, 190], 1)) },
+        { layer: 3, where: "O_CODE='120.HER'", renderer: simple(fillSym([141, 90, 43, 40], [110, 70, 30, 170], 1)) }] }] },
+  { id: "cadastre", name: T("地块边界", "Lot boundaries"), url: LYT.cadastre, layers: "38", minZoom: 16 },
+  { id: "schools", name: T("学校", "Schools"), custom: "schools", color: "#2a78d6", minZoom: 12 },
+  FENGSHUI_LAYER,
+];
+const overlaysFor = code => ({ WA: OVERLAYS_WA, NSW: OVERLAYS_NSW, VIC: OVERLAYS_VIC, QLD: OVERLAYS_QLD, SA: OVERLAYS_SA, TAS: OVERLAYS_TAS })[code];
 // 新州"洪水规划图"图层里还混有文化景观区等其他类别，只取跟洪水有关的
 const NSW_FLOOD_WHERE = "UPPER(LAY_CLASS) LIKE '%FLOOD%'";
 // 犯罪率跟平均（西澳：珀斯都会区；新州：全州）比，分 5 档（1 = 跟平均一样）。蓝 = 低，灰 = 接近，红 = 高
@@ -949,7 +1025,7 @@ const newRegionState = () => ({
 // 各州共用：贷款设置、界面设置
 const DEFAULT_STATE = {
   region: "WA",
-  regions: { WA: newRegionState(), NSW: newRegionState(), VIC: newRegionState(), QLD: newRegionState(), SA: newRegionState() },
+  regions: { WA: newRegionState(), NSW: newRegionState(), VIC: newRegionState(), QLD: newRegionState(), SA: newRegionState(), TAS: newRegionState() },
   loan: { price: 0, depositPct: 20, rate: null, years: 30, firstHome: false, ppr: true, land: false, other: 3000 },
   ui: { overlays: { flood: true, fire: true }, basemap: "street", onlyMatch: false, sort: "no" }
 };
@@ -1768,6 +1844,187 @@ const CHECKS = [
         detail: T("挖地基、泳池、地下排水等工程要先调查，可能需要额外处理；不影响日常居住。", "Digging for foundations, pools or underground drainage needs investigating first and may need extra treatment; it doesn't affect day-to-day living.") };
     }
   },
+  // ---------- 塔州（TAS）：theLIST。地块有产权类型（strata 很准）；规划覆盖区来自 Tasmanian Planning Scheme（tasPlan）；洪水另查 SES 全州洪水图 ----------
+  {
+    id: "strata", region: "TAS", name: "Strata", main: true,
+    async run(site) {
+      const rows = await arcQuery(LYT.parcel, atPoint(site.pt, { outFields: "VOLUME,FOLIO,PID,TENURE_TY" }));
+      const sp = rows.find(r => TAS_STRATA.test(r.TENURE_TY));
+      if (sp) {
+        const vol = String(sp.VOLUME || "").trim();   // VOLUME 是文字（strata plan 编号）
+        const n = site.units > 1 ? site.units : await arcCount(LYT.parcel, `VOLUME='${sq(vol)}' AND FOLIO>0 AND TENURE_TY IN ('Vertical Strata','Horizontal Strata')`);
+        return { level: "warn", flag: true, text: T(`是 strata（strata plan ${vol}${n ? `，共 ${n} 个单位` : ""}）`, `Strata (strata plan ${vol}${n ? `, ${n} lots` : ""})`),
+          detail: T("塔州 strata 的公共部分属于 body corporate。买之前要看 body corporate 的资料：每年的管理费、维修基金、有没有特别征费、" +
+                    "规章（by-laws：宠物、装修、出租）、保险和建筑问题。小的 scheme 常常没有管理公司，要问清楚谁在管。",
+                    "In Tasmania a strata scheme's common property belongs to the body corporate. Before buying, read the body corporate's records: annual contributions, " +
+                    "the sinking fund, any special levies, by-laws (pets, renovations, renting), insurance and building issues. Small schemes often have no manager, so ask who looks after it.") };
+      }
+      if (rows.some(r => r.TENURE_TY === "Share Title")) return { level: "warn", flag: true, text: T("公司产权（share title / company title）", "Share title (company title)"),
+        detail: T("买的是公司的股份，不是土地产权：很多银行不贷款或要求更高的首付，出租、转售要公司董事会同意。买前一定请律师看。", "You buy shares in a company rather than a title to the land: many banks won't lend or want a bigger deposit, and renting or selling needs the company board's approval. Have a lawyer check it before buying.") };
+      const own = rows.find(r => r.TENURE_TY === "Freehold Title");
+      if (own) return { level: "ok", flag: false, text: T("不是 strata（独立产权）", "Not strata (freehold)"),
+        detail: T(`产权编号 ${own.VOLUME}/${own.FOLIO}（Freehold Title）。产权证明（title search）可以在 theLIST 买。`, `Title ${own.VOLUME}/${own.FOLIO} (Freehold Title). A title search can be bought on theLIST.`) };
+      if (!rows.length) return { level: "info", text: T("这个位置查不到地块", "No lot found at this spot") };
+      return { level: "info", flag: false, text: T("产权类型：", "Tenure: ") + (rows[0].TENURE_TY || "—"),
+        detail: T("不是一般的独立产权或 strata，以产权证明为准。", "Not ordinary freehold or strata; the title is what counts.") };
+    }
+  },
+  {
+    id: "flood", region: "TAS", name: T("洪水", "Flood"), main: true,
+    async run(site) {
+      const [tp, fm] = await Promise.all([tasPlan(site), tasFloodMap(site).catch(() => null)]);
+      const prone = tasCode(tp, 12).length > 0;
+      // 有的市政府用特定地区规划标洪水风险（例如 Launceston 的防洪堤保护区 Flood Levee Protected Areas 和 Flood Risk Precincts）
+      const gf = tp.gen.filter(r => /flood|inundation/i.test(r.OV_NAME || ""));
+      const catCn = c => ({ Low: "低风险", Medium: "中风险", High: "高风险" })[c] || c;
+      const gfNames = [...new Set(gf.map(r => { const c = String(r.OV_CAT || "").trim(); return String(r.OV_NAME).trim() + (c ? T(`（${catCn(c)}）`, ` (${c})`) : ""); }))];
+      const gfHigh = gf.some(r => /high|H5|H6/i.test(`${r.OV_NAME} ${r.OV_CAT}`));
+      const levee = gf.some(r => /levee/i.test(r.OV_NAME || ""));
+      if (!fm && !prone && !gf.length) return { level: "err", text: T("洪水图读取失败，稍后点「重新检查」", "Couldn't read the flood map; try 'Check again' later") };
+      const m = n => n < 0.1 ? T("不到 0.1 米", "under 0.1 m") : T(`约 ${n.toFixed(1)} 米`, `about ${n.toFixed(1)} m`);
+      const whereZh = site.ring ? "地块" : "这个位置", whereEn = site.ring ? "The lot" : "This spot";
+      const freq = fm && fm.d2 > 0 ? "2" : fm && fm.d1 > 0 ? "1" : null;
+      const proneTxt = (prone ? T("在市政府规划的洪水易发区（Flood-prone Hazard Areas Code）：建房、扩建要做洪水评估，地板要高于洪水位。", "It is in a council flood-prone area (Flood-prone Hazard Areas Code): building or extending needs a flood assessment and floors above the flood level. ") : "") +
+        (gf.length ? T(`市政府规划的洪水风险区：${gfNames.join("、")}${levee ? "（防洪堤保护的地方，堤坝失效或洪水超过堤顶时会被淹）" : ""}。`, `Council flood risk area: ${gfNames.join(", ")}${levee ? " (land protected by flood levees floods if a levee fails or is overtopped)" : ""}. `) : "");
+      const sfm = fm ? T("SES 全州洪水图（Tasmanian Strategic Flood Map，按模型计算）：", "SES Tasmanian Strategic Flood Map (modelled): ") +
+        ([fm.d2 > 0 && T(`50 年一遇 ${m(fm.d2)}`, `1-in-50-year ${m(fm.d2)}`), fm.d1 > 0 && T(`百年一遇 ${m(fm.d1)}`, `1-in-100-year ${m(fm.d1)}`), fm.d05 > 0 && T(`两百年一遇 ${m(fm.d05)}`, `1-in-200-year ${m(fm.d05)}`)].filter(Boolean).join(T("、", ", ")) ||
+         T("50 年、百年、两百年一遇的洪水都没有淹到", "not reached by a 1-in-50, 1-in-100 or 1-in-200-year flood")) +
+        (fm.h ? T(`，百年一遇的危险等级 H${fm.h}`, `; 1-in-100-year hazard H${fm.h}`) : "") + (fm.over ? T("（主要是暴雨地表径流）", " (mostly overland flow from heavy rain)") : "") + T("。", ". ") +
+        (fm.h >= 5 ? T("H5、H6 表示水深流急，房屋本身也有危险。", "H5 and H6 mean deep, fast water that is dangerous even for buildings. ") : "") : T("SES 全州洪水图这次没读到。", "The SES statewide flood map couldn't be read this time. ");
+      if (prone || freq || gf.length) return { level: (fm && fm.h >= 5) || gfHigh ? "bad" : "warn", flag: true,
+        text: freq ? T(`${whereZh}会被${freq === "2" ? " 50 年一遇" : "百年一遇"}的洪水淹到（${m(freq === "2" ? fm.d2 : fm.d1)}）`, `${whereEn} would be flooded in a ${freq === "2" ? "1-in-50-year" : "1-in-100-year"} flood (${m(freq === "2" ? fm.d2 : fm.d1)})`)
+                   : prone ? T(`${whereZh}在市政府规划的洪水易发区`, `${whereEn} is in a council flood-prone area`)
+                   : T(`${whereZh}在市政府规划的洪水风险区${levee ? "（防洪堤保护区）" : ""}`, `${whereEn} is in a council flood risk area${levee ? " (protected by levees)" : ""}`),
+        detail: sfm + proneTxt + T("保险可能更贵，买前一定要问保险报价。全州洪水图是策略性的，不能代替市政府的详细评估。", "Insurance may cost more, so get a quote before buying. The statewide map is strategic and no substitute for the council's detailed assessment.") };
+      if (fm.d05 > 0) return { level: "info", flag: false, text: T(`${whereZh}只有两百年一遇的大洪水才会淹到`, `${whereEn} would only be flooded in a 1-in-200-year flood`),
+        detail: sfm + T("一般不影响建房和贷款，保险可能稍贵。", "This usually doesn't affect building or loans, but insurance may cost a little more.") };
+      return { level: "ok", flag: false, text: T("不在洪水区", "Not in a flood area"),
+        detail: T("SES 全州洪水图（50 年、百年、两百年一遇）和市政府规划的洪水易发区都没有。全州洪水图是按模型算的，小溪和排水沟附近仍可能积水。", "Not on the SES statewide flood map (1-in-50, 1-in-100 and 1-in-200-year floods) or in a council flood-prone area. The statewide map is modelled, so land near small creeks and drains can still flood.") };
+    }
+  },
+  {
+    id: "fire", region: "TAS", name: T("山火", "Bushfire"), main: true,
+    async run(site) {
+      const [tp, burnt] = await Promise.all([tasPlan(site), arcQuery(LYT.fires, { ...siteGeom(site), where: "FIRE_TYPE='Bushfire'", outFields: "FIRE_NAME,IGN_SEASON" }).catch(() => [])]);
+      const bpa = tasCode(tp, 13).length + tasKbo(tp, "120.FRE").length > 0;
+      const season = v => { const t = String(Math.round(v || 0)); return t.length === 8 ? `${t.slice(0, 4)}–${t.slice(6)}` : ""; };
+      const hist = [...new Set(burnt.map(r => [r.FIRE_NAME, season(r.IGN_SEASON) && T(`（${season(r.IGN_SEASON)}）`, ` (${season(r.IGN_SEASON)})`)].filter(Boolean).join("")))].slice(0, 3);
+      const histTxt = hist.length ? T(`最近 10 个火季这里烧过山火：${hist.join("、")}。`, `A bushfire burnt here in the last 10 fire seasons: ${hist.join(", ")}. `) : "";
+      const code = T("塔州规划的山火易发区（Bushfire-prone Areas Code）", "Bushfire-prone areas in Tasmania's planning scheme (Bushfire-prone Areas Code)");
+      if (!bpa) return { level: hist.length ? "info" : "ok", flag: false,
+        text: hist.length ? T("最近 10 年烧过山火（不在山火易发区）", "Burnt in a bushfire in the last 10 years (not in a bushfire-prone area)") : T("不在山火易发区", "Not in a bushfire-prone area"),
+        detail: histTxt + code + T("。", ".") };
+      return { level: "warn", flag: true, text: T(site.ring ? "地块（全部或部分）在山火易发区" : "这个位置在山火易发区", site.ring ? "All or part of the lot is bushfire-prone" : "This spot is bushfire-prone"),
+        detail: histTxt + code + T("：建房、扩建、分割地块要做山火评估（BAL 山火攻击等级），可能需要更贵的建材、防火空地和水源，房屋保险也可能更贵。",
+                                   ": building, extending or subdividing needs a bushfire assessment (BAL, bushfire attack level) and may need more expensive materials, defendable space and a water supply; home insurance may also cost more.") };
+    }
+  },
+  {
+    id: "planning", region: "TAS", name: T("规划", "Planning"),
+    async run(site) {
+      const tp = await tasPlan(site);
+      const z = tp.zone[0], kz = tp.kz[0];
+      const zone = z ? tasZoneName(z.ZONE) : kz ? tasZoneName(kz.ZONE) : "";
+      const lps = z ? String(z.LPS || "").replace(/ Local Provisions Schedule$/, "") : "";
+      const scheme = z ? T(`Tasmanian Planning Scheme（${lps}）`, `Tasmanian Planning Scheme (${lps})`) : kz ? T("Kingborough 临时规划（Interim Planning Scheme）", "Kingborough Interim Planning Scheme") : "";
+      const extra = [];
+      const saps = [...new Set(tp.gen.filter(r => /Specific Area Plan/i.test(r.OV_TYPE || "") && r.OV_NAME).map(r => r.OV_NAME))];
+      if (saps.length) extra.push(T(`特定地区规划：${saps.join("、")}（有额外的建筑和用途规定）。`, `Specific area plan: ${saps.join(", ")} (extra building and use rules). `));
+      const elec = tasCode(tp, 4).length + tasKbo(tp, "120.ETI").length > 0;
+      if (elec) extra.push(T("在输电线路或变电站保护范围内，建房有限制。", "It is within an electricity transmission corridor or substation protection area, which restricts building. "));
+      const att = tasCode(tp, 9).length + tasKbo(tp, "120.ATT").length > 0;
+      if (att) extra.push(T("在 attenuation area 里：附近有可能产生噪音、气味的工厂或设施（例如污水处理厂、采石场）。", "It is in an attenuation area: a nearby factory or facility (for example a sewage plant or quarry) may cause noise or smells. "));
+      if (tasCode(tp, 7).length + tasKbo(tp, "120.BPA").length + tasKbo(tp, "120.WCP").length) extra.push(T("有自然保护覆盖区（优先保护植被、水道和海岸保护区），砍树和挖填土要审批。", "It has a natural assets overlay (priority vegetation, or waterway and coastal protection), so clearing trees and earthworks need approval. "));
+      if (tasCode(tp, 8).length + tasKbo(tp, "120.SCN").length) extra.push(T("在风景保护区，建筑的外观和高度有限制。", "It is in a scenic protection area, which limits building appearance and height. "));
+      const fut = tasCode(tp, 3).filter(r => /^Future major/i.test(r.OV_NAME || ""));
+      if (fut.length) return { level: "bad", text: T("在规划的未来主要道路或铁路范围", "In a planned future major road or railway area"),
+        detail: T("这块地有一部分在规划的未来道路或铁路范围内：政府将来可能征用，建房受限制。买前一定要问清楚。", "Part of this lot is in a planned future road or railway area: the government may acquire it in future and building is restricted. Be sure to ask about it before buying. ") +
+                (zone ? T(`分区：${zone}。`, `Zone: ${zone}. `) : "") + extra.join("") };
+      if (!zone) return { level: "info", text: T("没有查到规划分区", "No zoning found"), detail: extra.join("") || undefined };
+      const cn = TAS_ZONE_CN[zone];
+      return { level: elec || att ? "warn" : "info", text: cn ? `${cn}（${zone}）` : zone,
+        detail: T(`${scheme}的分区：${zone}。`, `${scheme} zone: ${zone}. `) + (TAS_ZONE_NOTE[zone] || "") + extra.join("") +
+                T("最小地块面积、限高等规定请看市政府的规划方案（planning scheme）。", "For minimum lot sizes, height limits and other rules, see the council's planning scheme.") };
+    }
+  },
+  {
+    id: "heritage", region: "TAS", name: T("遗产", "Heritage"),
+    async run(site) {
+      const [tp, thr] = await Promise.all([tasPlan(site), arcQuery(`${LYT.heritage}/0`, atPoint(site.pt, { outFields: "THR_ID,THR_NAME,REG_STATUS" }))]);
+      const local = [...new Set([...tasCode(tp, 6).map(r => r.OV_NAME), ...tasKbo(tp, "120.HER").map(() => "Heritage Precinct")].filter(Boolean))];
+      const state_ = thr.map(r => T(`${r.THR_NAME}（塔州遗产名录 ${r.THR_ID}${/Provision/i.test(r.REG_STATUS || "") ? "，临时登记" : ""}）`, `${r.THR_NAME} (Tasmanian Heritage Register ${r.THR_ID}${/Provision/i.test(r.REG_STATUS || "") ? ", provisionally registered" : ""})`));
+      if (!state_.length && !local.length) return { level: "ok", text: T("不在遗产名录或遗产区", "Not on a heritage list or in a heritage precinct") };
+      const serious = state_.length || local.some(n => /place|precinct/i.test(n) && !/archaeolog/i.test(n));
+      return { level: serious ? "warn" : "info", text: T("遗产：", "Heritage: ") + [...state_, ...local.map(n => tasCn(TAS_HERITAGE_CN, n))].join(T("、", ", ")),
+        detail: serious ? T("拆除、改建、改外观通常要另外审批，翻新可能受限制；遗产区里的普通房子推倒重建也会受限制。", "Demolition, alterations and changes to the outside usually need separate approval and renovation may be restricted; knocking down and rebuilding ordinary houses in heritage precincts is restricted too.")
+                        : T("考古潜力区或重要树木：挖地基、砍树前要先看规划要求。", "Archaeological potential or significant trees: check the planning rules before digging foundations or removing trees.") };
+    }
+  },
+  {
+    id: "landslide", region: "TAS", name: T("滑坡", "Landslip"),
+    async run(site) {
+      const tp = await tasPlan(site);
+      const rank = { "High landslip hazard band": 4, "Medium-active landslip hazard band": 3, "Medium landslip hazard band": 2, "Low landslip hazard band": 1 };
+      const rows = tasCode(tp, 15).sort((a, b) => (rank[b.OV_NAME] || 0) - (rank[a.OV_NAME] || 0));
+      const kb = tasKbo(tp, "120.LDS").length > 0;
+      if (!rows.length && !kb) return { level: "ok", text: T("不在滑坡危险区", "Not in a landslip hazard band") };
+      const w = rows.length ? (rank[rows[0].OV_NAME] || 1) : 2;
+      const name = rows.length ? (GEP.en ? rows[0].OV_NAME.toLowerCase() : { 4: "高", 3: "中（活跃）", 2: "中", 1: "低" }[w] + "滑坡危险区") : T("Kingborough 滑坡危险区", "Kingborough landslide hazard area");
+      return { level: w >= 3 ? "bad" : w === 2 ? "warn" : "info", text: T("在" + (/^[A-Za-z]/.test(name) ? " " : "") + name, "In the " + name),
+        detail: T("塔州矿产资源局（MRT）的滑坡危险图，写进了规划（Landslip Hazard Code）。在危险区建房、挖方、改排水要做岩土（geotechnical）评估；高危险区和活跃滑坡区建房受严格限制，保险也可能受影响。",
+                  "Mineral Resources Tasmania's landslide hazard mapping, written into the planning scheme (Landslip Hazard Code). Building, excavating or changing drainage in a hazard band needs a geotechnical assessment; building in high and medium-active bands is strictly limited, and insurance may be affected.") };
+    }
+  },
+  {
+    id: "coastal", region: "TAS", name: T("海岸", "Coastal"),
+    async run(site) {
+      const tp = await tasPlan(site);
+      const names = [...new Set([...tasCode(tp, 10), ...tasCode(tp, 11)].map(r => r.OV_NAME).filter(Boolean)
+        .concat(tasKbo(tp, "120.CEH").length ? ["Coastal erosion hazard area"] : [], tasKbo(tp, "120.SLR").length ? ["Coastal inundation hazard area"] : []))];
+      if (!names.length) return { level: "ok", text: T("不在海岸侵蚀区或海水淹没区", "Not in a coastal erosion or inundation area") };
+      const w = Math.max(...names.map(n => /^High/i.test(n) ? 3 : /^Medium/i.test(n) ? 2 : 1));
+      return { level: w === 3 ? "bad" : w === 2 ? "warn" : "info", text: T("在", "In: ") + names.map(n => tasCn(TAS_COAST_CN, n)).join(T("、", ", ")),
+        detail: T("塔州规划的海岸侵蚀和海水淹没危险区（按海平面上升预测画的）：高危险区以后可能被海水冲蚀或淹没，建房受严格限制；中、低危险区建房要满足地板高度等要求。保险可能更贵。",
+                  "Coastal erosion and inundation hazard bands in Tasmania's planning scheme (mapped with projected sea-level rise): high bands may be eroded or flooded by the sea in future and building is strictly limited; medium and low bands need minimum floor levels and other measures. Insurance may cost more.") };
+    }
+  },
+  {
+    id: "contam", region: "TAS", name: T("污染", "Contamination"),
+    async run(site) {
+      const tp = await tasPlan(site);
+      if (tasCode(tp, 14).length) return { level: "warn", text: T("在可能污染的土地范围（Potentially contaminated land）", "In a potentially contaminated land area"),
+        detail: T("市政府在规划里标出的可能污染的土地（例如以前的加油站、工厂、垃圾场）：开发前要做环境评估。", "Land the council has marked in the planning scheme as potentially contaminated (for example a former service station, factory or tip): an environmental site assessment is needed before development.") };
+      return { level: "ok", text: T("规划里没有标为可能污染", "Not marked as potentially contaminated in the planning scheme"),
+        detail: T("只有部分市政府在规划里标了可能污染的土地；以前的用途可以问卖家或查市政府的资料。", "Only some councils mark potentially contaminated land in the planning scheme; ask the seller or the council about past uses.") };
+    }
+  },
+  {
+    id: "noise", region: "TAS", name: T("交通噪音", "Transport noise"),
+    async run(site) {
+      const tp = await tasPlan(site);
+      if (tasCode(tp, 3).some(r => /attenuation/i.test(r.OV_NAME || ""))) return { level: "warn", text: T("靠近主要道路或铁路（噪音缓冲区）", "Near a major road or railway (noise buffer)"),
+        detail: T("规划里的道路、铁路噪音缓冲区（Road or railway attenuation area）：新建住宅可能要求隔音。", "A road or railway noise buffer in the planning scheme (road or railway attenuation area): new homes may need noise insulation.") };
+      return { level: "ok", text: T("不在主要道路或铁路的噪音缓冲区", "Not in a major road or railway noise buffer") };
+    }
+  },
+  {
+    id: "airport", region: "TAS", name: T("机场噪音", "Aircraft noise"),
+    async run(site) {
+      const tp = await tasPlan(site);
+      if (tasCode(tp, 16).some(r => /noise/i.test(r.OV_NAME || ""))) return { level: "warn", text: T("在机场噪音区（Airport noise exposure area）", "In an airport noise exposure area"),
+        detail: T("规划里的机场噪音区（按飞机噪音预测 ANEF 画的）：新建住宅可能要求隔音，早晚可能会被飞机吵到。", "The planning scheme's airport noise area (based on ANEF aircraft noise forecasts): new homes may need noise insulation, and planes may be noisy early and late in the day.") };
+      return { level: "ok", text: T("不在机场噪音区", "Not in an aircraft noise area") };
+    }
+  },
+  {
+    id: "acid", region: "TAS", name: T("酸性土", "Acid soils"),
+    async run(site) {
+      const [tp, rows] = await Promise.all([tasPlan(site), arcQuery(LYT.acid, atPoint(site.pt, { outFields: "ASS_PROBAB" }))]);
+      if (rows.some(r => r.ASS_PROBAB === "High") || tasKbo(tp, "120.ASS").length) return { level: "info", text: T("可能有酸性硫酸盐土（沿海低地）", "Acid sulfate soils likely (low-lying coastal land)"),
+        detail: T("塔州沿海酸性硫酸盐土图（可能性高）。主要影响挖地基、泳池、地下排水等工程，可能需要额外处理；不影响日常居住。", "Tasmania's coastal acid sulfate soils map (high probability). It mainly affects digging for foundations, pools and underground drainage, which may need extra treatment; it doesn't affect day-to-day living.") };
+      return { level: "ok", text: rows.length ? T("酸性硫酸盐土可能性低", "Low probability of acid sulfate soils") : T("没有酸性硫酸盐土记录", "No acid sulfate soils recorded") };
+    }
+  },
   // ---------- 犯罪率和学校：不用去政府服务器查，直接用 data/househunt/ 里的数据现算（live），所以总是最新的 ----------
   { id: "crime", name: T("犯罪率", "Crime"), main: true, live: c => crimeCheck(c) },
   { id: "school", name: T("学校", "Schools"), main: true, live: c => schoolCheck(c) },
@@ -2014,6 +2271,160 @@ async function findAddressSA(p) {
   });
 }
 
+// ---------- 塔州（theLIST） ----------
+// 规划分区和覆盖区：每个地址只查一次，几项检查共用。28 个市政府用全州统一的 Tasmanian Planning Scheme；Kingborough 还在用临时规划（Interim Planning Scheme）
+function tasPlan(site) {
+  if (!site._tp) Object.defineProperty(site, "_tp", { value: (async () => {
+    const g = siteGeom(site), P = LYT.planning;
+    const [zone, code, gen] = await Promise.all([
+      arcQuery(`${P}/13`, atPoint(site.pt, { outFields: "ZONE,LPS" })),
+      arcQuery(`${P}/14`, { ...g, outFields: "CODE_NO,CODE,OV_NAME" }),
+      arcQuery(`${P}/15`, { ...g, outFields: "OV_TYPE,OV_NAME,OV_CAT" })]);
+    let kz = [], ko = [];
+    if (!zone.length) [kz, ko] = await Promise.all([arcQuery(`${P}/4`, atPoint(site.pt, { outFields: "ZONE" })), arcQuery(`${P}/3`, { ...g, outFields: "O_CODE,O_NAME" })]);
+    return { zone, code, gen, kz, ko };
+  })() });
+  return site._tp;
+}
+const tasCode = (tp, no) => tp.code.filter(r => +r.CODE_NO === no);   // 规划覆盖区（code overlay）：按编号
+const tasKbo = (tp, code) => tp.ko.filter(r => r.O_CODE === code);    // Kingborough 临时规划的覆盖区
+// SES 全州洪水图（Tasmanian Strategic Flood Map）是栅格图，只能按点查。地块取几个点（中间，再往四边各取一个），取最深的
+async function tasFloodMap(site) {
+  const pts = [site.pt];
+  if (site.ring) {
+    const xs = site.ring.map(p => p[0]), ys = site.ring.map(p => p[1]);
+    const far = [xs.indexOf(Math.min(...xs)), xs.indexOf(Math.max(...xs)), ys.indexOf(Math.min(...ys)), ys.indexOf(Math.max(...ys))].map(i => site.ring[i]);
+    for (const v of far) {
+      const q = [site.pt[0] + (v[0] - site.pt[0]) * 0.6, site.pt[1] + (v[1] - site.pt[1]) * 0.6];
+      if (pointInRing(q, site.ring)) pts.push(q);
+    }
+  }
+  const one = async ([x, y]) => {
+    const u = new URL(`${LYT.flood}/identify`);
+    const q = { f: "json", geometry: `${x},${y}`, geometryType: "esriGeometryPoint", sr: 4326, layers: "all:2,3,12,13,22,23,10,11", tolerance: 0,
+                mapExtent: [x - 0.005, y - 0.005, x + 0.005, y + 0.005].join(","), imageDisplay: "400,400,96", returnGeometry: false };
+    for (const [k, v] of Object.entries(q)) u.searchParams.set(k, v);
+    const res = await fetch(u);
+    if (!res.ok) throw new Error(T("洪水图服务没有响应（", "The flood map service did not respond (") + res.status + T("）", ")"));
+    const j = await res.json();
+    if (j.error) throw new Error(j.error.message || T("查询出错", "Query failed"));
+    const val = id => { const r = (j.results || []).find(r => r.layerId === id); const v = r ? parseFloat(r.attributes["Pixel Value"]) : NaN; return isFinite(v) ? v : 0; };
+    return { d2: Math.max(val(2), val(3)), d1: Math.max(val(12), val(13)), d05: Math.max(val(22), val(23)), h: Math.max(val(10), val(11)), over: val(13) > val(12) };
+  };
+  const all = await Promise.all(pts.map(one));
+  const top = k => Math.max(...all.map(a => a[k]));
+  return { d2: top("d2"), d1: top("d1"), d05: top("d05"), h: Math.round(top("h")), over: all.some(a => a.over && a.d1 > 0) };
+}
+// 塔州地址库的一条 → 换成跟西澳一样的字段（地址库里街道类型是全称，例如 ROAD）
+function tasRow(a, geom) {
+  const n1 = a.ST_NO_FROM ? `${a.ST_NO_FROM}${a.NO1_SUFFIX || ""}` : null, n2 = a.ST_NO_TO ? `${a.ST_NO_TO}${a.NO2_SUFFIX || ""}` : null;
+  const type = String(a.ST_TYPE || "").toUpperCase();
+  return { land_id: "tas:" + a.PID, road_number_1: n1, road_number_2: n2, lot_number: null, road_name: String(a.STREET || "").toUpperCase(),
+           road_type: STREET_TYPES[type] || type || null, road_suffix: a.ST_SUFFIX || null, locality: String(a.LOCALITY || "").toUpperCase(),
+           postcode: a.POSTCODE ? String(a.POSTCODE).padStart(4, "0") : null, unit: a.UNIT_NUMB ? String(a.UNIT_NUMB) : null, _geom: geom };
+}
+// 一个门牌对应的土地：按产权编号（PID）找地块。是 strata 的单位就用整个 strata 的土地（body corporate 公共部分），并数一共有几个单位
+async function tasLand(pid, pt) {
+  const F = { outFields: "VOLUME,FOLIO,PID,TENURE_TY", returnGeometry: true, outSR: 4326 };
+  let parcels = pid ? await arcQuery(LYT.parcel, { where: `PID=${+pid}`, ...F }) : [];
+  if (!parcels.length && pt) {
+    // 没有自己地块的门牌（例如一块地上分成几户的老房子）：用地址点所在的地块
+    const here = await arcQuery(LYT.parcel, atPoint(pt, F));
+    parcels = here.filter(r => !TAS_STRATA.test(r.TENURE_TY) || r.TENURE_TY === "Body Corporate");
+    if (!parcels.length) parcels = here;
+  }
+  parcels = parcels.filter(r => r._geom && r._geom.rings);
+  if (!parcels.length) return null;
+  const sp = parcels.find(r => TAS_STRATA.test(r.TENURE_TY));
+  if (sp) {
+    const vol = String(sp.VOLUME || "").trim();   // VOLUME 是文字（strata plan 编号）
+    const [base, lots] = await Promise.all([
+      arcQuery(LYT.parcel, { where: `VOLUME='${sq(vol)}' AND TENURE_TY='Body Corporate'`, outFields: "VOLUME", returnGeometry: true, outSR: 4326 }),
+      arcCount(LYT.parcel, `VOLUME='${sq(vol)}' AND FOLIO>0 AND TENURE_TY IN ('Vertical Strata','Horizontal Strata')`)]);
+    const rings = base.filter(r => r._geom && r._geom.rings).flatMap(r => r._geom.rings);
+    return { key: "sp" + vol, geom: { rings: rings.length ? rings : parcels.flatMap(r => r._geom.rings) }, lots };
+  }
+  return { key: String(parcels[0].PID || `${parcels[0].VOLUME}/${parcels[0].FOLIO}`), geom: { rings: parcels.flatMap(r => r._geom.rings) }, lots: 0 };
+}
+// 塔州找地址：先在地址库里按街道查，挑出最接近的几个，再找它们的地块
+async function findAddressTAS(p) {
+  const q = where => arcQuery(LYT.address, { where, outFields: TAS_ADDR_FIELDS, returnGeometry: true, outSR: 4326, resultRecordCount: 2000 });
+  const base = `LOCALITY='${sq(p.suburb)}'`;
+  let addrs = await q(`${base} AND STREET='${sq(p.street)}'`);
+  if (!addrs.length) addrs = await q(`${base} AND STREET LIKE '${sq(p.street.slice(0, Math.max(3, p.street.length - 2)))}%'`);
+  const n = p.num ? parseInt(p.num, 10) : null;
+  // 同一个门牌的单位合成一条（除非指定了单位号）
+  const groups = new Map();
+  for (const a of addrs) {
+    if (!a.ST_NO_FROM || !a._geom) continue;
+    const r = tasRow(a, null);
+    if (p.unit && r.unit && r.unit !== p.unit) continue;
+    const key = [r.road_number_1, r.road_number_2, r.road_name, r.road_type, p.unit ? r.unit : ""].join("|");
+    const g = groups.get(key);
+    if (!g) groups.set(key, { row: p.unit ? r : { ...r, unit: null }, pt: [a._geom.x, a._geom.y], pid: a.PID });
+    else if (!r.unit && !/Parent/i.test(a.GEO_TYPE || "")) { g.pid = a.PID; g.pt = [a._geom.x, a._geom.y]; }   // 整栋楼 / 整块地那一条优先
+  }
+  const score = g => (p.num && String(g.row.road_number_1) === p.num ? 0 : 1) * 1e6 + (n == null ? 0 : Math.abs((parseInt(g.row.road_number_1, 10) || 9999) - n));
+  const top = [...groups.values()].sort((a, b) => score(a) - score(b)).slice(0, 8);
+  const out = await Promise.all(top.map(async g => {
+    const land = await tasLand(g.pid, g.pt);
+    if (!land) return null;
+    return { ...g.row, land_id: "tas:" + land.key, _geom: land.geom, strataLots: land.lots > 1 ? land.lots : null };
+  }));
+  // 同一块地、显示出来一样的只留一条
+  const shown = r => r.land_id + "|" + formatAddress(r, p.unit);
+  return out.filter((r, i, a) => r && a.findIndex(x => x && shown(x) === shown(r)) === i);
+}
+// 塔州学校：网页直接查 theLIST（公立学校、天主教学校、独立学校的位置），不转存。College 是 11–12 年级，不算"最近的中学"
+const TAS_SCHOOL_KIND = { "Primary School": ["P", "Kindergarten to Year 6"], "High School": ["S", "Year 7 to Year 10"], "District School": ["K12", null], "College": ["C", "Year 11 to Year 12"] };
+async function loadSchoolsTAS() {
+  const q = (l, f) => arcQuery(`${LYT.schools}/${l}`, { where: "1=1", outFields: f, returnGeometry: true, outSR: 4326, resultRecordCount: 2000 });
+  const [gov, cath, ind] = await Promise.all([q(5, "SITE_NAME,SUBURB,TYPE"), q(10, "SITE_NAME,SUBURB"), q(11, "SITE_NAME,SUBURB")]);
+  const ok = r => r._geom && r._geom.x != null && r.SITE_NAME && !/Sports Ground/i.test(r.SITE_NAME);
+  // 公立学校的名字是全大写（"SANDY BAY INFANT SCHOOL"）：换成一般写法，缩写（JRLF 等）保持大写
+  const nice = n => { const t = String(n).trim().replace(/\s+/g, " "); return t !== t.toUpperCase() ? t
+    : titleCase(t).replace(/'S\b/g, "'s").replace(/\b(Jrlf|Utas|Imas|Ttc)\b/g, w => w.toUpperCase()).replace(/\bInc\b\.?/g, "incl."); };
+  const schools = gov.filter(ok).map(r => {
+    // 大学楼里的教学点（Taroona High 在 UTAS IMAS 大楼的项目）不算一般的学区学校
+    const [k, y0] = /UTAS IMAS/i.test(r.SITE_NAME) ? ["X", null] : TAS_SCHOOL_KIND[r.TYPE] || ["X", null];
+    const y = k === "P" && /Infant/i.test(r.SITE_NAME) ? "Kindergarten to Year 2" : y0;   // infant school 只到 2 年级
+    return { c: "g:" + String(r.SITE_NAME).trim(), n: nice(r.SITE_NAME), t: r.SUBURB, g: 1, k, ...(y ? { y } : {}), lon: r._geom.x, lat: r._geom.y };
+  });
+  for (const r of [...cath, ...ind].filter(ok)) schools.push({ c: "n:" + String(r.SITE_NAME).trim(), n: nice(r.SITE_NAME), t: r.SUBURB, g: 0, k: "", lon: r._geom.x, lat: r._geom.y });
+  if (!schools.length) throw new Error(T("没有学校数据", "No school data"));
+  return { schools };
+}
+// 规划分区的中文名（英文网页直接显示原来的英文名）
+const TAS_ZONE_CN = GEP.en ? {} : {
+  "General Residential": "一般住宅区", "Inner Residential": "内城住宅区", "Low Density Residential": "低密度住宅区", "Rural Living": "乡村生活区",
+  "Environmental Living": "环境生活区", "Village": "村镇区", "Urban Mixed Use": "城市混合用途区", "Local Business": "本地商业区", "General Business": "一般商业区",
+  "Central Business": "中心商业区", "Commercial": "商业区", "Light Industrial": "轻工业区", "General Industrial": "一般工业区", "Rural": "乡村区",
+  "Rural Resource": "乡村资源区", "Agriculture": "农业区", "Landscape Conservation": "景观保护区", "Environmental Management": "环境管理区",
+  "Major Tourism": "大型旅游区", "Port and Marine": "港口和海事区", "Utilities": "公用设施区", "Community Purpose": "社区用途区",
+  "Recreation": "休闲区", "Open Space": "公共绿地", "Future Urban": "未来城市区", "Particular Purpose": "特殊用途区"
+};
+const TAS_ZONE_NOTE = GEP.en ? {
+  "General Residential": "General Residential: the main suburban zone; besides houses, townhouses and units are allowed, so new development may happen nearby. ",
+  "Inner Residential": "Inner Residential: higher-density housing near town and city centres; apartments and townhouses are allowed. ",
+  "Low Density Residential": "Low Density Residential: larger lots, mainly detached houses; subdivision is limited. ",
+  "Rural Living": "Rural Living: large residential lots in a rural setting; check the water supply, wastewater (septic system) and bushfire risk. ",
+  "Village": "Village: small settlements with a mix of homes and local services. "
+} : {
+  "General Residential": "一般住宅区：最常见的郊区住宅区，除了独立屋也可以建联排和单元，附近可能有新开发。",
+  "Inner Residential": "内城住宅区：靠近市镇中心的较高密度住宅区，可以建公寓和联排。",
+  "Low Density Residential": "低密度住宅区：地块较大，以独立屋为主，分割地块有限制。",
+  "Rural Living": "乡村生活区：乡村环境里的大地块住宅，要注意供水、污水（化粪池）和山火风险。",
+  "Village": "村镇区：小镇聚居区，住宅和本地商店混合。"
+};
+const tasZoneName = z => String(z || "").replace(/^\d+(\.\d+)?\s+/, "").trim();   // Kingborough 临时规划的分区写成 "10.0 General Residential"
+const TAS_HERITAGE_CN = GEP.en ? {} : { "Local heritage place": "本地遗产名录", "Local heritage precinct": "本地遗产区", "Local historic landscape precinct": "历史景观区",
+  "Place or precinct of archaeological potential": "考古潜力区", "Significant trees": "重要树木", "Heritage Precinct": "遗产区（Kingborough）" };
+const TAS_COAST_CN = GEP.en ? {} : { "High coastal erosion hazard band": "海岸侵蚀高危险区", "Medium coastal erosion hazard band": "海岸侵蚀中危险区",
+  "Low coastal erosion hazard band": "海岸侵蚀低危险区", "Coastal erosion investigation area": "海岸侵蚀待调查区", "High coastal inundation hazard band": "海水淹没高危险区",
+  "Medium coastal inundation hazard band": "海水淹没中危险区", "Low coastal inundation hazard band": "海水淹没低危险区", "Coastal inundation investigation area": "海水淹没待调查区",
+  "Coastal erosion hazard area": "海岸侵蚀危险区（Kingborough）", "Coastal inundation hazard area": "海水淹没危险区（Kingborough）" };
+const tasCn = (table, name) => table[name] || (GEP.en ? name.charAt(0).toLowerCase() + name.slice(1) : name);
+
 // ---------- 犯罪率 ----------
 const crimeClass = idx => CRIME_CLASSES.find(c => idx <= c.max);
 const crimeName = cls => GEP.en ? cls.rel + " the " + R().avgName : cls.rel + R().avgName;
@@ -2026,7 +2437,17 @@ const CRIME_EN = { "全部罪案": "All offences", "全部罪案（人身和财�
   "车内财物被偷": "Theft from cars", "财物损坏": "Property damage", "人身攻击（非家庭）": "Assault (non-family)", "人身攻击": "Assault",
   "家庭暴力": "Family violence", "违反家暴保护令": "Breaches of DV orders", "抢劫": "Robbery", "毒品": "Drug offences" };
 const CRIME_KEYS = ["total", "burglary_dwelling", "stealing_mv", "stealing_from_mv", "property_damage", "assault", "family_violence", "robbery", "drugs"];
-const crimeCheck = c => REGIONS[c.region || state.region].crimeBy === "suburb" ? crimeCheckSuburb(c) : crimeCheckWA(c.pt, c.suburb);
+const crimeCheck = c => {
+  const by = REGIONS[c.region || state.region].crimeBy;
+  return by === "none" ? crimeCheckNone(c) : by === "suburb" ? crimeCheckSuburb(c) : crimeCheckWA(c.pt, c.suburb);
+};
+// 塔州：警察局只公布全州的年度统计，没有按区的数字
+function crimeCheckNone(c) {
+  return { level: "info", text: T("塔州警察局没有公布按区的犯罪数据", "Tasmania Police don't publish crime figures by suburb"),
+    detail: T("塔州警察局只公布全州的年度犯罪统计，没有按区（suburb）的数字，所以本页不能比较区域。可以问当地人、看社区 Facebook 群，或者白天和晚上各去看一次。",
+              "Tasmania Police only publish yearly statewide crime statistics, with no figures by suburb, so this page can't compare areas. Ask locals, check community Facebook groups, or visit the street in the day and at night."),
+    links: [REGIONS[c.region || state.region].crimeLink] };
+}
 
 // 西澳：按警区。这个位置属于哪个警区：先看落在哪个警区边界里，查不到再按区名查
 function districtAt(pt, suburb) {
@@ -2144,9 +2565,9 @@ const targetSchools = () => state.criteria.targets.map(t => SCHOOLS.schools.find
 function schoolCheckWA(pt) {
   if (!SCHOOLS) return { level: "err", text: T("学校名单没有加载到", "The school list didn't load") };
   const p = nearestSchools(pt, isPubP, 2), s = nearestSchools(pt, isPubS, 2);
-  if (!p.length || !s.length || p[0].d > 60) return { level: "info", text: T("附近没有学校数据（只覆盖珀斯和皮尔地区）", "No school data nearby (only Perth and Peel are covered)") };
+  if (!p.length || !s.length || p[0].d > 60) return { level: "info", text: state.region === "WA" ? T("附近没有学校数据（只覆盖珀斯和皮尔地区）", "No school data nearby (only Perth and Peel are covered)") : T("附近没有学校数据", "No school data nearby") };
   const priv = nearestSchools(pt, isPrivate, 6).filter(x => x.d <= 2);
-  const item = x => T(`${x.s.n}（${yearsText(x.s)}，${kmText(x.d)}）`, `${x.s.n} (${yearsText(x.s)}, ${kmText(x.d)})`);
+  const item = x => T(`${x.s.n}（${[yearsText(x.s), kmText(x.d)].filter(Boolean).join("，")}）`, `${x.s.n} (${[yearsText(x.s), kmText(x.d)].filter(Boolean).join(", ")})`);
   // 目标学校：按小学、中学分开看；这一级有目标时，最近的那所必须是目标之一
   const targets = targetSchools();
   const tp = targets.filter(isPubP), ts = targets.filter(isPubS);
@@ -2165,8 +2586,12 @@ function schoolCheckWA(pt) {
       (priv.length ? `2 公里内的私立学校：${priv.map(item).join(T("、", ", "))}` : "2 公里内没有私立学校"),
       `Government primary: ${p.map(item).join(", ")}\nGovernment secondary: ${s.map(item).join(", ")}\n` +
       (priv.length ? `Non-government schools within 2 km: ${priv.map(item).join(", ")}` : "No non-government schools within 2 km")),
-    more: T("距离是直线距离。公立学校按学区（local intake area）招生，最近的学校不一定就是学区学校，买之前请在学校资料页核对。", "Distances are straight-line. Government schools enrol by local intake area and the nearest school isn't always your local school, so check the school's profile page before buying."),
-    links: [{ t: shortSchool(p[0].s.n) + T(" 资料和学区", " profile and intake area"), u: schoolUrl(p[0].s) }, { t: shortSchool(s[0].s.n) + T(" 资料和学区", " profile and intake area"), u: schoolUrl(s[0].s) }]
+    more: state.region === "TAS"
+      ? T("距离是直线距离。塔州公立学校按学区（intake area）招生，学区图没有公开，最近的学校不一定是学区学校，买之前请用教育部的 Find your local school 核对。公立高中（High School）大多是 7–10 年级，11–12 年级在 college。",
+          "Distances are straight-line. Tasmanian government schools enrol by intake area, and the intake area map isn't published, so the nearest school isn't always your local school; check with the department's Find your local school before buying. Government high schools mostly cover Years 7–10, with Years 11–12 at a college.")
+      : T("距离是直线距离。公立学校按学区（local intake area）招生，最近的学校不一定就是学区学校，买之前请在学校资料页核对。", "Distances are straight-line. Government schools enrol by local intake area and the nearest school isn't always your local school, so check the school's profile page before buying."),
+    links: state.region === "TAS" ? [{ t: R().finder.t + T("（教育部查学区）", " (check intake areas)"), u: R().finder.u }]
+      : [{ t: shortSchool(p[0].s.n) + T(" 资料和学区", " profile and intake area"), u: schoolUrl(p[0].s) }, { t: shortSchool(s[0].s.n) + T(" 资料和学区", " profile and intake area"), u: schoolUrl(s[0].s) }]
   };
 }
 
@@ -2391,6 +2816,16 @@ function renderCompare() {
     const near = info && nearestSchools([(info.bbox[0] + info.bbox[2]) / 2, (info.bbox[1] + info.bbox[3]) / 2], test, 1)[0];
     return T("区内没有" + (near ? `（附近：${link(near.s)}，离区中心约 ${kmText(near.d)}）` : ""), "None in the suburb" + (near ? ` (nearby: ${link(near.s)}, about ${kmText(near.d)} from the centre)` : ""));
   };
+  if (R().crimeBy === "none") {   // 塔州：警察局没有公布按区的犯罪数据，只比较学校
+    box.innerHTML = `<hr class="divider"><h3>${T("所选区域对比", "Your suburbs compared")}</h3>
+      <div class="tablewrap"><table class="cmp">
+        <thead><tr><th>${T("区域", "Suburb")}</th><th>${T("区内公立小学", "Government primary in suburb")}</th><th>${T("区内公立中学", "Government secondary in suburb")}</th></tr></thead>
+        <tbody>${subs.map(s => `<tr><td><b>${esc(s.n)}</b></td><td>${schoolCell(s, isPubP)}</td><td>${schoolCell(s, isPubS)}</td></tr>`).join("")}</tbody>
+      </table></div>
+      <p class="hint" style="margin-top: 8px">${T(`塔州警察局没有公布按区的犯罪数据，所以这里只比较学校。学校点开是教育部的 ${R().finder.t}，可以查学区。`,
+        `Tasmania Police don't publish crime figures by suburb, so only schools are compared here. School links open the department's ${R().finder.t}, where you can check intake areas.`)}</p>`;
+    return;
+  }
   // 每个区的犯罪数字：西澳是所在警区的，新州是这个区自己的
   const crimeRow = s => {
     if (!CRIME) return null;
@@ -2610,6 +3045,8 @@ function initMap() {
   baseLayers.aerialSA = L.tileLayer(LYS.street, { maxZoom: 20, attribution: T("地块图", "Lot map") + " &copy; Location SA" });
   baseLayers.aerialVIC = L.tileLayer("https://base.maps.vic.gov.au/wmts/AERIAL_WM_256/EPSG:3857:256/{z}/{x}/{y}.png",
     { maxZoom: 20, maxNativeZoom: 19, attribution: T("航拍图 &copy; Vicmap（维州政府）", "Aerial &copy; Vicmap (Victorian Government)") });
+  baseLayers.aerialTAS = L.tileLayer(LYT.ortho, { maxZoom: 20, maxNativeZoom: 19,
+    attribution: T("航拍图 &copy; State of Tasmania（theLIST，CC BY-NC-ND 3.0 AU）", "Aerial &copy; State of Tasmania (theLIST, CC BY-NC-ND 3.0 AU)") });
   setSeg($("basemap"), state.ui.basemap);
   onSeg($("basemap"), v => { state.ui.basemap = v; saveState(); showBasemap(); });
   $("layerToggles").addEventListener("change", e => {
@@ -2659,7 +3096,7 @@ function buildParts(o) {
     g.addLayer(p.tiles ? L.tileLayer(p.tiles, { opacity: p.opacity || 0.6, maxZoom: 20, maxNativeZoom: 19, zIndex: 5 })
       : p.feature ? new FeatureLite(p)
       : p.local ? new LocalTiles(p)
-      : new ArcExport(exportUrl(p.url, overlayParams(p)), { opacity: p.style ? 1 : 0.7, maxZoom: 20, minZoom: p.minZoom || 0, zIndex: 5 }));
+      : new ArcExport(exportUrl(p.url, overlayParams(p)), { opacity: p.opacity || (p.style ? 1 : 0.7), maxZoom: 20, minZoom: p.minZoom || 0, zIndex: 5 }));
   }
   return g;
 }
@@ -2770,6 +3207,8 @@ async function drawSuburbs(fit) {
         const rows = state.region === "SA"
           ? await arcQuery(`${LYS.base}/1`, { where: `UPPER(suburb)='${sq(s.n.toUpperCase())}'`, outFields: "suburb,postcode", returnGeometry: true, outSR: 4326 })
               .then(rs => rs.filter(r => !r.postcode || String(r.postcode) === String(s.p)))
+          : state.region === "TAS"
+          ? await arcQuery(LYT.locality, { where: `UPPER(NAME)='${sq(s.n.toUpperCase())}'`, outFields: "NAME", returnGeometry: true, outSR: 4326 })
           : state.region === "QLD"
           ? (await arcQuery(LYQ.locality, { where: `UPPER(locality)='${sq(s.n.toUpperCase())}'`, outFields: "locality", returnGeometry: true, outSR: 4326 }))
               .filter(r => !info || r._geom.rings.some(ring => ring.some(([x, y]) => x >= info.bbox[0] - 0.01 && x <= info.bbox[2] + 0.01 && y >= info.bbox[1] - 0.01 && y <= info.bbox[3] + 0.01)))
@@ -2869,6 +3308,22 @@ function postcodeFor(locality, pt) {
 }
 // 地图上点的位置：门牌地址和地块
 async function addressAt(pt) {
+  if (state.region === "TAS") {
+    // 塔州：这个位置的地块；strata 用整个 strata 的土地。再找土地上的门牌（有整栋楼 / 整块地的门牌就用它）
+    const here = (await arcQuery(LYT.parcel, atPoint(pt, { outFields: "PID,TENURE_TY" }))).filter(r => r.TENURE_TY);
+    if (!here.length) return null;
+    const sp = here.find(r => TAS_STRATA.test(r.TENURE_TY));
+    const land = await tasLand(sp ? null : here[0].PID, pt);
+    if (!land) return null;
+    const addrs = (await arcQuery(LYT.address, { ...onArea(simplifyRing(mainRing(land.geom))), outFields: TAS_ADDR_FIELDS, returnGeometry: true, outSR: 4326 }))
+      .filter(a => a.ST_NO_FROM);
+    if (!addrs.length) return null;
+    const a = addrs.find(x => !x.UNIT_NUMB && !/Parent/i.test(x.GEO_TYPE || "")) || addrs.find(x => !x.UNIT_NUMB) || addrs[0];
+    const row = tasRow(a, land.geom);
+    row.land_id = "tas:" + land.key; row.unit = null;   // 多单位的楼：用整栋楼
+    if (land.lots > 1) row.strataLots = land.lots;
+    return row;
+  }
   if (state.region === "SA") {
     // 附近没有门牌地址时地址库会报错，当作"这里没有地址"
     const j = await saGeocode("reverseGeocode", { location: `${pt[0]},${pt[1]}`, distance: 40 }).catch(() => ({}));
@@ -3040,8 +3495,8 @@ async function findAddressNSW(p) {
 }
 
 function parseAddress(text) {
-  let s = String(text).toUpperCase().replace(/[.,]/g, " ").replace(/\b(WESTERN AUSTRALIA|NEW SOUTH WALES|VICTORIA|QUEENSLAND|SOUTH AUSTRALIA)\b/g, " ").replace(/\s+/g, " ").trim();
-  s = s.replace(/\s+\d{4}$/, "").replace(/\s+(WA|NSW|VIC|QLD|SA)$/, "").replace(/\s+\d{4}$/, "").trim();
+  let s = String(text).toUpperCase().replace(/[.,]/g, " ").replace(/\b(WESTERN AUSTRALIA|NEW SOUTH WALES|VICTORIA|QUEENSLAND|SOUTH AUSTRALIA|TASMANIA)\b/g, " ").replace(/\s+/g, " ").trim();
+  s = s.replace(/\s+\d{4}$/, "").replace(/\s+(WA|NSW|VIC|QLD|SA|TAS)$/, "").replace(/\s+\d{4}$/, "").trim();
   let tokens = s.split(" ");
   let suburb = null;
   for (let n = Math.min(4, tokens.length - 1); n >= 1; n--) {
@@ -3075,6 +3530,7 @@ async function findAddress() {
     else if (state.region === "VIC") rows = await findAddressVIC(p);
     else if (state.region === "QLD") rows = await findAddressQLD(p);
     else if (state.region === "SA") rows = await findAddressSA(p);
+    else if (state.region === "TAS") rows = await findAddressTAS(p);
     else {
       const base = `locality='${sq(p.suburb)}'`;
       const q = where => slip(LY.address, { where, outFields: ADDR_FIELDS, returnGeometry: true, outSR: 4326, resultRecordCount: 1000 });
@@ -3403,8 +3859,17 @@ function transferDutySA(v, o) {
   if (o.firstHome && o.land) return { amount: 0, rule: T("首次置业买地自建：免印花税（2024 年 6 月 6 日起，不限价）", "First home buyer, land to build on: no duty (from 6 June 2024, no price cap)") };
   return { amount: general(v), rule: T(o.firstHome ? "一般税率（首次置业只有买新房或买地才免；买新房免）" : "一般税率（南澳没有自住优惠）", o.firstHome ? "General rate (first home buyers pay no duty only on a new home or vacant land)" : "General rate (SA has no concession for a home to live in)") };
 }
+// 塔州印花税（property transfer duty），SRO Tasmania 现行税率（2013 年 10 月 21 日起没变）；"每 $100 或不足 $100" 按 $100 算；塔州没有自住优惠
+function transferDutyTAS(v, o) {
+  const per100 = (amount, rate) => Math.ceil(amount / 100) * rate;
+  const B = [[3000, 50, 0, 0], [25000, 50, 1.75, 3000], [75000, 435, 2.25, 25000], [200000, 1560, 3.5, 75000], [375000, 5935, 4, 200000],
+             [725000, 12935, 4.25, 375000], [Infinity, 27810, 4.5, 725000]];
+  const general = x => { for (const [cap, base, rate, from] of B) if (x <= cap) return base + per100(x - from, rate); };
+  return { amount: general(v), rule: o.firstHome ? T("一般税率（首次置业买二手房的免税 2026 年 6 月 30 日已结束）", "General rate (the first home buyer exemption for established homes ended on 30 June 2026)")
+                                                 : T("一般税率（塔州没有自住优惠）", "General rate (Tasmania has no concession for a home to live in)") };
+}
 const transferDuty = (v, o) => state.region === "NSW" ? transferDutyNSW(v, o) : state.region === "VIC" ? transferDutyVIC(v, o)
-  : state.region === "QLD" ? transferDutyQLD(v, o) : state.region === "SA" ? transferDutySA(v, o) : transferDutyWA(v, o);
+  : state.region === "QLD" ? transferDutyQLD(v, o) : state.region === "SA" ? transferDutySA(v, o) : state.region === "TAS" ? transferDutyTAS(v, o) : transferDutyWA(v, o);
 const defaultRate = () => (RATES && RATES.mortgage_variable_new && RATES.mortgage_variable_new.value) || 6.2;
 function loanFor(price, override = {}) {
   if (!price) return null;
@@ -3454,7 +3919,12 @@ function renderLoan() {
     "With less than a 20% deposit, banks usually charge LMI (lenders mortgage insurance, from a few thousand to tens of thousands of dollars, not included above). First home buyers can look at the federal " +
     `<a href="https://www.housingaustralia.gov.au/home-guarantee-scheme" target="_blank" rel="noopener">5% Deposit Scheme</a>, which avoids LMI.`));
   const nsw = state.region === "NSW";
-  if (o.firstHome) notes.push(state.region === "SA"
+  if (o.firstHome) notes.push(state.region === "TAS"
+    ? T("首次置业：买二手房的免印花税只适用于 2026 年 6 月 30 日或以前交割的，现在已经结束；买新房（或自建）可以申请 $20,000 的 " +
+      `<a href="https://www.sro.tas.gov.au/first-home-owner" target="_blank" rel="noopener">首次置业补助（First Home Owner Grant）</a>（2026 年 7 月 1 日到 2027 年 6 月 30 日开始的交易，没有算在上面）。`,
+      "First home buyers: the stamp duty exemption for established homes only applied to settlements up to 30 June 2026 and has ended; a new home (or building one) can get the $20,000 " +
+      `<a href="https://www.sro.tas.gov.au/first-home-owner" target="_blank" rel="noopener">First Home Owner Grant</a> (for transactions starting between 1 July 2026 and 30 June 2027; not included above).`)
+    : state.region === "SA"
     ? T("首次置业：买新房或买地自建，印花税全免、不限房价；新房还有 $15,000 的 " +
       `<a href="https://www.revenuesa.sa.gov.au/grants-and-concessions/first-home-owners" target="_blank" rel="noopener">首次置业补助（First Home Owner Grant）</a>（没有算在上面）。买二手房没有减免，上面的印花税是按买二手房算的。`,
       "First home buyers of a new home or land to build on pay no stamp duty at any price; a new home also gets the $15,000 " +
@@ -3480,7 +3950,11 @@ function renderLoan() {
       `<a href="https://www.wa.gov.au/organisation/department-of-treasury-and-finance/first-home-owner-grant" target="_blank" rel="noopener">首次置业补助（FHOG）</a>，房价上限 $80 万（没有算在上面）。`,
       "First home buyers of a new home or building one may also get the $10,000 " +
       `<a href="https://www.wa.gov.au/organisation/department-of-treasury-and-finance/first-home-owner-grant" target="_blank" rel="noopener">First Home Owner Grant (FHOG)</a> for homes up to $800k (not included above).`));
-  notes.push(state.region === "SA" ? T("印花税按 RevenueSA 现行税率估算（南澳没有自住优惠）；外国买家另有 7% 附加税。准确数字用 " +
+  notes.push(state.region === "TAS" ? T("印花税按 SRO Tasmania 现行税率估算（塔州没有自住优惠）；外国买家另有 8% 附加税。准确数字用 " +
+    `<a href="https://www.sro.tas.gov.au/property-transfer-duties" target="_blank" rel="noopener">SRO Tasmania 的计算器</a>。`,
+    "Stamp duty is estimated with current SRO Tasmania rates (Tasmania has no concession for a home to live in); foreign buyers pay an extra 8% surcharge. For an exact figure use the " +
+    `<a href="https://www.sro.tas.gov.au/property-transfer-duties" target="_blank" rel="noopener">SRO Tasmania calculator</a>.`)
+    : state.region === "SA" ? T("印花税按 RevenueSA 现行税率估算（南澳没有自住优惠）；外国买家另有 7% 附加税。准确数字用 " +
     `<a href="https://www.revenuesa.sa.gov.au/stampduty/calculate-stamp-duty" target="_blank" rel="noopener">RevenueSA 计算器</a>。`,
     "Stamp duty is estimated with current RevenueSA rates (SA has no concession for a home to live in); foreign buyers pay an extra 7% surcharge. For an exact figure use the " +
     `<a href="https://www.revenuesa.sa.gov.au/stampduty/calculate-stamp-duty" target="_blank" rel="noopener">RevenueSA calculator</a>.`)
@@ -3521,7 +3995,7 @@ async function loadRegionData(code) {
   const opt = f => f ? fetch(reg.dir + f, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null) : null;
   const [suburbs, schools, crime, police, policeGeo, catchIndex, overlayIndex] = await Promise.all([
     fetch(reg.dir + reg.files.suburbs, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(T("服务器返回 ", "Server returned ") + r.status); return r.json(); }),
-    opt(reg.files.schools), opt(reg.files.crime), opt(reg.files.police), opt(reg.files.policeGeo), opt(reg.files.catchIndex), opt(reg.files.overlayIndex)
+    reg.liveSchools ? loadSchoolsTAS().catch(() => null) : opt(reg.files.schools), opt(reg.files.crime), opt(reg.files.police), opt(reg.files.policeGeo), opt(reg.files.catchIndex), opt(reg.files.overlayIndex)
   ]);
   return (DATA[code] = { suburbs, schools, crime, police, policeGeo, catchIndex, overlayIndex });
 }
