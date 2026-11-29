@@ -33,7 +33,7 @@ window.GEP_TOOLS = [
     name: "找房助手", name_en: "Home finder",
     desc: "设好条件去看房源；把看中的地址放进来，自动查洪水、山火、strata、学区、犯罪率，再算贷款和印花税。",
     desc_en: "Set your search and open the listings; add the addresses you like to check flood, bushfire, strata, school zones and crime, then work out the loan and stamp duty.",
-    sources: ["househunt", "househunt_nsw", "househunt_vic", "househunt_qld", "househunt_sa"] },
+    sources: ["househunt", "househunt_nsw", "househunt_vic", "househunt_qld", "househunt_sa", "househunt_tas"] },
   { id: "gold", group: "market", status: "live", icon: "gold", color: "amber", href: "commodities.html#gold",
     name: "黄金", name_en: "Gold",
     desc: "国际金价，可以换算成澳元、人民币、欧元，按盎司或按克看。",
