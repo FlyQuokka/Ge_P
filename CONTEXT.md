@@ -5,6 +5,7 @@
 ## 目标
 
 **首页（`index.html`，2026-11-28 起）是各种查询工具的集合**：房价、黄金、石油、找房，以后加风水、股票、汇率等。每个工具一张卡片，显示最新数字；全站用同一套样式和顶部导航（`assets/`）。
+**全站有中文和英文两种语言（2026-11-29 起）**：右上角「中文 / EN」切换，英文版给珀斯本地居民看（见下方「中英文」）。
 
 最早做的是 **Perth（珀斯）房价监控网页**（现在的 `houseprices.html`），同时对比澳洲八大首府城市的房价。
 「黄金与石油」页监控 **黄金和石油**（2026-11-13 加入），可换算成美元 / 澳元 / 人民币 / 欧元。
@@ -25,6 +26,7 @@ Ge_P/                              ← 仓库根目录
 ├── househunt.html                 ← 找房助手（西澳 / 新州 / 维州 / 昆州 / 南澳，页面上方切换；同样是一个文件）
 ├── CONTEXT.md                     ← 本文件：项目说明
 ├── assets/                        ← 全站共用的文件（2026-11-28 加入）
+│   ├── i18n.js                    ← 中英文切换：选语言、T()、data-en、日期写法（每页 <head> 里最先引用，2026-11-29 加入）
 │   ├── site.css                   ← 共用样式：颜色、字体、顶部导航、卡片、按钮
 │   ├── site.js                    ← 共用：顶部导航（按 tools.js 生成）、图标、网站标志
 │   ├── tools.js                   ← 页面和工具清单：顶部导航、首页卡片都从这里来（加新工具从这里开始）
@@ -37,10 +39,10 @@ Ge_P/                              ← 仓库根目录
 │   ├── last_checked.txt           ← 上次自动检查的时间（自动生成）
 │   ├── longrun/                   ← 长期数据（1970 年至今）
 │   │   ├── countries.json         ← 国家清单（代码、名称、货币）：想加国家就在这里加一行（手动维护）
-│   │   ├── cities.json            ← 城市清单（国家、城市、中文名、来源、编号）：想加城市就加一行（手动维护）
+│   │   ├── cities.json            ← 城市清单（国家、城市、中文名、英文名（可选）、来源、编号）：想加城市就加一行（手动维护）
 │   │   ├── history_au_cities.csv  ← 澳洲各城市 1970–2003 年度中位价（手工整理，不会变）
 │   │   ├── history_cn_national.csv← 中国全国新房均价 1991–2015（手工整理，不会变）
-│   │   ├── events.json            ← 历史事件清单（1970 年起的金融危机等，手动维护）
+│   │   ├── events.json            ← 历史事件清单（1970 年起的金融危机等，中英文，手动维护）
 │   │   ├── national.csv           ← 各国全国房价指数，季度（自动更新，BIS）
 │   │   ├── fx.csv                 ← 各货币兑美元汇率，季度平均（自动更新，BIS）
 │   │   ├── cpi.csv                ← 各国物价指数，季度（自动更新，BIS）
@@ -207,7 +209,8 @@ Ge_P/                              ← 仓库根目录
 ### ⑥ 历史事件标记（2026-11-12 加入）
 
 - 清单在 `data/longrun/events.json`，手动维护，不会自动更新。每个事件一行：
-  `{ "date": "2008-09", "region": "global", "title": "全球金融危机（雷曼破产）", "note": "一两句说明" }`
+  `{ "date": "2008-09", "region": "global", "title": "全球金融危机（雷曼破产）", "note": "一两句说明", "title_en": "Global financial crisis (Lehman collapse)", "note_en": "English note" }`
+  - `title_en`、`note_en`：英文版显示的标题和说明（2026-11-29 起 41 个事件都有；新加的事件也要写，没写时英文版会显示中文）
   - `date`：年份 `"1981"` 或年月 `"2008-09"`
   - `region`：`global` 全球 / `AU` 澳洲 / `US` 美国 / `CN` 中国 / `EU` 欧洲
   - `end`（可选）：仍在持续的事件写 `"ongoing"`，图上会从开始到今天涂一层浅红色底；已结束的可写结束年月，如 `"2009-06"`
@@ -426,7 +429,8 @@ Ge_P/                              ← 仓库根目录
 ```
 
 - `code` 用 BIS 的国家代码；`currency` 是货币代码，脚本会据此下载汇率和物价。
-- 网页对比图的下拉框和货币选项会自动出现新国家 / 新货币（新货币的中文名要在 `houseprices.html` 的 `CUR_CN` 里补一个）。
+- 网页对比图的下拉框和货币选项会自动出现新国家 / 新货币（新货币的名字要在 `houseprices.html` 的 `CUR_CN` 里补一个，中文表和英文表各一个）。
+- `name_en` 是英文版显示的国家名。城市也可以加 `name_en`（不写就显示 `city` 本身，例如 "Boston"）。
 
 **能自动下载的城市**：在 `data/longrun/cities.json` 里加一行，例如
 `{ "country": "US", "city": "Boston", "name": "波士顿", "source": "fhfa", "id": "14454" }`。
@@ -465,15 +469,43 @@ Ge_P/                              ← 仓库根目录
   - 卡片按 `assets/tools.js` 的 `GEP_TOOLS` 生成：`status` 是 `live`（已上线，能点开）、`next`（下一步要做）、`plan`（计划中）。
   - 卡片上的数字由 `index.html` 里的 `METRICS` 计算，直接读 `data/` 里的文件，和各工具页用同样的文件、同样的算法，所以数字一致。
     黄金和石油用的货币跟着「黄金与石油」页面的选择（浏览器里的 `ge_p_currency`）。
-- **全站共用**：每页开头引用 `assets/site.css`；`<body>` 后面放 `<header class="site-header" id="siteHeader" data-page="这一页的 id"></header>`，
+- **全站共用**：每页 `<head>` 里最先引用 `assets/i18n.js`（中英文），再引用 `assets/site.css`；`<body>` 后面放 `<header class="site-header" id="siteHeader" data-page="这一页的 id"></header>`，
   再引用 `assets/tools.js` 和 `assets/site.js`，顶部导航就会自动生成（导航项在 `GEP_PAGES`）。
-  header 里原来放的控件（例如黄金石油页的货币选择）会被移到导航栏右边；手机上这时导航换到第二行。
+  header 里原来放的控件（例如黄金石油页的货币选择）会被移到导航栏右边，旁边是「中文 / EN」切换；手机上导航换到单独一行。
   各页自己的 `<style>` 只放这一页专用的样式（图表颜色等）。基础颜色（`--page`、`--ink` 等）只在 `site.css` 里，图表的对比度是按这些颜色检查过的，改之前要重新检查。
-- **改了 `assets/` 里的文件**：把所有页面引用它的 `?v=1` 改成 `?v=2`（依此类推），否则浏览器可能要 10 分钟后才会用新的。
+- **改了 `assets/` 里的文件**：把所有页面引用它的版本号加 1（例如 `?v=3` 改成 `?v=4`），否则浏览器可能要 10 分钟后才会用新的。
+  2026-11-29 起：`site.css`、`site.js`、`tools.js`、`fengshui.js` 是 `?v=3`，`i18n.js` 是 `?v=1`。
 - **加一个新工具**（例如股票）：① 新建页面（照着现有页面的开头和 header）；② 在 `tools.js` 的 `GEP_PAGES` 加一行，`GEP_TOOLS` 里那一项改成 `live` 并填上 `href`；
   ③ 想在首页卡片上显示数字，就在 `index.html` 的 `METRICS` 里加一个同名函数；④ 需要每天更新数据的话，照着其他 `scripts/update_*.rb` 写脚本，
-  在 `.github/workflows/update-data.yml` 加一步，并在 `scripts/track_failures.rb` 的 `SOURCES` 里登记（首页卡片的 `sources` 也填上）。
+  在 `.github/workflows/update-data.yml` 加一步，并在 `scripts/track_failures.rb` 的 `SOURCES` 里登记（首页卡片的 `sources` 也填上）；
+  ⑤ 页面上的文字都写中英文两种（见下方「中英文」），`tools.js` 里填 `label_en`、`name_en`、`desc_en`。
 - 房价页以前叫 `index.html`，现在是 `houseprices.html`。以前收藏的 `…/Ge_P/` 或 `…/Ge_P/index.html` 现在打开首页，从首页或顶部导航点「房价」进去。
+
+## 中英文（2026-11-29 加入）
+
+- **用哪种语言**（`assets/i18n.js`）：网址里有 `?lang=en` 或 `?lang=zh` 就用它并记住；否则用以前在右上角切换过的（浏览器里的 `ge_p_lang`）；
+  都没有就看浏览器的语言设置：有中文用中文，否则用英文。所以珀斯本地人第一次打开看到的就是英文版。
+  想把英文版发给别人：`https://flyquokka.github.io/Ge_P/?lang=en`（任何一页后面加 `?lang=en` 都可以）。
+- 右上角「中文 / EN」：记住选择，再重新打开这一页（找房条件、候选房源、货币选择都存在浏览器里，不会丢）。
+- **中文是网页本来的文字，英文模式下才替换**，所以中文版和以前一样
+  （2026-11-29 把四个页面、找房的五个州逐页和线上旧版对比过，文字一字不差，只多了切换按钮）。
+- 页面里怎么写：
+  - 短文字：`<h2 data-en="Monthly median">月度中位价</h2>`（英文时整段换掉，所以元素里不要再放别的标签）
+  - 带链接、粗体的段落：`<p data-l="zh">中文……</p><p data-l="en">English……</p>`（`site.css` 只显示当前语言那一段）
+  - 属性：`data-en-placeholder`、`data-en-title`、`data-en-aria-label`、`data-en-alt`、`data-en-content`（`<meta>`）
+  - 程序里的文字：`T("中文", "English")`（不叫 `L`，因为找房页的地图库 Leaflet 已经用了 `L`）；列表分隔符用 `T("、", ", ")`
+  - 日期：`GEP.fmt.month("2026-10")` → "2026 年 10 月" / "Oct 2026"（还有 `day`、`quarter`、`year`、`period`）
+  - 每页在 `</main>` 后面调用一次 `GEP.applyLang()`，把固定文字换成英文
+- 数据文件里的英文：`events.json` 的 `title_en` / `note_en`，`countries.json` / `cities.json` 的 `name_en`，`tools.js` 的 `label_en` / `name_en` / `desc_en`。
+- 找房页：
+  - 政府数据里的英文名（分区、覆盖区、学校类型等）：中文版翻成中文；英文版直接显示原文（对照表在英文模式下是空的，例如 `ZONE_CN`），
+    或者换成英文说明（例如 `VIC_OVERLAY_CN`、`QLD_RISK`、`SA_OVL_CN`）。犯罪类别的英文名在 `CRIME_EN`。
+  - 候选房源存的检查结果是查询时那种语言的文字，所以同时记下 `checkedLang`；换了语言再打开会自动重新查一次（以前没记的当作中文）。
+  - 价格：中文写"75 万（$750k）"，英文写"$750k"。
+  - **加塔州（或别的州）时**：`REGIONS`、`CHECKS`、印花税说明里的文字都要用 `T("中文", "English")` 写两种。
+  - 手机上选州的按钮：中文只显示"西澳"等（`.rc` 里的 " WA" 在窄屏隐藏），以后六个州也放得下。
+- 风水：英文版用拼音（Zi、Gui、Ren……）和 N / NE 等方向；罗盘图上二十四山的汉字两种语言都保留。
+- 检查英文版有没有漏翻：英文模式下页面上不应该看得见汉字（「中文」按钮和罗盘图除外）。
 
 ## 风水（准备中，2026-11-28 打好地基）
 
@@ -559,6 +591,8 @@ ruby scripts/update_longrun.rb
   三个页面的切换栏加了「找房」，自动任务加了第 ⑤ 步。当天已上传 GitHub；`data/househunt/` 的两个文件由自动任务第一次运行时生成。
 - 2026-11-28：找房页加入南澳（SA）：新增 `scripts/update_househunt_sa.rb`、`data/househunt/sa/`、自动任务第 ⑨ 步；页面加了没有地块边界的地址（`_pt`）、`LocalTiles` 覆盖区图层、`arcQuery` 自动重试一次。
 - 2026-11-28（下午）：首页改成各种查询工具的集合（新的 `index.html`），房价页改名为 `houseprices.html`；新增 `assets/`（共用样式、顶部导航、工具清单、网站图标），三个页面去掉重复的样式、换成共用的顶部导航；黄金石油页的黄金图、原油图加了 `#gold`、`#oil` 位置；新增 `assets/fengshui.js`（风水地基：二十四山、八卦、WMM2025 磁偏角、坐向、罗盘图），找房页的风水预留位置接到这个模块（还没打开）。
+- 2026-11-29：全站加入中英文切换（新增 `assets/i18n.js`；四个页面、`site.js`、`site.css`、`tools.js`、`fengshui.js`、`events.json`、`cities.json` 加了英文），
+  共用文件升到 `?v=3`；找房页手机上选州按钮放不下（看不到「南澳」）的问题修好了。
 - 2026-11-27（深夜）：找房页加入昆州（QLD）：新增 `scripts/update_househunt_qld.rb`、`data/househunt/qld/`、自动任务第 ⑧ 步；页面加了 `parts` 组合图层和 `FeatureLite`（布里斯班要素）。
 - 2026-11-27（夜）：找房页加入维州（VIC）：新增 `scripts/update_househunt_vic.rb`、`data/househunt/vic/`、自动任务第 ⑦ 步；切学区、ArcGIS 翻页等小工具移到 `househunt_lib.rb`；页面里按州区分的代码改用 `REGIONS` 里的设置；长查询改用 POST。
 - 2026-11-27（晚）：找房页加入新州（NSW）：页面上方切换州；新增 `scripts/update_househunt_nsw.rb`、`scripts/househunt_lib.rb`（共用小工具）、`data/househunt/nsw/`、自动任务第 ⑥ 步。同一天西澳警察局把犯罪统计 Excel 换了格式（去掉了隐藏的 Data 页，改成每个地区一页、每行一个月），`update_househunt.rb` 的 `read_wapol_sheets` 已改成读新格式（数据到 2026 年 9 月）。
