@@ -1,11 +1,11 @@
 // 全站共用：顶部导航（按 assets/tools.js 的 GEP_PAGES 生成）、图标、标志。
 // 放置位置：仓库里的 assets/site.js
 //
-// 每个页面在 <body> 后面放：
+// 每个页面在 <head> 里先引用 assets/i18n.js（中英文），在 <body> 后面放：
 //   <header class="site-header" id="siteHeader" data-page="这一页的 id"></header>
-//   <script src="assets/tools.js?v=1"></script>
-//   <script src="assets/site.js?v=1"></script>
-// header 里原来放的东西（例如黄金石油页的货币选择）会被移到导航栏的右边。
+//   <script src="assets/tools.js?v=3"></script>
+//   <script src="assets/site.js?v=3"></script>
+// header 里原来放的东西（例如黄金石油页的货币选择）会被移到导航栏的右边，旁边是中英文切换。
 (function () {
   "use strict";
   const GEP = (window.GEP = window.GEP || {});
@@ -35,20 +35,30 @@
     '<path d="M7.5 20.5l5.2-5.2 4.1 3.4 7.6-8.1" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
     '<circle cx="24.4" cy="10.6" r="2.3" fill="#fff"/></svg>';
 
-  // 顶部导航
+  // 中英文（assets/i18n.js 没加载到时只显示中文）
+  const T = window.T || (zh => zh);
+  const en = !!GEP.en;
+
+  // 顶部导航：左边网站标志，中间各页面，右边页面自己的控件（例如货币选择）和中英文切换
   const header = document.getElementById("siteHeader");
   if (!header) return;
   const extra = Array.from(header.children);   // 页面自己放在 header 里的控件
   const current = header.dataset.page;
   const links = (window.GEP_PAGES || []).map(p =>
-    `<a href="${p.href}"${p.id === current ? ' aria-current="page"' : ""}>${p.label}</a>`).join("");
+    `<a href="${p.href}"${p.id === current ? ' aria-current="page"' : ""}>${T(p.label, p.label_en)}</a>`).join("");
   header.innerHTML =
     `<div class="site-bar">` +
-      `<a class="brand" href="index.html" title="Ge_P 工具箱首页">${GEP.logo()}<span class="brand-name">Ge_P<small>工具箱</small></span></a>` +
-      `<nav class="site-nav" aria-label="切换页面">${links}</nav>` +
-      `<div class="site-slot"></div>` +
+      `<a class="brand" href="index.html" title="${T("Ge_P 工具箱首页", "Ge_P Toolbox home")}">${GEP.logo()}` +
+        `<span class="brand-name">Ge_P<small>${T("工具箱", "Toolbox")}</small></span></a>` +
+      `<nav class="site-nav" aria-label="${T("切换页面", "Pages")}">${links}</nav>` +
+      `<div class="site-end"><div class="site-slot"></div>` +
+        `<div class="lang-switch" role="group" aria-label="${T("语言", "Language")}">` +
+          `<button type="button" lang="zh-CN" data-set-lang="zh" aria-pressed="${!en}" title="切换到中文">中文</button>` +
+          `<button type="button" lang="en" data-set-lang="en" aria-pressed="${en}" title="Switch to English">EN</button>` +
+        `</div></div>` +
     `</div>`;
   header.querySelector(".site-slot").append(...extra);
+  header.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => GEP.setLang && GEP.setLang(b.dataset.setLang)));
   // 手机上导航可以左右滑：让当前页的按钮露出来
   const nav = header.querySelector(".site-nav"), on = nav.querySelector('[aria-current="page"]');
   if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, on.offsetLeft - nav.offsetLeft - 24);
