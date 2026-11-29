@@ -14,30 +14,39 @@
   "use strict";
 
   // ---------- 后天八卦：方位、五行、洛书数；lines 是卦象从下到上（1 = 阳爻，0 = 阴爻） ----------
+  // 英文网页显示拼音和英文（element_en、py）
   const TRIGRAMS = {
-    kan:  { name: "坎", dir: "北",   element: "水", number: 1, lines: [0, 1, 0] },
-    gen:  { name: "艮", dir: "东北", element: "土", number: 8, lines: [0, 0, 1] },
-    zhen: { name: "震", dir: "东",   element: "木", number: 3, lines: [1, 0, 0] },
-    xun:  { name: "巽", dir: "东南", element: "木", number: 4, lines: [0, 1, 1] },
-    li:   { name: "离", dir: "南",   element: "火", number: 9, lines: [1, 0, 1] },
-    kun:  { name: "坤", dir: "西南", element: "土", number: 2, lines: [0, 0, 0] },
-    dui:  { name: "兑", dir: "西",   element: "金", number: 7, lines: [1, 1, 0] },
-    qian: { name: "乾", dir: "西北", element: "金", number: 6, lines: [1, 1, 1] }
+    kan:  { name: "坎", py: "Kan",  dir: "北",   element: "水", element_en: "Water", number: 1, lines: [0, 1, 0] },
+    gen:  { name: "艮", py: "Gen",  dir: "东北", element: "土", element_en: "Earth", number: 8, lines: [0, 0, 1] },
+    zhen: { name: "震", py: "Zhen", dir: "东",   element: "木", element_en: "Wood",  number: 3, lines: [1, 0, 0] },
+    xun:  { name: "巽", py: "Xun",  dir: "东南", element: "木", element_en: "Wood",  number: 4, lines: [0, 1, 1] },
+    li:   { name: "离", py: "Li",   dir: "南",   element: "火", element_en: "Fire",  number: 9, lines: [1, 0, 1] },
+    kun:  { name: "坤", py: "Kun",  dir: "西南", element: "土", element_en: "Earth", number: 2, lines: [0, 0, 0] },
+    dui:  { name: "兑", py: "Dui",  dir: "西",   element: "金", element_en: "Metal", number: 7, lines: [1, 1, 0] },
+    qian: { name: "乾", py: "Qian", dir: "西北", element: "金", element_en: "Metal", number: 6, lines: [1, 1, 1] }
   };
   const TRIGRAM_ORDER = ["kan", "gen", "zhen", "xun", "li", "kun", "dui", "qian"];   // 从北开始顺时针，每卦 45°
 
   // ---------- 二十四山：从子（正北）开始顺时针，每山 15°；center 是这一山正中的罗盘度数 ----------
-  // kind：支 = 地支，干 = 天干，卦 = 四维卦（乾坤艮巽）
+  // kind：支 = 地支，干 = 天干，卦 = 四维卦（乾坤艮巽）；py = 拼音
   const MOUNTAIN_NAMES = "子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥壬";
   const MOUNTAIN_KIND  = "支干支卦支干支干支卦支干支干支卦支干支干支卦支干";
+  const MOUNTAIN_PY = ["Zi", "Gui", "Chou", "Gen", "Yin", "Jia", "Mao", "Yi", "Chen", "Xun", "Si", "Bing",
+                       "Wu", "Ding", "Wei", "Kun", "Shen", "Geng", "You", "Xin", "Xu", "Qian", "Hai", "Ren"];
   const MOUNTAINS = [...MOUNTAIN_NAMES].map((name, i) => ({
-    index: i, name, kind: MOUNTAIN_KIND[i], center: i * 15,
+    index: i, name, py: MOUNTAIN_PY[i], kind: MOUNTAIN_KIND[i], center: i * 15,
     trigram: TRIGRAM_ORDER[Math.floor(((i * 15 + 22.5) % 360) / 45)]
   }));
 
+  // 中英文（assets/i18n.js 没加载时只用中文）
+  const en = !!(window.GEP && window.GEP.en);
+  const T = (zh, eng) => (en ? eng : zh);
+  const mName = m => (en ? m.py + " " + m.name : m.name);   // 英文网页：Bing 丙
+
   const norm = d => ((d % 360) + 360) % 360;
   const DIR8 = ["北", "东北", "东", "东南", "南", "西南", "西", "西北"];
-  const dir8 = deg => DIR8[Math.floor(norm(deg + 22.5) / 45)];
+  const DIR8_EN = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+  const dir8 = deg => (en ? DIR8_EN : DIR8)[Math.floor(norm(deg + 22.5) / 45)];
   const mountainAt = deg => MOUNTAINS[Math.floor(norm(deg + 7.5) / 15)];
 
   // 正向 / 兼向 / 空亡（常见的说法；不同流派的度数不一样，以后按你用的方法改这两个数）
@@ -47,13 +56,14 @@
     const m = mountainAt(deg);
     const off = ((norm(deg) - m.center + 540) % 360) - 180;   // -7.5 … +7.5，正数 = 偏向顺时针下一山
     const nb = MOUNTAINS[(m.index + (off >= 0 ? 1 : 23)) % 24];
-    if (Math.abs(off) <= ZHENG_MAX) return { kind: "正向", offset: off, text: "正" + m.name };
+    if (Math.abs(off) <= ZHENG_MAX) return { kind: "正向", offset: off, text: T("正" + m.name, "centred on " + mName(m)) };
     if (7.5 - Math.abs(off) <= VOID_EDGE) {
       const big = nb.trigram !== m.trigram;
       return { kind: big ? "大空亡" : "小空亡", offset: off, neighbor: nb,
-               text: `${m.name}、${nb.name}交界（${big ? "大空亡，出卦" : "小空亡"}）` };
+               text: T(`${m.name}、${nb.name}交界（${big ? "大空亡，出卦" : "小空亡"}）`,
+                       `on the line between ${mName(m)} and ${mName(nb)} (${big ? "major void line, between two trigrams" : "minor void line"})`) };
     }
-    return { kind: "兼向", offset: off, neighbor: nb, text: `${m.name}兼${nb.name}` };
+    return { kind: "兼向", offset: off, neighbor: nb, text: T(`${m.name}兼${nb.name}`, `${mName(m)} leaning towards ${mName(nb)}`) };
   }
 
   // ---------- 磁偏角：世界地磁模型 WMM2025（2025–2029 年有效；NOAA / BGS 公开发布） ----------
@@ -166,7 +176,8 @@
     const mag = norm(trueDeg - decl);   // 罗盘读数 = 真方位 − 磁偏角
     const facing = mountainAt(mag), sitting = mountainAt(mag + 180);
     return { trueDeg: norm(trueDeg), declination: decl, magnetic: mag, facing, sitting,
-             facingDir: dir8(mag), sittingDir: dir8(mag + 180), label: `坐${sitting.name}向${facing.name}`, line: lineInfo(mag) };
+             facingDir: dir8(mag), sittingDir: dir8(mag + 180),
+             label: T(`坐${sitting.name}向${facing.name}`, `sitting ${mName(sitting)}, facing ${mName(facing)}`), line: lineInfo(mag) };
   }
 
   // 两点之间的方位角（从 a 看 b，真北 = 0°，顺时针），点是 [经度, 纬度]
@@ -178,7 +189,7 @@
 
   // ---------- 罗盘图（SVG）：外圈二十四山、中圈八卦、内圈八方；facing = 罗盘读数时标出坐和向 ----------
   // 上方是北（和地图一样）。颜色用页面的 CSS 变量，深色模式自动跟着变。
-  function luopanSvg({ size = 160, facing = null, title = "罗盘：二十四山、八卦、八方" } = {}) {
+  function luopanSvg({ size = 160, facing = null, title = T("罗盘：二十四山、八卦、八方", "Compass: 24 mountains, eight trigrams, eight directions") } = {}) {
     const C = 100, R0 = 97, R1 = 75, R2 = 51, R3 = 30;
     const pt = (deg, r) => [C + r * Math.sin(deg * Math.PI / 180), C - r * Math.cos(deg * Math.PI / 180)];
     const f = v => v.toFixed(2);
@@ -216,8 +227,8 @@
       });
       s += g + "</g>";
     });
-    // 八方
-    DIR8.forEach((d, i) => {
+    // 八方（英文网页显示 N、NE……）
+    (en ? DIR8_EN : DIR8).forEach((d, i) => {
       const [x, y] = pt(i * 45, (R2 + R3) / 2 + 0.5);
       s += `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="central" style="fill:${i === 0 ? "var(--c-red)" : "var(--muted)"};font-size:${d.length > 1 ? 8.5 : 10}px;font-weight:600">${d}</text>`;
     });
@@ -242,7 +253,7 @@
     // 找房页面的接口（ready 是 true 时才会被调用）
     //   check(candidate, ctx)：候选房源「风水」那一行，返回 { level: "ok" | "info" | "warn" | "bad", text, detail }
     //   mapLayer(ctx)：地图上的「风水」图层（Leaflet 图层），ctx = { map, state, L }
-    check() { return { level: "info", text: "风水功能还在准备中" }; },
+    check() { return { level: "info", text: T("风水功能还在准备中", "Feng shui is still being prepared") }; },
     mapLayer(ctx) { return ctx && ctx.L ? ctx.L.layerGroup() : null; }
   };
 })();
