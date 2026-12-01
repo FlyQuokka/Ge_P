@@ -335,6 +335,11 @@
           <button type="button" data-v="mag" aria-pressed="true" data-en="Magnetic north (traditional)">磁北（传统罗盘，含磁偏角）</button>
           <button type="button" data-v="true" aria-pressed="false" data-en="True north (map)">真北（地图上北下南）</button>
         </div>
+        <div class="seg" id="luoLines" role="group" aria-label="罗盘线条" data-en-aria-label="Compass lines">
+          <button type="button" data-v="palace" aria-pressed="false" data-en="8 palaces">八宫线</button>
+          <button type="button" data-v="mountain" aria-pressed="true" data-en="24 mountains">二十四山线</button>
+          <button type="button" data-v="center" aria-pressed="false" data-en="+ centre lines">加正中线</button>
+        </div>
         <label style="display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)">
           <span data-en="Ring size">盘面大小</span>
           <input id="luoSize" type="range" min="210" max="480" step="10" value="320" style="width:100px">
@@ -509,7 +514,7 @@
 <script src="assets/calendar.js?v=1"></script>
 <script src="assets/cn_districts.js?v=1"></script>
 <script src="assets/ziwei.js?v=1"></script>
-<script src="assets/fengshui.js?v=8"></script>
+<script src="assets/fengshui.js?v=9"></script>
 <script src="assets/au_address.js?v=4"></script>
 <script src="assets/reverse_hunt.js?v=3"></script>
 <script>
@@ -571,7 +576,7 @@ const placeById = id => { const [g, i] = String(id).split(":").map(Number); retu
 // ============================================================
 const st = { lat: null, lng: null, label: "", address: "", ring: null, region: null, facing: null, facingAuto: false, degMode: "true",
              year: "", mhHow: "time", mhNum: "", mhAt: "", basemap: "street",
-             luoOn: false, luoLat: null, luoLng: null, luoCityId: "", luoLabel: "", luoNorth: "mag", luoSize: 320, luoAlpha: 0.88 };
+             luoOn: false, luoLat: null, luoLng: null, luoCityId: "", luoLabel: "", luoNorth: "mag", luoLines: "mountain", luoSize: 320, luoAlpha: 0.88 };
 let langSwap = null;
 function load() {
   try {
@@ -739,15 +744,25 @@ function drawMapLuopan() {
   const sz = Number(st.luoSize) || 320;
   const alpha = st.luoAlpha != null ? Number(st.luoAlpha) : 0.88;
 
-  // 向全城延伸的八宫放射大虚线（45 公里），把罗盘放在市政厅缩小时能一眼看清各区、河流落在哪一卦
-  for (let i = 0; i < 8; i++) {
-    const brg = i * 45 + 22.5 + rot;
-    L.polyline([c, destLL(st.luoLat, st.luoLng, brg, 45000)], { color: "#c62f26", weight: 1.35, opacity: alpha * 0.55, dashArray: "6 6", interactive: false }).addTo(luoLayer);
+  // 向全城延伸的放射线（45 公里），把罗盘放在市政厅缩小时能一眼看清各区、河流落在哪一卦、哪一山：
+  // 八宫分界（粗虚线）一直有；选了二十四山线再加二十四山分界（细虚线）；选了正中线再加每山正中线（点线）
+  const lines = st.luoLines || "mountain";
+  seg($("luoLines"), lines);
+  for (let i = 0; i < 24; i++) {
+    const isPalace = i % 3 === 1;
+    if (!isPalace && lines === "palace") continue;
+    L.polyline([c, destLL(st.luoLat, st.luoLng, i * 15 + 7.5 + rot, 45000)], isPalace
+      ? { color: "#c62f26", weight: 1.35, opacity: alpha * 0.55, dashArray: "6 6", interactive: false }
+      : { color: "#c62f26", weight: 1, opacity: alpha * 0.4, dashArray: "4 6", interactive: false }).addTo(luoLayer);
+  }
+  if (lines === "center") {
+    for (let i = 0; i < 24; i++)
+      L.polyline([c, destLL(st.luoLat, st.luoLng, i * 15 + rot, 45000)], { color: "#c62f26", weight: 1, opacity: alpha * 0.35, dashArray: "1 6", interactive: false }).addTo(luoLayer);
   }
   // 二十四山精细全透明矢量罗盘（无任何白底，不拦截鼠标点击，方便透过盘面直接看区名或点选屋顶）
   L.marker(c, {
     interactive: false, keyboard: false,
-    icon: L.divIcon({ className: "luo-ring-mk", html: FS.mapLuopanSvg({ size: sz, rotate: rot, opacity: alpha }), iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] })
+    icon: L.divIcon({ className: "luo-ring-mk", html: FS.mapLuopanSvg({ size: sz, rotate: rot, opacity: alpha, lines }), iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] })
   }).addTo(luoLayer);
 
   // 圆心可拖动立极准星
@@ -2029,6 +2044,7 @@ function setupLuopanUI() {
     setLuoOrigin(st.lat, st.lng, houseName(), Math.max(map.getZoom(), 17));
   });
   onSeg($("luoNorth"), v => { st.luoNorth = v; save(); drawMapLuopan(); });
+  onSeg($("luoLines"), v => { st.luoLines = v; save(); drawMapLuopan(); });
   $("luoSize").addEventListener("input", e => { st.luoSize = Number(e.target.value) || 320; drawMapLuopan(); });
   $("luoSize").addEventListener("change", () => save());
   $("luoAlpha").addEventListener("input", e => { st.luoAlpha = Number(e.target.value); drawMapLuopan(); });

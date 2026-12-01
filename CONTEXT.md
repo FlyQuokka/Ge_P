@@ -504,7 +504,7 @@ Ge_P/                              ← 仓库根目录
   header 里原来放的控件（例如黄金石油页的货币选择）会被移到导航栏右边，旁边是「中文 / EN」切换；手机上导航换到单独一行。
   各页自己的 `<style>` 只放这一页专用的样式（图表颜色等）。基础颜色（`--page`、`--ink` 等）只在 `site.css` 里，图表的对比度是按这些颜色检查过的，改之前要重新检查。
 - **改了 `assets/` 里的文件**：把所有页面引用它的版本号加 1（例如 `?v=3` 改成 `?v=4`），否则浏览器可能要 10 分钟后才会用新的。
-  2026-12-01 起：`site.css`、`site.js` 是 `?v=3`，`tools.js`、`fengshui.js` 是 `?v=5`，`calendar.js`、`i18n.js` 是 `?v=1`。
+  2026-12-02 起：`site.css`、`site.js` 是 `?v=3`，`tools.js` 是 `?v=6`，`fengshui.js` 是 `?v=9`，`au_address.js` 是 `?v=4`，`reverse_hunt.js` 是 `?v=3`，`calendar.js`、`cn_districts.js`、`ziwei.js`、`i18n.js` 是 `?v=1`。
 - **加一个新工具**（例如股票）：① 新建页面（照着现有页面的开头和 header）；② 在 `tools.js` 的 `GEP_PAGES` 加一行，`GEP_TOOLS` 里那一项改成 `live` 并填上 `href`；
   ③ 想在首页卡片上显示数字，就在 `index.html` 的 `METRICS` 里加一个同名函数；④ 需要每天更新数据的话，照着其他 `scripts/update_*.rb` 写脚本，
   在 `.github/workflows/update-data.yml` 加一步，并在 `scripts/track_failures.rb` 的 `SOURCES` 里登记（首页卡片的 `sources` 也填上）；
@@ -671,6 +671,7 @@ ruby scripts/update_longrun.rb
   塔州的 11 项检查、SES 全州洪水图按点查、学校名单网页现查、没有犯罪数据时的说明；首页找房卡片变成 6 个州；`tools.js` 升到 `?v=4`。
 - 2026-11-29：全站加入中英文切换（新增 `assets/i18n.js`；四个页面、`site.js`、`site.css`、`tools.js`、`fengshui.js`、`events.json`、`cities.json` 加了英文），
   共用文件升到 `?v=3`；找房页手机上选州按钮放不下（看不到「南澳」）的问题修好了。
+- 2026-12-02（二）：地图大太极罗盘加「线条」开关：八宫线 / 二十四山线（默认）/ 加正中线。盘内画二十四山分界（虚线）和每山正中线（点线），向全城延伸的放射线也跟着加；选择存在 `st.luoLines`。`fengshui.js` 的 `mapLuopanSvg()` 多了 `lines` 参数，升到 `?v=9`。
 - 2026-12-02：风水页检查修正：紫微命盘的庙旺利陷和禄权科忌标记原来显示成空白（页面读了 ziwei.js 里没有的字段）；`au_address.js` 的地址解析只在地址末尾认州名
   （原来 Victoria St、Queensland Rd、Tasmania Cres 会被当成州名把街名吃掉，"Western / South Australia" 全称也认不出），升到 `?v=4`；
   `reverse_hunt.js` 方位和坐向分数改成平滑封顶（原来硬截在 98，第 1 级一大片区并列 99 分）、排除机场区、伏吟反吟扣分改对 kinds 名（fy_ / fany_），升到 `?v=3`；

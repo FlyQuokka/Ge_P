@@ -253,7 +253,8 @@
 
   // ---------- 地图叠图专用：全透明红线二十四山大太极罗盘（无任何白底遮挡，0°–350° 刻度 + 二十四山 + 八宫分界线） ----------
   // rotate = 相对地图正北顺时针旋转的度数（选磁北罗盘时传入当地磁偏角 decl，选真北时传 0）
-  function mapLuopanSvg({ size = 320, rotate = 0, opacity = 0.92 } = {}) {
+  // lines = 盘内的放射线："palace" 只画八宫分界；"mountain" 再加二十四山分界（虚线）；"center" 再加每山正中线（点线）
+  function mapLuopanSvg({ size = 320, rotate = 0, opacity = 0.92, lines = "mountain" } = {}) {
     const C = 200, R_OUT = 176, R_M_OUT = 165, R_M_IN = 132;
     const pt = (deg, r) => [C + r * Math.sin(deg * RAD), C - r * Math.cos(deg * RAD)];
     const f = v => v.toFixed(2);
@@ -281,7 +282,22 @@
       const rm = (R_M_OUT + R_M_IN) / 2;
       s += `<text x="${C}" y="${f(C - rm)}" text-anchor="middle" dominant-baseline="central" transform="rotate(${m.center} ${C} ${C})" style="fill:${col};font-family:'STKaiti','Kaiti SC','Songti SC','Noto Serif CJK SC',serif;font-size:20px;font-weight:700">${m.name}</text>`;
     }
-    // 八宫内放射分界线（从圆心直通二十四山内圈）
+    // 二十四山分界线（虚线，从圆心附近直通二十四山内圈；和八宫分界重合的三条留给下面的实线）
+    if (lines === "mountain" || lines === "center") {
+      for (let i = 0; i < 24; i++) {
+        if (i % 3 === 1) continue;
+        const [x1, y1] = pt(i * 15 + 7.5, 10), [x2, y2] = pt(i * 15 + 7.5, R_M_IN);
+        s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:0.9;stroke-dasharray:5 3;opacity:0.8"/>`;
+      }
+    }
+    // 每山正中线（点线，例如午 180°、丙 165°、丁 195°），看"正向 / 兼向"用
+    if (lines === "center") {
+      for (let i = 0; i < 24; i++) {
+        const [x1, y1] = pt(i * 15, 10), [x2, y2] = pt(i * 15, R_M_IN);
+        s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:0.8;stroke-dasharray:1.2 3.2;opacity:0.75"/>`;
+      }
+    }
+    // 八宫内放射分界线（实线，从圆心直通二十四山内圈）
     for (let i = 0; i < 8; i++) {
       const [x2, y2] = pt(i * 45 + 22.5, R_M_IN);
       s += `<line x1="${C}" y1="${C}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:1.15;opacity:0.85"/>`;
