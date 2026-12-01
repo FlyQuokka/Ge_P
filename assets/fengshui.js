@@ -251,6 +251,47 @@
     return s + "</svg>";
   }
 
+  // ---------- 地图叠图专用：全透明红线二十四山大太极罗盘（无任何白底遮挡，0°–350° 刻度 + 二十四山 + 八宫分界线） ----------
+  // rotate = 相对地图正北顺时针旋转的度数（选磁北罗盘时传入当地磁偏角 decl，选真北时传 0）
+  function mapLuopanSvg({ size = 320, rotate = 0, opacity = 0.92 } = {}) {
+    const C = 200, R_OUT = 176, R_M_OUT = 165, R_M_IN = 132;
+    const pt = (deg, r) => [C + r * Math.sin(deg * RAD), C - r * Math.cos(deg * RAD)];
+    const f = v => v.toFixed(2);
+    const col = "#c62f26";
+    let s = `<svg class="map-luopan" viewBox="0 0 400 400" width="${size}" height="${size}" style="opacity:${f(opacity)}" aria-hidden="true"><g transform="rotate(${f(rotate)} ${C} ${C})">`;
+    for (const [r, w] of [[R_OUT, 1.35], [R_M_OUT, 1.25], [R_M_IN, 1.25]]) {
+      s += `<circle cx="${C}" cy="${C}" r="${r}" style="fill:none;stroke:${col};stroke-width:${w}"/>`;
+    }
+    // 0°–359° 刻度与每 10° 度数标尺（全透明无白底）
+    for (let d = 0; d < 360; d++) {
+      const is10 = d % 10 === 0, is5 = d % 5 === 0;
+      const r2 = is10 ? R_OUT : is5 ? R_M_OUT + 8 : R_M_OUT + 5;
+      const [x1, y1] = pt(d, R_M_OUT), [x2, y2] = pt(d, r2);
+      s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:${is10 ? 1.3 : is5 ? 0.9 : 0.55}"/>`;
+      if (is10) {
+        s += `<text x="${C}" y="${C - 187}" text-anchor="middle" dominant-baseline="central" transform="rotate(${d} ${C} ${C})" style="fill:${col};font-size:11px;font-weight:700">${d}</text>`;
+      }
+    }
+    // 二十四山分格线与汉字（顺着圆周放射排布，全透明红字，底下区名一目了然）
+    for (let i = 0; i < 24; i++) {
+      const [x1, y1] = pt(i * 15 + 7.5, R_M_IN), [x2, y2] = pt(i * 15 + 7.5, R_M_OUT);
+      s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:1.1"/>`;
+    }
+    for (const m of MOUNTAINS) {
+      const rm = (R_M_OUT + R_M_IN) / 2;
+      s += `<text x="${C}" y="${f(C - rm)}" text-anchor="middle" dominant-baseline="central" transform="rotate(${m.center} ${C} ${C})" style="fill:${col};font-family:'STKaiti','Kaiti SC','Songti SC','Noto Serif CJK SC',serif;font-size:20px;font-weight:700">${m.name}</text>`;
+    }
+    // 八宫内放射分界线（从圆心直通二十四山内圈）
+    for (let i = 0; i < 8; i++) {
+      const [x2, y2] = pt(i * 45 + 22.5, R_M_IN);
+      s += `<line x1="${C}" y1="${C}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:1.15;opacity:0.85"/>`;
+    }
+    // 正北 0° 醒目小三角与圆心十字准星
+    s += `<path d="M${C} ${C - R_OUT - 3}L${C - 4} ${C - R_OUT + 4}L${C + 4} ${C - R_OUT + 4}Z" style="fill:${col}"/>`;
+    s += `<circle cx="${C}" cy="${C}" r="3.6" style="fill:${col}"/>`;
+    return s + "</g></svg>";
+  }
+
   // ============================================================
   //  玄空飞星
   // ============================================================
@@ -1249,14 +1290,14 @@
     version: "0.2",
     ready: false,   // 找房页面的「风水」检查和地图图层还没接上；接上以后改成 true
     TRIGRAMS, TRIGRAM_ORDER, MOUNTAINS, DIR8, DIR8_EN, ELEMENTS, ELEMENTS_EN,
-    norm, dir8, dirIndex, dirName, mountainAt, mName, tName, elName, lineInfo, geomag, declination, compass, bearing, luopanSvg,
+    norm, dir8, dirIndex, dirName, mountainAt, mName, tName, elName, lineInfo, geomag, declination, compass, bearing, luopanSvg, mapLuopanSvg,
     // 玄空飞星
     DIR_PALACE, PALACE_DIR, PALACE_TRIGRAM, STARS, STATE, KIND_INFO, period, periodStart, periodName, flyStars, chart, kindText,
     starName, starEl, starState, stateText, goodState, badState, combo, annualCenter, fsYear, flipDeg, mirrorDir, view, roomAdvice,
     // 梅花易数
     cast, castByTime, castByNumber, hexagram, tiyong, HEX,
     // 峦头
-    fetchSurroundings, fetchElevation, analyzeForm, estimateFacing, streetFromAddress, POI_TYPES, relText, fmtDist,
+    fetchSurroundings, fetchElevation, analyzeForm, estimateFacing, streetFromAddress, projector, parseOsm, nearestOnLine, POI_TYPES, relText, fmtDist,
     evaluate,
     // 找房页面的接口（ready 是 true 时才会被调用）
     //   check(candidate, ctx)：候选房源「风水」那一行，返回 { level: "ok" | "info" | "warn" | "bad", text, detail }

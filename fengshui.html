@@ -199,6 +199,32 @@
   .wtag.study { border-color: var(--info); color: var(--info); }
   .wtag.avoid { border-color: var(--warn); color: var(--warn); }
 
+  /* 地图大太极二十四山透明罗盘与控制栏 */
+  .luo-ring-mk { pointer-events: none !important; background: transparent !important; border: 0 !important; }
+  .luo-ring-mk svg { display: block; }
+  .luo-hub { width: 28px; height: 28px; border-radius: 50%; background: transparent; border: 1.8px dashed #c62f26;
+             display: grid; place-items: center; cursor: grab; }
+  .luo-hub:active { cursor: grabbing; }
+  .luo-hub i { width: 7px; height: 7px; border-radius: 50%; background: #c62f26; display: block; }
+  .luo-panel { margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: 10px; background: var(--page); display: grid; gap: 8px; font-size: 13px; }
+  .luo-presets { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+
+  /* 反向 AI 选房（三级漏斗） */
+  .rev-jump { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--c-red-bg); border: 1px solid rgba(200, 64, 42, 0.25);
+              display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; font-size: 13.5px; }
+  .rev-stage { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--grid); }
+  .rev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(265px, 100%), 1fr)); gap: 10px; margin-top: 10px; }
+  .rev-card { border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px; background: var(--page); display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.5; }
+  .rev-card.active { border-color: var(--c-red); box-shadow: inset 0 0 0 1px var(--c-red); background: var(--surface); }
+  .rev-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .rev-top b { font-size: 15px; color: var(--ink); }
+  .rev-score { font-size: 15px; font-weight: 760; color: var(--c-red); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rev-meta { color: var(--muted); font-size: 12px; }
+  .rev-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .side-cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 8px 0 10px; }
+  .side-box { border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px; background: var(--page); font-size: 13px; }
+  .side-box.better { border-color: var(--good); background: var(--surface); }
+
   /* 梅花 */
   .hexes { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end; margin: 8px 0 4px; }
   .hex { text-align: center; font-size: 13px; }
@@ -289,7 +315,37 @@
         <button type="button" data-v="street" aria-pressed="true" data-en="Street map">街道图</button>
         <button type="button" data-v="aerial" aria-pressed="false" data-en="Aerial">航拍图</button>
       </div>
+      <button class="btn small" id="luoToggleBtn" type="button" aria-pressed="false" data-en="🧭 Show 24-mountain compass">🧭 显示罗盘</button>
       <span id="houseLabel"></span>
+    </div>
+    <div class="luo-panel" id="luoPanel" hidden>
+      <div class="luo-presets">
+        <span style="color:var(--muted);font-weight:600" data-en="Taiji centre:">立极中心：</span>
+        <button class="btn small" type="button" data-luo-city="perth" data-en="Perth Town Hall">珀斯市政厅</button>
+        <button class="btn small" type="button" data-luo-city="sydney" data-en="Sydney Town Hall">悉尼市政厅</button>
+        <button class="btn small" type="button" data-luo-city="melbourne" data-en="Melbourne Town Hall">墨尔本市政厅</button>
+        <button class="btn small" type="button" data-luo-city="brisbane" data-en="Brisbane City Hall">布里斯班市政厅</button>
+        <button class="btn small" type="button" data-luo-city="adelaide" data-en="Adelaide Town Hall">阿德莱德市政厅</button>
+        <button class="btn small" type="button" data-luo-city="hobart" data-en="Hobart Town Hall">霍巴特市政厅</button>
+        <button class="btn small" type="button" id="luoToMapBtn" data-en="Map centre">移到画面中心</button>
+        <button class="btn small" type="button" id="luoToHouseBtn" data-en="Snap to house">移到当前房子</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center">
+        <div class="seg" id="luoNorth" role="group" aria-label="罗盘北向" data-en-aria-label="Compass north">
+          <button type="button" data-v="mag" aria-pressed="true" data-en="Magnetic north (traditional)">磁北（传统罗盘，含磁偏角）</button>
+          <button type="button" data-v="true" aria-pressed="false" data-en="True north (map)">真北（地图上北下南）</button>
+        </div>
+        <label style="display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)">
+          <span data-en="Ring size">盘面大小</span>
+          <input id="luoSize" type="range" min="210" max="480" step="10" value="320" style="width:100px">
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)">
+          <span data-en="Opacity">深浅</span>
+          <input id="luoAlpha" type="range" min="0.35" max="1" step="0.05" value="0.88" style="width:85px">
+        </label>
+        <span class="hint" data-en="Drag the red bullseye at the centre of the compass to place the Taiji origin anywhere on the map.">可直接拖动地图上罗盘圆心的红圈，把立极点移到任意位置（如市政厅、龙脉落脉处或屋心）。</span>
+      </div>
+      <div id="luoReadout" style="color:var(--ink-2);line-height:1.55"></div>
     </div>
     <p class="hint" id="lotTip" style="margin-top:6px" hidden></p>
   </section>
@@ -346,6 +402,10 @@
         <div class="ctl"><label class="check"><input id="bRemember" type="checkbox"><span data-en="Remember on this device">在这台设备上记住</span></label>
           <button class="btn small" id="bClear" type="button" data-en="Clear all birth details">清除出生资料</button></div></div>
     </div>
+    <div class="rev-jump">
+      <span data-en="Haven't picked a house yet? Use your family's BaZi &amp; Zi Wei above to search backwards for matching suburbs, streets and house numbers.">还没定哪套房？填好上面自己或家人的八字后，可反向推算适合住哪个区、哪条街、几号：</span>
+      <button class="btn small primary" id="jumpReverseBtn" type="button" data-en="🧭 Reverse AI Home Finder ↓">🧭 去反向 AI 选房 ↓</button>
+    </div>
   </section>
 
   <!-- ④ 梅花起卦 -->
@@ -380,6 +440,56 @@
     <section class="card" id="rRooms"></section>
   </div>
 
+  <!-- ⑤ 反向 AI 选房：按全家八字 + 紫微找区 → 找街 → 找具体门牌号 -->
+  <section class="card" id="cardReverse">
+    <h2><span class="step">AI</span><span data-en="Reverse AI Home Finder (BaZi &amp; Zi Wei → Suburb → Street → Number)">反向 AI 选房：按全家八字找区 · 找街 · 找门牌号</span></h2>
+    <p class="hint" data-l="zh">和上面“已知房子测吉凶”相反：这里<b>从第 3 步你和家人的八字 + 紫微斗数出发</b>，结合正向玄空飞星与峦头知识，按<b>「全城筛区 → 区内筛好街 → 街道精筛具体几号」</b>逐层缩小范围。</p>
+    <p class="hint" data-l="en">Instead of testing one address, this works backwards from your family's BaZi &amp; Zi Wei in step 3 — narrowing down <b>City Suburbs → Best Residential Streets → Specific House Numbers</b> using flying stars, landforms and official state cadastre data.</p>
+    <details style="margin-top:8px;font-size:13px;color:var(--ink-2)">
+      <summary style="cursor:pointer;font-weight:600" data-en="About computing power &amp; how the 3-stage funnel works (tap to read)">算力说明：为什么分「区 → 街 → 几号」三级精筛？（点开看）</summary>
+      <div style="margin-top:6px;line-height:1.65" data-l="zh">一座首府城市有几十万至上百万套住宅，浏览器无法一次性把全城每栋房的路网、水系、坡度和地籍全部拉下来硬算。为了既不卡顿又能真正精确到门牌号，这里采用<b>三级漏斗</b>：<br>
+        <b>① 全城筛区（毫秒级）</b>：以城市太极点（如珀斯市政厅、悉尼市政厅，或你在第 1 步地图拖动的罗盘圆心）立极，按全家八字喜用神 + 紫微财禄/田宅/文昌/化忌方位，瞬间算完整个首府几百个区；<br>
+        <b>② 区内筛好街（约 3 秒）</b>：点选心仪的区后，实时拉取该区的 OpenStreetMap 路网水系与地形，推算每条街两侧房屋的天然朝向（优先选<b>旺山旺向 + 合全家喜用</b>），并自动扣减紧邻主干道、铁路、变电站、高压线、医院、墓地的街道；<br>
+        <b>③ 精筛具体几号（约 2 秒）</b>：点选推荐街道后，实时查询<b>澳洲州政府官方地籍地址库</b>列出整条街真实存在的门牌号，区分<b>单号侧 vs 双号侧</b>（马路两侧朝向相差 180°，往往一侧旺山旺向、对侧上山下水！），逐号排查丁字路口路冲与反弓，再叠加门牌梅花卦象与河图尾数五行，推荐具体几号（后屋/单元房入户门若转向车道，点“带入第 1 步”在航拍图核对即可）。</div>
+      <div style="margin-top:6px;line-height:1.65" data-l="en">A capital city has hundreds of thousands of lots — querying road geometry, terrain and cadastre for every house at once isn't feasible in a browser. Instead, a <b>3-stage funnel</b> reaches street-number precision cleanly:<br>
+        <b>① Suburbs (milliseconds)</b>: scores every suburb from the city Taiji origin (e.g. Perth Town Hall, Sydney Town Hall, or your custom compass overlay centre) against your family's BaZi elements &amp; Zi Wei sectors;<br>
+        <b>② Streets (~3 s)</b>: fetches real OpenStreetMap roads, waterways, facilities and elevation for the chosen suburb, finding quiet streets whose natural house bearings form prosperous flying-star charts while avoiding arterial noise, rail and negative facilities;<br>
+        <b>③ House numbers (~2 s)</b>: queries official state government address databases for real house numbers on that street, separates odd vs even sides (180° opposite orientations!), checks each number for T-junction road-rush, and scores Meihua &amp; Hetu number harmony.</div>
+    </details>
+    <div class="form" style="margin-top:12px">
+      <div class="row"><span class="lbl" data-en="Taiji origin">城市 / 立极点</span>
+        <div class="ctl"><select id="revCity"></select>
+          <span class="hint" id="revCenterHint"></span></div></div>
+      <div class="row"><span class="lbl" data-en="Search radius">距离范围</span>
+        <div class="ctl"><select id="revRadius">
+          <option value="15" data-en="Within 15 km (inner &amp; middle ring)">15 公里内（近中环）</option>
+          <option value="25" data-en="Within 25 km">25 公里内</option>
+          <option value="35" selected data-en="Within 35 km (metro area)">35 公里内（都会圈，推荐）</option>
+          <option value="55" data-en="Within 55 km (outer metro)">55 公里内（含远郊）</option>
+          <option value="0" data-en="Whole state (no limit)">全州不限</option>
+        </select>
+        <select id="revPeriod" aria-label="元运" data-en-aria-label="Building period">
+          <option value="9" selected data-en="Period 9 (2024–2043 / newly renovated)">按九运选朝向（2024–2043 新房或准备大修翻新）</option>
+          <option value="8" data-en="Period 8 (built 2004–2023, unrenovated)">按八运选朝向（2004–2023 建、暂不大修）</option>
+          <option value="7" data-en="Period 7 (built 1984–2003, unrenovated)">按七运选朝向（1984–2003 建、暂不大修）</option>
+        </select></div></div>
+      <div class="row"><span class="lbl"></span>
+        <div class="ctl">
+          <button class="btn primary" id="revGoBtn" type="button" data-en="1. Find best suburbs for my family">① 按八字开始反向找区</button>
+          <span class="hint" id="revStatus" role="status"></span>
+        </div></div>
+      <div class="row"><span class="lbl" data-en="Or pick a suburb">或直接指定区</span>
+        <div class="ctl">
+          <input id="revDirectInput" type="search" style="width:210px" placeholder="如 Willetton / Chatswood" data-en-placeholder="e.g. Willetton / Chatswood" autocomplete="off">
+          <button class="btn small" id="revDirectBtn" type="button" data-en="Scan streets &amp; numbers in this suburb">直接深挖这个区的街道与门牌</button>
+        </div></div>
+    </div>
+    <div id="revProfileBox" hidden></div>
+    <div id="revStage1Box" hidden></div>
+    <div id="revStage2Box" hidden></div>
+    <div id="revStage3Box" hidden></div>
+  </section>
+
   <footer>
     <p data-l="zh"><b>说明</b>：风水、八字、梅花易数是传统文化，本页按常见的规则计算，各派做法不完全一样（例如替卦、南半球对调、喜用神的取法），<b>只供参考</b>，不构成买房、健康、财务方面的建议。买房请以产权调查、建筑检查和专业意见为准。</p>
     <p data-l="en"><b>Note</b>: feng shui, BaZi and Meihua are traditional practices. This page follows common rules, and schools differ (for example on replacement stars, southern-hemisphere flipping and how favourable elements are chosen). <b>It is for reference only</b> and is not property, health or financial advice — rely on title searches, building inspections and professional advice when buying.</p>
@@ -399,14 +509,15 @@
 <script src="assets/calendar.js?v=1"></script>
 <script src="assets/cn_districts.js?v=1"></script>
 <script src="assets/ziwei.js?v=1"></script>
-<script src="assets/fengshui.js?v=6"></script>
-<script src="assets/au_address.js?v=2"></script>
+<script src="assets/fengshui.js?v=8"></script>
+<script src="assets/au_address.js?v=3"></script>
+<script src="assets/reverse_hunt.js?v=1"></script>
 <script>
 "use strict";
 // ============================================================
 //  设置、小工具
 // ============================================================
-const FS = window.FengShui, CAL = window.GEPCal, ZW = window.GEPZiwei, en = !!GEP.en;
+const FS = window.FengShui, CAL = window.GEPCal, ZW = window.GEPZiwei, REV = window.GEPReverse, en = !!GEP.en;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 const STORE = "ge_p_fengshui";              // 房子的位置、朝向、年份、起卦方法（不是个人资料）
@@ -459,7 +570,8 @@ const placeById = id => { const [g, i] = String(id).split(":").map(Number); retu
 //  保存的设置
 // ============================================================
 const st = { lat: null, lng: null, label: "", address: "", ring: null, region: null, facing: null, facingAuto: false, degMode: "true",
-             year: "", mhHow: "time", mhNum: "", mhAt: "", basemap: "street" };
+             year: "", mhHow: "time", mhNum: "", mhAt: "", basemap: "street",
+             luoOn: false, luoLat: null, luoLng: null, luoCityId: "", luoLabel: "", luoNorth: "mag", luoSize: 320, luoAlpha: 0.88 };
 let langSwap = null;
 function load() {
   try {
@@ -489,6 +601,7 @@ function saveBirth() {
 //  地图
 // ============================================================
 let map, baseLayers = {}, houseMarker = null, facingHandle = null, draggingFacing = false, lotLayer, facingLayer, featureLayer, featureMarkers = {};
+let luoLayer = null, luoHub = null, draggingLuo = false;
 // 把政府地图服务的图片切成地图瓦片（西澳航拍图用；和找房页面一样）
 const ArcExport = L.TileLayer.extend({
   getTileUrl(c) {
@@ -531,18 +644,21 @@ function initMap() {
     { maxZoom: 20, maxNativeZoom: 19, attribution: T("航拍图 &copy; State of Tasmania（theLIST，CC BY-NC-ND 3.0 AU）", "Aerial &copy; State of Tasmania (theLIST, CC BY-NC-ND 3.0 AU)") });
   lotLayer = L.layerGroup().addTo(map);
   facingLayer = L.layerGroup().addTo(map);
+  luoLayer = L.layerGroup().addTo(map);
   featureLayer = L.layerGroup().addTo(map);
   seg($("basemap"), st.basemap);
   onSeg($("basemap"), v => { st.basemap = v; save(); showBasemap(); });
   showBasemap();
   map.on("click", e => setHouse({ lat: e.latlng.lat, lng: e.latlng.lng, keepAddress: true, lookupLot: true }));
   map.on("zoomend", () => { if (st.lat != null && st.facing != null) drawFacing(); });
+  map.on("moveend", () => { if (st.basemap === "aerial") showBasemap(); });
   map.on("focus", () => map.scrollWheelZoom.enable());
   map.on("blur", () => map.scrollWheelZoom.disable());
 }
-// 航拍图按房子所在的州；南澳、北领地没有公开的航拍图，用街道图
+// 航拍图按当前地图视野所在的州；南澳、北领地没有公开的航拍图，用街道图
 function showBasemap() {
-  const s = st.lat != null ? stateOf(st.lat, st.lng) : "WA";
+  const c = map ? map.getCenter() : (st.lat != null ? { lat: st.lat, lng: st.lng } : { lat: -31.95, lng: 115.86 });
+  const s = stateOf(c.lat, c.lng);
   const want = st.basemap === "aerial" && baseLayers[s] ? s : "street";
   for (const [k, layer] of Object.entries(baseLayers)) { if (k === want) layer.addTo(map); else if (map.hasLayer(layer)) map.removeLayer(layer); }
   const aerialBtn = $("basemap").querySelector('[data-v="aerial"]');
@@ -560,6 +676,116 @@ function drawHouse() {
   } else houseMarker.setLatLng([st.lat, st.lng]);
   if (st.ring) L.polygon(st.ring.map(p => [p[1], p[0]]), { color: "#c8402a", weight: 2, fillOpacity: 0.06, interactive: false }).addTo(lotLayer);
   $("houseLabel").innerHTML = `<b>${esc(houseName())}</b> · ${st.lat.toFixed(5)}, ${st.lng.toFixed(5)}`;
+  if (st.luoOn) updateLuoReadout();
+}
+
+// ---------- 第 1 步地图上的「大太极二十四山透明罗盘」叠图（可隐藏、可拖圆心、支持市政厅立极） ----------
+function ensureLuoCenter() {
+  if (st.luoLat != null && st.luoLng != null) return;
+  if (st.lat != null && st.lng != null) {
+    st.luoLat = st.lat; st.luoLng = st.lng; st.luoCityId = ""; st.luoLabel = houseName();
+  } else {
+    const pth = REV.CITY_CENTERS[0];
+    st.luoLat = pth.lat; st.luoLng = pth.lng; st.luoCityId = pth.id; st.luoLabel = T(pth.shortZh, pth.shortEn);
+  }
+}
+function luoOriginName() {
+  if (st.luoCityId) {
+    const c = REV.CITY_CENTERS.find(x => x.id === st.luoCityId);
+    if (c) return T(c.shortZh, c.shortEn);
+  }
+  return st.luoLabel || T("自定义立极点", "Custom Taiji origin");
+}
+function updateLuoReadout() {
+  const el = $("luoReadout");
+  if (!el || !st.luoOn || st.luoLat == null) return;
+  const decl = FS.declination(st.luoLat, st.luoLng);
+  const name = luoOriginName();
+  let html = `<b>${T("当前立极中心：", "Current Taiji origin: ")}${esc(name)}</b>（${st.luoLat.toFixed(5)}, ${st.luoLng.toFixed(5)} · ${T(`当地磁偏角 ${decl >= 0 ? "东偏" : "西偏"} ${r1(Math.abs(decl))}°`, `magnetic declination ${r1(Math.abs(decl))}° ${decl >= 0 ? "E" : "W"}`)}）`;
+  if (st.lat != null && st.lng != null) {
+    const dy = (st.lat - st.luoLat) * 110.54, dx = (st.lng - st.luoLng) * 111.32 * Math.cos(((st.lat + st.luoLat) / 2) * Math.PI / 180);
+    const km = Math.hypot(dx, dy);
+    if (km >= 0.03) {
+      const tb = FS.bearing([st.luoLng, st.luoLat], [st.lng, st.lat]);
+      const mb = FS.norm(tb - decl);
+      const dIdx = FS.dirIndex(mb), mtn = FS.mountainAt(mb), tri = FS.TRIGRAMS[FS.TRIGRAM_ORDER[dIdx]];
+      const distStr = km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(2)} km`;
+      html += `<br>${T(`📍 当前选中的房子位于此立极点的：<b>${FS.dirName(dIdx)}（${tri.name}宫 · ${mtn.name}山，罗盘 ${r1(mb)}° / 真北 ${r1(tb)}°，距离 ${distStr}）</b>`,
+                       `📍 Selected home from this origin: <b>${FS.dirName(dIdx)} (${tri.py} ${tri.name} palace · ${FS.mName(mtn)}, compass ${r1(mb)}° / true ${r1(tb)}°, ${distStr} away)</b>`)}`;
+    }
+  }
+  el.innerHTML = html;
+}
+function drawMapLuopan() {
+  const btn = $("luoToggleBtn"), panel = $("luoPanel");
+  if (btn) {
+    btn.setAttribute("aria-pressed", String(!!st.luoOn));
+    btn.textContent = st.luoOn ? T("🧭 隐藏罗盘", "🧭 Hide compass") : T("🧭 显示罗盘", "🧭 Show 24-mountain compass");
+  }
+  if (panel) panel.hidden = !st.luoOn;
+  if (!luoLayer) return;
+  luoLayer.clearLayers();
+  if (!st.luoOn) {
+    if (luoHub && map.hasLayer(luoHub)) map.removeLayer(luoHub);
+    return;
+  }
+  ensureLuoCenter();
+  seg($("luoNorth"), st.luoNorth || "mag");
+  $("luoSize").value = st.luoSize || 320;
+  $("luoAlpha").value = st.luoAlpha != null ? st.luoAlpha : 0.88;
+  const c = [st.luoLat, st.luoLng];
+  const decl = FS.declination(st.luoLat, st.luoLng);
+  const rot = (st.luoNorth || "mag") === "mag" ? decl : 0;
+  const sz = Number(st.luoSize) || 320;
+  const alpha = st.luoAlpha != null ? Number(st.luoAlpha) : 0.88;
+
+  // 向全城延伸的八宫放射大虚线（45 公里），把罗盘放在市政厅缩小时能一眼看清各区、河流落在哪一卦
+  for (let i = 0; i < 8; i++) {
+    const brg = i * 45 + 22.5 + rot;
+    L.polyline([c, destLL(st.luoLat, st.luoLng, brg, 45000)], { color: "#c62f26", weight: 1.35, opacity: alpha * 0.55, dashArray: "6 6", interactive: false }).addTo(luoLayer);
+  }
+  // 二十四山精细全透明矢量罗盘（无任何白底，不拦截鼠标点击，方便透过盘面直接看区名或点选屋顶）
+  L.marker(c, {
+    interactive: false, keyboard: false,
+    icon: L.divIcon({ className: "luo-ring-mk", html: FS.mapLuopanSvg({ size: sz, rotate: rot, opacity: alpha }), iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] })
+  }).addTo(luoLayer);
+
+  // 圆心可拖动立极准星
+  if (!luoHub) {
+    luoHub = L.marker(c, {
+      draggable: true, zIndexOffset: 950,
+      icon: L.divIcon({ className: "", html: '<div class="luo-hub"><i></i></div>', iconSize: [30, 30], iconAnchor: [15, 15] }),
+      title: T("拖动圆心红圈，可把二十四山罗盘移到任意立极点（如市政厅）", "Drag the bullseye to move the 24-mountain compass anywhere")
+    });
+    luoHub.on("dragstart", () => { draggingLuo = true; });
+    luoHub.on("drag", () => {
+      const p = luoHub.getLatLng();
+      st.luoLat = p.lat; st.luoLng = p.lng; st.luoCityId = ""; st.luoLabel = T("地图拖动立极点", "Dragged Taiji point");
+      drawMapLuopan();
+    });
+    luoHub.on("dragend", () => {
+      draggingLuo = false;
+      save();
+      drawMapLuopan();
+      syncRevCenterHint();
+    });
+  }
+  if (!map.hasLayer(luoHub)) luoHub.addTo(map);
+  if (!draggingLuo) luoHub.setLatLng(c);
+  updateLuoReadout();
+}
+function setLuoOrigin(lat, lng, label, zoom, cityId = "") {
+  st.luoOn = true;
+  st.luoLat = lat;
+  st.luoLng = lng;
+  st.luoCityId = cityId;
+  st.luoLabel = label || "";
+  save();
+  if (zoom != null) map.setView([lat, lng], zoom);
+  else map.panTo([lat, lng]);
+  showBasemap();
+  drawMapLuopan();
+  syncRevCenterHint();
 }
 // 朝向线（红 = 向，可直接拖箭头尖端调方向；灰虚线 = 坐）和八方分界线（随地图缩放自适应长度，放大看屋顶时也都在视野内）
 function drawFacing() {
@@ -570,7 +796,13 @@ function drawFacing() {
   }
   const t = trueFacing(), cp = FS.compass(t, st.lat, st.lng);
   const a = [st.lat, st.lng];
-  const z = map ? map.getZoom() : 18, k = Math.max(0.28, Math.min(2.4, Math.pow(2, 18 - z)));
+  const z = map ? map.getZoom() : 18;
+  // 缩放到全城视角（< 15.5 级，如用市政厅大太极罗盘看全城）时隐藏单栋屋顶的微观朝向文字，避免叠成一团
+  if (z < 15.5) {
+    if (facingHandle && map.hasLayer(facingHandle)) map.removeLayer(facingHandle);
+    return;
+  }
+  const k = Math.max(0.28, Math.min(2.4, Math.pow(2, 18 - z)));
   const shaftM = 34 * k, tipM = 40 * k, wingM = 30 * k, backM = 24 * k, secM = 115 * k, lblM = 62 * k;
   L.polyline([a, destLL(st.lat, st.lng, t, shaftM)], { color: "#c8402a", weight: 4, interactive: false }).addTo(facingLayer);
   const tip = destLL(st.lat, st.lng, t, tipM), l = destLL(st.lat, st.lng, t - 9, wingM), r = destLL(st.lat, st.lng, t + 9, wingM);
@@ -1751,21 +1983,409 @@ function renderRooms(ev, family) {
 }
 
 // ============================================================
+//  ⑤ 大太极罗盘交互 & 反向 AI 选房（区 → 街道 → 具体门牌号）
+// ============================================================
+let revState = { stage1: null, stage2: null, stage3: null, activeSubIdx: -1, activeStIdx: -1 };
+
+function syncRevCenterHint() {
+  const sel = $("revCity"), hint = $("revCenterHint");
+  if (!sel || !hint) return;
+  if (sel.value === "luopan") {
+    ensureLuoCenter();
+    const s = stateOf(st.luoLat, st.luoLng);
+    hint.textContent = T(`当前用地图罗盘圆心：${st.luoLabel || "自定义点"}（${st.luoLat.toFixed(4)}, ${st.luoLng.toFixed(4)} · ${s}）`,
+                         `Using map compass centre: ${st.luoLabel || "Custom"} (${st.luoLat.toFixed(4)}, ${st.luoLng.toFixed(4)} · ${s})`);
+  } else {
+    const c = REV.CITY_CENTERS.find(x => x.id === sel.value) || REV.CITY_CENTERS[0];
+    hint.textContent = T(`立极坐标：${c.lat.toFixed(4)}, ${c.lng.toFixed(4)}（可在第 1 步点“显示罗盘”查看全城方位线）`,
+                         `Origin: ${c.lat.toFixed(4)}, ${c.lng.toFixed(4)} (click 'Show compass' in step 1 to view on map)`);
+  }
+}
+
+function setupLuopanUI() {
+  $("luoToggleBtn").addEventListener("click", () => {
+    st.luoOn = !st.luoOn;
+    if (st.luoOn) ensureLuoCenter();
+    save();
+    drawMapLuopan();
+  });
+  document.querySelectorAll("[data-luo-city]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const c = REV.CITY_CENTERS.find(x => x.id === btn.dataset.luoCity);
+      if (!c) return;
+      setLuoOrigin(c.lat, c.lng, T(c.shortZh, c.shortEn), 12, c.id);
+      if ($("revCity")) { $("revCity").value = c.id; syncRevCenterHint(); }
+    });
+  });
+  $("luoToMapBtn").addEventListener("click", () => {
+    const c = map.getCenter();
+    setLuoOrigin(c.lat, c.lng, T("当前画面中心", "Map centre"), null);
+  });
+  $("luoToHouseBtn").addEventListener("click", () => {
+    if (st.lat == null) { showLotTip(T("请先搜索地址或在地图上点选一套房子", "Pick or search a house on the map first")); return; }
+    setLuoOrigin(st.lat, st.lng, houseName(), Math.max(map.getZoom(), 17));
+  });
+  onSeg($("luoNorth"), v => { st.luoNorth = v; save(); drawMapLuopan(); });
+  $("luoSize").addEventListener("input", e => { st.luoSize = Number(e.target.value) || 320; drawMapLuopan(); });
+  $("luoSize").addEventListener("change", () => save());
+  $("luoAlpha").addEventListener("input", e => { st.luoAlpha = Number(e.target.value); drawMapLuopan(); });
+  $("luoAlpha").addEventListener("change", () => save());
+}
+
+function domainSuburbUrl(sub) {
+  const slug = String(sub.n || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return `https://www.domain.com.au/sale/${slug}-${String(sub.state || "").toLowerCase()}-${sub.p}/`;
+}
+
+function resolveRevOrigin() {
+  const val = $("revCity").value;
+  if (val === "luopan") {
+    ensureLuoCenter();
+    const s = stateOf(st.luoLat, st.luoLng);
+    return { state: s === "NT" ? "WA" : s, lat: st.luoLat, lng: st.luoLng, label: st.luoLabel || T("地图罗盘中心", "Compass centre") };
+  }
+  const c = REV.CITY_CENTERS.find(x => x.id === val) || REV.CITY_CENTERS[0];
+  return { state: c.state, lat: c.lat, lng: c.lng, label: T(c.shortZh, c.shortEn) };
+}
+
+async function runReverseStage1(scrollToIt) {
+  const status = $("revStatus");
+  status.textContent = T("正在加载区域库并计算全家八字紫微方位……", "Loading suburbs and matching your family's charts…");
+  $("revGoBtn").disabled = true;
+  try {
+    const idx = await window.GEPAddr.loadSuburbIndex();
+    const family = computeFamily();
+    const orig = resolveRevOrigin();
+    const maxDistKm = Number($("revRadius").value) || 0;
+    const period = Number($("revPeriod").value) || 9;
+    const res = REV.rankSuburbs({
+      suburbs: idx.all, state: orig.state, centerLat: orig.lat, centerLng: orig.lng,
+      maxDistKm, people: family.peopleForEval, period
+    });
+    revState = { stage1: { ...res, family, orig, period }, stage2: null, stage3: null, activeSubIdx: -1, activeStIdx: -1 };
+    $("revStage2Box").hidden = true;
+    $("revStage3Box").hidden = true;
+    renderReverseProfile();
+    renderReverseStage1();
+    status.textContent = T(`已扫描 ${res.list.length} 个区（毫秒级完成）。点下面任意区的「深挖好街与门牌」继续精确到街道和几号。`,
+                           `Scanned ${res.list.length} suburbs. Click 'Scan streets & numbers' on any suburb below to narrow down to streets and house numbers.`);
+    if (scrollToIt) $("cardReverse").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) {
+    status.innerHTML = `<span class="error">${esc(e.message || T("计算失败", "Failed"))}</span>`;
+  } finally {
+    $("revGoBtn").disabled = false;
+  }
+}
+
+function renderReverseProfile() {
+  const s1 = revState.stage1;
+  if (!s1) return;
+  const p = s1.profile, fam = s1.family;
+  const box = $("revProfileBox");
+  box.hidden = false;
+
+  const whoNote = fam.list.length
+    ? T(`当前按全家 <b>${fam.list.length} 人（${fam.list.map(x => esc(x.name)).join("、")}）</b>的八字喜用神 + 紫微斗数合参`,
+        `Matched for <b>${fam.list.length} family member(s) (${fam.list.map(x => esc(x.name)).join(", ")})</b> using BaZi + Zi Wei`)
+    : `<span class="error">${T("提示：第 3 步还未填写完整的出生资料，下面先按元运通用吉方演示；填好第 3 步出生资料后再点一次「按八字开始反向找区」，就会定制出专属于你们全家的结果！",
+                               "Tip: Step 3 has no complete birth details yet, so general period sectors are shown. Fill in step 3 above and click 'Find best suburbs' again for personalised family results!")}</span>`;
+
+  const topSecs = p.rankedSectors.slice(0, 3).map(s =>
+    `<b>${esc(s.dirName)}（${esc(s.trigramName)} · ${esc(s.elName)}，${s.score}${T("分", "")}）</b>`
+  ).join(en ? ", " : "、");
+  const topOris = p.bestOrientations.slice(0, 4).map(o =>
+    `<span><b>${esc(o.shortLabel)}</b>（${T(`朝${FS.dirName(o.faceDir)}`, `face ${FS.dirName(o.faceDir)}`)}${o.isWsw ? ` · <span style="color:var(--good)">${T("旺山旺向", "prosperous")}</span>` : ""}）</span>`
+  ).join(en ? " · " : "；");
+  const digits = p.goodDigits.join("、");
+
+  box.innerHTML = `<div class="plain-box" style="margin-top:14px;margin-bottom:0">
+    <h3>${T("全家选房画像（反向推算基准）", "Your Family Home-Hunting Blueprint")}</h3>
+    <ul class="plain-list">
+      <li>${whoNote}。</li>
+      <li><b>${T(`相对「${esc(s1.orig.label)}」最旺你们的大方位`, `Best city sectors from ${esc(s1.orig.label)}`)}</b>：${topSecs}。</li>
+      <li><b>${T(`选房优先看的房屋朝向（${FS.periodName(s1.period)}）`, `Best house orientations (${FS.periodName(s1.period)})`)}</b>：${topOris}。</li>
+      <li><b>${T("契合喜用神的门牌尾数（河图五行）", "Auspicious house-number last digits (Hetu)")}</b>：<b>${esc(digits)}</b>（${T(`主旺${FS.elName(p.topEl)}气`, `supports ${FS.elName(p.topEl)}`)}）。</li>
+    </ul>
+  </div>`;
+}
+
+function renderReverseStage1() {
+  const s1 = revState.stage1;
+  const box = $("revStage1Box");
+  if (!s1) { box.hidden = true; return; }
+  box.hidden = false;
+  const top = s1.list.slice(0, 12);
+  if (!top.length) {
+    box.innerHTML = `<div class="rev-stage"><p class="none">${T("这个距离范围内没有找到区域，请把“距离范围”调大再试。", "No suburbs within this radius — widen the search radius above.")}</p></div>`;
+    return;
+  }
+  const cards = top.map((it, idx) => {
+    const why = it.reasons.length
+      ? it.reasons.map(r => esc(r.text)).join("<br>")
+      : esc(T(`合${FS.periodName(s1.period)}吉方气场`, `Aligns with ${FS.periodName(s1.period)} sector`));
+    return `<div class="rev-card${revState.activeSubIdx === idx ? " active" : ""}">
+      <div class="rev-top"><b>${idx + 1}. ${esc(it.name)} <small style="font-weight:500;color:var(--muted)">${esc(it.postcode)}</small></b>
+        <span class="rev-score">${it.score}<small style="font-size:11.5px;font-weight:500;color:var(--muted)"> / 100</small></span></div>
+      <div class="rev-meta">${esc(it.dirName)}${it.isCenter ? "" : ` · ${esc(it.trigramName)} · ${esc(it.mountainName)}${T("山", "")}`} · ${T(`距立极点 ${it.km} km`, `${it.km} km from origin`)} · ${T(`不对调 ${it.stdScore} / 对调 ${it.flipScore}`, `std ${it.stdScore} / flip ${it.flipScore}`)}</div>
+      <div style="font-size:12.5px;color:var(--ink-2)">${why}</div>
+      <div class="rev-actions">
+        <button type="button" class="btn small primary" data-rev-sub-idx="${idx}">${T("② 深挖好街与门牌 →", "2. Scan streets & numbers →")}</button>
+        <button type="button" class="btn small" data-rev-pan="${idx}">${T("在罗盘地图看", "Show on compass map")}</button>
+        <a class="btn small" href="${esc(domainSuburbUrl(it.subEntry))}" target="_blank" rel="noopener">${T("在售房源 ↗", "Listings ↗")}</a>
+      </div>
+    </div>`;
+  }).join("");
+
+  box.innerHTML = `<div class="rev-stage">
+    <h3>${T(`第 1 级 · 推荐居住区（前 ${top.length} 名，共扫描 ${s1.list.length} 个区）`, `Stage 1 · Top ${top.length} Matching Suburbs (out of ${s1.list.length})`)}</h3>
+    <p class="hint">${T("点任意区的「深挖好街与门牌」，系统会实时拉取该区的真实路网、水系与地形，找出朝向最好、避开路冲和嫌恶设施的住宅街与具体门牌号。",
+                        "Click 'Scan streets & numbers' on any suburb to fetch its real streets, waterways and terrain, and narrow down to specific streets and house numbers.")}</p>
+    <div class="rev-grid">${cards}</div>
+  </div>`;
+}
+
+async function runReverseStage2(subEntry, subIdx = -1) {
+  const box2 = $("revStage2Box"), box3 = $("revStage3Box");
+  revState.activeSubIdx = subIdx;
+  revState.activeStIdx = -1;
+  if (revState.stage1) renderReverseStage1();
+  box2.hidden = false;
+  box3.hidden = true;
+  box2.innerHTML = `<div class="rev-stage"><p class="hint">${T(`正在实时拉取 ${subEntry.n} (${subEntry.state} ${subEntry.p}) 的街道走向、水系、坡度与周边设施，请稍候约 2–4 秒……`,
+                                                                `Scanning streets, waterways, slope and nearby facilities in ${subEntry.n} (${subEntry.state} ${subEntry.p}) — about 2–4 s…`)}</p></div>`;
+  box2.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+  try {
+    const family = (revState.stage1 && revState.stage1.family) || computeFamily();
+    const period = Number($("revPeriod").value) || 9;
+    const profile = (revState.stage1 && revState.stage1.profile) || REV.buildFamilyProfile(family.peopleForEval, period);
+    // 确保后台缓存里有这套 profile/family（方便用户直接搜区名跳过第 1 步时也能跑第 3 步）
+    if (!revState.stage1) {
+      const orig = resolveRevOrigin();
+      revState.stage1 = { profile, family, orig, period, list: [] };
+      renderReverseProfile();
+    }
+    const s2 = await REV.scanSuburbStreets({ subEntry, people: family.peopleForEval, period, profile });
+    revState.stage2 = s2;
+    renderReverseStage2();
+    // 自动对排名第 1 的好街接着跑第 3 级“精确到几号”，一步到位呈现 区 + 街 + 具体几号！
+    if (s2.streets.length) await runReverseStage3(0, false);
+  } catch (e) {
+    box2.innerHTML = `<div class="rev-stage"><p class="error">${esc(e.message || T("读取该区路网数据失败，请稍后再试", "Could not load street data for this suburb — please try again"))}</p></div>`;
+  }
+}
+
+function renderReverseStage2() {
+  const s2 = revState.stage2, box = $("revStage2Box");
+  if (!s2) return;
+  const sub = s2.subEntry;
+  const top = s2.streets.slice(0, 8);
+  if (!top.length) {
+    box.innerHTML = `<div class="rev-stage"><h3>${esc(sub.n)}</h3><p class="none">${T("该区域内未检出足够的住宅内街数据。", "Not enough mapped residential streets found in this suburb.")}</p></div>`;
+    return;
+  }
+  const cards = top.map((stItem, idx) => {
+    const prosHtml = stItem.pros.map(p => `<div style="color:var(--good)">✓ ${esc(p)}</div>`).join("");
+    const warnHtml = stItem.cautions.map(w => `<div style="color:var(--warn)">! ${esc(w)}</div>`).join("");
+    return `<div class="rev-card${revState.activeStIdx === idx ? " active" : ""}">
+      <div class="rev-top"><b>${idx + 1}. ${esc(stItem.name)}</b>
+        <span class="rev-score">${stItem.score}<small style="font-size:11.5px;font-weight:500;color:var(--muted)"> / 100</small></span></div>
+      <div class="rev-meta">${T(`全长约 ${stItem.lengthM} m · 道路走向 ${stItem.roadAxisTrue}°`, `Length ~${stItem.lengthM} m · axis ${stItem.roadAxisTrue}°`)}${stItem.sideDiff >= 8 ? ` · <b>${T("单双号两侧吉凶差大", "180° sides differ strongly")}</b>` : ""}</div>
+      <div style="font-size:12.5px">${prosHtml}${warnHtml}</div>
+      <div class="rev-actions">
+        <button type="button" class="btn small primary" data-rev-st-idx="${idx}">${T("③ 查这条街推荐几号 →", "3. Check house numbers →")}</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  box.innerHTML = `<div class="rev-stage">
+    <h3>${T(`第 2 级 · ${sub.n} (${sub.state} ${sub.p}) 区内优选住宅街（共筛查 ${s2.streets.length} 条街）`,
+            `Stage 2 · Top Residential Streets in ${sub.n} (${s2.streets.length} streets analysed)`)}</h3>
+    <p class="hint">${T("已按街道两侧房屋天然坐向（旺山旺向 + 全家喜用）、安静度、水景吉位，以及避开主干道/铁路/变电站/医院墓地排序。",
+                        "Ranked by natural house orientations (prosperous charts + family elements), street quietness, water alignment, and distance from main roads, rail and negative facilities.")}</p>
+    <div class="rev-grid">${cards}</div>
+  </div>`;
+}
+
+async function runReverseStage3(stIdx, scroll) {
+  const s1 = revState.stage1, s2 = revState.stage2, box3 = $("revStage3Box");
+  if (!s1 || !s2 || !s2.streets[stIdx]) return;
+  revState.activeStIdx = stIdx;
+  renderReverseStage2();
+  const streetObj = s2.streets[stIdx];
+  box3.hidden = false;
+  box3.innerHTML = `<div class="rev-stage"><p class="hint">${T(`正在向 ${s2.subEntry.state} 州政府官方地籍地址库查询 ${streetObj.name} 的真实门牌号并逐号排查路冲与门牌卦象……`,
+                                                                `Querying official ${s2.subEntry.state} government address records on ${streetObj.name} and checking road-rush & number hexagrams…`)}</p></div>`;
+  if (scroll) box3.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+  try {
+    const s3 = await REV.scanStreetNumbers({
+      subEntry: s2.subEntry, streetObj, suburbScan: s2,
+      people: s1.family.peopleForEval, period: s1.period, profile: s1.profile
+    });
+    revState.stage3 = s3;
+    renderReverseStage3();
+  } catch (e) {
+    box3.innerHTML = `<div class="rev-stage"><p class="error">${esc(e.message || T("查询门牌库失败", "Address database lookup failed"))}</p></div>`;
+  }
+}
+
+function renderReverseStage3() {
+  const s2 = revState.stage2, s3 = revState.stage3, box = $("revStage3Box");
+  if (!s2 || !s3) return;
+  const sub = s2.subEntry, stName = s3.street.name;
+  if (s3.empty) {
+    box.innerHTML = `<div class="rev-stage"><h3>${esc(stName)}, ${esc(sub.n)}</h3>
+      <p class="none">${T("在州政府公开地址库中未查到这条街的独立门牌记录（可能是新建道路或路名缩写不同），你可在上方第 1 步直接搜索或在航拍图点选屋顶详测。",
+                          "No individual street numbers returned from the state address service for this street name — you can inspect roofs directly on the aerial map in step 1.")}</p></div>`;
+    return;
+  }
+
+  const odd = s3.oddSummary, even = s3.evenSummary;
+  let sideHtml = "";
+  if (odd || even) {
+    const oddBetter = odd && (!even || odd.avgScore >= even.avgScore);
+    const evenBetter = even && (!odd || even.avgScore >= odd.avgScore);
+    const sideCard = (title, sum, better) => sum ? `<div class="side-box${better ? " better" : ""}">
+      <b>${title}${better ? ` · <span style="color:var(--good)">${T("优先看这一侧", "Preferred side")}</span>` : ""}</b>
+      <div style="margin-top:3px;color:var(--ink-2)">${T(`共 ${sum.count} 个门牌 · 平均 <b>${sum.avgScore}</b> 分`, `${sum.count} addresses · avg <b>${sum.avgScore}</b>/100`)}</div>
+      <div class="hint">${T(`主要朝向：${sum.mainOri.label}`, `Main orientation: ${sum.mainOri.label}`)}</div>
+    </div>` : "";
+    sideHtml = `<div class="side-cmp">${sideCard(T("单号侧（1, 3, 5…）", "Odd numbers (1, 3, 5…)"), odd, oddBetter)}${sideCard(T("双号侧（2, 4, 6…）", "Even numbers (2, 4, 6…)"), even, evenBetter)}</div>`;
+  }
+
+  const list = s3.recommended.length ? s3.recommended : s3.allRanked.slice(0, 8);
+  const numCards = list.map((n, i) => `<div class="rev-card">
+    <div class="rev-top"><b>#${esc(n.num)} ${esc(stName)}</b>
+      <span class="rev-score">${n.score}<small style="font-size:11.5px;font-weight:500;color:var(--muted)"> / 100</small></span></div>
+    <div class="rev-meta">${esc(n.address)}</div>
+    <div style="font-size:12.5px;color:var(--ink-2)">${n.notes.map(esc).join(" · ")}</div>
+    <div class="rev-actions">
+      <button type="button" class="btn small primary" data-rev-pick-num="${i}">${T("带入第 1 步看航拍与完整九宫 ↑", "Load into step 1 & analyse ↑")}</button>
+    </div>
+  </div>`).join("");
+
+  const avoidHtml = s3.avoidList.length
+    ? `<p class="hint" style="margin-top:10px;color:var(--warn)"><b>${T("同街需留意的门牌（检出疑似路冲/反弓或近距离嫌恶设施，实地看房请多核对）：", "Numbers on this street to inspect carefully (mapped road-rush, curve or nearby facility): ")}</b>${s3.avoidList.map(x => `#${esc(x.num)}（${esc(x.shaTitles.join("、"))}）`).join(en ? ", " : "；")}</p>`
+    : `<p class="hint" style="margin-top:10px">${T("这条街已检出的门牌均未发现明显的丁字路口路冲。", "No obvious T-junction road-rush detected among the mapped numbers on this street.")}</p>`;
+
+  box.innerHTML = `<div class="rev-stage">
+    <h3>${T(`第 3 级 · ${stName}, ${sub.n} 推荐具体门牌号（共实测 ${s3.totalCount} 个官方门牌）`,
+            `Stage 3 · Recommended House Numbers on ${stName}, ${sub.n} (${s3.totalCount} official addresses tested)`)}</h3>
+    <p class="hint">${T("结合政府地籍坐标算出的门前真实朝向、单双号分侧、逐号路冲排查、门牌梅花卦象与河图尾数选出。注：若是后屋（Battle-axe）或单元房且大门朝车道开，带入第 1 步后微调红色箭头即可。",
+                        "Scored using official address coordinates, street-side facing, per-lot road-rush checks, Meihua number hexagrams and Hetu digits. For rear/battle-axe units with side doors, load into step 1 and adjust the facing arrow.")}</p>
+    ${sideHtml}
+    <div class="rev-grid">${numCards}</div>
+    ${avoidHtml}
+  </div>`;
+}
+
+function setupReverse() {
+  const sel = $("revCity");
+  sel.innerHTML = REV.CITY_CENTERS.map(c => `<option value="${c.id}">${esc(T(c.zh, c.en))}</option>`).join("") +
+    `<option value="luopan">${T("按第 1 步地图上「大太极罗盘」的当前圆心立极", "Use the 24-mountain compass centre on the map above")}</option>`;
+  // 如果当前房子在别的州（如悉尼/墨尔本），默认自动切到对应州首府
+  if (st.lat != null) {
+    const s = stateOf(st.lat, st.lng);
+    const hit = REV.CITY_CENTERS.find(c => c.state === s);
+    if (hit) sel.value = hit.id;
+  }
+  syncRevCenterHint();
+  sel.addEventListener("change", () => syncRevCenterHint());
+
+  $("jumpReverseBtn").addEventListener("click", () => runReverseStage1(true));
+  $("revGoBtn").addEventListener("click", () => runReverseStage1(false));
+
+  const runDirectSuburb = async () => {
+    const q = $("revDirectInput").value.trim();
+    if (!q) { $("revStatus").textContent = T("请先输入想深挖的区名（英文，如 Willetton 或 Chatswood）", "Enter a suburb name first (e.g. Willetton or Chatswood)"); return; }
+    const idx = await window.GEPAddr.loadSuburbIndex();
+    const orig = resolveRevOrigin();
+    const upper = q.toUpperCase();
+    let matches = idx.byName.get(upper) || idx.all.filter(s => s.upper.includes(upper));
+    if (!matches.length) { $("revStatus").innerHTML = `<span class="error">${T(`没找到名为 "${esc(q)}" 的澳洲区域，请核对英文拼写`, `No Australian suburb matching "${esc(q)}" — check spelling`)}</span>`; return; }
+    // 优先同州，否则取第一个
+    const chosen = matches.find(s => s.state === orig.state) || matches[0];
+    $("revStatus").textContent = T(`已定位 ${chosen.n} (${chosen.state} ${chosen.p})，正在深挖街道与门牌……`, `Found ${chosen.n} (${chosen.state} ${chosen.p}) — scanning streets & numbers…`);
+    await runReverseStage2(chosen, -1);
+  };
+  $("revDirectBtn").addEventListener("click", runDirectSuburb);
+  $("revDirectInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); runDirectSuburb(); } });
+
+  $("cardReverse").addEventListener("click", async e => {
+    const subBtn = e.target.closest("[data-rev-sub-idx]");
+    if (subBtn && revState.stage1) {
+      const it = revState.stage1.list[Number(subBtn.dataset.revSubIdx)];
+      if (it) await runReverseStage2(it.subEntry, Number(subBtn.dataset.revSubIdx));
+      return;
+    }
+    const panBtn = e.target.closest("[data-rev-pan]");
+    if (panBtn && revState.stage1) {
+      const it = revState.stage1.list[Number(panBtn.dataset.revPan)];
+      if (!it) return;
+      const orig = revState.stage1.orig;
+      setLuoOrigin(orig.lat, orig.lng, orig.label, null);
+      const bounds = L.latLngBounds([[orig.lat, orig.lng], [it.lat, it.lng]]);
+      map.fitBounds(bounds, { maxZoom: 13, padding: [55, 55] });
+      $("map").scrollIntoView({ behavior: "smooth", block: "center" });
+      showLotTip(T(`已在地图开启大太极罗盘（圆心：${orig.label}）—— ${it.name} 位于立极点的 ${it.dirName}（${it.mountainName}山，${it.km} km）`,
+                   `Compass centred at ${orig.label} — ${it.name} lies to the ${it.dirName} (${it.mountainName}, ${it.km} km)`));
+      return;
+    }
+    const stBtn = e.target.closest("[data-rev-st-idx]");
+    if (stBtn) {
+      await runReverseStage3(Number(stBtn.dataset.revStIdx), true);
+      return;
+    }
+    const pickNum = e.target.closest("[data-rev-pick-num]");
+    if (pickNum && revState.stage3) {
+      const list = revState.stage3.recommended.length ? revState.stage3.recommended : revState.stage3.allRanked.slice(0, 8);
+      const n = list[Number(pickNum.dataset.revPickNum)];
+      if (!n) return;
+      $("addrInput").value = n.address;
+      // 同步元运对应的参考建成年份（若原年份为空）
+      if (!st.year && revState.stage1) {
+        const p = revState.stage1.period;
+        if (p === 8) st.year = "2012";
+        else if (p === 7) st.year = "1996";
+      }
+      setHouse({
+        lat: n.lat, lng: n.lng, label: n.address, address: n.address,
+        ring: n.ring || null, region: revState.stage2 ? revState.stage2.subEntry.state : null,
+        lookupLot: !n.ring,
+        tip: T(`已从反向选房带入 ${n.address}（预估朝向 ${n.faceTrue}°），正在做完整九宫详测……`, `Loaded ${n.address} (estimated facing ${n.faceTrue}°) — running full analysis…`)
+      });
+      st.basemap = "aerial";
+      seg($("basemap"), "aerial");
+      map.setView([n.lat, n.lng], 19);
+      showBasemap();
+      setFacingTrue(n.faceTrue, false);
+      $("map").scrollIntoView({ behavior: "smooth", block: "center" });
+      await run(false);
+    }
+  });
+}
+
+// ============================================================
 //  启动
 // ============================================================
 load();
 initMap();
+setupLuopanUI();
 setupImport();
 setupBirth();
 setupMeihua();
+setupReverse();
 drawHouse();
+drawMapLuopan();
 updateFacingUI();
 if (langSwap && langSwap.hadRun) run(false);
 else if (st.lat != null) prefetch(st.facing == null || st.facingAuto);
+if (langSwap && langSwap.hadRev) runReverseStage1(false);
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-set-lang]");
   if (!b || b.dataset.setLang === GEP.lang) return;
-  try { sessionStorage.setItem(LANG_SWAP_STORE, JSON.stringify({ st, birth: readBirthForm(), remember: $("bRemember").checked, hadRun: !!lastRun })); } catch (err) {}
+  try { sessionStorage.setItem(LANG_SWAP_STORE, JSON.stringify({ st, birth: readBirthForm(), remember: $("bRemember").checked, hadRun: !!lastRun, hadRev: !!revState.stage1 })); } catch (err) {}
 }, true);
 $("addrBtn").addEventListener("click", searchAddress);
 $("addrInput").addEventListener("keydown", e => { if (e.key === "Enter") searchAddress(); });

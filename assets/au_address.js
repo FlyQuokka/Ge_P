@@ -633,5 +633,109 @@
     return null;
   }
 
-  window.GEPAddr = { search, lookupAt, parseInput, loadSuburbIndex };
+  // 按「州 + 区名 + 街名」一次性列出整条街真实存在的门牌号与坐标（供反向 AI 找房第 3 级“精确到几号”用）
+  async function listStreetAddresses(subEntry, streetDisplayName) {
+    if (!subEntry || !streetDisplayName) return [];
+    const state = subEntry.state;
+    const toks = String(streetDisplayName).toUpperCase().replace(/[.,']/g, " ").trim().split(/\s+/).filter(Boolean);
+    let rType = null;
+    if (toks.length > 1 && STREET_TYPES[toks[toks.length - 1]]) rType = STREET_TYPES[toks.pop()];
+    const rName = toks.join(" ");
+    if (!rName) return [];
+    const out = new Map();
+    const pushItem = (numRaw, streetStr, lat, lng, ring = null) => {
+      if (!numRaw || !isFinite(lat) || !isFinite(lng)) return;
+      const numStr = String(numRaw).trim().toUpperCase();
+      const numInt = parseInt(numStr, 10);
+      if (!isFinite(numInt) || numInt <= 0) return;
+      if (out.has(numStr)) return;
+      const pc = subEntry.p ? " " + subEntry.p : "";
+      const addr = `${numStr} ${streetStr}, ${subEntry.n} ${state}${pc}`.trim();
+      out.set(numStr, { num: numStr, numInt, address: addr, lat: +lat.toFixed(7), lng: +lng.toFixed(7), ring });
+    };
+    const dispStreet = titleCase([rName, rType ? (STREET_FULL[rType] || rType) : ""].filter(Boolean).join(" "));
+    try {
+      if (state === "WA") {
+        const where = `locality='${sq(subEntry.upper)}' AND road_name='${sq(rName)}'`;
+        const rows = await arcQuery(EP.WA_ADDR, { where, outFields: WA_FIELDS, returnGeometry: true, outSR: 4326, resultRecordCount: 400 }, 10000);
+        for (const r of rows) {
+          if (!r.road_number_1 || !r._geom || !r._geom.rings || !r._geom.rings.length) continue;
+          const mr = simplifyRing(mainRing(r._geom)).map(q => [+q[0].toFixed(7), +q[1].toFixed(7)]);
+          const pt = interiorPoint(mr);
+          const stName = titleCase([r.road_name, r.road_type, r.road_suffix].filter(Boolean).join(" "));
+          pushItem(r.road_number_1, stName || dispStreet, pt[1], pt[0], mr);
+        }
+      } else if (state === "NSW") {
+        const rows = await arcQuery(EP.NSW_ADDR, {
+          where: `suburbname='${sq(subEntry.upper)}' AND roadname='${sq(rName)}'`,
+          outFields: "housenumberfirst,housenumberfirstsuffix,roadname,roadtype",
+          returnGeometry: true, outSR: 4326, resultRecordCount: 400
+        }, 10000);
+        for (const r of rows) {
+          if (!r.housenumberfirst || !r._geom || r._geom.x == null) continue;
+          const num = `${r.housenumberfirst}${r.housenumberfirstsuffix || ""}`;
+          const stName = titleCase([r.roadname, r.roadtype].filter(Boolean).join(" "));
+          pushItem(num, stName || dispStreet, r._geom.y, r._geom.x);
+        }
+      } else if (state === "VIC") {
+        const loc = subEntry.q || subEntry.upper;
+        const rows = await arcQuery(EP.VIC_ADDR, {
+          where: `locality_name='${sq(loc)}' AND road_name='${sq(rName)}'`,
+          outFields: "house_prefix_1,house_number_1,house_suffix_1,road_name,road_type",
+          returnGeometry: true, outSR: 4326, resultRecordCount: 400
+        }, 10000);
+        for (const a of rows) {
+          if (a.house_number_1 == null || !a._geom || a._geom.x == null) continue;
+          const num = `${a.house_prefix_1 || ""}${a.house_number_1}${a.house_suffix_1 || ""}`;
+          const stName = titleCase([a.road_name, a.road_type].filter(Boolean).join(" "));
+          pushItem(num, stName || dispStreet, a._geom.y, a._geom.x);
+        }
+      } else if (state === "QLD") {
+        const rows = await arcQuery(EP.QLD_ADDR, {
+          where: `UPPER(locality)='${sq(subEntry.upper)}' AND UPPER(street_name)='${sq(rName)}'`,
+          outFields: "street_no_1,street_no_1_suffix,street_name,street_type,latitude,longitude",
+          resultRecordCount: 400
+        }, 10000);
+        for (const a of rows) {
+          if (!a.street_no_1 || !a.longitude || !a.latitude) continue;
+          const num = `${a.street_no_1}${a.street_no_1_suffix || ""}`;
+          const stName = titleCase([a.street_name, a.street_type].filter(Boolean).join(" "));
+          pushItem(num, stName || dispStreet, a.latitude, a.longitude);
+        }
+      } else if (state === "TAS") {
+        const rows = await arcQuery(EP.TAS_ADDR, {
+          where: `LOCALITY='${sq(subEntry.upper)}' AND STREET='${sq(rName)}'`,
+          outFields: "ST_NO_FROM,NO1_SUFFIX,STREET,ST_TYPE",
+          returnGeometry: true, outSR: 4326, resultRecordCount: 400
+        }, 10000);
+        for (const a of rows) {
+          if (!a.ST_NO_FROM || !a._geom || a._geom.x == null) continue;
+          const num = `${a.ST_NO_FROM}${a.NO1_SUFFIX || ""}`;
+          const stName = titleCase([a.STREET, a.ST_TYPE].filter(Boolean).join(" "));
+          pushItem(num, stName || dispStreet, a._geom.y, a._geom.x);
+        }
+      } else if (state === "SA") {
+        const probes = [1, 2, 6, 11, 18, 25, 34, 45, 60, 80];
+        const lists = await Promise.all(probes.map(n => {
+          const u = new URL(`${SAGEO}/findAddressCandidates`);
+          u.searchParams.set("SingleLine", `${n} ${dispStreet} ${subEntry.upper}`);
+          u.searchParams.set("outFields", "Addr_type,HouseNumber,StreetName,StreetType,Locality");
+          u.searchParams.set("maxLocations", "12");
+          u.searchParams.set("outSR", "4326");
+          u.searchParams.set("f", "json");
+          return fetchTimeout(u.href, {}, 8000).then(r => r.json()).then(j => j.candidates || []).catch(() => []);
+        }));
+        for (const c of lists.flat()) {
+          const a = c.attributes;
+          if (!a || a.Addr_type !== "Address" || !a.HouseNumber || !c.location) continue;
+          if (String(a.Locality || "").toUpperCase() !== subEntry.upper) continue;
+          if (String(a.StreetName || "").toUpperCase() !== rName) continue;
+          pushItem(a.HouseNumber, dispStreet, c.location.y, c.location.x);
+        }
+      }
+    } catch (e) {}
+    return [...out.values()].sort((a, b) => a.numInt - b.numInt);
+  }
+
+  window.GEPAddr = { search, lookupAt, listStreetAddresses, parseInput, loadSuburbIndex };
 })();
