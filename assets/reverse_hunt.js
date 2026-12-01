@@ -251,6 +251,51 @@
     return { profile, decl, centerLat, centerLng, list: scored };
   }
 
+  // 按整个区的边界框（限制最大半径约 2.2 km，外扩 300 m 兼顾区界外的大路/铁路/河湖/嫌恶设施）一次性高速拉取全区街道与周边要素
+  const OVERPASS_URLS = [
+    "https://overpass.openstreetmap.fr/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter"
+  ];
+  async function fetchSuburbOsm(bbox) {
+    const cLng = (bbox[0] + bbox[2]) / 2, cLat = (bbox[1] + bbox[3]) / 2;
+    const maxDLat = 2200 / 110540, maxDLng = 2200 / (111320 * Math.cos(cLat * Math.PI / 180));
+    const s = Math.max(bbox[1], cLat - maxDLat), n = Math.min(bbox[3], cLat + maxDLat);
+    const w = Math.max(bbox[0], cLng - maxDLng), e = Math.min(bbox[2], cLng + maxDLng);
+    const pLat = 320 / 110540, pLng = 320 / (111320 * Math.cos(cLat * Math.PI / 180));
+    const bb = [s, w, n, e].map(v => v.toFixed(5)).join(",");
+    const bbPad = [s - pLat, w - pLng, n + pLat, e + pLng].map(v => v.toFixed(5)).join(",");
+    const q = `[out:json][timeout:20];(` +
+      `way(${bb})[highway~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street)$"];` +
+      `way(${bbPad})[highway~"^(motorway|trunk|primary)$"];` +
+      `way(${bbPad})[railway~"^(rail|light_rail|subway|tram)$"];` +
+      `way(${bbPad})[waterway~"^(river|canal|stream)$"];` +
+      `nwr(${bbPad})[natural=water][water!~"^(harbour|sea|strait|bay|sound)$"];` +
+      `way(${bbPad})[natural=coastline];` +
+      `nwr(${bbPad})[amenity~"^(hospital|grave_yard|crematorium|funeral_hall|mortuary|prison|place_of_worship|police|fire_station|fuel|waste_transfer_station)$"];` +
+      `nwr(${bbPad})[healthcare=hospital];` +
+      `nwr(${bbPad})[landuse~"^(cemetery|landfill)$"];` +
+      `nwr(${bbPad})[power~"^(substation|plant)$"];` +
+      `way(${bbPad})[power=line];` +
+      `);out body geom(${bbPad});`;
+    let lastErr = null;
+    for (const url of OVERPASS_URLS) {
+      const ac = new AbortController(), tid = setTimeout(() => ac.abort(), 16000);
+      try {
+        const res = await fetch(url, { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "Content-Type": "application/x-www-form-urlencoded" }, signal: ac.signal });
+        clearTimeout(tid);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (json && Array.isArray(json.elements)) return { elements: json.elements, server: new URL(url).hostname };
+      } catch (err) {
+        clearTimeout(tid);
+        lastErr = err;
+      }
+    }
+    throw new Error(T("周边路网服务暂时繁忙，请点一次重试", "Street map service is busy — click again to retry") + (lastErr ? ` (${lastErr.message || "timeout"})` : ""));
+  }
+
   // ---------- 第 2 级：区内筛好街 + 峦头避煞 ----------
   async function scanSuburbStreets({ subEntry, people, period, profile }) {
     const FS = window.FengShui;
@@ -260,7 +305,7 @@
     const decl = FS.declination(cLat, cLng);
 
     const [osmRes, elevData] = await Promise.all([
-      FS.fetchSurroundings(cLat, cLng),
+      fetchSuburbOsm(b),
       FS.fetchElevation(cLat, cLng).catch(() => null)
     ]);
     const elements = osmRes ? osmRes.elements : [];
