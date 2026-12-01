@@ -1126,34 +1126,83 @@
         const p = Math.max(-5 - mh, Math.min(5 - mh, pts)); mh += p;
         mhItems.push({ id: it.id, tri, rel: ty, pts: p, sha: !!it.sha });
       }
-      // 7. 八字配合
-      let personNotes = null;
-      const pv = ctx.person && (flip ? ctx.person.flip : ctx.person.std);
-      if (pv) {
+      // 7. 八字 + 紫微斗数（支持单人 ctx.person 或全家多人 ctx.people）
+      let personNotes = null, familyResults = null, familyPts = 0;
+      const peopleList = Array.isArray(ctx.people) && ctx.people.length ? ctx.people
+        : (ctx.person ? [{ name: T("本人", "You"), role: "self", std: ctx.person.std, flip: ctx.person.flip }] : null);
+      if (peopleList && peopleList.length) {
         personNotes = [];
+        familyResults = [];
         const zEl = TRIGRAMS[zhai].el, fEl = TRIGRAMS[PALACE_TRIGRAM[ch.facePalace]].el, pEl = starEl(per);
-        const pn = (key, el, good, bad, label, label_en) => {
-          if (pv.fav.includes(el)) { note(key, "person", "good", good, T(`${label}五行${elName(el)}是你的喜用神`, `${label_en} is ${elName(el)}, one of your favourable elements`)); }
-          else if (pv.avoid.includes(el)) { note(key, "person", "warn", -bad, T(`${label}五行${elName(el)}是你的忌神`, `${label_en} is ${elName(el)}, an element to avoid for you`)); }
-          else note(key, "person", "info", 0, T(`${label}五行${elName(el)}对你中性`, `${label_en} is ${elName(el)}, neutral for you`));
-        };
-        pn("p-sit", zEl, 5, 4, `宅卦（坐${tName(zhai)}）`, `The home's trigram (sitting ${tName(zhai)})`);
-        pn("p-face", fEl, 3, 2, `向首（${tName(PALACE_TRIGRAM[ch.facePalace])}）`, `The facing trigram (${tName(PALACE_TRIGRAM[ch.facePalace])})`);
-        pn("p-period", pEl, 2, 2, `当运旺星${starName(per)}`, `The period star ${starName(per)}`);
-        personNotes = notes.filter(n => n.group === "person");
+        const actualFaceDir = dirIndex(cp.magnetic), actualSitDir = dirIndex(cp.magnetic + 180);
+        const ZW = window.GEPZiwei;
+        peopleList.forEach((member, idx) => {
+          const pv = flip ? (member.flip || member.std) : member.std;
+          if (!pv) return;
+          const mNotes = [];
+          let baziPts = 0;
+          const prefix = peopleList.length > 1 ? `${member.name}：` : "";
+          const prefixEn = peopleList.length > 1 ? `${member.name}: ` : "";
+          const pn = (key, el, good, bad, label, label_en) => {
+            if (pv.fav.includes(el)) {
+              baziPts += good;
+              mNotes.push({ key: `${key}:${idx}`, group: "person", level: "good", pts: good,
+                            text: T(`${prefix}${label}五行${elName(el)}合八字喜用神`, `${prefixEn}${label_en} (${elName(el)}) matches BaZi favourable elements`) });
+            } else if (pv.avoid.includes(el)) {
+              baziPts -= bad;
+              mNotes.push({ key: `${key}:${idx}`, group: "person", level: "warn", pts: -bad,
+                            text: T(`${prefix}${label}五行${elName(el)}逢八字忌神`, `${prefixEn}${label_en} (${elName(el)}) is a BaZi element to avoid`) });
+            } else {
+              mNotes.push({ key: `${key}:${idx}`, group: "person", level: "info", pts: 0,
+                            text: T(`${prefix}${label}五行${elName(el)}对八字中性`, `${prefixEn}${label_en} (${elName(el)}) is neutral for BaZi`) });
+            }
+          };
+          pn("p-sit", zEl, 5, 4, `宅卦（坐${tName(zhai)}）`, `Home trigram (sitting ${tName(zhai)})`);
+          pn("p-face", fEl, 3, 2, `向首（${tName(PALACE_TRIGRAM[ch.facePalace])}）`, `Facing trigram (${tName(PALACE_TRIGRAM[ch.facePalace])})`);
+          pn("p-period", pEl, 2, 2, `当运旺星${starName(per)}`, `Period star ${starName(per)}`);
+
+          let ziweiPts = 0;
+          const zwChart = flip ? (member.zwFlip || member.zwStd) : member.zwStd;
+          if (ZW && zwChart) {
+            const zm = ZW.matchHouse(zwChart, { faceDir: actualFaceDir, sitDir: actualSitDir, flip });
+            ziweiPts = zm.pts;
+            for (const zn of zm.notes) {
+              mNotes.push({ key: `zw:${idx}:${mNotes.length}`, group: "person", level: zn.level, pts: zn.pts,
+                            text: (peopleList.length > 1 ? T(`${member.name}：`, `${member.name}: `) : "") + zn.text });
+            }
+          }
+          const totalPts = Math.max(-10, Math.min(12, baziPts + ziweiPts));
+          familyResults.push({ name: member.name, role: member.role || "self", baziPts, ziweiPts, totalPts, notes: mNotes });
+        });
+        if (familyResults.length === 1) {
+          familyPts = familyResults[0].totalPts;
+          for (const n of familyResults[0].notes) notes.push(n);
+        } else if (familyResults.length > 1) {
+          const avgAll = familyResults.reduce((s, r) => s + r.totalPts, 0) / familyResults.length;
+          familyPts = Math.max(-10, Math.min(12, Math.round(familyResults[0].totalPts * 0.5 + avgAll * 0.5)));
+          for (const r of familyResults) {
+            const lvl = r.totalPts >= 3 ? "good" : r.totalPts <= -3 ? "warn" : "info";
+            const summaryText = T(
+              `${r.name}：八字 ${r.baziPts >= 0 ? "+" : "−"}${Math.abs(r.baziPts)}${r.ziweiPts || peopleList.some(x => x.zwStd) ? `、紫微 ${r.ziweiPts >= 0 ? "+" : "−"}${Math.abs(r.ziweiPts)}` : ""} → 合计 ${r.totalPts >= 0 ? "+" : "−"}${Math.abs(r.totalPts)}`,
+              `${r.name}: BaZi ${r.baziPts >= 0 ? "+" : "−"}${Math.abs(r.baziPts)}${r.ziweiPts || peopleList.some(x => x.zwStd) ? `, Zi Wei ${r.ziweiPts >= 0 ? "+" : "−"}${Math.abs(r.ziweiPts)}` : ""} → total ${r.totalPts >= 0 ? "+" : "−"}${Math.abs(r.totalPts)}`
+            );
+            notes.push({ key: `fam:${r.name}`, group: "personSummary", level: lvl, pts: r.totalPts, text: summaryText });
+          }
+        }
+        personNotes = notes.filter(n => n.group === "person" || n.group === "personSummary");
       }
       // 合计：60 分起，峦头（不分南北的）最多 ±25
       const formPts = Math.max(-25, Math.min(25, form.items.reduce((s, it) => s + (it.pts || 0), 0)));
       const sum = g => notes.filter(n => n.group === g).reduce((s, n) => s + n.pts, 0);
-      const parts = { chart: sum("chart"), form: formPts, xk: sum("xk"), lz: sum("lz"), terrain: sum("terrain"), meihua: mh, person: sum("person") };
+      const parts = { chart: sum("chart"), form: formPts, xk: sum("xk"), lz: sum("lz"), terrain: sum("terrain"), meihua: mh, person: familyPts };
       const score = Math.max(0, Math.min(100, Math.round(60 + Object.values(parts).reduce((a, b) => a + b, 0))));
-      methods[flip ? "flip" : "std"] = { flip, mag, chart: ch, view: v, notes, mhItems, zhai, score, parts, personNotes };
+      methods[flip ? "flip" : "std"] = { flip, mag, chart: ch, view: v, notes, mhItems, zhai, score, parts, personNotes, familyResults };
     }
     return { compass: cp, period: per, fsYear: yr, annual: ann, form, methods, date };
   }
 
-  // 各方位适合做什么（按某一套方法的盘）：卧室、书房看山星；大门、客厅看向星；凶星的方位放厕所、储物
-  function roomAdvice(dv, per, personEls) {
+  // 各方位适合做什么 & 适合哪位家人（按某一套方法的盘）：卧室、书房看山星；大门、客厅看向星；凶星的方位放厕所、储物
+  function roomAdvice(dv, per, personEls, peopleList, dirIdx, flip) {
     const ms = starState(dv.mtn, per), fs = starState(dv.fac, per), c = combo(dv.mtn, dv.fac);
     const uses = [];
     if (goodState(ms)) uses.push(T("卧室、书房", "bedroom, study"));
@@ -1161,9 +1210,39 @@
     if (!goodState(ms) && !goodState(fs) && (badState(ms) || badState(fs))) uses.push(T("厕所、储物、车库", "toilet, storage, garage"));
     const quiet = dv.mtn === 5 || dv.fac === 5 || dv.annual === 5 || dv.annual === 2 || (dv.mtn === 2 && dv.fac === 2);
     let score = (STATE[ms].pts + STATE[fs].pts) / 2 + (c ? c.score : 0);
-    const personal = personEls ? (personEls.fav.includes(TRIGRAMS[dv.trigram].el) ? 1 : personEls.avoid.includes(TRIGRAMS[dv.trigram].el) ? -1 : 0) : 0;
+    const triEl = TRIGRAMS[dv.trigram].el;
+    let personal = 0;
+    const forWho = { sleep: [], study: [], avoid: [] };
+    if (Array.isArray(peopleList) && peopleList.length && dirIdx != null) {
+      let sumP = 0;
+      for (const m of peopleList) {
+        const pv = flip ? (m.flip || m.std) : m.std;
+        if (!pv) continue;
+        const zw = flip ? (m.zwFlip || m.zwStd) : m.zwStd;
+        const zd = zw ? (flip ? zw.dirsFlip : zw.dirsStd) : null;
+        const baziFav = pv.fav.includes(triEl), baziAvoid = pv.avoid.includes(triEl);
+        const zwFav = zd ? zd.favDirs.includes(dirIdx) : false;
+        const zwStudy = zd ? zd.studyDirs.includes(dirIdx) : false;
+        const zwJi = zd ? zd.jiDir === dirIdx : false;
+        const pScore = (baziFav ? 1 : baziAvoid ? -1 : 0) + (zwFav ? 0.5 : 0) - (zwJi ? 0.5 : 0);
+        sumP += pScore;
+        if ((goodState(ms) || ms === "tui") && !badState(ms) && (baziFav || (zwFav && !baziAvoid)) && !zwJi) {
+          forWho.sleep.push(m.name);
+        }
+        const starStudy = dv.mtn === 4 || dv.fac === 4 || (dv.mtn === 1 && dv.fac === 4) || (dv.mtn === 4 && dv.fac === 1);
+        if (!badState(ms) && ((zwStudy && !baziAvoid) || (m.role === "child" && (baziFav || starStudy)))) {
+          forWho.study.push(m.name);
+        }
+        if ((baziAvoid && zwJi) || (badState(ms) && baziAvoid)) {
+          forWho.avoid.push(m.name);
+        }
+      }
+      personal = sumP / peopleList.length;
+    } else if (personEls) {
+      personal = personEls.fav.includes(triEl) ? 1 : personEls.avoid.includes(triEl) ? -1 : 0;
+    }
     score += personal * 0.5;
-    return { ms, fs, combo: c, uses, quiet, score, personal };
+    return { ms, fs, combo: c, uses, quiet, score, personal, forWho };
   }
 
   window.FengShui = {

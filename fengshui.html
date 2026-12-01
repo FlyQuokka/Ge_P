@@ -66,7 +66,9 @@
   .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--ink); }
   .leaflet-popup-content { margin: 12px 14px; font-size: 13px; line-height: 1.5; }
   .leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
-  .hmk span { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--c-red); border: 3px solid #fff; box-shadow: 0 1px 5px rgba(0,0,0,0.45); }
+  .hmk span { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--c-red); border: 3px solid #fff; box-shadow: 0 1px 5px rgba(0,0,0,0.45); cursor: grab; }
+  .fhandle span { display: block; width: 16px; height: 16px; border-radius: 50%; background: rgba(200,64,42,0.22); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.35); cursor: grab; }
+  .fhandle:hover span { background: rgba(200,64,42,0.55); transform: scale(1.15); }
   .fmk span {
     display: flex; width: 22px; height: 22px; border-radius: 50%; align-items: center; justify-content: center;
     font: 700 11px system-ui, -apple-system, sans-serif; color: #fff; background: #6b6a66; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.4);
@@ -151,6 +153,52 @@
   .tag { display: inline-block; font-size: 11.5px; border-radius: 999px; padding: 0 7px; border: 1px solid var(--border); color: var(--ink-2); margin-left: 4px; }
   .tag.fav { border-color: var(--good); color: var(--good); } .tag.avoid { border-color: var(--warn); color: var(--warn); }
 
+  /* 多人家庭成员表单 */
+  .members { display: grid; gap: 10px; }
+  .mcard { border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px; background: var(--page); display: grid; gap: 9px; }
+  .mcard-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-bottom: 7px; border-bottom: 1px dashed var(--grid); }
+  .mcard-no { font-size: 12px; font-weight: 700; color: var(--c-red); background: var(--c-red-bg); padding: 2px 8px; border-radius: 999px; }
+  .mcard-del { margin-left: auto; color: var(--muted); }
+  .add-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 2px; }
+
+  /* 白话速读框（给非专业人士） */
+  .plain-box { border: 1px solid var(--border); border-left: 4px solid var(--c-red); border-radius: 11px; padding: 13px 15px; background: var(--page); margin: 4px 0 16px; }
+  .plain-box h3 { margin: 0 0 8px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .plain-box h3 small { font-weight: 500; font-size: 12px; color: var(--muted); }
+  .plain-list { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+  .plain-list b { color: var(--ink); font-weight: 650; }
+
+  /* 成员切换与紫微斗数十二宫方盘 */
+  .mtabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 10px; }
+  .mtabs button { font: inherit; font-size: 13.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--page); color: var(--ink-2); cursor: pointer; }
+  .mtabs button[aria-selected="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .fam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 8px; }
+  .fam-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--page); font-size: 13px; line-height: 1.55; }
+  .fam-card .fh { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 4px; }
+  .fam-card .fh b { font-size: 15px; }
+  .zw-wrap { overflow-x: auto; margin-top: 10px; }
+  .zw-board { display: grid; grid-template-columns: repeat(4, minmax(136px, 1fr)); gap: 5px; min-width: 560px; }
+  .zw-cell { border: 1px solid var(--border); border-radius: 9px; padding: 6px 8px; background: var(--surface); min-height: 102px; display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; }
+  .zw-cell.is-ming { border-color: var(--c-red); box-shadow: inset 0 0 0 1px var(--c-red); }
+  .zw-cell.is-tz { border-color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+  .zw-maj { display: flex; flex-wrap: wrap; gap: 3px 6px; font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .zw-maj small { font-weight: 500; font-size: 11px; color: var(--muted); }
+  .zw-min { display: flex; flex-wrap: wrap; gap: 2px 5px; font-size: 11.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.35; }
+  .zw-min .sha { color: var(--warn); }
+  .hua { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 0 4px; border-radius: 4px; margin-left: 2px; color: #fff; vertical-align: 1px; }
+  .hua-lu { background: #1a7f37; } .hua-quan { background: #2a62c9; } .hua-ke { background: #0f8a94; } .hua-ji { background: #c9302c; }
+  .zw-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; border-top: 1px dashed var(--grid); padding-top: 4px; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+  .zw-pname { font-weight: 700; color: var(--ink-2); }
+  .zw-cell.is-ming .zw-pname { color: var(--c-red); }
+  .zw-cell.is-tz .zw-pname { color: var(--good); }
+  .zw-mid { grid-column: 2 / 4; grid-row: 2 / 4; border: 1px dashed var(--border); border-radius: 9px; padding: 12px 14px; background: var(--page); display: flex; flex-direction: column; justify-content: center; gap: 6px; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+  .zw-mid b { color: var(--ink); }
+  .who-tags { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 5px; }
+  .wtag { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--page); color: var(--ink-2); }
+  .wtag.sleep { border-color: var(--good); color: var(--good); }
+  .wtag.study { border-color: var(--info); color: var(--info); }
+  .wtag.avoid { border-color: var(--warn); color: var(--warn); }
+
   /* 梅花 */
   .hexes { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end; margin: 8px 0 4px; }
   .hex { text-align: center; font-size: 13px; }
@@ -196,25 +244,25 @@
 </head>
 <body>
 <header class="site-header" id="siteHeader" data-page="fengshui"></header>
-<script src="assets/tools.js?v=5"></script>
+<script src="assets/tools.js?v=6"></script>
 <script src="assets/site.js?v=3"></script>
 <main>
   <h1 data-en="Feng shui">风水</h1>
-  <p class="sub" data-l="zh">八字 + 玄空飞星、梅花易数 + 峦头一起看。房子在南半球时，<b>主看“不对调”</b>，同时算“南北对调”的结果做对比——两种都说好（或都说不好）的地方最可信。</p>
-  <p class="sub" data-l="en">BaZi with flying stars, and Meihua with landforms, read together. For a home in the southern hemisphere the <b>standard (unflipped) reading is the main one</b>, with the north–south flipped reading alongside for comparison — where both agree, the answer is most reliable.</p>
+  <p class="sub" data-l="zh">八字 + 紫微斗数（支持全家多人）、玄空飞星、梅花易数 + 峦头一起看。结果既有<b>给普通人的白话结论与分房建议</b>，也保留完整盘面供专业核对；南半球<b>主看“不对调”</b>，同时算“南北对调”并排对比。</p>
+  <p class="sub" data-l="en">BaZi &amp; Zi Wei Dou Shu (for one person or the whole family), flying stars, and Meihua with landforms — with both a <b>plain-English takeaway &amp; room guide</b> and the full practitioner charts. In the southern hemisphere the <b>standard reading is the main one</b>, alongside the north–south flipped reading.</p>
 
   <details class="card" id="aboutCard">
     <summary><b data-en="What these methods are (tap to open)">这几种方法是什么？（点开看）</b></summary>
     <div data-l="zh" style="margin-top:10px;font-size:14px;color:var(--ink-2);line-height:1.7">
       <p><b>玄空飞星</b>：按房子建成（或大修）的元运和坐向排出九宫飞星。山星管人丁、健康，向星管财运；当运的旺星落在哪里、配不配合周边的山和水，是吉凶的关键。</p>
-      <p><b>八字</b>：出生年月日时排成四柱，看五行强弱、喜用神。再看房子的坐山、向首和当运的星，五行合不合你。</p>
+      <p><b>八字 + 紫微斗数（支持全家多人）</b>：八字排年月日时四柱看五行强弱与喜用神；紫微斗数排出十二宫（命宫、田宅宫、财帛宫、官禄宫等）与十四主星、生年四化，看个人置业气场、财禄位、文昌读书位与化忌避忌位。把全家人（例如本人、配偶、孩子）都填上，可以一起看房子合不合全家，以及哪间房适合谁住、哪里适合放孩子书桌。</p>
       <p><b>梅花易数</b>：用时间或门牌号起卦，看体用生克。这里还用“宅卦（坐山的卦）为体、周边东西所在方位的卦为用”，看周边环境对房子是生还是克（这是本页把梅花和峦头结合的做法）。</p>
       <p><b>峦头</b>：看实际的形势——路冲、反弓、环抱、河湖海、前后高低、青龙白虎、靠山朝山，以及医院、墓地、殡仪馆、宗教场所、变电站、高压线等。地图数据来自 OpenStreetMap，地形高程来自 Copernicus 卫星高程。</p>
       <p><b>南半球要不要对调</b>：一派认为南半球太阳在北边、季节相反，坐向九宫、青龙白虎、八字月令都要南北对调；另一派认为罗盘跟着地球磁场走，方位不变，不用对调。两派争论最多，所以这里两种都算、并排对比。</p>
     </div>
     <div data-l="en" style="margin-top:10px;font-size:14px;color:var(--ink-2);line-height:1.7">
       <p><b>Flying stars (Xuan Kong)</b>: the home's construction period and orientation give a nine-palace chart. Mountain stars govern health and family, facing stars govern money; what matters is where the period's prosperous stars land and whether the hills and water around the home support them.</p>
-      <p><b>BaZi (Four Pillars)</b>: your birth year, month, day and hour give four pillars; from them come the balance of the five elements and your favourable elements, which are then matched with the home's directions and the period star.</p>
+      <p><b>BaZi + Zi Wei Dou Shu (whole family)</b>: BaZi works out each person's five-element balance and favourable elements; Zi Wei Dou Shu (Purple Star Astrology) maps the 12 palaces (including Self, Property/Home, Wealth and Career), 14 major stars and four transformations to cross-check property affinity, wealth/study sectors and sectors to keep quiet. Add your partner and children to see how the home suits everyone and who suits which bedroom or study.</p>
       <p><b>Meihua (Plum Blossom numerology)</b>: a hexagram cast from the time or the house number, read by how the 'self' and 'other' trigrams support or control each other. This page also treats the home's sitting trigram as the self and the direction of each nearby feature as the other — this page's way of combining Meihua with the landforms.</p>
       <p><b>Landforms (Luan Tou)</b>: the physical setting — roads pointing at the home, curving roads, water, the lie of the land, backing and facing hills, and nearby hospitals, cemeteries, funeral homes, places of worship, substations and power lines. Map data from OpenStreetMap; elevation from the Copernicus satellite model.</p>
       <p><b>Flip or not in the southern hemisphere</b>: one school says that because the sun is in the north and the seasons are reversed, the orientation, the nine palaces, the Dragon/Tiger sides and the BaZi month should all be flipped north–south; the other says the compass follows the Earth's magnetic field, so nothing changes. This is the most debated point, so this page works out both and shows them side by side.</p>
@@ -224,17 +272,18 @@
   <!-- ① 房子在哪里 -->
   <section class="card" id="cardHouse">
     <h2><span class="step">1</span><span data-en="Where is the home?">房子在哪里</span></h2>
-    <p class="hint" data-en="Search an address, import a home from the Home finder, or click the map. The more exactly the marker sits on the house, the better (switch to the aerial view and click the roof).">输入地址、从找房页导入，或者直接在地图上点。标记越准确越好（可以换到航拍图，点在房子的屋顶上）。</p>
+    <p class="hint" data-l="zh">支持直接搜澳洲门牌和单元号（如 <b>2/1 Perth St, Perth</b>，没写区名也会自动跨州匹配门牌）。<b>航拍图定位请点「你住的那栋房子屋顶正中心」</b>（九宫八方从屋心往外分，不要点在大门口或车道口）。</p>
+    <p class="hint" data-l="en">Search a full street or unit address (e.g. <b>2/1 Perth St, Perth</b> — even without a suburb it searches Australian state address databases). <b>On the aerial map, place the red dot on the centre of your building's roof</b> (the eight directions radiate from the home's centre, not the front door).</p>
     <div class="form" style="margin-top:12px">
       <div class="row"><span class="lbl" data-en="Address">地址</span>
-        <div class="ctl"><input id="addrInput" type="search" style="flex:1 1 260px" placeholder="例如 12 Smith St, Box Hill VIC" data-en-placeholder="e.g. 12 Smith St, Box Hill VIC" autocomplete="off">
+        <div class="ctl"><input id="addrInput" type="search" style="flex:1 1 260px" placeholder="例如 2/1 Perth St, Perth 或 12 Smith St, Box Hill" data-en-placeholder="e.g. 2/1 Perth St, Perth or 12 Smith St, Box Hill" autocomplete="off">
           <button class="btn" id="addrBtn" type="button" data-en="Search">查找</button></div></div>
       <div class="row" id="importRow" hidden><span class="lbl" data-en="Home finder">找房页</span>
         <div class="ctl"><select id="importSel" style="flex:1 1 260px"></select></div></div>
     </div>
     <div class="results-list" id="addrResults"></div>
-    <p class="hint" id="addrPrivacy" style="margin-top:8px" data-en="Address searches go to OpenStreetMap's address service (Nominatim). Your birth details are never sent anywhere.">地址搜索会发给 OpenStreetMap 的地址服务（Nominatim）。出生资料不会发送到任何地方。</p>
-    <div id="map" role="region" aria-label="地图：点一下设定房子的位置" data-en-aria-label="Map: click to set the home's position"></div>
+    <p class="hint" id="addrPrivacy" style="margin-top:8px" data-en="Address searches query Australian state government open map services and OpenStreetMap (Nominatim). Your birth details are never sent anywhere.">地址搜索会查询澳洲各州政府公开地图服务和 OpenStreetMap（Nominatim）。出生资料不会发送到任何地方。</p>
+    <div id="map" role="region" aria-label="地图：点一下设定房子的屋顶中心位置" data-en-aria-label="Map: click the centre of the roof to set the home's position"></div>
     <div class="map-bar">
       <div class="seg" id="basemap" role="group" aria-label="底图" data-en-aria-label="Base map">
         <button type="button" data-v="street" aria-pressed="true" data-en="Street map">街道图</button>
@@ -242,12 +291,13 @@
       </div>
       <span id="houseLabel"></span>
     </div>
+    <p class="hint" id="lotTip" style="margin-top:6px" hidden></p>
   </section>
 
   <!-- ② 朝向 -->
   <section class="card" id="cardFacing">
     <h2><span class="step">2</span><span data-en="Which way does it face?">房子朝哪边（坐向）</span></h2>
-    <p class="hint" data-en="The facing direction is the way you look when you stand at the front door looking out. It can be estimated from the street in front; adjust it if the front door faces another way.">“向”是站在大门口往外看的方向。可以按门前的路自动估计；大门不是对着这条路的话，自己调一下。</p>
+    <p class="hint" data-en="The facing direction is the way you look when standing at the front door (or main living-room window) looking out. It is estimated from the street in front; for a rear/battle-axe unit or side-facing door, drag the red arrow tip on the map above or adjust the degrees below.">“向”是站在入户大门（或客厅主采光落地窗）往外看的方向。默认按门前的路估计；如果是后屋（车道进出）或侧开门，可以直接<b>在上面地图拖动红色箭头尖端</b>对准朝向，或在下面调度数。</p>
     <div class="facing-box" style="margin-top:12px">
       <div class="luo" id="luopan"></div>
       <div>
@@ -260,7 +310,9 @@
               <button type="button" data-v="true" aria-pressed="true" data-en="True north">真北（地图、手机）</button>
               <button type="button" data-v="mag" aria-pressed="false" data-en="Magnetic">磁北（罗盘）</button></div></div></div>
           <div class="row"><span class="lbl"></span>
-            <div class="ctl"><button class="btn small" id="autoBtn" type="button" data-en="Estimate from the street">按门前的路自动估计</button><span class="hint" id="autoNote"></span></div></div>
+            <div class="ctl"><button class="btn small" id="autoBtn" type="button" data-en="Estimate from the street">按门前的路自动估计</button>
+              <button class="btn small" id="flip180Btn" type="button" data-en="Flip 180°">反转 180°</button>
+              <span class="hint" id="autoNote"></span></div></div>
           <div class="row"><span class="lbl" data-en="Built in">建成年份</span>
             <div class="ctl"><input id="yearIn" type="number" min="1800" max="2100" step="1" style="width:100px" placeholder="例如 2008" data-en-placeholder="e.g. 2008">
               <span class="hint" id="periodNote"></span></div></div>
@@ -271,30 +323,28 @@
     <p class="hint" style="margin-top:12px" data-en="Phone compasses usually show true north (the iPhone default); a luopan or a plain compass points to magnetic north. The page converts between them using the World Magnetic Model. If the home was renovated in a major way (new roof, new front door), enter that year instead — the chart follows the period of the last major works.">手机指南针一般显示真北（iPhone 默认）；罗盘、普通指南针指磁北。页面按世界地磁模型换算。房子大修过（换屋顶、换大门）的话，填大修的年份——飞星盘按最后一次大修的元运起。</p>
   </section>
 
-  <!-- ③ 八字 -->
+  <!-- ③ 八字与紫微（全家多人） -->
   <section class="card" id="cardBirth">
-    <h2><span class="step">3</span><span data-en="Your BaZi (optional)">你的八字（可选）</span></h2>
-    <p class="hint" data-en="Fill this in to see whether the home suits you. It is worked out only in your browser and is never sent anywhere; tick 'remember' to keep it on this device.">填了就能看房子合不合你。只在你的浏览器里计算，不会发送到任何地方；勾选“记住”会存在这台设备的浏览器里。</p>
-    <div class="form" style="margin-top:12px">
-      <div class="row"><span class="lbl" data-en="Born on">出生日期</span>
-        <div class="ctl"><input id="bDate" type="date" min="1900-01-01" max="2100-12-31"><input id="bTime" type="time" step="60">
-          <label class="check"><input id="bNoTime" type="checkbox"><span data-en="Time unknown">不知道几点</span></label></div></div>
-      <div class="row"><span class="lbl" data-en="Born in">出生地</span>
-        <div class="ctl"><select id="bPlace" style="flex:1 1 220px"></select></div></div>
-      <div class="row" id="bCustomRow" hidden><span class="lbl" data-en="Time zone">时区、经度</span>
-        <div class="ctl"><span>UTC</span><input id="bOff" type="number" step="0.25" min="-12" max="14" style="width:80px" placeholder="+8">
-          <span data-en="longitude">经度</span><input id="bLng" type="number" step="0.01" min="-180" max="180" style="width:96px" placeholder="116.40">
-          <label class="check"><input id="bSouth" type="checkbox"><span data-en="Southern hemisphere">南半球</span></label></div></div>
+    <h2><span class="step">3</span><span data-en="Family BaZi &amp; Zi Wei (optional)">你和家人的八字与紫微（可选，支持多人）</span></h2>
+    <p class="hint" data-en="Add yourself, your partner and your children to check how the home suits everyone using both BaZi and Zi Wei Dou Shu, and to get bedroom/study suggestions for each person. Calculated entirely in your browser and never sent anywhere.">可以填一个人，也可以把配偶、孩子一起加上，同时用<b>八字 + 紫微斗数</b>看房子合不合全家人、谁适合住哪间房。全部在你的浏览器本地计算，不会发送到任何地方。</p>
+    <div class="members" id="memberList" style="margin-top:12px"></div>
+    <div class="add-bar" style="margin-top:10px">
+      <button class="btn small" type="button" data-add-role="spouse" data-en="+ Add partner">+ 加配偶</button>
+      <button class="btn small" type="button" data-add-role="child" data-en="+ Add child">+ 加孩子</button>
+      <button class="btn small" type="button" data-add-role="other" data-en="+ Add family member">+ 加其他家人</button>
+      <span class="hint" data-en="Include birth time to unlock the 12-palace Zi Wei chart">填上出生时间可同时排出紫微十二宫命盘</span>
+    </div>
+    <div class="form" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--grid)">
       <div class="row"><span class="lbl" data-en="Options">计算方式</span>
         <div class="ctl" style="display:grid;gap:6px;justify-items:start">
-          <label class="check"><input id="bSolar" type="checkbox" checked><span data-en="Use true solar time (corrects for the birthplace's longitude)">用真太阳时（按出生地经度校正）</span></label>
+          <label class="check"><input id="bSolar" type="checkbox" checked><span data-en="Use true solar time (corrects for each birthplace's longitude)">用真太阳时（按各自出生地经度校正）</span></label>
           <select id="bZi">
             <option value="23" data-en="Day changes at 23:00 (most common)">23 点换日（子初换日，最常用）</option>
             <option value="0" data-en="Day changes at midnight (late Zi hour)">0 点换日（夜子时）</option>
           </select></div></div>
       <div class="row"><span class="lbl"></span>
         <div class="ctl"><label class="check"><input id="bRemember" type="checkbox"><span data-en="Remember on this device">在这台设备上记住</span></label>
-          <button class="btn small" id="bClear" type="button" data-en="Clear birth details">清除出生资料</button></div></div>
+          <button class="btn small" id="bClear" type="button" data-en="Clear all birth details">清除出生资料</button></div></div>
     </div>
   </section>
 
@@ -333,11 +383,11 @@
   <footer>
     <p data-l="zh"><b>说明</b>：风水、八字、梅花易数是传统文化，本页按常见的规则计算，各派做法不完全一样（例如替卦、南半球对调、喜用神的取法），<b>只供参考</b>，不构成买房、健康、财务方面的建议。买房请以产权调查、建筑检查和专业意见为准。</p>
     <p data-l="en"><b>Note</b>: feng shui, BaZi and Meihua are traditional practices. This page follows common rules, and schools differ (for example on replacement stars, southern-hemisphere flipping and how favourable elements are chosen). <b>It is for reference only</b> and is not property, health or financial advice — rely on title searches, building inspections and professional advice when buying.</p>
-    <p data-l="zh"><b>数据</b>：周边的路、水、设施来自 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>（© OpenStreetMap 贡献者，ODbL），经 Overpass 公开查询服务；地址搜索用 OpenStreetMap 的 Nominatim。
+    <p data-l="zh"><b>数据</b>：门牌地址和地块边界来自澳洲各州政府的公开地图服务（西澳 Landgate / SLIP、新州 Spatial Services、维州 Vicmap、昆州 QSpatial、南澳 Location SA、塔州 theLIST）以及 OpenStreetMap 的 Nominatim；周边的路、水、设施来自 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>（© OpenStreetMap 贡献者，ODbL），经 Overpass 公开查询服务。
       地形高程来自 <a href="https://open-meteo.com/en/docs/elevation-api" target="_blank" rel="noopener">Open-Meteo</a>（CC BY 4.0），原始数据为 Copernicus DEM GLO-90（© DLR e.V. 2010–2014、© Airbus Defence and Space GmbH 2014–2018，由欧盟和欧洲航天局的 Copernicus 计划提供），90 米格网，只能看大的地势。
       磁偏角按美国 NOAA / 英国 BGS 的世界地磁模型 WMM2025；节气、农历按 VSOP87 / Meeus 天文算法在你的浏览器里计算。航拍图来自各州政府（新州 Spatial Services、维州 Vicmap、昆州政府、塔州 theLIST、西澳 Landgate）。
       OpenStreetMap 是志愿者画的，有些地方可能缺漏（例如新的变电站、私人医院），重要的事情请实地看一看。</p>
-    <p data-l="en"><b>Data</b>: roads, water and nearby places come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (© OpenStreetMap contributors, ODbL) via the public Overpass service; address search uses OpenStreetMap's Nominatim.
+    <p data-l="en"><b>Data</b>: street addresses and lot boundaries come from the Australian state governments' open map services (Landgate/SLIP WA, Spatial Services NSW, Vicmap VIC, QSpatial QLD, Location SA, theLIST Tasmania) and OpenStreetMap's Nominatim; roads, water and nearby places come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (© OpenStreetMap contributors, ODbL) via the public Overpass service.
       Elevation comes from <a href="https://open-meteo.com/en/docs/elevation-api" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), based on Copernicus DEM GLO-90 (© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA) — a 90 m grid, so it only shows the broad lie of the land.
       Magnetic declination uses the NOAA/BGS World Magnetic Model WMM2025; solar terms and the lunar calendar are calculated in your browser with VSOP87/Meeus astronomy. Aerial photos come from the state governments (Spatial Services NSW, Vicmap, the Queensland Government, theLIST Tasmania, Landgate WA).
       OpenStreetMap is mapped by volunteers and can miss things (a new substation, a private hospital), so check anything important in person.</p>
@@ -347,13 +397,16 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="assets/calendar.js?v=1"></script>
-<script src="assets/fengshui.js?v=5"></script>
+<script src="assets/cn_districts.js?v=1"></script>
+<script src="assets/ziwei.js?v=1"></script>
+<script src="assets/fengshui.js?v=6"></script>
+<script src="assets/au_address.js?v=2"></script>
 <script>
 "use strict";
 // ============================================================
 //  设置、小工具
 // ============================================================
-const FS = window.FengShui, CAL = window.GEPCal, en = !!GEP.en;
+const FS = window.FengShui, CAL = window.GEPCal, ZW = window.GEPZiwei, en = !!GEP.en;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 const STORE = "ge_p_fengshui";              // 房子的位置、朝向、年份、起卦方法（不是个人资料）
@@ -435,7 +488,7 @@ function saveBirth() {
 // ============================================================
 //  地图
 // ============================================================
-let map, baseLayers = {}, houseMarker = null, lotLayer, facingLayer, featureLayer, featureMarkers = {};
+let map, baseLayers = {}, houseMarker = null, facingHandle = null, draggingFacing = false, lotLayer, facingLayer, featureLayer, featureMarkers = {};
 // 把政府地图服务的图片切成地图瓦片（西澳航拍图用；和找房页面一样）
 const ArcExport = L.TileLayer.extend({
   getTileUrl(c) {
@@ -482,7 +535,8 @@ function initMap() {
   seg($("basemap"), st.basemap);
   onSeg($("basemap"), v => { st.basemap = v; save(); showBasemap(); });
   showBasemap();
-  map.on("click", e => setHouse({ lat: e.latlng.lat, lng: e.latlng.lng, keepAddress: true }));
+  map.on("click", e => setHouse({ lat: e.latlng.lat, lng: e.latlng.lng, keepAddress: true, lookupLot: true }));
+  map.on("zoomend", () => { if (st.lat != null && st.facing != null) drawFacing(); });
   map.on("focus", () => map.scrollWheelZoom.enable());
   map.on("blur", () => map.scrollWheelZoom.disable());
 }
@@ -501,53 +555,105 @@ function drawHouse() {
   if (st.lat == null) return;
   if (!houseMarker) {
     houseMarker = L.marker([st.lat, st.lng], { draggable: true, icon: L.divIcon({ className: "hmk", html: "<span></span>", iconSize: [24, 24], iconAnchor: [12, 12] }),
-                                               title: T("房子（可以拖动）", "The home (drag to move)") }).addTo(map);
-    houseMarker.on("dragend", () => { const p = houseMarker.getLatLng(); setHouse({ lat: p.lat, lng: p.lng, keepAddress: true }); });
+                                               title: T("房子屋顶中心（可拖动；不要点在大门口）", "Centre of the roof (drag to move; not the front door)") }).addTo(map);
+    houseMarker.on("dragend", () => { const p = houseMarker.getLatLng(); setHouse({ lat: p.lat, lng: p.lng, keepAddress: true, lookupLot: true }); });
   } else houseMarker.setLatLng([st.lat, st.lng]);
   if (st.ring) L.polygon(st.ring.map(p => [p[1], p[0]]), { color: "#c8402a", weight: 2, fillOpacity: 0.06, interactive: false }).addTo(lotLayer);
   $("houseLabel").innerHTML = `<b>${esc(houseName())}</b> · ${st.lat.toFixed(5)}, ${st.lng.toFixed(5)}`;
 }
-// 朝向线（红 = 向，灰虚线 = 坐）和八方分界线（按罗盘方位）
+// 朝向线（红 = 向，可直接拖箭头尖端调方向；灰虚线 = 坐）和八方分界线（随地图缩放自适应长度，放大看屋顶时也都在视野内）
 function drawFacing() {
   facingLayer.clearLayers();
-  if (st.lat == null || st.facing == null) return;
+  if (st.lat == null || st.facing == null) {
+    if (facingHandle && map.hasLayer(facingHandle)) map.removeLayer(facingHandle);
+    return;
+  }
   const t = trueFacing(), cp = FS.compass(t, st.lat, st.lng);
   const a = [st.lat, st.lng];
-  L.polyline([a, destLL(st.lat, st.lng, t, 45)], { color: "#c8402a", weight: 4, interactive: false }).addTo(facingLayer);
-  const tip = destLL(st.lat, st.lng, t, 52), l = destLL(st.lat, st.lng, t - 9, 40), r = destLL(st.lat, st.lng, t + 9, 40);
+  const z = map ? map.getZoom() : 18, k = Math.max(0.28, Math.min(2.4, Math.pow(2, 18 - z)));
+  const shaftM = 34 * k, tipM = 40 * k, wingM = 30 * k, backM = 24 * k, secM = 115 * k, lblM = 62 * k;
+  L.polyline([a, destLL(st.lat, st.lng, t, shaftM)], { color: "#c8402a", weight: 4, interactive: false }).addTo(facingLayer);
+  const tip = destLL(st.lat, st.lng, t, tipM), l = destLL(st.lat, st.lng, t - 9, wingM), r = destLL(st.lat, st.lng, t + 9, wingM);
   L.polygon([tip, l, r], { color: "#c8402a", weight: 1, fillColor: "#c8402a", fillOpacity: 1, interactive: false }).addTo(facingLayer);
-  L.polyline([a, destLL(st.lat, st.lng, t + 180, 30)], { color: "#6b6a66", weight: 3, dashArray: "5 6", interactive: false }).addTo(facingLayer);
+  L.polyline([a, destLL(st.lat, st.lng, t + 180, backM)], { color: "#6b6a66", weight: 3, dashArray: "5 6", interactive: false }).addTo(facingLayer);
   for (let i = 0; i < 8; i++) {
     const b = i * 45 + 22.5 + cp.declination;   // 罗盘的扇区边界 → 地图方位
-    L.polyline([a, destLL(st.lat, st.lng, b, 140)], { color: "#c8402a", weight: 1, opacity: 0.45, dashArray: "2 6", interactive: false }).addTo(facingLayer);
-    L.marker(destLL(st.lat, st.lng, i * 45 + cp.declination, 105), { interactive: false, keyboard: false,
+    L.polyline([a, destLL(st.lat, st.lng, b, secM)], { color: "#c8402a", weight: 1, opacity: 0.45, dashArray: "2 6", interactive: false }).addTo(facingLayer);
+    L.marker(destLL(st.lat, st.lng, i * 45 + cp.declination, lblM), { interactive: false, keyboard: false,
       icon: L.divIcon({ className: "dirlbl", html: `<span>${esc(FS.dirName(i))}</span>`, iconSize: [60, 14], iconAnchor: [30, 7] }) }).addTo(facingLayer);
   }
+  if (!facingHandle) {
+    facingHandle = L.marker(tip, {
+      draggable: true,
+      icon: L.divIcon({ className: "fhandle", html: "<span></span>", iconSize: [22, 22], iconAnchor: [11, 11] }),
+      title: T("拖动红色箭头尖端，对准大门或客厅朝外的方向", "Drag the arrow tip to match the direction the front door faces")
+    });
+    facingHandle.on("dragstart", () => { draggingFacing = true; });
+    facingHandle.on("drag", () => {
+      if (st.lat == null) return;
+      const p = facingHandle.getLatLng();
+      const deg = Math.round(FS.bearing([st.lng, st.lat], [p.lng, p.lat]) * 2) / 2;
+      st.facing = st.degMode === "mag" ? FS.norm(deg - FS.declination(st.lat, st.lng)) : FS.norm(deg);
+      st.facingAuto = false;
+      $("autoNote").textContent = T("已在地图上手动调整朝向", "Adjusted on the map");
+      updateFacingUI();
+    });
+    facingHandle.on("dragend", () => {
+      draggingFacing = false;
+      save();
+      drawFacing();
+      if (lastRun) scheduleRun();
+    });
+  }
+  if (!map.hasLayer(facingHandle)) facingHandle.addTo(map);
+  if (!draggingFacing) facingHandle.setLatLng(tip);
 }
 
 // ============================================================
 //  ① 房子：设定位置、地址搜索、从找房导入
 // ============================================================
-let osmData = null, osmErr = null, osmKey = null, osmPromise = null;
-function setHouse({ lat, lng, label, address, ring = null, region = null, keepAddress = false }) {
+let osmData = null, osmErr = null, osmKey = null, osmPromise = null, lotSeq = 0;
+function showLotTip(msg) {
+  const el = $("lotTip");
+  if (!el) return;
+  el.textContent = msg || "";
+  el.hidden = !msg;
+}
+function setHouse({ lat, lng, label, address, ring = null, region = null, keepAddress = false, lookupLot = false, tip = "" }) {
   const moved = st.lat == null || Math.abs(lat - st.lat) > 1e-6 || Math.abs(lng - st.lng) > 1e-6;
   // 在地图上点到别的地方（离原来 150 米以上）：原来的地址不再适用
   const far = st.lat == null || Math.hypot((lat - st.lat) * 110540, (lng - st.lng) * 111320 * Math.cos(lat * Math.PI / 180)) > 150;
-  // 在地块里面挪一下标记：地块边界（从找房页导入的）继续用
-  if (keepAddress && !ring && st.ring && inRing(lng, lat, st.ring)) { ring = st.ring; region = st.region; }
-  // 地图上点 / 拖动：离原来不远就沿用原来的名字（地址），远了就叫“地图上点的位置”（显示时按语言翻译，存的是空字符串）
-  if (label == null) label = keepAddress && !far ? st.label : "";
+  // 在同一块地皮里面微调屋顶中心位置：继续保留这块地的红框边界和门牌地址
+  const stayInLot = keepAddress && !ring && st.ring && inRing(lng, lat, st.ring);
+  if (stayInLot) { ring = st.ring; region = st.region; }
+  if (label == null) label = stayInLot ? st.label : (keepAddress && !far ? st.label : "");
+  const prevAddr = st.address;
   Object.assign(st, { lat, lng, label, ring, region });
-  if (!keepAddress || far) st.address = keepAddress ? "" : (address || "");
+  if (stayInLot) st.address = prevAddr;
+  else if (!keepAddress || far) st.address = keepAddress ? "" : (address || "");
   // 换了一间房子（离原来 150 米以上）：朝向重新估计；只是挪一点：自动估计的朝向重新估计，自己填的保留
   if (moved) { osmData = null; osmErr = null; if (far) { st.facing = null; st.facingAuto = false; } }
+  showLotTip(tip || (stayInLot ? T("已将红点移到此处（屋顶中心）；红箭头尖端可直接拖动来微调大门朝向。", "Moved the red dot to this roof spot; drag the red arrow tip if the front door faces another way.") : ""));
   save();
   drawHouse();
-  map.setView([lat, lng], Math.max(map.getZoom(), 18));
+  map.setView([lat, lng], Math.max(map.getZoom(), 18.5));
   showBasemap();
   if (moved) prefetch(true);
   updateFacingUI();
   if (lastRun) scheduleRun();
+  // 在地图上直接点选新房子（不在已有地块红框内）时：自动向州政府地籍服务反查这块地的边界红框和门牌号（不移动用户点的屋顶坐标）
+  if (lookupLot && !stayInLot && window.GEPAddr) {
+    const mySeq = ++lotSeq, s = stateOf(lat, lng);
+    GEPAddr.lookupAt(lat, lng, s).then(found => {
+      if (mySeq !== lotSeq || !found) return;
+      if (found.ring) st.ring = found.ring;
+      if (found.region) st.region = found.region;
+      if (found.address) { st.label = found.address; st.address = found.address; }
+      save();
+      drawHouse();
+      if (osmData && (st.facing == null || st.facingAuto)) autoFacing();
+    });
+  }
 }
 // 一设定位置就先查周边的路（自动估计朝向用），分析时就不用再等
 function prefetch(estimate) {
@@ -573,26 +679,51 @@ async function searchAddress() {
   if (!q) return;
   // 直接输入坐标："-33.79, 151.28"
   const m = /^\s*(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{2,3}\.\d+)\s*$/.exec(q);
-  if (m) { box.innerHTML = ""; setHouse({ lat: +m[1], lng: +m[2], label: q, address: "" }); return; }
-  box.innerHTML = `<p class="hint">${T("查找中……", "Searching…")}</p>`;
+  if (m) { box.innerHTML = ""; setHouse({ lat: +m[1], lng: +m[2], label: q, address: "", lookupLot: true }); return; }
+  box.innerHTML = `<p class="hint">${T("正在查询门牌与地块……", "Searching addresses and lots…")}</p>`;
   try {
-    const url = "https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=au&addressdetails=1&limit=6&accept-language=" + (en ? "en" : "zh,en") + "&q=" + encodeURIComponent(q);
-    const r = await fetch(url);
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    const list = await r.json();
-    if (!list.length) { box.innerHTML = `<p class="hint error">${T("没找到这个地址。检查一下拼写，或者在地图上点那个位置。", "Couldn't find that address. Check the spelling, or click the spot on the map.")}</p>`; return; }
-    box.innerHTML = list.map((x, i) => {
-      const street = x.category === "highway" || ["road", "residential", "street"].includes(x.addresstype);
-      return `<div class="result"><span>${esc(x.display_name)}${street ? `<br><span class="hint">${T("只找到这条街，找到后请在地图上点一下房子的位置", "Only the street was found — after choosing it, click the house on the map")}</span>` : ""}</span>
-        <button class="btn small primary" type="button" data-pick="${i}">${T("选这个", "Choose")}</button></div>`;
-    }).join("");
+    const c = map ? map.getCenter() : { lat: -31.95, lng: 115.86 };
+    const preferState = st.lat != null ? stateOf(st.lat, st.lng) : stateOf(c.lat, c.lng);
+    const res = await window.GEPAddr.search(q, { preferState, mapCenter: map && map.getZoom() >= 13 ? [c.lat, c.lng] : null, en });
+    const list = res.items || [];
+    if (!list.length) {
+      box.innerHTML = `<p class="hint error">${T("没找到这个地址。建议在末尾加上区名（如 2/1 Perth St, Perth），或直接在地图上点选。", "Couldn't find that address. Try adding the suburb at the end (e.g. 2/1 Perth St, Perth), or click the map.")}</p>`;
+      return;
+    }
+    if (res.source === "cadastre") {
+      const noExact = list.every(x => !x.exact);
+      box.innerHTML = (noExact ? `<p class="hint">${T("没有找到完全一样的门牌号，同街最接近的是：", "No exact street number found; closest on that street:")}</p>` : "") +
+        list.map((x, i) => {
+          const meta = [];
+          if (x.area) meta.push(T(`地块约 ${x.area.toLocaleString()} m²`, `lot ~${x.area.toLocaleString()} m²`));
+          if (x.sharedLot) meta.push(T("多户共用一块地：选后请在航拍图点你那栋屋顶中心", "multi-unit lot: click your unit's roof centre on aerial view"));
+          return `<div class="result"><span><b>${esc(x.address)}</b>${meta.length ? `<br><span class="hint">${esc(meta.join(" · "))}</span>` : ""}</span>
+            <button class="btn small primary" type="button" data-pick="${i}">${T("选这个", "Choose")}</button></div>`;
+        }).join("");
+      box.onclick = e => {
+        const b = e.target.closest("button[data-pick]"); if (!b) return;
+        const x = list[+b.dataset.pick];
+        box.innerHTML = "";
+        // 一地多户（例如 2/4 后屋）时自动切到航拍图，方便一眼看到自己的屋顶
+        if ((x.sharedLot || x.unit) && baseLayers[x.region]) { st.basemap = "aerial"; seg($("basemap"), "aerial"); }
+        const tip = x.sharedLot
+          ? T("已定位到该门牌地皮（红框）并切到航拍图：请点一下（或把红点拖到）你住的那一栋屋顶正中心；若后屋大门不朝马路，可拖动红箭头尖端调朝向。",
+              "Zoomed to the lot (red outline) in aerial view: click or drag the red dot onto the centre of your unit's roof, and drag the red arrow tip if your front door faces another way.")
+          : T("已定位到地块（红框）：如房屋偏在地块一侧，可切到航拍图把红点微调到屋顶正中心。",
+              "Zoomed to the lot (red outline): switch to aerial view if you want to nudge the red dot onto the exact centre of the roof.");
+        setHouse({ lat: x.lat, lng: x.lng, label: x.address, address: x.address, ring: x.ring || null, region: x.region || null, tip });
+        if (x.ring) map.fitBounds(L.polygon(x.ring.map(p => [p[1], p[0]])).getBounds(), { maxZoom: 19.5, padding: [36, 36] });
+      };
+      return;
+    }
+    // 回退：OpenStreetMap Nominatim 结果
+    box.innerHTML = list.map((x, i) => `<div class="result"><span>${esc(x.display)}${x.streetOnly ? `<br><span class="hint">${T("只找到这条街：建议在地址后加上区名重搜，或点选后切到航拍图点屋顶中心", "Only the street was found — add the suburb name and search again, or choose it and click the roof in aerial view")}</span>` : ""}</span>
+      <button class="btn small primary" type="button" data-pick="${i}">${T("选这个", "Choose")}</button></div>`).join("");
     box.onclick = e => {
       const b = e.target.closest("button[data-pick]"); if (!b) return;
-      const x = list[+b.dataset.pick], a = x.address || {};
-      const num = a.house_number ? a.house_number + " " : "";
-      const addr = a.road ? `${num}${a.road}, ${a.suburb || a.town || a.city || ""}`.replace(/,\s*$/, "") : q;
+      const x = list[+b.dataset.pick];
       box.innerHTML = "";
-      setHouse({ lat: +x.lat, lng: +x.lon, label: x.display_name.split(",").slice(0, 3).join(","), address: a.house_number ? addr : q });
+      setHouse({ lat: x.lat, lng: x.lng, label: x.address, address: x.hasHouseNo ? x.address : q, lookupLot: !x.streetOnly });
     };
   } catch (err) {
     box.innerHTML = `<p class="hint error">${T("查找失败：", "Search failed: ")}${esc(err.message)}</p>`;
@@ -680,59 +811,382 @@ function updateFacingUI() {
 }
 
 // ============================================================
-//  ③ 八字
+//  ③ 八字 + 紫微斗数（支持全家多人）
 // ============================================================
-function setupBirth() {
-  $("bPlace").innerHTML = `<option value="">${T("选择出生地", "Choose a birthplace")}</option>` +
-    PLACES.map((g, gi) => `<optgroup label="${esc(T(g[0], g[1]))}">${g[2].map((p, i) => `<option value="${gi}:${i}">${esc(T(p[0], p[1]))}</option>`).join("")}</optgroup>`).join("") +
-    `<option value="custom">${T("其他地方（自己填时区和经度）", "Somewhere else (enter time zone and longitude)")}</option>`;
-  const saved = loadBirth(), b = (langSwap && langSwap.birth) || saved;
-  if (b) {
-    $("bDate").value = b.date || ""; $("bTime").value = b.time || ""; $("bNoTime").checked = !!b.noTime; $("bPlace").value = b.place || "";
-    $("bOff").value = b.off ?? ""; $("bLng").value = b.lng ?? ""; $("bSouth").checked = !!b.south; $("bSolar").checked = b.solar !== false;
-    $("bZi").value = b.zi || "23"; $("bRemember").checked = langSwap ? !!langSwap.remember : !!saved;
+const ROLE_LABELS = {
+  self:   ["本人 / 户主", "Me / Main"],
+  spouse: ["配偶 / 伴侣", "Partner / Spouse"],
+  child:  ["孩子", "Child"],
+  other:  ["长辈 / 家人", "Elder / Family"]
+};
+const ROLE_DEFAULT_NAMES = {
+  self:   ["本人", "Me"],
+  spouse: ["配偶", "Partner"],
+  child:  ["孩子", "Child"],
+  other:  ["家人", "Family"]
+};
+const AUTO_NAMES = new Set(["本人", "Me", "配偶", "Partner", "孩子", "Child", "家人", "Family"]);
+for (let i = 1; i <= 8; i++) { AUTO_NAMES.add(`孩子 ${i}`); AUTO_NAMES.add(`Child ${i}`); AUTO_NAMES.add(`家人 ${i}`); AUTO_NAMES.add(`Family ${i}`); }
+
+function defaultMemberName(role, members) {
+  const base = ROLE_DEFAULT_NAMES[role] || ROLE_DEFAULT_NAMES.other;
+  if (role === "child" || role === "other") {
+    const count = (members || []).filter(m => m.role === role).length;
+    if (count >= 1) return T(`${base[0]} ${count + 1}`, `${base[1]} ${count + 1}`);
   }
-  $("bCustomRow").hidden = $("bPlace").value !== "custom";
-  $("bTime").disabled = $("bNoTime").checked;
-  for (const id of ["bDate", "bTime", "bNoTime", "bPlace", "bOff", "bLng", "bSouth", "bSolar", "bZi", "bRemember"])
+  return T(base[0], base[1]);
+}
+function localizeAutoName(name, role, idxInRole, totalInRole) {
+  const trimmed = String(name || "").trim();
+  if (!trimmed || AUTO_NAMES.has(trimmed)) {
+    const base = ROLE_DEFAULT_NAMES[role] || ROLE_DEFAULT_NAMES.other;
+    if ((role === "child" || role === "other") && totalInRole > 1) return T(`${base[0]} ${idxInRole + 1}`, `${base[1]} ${idxInRole + 1}`);
+    return T(base[0], base[1]);
+  }
+  return trimmed;
+}
+function emptyMember(role = "self", members = []) {
+  return { name: defaultMemberName(role, members), role, gender: "", date: "", time: "", noTime: false, place: "", off: "", lng: "", south: false,
+           dist: "", plng: "", plabel: "" };
+}
+
+// ---------- 出生地精确到区县 / 经度 ----------
+const DISTRICTS = window.GEP_CN_DISTRICTS || {};
+const districtsOf = placeId => { const p = placeById(placeId); return p ? DISTRICTS[p[0]] || null : null; };
+// 某位家人实际用的出生地经度：手填 / 查到的精确经度 > 区县 > 城市中心
+function resolveBirthLng(m) {
+  if (m.place === "custom") {
+    const v = parseFloat(m.lng);
+    return { lng: isFinite(v) ? v : null, src: "custom", label: m.plabel || T("其他地方", "elsewhere") };
+  }
+  const p = placeById(m.place);
+  if (!p) return null;
+  const cityName = T(p[0], p[1]), plng = parseFloat(m.plng);
+  if (m.plng !== "" && m.plng != null && isFinite(plng) && plng >= -180 && plng <= 180)
+    return { lng: plng, src: "precise", label: m.plabel ? `${cityName} · ${m.plabel}` : cityName, cityLng: p[3] };
+  const ds = DISTRICTS[p[0]], d = ds && m.dist !== "" ? ds[Number(m.dist)] : null;
+  if (d) return { lng: d[2], src: "district", label: `${cityName} · ${T(d[0], d[1])}`, cityLng: p[3] };
+  return { lng: p[3], src: "city", label: cityName, cityLng: p[3], spread: ds ? Math.max(...ds.map(x => Math.abs(x[2] - p[3]))) : null };
+}
+// 给表单下面的一行说明：现在按哪个经度算、和市中心差几分钟
+function lngReadout(m) {
+  const r = resolveBirthLng(m);
+  if (!r || r.lng == null) return "";
+  const ew = r.lng >= 0 ? T("东经", "E") : T("西经", "W"), abs = Math.abs(r.lng).toFixed(2);
+  const lngTxt = en ? `${abs}°${ew}` : `${ew} ${abs}°`;
+  let tail = "";
+  if (r.cityLng != null && r.src !== "city") {
+    const dm = (r.lng - r.cityLng) * 4;
+    tail = Math.abs(dm) < 0.05 ? T("，和市中心几乎一样", ", same as the city centre")
+      : T(`，比市中心${dm > 0 ? "早" : "晚"}约 ${Math.abs(dm).toFixed(1)} 分钟`, `, about ${Math.abs(dm).toFixed(1)} min ${dm > 0 ? "ahead of" : "behind"} the city centre`);
+  } else if (r.src === "city" && r.spread) {
+    tail = T(`（按市中心算；全市各区县最多相差约 ${(r.spread * 4).toFixed(1)} 分钟，出生时间在时辰交界附近时请选到区县）`,
+             ` (city centre; districts differ by up to about ${(r.spread * 4).toFixed(1)} min — pick the district if the birth time is near an hour boundary)`);
+  }
+  return T(`真太阳时用：${r.label}，${lngTxt}${tail}`, `True solar time uses: ${r.label}, ${lngTxt}${tail}`);
+}
+// 按地名查经度（OpenStreetMap Nominatim）：只发送地名，不发送出生日期时间
+async function geocodeBirthplace(q) {
+  const url = "https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=0&limit=6&accept-language=" + (en ? "en" : "zh,en") + "&q=" + encodeURIComponent(q);
+  const res = await fetch(url, { headers: { "Accept": "application/json" } });
+  if (!res.ok) throw new Error(T("地名查询失败，请稍后再试或直接填经度", "Place lookup failed — try again or enter the longitude"));
+  const arr = await res.json();
+  return arr.map(x => ({ name: x.display_name, lat: +x.lat, lng: +x.lon })).filter(x => isFinite(x.lng));
+}
+
+let birthMembers = [emptyMember("self", [])];
+let activeMemberIdx = 0;
+
+function placeOptionsHtml(selected) {
+  return `<option value="">${T("选择出生地", "Choose a birthplace")}</option>` +
+    PLACES.map((g, gi) => `<optgroup label="${esc(T(g[0], g[1]))}">${g[2].map((p, i) => {
+      const val = `${gi}:${i}`;
+      return `<option value="${val}"${selected === val ? " selected" : ""}>${esc(T(p[0], p[1]))}</option>`;
+    }).join("")}</optgroup>`).join("") +
+    `<option value="custom"${selected === "custom" ? " selected" : ""}>${T("其他地方（自己填时区和经度）", "Somewhere else (enter time zone and longitude)")}</option>`;
+}
+
+function renderMemberList() {
+  const box = $("memberList");
+  const canDel = birthMembers.length > 1;
+  box.innerHTML = birthMembers.map((m, idx) => {
+    const roleOpts = Object.entries(ROLE_LABELS).map(([k, v]) => `<option value="${k}"${m.role === k ? " selected" : ""}>${esc(T(v[0], v[1]))}</option>`).join("");
+    return `<div class="mcard" data-m-idx="${idx}">
+      <div class="mcard-head">
+        <span class="mcard-no">#${idx + 1}</span>
+        <select data-m-field="role" aria-label="${esc(T("家庭角色", "Family role"))}">${roleOpts}</select>
+        <input type="text" data-m-field="name" value="${esc(m.name)}" style="width:128px" placeholder="${esc(T("称呼，如：我 / 妻子 / 大宝", "Name, e.g. Me / Partner / Leo"))}" aria-label="${esc(T("称呼", "Name"))}">
+        <select data-m-field="gender" aria-label="${esc(T("性别（排紫微大限用）", "Gender (for Zi Wei 10-yr cycles)"))}">
+          <option value=""${!m.gender ? " selected" : ""}>${T("性别（可选，算大限）", "Gender (optional)")}</option>
+          <option value="M"${m.gender === "M" ? " selected" : ""}>${T("男", "Male")}</option>
+          <option value="F"${m.gender === "F" ? " selected" : ""}>${T("女", "Female")}</option>
+        </select>
+        ${canDel ? `<button type="button" class="btn small mcard-del" data-m-del="${idx}">${T("移除", "Remove")}</button>` : ""}
+      </div>
+      <div class="form">
+        <div class="row"><span class="lbl">${T("出生日期时间", "Birth date & time")}</span>
+          <div class="ctl"><input type="date" data-m-field="date" min="1901-01-01" max="2099-12-31" value="${esc(m.date)}" aria-label="${esc(T("出生日期", "Birth date"))}">
+            <input type="time" data-m-field="time" value="${esc(m.time)}" ${m.noTime ? "disabled" : ""} aria-label="${esc(T("出生时间", "Birth time"))}">
+            <label class="check"><input type="checkbox" data-m-field="noTime"${m.noTime ? " checked" : ""}><span>${T("不知道几点（只排八字三柱）", "Time unknown (BaZi 3 pillars only)")}</span></label></div></div>
+        <div class="row"><span class="lbl">${T("出生地", "Birthplace")}</span>
+          <div class="ctl"><select data-m-field="place" aria-label="${esc(T("出生地", "Birthplace"))}">${placeOptionsHtml(m.place)}</select>
+            ${(() => { const ds = districtsOf(m.place); return ds ? `<select data-m-field="dist" aria-label="${esc(T("区县", "District"))}">
+              <option value=""${m.dist === "" ? " selected" : ""}>${T("区县（不选 = 市中心）", "District (blank = city centre)")}</option>
+              ${ds.map((d, i) => `<option value="${i}"${String(m.dist) === String(i) ? " selected" : ""}>${esc(T(d[0], d[1]))}</option>`).join("")}</select>` : ""; })()}</div></div>
+        <div class="row" data-m-precise${m.place && m.place !== "custom" ? "" : " hidden"}><span class="lbl">${T("精确位置（可选）", "Exact spot (optional)")}</span>
+          <div class="ctl" style="display:grid;gap:6px;justify-items:start">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+              <input type="text" data-m-geo-q style="width:210px" value="${esc(m.plabel || "")}" placeholder="${esc(T("如：萧山区瓜沥镇 / 某某县人民医院", "e.g. a town, county or hospital"))}" aria-label="${esc(T("出生地地名", "Birthplace name"))}">
+              <button type="button" class="btn small" data-m-geo-btn>${T("按地名查经度", "Look up longitude")}</button>
+              <span>${T("或直接填经度", "or longitude")}</span>
+              <input type="number" data-m-field="plng" step="0.01" min="-180" max="180" style="width:96px" placeholder="${esc(T("如 120.26", "e.g. 120.26"))}" value="${esc(m.plng ?? "")}" aria-label="${esc(T("精确经度", "Exact longitude"))}">
+            </div>
+            <div data-m-geo-res></div>
+            <span class="hint" data-m-lng-readout>${esc(lngReadout(m))}</span>
+          </div></div>
+        <div class="row" data-m-custom${m.place === "custom" ? "" : " hidden"}><span class="lbl">${T("时区和经度", "Time zone & lng")}</span>
+          <div class="ctl"><span>UTC</span><input type="number" data-m-field="off" step="0.5" min="-12" max="14" style="width:86px" placeholder="+8" value="${esc(m.off ?? "")}">
+            <span>${T("经度", "Lng")}</span><input type="number" data-m-field="lng" step="0.1" min="-180" max="180" style="width:96px" placeholder="116.4" value="${esc(m.lng ?? "")}">
+            <label class="check"><input type="checkbox" data-m-field="south"${m.south ? " checked" : ""}><span>${T("在南半球", "Southern hemisphere")}</span></label></div></div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function normalizeLoadedBirth(b) {
+  if (!b) return null;
+  let members;
+  if (Array.isArray(b.members) && b.members.length) {
+    members = b.members.map(m => ({
+      name: m.name || "", role: ROLE_LABELS[m.role] ? m.role : "other", gender: m.gender === "M" || m.gender === "F" ? m.gender : "",
+      date: m.date || "", time: m.time || "", noTime: !!m.noTime, place: m.place || "",
+      off: m.off ?? "", lng: m.lng ?? "", south: !!m.south,
+      dist: m.dist ?? "", plng: m.plng ?? "", plabel: m.plabel || ""
+    }));
+  } else if (b.date || b.time || b.place) {
+    members = [{
+      name: T("本人", "Me"), role: "self", gender: "", date: b.date || "", time: b.time || "",
+      noTime: !!b.noTime, place: b.place || "", off: b.off ?? "", lng: b.lng ?? "", south: !!b.south, dist: "", plng: "", plabel: ""
+    }];
+  } else {
+    members = [emptyMember("self", [])];
+  }
+  const roleCounts = {}, roleSeen = {};
+  for (const m of members) roleCounts[m.role] = (roleCounts[m.role] || 0) + 1;
+  for (const m of members) {
+    const idxInRole = roleSeen[m.role] || 0;
+    roleSeen[m.role] = idxInRole + 1;
+    m.name = localizeAutoName(m.name, m.role, idxInRole, roleCounts[m.role]);
+  }
+  return { members, solar: b.solar !== false, zi: b.zi || "23" };
+}
+
+function setupBirth() {
+  const saved = loadBirth(), raw = (langSwap && langSwap.birth) || saved;
+  const loaded = normalizeLoadedBirth(raw);
+  if (loaded) {
+    birthMembers = loaded.members;
+    $("bSolar").checked = loaded.solar;
+    $("bZi").value = loaded.zi;
+    $("bRemember").checked = langSwap ? !!langSwap.remember : !!saved;
+  } else {
+    birthMembers = [emptyMember("self", [])];
+  }
+  renderMemberList();
+
+  const syncField = (el, triggerRun) => {
+    const card = el.closest(".mcard");
+    if (!card) return;
+    const idx = Number(card.dataset.mIdx);
+    const m = birthMembers[idx];
+    if (!m) return;
+    const f = el.dataset.mField;
+    if (!f) return;
+    if (el.type === "checkbox") m[f] = el.checked;
+    else m[f] = el.value;
+    if (f === "role") {
+      const nameIn = card.querySelector('[data-m-field="name"]');
+      if (nameIn && (!nameIn.value.trim() || AUTO_NAMES.has(nameIn.value.trim()))) {
+        const others = birthMembers.filter((_, j) => j !== idx);
+        m.name = defaultMemberName(m.role, others);
+        nameIn.value = m.name;
+      }
+    }
+    if (f === "noTime") {
+      const timeIn = card.querySelector('[data-m-field="time"]');
+      if (timeIn) timeIn.disabled = m.noTime;
+    }
+    if (f === "place") {
+      // 换城市：区县和精确经度作废，重画这一张卡片的区县下拉
+      m.dist = ""; m.plng = ""; m.plabel = "";
+      renderMemberList();
+    }
+    if (f === "plng" && m.plng === "") m.plabel = "";
+    if (f === "dist" || f === "plng" || f === "place") {
+      const c2 = $("memberList").querySelector(`.mcard[data-m-idx="${idx}"]`);
+      const ro = c2 && c2.querySelector("[data-m-lng-readout]");
+      if (ro) ro.textContent = lngReadout(m);
+    }
+    saveBirth();
+    if (triggerRun && lastRun) scheduleRun();
+  };
+
+  $("memberList").addEventListener("input", e => {
+    const el = e.target.closest("[data-m-field]");
+    if (el && el.dataset.mField === "name") syncField(el, false);
+  });
+  $("memberList").addEventListener("change", e => {
+    const el = e.target.closest("[data-m-field]");
+    if (el) syncField(el, true);
+  });
+  $("memberList").addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.matches("[data-m-geo-q]")) {
+      e.preventDefault();
+      const btn = e.target.closest(".mcard").querySelector("[data-m-geo-btn]");
+      if (btn) btn.click();
+    }
+  });
+  $("memberList").addEventListener("click", async e => {
+    // 按地名查经度
+    const gbtn = e.target.closest("[data-m-geo-btn]");
+    if (gbtn) {
+      const card = gbtn.closest(".mcard"), idx = Number(card.dataset.mIdx), m = birthMembers[idx];
+      const resBox = card.querySelector("[data-m-geo-res]");
+      let q = card.querySelector("[data-m-geo-q]").value.trim();
+      if (!q) { resBox.innerHTML = `<span class="hint">${T("先输入地名，例如“萧山区瓜沥镇”", "Type a place name first")}</span>`; return; }
+      const p = placeById(m.place);
+      // 只写了区镇名时，自动带上所选城市，减少同名地方
+      if (p && !q.includes(p[0]) && !q.toLowerCase().includes(p[1].toLowerCase())) q = `${p[0]} ${q}`;
+      resBox.innerHTML = `<span class="hint">${T("正在查……", "Searching…")}</span>`;
+      gbtn.disabled = true;
+      try {
+        const list = await geocodeBirthplace(q);
+        if (!list.length) resBox.innerHTML = `<span class="error">${T("没找到这个地名，换个写法或直接填经度", "Not found — try another spelling or enter the longitude")}</span>`;
+        else resBox.innerHTML = `<div class="items">${list.map((x, i) => `<div class="it" style="align-items:center"><div style="flex:1">${esc(x.name)}
+            <div class="m">${T("经度", "Lng")} ${x.lng.toFixed(3)}°</div></div>
+            <button type="button" class="btn small" data-m-geo-pick="${i}" data-lng="${x.lng.toFixed(3)}" data-name="${esc(x.name.split(",")[0])}">${T("用这个", "Use")}</button></div>`).join("")}</div>
+          <span class="hint">${T("只把地名发给 OpenStreetMap（Nominatim），不会发送出生日期和时间。", "Only the place name is sent to OpenStreetMap (Nominatim) — never the birth date or time.")}</span>`;
+      } catch (err) {
+        resBox.innerHTML = `<span class="error">${esc(err.message)}</span>`;
+      } finally { gbtn.disabled = false; }
+      return;
+    }
+    const pick = e.target.closest("[data-m-geo-pick]");
+    if (pick) {
+      const card = pick.closest(".mcard"), idx = Number(card.dataset.mIdx), m = birthMembers[idx];
+      m.plng = pick.dataset.lng; m.plabel = pick.dataset.name || "";
+      card.querySelector('[data-m-field="plng"]').value = m.plng;
+      card.querySelector("[data-m-geo-res]").innerHTML = "";
+      card.querySelector("[data-m-lng-readout]").textContent = lngReadout(m);
+      saveBirth();
+      if (lastRun) scheduleRun();
+      return;
+    }
+    const del = e.target.closest("[data-m-del]");
+    if (!del) return;
+    const idx = Number(del.dataset.mDel);
+    if (birthMembers.length <= 1) return;
+    birthMembers.splice(idx, 1);
+    if (activeMemberIdx >= birthMembers.length) activeMemberIdx = Math.max(0, birthMembers.length - 1);
+    renderMemberList();
+    saveBirth();
+    if (lastRun) scheduleRun();
+  });
+
+  document.querySelectorAll("[data-add-role]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (birthMembers.length >= 8) return;
+      const role = btn.dataset.addRole || "other";
+      birthMembers.push(emptyMember(role, birthMembers));
+      renderMemberList();
+      saveBirth();
+      const cards = $("memberList").querySelectorAll(".mcard");
+      const last = cards[cards.length - 1];
+      if (last) { const inp = last.querySelector('[data-m-field="date"]'); if (inp) inp.focus(); }
+    });
+  });
+
+  for (const id of ["bSolar", "bZi", "bRemember"]) {
     $(id).addEventListener("change", () => {
-      $("bCustomRow").hidden = $("bPlace").value !== "custom";
-      $("bTime").disabled = $("bNoTime").checked;
       saveBirth();
       if (lastRun) scheduleRun();
     });
+  }
   $("bClear").addEventListener("click", () => {
-    for (const id of ["bDate", "bTime", "bOff", "bLng"]) $(id).value = "";
-    $("bPlace").value = ""; $("bNoTime").checked = false; $("bSouth").checked = false; $("bRemember").checked = false;
-    $("bCustomRow").hidden = true; $("bTime").disabled = false;
+    birthMembers = [emptyMember("self", [])];
+    activeMemberIdx = 0;
+    $("bRemember").checked = false;
+    renderMemberList();
     try { localStorage.removeItem(BIRTH_STORE); } catch (e) {}
     if (lastRun) scheduleRun();
   });
 }
+
 function readBirthForm() {
-  return { date: $("bDate").value, time: $("bTime").value, noTime: $("bNoTime").checked, place: $("bPlace").value,
-           off: $("bOff").value, lng: $("bLng").value, south: $("bSouth").checked, solar: $("bSolar").checked, zi: $("bZi").value };
+  return { members: birthMembers.map(m => ({ ...m })), solar: $("bSolar").checked, zi: $("bZi").value };
 }
-// 排八字；没填完整时返回 null
-function computeBazi() {
+
+// 排全家人的八字与紫微斗数
+function computeFamily() {
   const f = readBirthForm();
-  if (!f.date || (!f.time && !f.noTime) || !f.place) return null;
-  let tz, lng, south, placeName;
-  if (f.place === "custom") {
-    const off = parseFloat(f.off);
-    if (!isFinite(off)) return { error: T("请填出生地的时区（例如中国是 +8）", "Enter the birthplace's UTC offset (e.g. +8 for China)") };
-    const h = Math.trunc(off), m = Math.round(Math.abs(off - h) * 60);
-    tz = `UTC${off < 0 ? "-" : "+"}${Math.abs(h)}${m ? ":" + String(m).padStart(2, "0") : ""}`;
-    lng = isFinite(parseFloat(f.lng)) ? parseFloat(f.lng) : null; south = f.south; placeName = T("其他地方", "elsewhere");
-  } else {
-    const p = placeById(f.place); if (!p) return null;
-    tz = p[2]; lng = p[3]; south = p[4]; placeName = T(p[0], p[1]);
-  }
-  const [y, m, d] = f.date.split("-").map(Number);
-  const [hh, mi] = f.noTime ? [12, 0] : f.time.split(":").map(Number);
-  const b = CAL.bazi({ y, m, d, h: hh, mi, tz, lng, trueSolar: f.solar && lng != null, zi: f.zi, noHour: f.noTime });
-  const std = CAL.analyze(b.pillars), flip = CAL.analyze(b.flipped);
-  return { ...b, std, flipA: flip, south, placeName, tz, input: f };
+  const list = [], peopleForEval = [], warnings = [];
+  f.members.forEach((m, idx) => {
+    const label = (m.name && m.name.trim()) || defaultMemberName(m.role, []);
+    const anyFilled = !!(m.date || m.time || m.place);
+    if (!anyFilled) return;
+    const missing = [];
+    if (!m.date) missing.push(T("出生日期", "birth date"));
+    if (!m.time && !m.noTime) missing.push(T("出生时间（或勾选不知道几点）", "birth time (or tick 'time unknown')"));
+    if (!m.place) missing.push(T("出生地", "birthplace"));
+    if (missing.length) {
+      warnings.push(T(`${label}：还差${missing.join("、")}，暂时没算进合参`, `${label}: missing ${missing.join(", ")} — skipped for now`));
+      return;
+    }
+    let tz, lng, south, placeName;
+    if (m.place === "custom") {
+      const off = parseFloat(m.off);
+      if (!isFinite(off)) {
+        warnings.push(T(`${label}：请填出生地的时区（例如中国是 +8）`, `${label}: enter the birthplace's UTC offset (e.g. +8 for China)`));
+        return;
+      }
+      const h = Math.trunc(off), miOff = Math.round(Math.abs(off - h) * 60);
+      tz = `UTC${off < 0 ? "-" : "+"}${Math.abs(h)}${miOff ? ":" + String(miOff).padStart(2, "0") : ""}`;
+      lng = isFinite(parseFloat(m.lng)) ? parseFloat(m.lng) : null; south = !!m.south; placeName = T("其他地方", "elsewhere");
+    } else {
+      const p = placeById(m.place);
+      if (!p) return;
+      const r = resolveBirthLng(m);
+      tz = p[2]; lng = r ? r.lng : p[3]; south = p[4]; placeName = r ? r.label : T(p[0], p[1]);
+    }
+    const lngInfo = resolveBirthLng(m);
+    const [y, mo, d] = m.date.split("-").map(Number);
+    const [hh, mi] = m.noTime ? [12, 0] : m.time.split(":").map(Number);
+    const b = CAL.bazi({ y, m: mo, d, h: hh, mi, tz, lng, trueSolar: f.solar && lng != null, zi: f.zi, noHour: m.noTime });
+    // 时辰交界提醒：真太阳时离单数整点（时辰交界）有多近；只按市中心算、全市区县经度差又够大时，提醒选到区县
+    let hourEdge = null;
+    if (!m.noTime) {
+      const sd = new Date(b.solarMs), mins = sd.getUTCHours() * 60 + sd.getUTCMinutes() + sd.getUTCSeconds() / 60;
+      const x = ((mins - 60) % 120 + 120) % 120, dist = Math.min(x, 120 - x);
+      const spreadMin = lngInfo && lngInfo.src === "city" && lngInfo.spread ? lngInfo.spread * 4 : 0;
+      if (dist < Math.max(6, spreadMin + 1)) hourEdge = { dist: Math.round(dist * 10) / 10, spreadMin: Math.round(spreadMin * 10) / 10, src: lngInfo ? lngInfo.src : "custom" };
+    }
+    const std = CAL.analyze(b.pillars), flipA = CAL.analyze(b.flipped);
+    let zwStd = null, zwFlip = null, zwLunar = b.lunar;
+    if (!m.noTime && ZW && b.pillars.hour) {
+      const zwDate = new Date(b.solarMs + (b.lateZi && f.zi !== "0" ? 86400000 : 0));
+      zwLunar = CAL.lunarFromDate(zwDate.getUTCFullYear(), zwDate.getUTCMonth() + 1, zwDate.getUTCDate());
+      zwStd = ZW.computeChart({ lunar: zwLunar, hourBranch: b.pillars.hour.branch, gender: m.gender, southFlipMonth: false });
+      zwFlip = south ? ZW.computeChart({ lunar: zwLunar, hourBranch: b.pillars.hour.branch, gender: m.gender, southFlipMonth: true }) : zwStd;
+    }
+    const item = { ...b, zwLunar, std, flipA, zwStd, zwFlip, south, placeName, tz, lng, hourEdge, name: label, role: m.role, gender: m.gender, input: m, memberIdx: idx };
+    list.push(item);
+    peopleForEval.push({
+      name: label, role: m.role,
+      std, flip: south ? flipA : std,
+      zwStd, zwFlip: south ? zwFlip : zwStd
+    });
+  });
+  return { list, peopleForEval, warnings };
 }
 
 // ============================================================
@@ -792,12 +1246,11 @@ async function run(scroll) {
   await Promise.allSettled(tasks);
   $("goBtn").disabled = false;
   const year = parseInt(st.year, 10);
-  const bz = computeBazi();
-  const person = bz && !bz.error ? { std: bz.std, flip: bz.south ? bz.flipA : bz.std } : null;
+  const family = computeFamily();
   const mh = computeMeihua();
   const ev = FS.evaluate({ lat: st.lat, lng: st.lng, facing: trueFacing(), year: isFinite(year) && year > 1800 ? year : new Date().getFullYear(),
-                           ring: st.ring, osm: osmData ? osmData.elements : null, elev: elevData, person });
-  lastRun = { ev, bz, mh, year: isFinite(year) && year > 1800 ? year : null };
+                           ring: st.ring, osm: osmData ? osmData.elements : null, elev: elevData, people: family.peopleForEval });
+  lastRun = { ev, family, mh, year: isFinite(year) && year > 1800 ? year : null };
   const warn = [];
   if (!osmData) warn.push(osmErr ? osmErr.message : T("周边数据没查到", "No surroundings data"));
   if (!elevData) warn.push(T("地形高程没查到", "No elevation data") + (elevErr ? par(elevErr.message) : ""));
@@ -810,14 +1263,14 @@ async function run(scroll) {
 //  显示结果
 // ============================================================
 function render() {
-  const { ev, bz, mh } = lastRun;
+  const { ev, family, mh } = lastRun;
   $("results").hidden = false;
-  renderSummary(ev, bz);
+  renderSummary(ev, family);
   renderCharts(ev);
   renderForm(ev);
-  renderBazi(ev, bz);
+  renderBazi(ev, family);
   renderMeihua(ev, mh);
-  renderRooms(ev, bz);
+  renderRooms(ev, family);
   drawFeatures(ev);
 }
 const verdictOf = s => s >= 75 ? T("较好", "good") : s >= 62 ? T("中等偏好", "fairly good") : s >= 48 ? T("一般", "average") : T("较差", "poor");
@@ -832,7 +1285,66 @@ function partLine(m, group) {
   const pts = ns.reduce((s, n) => s + n.pts, 0);
   return { text: T(`${good} 项吉、${bad} 项不吉`, `${good} good, ${bad} unhelpful`), pts };
 }
-function renderSummary(ev, bz) {
+
+// 生成给非专业人士看的白话总结要点
+function buildPlainTakeaways(ev, family) {
+  const S = ev.methods.std, F = ev.methods.flip, avg = Math.round((S.score * 2 + F.score) / 3);
+  const bullets = [];
+  const sameBand = Math.abs(S.score - F.score) <= 10;
+  bullets.push(T(
+    `<b>整体底子${verdictOf(avg)}（综合 ${avg} 分）</b>：南半球主看的“不对调”得 ${S.score} 分（${kindsShort(S)}），参考的“南北对调”得 ${F.score} 分（${kindsShort(F)}）——${sameBand ? "两派结论大体一致，不用纠结门派差异" : "两派分差较大，建议重点把下面两派都一致看好的方位用做主卧和客厅"}。`,
+    `<b>Overall rating: ${verdictOf(avg)} (combined ${avg}/100)</b> — the main standard reading scores ${S.score} (${kindsShort(S)}) and the flipped reading scores ${F.score} (${kindsShort(F)}). ${sameBand ? "Both schools broadly agree." : "The two schools differ noticeably, so prioritise directions that look good under both."}`
+  ));
+
+  const items = ev.form.items;
+  const badForm = items.filter(i => i.level === "bad" || i.level === "warn").sort((a, b) => a.pts - b.pts);
+  const goodForm = items.filter(i => i.level === "good").sort((a, b) => b.pts - a.pts);
+  if (badForm.length) {
+    const names = badForm.slice(0, 2).map(i => `${i.title}${i.dist != null ? `（${FS.dirName(i.dir)} ${FS.fmtDist(i.dist)}）` : ""}`).join(T("、", ", "));
+    bullets.push(T(
+      `<b>外环境要注意</b>：附近有 <b>${esc(names)}</b>。看房或入住时建议实地站到窗前看有无比视线直冲或噪音；若有视线直冲，可用厚窗帘、绿植或磨砂贴遮挡缓冲。`,
+      `<b>Outside environment to check</b>: nearby <b>${esc(names)}</b>. Inspect sightlines and noise in person; if directly visible from windows, buffer with greenery, sheer/heavy curtains or screening.`
+    ));
+  } else {
+    bullets.push(T(
+      `<b>外环境较干净</b>：200 米内未见明显路冲、反弓或紧邻嫌恶设施${goodForm.length ? `，且有<b>${esc(goodForm[0].title)}</b>加分` : ""}，居住安静度不错。`,
+      `<b>Clean surroundings</b>: no obvious road-rush, reverse-bow or major negative facilities mapped within 200 m${goodForm.length ? `, plus <b>${esc(goodForm[0].title)}</b>` : ""}.`
+    ));
+  }
+
+  if (family && family.list.length && S.familyResults && S.familyResults.length) {
+    const parts = S.familyResults.map((r, idx) => {
+      const m = family.list[idx];
+      const tag = r.totalPts >= 3 ? T("很合", "strong fit") : r.totalPts <= -3 ? T("偏冲（靠选房调和）", "needs room matching") : T("平稳", "balanced");
+      // 找最适合此人睡的方位（按主看的不对调盘）
+      const bestSleep = [];
+      for (let d = 0; d < 8; d++) {
+        const adv = FS.roomAdvice(S.view.dirs[d], ev.period, null, [family.peopleForEval[idx]], d, false);
+        if (adv.forWho.sleep.length) bestSleep.push(FS.dirName(d));
+      }
+      const roomBit = bestSleep.length ? T(`（宜住${bestSleep.slice(0, 3).join("/")}侧房间）`, ` (best in ${bestSleep.slice(0, 3).join("/")} rooms)`) : "";
+      return `<b>${esc(m.name)}</b> ${tag}${roomBit}`;
+    });
+    bullets.push(T(
+      `<b>全家八字 + 紫微合参</b>：${parts.join("；")}。${family.list.length > 1 ? "具体谁住哪一间、孩子书桌放哪边，直接看最下方「各方位适合做什么」。" : ""}`,
+      `<b>Family BaZi &amp; Zi Wei fit</b>: ${parts.join("; ")}. ${family.list.length > 1 ? "See 'What each direction suits' at the bottom for per-person bedroom and study picks." : ""}`
+    ));
+  } else {
+    bullets.push(T(
+      `<b>想看全家人谁适合住哪间房？</b>可以在上面第 3 步填上你、配偶和孩子的出生资料，页面会自动用八字 + 紫微斗数给出每人的吉方与分房建议。`,
+      `<b>Want per-person bedroom &amp; study picks?</b> Add yourself, your partner and your children in step 3 above to unlock family BaZi + Zi Wei matching.`
+    ));
+  }
+
+  const ann = FS.flyStars(ev.annual, true);
+  bullets.push(T(
+    `<b>今年（${ev.fsYear} 年）居家提醒</b>：流年五黄在<b>${dirOfStar(ann, 5)}</b>、二黑病符在<b>${dirOfStar(ann, 2)}</b>，这两个角落今年宜保持安静整洁，尽量少敲墙动土。`,
+    `<b>This year (${ev.fsYear}) tip</b>: the annual 5 Yellow sits in the <b>${dirOfStar(ann, 5)}</b> and 2 Black in the <b>${dirOfStar(ann, 2)}</b> — keep those areas calm and tidy, and avoid heavy drilling/renovation there this year.`
+  ));
+  return bullets;
+}
+
+function renderSummary(ev, family) {
   const S = ev.methods.std, F = ev.methods.flip, avg = Math.round((S.score * 2 + F.score) / 3);
   const tile = (title, score, cls, sub) => `<div class="tile ${cls}"><div class="t">${title}</div>
       <div class="num">${score}<small>/ 100</small></div><div class="v">${verdictOf(score)}</div><div class="meter"><i style="width:${score}%"></i></div>
@@ -854,8 +1366,12 @@ function renderSummary(ev, bz) {
   row(T("梅花 × 峦头", "Meihua × landforms"), `<span class="pts">${signed(S.parts.meihua)}</span>`, `<span class="pts">${signed(F.parts.meihua)}</span>`, Math.sign(S.parts.meihua) === Math.sign(F.parts.meihua));
   if (S.personNotes) {
     const a = S.parts.person, b = F.parts.person;
-    row(T("八字配合", "Fit with your BaZi"), `<span class="pts">${signed(a)}</span>`, `<span class="pts">${signed(b)}</span>`, Math.sign(a) === Math.sign(b),
-        bz && bz.south ? T("你在南半球出生：对调一栏用月令对调后的八字", "Born in the south: the flipped column uses the flipped-month BaZi") : "");
+    const anySouth = family && family.list.some(x => x.south);
+    const label = family && family.list.length > 1
+      ? T(`全家八字 + 紫微（${family.list.length}人）`, `Family BaZi & Zi Wei (${family.list.length})`)
+      : T("八字 + 紫微配合", "Fit with BaZi & Zi Wei");
+    row(label, `<span class="pts">${signed(a)}</span>`, `<span class="pts">${signed(b)}</span>`, Math.sign(a) === Math.sign(b),
+        anySouth ? T("含南半球出生家人：对调一栏同时对调月令", "Includes southern-born member(s): flipped column also flips lunar month") : "");
   }
   row(T("峦头（两种一样）", "Landforms (same for both)"), `<span class="pts">${signed(S.parts.form)}</span>`, `<span class="pts">${signed(F.parts.form)}</span>`, true);
   // 最需要注意、好的地方（不分南北的峦头 + 两种都有的盘面结论）
@@ -866,12 +1382,17 @@ function renderSummary(ev, bz) {
   const li = (i) => `<div class="it">${lvIcon(i.level)}<div><b>${esc(i.title)}</b>${i.dist != null ? `<div class="m">${esc(FS.dirName(i.dir))} · ${esc(FS.fmtDist(i.dist))}${i.rel ? " · " + esc(FS.relText(i.rel)) : ""}</div>` : ""}</div></div>`;
   const ni = (n) => `<div class="it">${lvIcon(n.level)}<div>${esc(n.text)}</div></div>`;
   const agreeGood = both("good"), agreeBad = both("bad").concat(both("warn"));
+  const plainBullets = buildPlainTakeaways(ev, family);
   $("rSummary").innerHTML = `<div class="card-head"><div><h2>${T("结果总览", "Overview")}</h2>
       <p class="hint">${esc(houseName())} · ${T(`按${FS.periodName(ev.period)}起盘`, `${FS.periodName(ev.period)} chart`)} · ${T(`流年 ${ev.fsYear}`, `year ${ev.fsYear}`)}</p></div></div>
     <div class="tiles">
       ${tile(T("不对调（主看）", "Standard (main)"), S.score, "main", T("罗盘方位照用", "compass directions as they are"))}
       ${tile(T("南北对调（参考）", "Flipped (reference)"), F.score, "", T("坐向、九宫、青龙白虎南北对调", "orientation, palaces and sides flipped"))}
       ${tile(T("综合", "Combined"), avg, "", T("不对调占 2/3、对调占 1/3", "standard 2/3, flipped 1/3"))}
+    </div>
+    <div class="plain-box">
+      <h3>${T("通俗结论（先看这里）", "Plain-English takeaway")}<small>${T("不需要懂术语，直接看重点与做法；专业排盘细节在下方各栏", "Key points in everyday language; full practitioner charts follow below")}</small></h3>
+      <ul class="plain-list">${plainBullets.map(b => `<li>${b}</li>`).join("")}</ul>
     </div>
     <h3>${T("两种算法对比", "The two readings side by side")}</h3>
     <div class="tablewrap"><table class="cmp stack"><thead><tr><th></th><th>${T("不对调", "Standard")}</th><th>${T("南北对调", "Flipped")}</th><th></th></tr></thead><tbody>${rows.join("")}</tbody></table></div>
@@ -985,10 +1506,99 @@ function focusFeature(id) {
   setTimeout(() => mk.openPopup(), 400);
 }
 
-function renderBazi(ev, bz) {
+// 渲染传统 4×4 紫微斗数十二宫方盘（巳午未申 / 辰 [中] 酉 / 卯 [中] 戌 / 寅丑子亥）
+function renderZiweiBoard(zw, bz) {
+  if (!zw) {
+    return `<div class="note-box" style="margin-top:10px">${T("未填写具体出生时间（时辰），因此只排八字三柱，未排紫微斗数十二宫命盘。如果知道大概几点出生，在上面填上即可同时看紫微命盘与田宅宫。", "Birth hour was marked unknown, so only the 3-pillar BaZi chart is shown. Add a birth time above to unlock the 12-palace Zi Wei Dou Shu chart.")}</div>`;
+  }
+  const cellHtml = bIdx => {
+    const c = zw.cells[bIdx];
+    const isTz = c.palaceId === "tianzhai";
+    const maj = c.majors.length
+      ? c.majors.map(s => `<span>${esc(T(s.zh, s.en.split(" ")[0]))}<small>${esc(en ? "" : s.brightZh)}</small>${s.hua ? `<i class="hua hua-${s.hua.key}">${esc(s.hua.short)}</i>` : ""}</span>`).join("")
+      : `<span style="color:var(--muted);font-weight:500;font-size:12px">${T("无主星（借对宫）", "empty (borrow opp.)")}</span>`;
+    const min = c.minors.map(s => `<span class="${s.kind === "warn" ? "sha" : ""}">${esc(T(s.zh, s.en))}${s.hua ? `<i class="hua hua-${s.hua.key}">${esc(s.hua.short)}</i>` : ""}</span>`).join("");
+    const shenTag = c.isShen ? ` · <b>${T("身", "Body")}</b>` : "";
+    const dx = `${c.daxian[0]}–${c.daxian[1]}`;
+    return `<div class="zw-cell${c.isMing ? " is-ming" : ""}${isTz ? " is-tz" : ""}">
+      <div>
+        <div class="zw-maj">${maj}</div>
+        ${min ? `<div class="zw-min">${min}</div>` : ""}
+      </div>
+      <div class="zw-foot">
+        <span><span class="zw-pname">${esc(c.palaceName)}</span>${shenTag}</span>
+        <span>${dx} · ${esc(en ? `${c.stemPy}-${c.branchPy} ${c.gz}` : c.gz)}</span>
+      </div>
+    </div>`;
+  };
+  const hw = zw.huaWhere;
+  const huaLine = ["lu", "quan", "ke", "ji"].map(k => {
+    const h = hw[k];
+    const lbl = { lu: T("禄", "Lu"), quan: T("权", "Quan"), ke: T("科", "Ke"), ji: T("忌", "Ji") }[k];
+    return `<span><i class="hua hua-${k}">${lbl}</i> ${esc(h.starName)}（${esc(h.cell.palaceName)}）</span>`;
+  }).join(" · ");
+  const midHtml = `<div class="zw-mid">
+    <div><b>${esc(bz.name)} · ${T("紫微斗数十二宫盘", "Zi Wei Dou Shu 12-Palace Chart")}</b></div>
+    <div>${esc(zw.mingSummary)} · ${T(`生年干支 ${zw.yearGz}`, `Lunar year ${zw.yearGz}`)}</div>
+    <div style="font-size:12px">${T("生年四化：", "Four transformations: ")}${huaLine}</div>
+    <div style="font-size:12.5px;border-top:1px dashed var(--grid);padding-top:5px;margin-top:2px">${esc(zw.tianzhaiSummary)}</div>
+    <div class="hint" style="font-size:11.5px">${T("红框 = 命宫，绿框 = 田宅宫；星名后小字为庙旺得利平陷；左下角数字为十年大限虚岁（未选性别时按顺行示意）。", "Red border = Ming (Self), green border = Tianzhai (Property); numbers show 10-year cycle ages.")}</div>
+  </div>`;
+
+  // 4×4 外圈顺序：顶行 巳(5) 午(6) 未(7) 申(8)；第2行 辰(4) [中宫2×2] 酉(9)；第3行 卯(3) 戌(10)；底行 寅(2) 丑(1) 子(0) 亥(11)
+  const cells = [
+    cellHtml(5), cellHtml(6), cellHtml(7), cellHtml(8),
+    cellHtml(4), midHtml,                  cellHtml(9),
+    cellHtml(3),                           cellHtml(10),
+    cellHtml(2), cellHtml(1), cellHtml(0), cellHtml(11)
+  ];
+  return `<div class="zw-wrap"><div class="zw-board">${cells.join("")}</div></div>`;
+}
+
+function renderBazi(ev, family) {
   const box = $("rBazi");
-  if (!bz) { box.innerHTML = `<h2>${T("八字", "BaZi")}</h2><p class="hint">${T("没有填出生资料（第 3 步），这部分不算。填了以后会自动更新。", "No birth details (step 3), so this part is skipped. It updates as soon as you fill them in.")}</p>`; return; }
-  if (bz.error) { box.innerHTML = `<h2>${T("八字", "BaZi")}</h2><p class="error">${esc(bz.error)}</p>`; return; }
+  const warnHtml = family && family.warnings && family.warnings.length
+    ? family.warnings.map(w => `<p class="error" style="font-size:13px;margin:6px 0">${esc(w)}</p>`).join("")
+    : "";
+  if (!family || !family.list.length) {
+    box.innerHTML = `<h2>${T("八字 + 紫微斗数", "BaZi & Zi Wei Dou Shu")}</h2>${warnHtml}<p class="hint">${T("没有填完整的出生资料（第 3 步），这部分不算。可以填你一个人，也可以把配偶、孩子一起填上，填完会自动更新。", "No complete birth details yet (step 3), so this part is skipped. Add yourself and your family above and it will update automatically.")}</p>`;
+    return;
+  }
+  if (activeMemberIdx >= family.list.length) activeMemberIdx = 0;
+
+  const DIRS_STD = [[2, 3], [4], [1, 5], [6, 7], [0]], DIRS_FLIP = [[2, 1], [0], [3, 7], [6, 5], [4]];
+  const dirsOf = (els, table) => [...new Set(els.flatMap(e => table[e]))].map(FS.dirName).join(en ? ", " : "、");
+  const strength = a => ({ strong: T("身强", "strong"), weak: T("身弱", "weak"), balanced: T("中和", "balanced") })[a.strength];
+  const SEASON = { spring: T("春", "spring"), summer: T("夏", "summer"), autumn: T("秋", "autumn"), winter: T("冬", "winter") };
+
+  // 全家总览卡片（多人或单人都清晰呈现每个人的核心结论）
+  const S = ev.methods.std, F = ev.methods.flip;
+  const famCards = family.list.map((m, idx) => {
+    const sr = S.familyResults && S.familyResults[idx];
+    const fr = F.familyResults && F.familyResults[idx];
+    const roleLabel = ROLE_LABELS[m.role] ? T(ROLE_LABELS[m.role][0], ROLE_LABELS[m.role][1]) : "";
+    const zwLine = m.zwStd
+      ? `<div style="margin-top:4px;color:var(--ink-2)"><b>${T("紫微：", "Zi Wei: ")}</b>${esc(m.zwStd.tianzhaiSummary)}</div>`
+      : `<div class="hint" style="margin-top:4px">${T("未填出生时间，仅按八字三柱合参", "No birth hour — 3-pillar BaZi only")}</div>`;
+    return `<div class="fam-card">
+      <div class="fh"><b>${esc(m.name)}</b><span class="pts">${esc(roleLabel)}</span></div>
+      <div>${T(`八字日主 <b>${CAL.STEMS[m.std.dm]}${CAL.elName(m.std.dmEl)}</b>（${strength(m.std)}）· 喜 <b>${m.std.fav.map(CAL.elName).join("、")}</b>`,
+               `Day Master <b>${CAL.STEMS_PY[m.std.dm]} (${CAL.elName(m.std.dmEl)}, ${strength(m.std)})</b> · fav. <b>${m.std.fav.map(CAL.elName).join(", ")}</b>`)}</div>
+      ${zwLine}
+      <div class="hint" style="margin-top:4px">${T("出生地：", "Born: ")}${esc(m.placeName)}${m.pillars.hour ? ` · ${T("时柱", "hour")} ${esc(m.pillars.hour.name)}` : ""}</div>
+      ${m.hourEdge ? `<div class="error" style="font-size:12.5px;margin-top:3px">${T(`⚠ 离时辰交界约 ${m.hourEdge.dist} 分钟${m.hourEdge.src === "city" && m.hourEdge.spreadMin ? "，建议选到区县" : "，请核对出生时间"}`, `⚠ ${m.hourEdge.dist} min from an hour boundary${m.hourEdge.src === "city" && m.hourEdge.spreadMin ? " — pick the district" : " — double-check the time"}`)}</div>` : ""}
+      <div class="hint" style="margin-top:5px">${T(`有利方位（主看）：${dirsOf(m.std.fav, DIRS_STD)}`, `Helpful directions (main): ${dirsOf(m.std.fav, DIRS_STD)}`)}${sr ? ` · ${T("人宅配合", "fit")} <b>${signed(sr.totalPts)}</b>${fr ? `（${T("对调", "flipped")} ${signed(fr.totalPts)}）` : ""}` : ""}</div>
+    </div>`;
+  }).join("");
+
+  // 成员切换标签（超过 1 人时显示）
+  const tabsHtml = family.list.length > 1
+    ? `<div class="mtabs" role="tablist" aria-label="${esc(T("选择查看哪位家人的详细排盘", "Choose family member chart"))}">${family.list.map((m, idx) =>
+        `<button type="button" role="tab" data-member-tab="${idx}" aria-selected="${idx === activeMemberIdx}">${esc(m.name)}${m.zwStd ? "" : T("（三柱）", " (3p)")}</button>`).join("")}</div>`
+    : "";
+
+  // 当前选中成员的详细排盘（八字四柱 + 五行条 + 紫微十二宫盘 + 人宅配合细项）
+  const bz = family.list[activeMemberIdx];
   const P = bz.pillars, dm = P.day.stem;
   const cols = [["year", T("年柱", "Year")], ["month", T("月柱", "Month")], ["day", T("日柱", "Day")], ["hour", T("时柱", "Hour")]];
   const tenOf = (key, p) => key === "day" ? `<span class="dm">${T("日主", "Day Master")}</span>` : esc(CAL.tenName(CAL.tenGod(dm, p.stem)));
@@ -996,17 +1606,13 @@ function renderBazi(ev, bz) {
       <tr><th>${T("十神", "Ten gods")}</th>${cols.map(([k]) => `<td class="ten">${pp[k] ? tenOf(k, pp[k]) : "—"}</td>`).join("")}</tr>
       <tr><th>${T("干支", "Pillar")}</th>${cols.map(([k]) => `<td class="gz${k === "day" ? " dm" : ""}">${pp[k] ? esc(pp[k].name) + (en ? `<div class="hid">${CAL.STEMS_PY[pp[k].stem]}-${CAL.BRANCHES_PY[pp[k].branch]}</div>` : "") : "?"}</td>`).join("")}</tr>
       <tr><th>${T("五行", "Elements")}</th>${cols.map(([k]) => `<td class="hid">${pp[k] ? esc(CAL.elName(CAL.stemEl(pp[k].stem)) + " " + CAL.elName(CAL.BRANCH_EL[pp[k].branch])) : ""}</td>`).join("")}</tr>
-            <tr><th>${T("藏干", "Hidden stems")}</th>${cols.map(([k]) => `<td class="hid">${pp[k] ? CAL.HIDDEN[pp[k].branch].map(s => esc(CAL.STEMS[s]) + (en ? " " + esc(CAL.elName(CAL.stemEl(s))) : `<span style="font-size:10.5px">${esc(CAL.tenName(CAL.tenGod(dm, s)))}</span>`)).join("<br>") : ""}</td>`).join("")}</tr>
+      <tr><th>${T("藏干", "Hidden stems")}</th>${cols.map(([k]) => `<td class="hid">${pp[k] ? CAL.HIDDEN[pp[k].branch].map(s => esc(CAL.STEMS[s]) + (en ? " " + esc(CAL.elName(CAL.stemEl(s))) : `<span style="font-size:10.5px">${esc(CAL.tenName(CAL.tenGod(dm, s)))}</span>`)).join("<br>") : ""}</td>`).join("")}</tr>
     </table></div>`;
   const bars = a => {
     const max = Math.max(...a.score);
     return `<div class="bars">${a.score.map((v, e) => `<div class="bar"><span>${esc(CAL.elName(e))}</span><div class="track"><i style="width:${(v / max * 100).toFixed(1)}%"></i></div>
       <span class="val">${r1(v)}${a.fav.includes(e) ? `<span class="tag fav">${T("喜", "fav.")}</span>` : a.avoid.includes(e) ? `<span class="tag avoid">${T("忌", "avoid")}</span>` : ""}</span></div>`).join("")}</div>`;
   };
-  const strength = a => ({ strong: T("身强", "strong"), weak: T("身弱", "weak"), balanced: T("中和", "balanced") })[a.strength];
-  const SEASON = { spring: T("春", "spring"), summer: T("夏", "summer"), autumn: T("秋", "autumn"), winter: T("冬", "winter") };
-  const DIRS_STD = [[2, 3], [4], [1, 5], [6, 7], [0]], DIRS_FLIP = [[2, 1], [0], [3, 7], [6, 5], [4]];   // 五行 → 八方（不对调 / 对调）
-  const dirsOf = (els, table) => [...new Set(els.flatMap(e => table[e]))].map(FS.dirName).join(en ? ", " : "、");
   const analysis = (a, title) => `<div><div class="group-h">${title}</div>
       <p style="margin:4px 0 8px;font-size:14px">${T(`日主 <b>${CAL.STEMS[a.dm]}${CAL.elName(a.dmEl)}</b>，${strength(a)}（同我、生我的力量占 ${Math.round(a.share * 100)}%${a.deLing ? "，得令" : "，不得令"}），生在${SEASON[a.season]}季。`,
         `Day Master <b>${CAL.STEMS_PY[a.dm]} ${CAL.STEMS[a.dm]} (${CAL.elName(a.dmEl)})</b>, ${strength(a)} (support ${Math.round(a.share * 100)}%${a.deLing ? ", in season" : ", out of season"}), born in ${SEASON[a.season]}.`)}</p>
@@ -1014,23 +1620,49 @@ function renderBazi(ev, bz) {
       <p style="margin:10px 0 0;font-size:14px">${T(`喜用神：<b>${a.fav.map(CAL.elName).join("、")}</b>${a.fav2.length ? "（次喜 " + a.fav2.map(CAL.elName).join("、") + "）" : ""}；忌：${a.avoid.map(CAL.elName).join("、")}`,
         `Favourable: <b>${a.fav.map(CAL.elName).join(", ")}</b>${a.fav2.length ? " (then " + a.fav2.map(CAL.elName).join(", ") + ")" : ""}; avoid: ${a.avoid.map(CAL.elName).join(", ")}`)}
       ${a.tiaohou != null ? `<br>${T(`调候：生在${SEASON[a.season]}季，八字偏${a.season === "winter" ? "寒" : "热"}，需要${CAL.elName(a.tiaohou)}${a.tiaohouConflict ? "（和喜用神有冲突，两者兼顾）" : ""}`, `Climate balance: born in ${SEASON[a.season]}, the chart runs ${a.season === "winter" ? "cold" : "hot"} and needs ${CAL.elName(a.tiaohou)}${a.tiaohouConflict ? " (conflicts with the favourable elements — balance both)" : ""}`)}` : ""}</p>
-      <p class="hint" style="margin-top:6px">${T(`对你有利的方位：不对调 ${dirsOf(a.fav, DIRS_STD)}；南北对调 ${dirsOf(a.fav, DIRS_FLIP)}`, `Helpful directions for you: standard ${dirsOf(a.fav, DIRS_STD)}; flipped ${dirsOf(a.fav, DIRS_FLIP)}`)}</p></div>`;
+      <p class="hint" style="margin-top:6px">${T(`八字有利方位：不对调 ${dirsOf(a.fav, DIRS_STD)}；南北对调 ${dirsOf(a.fav, DIRS_FLIP)}`, `BaZi helpful directions: standard ${dirsOf(a.fav, DIRS_STD)}; flipped ${dirsOf(a.fav, DIRS_FLIP)}`)}</p></div>`;
+
   const born = bz.input;
   const solar = bz.solarNote ? T(`真太阳时 ${new Date(bz.solarMs).toISOString().slice(11, 16)}（比钟表时间${bz.solarNote.diffMin >= 0 ? "快" : "慢"} ${Math.abs(bz.solarNote.diffMin)} 分钟）`,
                                  `true solar time ${new Date(bz.solarMs).toISOString().slice(11, 16)} (${Math.abs(bz.solarNote.diffMin)} min ${bz.solarNote.diffMin >= 0 ? "ahead of" : "behind"} the clock)`) : "";
-  const lunar = CAL.lunarText(bz.lunar);
-  const near = bz.nearTerm != null ? `<p class="error" style="font-size:13px;margin-top:6px">${T(`出生时间离节气交接只有约 ${bz.nearTerm} 分钟，月柱（或年柱）可能不同，请核对出生时间。`, `The birth time is only about ${bz.nearTerm} minutes from a solar-term change, so the month (or year) pillar may differ — check the birth time.`)}</p>` : "";
-  const personNotes = (m, title) => `<div><div class="group-h">${title}</div><div class="items">${(m.personNotes || []).map(n => `<div class="it">${lvIcon(n.level)}<div>${esc(n.text)} <span class="pts">${signed(n.pts)}</span></div></div>`).join("")}</div></div>`;
-  box.innerHTML = `<h2>${T("八字", "BaZi")}</h2>
-    <p class="hint">${T(`${born.date}${born.noTime ? "（时辰不详，只排三柱）" : " " + born.time}，${bz.placeName}；农历${bz.lunar.year}年${lunar}，属${CAL.zodiac(P.year.branch)}${solar ? "；" + solar : ""}。出生在${bz.prevJie.name}之后、${bz.nextJie.name}之前。`,
-      `${born.date}${born.noTime ? " (hour unknown — three pillars only)" : " " + born.time}, ${bz.placeName}; lunar year ${bz.lunar.year}, ${lunar}, ${CAL.zodiac(P.year.branch)}${solar ? "; " + solar : ""}. Born after ${bz.prevJie.name} and before ${bz.nextJie.name}.`)}</p>
+  const lunar = CAL.lunarText(bz.zwLunar || bz.lunar);
+  const near = (bz.nearTerm != null ? `<p class="error" style="font-size:13px;margin-top:6px">${T(`出生时间离节气交接只有约 ${bz.nearTerm} 分钟，月柱（或年柱）可能不同，请核对出生时间。`, `The birth time is only about ${bz.nearTerm} minutes from a solar-term change, so the month (or year) pillar may differ — check the birth time.`)}</p>` : "")
+    + (bz.hourEdge ? `<p class="error" style="font-size:13px;margin-top:6px">${bz.hourEdge.src === "city" && bz.hourEdge.spreadMin
+        ? T(`真太阳时离时辰交界只有约 ${bz.hourEdge.dist} 分钟，而这个城市各区县经度最多相差约 ${bz.hourEdge.spreadMin} 分钟——请在第 3 步选到出生的区县（或填精确经度），时柱可能会变。`,
+            `True solar time is only about ${bz.hourEdge.dist} min from an hour-pillar boundary, and districts in this city differ by up to ${bz.hourEdge.spreadMin} min — pick the birth district (or enter the exact longitude) in step 3; the hour pillar may change.`)
+        : T(`真太阳时离时辰交界只有约 ${bz.hourEdge.dist} 分钟：出生证明上的时间若有几分钟误差，时柱就可能是相邻的那一个，请核对。`,
+            `True solar time is only about ${bz.hourEdge.dist} min from an hour-pillar boundary: a few minutes' error in the recorded time could give the neighbouring hour pillar — please double-check.`)}</p>` : "");
+  const lngTxt = bz.lng != null ? T(`（经度 ${Math.abs(bz.lng).toFixed(2)}°${bz.lng >= 0 ? "E" : "W"}）`, ` (lng ${Math.abs(bz.lng).toFixed(2)}°${bz.lng >= 0 ? "E" : "W"})`) : "";
+  const memberDetailNotes = (mMethod, title) => {
+    const r = mMethod.familyResults && mMethod.familyResults[activeMemberIdx];
+    const notes = r ? r.notes : [];
+    return `<div><div class="group-h">${title}${r ? `<small>${T("合计", "total")} ${signed(r.totalPts)}</small>` : ""}</div><div class="items">${notes.map(n => `<div class="it">${lvIcon(n.level)}<div>${esc(n.text)} <span class="pts">${signed(n.pts)}</span></div></div>`).join("")}</div></div>`;
+  };
+
+  box.innerHTML = `<h2>${T("八字 + 紫微斗数", "BaZi & Zi Wei Dou Shu")}</h2>
+    ${warnHtml}
+    <div class="fam-grid">${famCards}</div>
+    ${tabsHtml}
+    <h3 style="margin-top:14px">${esc(bz.name)} · ${T("八字四柱与五行", "Four Pillars (BaZi) & Five Elements")}</h3>
+    <p class="hint">${T(`${born.date}${born.noTime ? "（时辰不详，只排三柱）" : " " + born.time}，${bz.placeName}${lngTxt}；农历${(bz.zwLunar || bz.lunar).year}年${lunar}，属${CAL.zodiac(P.year.branch)}${solar ? "；" + solar : ""}。出生在${bz.prevJie.name}之后、${bz.nextJie.name}之前。`,
+      `${born.date}${born.noTime ? " (hour unknown — three pillars only)" : " " + born.time}, ${bz.placeName}${lngTxt}; lunar year ${(bz.zwLunar || bz.lunar).year}, ${lunar}, ${CAL.zodiac(P.year.branch)}${solar ? "; " + solar : ""}. Born after ${bz.prevJie.name} and before ${bz.nextJie.name}.`)}</p>
     ${near}
     <div style="margin-top:10px">${pillarTable(P, false)}</div>
     <div class="lists2" style="margin-top:12px">${analysis(bz.std, T("五行和喜用神", "Elements and favourable elements"))}
-      ${bz.south ? analysis(bz.flipA, T(`南半球出生：月令对调后（月柱 ${bz.flipped.month.name}）`, `Born in the south: with the month flipped (month pillar ${bz.flipped.month.name})`)) : `<div class="note-box">${T("你在北半球出生，八字不用考虑南半球月令对调；下面“对调”一栏只把房子的方位对调。", "You were born in the northern hemisphere, so your BaZi needs no month flip; the flipped column below only flips the home's directions.")}</div>`}</div>
-    <h3>${T("人宅配合", "How the home fits you")}</h3>
-    <div class="lists2">${personNotes(ev.methods.std, T("不对调", "Standard"))}${personNotes(ev.methods.flip, T("南北对调", "Flipped"))}</div>
-    <p class="hint" style="margin-top:10px">${T("喜用神用的是常见的简化算法（看日主强弱和调候），不同老师取法不一样，只作参考。", "Favourable elements use a common simplified method (Day Master strength plus climate balance); practitioners differ, so treat it as a guide.")}</p>`;
+      ${bz.south ? analysis(bz.flipA, T(`南半球出生：月令对调后（月柱 ${bz.flipped.month.name}）`, `Born in the south: with the month flipped (month pillar ${bz.flipped.month.name})`)) : `<div class="note-box">${T("此人在北半球出生，八字与紫微不用考虑南半球月令对调；下面“对调”一栏只把房子的方位对调。", "Born in the northern hemisphere, so the birth chart needs no month flip; the flipped column below only flips the home's directions.")}</div>`}</div>
+    <h3>${esc(bz.name)} · ${T("紫微斗数命盘与阳宅合参", "Zi Wei Dou Shu Chart & Home Sectors")}</h3>
+    ${renderZiweiBoard(bz.zwStd, bz)}
+    <h3>${esc(bz.name)} · ${T("人宅配合（八字 + 紫微）", "How the home fits (BaZi + Zi Wei)")}</h3>
+    <div class="lists2">${memberDetailNotes(S, T("不对调（主看）", "Standard (main)"))}${memberDetailNotes(F, T("南北对调（参考）", "Flipped (reference)"))}</div>
+    <p class="hint" style="margin-top:10px">${T("注：八字按节气“立春”换年、按十二节气换月；紫微斗数按农历正月初一换年、按农历月排盘（闰月十五日及以前作本月，十六日起作下月）。不同流派在喜用神、四化（如戊庚壬年）和闰月上取法略有差异，仅供置业与分房参考。",
+      "Note: BaZi changes year at Lichun (~4 Feb) and months by solar terms; Zi Wei Dou Shu changes year at Lunar New Year and uses lunar months (leap months split on the 15th). Schools vary slightly on favourable elements and certain transformations — treat as a practical reference.")}</p>`;
+
+  box.onclick = e => {
+    const tab = e.target.closest("[data-member-tab]");
+    if (!tab) return;
+    activeMemberIdx = Number(tab.dataset.memberTab) || 0;
+    renderBazi(ev, family);
+  };
 }
 
 function hexSvg(lines, moving) {
@@ -1077,34 +1709,44 @@ function renderMeihua(ev, mh) {
     <div class="lists2" style="margin-top:6px">${bridge("std")}${bridge("flip")}</div>`;
 }
 
-function renderRooms(ev, bz) {
+function renderRooms(ev, family) {
   const S = ev.methods.std, F = ev.methods.flip, per = ev.period;
-  const fav = bz && !bz.error ? { std: bz.std, flip: bz.south ? bz.flipA : bz.std } : null;
-  // 每个方位一张小卡片：上一行不对调、下一行南北对调（手机上也不挤）
+  const people = family && family.peopleForEval && family.peopleForEval.length ? family.peopleForEval : null;
+  // 每个方位一张小卡片：上一行不对调、下一行南北对调（手机上也不挤），加全家分房与书桌标签
   const line = (m, i, k) => {
-    const d = m.view.dirs[i], a = FS.roomAdvice(d, per, fav ? fav[k] : null);
+    const isFlip = k === "flip";
+    const d = m.view.dirs[i], a = FS.roomAdvice(d, per, null, people, i, isFlip);
     const uses = a.uses.length ? a.uses.join(en ? ", " : "、") : T("一般", "ordinary");
     const extra = [];
     if (a.combo) extra.push(a.combo.text);
     if (a.quiet) extra.push(T("宜静，忌动土", "keep quiet, avoid renovating"));
-    if (a.personal > 0) extra.push(T("合你的喜用", "suits your elements"));
-    if (a.personal < 0) extra.push(T("是你的忌神方", "one of your elements to avoid"));
+    if (people && people.length === 1) {
+      if (a.personal > 0.2) extra.push(T("合你的八字/紫微", "suits your BaZi/Zi Wei"));
+      if (a.personal < -0.2) extra.push(T("偏冲你的忌方", "less suited to your chart"));
+    }
+    const tags = [];
+    if (people) {
+      if (a.forWho.sleep.length) tags.push(`<span class="wtag sleep">${T("宜住：", "Sleep: ")}${esc(a.forWho.sleep.join(en ? ", " : "、"))}</span>`);
+      if (a.forWho.study.length) tags.push(`<span class="wtag study">${T("利读书/书桌：", "Study/desk: ")}${esc(a.forWho.study.join(en ? ", " : "、"))}</span>`);
+      if (a.forWho.avoid.length) tags.push(`<span class="wtag avoid">${T("少久睡：", "Avoid bedroom: ")}${esc(a.forWho.avoid.join(en ? ", " : "、"))}</span>`);
+    }
     return `<div class="rm-line"><span class="rm-k">${k === "std" ? T("不对调", "Standard") : T("对调", "Flipped")}</span>
       <span><b class="s-${a.ms}">${d.mtn}</b>-<b class="s-${a.fs}">${d.fac}</b> <span class="pts">${T("年", "yr")} ${d.annual}</span> → <b>${esc(uses)}</b>
-      ${extra.length ? `<span class="rm-x">${esc(extra.join(en ? "; " : "；"))}</span>` : ""}</span></div>`;
+      ${extra.length ? `<span class="rm-x">${esc(extra.join(en ? "; " : "；"))}</span>` : ""}
+      ${tags.length ? `<span class="who-tags">${tags.join("")}</span>` : ""}</span></div>`;
   };
   const cards = [];
   for (let i = 0; i < 8; i++) {
-    const sa = FS.roomAdvice(S.view.dirs[i], per, fav ? fav.std : null), fa = FS.roomAdvice(F.view.dirs[i], per, fav ? fav.flip : null);
+    const sa = FS.roomAdvice(S.view.dirs[i], per, null, people, i, false), fa = FS.roomAdvice(F.view.dirs[i], per, null, people, i, true);
     const agree = Math.sign(Math.round(sa.score)) === Math.sign(Math.round(fa.score));
     const where = S.view.dirs[i].isFace ? T("前面（向）", "front") : S.view.dirs[i].isSit ? T("后面（坐）", "back") : "";
     cards.push(`<div class="rm"><div class="rm-h"><b>${esc(FS.dirName(i))}</b>${where ? `<span class="pts">${where}</span>` : ""}
         <span class="${agree ? "same" : "diff"}" style="margin-left:auto">${agree ? "✓ " + T("一致", "agree") : "≠ " + T("不同", "differ")}</span></div>
       ${line(S, i, "std")}${line(F, i, "flip")}</div>`);
   }
-  $("rRooms").innerHTML = `<h2>${T("各方位适合做什么", "What each direction suits")}</h2>
-    <p class="hint">${T("方位按房子的中心点来分（实际的罗盘方位）。山星好的宜卧室、书房（静）；向星好的宜大门、客厅、办公（动）；两颗星都差的放厕所、储物。数字：山星-向星，“年”是今年的流年星。",
-      "Directions are measured from the centre of the home (actual compass directions). A good mountain star suits bedrooms and studies (quiet); a good facing star suits the front door, living room and office (active); where both are weak, put toilets and storage. Numbers: mountain–facing star; 'yr' is this year's star.")}</p>
+  $("rRooms").innerHTML = `<h2>${T("各方位适合做什么（含全家分房建议）", "What each direction suits (with family room guide)")}</h2>
+    <p class="hint">${T("方位站在屋顶中心往外看（实际的罗盘八方）。山星好的宜卧室、书房（静）；向星好的宜大门、客厅、办公（动）；两颗星都差的放厕所、储物。填了家人出生资料后，会结合每人的八字喜用神 + 紫微命宫/田宅宫/文昌位标出适合谁住、谁放书桌。",
+      "Directions are measured outward from the centre of the roof. A good mountain star suits bedrooms and studies (quiet); a good facing star suits the front door, living room and office (active); where both are weak, put toilets and storage. With family birth details entered, tags show which room/study suits each member based on BaZi + Zi Wei.")}</p>
     <div class="rooms">${cards.join("")}</div>`;
 }
 
@@ -1128,6 +1770,14 @@ document.addEventListener("click", e => {
 $("addrBtn").addEventListener("click", searchAddress);
 $("addrInput").addEventListener("keydown", e => { if (e.key === "Enter") searchAddress(); });
 $("autoBtn").addEventListener("click", () => autoFacing());
+$("flip180Btn").addEventListener("click", () => {
+  if (st.facing == null) { $("autoNote").textContent = T("先填或自动估计一个朝向", "Enter or estimate a facing first"); return; }
+  st.facing = FS.norm(st.facing + 180);
+  st.facingAuto = false;
+  $("autoNote").textContent = T("已反转 180°", "Flipped 180°");
+  save(); updateFacingUI();
+  if (lastRun) scheduleRun();
+});
 const onDeg = v => { const x = parseFloat(v); if (!isFinite(x)) return; st.facing = FS.norm(x); st.facingAuto = false; save(); updateFacingUI(); $("autoNote").textContent = ""; if (lastRun) scheduleRun(); };
 $("degIn").addEventListener("change", e => onDeg(e.target.value));
 $("degRange").addEventListener("input", e => onDeg(e.target.value));
