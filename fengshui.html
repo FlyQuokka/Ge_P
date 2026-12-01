@@ -510,8 +510,8 @@
 <script src="assets/cn_districts.js?v=1"></script>
 <script src="assets/ziwei.js?v=1"></script>
 <script src="assets/fengshui.js?v=8"></script>
-<script src="assets/au_address.js?v=3"></script>
-<script src="assets/reverse_hunt.js?v=2"></script>
+<script src="assets/au_address.js?v=4"></script>
+<script src="assets/reverse_hunt.js?v=3"></script>
 <script>
 "use strict";
 // ============================================================
@@ -1532,9 +1532,9 @@ function buildPlainTakeaways(ev, family) {
   const badForm = items.filter(i => i.level === "bad" || i.level === "warn").sort((a, b) => a.pts - b.pts);
   const goodForm = items.filter(i => i.level === "good").sort((a, b) => b.pts - a.pts);
   if (badForm.length) {
-    const names = badForm.slice(0, 2).map(i => `${i.title}${i.dist != null ? `（${FS.dirName(i.dir)} ${FS.fmtDist(i.dist)}）` : ""}`).join(T("、", ", "));
+    const names = badForm.slice(0, 2).map(i => `${i.title}${i.dist != null ? par(`${FS.dirName(i.dir)} ${FS.fmtDist(i.dist)}`) : ""}`).join(T("、", ", "));
     bullets.push(T(
-      `<b>外环境要注意</b>：附近有 <b>${esc(names)}</b>。看房或入住时建议实地站到窗前看有无比视线直冲或噪音；若有视线直冲，可用厚窗帘、绿植或磨砂贴遮挡缓冲。`,
+      `<b>外环境要注意</b>：附近有 <b>${esc(names)}</b>。看房或入住时建议实地站到窗前看有无视线直冲或噪音；若有视线直冲，可用厚窗帘、绿植或磨砂贴遮挡缓冲。`,
       `<b>Outside environment to check</b>: nearby <b>${esc(names)}</b>. Inspect sightlines and noise in person; if directly visible from windows, buffer with greenery, sheer/heavy curtains or screening.`
     ));
   } else {
@@ -1743,13 +1743,16 @@ function renderZiweiBoard(zw, bz) {
   if (!zw) {
     return `<div class="note-box" style="margin-top:10px">${T("未填写具体出生时间（时辰），因此只排八字三柱，未排紫微斗数十二宫命盘。如果知道大概几点出生，在上面填上即可同时看紫微命盘与田宅宫。", "Birth hour was marked unknown, so only the 3-pillar BaZi chart is shown. Add a birth time above to unlock the 12-palace Zi Wei Dou Shu chart.")}</div>`;
   }
+  // 星名后的小字：庙旺得利平陷（英文版不显示）；四化标记：禄 / 权 / 科 / 忌（英文 Lu / Quan / Ke / Ji）
+  const brightTxt = s => (en ? "" : ((ZW.BRIGHT_LABEL[s.bright] || [""])[0]));
+  const huaTxt = h => (en ? String(h.en).split(" ")[0] : h.zh);
   const cellHtml = bIdx => {
     const c = zw.cells[bIdx];
     const isTz = c.palaceId === "tianzhai";
     const maj = c.majors.length
-      ? c.majors.map(s => `<span>${esc(T(s.zh, s.en.split(" (")[0]))}<small>${esc(en ? "" : s.brightZh)}</small>${s.hua ? `<i class="hua hua-${s.hua.key}">${esc(s.hua.short)}</i>` : ""}</span>`).join("")
+      ? c.majors.map(s => `<span>${esc(T(s.zh, s.en.split(" (")[0]))}<small>${esc(brightTxt(s))}</small>${s.hua ? `<i class="hua hua-${s.hua.key}">${esc(huaTxt(s.hua))}</i>` : ""}</span>`).join("")
       : `<span style="color:var(--muted);font-weight:500;font-size:12px">${T("无主星（借对宫）", "empty (borrow opp.)")}</span>`;
-    const min = c.minors.map(s => `<span class="${s.kind === "warn" ? "sha" : ""}">${esc(T(s.zh, s.en))}${s.hua ? `<i class="hua hua-${s.hua.key}">${esc(s.hua.short)}</i>` : ""}</span>`).join("");
+    const min = c.minors.map(s => `<span class="${s.kind === "warn" ? "sha" : ""}">${esc(T(s.zh, s.en))}${s.hua ? `<i class="hua hua-${s.hua.key}">${esc(huaTxt(s.hua))}</i>` : ""}</span>`).join("");
     const shenTag = c.isShen ? ` · <b>${T("身", "Body")}</b>` : "";
     const dx = `${c.daxian[0]}–${c.daxian[1]}`;
     return `<div class="zw-cell${c.isMing ? " is-ming" : ""}${isTz ? " is-tz" : ""}">
@@ -1922,7 +1925,7 @@ function renderMeihua(ev, mh) {
     const rows = m.mhItems.map(x => {
       const i = ev.form.items.find(y => y.id === x.id);
       return `<div class="it">${lvIcon(x.pts > 0 ? "good" : x.pts < 0 ? (x.pts <= -2 ? "bad" : "warn") : "info")}<div><b>${esc(i ? i.title : x.id)}</b>
-        <div class="d">${T(`在${tri(x.tri)}方`, `in the ${tri(x.tri)} direction`)}：${esc(x.rel.text)}${x.sha ? T(x.pts > 0 ? "——煞气减轻" : x.pts < 0 ? "——煞气更重" : "", x.pts > 0 ? " — the harm is eased" : x.pts < 0 ? " — the harm is stronger" : "") : ""} <span class="pts">${signed(x.pts)}</span></div></div></div>`;
+        <div class="d">${T(`在${tri(x.tri)}方`, `in the ${tri(x.tri)} direction`)}${T("：", ": ")}${esc(x.rel.text)}${x.sha ? T(x.pts > 0 ? "——煞气减轻" : x.pts < 0 ? "——煞气更重" : "", x.pts > 0 ? " — the harm is eased" : x.pts < 0 ? " — the harm is stronger" : "") : ""} <span class="pts">${signed(x.pts)}</span></div></div></div>`;
     }).join("");
     return `<div><div class="group-h">${key === "std" ? T("不对调", "Standard") : T("南北对调", "Flipped")}<small>${T(`宅卦 ${tri(m.zhai)} 为体`, `home trigram ${tri(m.zhai)} as self`)}</small></div>
       <div class="items">${rows || `<div class="none">${T("附近没有需要看的东西", "Nothing nearby to read")}</div>`}</div></div>`;
@@ -1931,10 +1934,10 @@ function renderMeihua(ev, mh) {
     <p class="hint">${T("起卦：", "Cast from: ")}${esc(how)} · ${T(`上卦数 ${mh.nums[0]}、下卦数 ${mh.nums[1]}、动爻 ${mh.moving}`, `upper ${mh.nums[0]}, lower ${mh.nums[1]}, moving line ${mh.moving}`)}</p>
     <div class="hexes">${hx(mh.ben, T("本卦（现在）", "Main (now)"), mh.moving)}${hx(mh.hu, T("互卦（过程）", "Nuclear (process)"))}${hx(mh.bian, T("变卦（结果）", "Changed (outcome)"))}</div>
     <div class="items" style="margin-top:10px">
-      <div class="it">${lvIcon(mh.main.score > 0 ? "good" : mh.main.score < -1 ? "bad" : "warn")}<div><b>${T("体用", "Self and other")}</b>：${T(`体卦 ${tri(mh.ti)}，用卦 ${tri(mh.yong)}`, `self ${tri(mh.ti)}, other ${tri(mh.yong)}`)} → ${esc(mh.main.text)}</div></div>
-      <div class="it">${lvIcon(mh.hu_rel[0].score + mh.hu_rel[1].score >= 0 ? "info" : "warn")}<div><b>${T("过程（互卦）", "Process (nuclear)")}</b>：${esc(mh.hu_rel[0].text)}；${esc(mh.hu_rel[1].text)}</div></div>
-      <div class="it">${lvIcon(mh.end.score > 0 ? "good" : mh.end.score < -1 ? "bad" : mh.end.score < 0 ? "warn" : "info")}<div><b>${T("结果（变卦）", "Outcome (changed)")}</b>：${T(`变出 ${tri(mh.bianYong)}`, `becomes ${tri(mh.bianYong)}`)} → ${esc(mh.end.text)}</div></div>
-      <div class="it">${lvIcon(VL[mh.verdict])}<div><b>${T("总的来看", "Overall")}：${V[mh.verdict]}</b></div></div>
+      <div class="it">${lvIcon(mh.main.score > 0 ? "good" : mh.main.score < -1 ? "bad" : "warn")}<div><b>${T("体用", "Self and other")}</b>${T("：", ": ")}${T(`体卦 ${tri(mh.ti)}，用卦 ${tri(mh.yong)}`, `self ${tri(mh.ti)}, other ${tri(mh.yong)}`)} → ${esc(mh.main.text)}</div></div>
+      <div class="it">${lvIcon(mh.hu_rel[0].score + mh.hu_rel[1].score >= 0 ? "info" : "warn")}<div><b>${T("过程（互卦）", "Process (nuclear)")}</b>${T("：", ": ")}${esc(mh.hu_rel[0].text)}${T("；", "; ")}${esc(mh.hu_rel[1].text)}</div></div>
+      <div class="it">${lvIcon(mh.end.score > 0 ? "good" : mh.end.score < -1 ? "bad" : mh.end.score < 0 ? "warn" : "info")}<div><b>${T("结果（变卦）", "Outcome (changed)")}</b>${T("：", ": ")}${T(`变出 ${tri(mh.bianYong)}`, `becomes ${tri(mh.bianYong)}`)} → ${esc(mh.end.text)}</div></div>
+      <div class="it">${lvIcon(VL[mh.verdict])}<div><b>${T("总的来看", "Overall")}${T("：", ": ")}${V[mh.verdict]}</b></div></div>
     </div>
     <h3>${T("梅花 × 峦头：周边东西对房子是生还是克", "Meihua × landforms: does each nearby feature support or control the home?")}</h3>
     <p class="hint">${T("以房子坐山的卦（宅卦）为体，周边每样东西所在方位的后天八卦为用，看体用生克。这是本页把梅花和峦头结合的做法。", "The home's sitting trigram is the self; the trigram of the direction where each feature sits is the other. This is this page's way of combining Meihua with the landforms.")}</p>
@@ -2091,20 +2094,20 @@ function renderReverseProfile() {
                                "Tip: Step 3 has no complete birth details yet, so general period sectors are shown. Fill in step 3 above and click 'Find best suburbs' again for personalised family results!")}</span>`;
 
   const topSecs = p.rankedSectors.slice(0, 3).map(s =>
-    `<b>${esc(s.dirName)}（${esc(s.trigramName)} · ${esc(s.elName)}，${s.score}${T("分", "")}）</b>`
+    `<b>${esc(s.dirName + par(`${s.trigramName} · ${s.elName}${T("，", ", ")}${s.score}${T("分", "")}`))}</b>`
   ).join(en ? ", " : "、");
   const topOris = p.bestOrientations.slice(0, 4).map(o =>
-    `<span><b>${esc(o.shortLabel)}</b>（${T(`朝${FS.dirName(o.faceDir)}`, `face ${FS.dirName(o.faceDir)}`)}${o.isWsw ? ` · <span style="color:var(--good)">${T("旺山旺向", "prosperous")}</span>` : ""}）</span>`
+    `<span><b>${esc(o.shortLabel)}</b>${T("（", " (")}${T(`朝${FS.dirName(o.faceDir)}`, `face ${FS.dirName(o.faceDir)}`)}${o.isWsw ? ` · <span style="color:var(--good)">${T("旺山旺向", "prosperous")}</span>` : ""}${T("）", ")")}</span>`
   ).join(en ? " · " : "；");
-  const digits = p.goodDigits.join("、");
+  const digits = p.goodDigits.join(T("、", ", "));
 
   box.innerHTML = `<div class="plain-box" style="margin-top:14px;margin-bottom:0">
     <h3>${T("全家选房画像（反向推算基准）", "Your Family Home-Hunting Blueprint")}</h3>
     <ul class="plain-list">
-      <li>${whoNote}。</li>
-      <li><b>${T(`相对「${esc(s1.orig.label)}」最旺你们的大方位`, `Best city sectors from ${esc(s1.orig.label)}`)}</b>：${topSecs}。</li>
-      <li><b>${T(`选房优先看的房屋朝向（${FS.periodName(s1.period)}）`, `Best house orientations (${FS.periodName(s1.period)})`)}</b>：${topOris}。</li>
-      <li><b>${T("契合喜用神的门牌尾数（河图五行）", "Auspicious house-number last digits (Hetu)")}</b>：<b>${esc(digits)}</b>（${T(`主旺${FS.elName(p.topEl)}气`, `supports ${FS.elName(p.topEl)}`)}）。</li>
+      <li>${whoNote}${T("。", ".")}</li>
+      <li><b>${T(`相对「${esc(s1.orig.label)}」最旺你们的大方位`, `Best city sectors from ${esc(s1.orig.label)}`)}</b>${T("：", ": ")}${topSecs}${T("。", ".")}</li>
+      <li><b>${T(`选房优先看的房屋朝向（${FS.periodName(s1.period)}）`, `Best house orientations (${FS.periodName(s1.period)})`)}</b>${T("：", ": ")}${topOris}${T("。", ".")}</li>
+      <li><b>${T("契合喜用神的门牌尾数（河图五行）", "Auspicious house-number last digits (Hetu)")}</b>${T("：", ": ")}<b>${esc(digits)}</b>${esc(par(T(`主旺${FS.elName(p.topEl)}气`, `supports ${FS.elName(p.topEl)}`)))}${T("。", ".")}</li>
     </ul>
   </div>`;
 }
@@ -2138,8 +2141,8 @@ function renderReverseStage1() {
 
   box.innerHTML = `<div class="rev-stage">
     <h3>${T(`第 1 级 · 推荐居住区（前 ${top.length} 名，共扫描 ${s1.list.length} 个区）`, `Stage 1 · Top ${top.length} Matching Suburbs (out of ${s1.list.length})`)}</h3>
-    <p class="hint">${T("点任意区的「深挖好街与门牌」，系统会实时拉取该区的真实路网、水系与地形，找出朝向最好、避开路冲和嫌恶设施的住宅街与具体门牌号。",
-                        "Click 'Scan streets & numbers' on any suburb to fetch its real streets, waterways and terrain, and narrow down to specific streets and house numbers.")}</p>
+    <p class="hint">${T("说明：第 1 级只看各区在立极点的哪个方位（八个方向）合不合全家，同一方向的区分数相同、按离立极点的距离排先后，并不代表区本身的好坏。点任意区的「深挖好街与门牌」，系统会实时拉取该区的真实路网、水系与地形，找出朝向最好、避开路冲和嫌恶设施的住宅街与具体门牌号。",
+                        "Note: stage 1 only scores which of the eight directions from the origin each suburb lies in, so suburbs in the same direction share a score and are ordered by distance — it says nothing about the suburb itself. Click 'Scan streets & numbers' on any suburb to fetch its real streets, waterways and terrain, and narrow down to specific streets and house numbers.")}</p>
     <div class="rev-grid">${cards}</div>
   </div>`;
 }
@@ -2343,17 +2346,20 @@ function setupReverse() {
       const n = list[Number(pickNum.dataset.revPickNum)];
       if (!n) return;
       $("addrInput").value = n.address;
-      // 同步元运对应的参考建成年份（若原年份为空）
+      // 同步元运对应的参考建成年份（若原年份为空）：暂填一个该运的年份，并在提示里说明，让用户改成实际年份
+      let yearNote = "";
       if (!st.year && revState.stage1) {
         const p = revState.stage1.period;
         if (p === 8) st.year = "2012";
         else if (p === 7) st.year = "1996";
+        if (st.year) yearNote = T(`建成年份没填，已按${FS.periodName(p)}暂填 ${st.year} 年，请在第 2 步改成实际年份。`,
+                                  ` The build year was blank, so ${st.year} (${FS.periodName(p)}) was filled in for now — enter the real year in step 2.`);
       }
       setHouse({
         lat: n.lat, lng: n.lng, label: n.address, address: n.address,
         ring: n.ring || null, region: revState.stage2 ? revState.stage2.subEntry.state : null,
         lookupLot: !n.ring,
-        tip: T(`已从反向选房带入 ${n.address}（预估朝向 ${n.faceTrue}°），正在做完整九宫详测……`, `Loaded ${n.address} (estimated facing ${n.faceTrue}°) — running full analysis…`)
+        tip: T(`已从反向选房带入 ${n.address}（预估朝向 ${n.faceTrue}°），正在做完整九宫详测……`, `Loaded ${n.address} (estimated facing ${n.faceTrue}°) — running full analysis…`) + yearNote
       });
       st.basemap = "aerial";
       seg($("basemap"), "aerial");

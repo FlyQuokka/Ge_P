@@ -86,7 +86,8 @@
       if (palaceNum === period) pts += 3;
       else if (palaceNum === 10 - period) pts += 2;
 
-      const score = Math.max(25, Math.min(98, Math.round(66 + pts)));
+      // 平滑封顶（不再硬截在 98）：分数大的方位仍然分得出高低，不会一大片区都是 99 分
+      const score = Math.round(66 + 32 * Math.tanh(pts / 32));
       return { dirIdx, flip, triKey, triEl, score, reasons };
     }
 
@@ -123,7 +124,8 @@
         else if (ch.kinds.includes("sxdx")) { p += 7; tags.push(T("双星到向", "double stars in front")); }
         else if (ch.kinds.includes("sxdz")) { p += 5; tags.push(T("双星到坐", "double stars at back")); }
         else if (ch.kinds.includes("ssxs")) { p -= 18; tags.push(T("上山下水", "reversed stars")); }
-        if (ch.kinds.includes("fy") || ch.kinds.includes("fanyin")) p -= 7;
+        // 伏吟 / 反吟（fengshui.js 的 kinds 是 fy_m、fy_f、fany_m、fany_f）
+        if (ch.kinds.some(k => k.startsWith("fy_") || k.startsWith("fany_"))) p -= 7;
 
         const zhaiTri = FS.PALACE_TRIGRAM[ch.sitPalace], faceTri = FS.PALACE_TRIGRAM[ch.facePalace];
         const zEl = FS.TRIGRAMS[zhaiTri].el, fEl = FS.TRIGRAMS[faceTri].el;
@@ -143,7 +145,7 @@
             p += mp * w;
           });
         }
-        return { score: Math.max(20, Math.min(99, Math.round(64 + p))), ch, tags };
+        return { score: Math.round(64 + 34 * Math.tanh(p / 34)), ch, tags };
       };
       const std = evalOne(false), flp = evalOne(true);
       const faceM = FS.MOUNTAINS[i], sitM = FS.MOUNTAINS[(i + 12) % 24];
@@ -205,6 +207,7 @@
     for (const s of suburbs) {
       if (state && s.state !== state) continue;
       if (!s.bbox || s.bbox.length < 4) continue;
+      if (/\bairport\b/i.test(s.n)) continue;   // 机场区（如 Perth Airport）没有住宅
       const lng = (s.bbox[0] + s.bbox[2]) / 2, lat = (s.bbox[1] + s.bbox[3]) / 2;
       const km = distKm(centerLat, centerLng, lat, lng);
       if (maxDistKm > 0 && km > maxDistKm) continue;

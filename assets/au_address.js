@@ -184,18 +184,20 @@
 
   // ---------- 解析用户输入的澳洲地址 ----------
   function parseInput(raw, byName) {
-    let s = String(raw || "").toUpperCase().replace(/\bAUSTRALIA\b|澳大利亚|澳洲/g, " ").replace(/[.,;]/g, " ");
+    let s = String(raw || "").toUpperCase().replace(/[.,;]/g, " ").replace(/\s+/g, " ").trim();
     let state = null, postcode = null;
-    for (const [k, code] of Object.entries(STATE_BY_WORD)) {
-      if (s.includes(k)) { state = code; s = s.replace(k, " "); }
-    }
-    s = s.replace(/\s+/g, " ").trim();
-    // 末尾的邮编和州缩写（顺序可能是 "PERTH WA 6000" 或 "PERTH 6000 WA"）
-    for (let pass = 0; pass < 2; pass++) {
-      const pm = s.match(/\s+(\d{4})$/);
-      if (pm) { postcode = pm[1]; s = s.slice(0, -pm[0].length).trim(); }
-      const sm = s.match(/\s+(WA|NSW|VIC|QLD|SA|TAS)$/);
-      if (sm) { state = sm[1]; s = s.slice(0, -sm[0].length).trim(); }
+    // 地址末尾的州名（全称 / 缩写 / 中文）、邮编、国家，顺序不固定："PERTH WA 6000"、"PERTH 6000 WA"、
+    // "ADELAIDE SOUTH AUSTRALIA 5000"、"…, 西澳, 澳大利亚"。州名只在末尾才认：
+    // 街名里的 Victoria St、Queensland Rd、Tasmania Cres 不是州名；"SOUTH AUSTRALIA" 要在去掉 "AUSTRALIA" 之前认出来
+    const stateWords = Object.keys(STATE_BY_WORD).sort((a, b) => b.length - a.length);
+    for (let pass = 0; pass < 5; pass++) {
+      let m;
+      const w = stateWords.find(k => s === k || s.endsWith(" " + k) || (/[^\x00-\x7f]/.test(k) && s.endsWith(k)));
+      if (w) { state = state || STATE_BY_WORD[w]; s = s.slice(0, -w.length).trim(); continue; }
+      if ((m = s.match(/(?:^|\s)(?:AUSTRALIA|澳大利亚|澳洲)$/))) { s = s.slice(0, -m[0].length).trim(); continue; }
+      if ((m = s.match(/\s(\d{4})$/))) { postcode = postcode || m[1]; s = s.slice(0, -m[0].length).trim(); continue; }
+      if ((m = s.match(/\s(WA|NSW|VIC|QLD|SA|TAS|ACT|NT)$/))) { state = state || m[1]; s = s.slice(0, -m[0].length).trim(); continue; }
+      break;
     }
     if (!state && postcode) state = STATE_FROM_PC(postcode);
 

@@ -671,6 +671,10 @@ ruby scripts/update_longrun.rb
   塔州的 11 项检查、SES 全州洪水图按点查、学校名单网页现查、没有犯罪数据时的说明；首页找房卡片变成 6 个州；`tools.js` 升到 `?v=4`。
 - 2026-11-29：全站加入中英文切换（新增 `assets/i18n.js`；四个页面、`site.js`、`site.css`、`tools.js`、`fengshui.js`、`events.json`、`cities.json` 加了英文），
   共用文件升到 `?v=3`；找房页手机上选州按钮放不下（看不到「南澳」）的问题修好了。
+- 2026-12-02：风水页检查修正：紫微命盘的庙旺利陷和禄权科忌标记原来显示成空白（页面读了 ziwei.js 里没有的字段）；`au_address.js` 的地址解析只在地址末尾认州名
+  （原来 Victoria St、Queensland Rd、Tasmania Cres 会被当成州名把街名吃掉，"Western / South Australia" 全称也认不出），升到 `?v=4`；
+  `reverse_hunt.js` 方位和坐向分数改成平滑封顶（原来硬截在 98，第 1 级一大片区并列 99 分）、排除机场区、伏吟反吟扣分改对 kinds 名（fy_ / fany_），升到 `?v=3`；
+  第 1 级加说明（只按方位分组）、带入门牌时自动暂填的建成年份会提示用户改；英文版几处中文标点。
 - 2026-12-01：风水页（`fengshui.html`）优化：新增 `assets/au_address.js`（直查澳洲六州官方门牌与单元号、地图点选反查地块红框，修好小地块多边形中心浮点精度问题）；地图坐向箭头尖端支持直接拖动、八方罗盘线随缩放自适应，加「反转 180°」按钮；新增 `assets/ziwei.js`（紫微斗数十二宫、十四主星、六吉四煞禄马、生年四化与田宅/阳宅合参），第 3 步升级为全家多人合参（本人 + 配偶 + 孩子等），结果总览加「通俗结论」白话速读框，分房建议标出每位家人适合住的卧室与读书书桌方位；`tools.js`、`fengshui.js` 升到 `?v=6`。
 - 2026-11-30：加入风水页（`fengshui.html`）：八字 + 玄空飞星、梅花易数 + 峦头，南半球不对调 / 南北对调并排对比；新增 `assets/calendar.js`（节气、农历、八字），`assets/fengshui.js` 升到 v0.2（飞星、替卦、对调、梅花、OpenStreetMap 周边和 Open-Meteo 地形分析、综合评分）；顶部导航加「风水」，首页风水卡片上线（今天的农历、元运、流年、节气）；`tools.js` 升到 `?v=5`、`fengshui.js` 升到 `?v=4`。找房页的风水检查还没接上（`ready` 仍是 false）。
 - 2026-11-27（深夜）：找房页加入昆州（QLD）：新增 `scripts/update_househunt_qld.rb`、`data/househunt/qld/`、自动任务第 ⑧ 步；页面加了 `parts` 组合图层和 `FeatureLite`（布里斯班要素）。
