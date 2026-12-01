@@ -1515,7 +1515,7 @@ function renderZiweiBoard(zw, bz) {
     const c = zw.cells[bIdx];
     const isTz = c.palaceId === "tianzhai";
     const maj = c.majors.length
-      ? c.majors.map(s => `<span>${esc(T(s.zh, s.en.split(" ")[0]))}<small>${esc(en ? "" : s.brightZh)}</small>${s.hua ? `<i class="hua hua-${s.hua.key}">${esc(s.hua.short)}</i>` : ""}</span>`).join("")
+      ? c.majors.map(s => `<span>${esc(T(s.zh, s.en.split(" (")[0]))}<small>${esc(en ? "" : s.brightZh)}</small>${s.hua ? `<i class="hua hua-${s.hua.key}">${esc(s.hua.short)}</i>` : ""}</span>`).join("")
       : `<span style="color:var(--muted);font-weight:500;font-size:12px">${T("无主星（借对宫）", "empty (borrow opp.)")}</span>`;
     const min = c.minors.map(s => `<span class="${s.kind === "warn" ? "sha" : ""}">${esc(T(s.zh, s.en))}${s.hua ? `<i class="hua hua-${s.hua.key}">${esc(s.hua.short)}</i>` : ""}</span>`).join("");
     const shenTag = c.isShen ? ` · <b>${T("身", "Body")}</b>` : "";
@@ -1535,7 +1535,7 @@ function renderZiweiBoard(zw, bz) {
   const huaLine = ["lu", "quan", "ke", "ji"].map(k => {
     const h = hw[k];
     const lbl = { lu: T("禄", "Lu"), quan: T("权", "Quan"), ke: T("科", "Ke"), ji: T("忌", "Ji") }[k];
-    return `<span><i class="hua hua-${k}">${lbl}</i> ${esc(h.starName)}（${esc(h.cell.palaceName)}）</span>`;
+    return `<span><i class="hua hua-${k}">${lbl}</i> ${esc(h.starName + par(h.cell.palaceName))}</span>`;
   }).join(" · ");
   const midHtml = `<div class="zw-mid">
     <div><b>${esc(bz.name)} · ${T("紫微斗数十二宫盘", "Zi Wei Dou Shu 12-Palace Chart")}</b></div>
