@@ -115,7 +115,7 @@
 </head>
 <body>
 <header class="site-header" id="siteHeader" data-page="houseprices"></header>
-<script src="assets/tools.js?v=4"></script>
+<script src="assets/tools.js?v=5"></script>
 <script src="assets/site.js?v=3"></script>
 <main>
   <h1 data-en="Perth house prices">Perth 房价监控</h1>
@@ -822,10 +822,14 @@ const eventPlugin = {
         const { row, right } = options[0];
         groups.unshift({ list: [e], right, row });
         rowLeft[row] = right - w;
-      } else {
+      } else if (groups.length) {
         const g = groups[0];                    // 最近摆上去的、也就是最靠左的那个标记
         g.list.unshift(e);
         rowLeft[g.row] = g.right - widthOf(g.list);
+      } else {
+        const right = Math.max(w + 2, ideal);
+        groups.unshift({ list: [e], right, row: 0 });
+        rowLeft[0] = right - w;
       }
     });
     groups.forEach(g => { g.w = widthOf(g.list); g.left = Math.max(2, g.right - g.w); });

@@ -14,7 +14,8 @@ window.GEP_PAGES = [
   { id: "home",        label: "首页",     label_en: "Home",         href: "index.html" },
   { id: "houseprices", label: "房价",     label_en: "House prices", href: "houseprices.html" },
   { id: "commodities", label: "黄金石油", label_en: "Gold & oil",   href: "commodities.html" },
-  { id: "househunt",   label: "找房",     label_en: "Home finder",  href: "househunt.html" }
+  { id: "househunt",   label: "找房",     label_en: "Home finder",  href: "househunt.html" },
+  { id: "fengshui",    label: "风水",     label_en: "Feng shui",    href: "fengshui.html" }
 ];
 
 // 首页的工具卡片
@@ -34,6 +35,10 @@ window.GEP_TOOLS = [
     desc: "设好条件去看房源；把看中的地址放进来，自动查洪水、山火、strata、学区、犯罪率，再算贷款和印花税。",
     desc_en: "Set your search and open the listings; add the addresses you like to check flood, bushfire, strata, school zones and crime, then work out the loan and stamp duty.",
     sources: ["househunt", "househunt_nsw", "househunt_vic", "househunt_qld", "househunt_sa", "househunt_tas"] },
+  { id: "fengshui", group: "property", status: "live", icon: "luopan", color: "red", href: "fengshui.html",
+    name: "风水", name_en: "Feng shui",
+    desc: "八字 + 玄空飞星、梅花易数 + 峦头：看房子的坐向、飞星盘、路冲反弓、河湖海、山和坡度、医院墓地等；南半球同时算不对调和南北对调。",
+    desc_en: "BaZi with flying stars, Meihua with landforms: a home's orientation, flying-star chart, roads, water, hills and slope, hospitals, cemeteries and more — in the southern hemisphere, both the standard and the flipped reading." },
   { id: "gold", group: "market", status: "live", icon: "gold", color: "amber", href: "commodities.html#gold",
     name: "黄金", name_en: "Gold",
     desc: "国际金价，可以换算成澳元、人民币、欧元，按盎司或按克看。",
@@ -44,10 +49,6 @@ window.GEP_TOOLS = [
     desc: "布伦特和 WTI 原油价格，按桶或按升看，还有金油比。",
     desc_en: "Brent and WTI crude prices per barrel or per litre, plus the gold-to-oil ratio.",
     sources: ["commodities"] },
-  { id: "fengshui", group: "property", status: "next", icon: "luopan", color: "red",
-    name: "风水", name_en: "Feng shui",
-    desc: "在找房地图上看房子的坐向（二十四山）和周边环境，按你选的方法给出提示。",
-    desc_en: "See a home's orientation on the 24-direction compass and what surrounds it on the Home finder map, with notes based on the method you choose." },
   { id: "stocks", group: "market", status: "plan", icon: "candles", color: "violet",
     name: "股票", name_en: "Shares",
     desc: "澳股、美股、A 股的主要指数和走势。",

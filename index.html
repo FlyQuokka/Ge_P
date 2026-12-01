@@ -7,8 +7,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="assets/i18n.js?v=1"></script>
-<title data-en="Ge_P Toolbox · House prices, gold, oil, home finder">Ge_P 工具箱 · 房价 黄金 石油 找房</title>
-<meta name="description" content="澳洲房价、黄金、石油、找房助手等常用数据查询，每天自动更新。" data-en-content="Australian house prices, gold, oil and a home finder — everyday numbers, updated automatically every day.">
+<title data-en="Ge_P Toolbox · House prices, gold, oil, home finder, feng shui">Ge_P 工具箱 · 房价 黄金 石油 找房 风水</title>
+<meta name="description" content="澳洲房价、黄金、石油、找房助手、风水等常用查询，每天自动更新。" data-en-content="Australian house prices, gold, oil, a home finder and feng shui — everyday numbers, updated automatically every day.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css?v=3">
 <style>
@@ -131,21 +131,10 @@
   .skel { border-radius: 8px; background: linear-gradient(90deg, var(--grid) 25%, rgba(127, 127, 120, 0.05) 50%, var(--grid) 75%); background-size: 300% 100%; animation: shimmer 1.4s infinite linear; }
   @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 
-  /* 风水：已经准备好的地基 */
-  .fs-body { display: flex; gap: 20px; align-items: center; margin-top: 2px; }
-  .fs-body .luopan { flex: none; filter: drop-shadow(0 4px 14px rgba(200, 64, 42, 0.12)); }
-  .fs-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
-  .fs-list li { display: flex; gap: 7px; align-items: flex-start; }
-  .fs-list .ic { width: 16px; height: 16px; margin-top: 2px; color: var(--ok); }
-  .fs-list .todo { color: var(--muted); }
-  .fs-list .todo .ic { color: var(--muted); }
-  .fs-list b { color: var(--ink); font-weight: 600; }
-
   .home-foot { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--grid); }
 
   @media (max-width: 960px) {
     .grid-soon { grid-template-columns: 1fr 1fr; }
-    .grid-soon .wide { grid-column: 1 / -1; }
   }
   @media (max-width: 760px) {
     .grid-live { grid-template-columns: 1fr; }
@@ -159,21 +148,19 @@
     .fact { min-width: 0; flex: 1 1 40%; }
     .tool { padding: 18px 18px 16px; }
     .m-value { font-size: 28px; }
-    .fs-body { flex-direction: column; align-items: flex-start; }
-    .fs-body .luopan { align-self: center; }
   }
 </style>
 </head>
 <body class="home">
 <header class="site-header" id="siteHeader" data-page="home"></header>
-<script src="assets/tools.js?v=4"></script>
+<script src="assets/tools.js?v=5"></script>
 <script src="assets/site.js?v=3"></script>
 
 <section class="hero">
   <div class="hero-in">
     <span class="eyebrow"><span class="pulse" id="heroPulse"></span><span id="heroStatus" data-en="Data updates automatically every morning">数据每天早上自动更新</span></span>
     <h1><span data-l="zh">常用数据，<span class="grad">一站查询</span></span><span data-l="en">Everyday numbers, <span class="grad">all in one place</span></span></h1>
-    <p class="lead" data-en="Australian house prices, gold, oil, finding a home… the numbers you check often are all here, and always up to date. Feng shui, shares and exchange-rate tools are on the way.">澳洲房价、黄金、石油、找房……平时要常看的数字都放在这里，打开就是最新的。以后还会加入风水、股票、汇率等工具。</p>
+    <p class="lead" data-en="Australian house prices, gold, oil, finding a home, feng shui… the numbers and tools you use often are all here, and always up to date. Shares and exchange-rate tools are on the way.">澳洲房价、黄金、石油、找房、风水……平时常用的查询都放在这里，打开就是最新的。以后还会加入股票、汇率等工具。</p>
     <div class="facts" id="facts"></div>
     <p class="facts-note" id="factsNote"></p>
   </div>
@@ -202,7 +189,8 @@
 </main>
 <script>GEP.applyLang();</script>
 
-<script src="assets/fengshui.js?v=3"></script>
+<script src="assets/calendar.js?v=1"></script>
+<script src="assets/fengshui.js?v=5"></script>
 <script>
 // ============================================================
 //  小工具
@@ -345,6 +333,20 @@ const METRICS = {
       from: monthLabel(dw[0].p), to: monthLabel(now.p), asOf: monthLabel(now.p) + " · PropTrack"
     };
   },
+  // 风水：今天的农历、干支年、元运、流年飞星、下一个节气（assets/calendar.js 和 fengshui.js 现算）
+  async fengshui() {
+    const C = window.GEPCal, FS = window.FengShui;
+    const now = new Date(), y = now.getFullYear(), l = C.lunarFromDate(y, now.getMonth() + 1, now.getDate());
+    const fy = FS.fsYear(now.getTime()), g = C.gz(fy - 4);
+    const deg = (Math.floor(C.sunLongitudeAt(now.getTime()) / 15) + 1) * 15 % 360;
+    let t = C.termMs(y, deg); if (t < now.getTime()) t = C.termMs(y + 1, deg);
+    const d = new Date(t);
+    return { label: T("今天 · 农历", "Today · Chinese calendar"),
+             value: T(C.lunarText(l), `${l.leap ? "leap " : ""}month ${l.month}, day ${l.day}`),
+             sub: T(`${g.name}${C.zodiac(g.branch)}年 · ${FS.periodName(FS.period(fy))} · 流年${FS.starName(FS.annualCenter(fy))}入中 · 下个节气${C.termName(deg)}（${d.getMonth() + 1} 月 ${d.getDate()} 日）`,
+                    `${C.gzText(g)} (${C.zodiac(g.branch)}) year · ${FS.periodName(FS.period(fy))} · year star ${FS.starName(FS.annualCenter(fy))} · next solar term ${C.termName(deg)} on ${d.getDate()} ${GEP.fmt.monthName(d.getMonth() + 1)}`),
+             chips: GEP.en ? ["BaZi", "Flying stars", "Meihua", "Landforms"] : ["八字", "玄空飞星", "梅花易数", "峦头"] };
+  },
   async househunt() {
     const states = GEP.en ? ["WA", "NSW", "VIC", "QLD", "SA", "TAS"] : ["西澳", "新州", "维州", "昆州", "南澳", "塔州"];
     return { label: T("已经可以用的州", "States covered"), value: states.length + T(" 个州", " states"), chips: states,
@@ -374,7 +376,7 @@ function cardHtml(t) {
              : `<span class="badge ${t.status}">${t.status === "next" ? T("下一步", "Next") : T("计划中", "Planned")}</span>`}
     </div>
     <p class="tool-desc">${esc(T(t.desc, t.desc_en))}</p>`;
-  if (!live) return `<div class="tool ${t.status} c-${t.color}${t.id === "fengshui" ? " wide" : ""}" id="tool-${t.id}">${head}${t.id === "fengshui" ? fengshuiHtml() : ""}</div>`;
+  if (!live) return `<div class="tool ${t.status} c-${t.color}" id="tool-${t.id}">${head}</div>`;
   return `<a class="tool c-${t.color}" href="${esc(t.href)}" id="tool-${t.id}">${head}
     <div class="metric" id="metric-${t.id}">
       <div class="skel" style="height:14px;width:42%"></div>
@@ -436,23 +438,6 @@ function statusHtml(st, sources) {
     `Not updated for ${days} day${days > 1 ? "s" : ""} — showing earlier data`)}</span>`;
   const t = list.map(s => s.last_success).filter(Boolean).sort()[0];
   return `<span class="status ok">${icon("check")}${T("数据正常", "Data OK")}${t ? " · " + T(perthTime(t) + " 更新", "updated " + perthTime(t)) : ""}</span>`;
-}
-
-// 风水卡片：已经准备好的地基（罗盘图和磁偏角都是 assets/fengshui.js 现算的）
-function fengshuiHtml() {
-  const FS = window.FengShui;
-  if (!FS) return "";
-  const d = (lat, lng) => Math.abs(FS.declination(lat, lng)).toFixed(1);
-  const ok = icon("check"), todo = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/></svg>';
-  return `<div class="fs-body">${FS.luopanSvg({ size: 136 })}
-    <ul class="fs-list">
-      <li>${ok}<span>${T("<b>罗盘</b>：二十四山、八卦、八方都已经准备好", "<b>Compass</b>: the 24 mountains, the eight trigrams and eight directions are ready")}</span></li>
-      <li>${ok}<span>${T(`<b>磁偏角校正</b>：罗盘的北和地图的北不一样，悉尼差 ${d(-33.87, 151.21)}°、墨尔本差 ${d(-37.81, 144.96)}°、珀斯差 ${d(-31.95, 115.86)}°（按世界地磁模型 WMM2025 计算）`,
-        `<b>Magnetic declination</b>: compass north is not map north — ${d(-33.87, 151.21)}° apart in Sydney, ${d(-37.81, 144.96)}° in Melbourne and ${d(-31.95, 115.86)}° in Perth (World Magnetic Model 2025)`)}</span></li>
-      <li>${ok}<span>${T("<b>坐向换算</b>：房子朝向 → 坐 X 向 Y，正向、兼向、空亡", "<b>Orientation</b>: a home's facing direction → its sitting and facing mountains, including the in-between and void lines")}</span></li>
-      <li class="todo">${todo}<span>${T("下一步：自动判断房子朝向、看周边环境（路冲、水、山、医院、墓地等），按你选的方法给出提示",
-        "Next: work out which way a home faces, look at its surroundings (roads pointing at it, water, hills, hospitals, cemeteries and more) and give notes based on the method you choose")}</span></li>
-    </ul></div>`;
 }
 
 function render() {

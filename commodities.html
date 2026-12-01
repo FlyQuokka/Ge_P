@@ -122,7 +122,7 @@
     </select>
   </label>
 </header>
-<script src="assets/tools.js?v=4"></script>
+<script src="assets/tools.js?v=5"></script>
 <script src="assets/site.js?v=3"></script>
 <main>
   <h1 data-en="Gold and oil">黄金与石油</h1>
@@ -517,10 +517,14 @@ const eventPlugin = {
         const { row, right } = options[0];
         groups.unshift({ list: [e], right, row });
         rowLeft[row] = right - w;
-      } else {
+      } else if (groups.length) {
         const g = groups[0];
         g.list.unshift(e);
         rowLeft[g.row] = g.right - widthOf(g.list);
+      } else {
+        const right = Math.max(w + 2, ideal);
+        groups.unshift({ list: [e], right, row: 0 });
+        rowLeft[0] = right - w;
       }
     });
     groups.forEach(g => { g.w = widthOf(g.list); g.left = Math.max(2, g.right - g.w); });
@@ -572,8 +576,10 @@ function timeChart(canvasId, sets, opt) {
   // 一年以内：横轴按月份写，例如"26年3月"
   const tickLabel = v => {
     if (span <= 2) {
-      const y = Math.floor(v + 1e-9), m = Math.round((v - y) * 12);
-      return Math.abs(v * 12 - Math.round(v * 12)) < 1e-6 ? T(String(y).slice(2) + "年" + (m + 1) + "月", GEP.fmt.monthName(m + 1) + " " + String(y).slice(2)) : "";
+      const totalMonths = Math.round(v * 12);
+      if (Math.abs(v * 12 - totalMonths) >= 1e-6) return "";
+      const y = Math.floor(totalMonths / 12), m = ((totalMonths % 12) + 12) % 12;
+      return T(String(y).slice(2) + "年" + (m + 1) + "月", GEP.fmt.monthName(m + 1) + " " + String(y).slice(2));
     }
     return Number.isInteger(v) ? String(v) : "";
   };

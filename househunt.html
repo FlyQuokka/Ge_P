@@ -211,7 +211,7 @@
 </head>
 <body>
 <header class="site-header" id="siteHeader" data-page="househunt"></header>
-<script src="assets/tools.js?v=4"></script>
+<script src="assets/tools.js?v=5"></script>
 <script src="assets/site.js?v=3"></script>
 <main>
   <div class="title-row">
@@ -478,8 +478,8 @@
   <section class="card">
     <h2><span data-en="Coming later">以后会加的</span> <span class="later-tag" data-en="reserved">预留</span></h2>
     <ul class="later-list">
-      <li data-l="zh"><b>风水</b>：位置已经留好（地图图层和每个候选房源里都有），罗盘的基础（二十四山、八卦、磁偏角校正）也准备好了，下一步按你的要求添加。</li>
-      <li data-l="en"><b>Feng shui</b>: its place is ready (a map layer and a row in every shortlisted home), and the compass basics (24 mountains, eight trigrams, magnetic declination) are done; the rest comes next.</li>
+      <li data-l="zh"><b>风水</b>：独立的<a href="fengshui.html">风水页</a>已经上线（可以直接导入上面的候选房源）；后续会把风水摘要和地图图层直接融入本页。</li>
+      <li data-l="en"><b>Feng shui</b>: the standalone <a href="fengshui.html">Feng shui page</a> is now live (and can import your shortlisted homes above); next, its summary row and map layer will be built into this page too.</li>
       <li data-l="zh"><b>区域房价</b>：每个区的成交中位价和走势。</li>
       <li data-l="en"><b>Suburb prices</b>: median sale prices and trends for each suburb.</li>
     </ul>
@@ -631,7 +631,7 @@
 <script>GEP.applyLang();</script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="assets/fengshui.js?v=3"></script>
+<!-- 风水检查和图层启用（FengShui.ready = true）时，在这里一并引入 assets/calendar.js 和 assets/fengshui.js -->
 <script>
 // ============================================================
 //  设置

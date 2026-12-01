@@ -119,8 +119,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add data
-          git commit -m "Update house price data"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Update house price data"
+            git pull --rebase origin main
+            git push
+          fi
 
       # 某个数据源连续失败 3 天时，让这次运行显示为红色 ✗（GitHub 会发邮件提醒）
       - name: Report failures
