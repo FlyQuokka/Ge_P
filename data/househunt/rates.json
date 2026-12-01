@@ -10,10 +10,10 @@
     "label": "新贷款 · 自住 · 固定 3 年以内（平均）"
   },
   "cash_rate": {
-    "value": 4.6,
-    "date": "2026-10-31",
+    "value": 4.83,
+    "date": "2026-11-30",
     "label": "澳洲储备银行现金利率"
   },
   "source": "Reserve Bank of Australia, Statistical Tables F6 and F1.1",
-  "updated": "2026-11-30T22:55:12Z"
+  "updated": "2026-12-01T23:29:18Z"
 }
