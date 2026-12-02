@@ -480,9 +480,144 @@
     return { faceDir, sitDir, parts, total, notes, conflict: pos > 0 && neg > 0, houseScore: flip ? fs.flip : fs.std };
   }
 
+  // ---------- 居住地：长期住在出生地以外（例如北半球出生、以后几十年住南半球）----------
+  // 本命盘（八字四柱、大运、紫微命盘、七政四余、西洋本命盘、八宅命卦）按出生那一刻和出生地定，搬家不会改变。
+  // 跟着居住地变的：① 当地日期（流日、农历日子按当地时钟换日）；② 居住地在出生地的哪个方向、冷暖（八字喜用方位、调候）；
+  // ③ 南半球“月令对调”一派会把当地的流月对调（有争议）；④ 西洋的搬迁盘（同一出生时刻换成居住地的经纬度）和太阳回归盘（生日那天人在哪里）；
+  // ⑤ 房子的方位（南半球要不要对调，在第 3 步和风水页已经并排算）。
+  const RAD = Math.PI / 180;
+  // 两地距离（大圆，公里）和地图上的方向（恒向线：一直朝同一个罗盘方向走的那条线，和平常说“往南、往东”一致）
+  function geoLeg(lat1, lng1, lat2, lng2) {
+    const p1 = lat1 * RAD, p2 = lat2 * RAD;
+    let dl = (lng2 - lng1) * RAD;
+    if (Math.abs(dl) > Math.PI) dl -= Math.sign(dl) * 2 * Math.PI;
+    const dpsi = Math.log(Math.tan(Math.PI / 4 + p2 / 2) / Math.tan(Math.PI / 4 + p1 / 2));
+    const c = Math.acos(Math.min(1, Math.max(-1, Math.sin(p1) * Math.sin(p2) + Math.cos(p1) * Math.cos(p2) * Math.cos(dl))));
+    return { deg: AS.norm(Math.atan2(dl, dpsi) / RAD), km: c * 6371 };
+  }
+  // 冷暖只按纬度粗分：2 = 热带，1 = 温暖，0 = 温和，−1 = 偏冷，−2 = 寒冷（没算海拔、洋流）
+  const warmth = lat => { const a = Math.abs(lat); return a < 23.5 ? 2 : a < 35 ? 1 : a < 45 ? 0 : a < 55 ? -1 : -2; };
+  const WARM_NAME = { 2: ["炎热（热带）", "hot (tropical)"], 1: ["温暖", "warm"], 0: ["温和、四季分明", "temperate"], "-1": ["偏冷", "cool"], "-2": ["寒冷", "cold"] };
+  const warmName = w => T(WARM_NAME[w][0], WARM_NAME[w][1]);
+  // 当地季节（按月份和南北半球）
+  function seasonAt(month, lat) {
+    if (Math.abs(lat) < 23.5) return T("热带，四季不明显", "tropical, little seasonal change");
+    const s = [3, 3, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3][month - 1];   // 北半球：0 春 1 夏 2 秋 3 冬
+    const k = lat < 0 ? (s + 2) % 4 : s;
+    return T(["春", "夏", "秋", "冬"][k], ["spring", "summer", "autumn", "winter"][k]);
+  }
+  // 南半球“月令对调”：月支换成对冲的地支，月干按五虎遁重排（和 calendar.js 里出生在南半球的对调一样）
+  function flipMonth(yearP, monthP) {
+    const k = mod(monthP.branch - 2, 12), k2 = (k + 6) % 12, st = ((yearP.stem % 5) * 2 + 2 + k2) % 10;
+    return CAL.gz(CAL.gzIndex(st, (k2 + 2) % 12));
+  }
+  // 行星落在上升 / 下降 / 天顶 / 天底附近（5° 以内）：在这个地方特别突出
+  const ANGLE_PLANET = { sun: 0.5, moon: 0.3, mercury: 0.2, venus: 1, mars: -0.6, jupiter: 1, saturn: -0.8, uranus: -0.3, neptune: -0.3, pluto: -0.5 };
+  function angularPlanets(nat) {
+    if (!nat || nat.pts.asc == null) return [];
+    const out = [];
+    for (const b of AS.BODY_ORDER) for (const [lon, k] of [[nat.pts.asc, "asc"], [nat.pts.asc + 180, "dsc"], [nat.pts.mc, "mc"], [nat.pts.mc + 180, "ic"]]) {
+      const orb = Math.abs(AS.angDiff(nat.pts[b], lon));
+      if (orb <= 5) out.push({ body: b, angle: k, orb, v: ANGLE_PLANET[b] });
+    }
+    return out.sort((x, y) => x.orb - y.orb);
+  }
+  // 最近一次太阳回归（太阳回到出生时的黄经；每年生日前后）
+  function solarReturn(birthMs, sunLon, nowMs) {
+    const Y = 365.2422 * DAY, lonAt = ms => CAL.sunLongitude(AS.jdeOf(ms));
+    const solve = k => { let ms = birthMs + k * Y; for (let i = 0; i < 5; i++) ms += AS.angDiff(sunLon, lonAt(ms)) / 0.98565 * DAY; return ms; };
+    let k = Math.floor((nowMs - birthMs) / Y), ms = solve(k);
+    if (ms > nowMs) ms = solve(k - 1);
+    return ms;
+  }
+  function residence(ch, rp, nowMs = Date.now()) {
+    const bp = ch.place, a = ch.an, out = { from: bp, to: rp, items: [] };
+    const fv = e => a.fav.includes(e) ? 1 : (a.fav2 || []).includes(e) ? 0.5 : a.avoid.includes(e) ? -1 : 0;
+    const hasB = bp.lat != null && bp.lng != null;
+    out.crossEq = hasB && (bp.lat < 0) !== (rp.lat < 0);
+    out.tzDiffMin = CAL.tzOffsetMin(rp.tz, nowMs) - CAL.tzOffsetMin(bp.tz, nowMs);
+    // ① 八字：居住地在出生地的哪个方向（喜用方位）
+    if (hasB) {
+      const g = geoLeg(bp.lat, bp.lng, rp.lat, rp.lng);
+      out.km = g.km; out.bearing = g.deg; out.dir = Math.floor(AS.norm(g.deg + 22.5) / 45);
+      if (g.km >= 300) {
+        const el = DIR_EL[out.dir], f = fv(el);
+        out.dirEl = el;
+        out.items.push({ key: "dir", v: f,
+          text: T(`居住地在出生地的${dirName(out.dir)}方（约 ${Math.round(g.km).toLocaleString()} 公里）：${dirName(out.dir)}属${CAL.elName(el)}，${f > 0 ? "是你的喜用，往这个方向发展传统上认为有利" : f < 0 ? "是你的忌神，传统上认为往这个方向发展要多费力" : "对你的八字是平的"}`,
+                  `Your home is ${dirName(out.dir)} of your birthplace (~${Math.round(g.km).toLocaleString()} km): ${dirName(out.dir)} is ${CAL.elName(el)}, ${f > 0 ? "a favourable element — traditionally a good direction to build your life in" : f < 0 ? "an unfavourable element — traditionally a harder direction" : "neutral for your chart"}`) +
+                (out.crossEq && (out.dir === 0 || out.dir === 4) ? T("（跨过了赤道：对调一派认为南半球太阳在北边，南北的五行要对调，按那派这一项要反过来看）", " (you crossed the equator: the flip school swaps north and south in the southern hemisphere, which would reverse this item)") : "") });
+      }
+    }
+    // ② 八字：冷暖（调候）
+    if (hasB) {
+      const wb = warmth(bp.lat), wr = warmth(rp.lat), d = Math.sign(wr - wb);
+      out.warmB = wb; out.warmR = wr;
+      const needWarm = a.tiaohou === 1 || a.fav.includes(1), needCool = a.tiaohou === 4 || a.fav.includes(4);
+      let v = 0;
+      if (d) { if (needWarm) v += d; if (needCool) v -= d; if (a.avoid.includes(1)) v -= d * 0.5; if (a.avoid.includes(4)) v += d * 0.5; }
+      v = Math.max(-1, Math.min(1, v));
+      const need = needWarm && !needCool ? T("你的八字需要暖（火）", "your chart wants warmth (Fire)") : needCool && !needWarm ? T("你的八字需要润、降温（水）", "your chart wants cooling (Water)") : T("你的八字对冷暖要求不明显", "your chart has no strong need for heat or cold");
+      out.items.push({ key: "climate", v,
+        text: !d ? T(`两地冷暖差不多（${warmName(wb)}）：调候没有明显变化`, `Similar climate (${warmName(wb)}): no real change for the climate balance`)
+          : T(`出生地${warmName(wb)}，居住地${warmName(wr)}（${d > 0 ? "更暖" : "更冷"}）；${need}，${v > 0 ? "所以换到这里是帮你" : v < 0 ? "所以这里的气候不太帮你" : "影响不大"}`,
+              `Birthplace ${warmName(wb)}, home ${warmName(wr)} (${d > 0 ? "warmer" : "cooler"}); ${need}, ${v > 0 ? "so the move helps" : v < 0 ? "so this climate doesn't help much" : "so little effect"}`) });
+    }
+    // ③ 南半球流月对调（只对住在南半球的人列出来；主看不对调）
+    if (rp.lat < 0) {
+      const now = new Date(nowMs);
+      out.months = Array.from({ length: 12 }, (_, i) => {
+        const dt = new Date(now.getFullYear(), now.getMonth() + i, 15, 12), P = pillarsOn(dt), fm = flipMonth(P.year, P.month);
+        return { dt, std: P.month, flip: fm, season: seasonAt(dt.getMonth() + 1, rp.lat),
+                 vStd: baziPeriod(ch, P.month, "month", dt.getTime()).topics.overall.v, vFlip: baziPeriod(ch, fm, "month", dt.getTime()).topics.overall.v };
+      });
+    }
+    // ④ 紫微：迁移宫（在外地、离乡发展顺不顺）
+    if (ch.zw) {
+      const zw = ch.zw, c = zw.byPalace.qianyi, why = [];
+      const v = Math.max(-1.5, Math.min(1.5, zwPalaceScore(zw, c.branch, [], why)));
+      const tianma = [c, zw.byPalace.ming].some(x => x.minors.some(s => s.id === "tianma"));
+      const dx = zw.cells.find(x => x.inDaxian) || null;
+      out.zw = { cell: c, v, why, tianma, dx };
+      out.items.push({ key: "ziwei", v,
+        text: T(`迁移宫（管在外地、离乡发展）在${c.branchZh}宫：${why.length ? why.map(w => w.text).join("、") : "没有特别的吉凶星"}${tianma ? "；天马在命宫或迁移宫，命里本来就多走动" : ""}`,
+                `Travel palace (life away from home) in ${c.branchPy}: ${why.length ? why.map(w => w.text).join(", ") : "nothing notable"}${tianma ? "; Tian Ma in the Ming or Travel palace — a life with movement" : ""}`) });
+    }
+    // ⑤ 西洋：搬迁盘、太阳回归盘（要出生时间）
+    if (!ch.noTime && ch.natal && ch.natal.pts.asc != null) {
+      const sys = (ch.opt && ch.opt.houseSys) || "placidus", ms = ch.natal.ms;
+      const rel = AS.natal(ms, rp.lat, rp.lng, sys), angR = angularPlanets(rel);
+      const now = new Date(nowMs), noon = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
+      const srMs = solarReturn(ms, ch.natal.pts.sun, nowMs);
+      out.west = { rel, angB: angularPlanets(ch.natal), angR,
+        year: { birth: westPeriod(ch, noon, "year"), res: westPeriod({ ...ch, natal: rel }, noon, "year") },
+        sr: { ms: srMs, here: AS.natal(srMs, rp.lat, rp.lng, sys), home: hasB ? AS.natal(srMs, bp.lat, bp.lng, sys) : null } };
+      // 只算搬家带来的变化：在这里新落到角上的行星，减去出生地落在角上、到这里不再突出的
+      const angB = out.west.angB, same = (x, y) => x.body === y.body && x.angle === y.angle;
+      const gained = angR.filter(x => !angB.some(y => same(x, y))), lost = angB.filter(y => !angR.some(x => same(x, y)));
+      const v = Math.max(-1.5, Math.min(1.5, gained.reduce((s, x) => s + x.v, 0) - lost.reduce((s, x) => s + x.v, 0)));
+      const ascB = AS.signName(AS.signOf(ch.natal.pts.asc)), ascR = AS.signName(AS.signOf(rel.pts.asc));
+      const nm = list => list.map(x => AS.bodyName(x.body)).join(T("、", ", "));
+      const bits = [];
+      if (gained.length) bits.push(T(`在这里${nm(gained)}落到四个角附近，变得突出`, `${nm(gained)} move onto an angle here and stand out`));
+      if (lost.length) bits.push(T(`出生地突出的${nm(lost)}在这里不再落在角上`, `${nm(lost)}, prominent at your birthplace, are no longer on an angle here`));
+      if (!bits.length) bits.push(angR.length ? T(`落在角上的行星和出生地一样（${nm(angR)}）`, `the same planets sit on the angles as at birth (${nm(angR)})`) : T("两地都没有行星落在四个角附近", "no planet sits on an angle in either place"));
+      out.items.push({ key: "west", v,
+        text: T(`搬迁盘：上升星座${ascB === ascR ? `还是${ascB}` : `从${ascB}变成${ascR}`}；${bits.join("；")}`,
+                `Relocated chart: rising sign ${ascB === ascR ? `stays ${ascB}` : `${ascB} → ${ascR}`}; ${bits.join("; ")}`) });
+      if (ch.qz && ch.qz.ming) out.qzReloc = AS.gongOf(rel.pts.asc, AS.jdeOf(ms), !ch.opt || ch.opt.sidereal !== false);
+    }
+    // 合起来：和第 2 步一样，只分有利 / 平 / 注意，说法相反就直说
+    const vals = out.items.map(x => x.v), pos = vals.filter(v => v >= 0.5).length, neg = vals.filter(v => v <= -0.5).length;
+    out.pos = pos; out.neg = neg;
+    out.verdict = pos && neg ? "mixed" : pos >= 2 ? "good" : neg >= 2 ? "bad" : pos ? "lean-good" : neg ? "lean-bad" : "flat";
+    return out;
+  }
+
   window.GEPFortune = {
     TOPICS, TOPIC_NAMES, topicName, SYSTEMS, SYSTEM_NAMES, sysName, DIR_EL, dirName, mirror, KUA_ROLE, JIANCHU,
     chong, he6, hai, sanhe, xing, kuaOf, kuaRole, luckPillars, buildChart, pillarsOn, lunarOn,
-    baziPeriod, zwPeriod, qzPeriod, westPeriod, period, pickDays, directions, yearSectors, houseFit, sgn
+    baziPeriod, zwPeriod, qzPeriod, westPeriod, period, pickDays, directions, yearSectors, houseFit, sgn,
+    residence, flipMonth, seasonAt, warmth, warmName, angularPlanets, solarReturn, geoLeg
   };
 })();

@@ -226,6 +226,20 @@
       <div id="fortuneBody"></div>
     </section>
     <section class="card" id="cHome"></section>
+    <section class="card" id="cRes">
+      <h2><span class="step">4</span><span data-en="Where you live: does moving change the reading?">居住地：长住在别的地方，命理会变吗？</span></h2>
+      <p class="hint" style="margin:4px 0 10px" data-en="Many people read the future from where they live now. Some parts of a chart do follow you; others are fixed by your birth. Choose where you live (or plan to live for years) to see both for this person.">很多人会按现在住的地方推测以后。命盘里有的部分跟着居住地走，有的在出生那一刻就定了。选你现在（或以后要长住）的地方，看看对这个人有什么不同。</p>
+      <div class="form">
+        <div class="row"><span class="lbl" data-en="Live (or will live) in">现在 / 以后长住在</span>
+          <div class="ctl"><select id="rPlace" data-en-aria-label="Where you live" aria-label="居住地"></select>
+            <span class="hint" data-en="(shared by everyone on this page)">（这一页所有人共用）</span></div></div>
+        <div class="row" id="rowRCustom" hidden><span class="lbl" data-en="Time zone & position">时区和经纬度</span>
+          <div class="ctl"><span>UTC</span><input type="number" id="rOff" step="0.5" min="-12" max="14" style="width:80px" placeholder="+8" aria-label="UTC">
+            <span data-en="Lng">经度</span><input type="number" id="rLng" step="0.01" min="-180" max="180" style="width:96px" placeholder="115.86">
+            <span data-en="Lat">纬度</span><input type="number" id="rLat" step="0.01" min="-90" max="90" style="width:90px" placeholder="-31.95"></div></div>
+      </div>
+      <div id="resBody"></div>
+    </section>
     <section class="card" id="cBazi"></section>
     <section class="card" id="cZiwei"></section>
     <section class="card" id="cQz"></section>
@@ -253,7 +267,7 @@
 <script src="assets/ziwei.js?v=2"></script>
 <script src="assets/fengshui.js?v=11"></script>
 <script src="assets/astro.js?v=1"></script>
-<script src="assets/fortune.js?v=1"></script>
+<script src="assets/fortune.js?v=2"></script>
 <script>
 "use strict";
 GEP.applyLang();
@@ -274,7 +288,7 @@ const WEEK = en ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : ["日", "�
 // ============================================================
 //  设置和出生资料
 // ============================================================
-const st = { active: 0, sidereal: true, newLuoJi: false, houseSys: "placidus", per: "year", pick: "", dirFlip: false, dayMonth: 0 };
+const st = { active: 0, sidereal: true, newLuoJi: false, houseSys: "placidus", per: "year", pick: "", dirFlip: false, dayMonth: 0, res: { place: "" } };
 try { Object.assign(st, JSON.parse(localStorage.getItem(STORE) || "{}")); } catch (e) {}
 const saveSt = () => { try { localStorage.setItem(STORE, JSON.stringify(st)); } catch (e) {} };
 
@@ -442,6 +456,7 @@ function renderAll() {
   renderSummary(periods);
   renderFortune(periods);
   renderHome();
+  renderRes();
   renderBazi();
   renderZiwei(periods.year);
   renderQz();
@@ -664,6 +679,125 @@ function renderHome() {
   onSeg($("monSeg"), v => { st.dayMonth = Number(v); saveSt(); renderHome(); });
 }
 
+// ---------- 居住地 ----------
+const HOUSE_MEAN = [null, ["自己、身体、给人的印象", "self, body, first impressions"], ["收入、钱财", "income and money"], ["学习、沟通、短途", "learning, talk, short trips"],
+  ["家、房子、家人", "home, property, family"], ["恋爱、子女、乐趣", "romance, children, fun"], ["日常工作、健康", "daily work and health"],
+  ["伴侣、合作", "partners and agreements"], ["共同财产、贷款、深层变化", "shared money, loans, deep change"], ["远方、深造、出国", "travel abroad, higher study"],
+  ["事业、名声", "career and standing"], ["朋友、团体、愿望", "friends, groups, hopes"], ["休息、内心、幕后", "rest, inner life, behind the scenes"]];
+const ANGLE_MEAN = { sun: ["自信、被看见", "confidence, visibility"], moon: ["家、情绪、归属感", "home, feelings, belonging"], mercury: ["学习、沟通、交易", "study, talk, trade"],
+  venus: ["人缘、享受、感情", "warmth, pleasure, love"], mars: ["冲劲足，也容易起冲突", "drive — and friction"], jupiter: ["机会、扩张、贵人", "opportunity, growth, luck"],
+  saturn: ["责任、压力、要靠苦干", "duty, pressure, hard work"], uranus: ["变动多、意外", "sudden change"], neptune: ["理想化、也容易迷惘", "ideals — and confusion"], pluto: ["深刻的转变", "deep transformation"] };
+const ANGLE_NAME = { asc: ["上升", "rising"], dsc: ["下降", "setting"], mc: ["天顶", "midheaven"], ic: ["天底", "IC"] };
+function resolveRes() {
+  const r = st.res || {};
+  if (!r.place) return null;
+  const x = B.resolve({ place: r.place, off: r.off, lng: r.lng, clat: r.lat, dist: "", plng: "", plat: "", plabel: "" });
+  if (x.error) return { error: T("请填居住地的时区（例如珀斯是 +8）", "Enter the time zone (e.g. +8 for Perth)") };
+  if (x.lat == null || x.lng == null) return { error: T("请填居住地的经纬度", "Enter the latitude and longitude") };
+  if (r.place === "custom") x.label = T("居住地", "your home");
+  return x;
+}
+function setupRes() {
+  const r = st.res || (st.res = { place: "" });
+  $("rPlace").innerHTML = `<option value="">${T("还没选：选你现在或以后长住的城市", "Not chosen — pick where you live or will live")}</option>` +
+    B.PLACES.map((g, gi) => `<optgroup label="${esc(T(g[0], g[1]))}">${g[2].map((p, i) =>
+      `<option value="${gi}:${i}"${r.place === `${gi}:${i}` ? " selected" : ""}>${esc(T(p[0], p[1]))}</option>`).join("")}</optgroup>`).join("") +
+    `<option value="custom"${r.place === "custom" ? " selected" : ""}>${T("其他地方（自己填时区和经纬度）", "Somewhere else (enter time zone and coordinates)")}</option>`;
+  $("rowRCustom").hidden = r.place !== "custom";
+  $("rOff").value = r.off ?? ""; $("rLng").value = r.lng ?? ""; $("rLat").value = r.lat ?? "";
+  const upd = () => { saveSt(); if (chart) renderRes(); };
+  $("rPlace").addEventListener("change", () => { st.res.place = $("rPlace").value; $("rowRCustom").hidden = st.res.place !== "custom"; upd(); });
+  for (const [id, k] of [["rOff", "off"], ["rLng", "lng"], ["rLat", "lat"]]) $(id).addEventListener("change", () => { st.res[k] = $(id).value; upd(); });
+}
+function renderRes() {
+  const ch = chart, rp = resolveRes();
+  const rel = rp && !rp.error ? F.residence(ch, rp) : null, w = rel && rel.west;
+  const relocAsc = w ? AS.signName(AS.signOf(w.rel.pts.asc)) : null, birthAsc = ch.natal.pts.asc != null ? AS.signName(AS.signOf(ch.natal.pts.asc)) : null;
+  // 哪些会变、哪些不变
+  const rows = [
+    [T("八字", "BaZi"), T("四柱（按出生地的真太阳时）、喜用神、大运；流年、流月的干支（按节气，全世界同一时刻交接）", "The four pillars (birthplace solar time), favourable elements, luck pillars; the year and month pillars (solar terms change at the same instant worldwide)"),
+      T("流日按当地日期换日；居住地在出生地的哪个方向、冷暖如何，对喜用有没有帮助；南半球“月令对调”一派会把当地流月对调（有争议）", "The day pillar follows your local date; the direction and climate of where you live versus your favourable elements; the southern 'month flip' school flips the local month pillar (disputed)")],
+    [T("紫微斗数", "Zi Wei"), T("命盘、大限、流年、流月（按农历）", "The chart, decades, yearly and monthly palaces (Chinese calendar)"),
+      T("流日按当地日期；适不适合离乡发展看本命的迁移宫（命里就有，不是搬家后才变）", "Daily palaces follow your local date; whether life away from home suits you is read from the natal Travel palace (already in the chart)")],
+    [T("七政四余", "Seven Governors"), T("命宫、命度、各星宿度按出生时刻和出生地；行运星的位置全世界一样", "Life palace and mansions from the birth moment and place; transiting positions are the same everywhere"),
+      T(`传统不做“搬迁盘”；有人借用西洋做法，按居住地重排命宫${rel && rel.qzReloc ? `（参考：会变成${T(CAL.BRANCHES[rel.qzReloc.branch] + "宫", CAL.BRANCHES_PY[rel.qzReloc.branch])}）` : ""}`,
+        `Traditionally no relocation; some borrow the Western idea and recast the Life palace for where you live${rel && rel.qzReloc ? ` (for reference: ${CAL.BRANCHES_PY[rel.qzReloc.branch]})` : ""}`)],
+    [T("西洋占星", "Western"), T("本命盘（太阳、月亮星座等）；行运行星的位置全世界一样", "The natal chart (Sun and Moon signs etc.); transiting planets are the same everywhere"),
+      T(`搬迁盘：同一个出生时刻换成居住地，上升、天顶和宫位会变${relocAsc && birthAsc ? `（上升${birthAsc} → ${relocAsc}）` : ""}；太阳回归盘按生日那天人在哪里`,
+        `Relocated chart: the same birth moment cast for where you live changes the rising sign, midheaven and houses${relocAsc && birthAsc ? ` (rising ${birthAsc} → ${relocAsc})` : ""}; the solar return depends on where you are on your birthday`)],
+    [T("风水", "Feng shui"), T("八宅命卦（出生年和性别）", "Ming Gua (birth year and gender)"),
+      T("房子的方位要不要南北对调、今年太岁三煞的方位对调（第 3 步和风水页已经并排算）", "Whether a home's directions and this year's sectors flip in the south (step 3 and the Feng shui page show both)")]];
+  const table = `<div class="tablewrap"><table class="t"><tr><th>${T("方法", "Method")}</th><th>${T("不会因为搬家改变", "Fixed at birth")}</th><th>${T("跟着居住地变（或有争议）", "Follows where you live (or disputed)")}</th></tr>
+    ${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</table></div>`;
+  if (!rp || rp.error) {
+    $("resBody").innerHTML = `${rp && rp.error ? `<p class="error">${esc(rp.error)}</p>` : `<p class="hint" style="margin-top:8px">${T("先在上面选居住地，下面会算出对这个人的具体影响。", "Choose where you live above to see the effect for this person.")}</p>`}
+      <h3>${T("哪些会变、哪些不变", "What changes and what doesn't")}</h3>${table}`;
+    return;
+  }
+  const bp = ch.place, ITEM = { dir: T("八字 · 方位", "BaZi · direction"), climate: T("八字 · 冷暖（调候）", "BaZi · climate"), ziwei: T("紫微 · 迁移宫", "Zi Wei · Travel palace"), west: T("西洋 · 搬迁盘", "Western · relocated chart") };
+  const hd = Math.abs(rel.tzDiffMin) / 60, hdTxt = Number.isInteger(hd) ? String(hd) : hd.toFixed(1);
+  const tz = rel.tzDiffMin ? T(`居住地的钟表比出生地${rel.tzDiffMin > 0 ? "快" : "慢"} ${hdTxt} 小时`, `clocks there are ${hdTxt} h ${rel.tzDiffMin > 0 ? "ahead of" : "behind"} your birthplace`) : T("两地现在没有时差", "no time difference now");
+  const head = rel.km != null
+    ? (rel.km < 50 ? T(`居住地就在出生地（${esc(rp.label)}）附近：方位、冷暖没有变化，下面主要看西洋搬迁盘的细微差别。`, `You live near your birthplace (${esc(rp.label)}): direction and climate don't change.`)
+      : T(`从${esc(bp.label)}到${esc(rp.label)}：在地图上往<b>${F.dirName(rel.dir)}</b>约 ${Math.round(rel.km).toLocaleString()} 公里${rel.crossEq ? `，跨过赤道到了<b>${rp.lat < 0 ? "南" : "北"}半球</b>` : ""}；${tz}。`,
+          `From ${esc(bp.label)} to ${esc(rp.label)}: about ${Math.round(rel.km).toLocaleString()} km <b>${F.dirName(rel.dir)}</b> on the map${rel.crossEq ? `, across the equator into the <b>${rp.lat < 0 ? "southern" : "northern"} hemisphere</b>` : ""}; ${tz}.`))
+    : T(`出生地没有经纬度，算不了方向和冷暖；在第 1 步选城市或填经纬度。`, `The birthplace has no coordinates, so direction and climate can't be worked out — choose a city in step 1.`);
+  const cards = rel.items.map(x => `<div class="sum-card"><div class="h">${ITEM[x.key]}</div><div style="margin:2px 0 4px">${chip(x.v)}</div>${esc(x.text)}</div>`).join("");
+  const names = sign => rel.items.filter(x => sign > 0 ? x.v >= 0.5 : x.v <= -0.5).map(x => ITEM[x.key]).join(SEP);
+  const verdict = {
+    good: T("几种方法都说这个居住地对你有帮助。", "Several methods say this place helps you."),
+    "lean-good": T(`${names(1)}说有帮助，其他看是平的。`, `${names(1)} says it helps; the others are neutral.`),
+    bad: T("几种方法都说这个居住地不太帮你，在这里更要顺势、稳着来。", "Several methods say this place doesn't help much — go steadily."),
+    "lean-bad": T(`${names(-1)}说不太帮你，其他看是平的。`, `${names(-1)} says it doesn't help much; the others are neutral.`),
+    mixed: T(`说法不一：${names(1)}说有帮助，${names(-1)}说不太帮你——两边都看看，不要只听好的。`, `Mixed: ${names(1)} says it helps, ${names(-1)} says it doesn't — keep both in mind.`),
+    flat: T("几种方法看都差不多：住在哪里对你影响不大，主要还是看本命和大运。", "Broadly neutral: where you live matters little here; the natal chart and luck pillars carry the weight.")
+  }[rel.verdict];
+  // 南半球流月对调
+  const monthsHtml = rel.months ? `<h3>${T("住在南半球：流月要不要对调（有争议的一派）", "Living in the south: should the month pillar flip? (a disputed school)")}</h3>
+    <p class="hint">${T("流年、流月的干支按节气交接，全世界一样，主看“不对调”（第 2 步也是这样算的）。南半球“月令对调”一派认为在南半球过日子，季节相反，当地的月气要换成对冲的地支（寅↔申、卯↔酉……）。下面把两种算法并排，两种都说好的月份最可信。",
+      "Year and month pillars change with the solar terms, the same worldwide; the standard reading (used in step 2) doesn't flip. The southern 'month flip' school says that living south of the equator the seasons reverse, so the local month branch swaps with its opposite (Yin↔Shen, Mao↔You…). Both are shown; months both readings like are the most reliable.")}</p>
+    <div class="tablewrap"><table class="t"><tr><th>${T("月份", "Month")}</th><th>${T(`${esc(rp.label)}的季节`, `Season in ${esc(rp.label)}`)}</th><th>${T("流月（主看）", "Month pillar (main)")}</th><th>${T("对调后（参考）", "Flipped (reference)")}</th></tr>
+    ${rel.months.map(x => `<tr><td class="num">${en ? GEP.fmt.monthName(x.dt.getMonth() + 1) + " " + x.dt.getFullYear() : `${x.dt.getFullYear()} 年 ${x.dt.getMonth() + 1} 月`}</td><td>${esc(x.season)}</td>
+      <td>${esc(en ? CAL.gzText(x.std) : x.std.name)} ${chip(x.vStd)}</td><td>${esc(en ? CAL.gzText(x.flip) : x.flip.name)} ${chip(x.vFlip)}${(x.vStd >= 0.5 && x.vFlip <= -0.5) || (x.vStd <= -0.5 && x.vFlip >= 0.5) ? ` <span class="pill conf">${T("相反", "opposite")}</span>` : ""}</td></tr>`).join("")}</table></div>` : "";
+  // 紫微迁移宫
+  const zwHtml = rel.zw ? `<h3>${T("紫微：迁移宫（在外地、离乡发展）", "Zi Wei: the Travel palace (life away from home)")}</h3>
+    <p style="font-size:14px;margin:4px 0">${chip(rel.zw.v)} ${esc(rel.items.find(x => x.key === "ziwei").text)}</p>
+    <p class="hint">${T(`紫微斗数不因搬家重排命盘：迁移宫是命里本来就有的“出外运”。${rel.zw.dx ? `现在走的大限在${esc(rel.zw.dx.palaceZh)}宫（${rel.zw.dx.daxian[0]}–${rel.zw.dx.daxian[1]} 岁）${rel.zw.dx.palaceId === "qianyi" ? "，正好是迁移宫，这十年外出、移居的事特别多" : rel.zw.dx.palaceId === "ming" ? "，是命宫，这十年看自己" : ""}。` : ""}流日按你所在地的日期换日。`,
+      `Zi Wei doesn't recast the chart when you move: the Travel palace is the 'luck abroad' you were born with.${rel.zw.dx ? ` Your current decade is in the ${esc(rel.zw.dx.palaceEn)} palace (ages ${rel.zw.dx.daxian[0]}–${rel.zw.dx.daxian[1]})${rel.zw.dx.palaceId === "qianyi" ? " — the Travel palace itself, a decade of moves and life abroad" : ""}.` : ""} Daily palaces follow your local date.`)}</p>` : "";
+  // 西洋：搬迁盘、太阳回归
+  let westHtml = "";
+  if (w) {
+    const nat = ch.natal, hB = n => nat.houses ? AS.houseOf(nat.pts[n], nat.houses.cusps) : "—", hR = n => AS.houseOf(w.rel.pts[n], w.rel.houses.cusps);
+    const prow = AS.BODY_ORDER.map(n => { const a = hB(n), b = hR(n), chg = a !== b;
+      return `<tr><td><span class="glyph">${AS.glyph(n)}</span> ${esc(AS.bodyName(n))}</td><td class="num">${a}</td><td class="num">${chg ? `<b>${b}</b>` : b}</td><td>${chg ? esc(T(`${HOUSE_MEAN[a] ? HOUSE_MEAN[a][0] : ""} → ${HOUSE_MEAN[b][0]}`, `${HOUSE_MEAN[a] ? HOUSE_MEAN[a][1] : ""} → ${HOUSE_MEAN[b][1]}`)) : `<span class="hint">${T("不变", "same")}</span>`}</td></tr>`; }).join("");
+    const angTxt = list => list.length ? list.map(x => `${AS.bodyName(x.body)}${T("在", " on the ")}${T(ANGLE_NAME[x.angle][0], ANGLE_NAME[x.angle][1])}${T("线", " line")}${par(T(ANGLE_MEAN[x.body][0], ANGLE_MEAN[x.body][1]))}`).join(SEP) : T("没有", "none");
+    const yr = w.year, yrows = F.TOPICS.map(k => `<tr><td>${esc(F.topicName(k))}</td><td>${chip(yr.birth.topics[k].v)}</td><td>${chip(yr.res.topics[k].v)}</td></tr>`).join("");
+    const sr = w.sr, srDate = new Date(sr.ms), srSunH = n => AS.houseOf(n.pts.sun, n.houses.cusps);
+    const srLocal = new Date(sr.ms + CAL.tzOffsetMin(rp.tz, sr.ms) * 60000).toISOString().slice(0, 16).replace("T", " ");
+    westHtml = `<h3>${T("西洋：搬迁盘（同一个出生时刻，换成居住地）", "Western: the relocated chart (same birth moment, cast for where you live)")}</h3>
+      <div class="sum-grid">
+        <div class="sum-card"><div class="h">${T("上升星座", "Rising sign")}</div><div class="big">${birthAsc} → ${relocAsc}</div>${esc(T(SIGN_TRAITS[AS.signOf(w.rel.pts.asc)][0], SIGN_TRAITS[AS.signOf(w.rel.pts.asc)][1]))}<div class="hint">${T("在这里给人的印象、做事方式", "how you come across here")}</div></div>
+        <div class="sum-card"><div class="h">${T("天顶（事业方向）", "Midheaven (career)")}</div><div class="big">${AS.signName(AS.signOf(nat.pts.mc))} → ${AS.signName(AS.signOf(w.rel.pts.mc))}</div>${esc(T(SIGN_TRAITS[AS.signOf(w.rel.pts.mc)][0], SIGN_TRAITS[AS.signOf(w.rel.pts.mc)][1]))}</div>
+        <div class="sum-card"><div class="h">${T("在这里特别突出的行星", "Planets on an angle here")}</div>${esc(angTxt(w.angR))}<div class="hint">${T("在出生地：", "At birthplace: ")}${esc(angTxt(w.angB))}</div></div></div>
+      <div class="lists2" style="margin-top:10px">
+        <div><div class="tablewrap"><table class="t"><tr><th>${T("行星", "Planet")}</th><th>${T("出生地宫位", "Birth house")}</th><th>${T("居住地宫位", "Here")}</th><th>${T("管的事变成", "Now about")}</th></tr>${prow}</table></div></div>
+        <div><div style="font-weight:650;font-size:14px;margin-bottom:4px">${T("今年西洋运势：按哪里的宫位", "This year's Western outlook, by which houses")}</div>
+          <div class="tablewrap"><table class="t"><tr><th>${T("话题", "Topic")}</th><th>${T("出生地", "Birthplace")}</th><th>${T("居住地", "Where you live")}</th></tr>${yrows}</table></div>
+          <p class="hint">${T("行运星的位置两边一样，差别只在落进哪一宫、和上升天顶的相位。用搬迁盘的人认为住久了要看居住地这一栏；第 2 步的西洋一栏按出生地。", "Transits are identical; only the houses and aspects to the angles differ. Relocation users read the right column once you've settled; step 2 uses the birthplace.")}</p></div></div>
+      <h3>${T("太阳回归盘（每年生日那一刻，看这一年）", "Solar return (the moment of your birthday, for the year ahead)")}</h3>
+      <p style="font-size:14px;margin:4px 0">${T(`最近一次是 ${srLocal}（${esc(rp.label)}时间）。在${esc(rp.label)}过这个生日：回归盘上升${AS.signName(AS.signOf(sr.here.pts.asc))}，太阳落第 ${srSunH(sr.here)} 宫（这一年重心在${HOUSE_MEAN[srSunH(sr.here)][0]}）${sr.home ? `；如果人在${esc(bp.label)}：上升${AS.signName(AS.signOf(sr.home.pts.asc))}，太阳第 ${srSunH(sr.home)} 宫（${HOUSE_MEAN[srSunH(sr.home)][0]}）` : ""}。`,
+        `Most recent: ${srLocal} (${esc(rp.label)} time). Spent in ${esc(rp.label)}: return rising ${AS.signName(AS.signOf(sr.here.pts.asc))}, Sun in house ${srSunH(sr.here)} (the year centres on ${HOUSE_MEAN[srSunH(sr.here)][1]})${sr.home ? `; if you were in ${esc(bp.label)}: rising ${AS.signName(AS.signOf(sr.home.pts.asc))}, Sun in house ${srSunH(sr.home)} (${HOUSE_MEAN[srSunH(sr.home)][1]})` : ""}.`)}</p>
+      <p class="hint">${T("太阳回归盘按生日那天你人在哪里排，所以这一项是真正“跟着人走”的；不少西洋占星师会建议在想要的地方过生日。", "The solar return is cast for wherever you are on your birthday, so this one truly follows you; some astrologers even suggest choosing where to spend it.")}</p>`;
+  } else if (!ch.noTime) westHtml = "";
+  else westHtml = `<p class="hint">${T("没有出生时间：排不了西洋搬迁盘和太阳回归盘。", "No birth time: no relocated chart or solar return.")}</p>`;
+  $("resBody").innerHTML = `<p style="font-size:14.5px;margin:10px 0 8px">${head}</p>
+    ${rel.items.length ? `<div class="sum-grid">${cards}</div><p class="agree ${rel.verdict === "mixed" ? "conflict" : ""}" style="margin:8px 0 0;font-size:14px"><b>${T("合起来：", "Together: ")}</b>${rel.verdict === "mixed" ? "⚠ " : ""}${esc(verdict)}</p>` : ""}
+    <h3>${T("哪些会变、哪些不变", "What changes and what doesn't")}</h3>${table}
+    ${monthsHtml}${zwHtml}${westHtml}
+    <p class="hint" style="margin-top:10px">${T(`时间：流日、农历日子按当地的日期换日，这一页按这台设备的时区算“今天”。${rp.lat < 0 ? "家里的方位（第 3 步）住在南半球时，“南北对调”一栏也值得看。" : ""}冷暖只按纬度粗分，没算海拔、海洋；这些都是传统说法，仅供参考。`,
+      `Time: daily pillars and lunar days change at local midnight; this page uses this device's time zone for 'today'. ${rp.lat < 0 ? "Living in the south, also look at the flipped column for home directions (step 3). " : ""}Climate is a rough latitude band (no altitude or ocean); all traditional views, for reference only.`)}</p>`;
+}
+
 // ---------- 八字 ----------
 function renderBazi() {
   const ch = chart, P = ch.b.pillars, dm = P.day.stem, a = ch.an;
@@ -873,6 +1007,7 @@ function renderWest() {
 //  开始
 // ============================================================
 setupForm();
+setupRes();
 onSeg($("perSeg"), v => { st.per = v; saveSt(); if (chart) renderFortune({ year: F.period(chart, noonToday(), "year"), month: F.period(chart, noonToday(), "month"), day: F.period(chart, noonToday(), "day") }); });
 $("perDate").addEventListener("change", () => { st.pick = $("perDate").value; saveSt(); if (chart) renderFortune({}); });
 function noonToday() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate(), 12); }
