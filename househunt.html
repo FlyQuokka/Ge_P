@@ -198,7 +198,29 @@
   .money { width: 150px; }
   .narrow { width: 90px; }
 
-  .later-list { margin: 8px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+  /* 区域房价：走势图（每条线一个统计区，颜色按「所选区域」的顺序固定；虚线 = 首府整体） */
+  :root { --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; } }
+  :root[data-theme="dark"] { --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; }
+  .pbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; }
+  .pchart { position: relative; margin-top: 6px; touch-action: pan-y; }
+  .pchart svg { display: block; width: 100%; overflow: visible; }
+  .pchart .ax { font-size: 11px; fill: var(--muted); }
+  .pchart .lab { font-size: 12px; fill: var(--ink-2); }
+  .pchart .gl { stroke: var(--grid); stroke-width: 1; }
+  .pchart .base { stroke: var(--axis); stroke-width: 1; }
+  .pchart .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .pchart .ref { stroke: var(--muted); stroke-dasharray: 5 4; }
+  .pchart .xh { stroke: var(--axis); stroke-width: 1; }
+  .pchart .tip { position: absolute; top: 0; pointer-events: none; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    box-shadow: var(--shadow-2); padding: 6px 10px; font-size: 12px; line-height: 1.55; white-space: nowrap; z-index: 2; color: var(--ink); }
+  .pchart .tip b { font-weight: 600; }
+  .pchart .tip .v { font-variant-numeric: tabular-nums; margin-left: 10px; float: right; }
+  .plegend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--ink-2); }
+  .plegend i, .pchart .tip i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+  .plegend i.ref, .pchart .tip i.ref { background: none !important; height: 0; border-top: 2px dashed var(--muted); }
+  .cmp small.sub { display: block; color: var(--muted); font-size: 12px; }
+  .chk svg.spark { display: block; margin-top: 5px; }
 
   @media (max-width: 520px) {
     .row { grid-template-columns: 1fr; gap: 6px; }
@@ -213,7 +235,7 @@
 </head>
 <body>
 <header class="site-header" id="siteHeader" data-page="househunt"></header>
-<script src="assets/tools.js?v=6"></script>
+<script src="assets/tools.js?v=7"></script>
 <script src="assets/site.js?v=3"></script>
 <main>
   <div class="title-row">
@@ -227,8 +249,8 @@
       <button type="button" data-v="TAS" data-en="TAS">塔州<span class="rc"> TAS</span></button>
     </div>
   </div>
-  <p class="sub"><span data-l="zh">① 设好条件，一键去 Domain / realestate.com.au 看房源 → ② 在地图上看洪水区、山火区 → ③ 把看中的地址加进候选清单，自动查 strata、洪水、山火、规划、犯罪率、学校等隐藏信息 → ④ 算贷款和买房成本。
-    每个州的条件和候选房源分开保存，切换不会互相影响。</span><span data-l="en">① Set your criteria and open the matching listings on Domain or realestate.com.au → ② check flood and bushfire areas on the map → ③ add the addresses you like to your shortlist to check strata, flood, bushfire, planning, crime, schools and other hidden information → ④ work out the loan and buying costs. Each state keeps its own criteria and shortlist.</span><span class="error" id="regionError"></span></p>
+  <p class="sub"><span data-l="zh">① 设好条件，一键去 Domain / realestate.com.au 看房源，并对比所选区域的犯罪率、学校和房价走势 → ② 在地图上看洪水区、山火区 → ③ 把看中的地址加进候选清单，自动查 strata、洪水、山火、规划、区域房价、犯罪率、学校等隐藏信息 → ④ 算贷款和买房成本。
+    每个州的条件和候选房源分开保存，切换不会互相影响。</span><span data-l="en">① Set your criteria, open the matching listings on Domain or realestate.com.au, and compare crime, schools and price trends in your suburbs → ② check flood and bushfire areas on the map → ③ add the addresses you like to your shortlist to check strata, flood, bushfire, planning, area prices, crime, schools and other hidden information → ④ work out the loan and buying costs. Each state keeps its own criteria and shortlist.</span><span class="error" id="regionError"></span></p>
 
   <!-- ① 找房条件 -->
   <section class="card">
@@ -369,6 +391,7 @@
     <div class="actions" id="searchLinks"></div>
     <p class="hint" id="searchHint" style="margin-top: 10px"></p>
     <div id="suburbCompare"></div>
+    <div id="suburbPrices"></div>
   </section>
 
   <!-- ② 地图 -->
@@ -477,19 +500,15 @@
     <ul class="notes" id="loanNotes"></ul>
   </section>
 
-  <!-- ⑤ 以后会加的（预留位置） -->
-  <section class="card">
-    <h2><span data-en="Coming later">以后会加的</span> <span class="later-tag" data-en="reserved">预留</span></h2>
-    <ul class="later-list">
-      <li data-l="zh"><b>区域房价</b>：每个区的成交中位价和走势。</li>
-      <li data-l="en"><b>Suburb prices</b>: median sale prices and trends for each suburb.</li>
-    </ul>
-  </section>
-
   <footer>
     <p data-l="zh"><b>房源</b>：本页只按你的条件生成 <a href="https://www.domain.com.au" target="_blank" rel="noopener">Domain</a> 和
       <a href="https://www.realestate.com.au" target="_blank" rel="noopener">realestate.com.au</a> 的搜索链接，不读取、不保存它们的房源数据。</p>
     <p data-l="en"><b>Listings</b>: this page only builds search links for <a href="https://www.domain.com.au" target="_blank" rel="noopener">Domain</a> and <a href="https://www.realestate.com.au" target="_blank" rel="noopener">realestate.com.au</a> from your criteria; it does not read or keep their listings.</p>
+    <p data-l="zh"><b>区域房价</b>：<a href="https://www.abs.gov.au/statistics/people/population/regional-population/data-by-region" target="_blank" rel="noopener">澳洲统计局 Data by Region</a>（ABS，CC BY 4.0）的成交中位价和成交宗数：
+      独立屋（established house transfers）和联排 / 单元房（attached dwelling transfers），按统计区（SA2，通常是一个区或两三个相邻的区）和首府 / 州其他地区，
+      每个财年（7 月到次年 6 月）一个数，来自各州土地登记的成交记录；成交太少的统计区 ABS 不公布。区和统计区的对应按 ABS 的 2021 年地理分区（ASGS）算，
+      候选房源按它的位置查 ABS 的公开地图服务。</p>
+    <p data-l="en"><b>Area prices</b>: median sale prices and numbers of sales from the <a href="https://www.abs.gov.au/statistics/people/population/regional-population/data-by-region" target="_blank" rel="noopener">ABS Data by Region</a> (CC BY 4.0): houses (established house transfers) and units / townhouses (attached dwelling transfers), by statistical area (SA2, usually one suburb or two or three neighbouring suburbs) and by capital city / rest of state, one figure per financial year (July to June), from each state's land title records; the ABS doesn't publish figures for areas with too few sales. Suburbs are matched to statistical areas using the ABS's 2021 geography (ASGS), and shortlisted homes by their location on the ABS's public map service.</p>
     <p data-region="WA" data-l="zh"><b>隐藏信息</b>：查地址时，网页直接查询西澳政府的公开地图服务
       <a href="https://data.wa.gov.au/slip" target="_blank" rel="noopener">SLIP</a>：
       地址和地块（Landgate LGATE-002）、规划图（LGATE-284，"SP" 开头 = strata plan）、
@@ -774,7 +793,7 @@ const TAS_STRATA = /^(Vertical Strata|Horizontal Strata|Body Corporate)$/;   // 
 const REGIONS = {
   WA: { code: "WA", label: T("西澳 WA", "WA"), title: T("珀斯找房助手", "Perth home finder"), slug: "wa", avgName: T("珀斯平均", "Perth average"), revenue: "RevenueWA", crimeBy: "district", zones: false,
         center: [-31.98, 115.87], dir: "data/househunt/",
-        files: { suburbs: "suburbs.json", schools: "schools_wa.json", crime: "crime_wa.json", police: "wa_police_districts.json", policeGeo: "wa_police_districts.geojson" },
+        files: { suburbs: "suburbs.json", schools: "schools_wa.json", crime: "crime_wa.json", police: "wa_police_districts.json", policeGeo: "wa_police_districts.geojson", prices: "prices.json" },
         suburbExample: T("例如 Como", "e.g. Como"), addrExample: T("地址，例如 12 Preston St, Como 或 5/12 Preston Street Como", "Address, e.g. 12 Preston St, Como or 5/12 Preston Street Como"), schoolExample: T("公立学校名，例如 Rossmoyne", "Government school name, e.g. Rossmoyne"),
         schoolHint: T("只留下「最近的公立学校就是它」的房子（按直线距离，西澳没有公开的学区地图）", "Only keep homes whose nearest government school is this one (straight-line distance; WA has no public intake area map)"),
         mapHint: T("洪水区：浅蓝 = 百年一遇或更常见的洪水范围，深蓝 = 行洪道（更少见的极端洪水没有画出）。地块边界、R-Code 和遗产要放大到街区才会显示，学校要放大一点才显示。圆圈数字是候选房源：绿 = 符合条件，红 = 不符合。", "Flood areas: light blue = 1-in-100-year or more frequent floods, dark blue = floodway (rarer extreme floods are not shown). Lot boundaries, R-Codes and heritage appear when you zoom in to street level; schools appear when you zoom in a little. Numbered circles are your shortlist: green = matches, red = doesn't match.") },
@@ -782,7 +801,7 @@ const REGIONS = {
         zoneWord: "local enrolment area", edu: T("新州教育部", "NSW Department of Education"), finder: { t: "School Finder", u: "https://schoolfinder.education.nsw.gov.au/" },
         crimeLink: { t: T("BOCSAR 犯罪统计（可以看每个区的地图和趋势）", "BOCSAR crime statistics (maps and trends for each suburb)"), u: "https://bocsar.nsw.gov.au/statistics-dashboards/crime-and-policing.html" },
         center: [-33.85, 151.05], dir: "data/househunt/nsw/",
-        files: { suburbs: "suburbs.json", schools: "schools.json", crime: "crime.json", catchIndex: "catchments/index.json" },
+        files: { suburbs: "suburbs.json", schools: "schools.json", crime: "crime.json", catchIndex: "catchments/index.json", prices: "prices.json" },
         suburbExample: T("例如 Epping", "e.g. Epping"), addrExample: T("地址，例如 10 Essex St, Epping 或 5/10 Essex Street Epping", "Address, e.g. 10 Essex St, Epping or 5/10 Essex Street Epping"), schoolExample: T("公立学校名，例如 Epping Boys", "Government school name, e.g. Epping Boys"),
         schoolHint: T("只留下在这所学校学区（local enrolment area）里的房子（按教育部公布的学区边界）", "Only keep homes in this school's local enrolment area (the department's published boundaries)"),
         mapHint: T("洪水区只包括把洪水规划图放进 LEP 的市政府，其他地方要看合同里的 10.7 规划证书。规划分区、地块边界和遗产要放大到街区才会显示，学校要放大一点才显示。圆圈数字是候选房源：绿 = 符合条件，红 = 不符合。", "Flood areas only cover councils that have put flood planning maps into their LEP; elsewhere, check the 10.7 planning certificate in the contract. Zoning, lot boundaries and heritage appear when you zoom in to street level; schools appear when you zoom in a little. Numbered circles are your shortlist: green = matches, red = doesn't match.") },
@@ -790,7 +809,7 @@ const REGIONS = {
         zoneWord: "school zone", edu: T("维州教育部", "Victorian Department of Education"), finder: { t: "Find my School", u: "https://www.findmyschool.vic.gov.au/" },
         crimeLink: { t: T("维州犯罪统计局 CSA（可以按区查趋势）", "Crime Statistics Agency Victoria (trends by suburb)"), u: "https://www.crimestatistics.vic.gov.au/" },
         center: [-37.84, 145.0], dir: "data/househunt/vic/",
-        files: { suburbs: "suburbs.json", schools: "schools.json", crime: "crime.json", catchIndex: "catchments/index.json" },
+        files: { suburbs: "suburbs.json", schools: "schools.json", crime: "crime.json", catchIndex: "catchments/index.json", prices: "prices.json" },
         suburbExample: T("例如 Box Hill", "e.g. Box Hill"), addrExample: T("地址，例如 10 Station St, Box Hill 或 5/10 Station Street Box Hill", "Address, e.g. 10 Station St, Box Hill or 5/10 Station Street Box Hill"), schoolExample: T("公立学校名，例如 Balwyn High", "Government school name, e.g. Balwyn High"),
         schoolHint: T("只留下在这所学校学区（school zone）里的房子（按教育部公布的学区边界）", "Only keep homes in this school's zone (the department's published boundaries)"),
         mapHint: T("洪水区是规划里的洪水覆盖区（LSIO、SBO、FO），只包括做过洪水研究的地方。规划分区、地块边界和遗产要放大到街区才会显示，学校要放大一点才显示。圆圈数字是候选房源：绿 = 符合条件，红 = 不符合。", "Flood areas are the planning scheme's flood overlays (LSIO, SBO, FO), which only cover places that have had a flood study. Zoning, lot boundaries and heritage appear when you zoom in to street level; schools appear when you zoom in a little. Numbered circles are your shortlist: green = matches, red = doesn't match.") },
@@ -799,7 +818,7 @@ const REGIONS = {
         selName: T("Queensland Academies（申请入学，没有学区）", "Queensland Academies (entry by application, no catchment)"),
         crimeLink: { t: T("昆州警察局犯罪地图和统计", "Queensland Police crime maps and statistics"), u: "https://www.police.qld.gov.au/maps-and-statistics" },
         center: [-27.47, 153.02], dir: "data/househunt/qld/",
-        files: { suburbs: "suburbs.json", schools: "schools.json", crime: "crime.json", catchIndex: "catchments/index.json" },
+        files: { suburbs: "suburbs.json", schools: "schools.json", crime: "crime.json", catchIndex: "catchments/index.json", prices: "prices.json" },
         suburbExample: T("例如 Taringa", "e.g. Taringa"), addrExample: T("地址，例如 15 Morrow St, Taringa 或 5/15 Morrow Street Taringa", "Address, e.g. 15 Morrow St, Taringa or 5/15 Morrow Street Taringa"), schoolExample: T("州立学校名，例如 Indooroopilly State High", "State school name, e.g. Indooroopilly State High"),
         schoolHint: T("只留下在这所学校学区（catchment）里的房子（按教育部公布的学区边界）", "Only keep homes in this school's catchment (the department's published boundaries)"),
         mapHint: T("洪水区：浅蓝 = 州政府的粗略洪泛区；布里斯班市内放大后显示市政府的洪水规划区（深蓝）。山火易发区颜色越深越危险。地块边界和遗产要放大到街区才会显示，学校要放大一点才显示。圆圈数字是候选房源：绿 = 符合条件，红 = 不符合。", "Flood areas: light blue = the state's rough floodplain map; inside Brisbane, zoom in to see the council's flood planning areas (dark blue). Darker bushfire colours mean higher risk. Lot boundaries and heritage appear when you zoom in to street level; schools appear when you zoom in a little. Numbered circles are your shortlist: green = matches, red = doesn't match.") },
@@ -809,7 +828,7 @@ const REGIONS = {
         finder: { t: T("教育部 school zone 查询", "Department for Education school zone search"), u: "https://www.education.sa.gov.au/parents-and-families/enrol-school-or-preschool/find-school-zone-or-catchment-area" },
         crimeLink: { t: T("南澳警察局犯罪统计", "SA Police crime statistics"), u: "https://www.police.sa.gov.au/about-us/crime-statistics-map" },
         center: [-34.93, 138.60], dir: "data/househunt/sa/",
-        files: { suburbs: "suburbs.json", schools: "schools.json", crime: "crime.json", catchIndex: "catchments/index.json", overlayIndex: "overlays/index.json" },
+        files: { suburbs: "suburbs.json", schools: "schools.json", crime: "crime.json", catchIndex: "catchments/index.json", overlayIndex: "overlays/index.json", prices: "prices.json" },
         suburbExample: T("例如 Norwood", "e.g. Norwood"), addrExample: T("地址，例如 12 Fisher St, Norwood 或 4/5A Fisher Street Norwood", "Address, e.g. 12 Fisher St, Norwood or 4/5A Fisher Street Norwood"), schoolExample: T("公立学校名，例如 Glenunga International", "Government school name, e.g. Glenunga International"),
         schoolHint: T("只留下在这所学校学区里的房子（南澳只有一部分热门学校有学区；没有学区的学校按最近的算）", "Only keep homes in this school's zone (only some popular SA schools have zones; for schools without one, the nearest school counts)"),
         mapHint: T("南澳政府没有公开的航拍图和地块数据：「地块图」是南澳政府的街道图，放大后能看到每块地的边界和门牌号。洪水区：深蓝 = 有详细洪水研究的地方，浅蓝 = 一般洪水风险。山火区颜色越深越危险，遗产要放大到街区才会显示。圆圈数字是候选房源：绿 = 符合条件，红 = 不符合。", "The SA Government doesn't publish aerial photos or lot data: the \"Lot map\" is the SA Government's street map, which shows each lot's boundary and street number when you zoom in. Flood areas: dark blue = places with a detailed flood study, light blue = general flood risk. Darker bushfire colours mean higher risk; heritage appears when you zoom in to street level. Numbered circles are your shortlist: green = matches, red = doesn't match.") },
@@ -818,7 +837,7 @@ const REGIONS = {
         finder: { t: "Find your local school", u: "https://www.decyp.tas.gov.au/learning/find-your-local-school/" },
         crimeLink: { t: T("塔州警察局犯罪统计（只有全州的）", "Tasmania Police crime statistics (statewide only)"), u: "https://www.police.tas.gov.au/about-us/corporate-documents/crime-statistics-supplement/" },
         center: [-42.88, 147.32], dir: "data/househunt/tas/",
-        files: { suburbs: "suburbs.json" },
+        files: { suburbs: "suburbs.json", prices: "prices.json" },
         suburbExample: T("例如 Sandy Bay", "e.g. Sandy Bay"), addrExample: T("地址，例如 1 Queen St, Sandy Bay 或 13/5 Beach Road Sandy Bay", "Address, e.g. 1 Queen St, Sandy Bay or 13/5 Beach Road Sandy Bay"), schoolExample: T("公立学校名，例如 Taroona High", "Government school name, e.g. Taroona High"),
         schoolHint: T("只留下「最近的公立学校就是它」的房子（按直线距离；塔州的学区图没有公开）", "Only keep homes whose nearest government school is this one (straight-line distance; Tasmania's intake area map isn't published)"),
         mapHint: T("洪水区：深蓝 = 市政府规划的洪水易发区，浅蓝 = SES 全州洪水图里百年一遇洪水淹到的范围（按模型计算）。规划分区、遗产、滑坡和地块边界要放大到街区才会显示，学校要放大一点才显示。圆圈数字是候选房源：绿 = 符合条件，红 = 不符合。",
@@ -1104,6 +1123,7 @@ const R = () => REGIONS[state.region];   // 当前州的设置
 let SUBURBS = [], SUBURB_NAMES = new Set(), RATES = null;
 // 当前州的学校名单、犯罪统计、（西澳）警区归属和边界、（新州）学区索引。加载不到时是 null，相关功能显示"没有数据"
 let SCHOOLS = null, CRIME = null, POLICE = null, POLICE_GEO = null, CATCH_INDEX = null, OVL_INDEX = null;   // OVL_INDEX：南澳的覆盖区切块索引
+let PRICES = null;   // 区域房价（各州的 prices.json：ABS 按统计区 SA2 的成交中位价，见 scripts/update_suburb_prices.rb）
 const DATA = {};   // 每个州加载过的数据（切换回来不用重新下载）
 
 // ============================================================
@@ -2081,6 +2101,8 @@ const CHECKS = [
     }
   },
   // ---------- 犯罪率和学校：不用去政府服务器查，直接用 data/househunt/ 里的数据现算（live），所以总是最新的 ----------
+  // 区域房价：用 prices.json 现算（ABS 每年更新，数字总是最新的）
+  { id: "price", name: T("区域房价", "Area prices"), main: true, live: c => priceCheck(c) },
   { id: "crime", name: T("犯罪率", "Crime"), main: true, live: c => crimeCheck(c) },
   { id: "school", name: T("学校", "Schools"), main: true, live: c => schoolCheck(c) },
   // ---------- 风水（assets/fengshui.js；结果在 c.fengshui，后台查，见上面 refreshFengshui） ----------
@@ -2861,7 +2883,186 @@ function renderCriteria() {
 }
 
 // 所选区域的对比表：警区犯罪率、区内的公立学校
-function renderCompare() {
+// ============================================================
+//  区域房价：澳洲统计局（ABS）Data by Region 按统计区（SA2）公布的一年成交中位价
+//  数据：各州的 prices.json（scripts/update_suburb_prices.rb 每天检查，ABS 每年更新一次）
+//    years：财年结束的年份（2025 = 2024 年 7 月到 2025 年 6 月）
+//    sa2：每个统计区的独立屋（h）、联排 / 单元房（u）中位价和宗数（hc、uc），每年一个数，没公布是 null
+//    city：首府 / 州其他地区（例如大珀斯）的中位价；sub：每个区（"名字|邮编"）在哪些统计区、各占多少
+//  候选房源用它的位置查 ABS 地图服务得到所在统计区（c.sa2，存起来）；查不到时按区名对照
+// ============================================================
+const ABS_SA2 = "https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/SA2/MapServer/0";   // ABS 公开地图服务：统计区边界
+const PKIND = { h: T("独立屋", "Houses"), u: T("联排 / 单元房", "Units / townhouses") };
+const PKIND_MEDIAN = { h: T("独立屋中位价", "Median house price"), u: T("联排 / 单元房中位价", "Median unit / townhouse price") };
+const fyText = y => `${y - 1}-${String(y).slice(2)}`;   // 财年：2025 → "2024-25"
+const pctText = x => x == null ? "—" : (x >= 0 ? "+" : "−") + Math.abs(Math.round(x * 100)) + "%";
+const cityName = c => GEP.en ? c.n : c.zh;
+
+// 一个区（名字 + 邮编）在哪些统计区：[[SA2 代码, 百分比], …]，占多数的在前
+function suburbAreas(name, pc) {
+  if (!PRICES || !PRICES.sub || !name) return null;
+  const n = String(name).toUpperCase().replace(/\s+/g, " ").trim();
+  if (pc && PRICES.sub[n + "|" + pc]) return PRICES.sub[n + "|" + pc];
+  const k = Object.keys(PRICES.sub).find(x => x.slice(0, x.lastIndexOf("|")) === n);   // 邮编对不上时只按名字
+  return k ? PRICES.sub[k] : null;
+}
+// 一个统计区（或首府整体）某种房子（h / u）最新一年的中位价、宗数，以及和 5 年前比
+function areaStat(a, kind) {
+  const v = a && a[kind]; if (!v) return null;
+  const n = a[kind + "c"] || [], ys = PRICES.years;
+  let i = v.length - 1; while (i >= 0 && v[i] == null) i--;
+  if (i < 0) return null;
+  let k = Math.max(0, i - 5); while (k < i && v[k] == null) k++;
+  return { price: v[i], year: ys[i], count: n[i], from: k < i ? v[k] : null, fromYear: ys[k], change: k < i ? v[i] / v[k] - 1 : null, old: i < v.length - 1 };
+}
+// 卡片里的小走势图（只是看形状；数字在文字里）
+function sparkSvg(v, w = 132, h = 28) {
+  const pts = v.map((y, i) => [i, y]).filter(p => p[1] != null);
+  if (pts.length < 2) return "";
+  const lo = Math.min(...pts.map(p => p[1])), hi = Math.max(...pts.map(p => p[1])), span = hi - lo || 1;
+  const X = i => 4 + i * (w - 8) / (v.length - 1), Y = y => h - 4 - (y - lo) / span * (h - 8);
+  let d = "", on = false;
+  v.forEach((y, i) => { if (y == null) { on = false; return; } d += (on ? "L" : "M") + X(i).toFixed(1) + " " + Y(y).toFixed(1); on = true; });
+  const [li, lv] = pts[pts.length - 1];
+  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` +
+    `<circle cx="${X(li).toFixed(1)}" cy="${Y(lv).toFixed(1)}" r="3" fill="var(--s1)"/></svg>`;
+}
+
+// 候选房源（或地图上点的位置）的「区域房价」
+function priceCheck(c) {
+  if (!PRICES) return { level: "err", text: T("区域房价资料没有加载到", "Couldn't load area prices") };
+  const w = suburbAreas(c.suburb, c.postcode);
+  const code = c.sa2 && PRICES.sa2[c.sa2] ? c.sa2 : w && w[0][0];
+  const a = code && PRICES.sa2[code];
+  if (!a) return { level: "info", text: T("ABS 没有这个区的房价统计", "No ABS price figures for this area") };
+  const kinds = ["unit", "townhouse", "villa"].includes(c.type) ? ["u", "h"] : ["h", "u"];
+  let k = kinds[0], st = areaStat(a, k);
+  if (!st) { k = kinds[1]; st = areaStat(a, k); }
+  if (!st) return { level: "info", text: T(`「${a.n}」成交太少，ABS 没有公布中位价`, `Too few sales in ${a.n} for the ABS to publish a median`) };
+  const o = k === "h" ? "u" : "h", os = areaStat(a, o), city = PRICES.city && PRICES.city[a.g], cs = city && areaStat(city, k);
+  const cmp = (x, y) => x > y ? T(`高 ${Math.round((x / y - 1) * 100)}%`, `${Math.round((x / y - 1) * 100)}% higher`) : x < y ? T(`低 ${Math.round((1 - x / y) * 100)}%`, `${Math.round((1 - x / y) * 100)}% lower`) : T("一样", "the same");
+  const lines = [T(`ABS 统计区「${a.n}」${fyText(st.year)} 年度（7 月到次年 6 月）${PKIND[k]}成交${st.count != null ? ` ${st.count} 宗` : ""}的中位价。`,
+                   `ABS statistical area "${a.n}", ${PKIND[k].toLowerCase()} sold in ${fyText(st.year)} (July to June)${st.count != null ? `: ${st.count} sales` : ""}.`)];
+  if (st.change != null) lines.push(T(`比 ${fyText(st.fromYear)} 年度（${money(st.from)}）${st.change >= 0 ? "涨" : "跌"}了 ${Math.abs(Math.round(st.change * 100))}%。`,
+                                      `${st.change >= 0 ? "Up" : "Down"} ${Math.abs(Math.round(st.change * 100))}% on ${fyText(st.fromYear)} (${money(st.from)}).`));
+  if (os) lines.push(T(`${PKIND_MEDIAN[o]} ${money(os.price)}${os.count != null ? `（${os.count} 宗）` : ""}。`, `${PKIND_MEDIAN[o]}: ${money(os.price)}${os.count != null ? ` (${os.count} sales)` : ""}.`));
+  if (cs && cs.year === st.year) lines.push(T(`${cityName(city)}整体 ${money(cs.price)}，这个统计区${cmp(st.price, cs.price)}。`, `${cityName(city)} overall: ${money(cs.price)}; this area is ${cmp(st.price, cs.price)}.`));
+  if (c.price != null) lines.push(T(`你填的价格 ${money(c.price)}，比这个中位价${cmp(c.price, st.price)}。`, `Your price of ${money(c.price)} is ${cmp(c.price, st.price)} than this median.`.replace("the same than this median", "the same as this median")));
+  if (!c.sa2 && w && w.length > 1 && w[0][1] < 90) lines.push(T(`${c.suburb} 跨几个统计区，这里用占多数的那个（约 ${w[0][1]}%）。`, `${c.suburb} spans several statistical areas; this is the main one (about ${w[0][1]}%).`));
+  lines.push(T("中位价受那一年卖掉的是什么房子影响（大小、新旧、地块），只能看大概水平和走势。", "A median depends on which homes happened to sell that year (size, age, land), so use it for the general level and trend only."));
+  return { level: "info", text: `${PKIND_MEDIAN[k]} ${money(st.price)}${T(`（${wan(st.price)}，${fyText(st.year)} 年度）`, ` (${fyText(st.year)})`)}`, detail: lines.join("\n"), spark: sparkSvg(a[k]) };
+}
+
+// 用候选房源的位置查它在哪个统计区（一个区跨几个统计区时更准）；查到存在 c.sa2，查不到就按区名对照
+const sa2Asked = new Set();
+async function ensureSa2(c) {
+  if (c.sa2 || !c.pt || sa2Asked.has(c.id)) return;
+  sa2Asked.add(c.id);
+  try {
+    const [r] = await arcQuery(ABS_SA2, atPoint(c.pt, { outFields: "sa2_code_2021" }));
+    const code = r && String(r.sa2_code_2021 || r.SA2_CODE_2021 || "");
+    const live = state.candidates.find(x => x.id === c.id);
+    if (!code || !live) return;
+    live.sa2 = code;
+    saveState(); renderCandidates();
+  } catch (e) { /* ABS 地图服务暂时连不上：按区名对照，下次打开页面再查 */ }
+}
+
+// 「所选区域对比」下面的区域房价：表格 + 走势图
+let priceResizeTimer = null;
+addEventListener("resize", () => { clearTimeout(priceResizeTimer); priceResizeTimer = setTimeout(() => { if ($("suburbPrices").innerHTML) renderPrices(); }, 200); });
+function renderPrices() {
+  const box = $("suburbPrices"), subs = state.criteria.suburbs;
+  if (!subs.length || !PRICES) { box.innerHTML = ""; return; }
+  const ys = PRICES.years, last = ys[ys.length - 1], from = ys[Math.max(0, ys.length - 6)];
+  const rows = subs.map(s => { const w = suburbAreas(s.n, s.p); return { s, w, code: w && w[0][0], a: w && PRICES.sa2[w[0][0]] }; });
+  const cells = (a, k) => {
+    const st = a && areaStat(a, k);
+    if (!st) return `<td class="num">—</td><td class="num">—</td>`;
+    const notes = (st.old ? `<small class="sub">${fyText(st.year)}</small>` : "") + (st.count != null ? `<small class="sub">${T(st.count + " 宗", st.count + " sales")}</small>` : "");
+    return `<td class="num">${money(st.price)}${notes}</td><td class="num">${pctText(st.change)}${st.change != null && st.fromYear !== from ? `<small class="sub">${T("比 ", "vs ")}${fyText(st.fromYear)}</small>` : ""}</td>`;
+  };
+  const share = p => `<small class="sub">${T(`这个区约 ${p}% 在这里`, `about ${p}% of the suburb`)}</small>`;
+  // 一个区跨几个统计区时：主行是住宅最多的那个，另外占 25% 以上的各加一行（例如 Parramatta 的 CBD 部分没有独立屋成交，另一部分有）
+  const body = rows.map(({ s, w, a }) => `<tr><td><b>${esc(s.n)}</b></td><td>${a ? esc(a.n) + (w.length > 1 && w[0][1] < 90 ? share(w[0][1]) : "") : T("对不上统计区", "No matching area")}</td>${cells(a, "h")}${cells(a, "u")}</tr>` +
+    (w || []).slice(1).filter(([c, p]) => p >= 25 && PRICES.sa2[c]).map(([c, p]) => `<tr><td></td><td>+ ${esc(PRICES.sa2[c].n)}${share(p)}</td>${cells(PRICES.sa2[c], "h")}${cells(PRICES.sa2[c], "u")}</tr>`).join("")).join("");
+  // 首府 / 州其他地区的整体数字（所选区域属于哪几个就列哪几个）
+  const gs = [...new Set(rows.filter(r => r.a).map(r => r.a.g))].filter(g => PRICES.city && PRICES.city[g]);
+  const cityRows = gs.map(g => `<tr class="avg"><td>${esc(cityName(PRICES.city[g]))}</td><td>${T("整体", "overall")}</td>${cells(PRICES.city[g], "h")}${cells(PRICES.city[g], "u")}</tr>`).join("");
+  const head = GEP.en
+    ? `<tr><th>Suburb</th><th>ABS statistical area</th><th>Median house<br>${fyText(last)}</th><th>5-year change<br>vs ${fyText(from)}</th><th>Median unit /<br>townhouse ${fyText(last)}</th><th>5-year change<br>vs ${fyText(from)}</th></tr>`
+    : `<tr><th>区域</th><th>ABS 统计区</th><th>独立屋中位价<br>${fyText(last)} 年度</th><th>5 年涨跌<br>比 ${fyText(from)}</th><th>联排 / 单元房<br>中位价</th><th>5 年涨跌<br>比 ${fyText(from)}</th></tr>`;
+  // 走势图：每个统计区一条线（几个区在同一个统计区时合成一条），颜色按所选区域的顺序固定，最多 6 条
+  const seen = new Map();
+  rows.forEach(r => { if (r.a) { if (!seen.has(r.code)) seen.set(r.code, { a: r.a, subs: [] }); seen.get(r.code).subs.push(r.s.n); } });
+  const all = [...seen.values()], shown = all.slice(0, 6);
+  shown.forEach((x, i) => x.color = `var(--s${i + 1})`);
+  const kind = state.ui.priceKind === "u" ? "u" : "h";
+  const series = shown.map(x => ({ name: x.a.n, color: x.color, v: x.a[kind] })).filter(x => x.v.some(v => v != null));
+  const g0 = gs[0], ref = g0 ? { name: T(`${cityName(PRICES.city[g0])}整体`, `${cityName(PRICES.city[g0])} overall`), v: PRICES.city[g0][kind] } : null;
+  box.innerHTML = `<hr class="divider"><h3>${T("所选区域房价", "Prices in your suburbs")}</h3>
+    <div class="tablewrap"><table class="cmp"><thead>${head}</thead><tbody>${body}${cityRows}</tbody></table></div>
+    <div class="pbar"><div class="seg" id="priceKind"><button type="button" data-v="h">${PKIND.h}</button><button type="button" data-v="u">${PKIND.u}</button></div>
+      <div class="plegend">${series.map(x => `<span><i style="background:${x.color}"></i>${esc(x.name)}</span>`).join("")}${ref && ref.v.some(v => v != null) ? `<span><i class="ref"></i>${esc(ref.name)}</span>` : ""}</div></div>
+    <div class="pchart" id="priceChart"></div>
+    <p class="hint" style="margin-top: 8px">${T(
+      `房价是<b>澳洲统计局（ABS）</b>按统计区（SA2，通常是一个区或两三个相邻的区）公布的一年成交中位价，每个财年（7 月到次年 6 月）一个数，最新是 ${fyText(last)} 年度，ABS 每年更新一次。
+       中位价受那一年卖掉的是什么房子影响（大小、新旧、地块），只能看大概水平和走势；具体的房子要看附近同类房子的成交价（上面选「已成交（看成交价）」再打开链接）。成交太少的统计区 ABS 不公布（显示 —）。${all.length > 6 ? `图里只画前 6 个统计区。` : ""}`,
+      `Prices are <b>ABS</b> median sale prices by statistical area (SA2, usually one suburb or two or three neighbouring suburbs), one figure per financial year (July to June); the latest is ${fyText(last)}, and the ABS updates them once a year.
+       A median depends on which homes happened to sell (size, age, land), so use it for the general level and trend; for a particular home, look at recent sales of similar homes nearby (choose "Sold (see prices)" above and open the links). The ABS doesn't publish figures for areas with too few sales (shown as —).${all.length > 6 ? " The chart shows the first 6 areas." : ""}`)}</p>`;
+  setSeg($("priceKind"), kind);
+  onSeg($("priceKind"), v => { state.ui.priceKind = v; saveState(); renderPrices(); });
+  drawPriceChart($("priceChart"), series, ref && ref.v.some(v => v != null) ? ref : null, ys, kind);
+}
+
+// 折线图（SVG）：Y 轴是价格，X 轴是财年；鼠标移上去（手机点一下）显示那一年每条线的数字
+function drawPriceChart(el, series, ref, ys, kind) {
+  if (!series.length) { el.innerHTML = `<p class="hint">${T(`所选区域都没有公布${PKIND[kind]}的中位价。`, `None of your suburbs has a published ${PKIND[kind].toLowerCase()} median.`)}</p>`; return; }
+  const W = Math.max(280, Math.round(el.clientWidth || 600)), H = W < 480 ? 210 : 250;
+  const lines = ref ? [...series, { ...ref, color: "var(--muted)", ref: true }] : series;
+  const vals = lines.flatMap(s => s.v).filter(v => v != null);
+  const steps = [50e3, 100e3, 200e3, 250e3, 500e3, 1e6, 2e6, 5e6];
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const step = steps.find(st => (Math.ceil(hi / st) - Math.floor(lo / st)) <= 5) || 1e7;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step; if (hi === lo) hi = lo + step;
+  const tickText = v => v === 0 ? "0" : GEP.en ? kShort(v) : Math.round(v / 1e4) + "万";
+  const labels = W >= 560 && series.length <= 4;   // 线不多、地方够时在线的末端写名字
+  const m = { l: 50, r: labels ? 150 : 22, t: 12, b: 26 };
+  const n = ys.length, X = i => m.l + (n === 1 ? 0 : i * (W - m.l - m.r) / (n - 1)), Y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+  const path = v => { let d = "", on = false; v.forEach((y, i) => { if (y == null) { on = false; return; } d += (on ? "L" : "M") + X(i).toFixed(1) + " " + Y(y).toFixed(1); on = true; }); return d; };
+  let svg = "";
+  for (let v = lo; v <= hi + 1; v += step) svg += `<line class="${v === lo ? "base" : "gl"}" x1="${m.l}" x2="${W - m.r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="ax" x="${m.l - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${tickText(v)}</text>`;
+  ys.forEach((y, i) => { svg += `<text class="ax" x="${X(i).toFixed(1)}" y="${H - 6}" text-anchor="middle">${W < 480 ? `${String(y - 1).slice(2)}-${String(y).slice(2)}` : fyText(y)}</text>`; });
+  lines.forEach(s => { svg += `<path class="ln${s.ref ? " ref" : ""}" d="${path(s.v)}" style="stroke:${s.color}"/>`; });
+  if (labels) {
+    // 末端的名字：按高低排好，太挤时往上下推开
+    const ends = series.map(s => { let i = s.v.length - 1; while (i >= 0 && s.v[i] == null) i--; return { s, i, y: Y(s.v[i]) }; }).filter(e => e.i >= 0).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+    ends.forEach(e => { const t = e.s.name.length > 22 ? e.s.name.slice(0, 21) + "…" : e.s.name; svg += `<text class="lab" x="${(X(e.i) + 8).toFixed(1)}" y="${(e.y + 4).toFixed(1)}">${esc(t)}</text>`; });
+  }
+  svg += `<line class="xh" id="pxh" y1="${m.t}" y2="${H - m.b}" x1="-10" x2="-10" visibility="hidden"/>` +
+    lines.map((s, i) => `<circle id="pdot${i}" r="4" fill="${s.color}" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>`).join("") +
+    `<rect x="${m.l - 10}" y="0" width="${W - m.l - m.r + 20}" height="${H}" fill="transparent"/>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(T(`${PKIND[kind]}中位价走势`, `${PKIND[kind]} median price trend`))}">${svg}</svg><div class="tip" hidden></div>`;
+  const sv = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = sv.querySelector("#pxh");
+  const show = e => {
+    const r = sv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, n === 1 ? 0 : Math.round((x - m.l) / ((W - m.l - m.r) / (n - 1)))));
+    xh.setAttribute("x1", X(i)); xh.setAttribute("x2", X(i)); xh.setAttribute("visibility", "visible");
+    lines.forEach((s, k) => { const d = sv.querySelector("#pdot" + k), v = s.v[i]; if (v == null) d.setAttribute("visibility", "hidden"); else { d.setAttribute("cx", X(i)); d.setAttribute("cy", Y(v)); d.setAttribute("visibility", "visible"); } });
+    const rowsHtml = lines.filter(s => s.v[i] != null).sort((a, b) => b.v[i] - a.v[i])
+      .map(s => `<div><i${s.ref ? ` class="ref"` : ` style="background:${s.color}"`}></i>${esc(s.name)}<span class="v">${money(s.v[i])}</span></div>`).join("");
+    tip.innerHTML = `<b>${fyText(ys[i])}${T(" 年度", "")}</b>${rowsHtml || `<div>${T("没有公布", "Not published")}</div>`}`;
+    tip.hidden = false;
+    const px = X(i) * r.width / W, tw = tip.offsetWidth;
+    tip.style.left = (px + 14 + tw > r.width ? Math.max(0, px - 14 - tw) : px + 14) + "px";
+  };
+  sv.addEventListener("pointermove", show);
+  sv.addEventListener("pointerdown", show);
+  sv.addEventListener("pointerleave", () => { tip.hidden = true; xh.setAttribute("visibility", "hidden"); lines.forEach((s, k) => sv.querySelector("#pdot" + k).setAttribute("visibility", "hidden")); });
+}
+function renderCompare() { renderCompareTable(); renderPrices(); }
+function renderCompareTable() {
   const box = $("suburbCompare"), subs = state.criteria.suburbs, nsw = R().crimeBy === "suburb";   // nsw：按区的犯罪统计（新州、维州）
   if (!subs.length || (!CRIME && !SCHOOLS)) { box.innerHTML = ""; return; }
   const avg = CRIME && (nsw ? CRIME.state.rate : CRIME.metro.rate);
@@ -3318,7 +3519,7 @@ function showCandidateOnMap(id, pan) {
   candPopup = L.popup({ maxWidth: 300 }).setLatLng([c.pt[1], c.pt[0]]).setContent(
     `<div class="pop-addr">#${c.no} ${esc(c.address)}</div>` +
     `<div>${esc(factsLine(c))}</div>` +
-    `<div class="pop-checks">${["strata", "flood", "fire", "crime", "school", "fengshui"].filter(id => checkDef(id)).map(id => miniCheck(id, resultOf(checkDef(id), c))).join("")}</div>` +
+    `<div class="pop-checks">${["strata", "flood", "fire", "price", "crime", "school", "fengshui"].filter(id => checkDef(id)).map(id => miniCheck(id, resultOf(checkDef(id), c))).join("")}</div>` +
     `<div>${c.checks ? (ev.ok ? "✓ " + (c.price == null ? T("符合已知条件（价格还没填）", "Matches what we know (no price yet)") : T("符合条件", "Matches")) : T("✗ 不符合：", "✗ Doesn't match: ") + esc(ev.why.join(T("、", ", ")))) : T("查询中…", "Checking…")}</div>` +
     `<a href="#cand-${c.id}" data-jump="${c.id}">${T("看详细 ↓", "Details ↓")}</a>`).openOn(map);
   popupCandId = id;   // 要在 openOn 之后设：打开新弹出框时会先关掉旧的（关掉时会清空这个记录）
@@ -3342,7 +3543,7 @@ async function onMapClick(e) {
     // 犯罪率和学校是现算的，马上就有；strata、洪水、山火要去政府服务器查
     await ensureCatchments(site.pt);
     const here = { pt: site.pt, suburb: row && row.locality, region: state.region, postcode: row && (row.postcode || postcodeFor(row.locality, site.pt)) };
-    const live = ["crime", "school"].map(id => miniCheck(id, checkDef(id).live(here))).join("");
+    const live = ["price", "crime", "school"].map(id => miniCheck(id, checkDef(id).live(here))).join("");
     pop.setContent(head + `<div class="pop-checks">${["strata", "flood", "fire"].map(id => miniCheck(id)).join("")}${live}</div>`);
     const res = await runChecks(site, row ? ["strata", "flood", "fire"] : ["flood", "fire"]);
     const box = document.createElement("div");
@@ -3650,6 +3851,7 @@ async function addCandidate(row, unit) {
 async function recheck(id) {
   const c = state.candidates.find(x => x.id === id); if (!c) return;
   c.checks = null; c.fengshui = null; renderCandidates(); drawCandidates();
+  ensureSa2(c);
   // 查完一项就先显示一项（某个政府图层卡住时，只有那一行等着，其他的照常出来；"符合 / 不符合"等全部查完才判断）
   partialChecks.set(id, {});
   let paint = null;
@@ -3696,7 +3898,7 @@ function checkRow(def, r) {
   r = r || { level: "pending", text: T("查询中…", "Checking…") };
   const links = (r.links || []).map(l => `<a class="lnk" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join("");
   return `<div class="chk ${r.level}"><span class="ic" aria-label="${LEVEL[r.level][1]}">${LEVEL[r.level][0]}</span>` +
-    `<div><b>${def.name}</b><span class="txt">${esc(r.text)}</span>${r.detail ? `<small>${esc(r.detail)}</small>` : ""}${links}</div></div>`;
+    `<div><b>${def.name}</b><span class="txt">${esc(r.text)}</span>${r.spark || ""}${r.detail ? `<small>${esc(r.detail)}</small>` : ""}${links}</div></div>`;
 }
 // 其他项：一行一项；需要注意或有风险时才显示说明
 function checkLine(def, r) {
@@ -4070,11 +4272,11 @@ async function loadRegionData(code) {
   if (DATA[code]) return DATA[code];
   const reg = REGIONS[code];
   const opt = f => f ? fetch(reg.dir + f, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null) : null;
-  const [suburbs, schools, crime, police, policeGeo, catchIndex, overlayIndex] = await Promise.all([
+  const [suburbs, schools, crime, police, policeGeo, catchIndex, overlayIndex, prices] = await Promise.all([
     fetch(reg.dir + reg.files.suburbs, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(T("服务器返回 ", "Server returned ") + r.status); return r.json(); }),
-    reg.liveSchools ? loadSchoolsTAS().catch(() => null) : opt(reg.files.schools), opt(reg.files.crime), opt(reg.files.police), opt(reg.files.policeGeo), opt(reg.files.catchIndex), opt(reg.files.overlayIndex)
+    reg.liveSchools ? loadSchoolsTAS().catch(() => null) : opt(reg.files.schools), opt(reg.files.crime), opt(reg.files.police), opt(reg.files.policeGeo), opt(reg.files.catchIndex), opt(reg.files.overlayIndex), opt(reg.files.prices)
   ]);
-  return (DATA[code] = { suburbs, schools, crime, police, policeGeo, catchIndex, overlayIndex });
+  return (DATA[code] = { suburbs, schools, crime, police, policeGeo, catchIndex, overlayIndex, prices });
 }
 // 换州：整页换成那个州的条件、候选房源、地图图层和数据
 async function useRegion(code) {
@@ -4086,11 +4288,11 @@ async function useRegion(code) {
   try {
     const d = await loadRegionData(code);
     if (state.region !== code) return;   // 下载期间又换了州
-    SUBURBS = d.suburbs; SCHOOLS = d.schools; CRIME = d.crime; POLICE = d.police; POLICE_GEO = d.policeGeo; CATCH_INDEX = d.catchIndex; OVL_INDEX = d.overlayIndex;
+    SUBURBS = d.suburbs; SCHOOLS = d.schools; CRIME = d.crime; POLICE = d.police; POLICE_GEO = d.policeGeo; CATCH_INDEX = d.catchIndex; OVL_INDEX = d.overlayIndex; PRICES = d.prices;
     // 英文网页：犯罪类别换成英文名（数据文件里是中文）
     if (GEP.en && CRIME && CRIME.categories) for (const k in CRIME.categories) CRIME.categories[k] = CRIME_EN[CRIME.categories[k]] || CRIME.categories[k];
   } catch (e) {
-    SUBURBS = []; SCHOOLS = CRIME = POLICE = POLICE_GEO = CATCH_INDEX = OVL_INDEX = null;
+    SUBURBS = []; SCHOOLS = CRIME = POLICE = POLICE_GEO = CATCH_INDEX = OVL_INDEX = PRICES = null;
     $("regionError").textContent = T("这个州的区域名单加载失败：", "Couldn't load this state's suburb list: ") + e.message;
   }
   SUBURB_NAMES = new Set(SUBURBS.map(s => s.n.toUpperCase()));
@@ -4101,6 +4303,7 @@ async function useRegion(code) {
   fitMap(); drawSuburbs(false);
   // 以前查询失败、还没查，或者是用另一种语言查的候选房源，自动再查一次（以前没有记录语言的都是中文）
   for (const c of state.candidates) {
+    ensureSa2(c);
     if (!c.checks || Object.values(c.checks).some(r => r.level === "err") || (c.checkedLang || "zh") !== GEP.lang) recheck(c.id);
     // 其他检查不用重查、只是风水要更新（还没查过风水、在风水页调过朝向或年份）：只重查风水
     else if (FS_READY && fsNeedsRefresh(c)) refreshFengshui(c.id);

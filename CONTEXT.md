@@ -60,6 +60,8 @@ Ge_P/                              ← 仓库根目录
 │   │   ├── fx_daily.csv           ← 每日汇率：1 美元兑澳元 / 人民币 / 欧元，1999 年起（欧洲央行）
 │   │   └── fx_monthly.csv         ← 月平均汇率，1957 年起（BIS）
 │   └── househunt/                 ← 找房（第三页用，全部自动更新；新州、维州、昆州、南澳、塔州的在 househunt/nsw/、vic/、qld/、sa/、tas/ 里）
+│       ├── prices.json            ← 区域房价（西澳；其他州在各自文件夹里）：ABS 按统计区 SA2 的成交中位价（每天检查，ABS 每年更新）
+│       └── suburb_sa2.json        ← 每个区在哪些 ABS 统计区（SA2）、各占多少（scripts/build_suburb_sa2.rb 一次性生成，每天的脚本会补新区）
 │       ├── suburbs.json           ← 珀斯和皮尔地区 465 个区域：名称、邮编、范围（Landgate）
 │       └── rates.json             ← 平均房贷利率和现金利率（澳洲储备银行）
 ├── scripts/
@@ -73,6 +75,8 @@ Ge_P/                              ← 仓库根目录
 │   ├── update_househunt_qld.rb    ← 更新找房页面昆州数据的脚本（由 Actions 运行）
 │   ├── update_househunt_sa.rb     ← 更新找房页面南澳数据的脚本（由 Actions 运行）
 │   ├── update_househunt_tas.rb    ← 更新找房页面塔州区域名单的脚本（由 Actions 运行；其他资料网页直接查 theLIST）
+│   ├── update_suburb_prices.rb    ← 更新找房页面「区域房价」（六个州的 prices.json，ABS Data by Region；由 Actions 运行）
+│   ├── build_suburb_sa2.rb        ← 一次性生成 data/househunt/suburb_sa2.json（区 → 统计区对照，手动运行，约 5 分钟）
 │   └── track_failures.rb          ← 记录各数据源连续失败几天，连续 3 天才报警（写 data/run_status.json）
 └── .github/
     └── workflows/
@@ -331,7 +335,37 @@ Ge_P/                              ← 仓库根目录
 **怎么扩展（已留好位置）**
 - 新的隐藏信息检查：在 `househunt.html` 的 `CHECKS` 里加一项（写一个 `run` 函数，返回等级和说明）。
 - 新的地图图层：在 `OVERLAYS` 里加一行。
-- 已经预留、还没做的：**风水**、区域房价走势。风水在地图图层和每个候选房源里显示为「以后添加」。
+- 风水（2026-12-02 已融入，见「风水」一节）和区域房价（2026-12-02 加入，见下面）都做好了，页面上的「以后会加的」卡片已经去掉。
+- **区域房价（2026-12-02 加入）**
+  - 来源：澳洲统计局 **ABS Data by Region**（数据集 `ABS_REGIONAL_ASGS2021`，CC BY 4.0），经 ABS Data API 下载
+    （`https://data.api.abs.gov.au/rest/data/ABS,ABS_REGIONAL_ASGS2021/HOUSES_2+HOUSES_3+HOUSES_4+HOUSES_5.SA2..A?format=csvfile`，不写版本号 = 最新版）：
+    独立屋（established house transfers）和联排 / 单元房（attached dwelling transfers）的成交中位价、成交宗数，
+    按统计区 SA2（通常是一个区或两三个相邻的区，例如 "Applecross - Ardross"）和首府 / 州其他地区（GCCSA，例如大珀斯 5GPER），
+    **每个财年（7 月到次年 6 月）一个数**，目前是 2019-20 到 2024-25（文件里年份写财年结束的那年：2020 … 2025）。ABS 每年更新一次（通常年中以后），成交太少的统计区不公布（null）。
+  - 为什么用 ABS：各州政府自己公开的区级房价只有维州（Victorian Property Sales Report，按区每季）和南澳（data.sa.gov.au，阿德莱德都会区每季）；
+    新州 Valuer General 的批量成交资料用程序下载会被拒绝（403），西澳 Landgate 的区级报告要付费，昆州、塔州没找到开放的区级资料；
+    Domain、realestate、REIWA 不能用。ABS 六个州都有、口径一样，所以先用它（缺点：一年一个数、按统计区不是按区）。
+  - 每天由 `scripts/update_suburb_prices.rb` 下载，写成各州的 `prices.json`（西澳在 `data/househunt/prices.json`，其他州在各自文件夹）：
+    `{ source, years, city: { GCCSA: { n, zh, h, u } }, sa2: { 代码: { n, g, h, hc, u, uc } }, sub: { "区名大写|邮编": [[SA2, 百分比], …] } }`。
+    没变化时文件内容不变（不会每天都提交）。检查：最新一年至少 1500 个统计区有独立屋中位价，否则当作失败、保留旧文件。
+    失败记录在 `track_failures.rb` 的 `suburb_prices`，首页找房卡片的数据状态也包括它。
+  - 区 → 统计区对照：`data/househunt/suburb_sa2.json`，由 `scripts/build_suburb_sa2.rb` **一次性**生成：
+    ABS 的 mesh block 分配表（`MB_2021_AUST.xlsx` 每个小街区属于哪个 SA2，`SAL_2021_AUST.xlsx` 属于哪个区）
+    加 2021 年人口普查每个 mesh block 的住宅数（Mesh Block Counts），算出每个区的住宅有多少落在每个 SA2。
+    名字对不上（2021 年以后新设的区）或同州有同名区的，用 ABS 公开地图服务（`geo.abs.gov.au/arcgis/rest/services/ASGS2021/SA2/MapServer/0`）查区范围中心点在哪个 SA2。
+    以后 suburbs.json 多了新区，每天的脚本会自己补（每次最多 80 个）；查不到的（中心点在海上，例如 Botany Bay、Pittwater）记成空的，不再重查。
+    **ABS 换成 2026 年版地理分区（ASGS Edition 4）时**，Data by Region 会换数据集和统计区代码：要改 `update_suburb_prices.rb` 的 `ABS_API`、
+    `househunt_lib.rb` 的 `ABS_SA2_LAYER`，并重跑 `build_suburb_sa2.rb`（分配表网址也要换成新版的）。
+  - 找房页：
+    ① 「所选区域对比」下面多了「所选区域房价」：每个所选区域对应的统计区、独立屋和联排 / 单元房中位价、成交宗数、5 年涨跌，加上首府整体一行；
+       一个区跨几个统计区时主行用住宅占多数的那个，并注明「这个区约 N% 在这里」，另外占 25% 以上的统计区各多一行
+       （例如 Parramatta 的 CBD 部分没有独立屋成交，North Parramatta 部分有）。下面是走势图（SVG，自己画）：按钮切换独立屋 / 联排·单元房，
+       每个统计区一条线（几个区在同一统计区时合成一条，最多 6 条），颜色按所选区域的顺序固定（`--s1`…`--s6`，深色模式另有一组），虚线是首府整体；
+       鼠标移上去（手机点一下）显示那一年每条线的数字；线不多、屏幕够宽时线的末端写名字。选择存在 `state.ui.priceKind`。
+    ② 每个候选房源多一个「区域房价」大方框（现算的 `live` 检查，`priceCheck(c)`）：中位价、小走势图，说明里有成交宗数、5 年涨跌、
+       另一种房子的中位价、和首府整体比、和自己填的价格比。房型填了公寓 / 联排 / villa 时先看联排 / 单元房的中位价。
+       候选房源所在的统计区按它的位置查 ABS 地图服务（`ensureSa2(c)`，结果存在 `c.sa2`；查不到就按区名对照）。地图弹出框里也有这一行。
+    ③ 页面底部写了数据来源和授权（ABS Data by Region，CC BY 4.0）。
 - **犯罪率和学校（2026-11-14 加入，当天已上传 GitHub）**
   - 数据由 `scripts/update_househunt.rb` 的第 3–5 步生成，放在 `data/househunt/`：
     `schools_wa.json`（西澳教育部每年第一学期学校名单，SLIP Education 图层，公立 + 私立，只留珀斯和皮尔一带）、
@@ -504,7 +538,7 @@ Ge_P/                              ← 仓库根目录
   header 里原来放的控件（例如黄金石油页的货币选择）会被移到导航栏右边，旁边是「中文 / EN」切换；手机上导航换到单独一行。
   各页自己的 `<style>` 只放这一页专用的样式（图表颜色等）。基础颜色（`--page`、`--ink` 等）只在 `site.css` 里，图表的对比度是按这些颜色检查过的，改之前要重新检查。
 - **改了 `assets/` 里的文件**：把所有页面引用它的版本号加 1（例如 `?v=3` 改成 `?v=4`），否则浏览器可能要 10 分钟后才会用新的。
-  2026-12-02 起：`site.css`、`site.js` 是 `?v=3`，`tools.js` 是 `?v=6`，`fengshui.js` 是 `?v=10`（首页、风水页、找房页都引用），`au_address.js` 是 `?v=4`，`reverse_hunt.js` 是 `?v=3`，`calendar.js`、`cn_districts.js`、`ziwei.js`、`i18n.js` 是 `?v=1`。
+  2026-12-02 起：`site.css`、`site.js` 是 `?v=3`，`tools.js` 是 `?v=7`（首页找房卡片的数据状态多了 `suburb_prices`），`fengshui.js` 是 `?v=10`（首页、风水页、找房页都引用），`au_address.js` 是 `?v=4`，`reverse_hunt.js` 是 `?v=3`，`calendar.js`、`cn_districts.js`、`ziwei.js`、`i18n.js` 是 `?v=1`。
 - **加一个新工具**（例如股票）：① 新建页面（照着现有页面的开头和 header）；② 在 `tools.js` 的 `GEP_PAGES` 加一行，`GEP_TOOLS` 里那一项改成 `live` 并填上 `href`；
   ③ 想在首页卡片上显示数字，就在 `index.html` 的 `METRICS` 里加一个同名函数；④ 需要每天更新数据的话，照着其他 `scripts/update_*.rb` 写脚本，
   在 `.github/workflows/update-data.yml` 加一步，并在 `scripts/track_failures.rb` 的 `SOURCES` 里登记（首页卡片的 `sources` 也填上）；
@@ -652,7 +686,7 @@ ruby scripts/update_longrun.rb
 - 1986–2001 年各城市的季度数据：ABS 旧版"已建成房屋价格指数"（6416.0）是季度指数，可以让这段从年度变成季度
 - 补充更早的月度历史（PropTrack 的 PDF 报告可追溯到 2022 年 3 月）
 - 加入 Cotality（原 CoreLogic）月度指数作对照 —— 它和 PropTrack 的数字经常不同
-- Perth 各区（suburb）房价 —— 需要其他数据源（如 REIWA、Domain API）
+- 区域房价补充更新更快的数字：维州（Victorian Property Sales Report，按区每季，CC BY 4.0）、南澳（data.sa.gov.au metro-median-house-sales，按区每季，CC BY）。要读 XLS / XLSX，并说明和 ABS 的口径不同（季度、按区）
 - 租金数据、租金回报率
 - 价格变化超过某个幅度时发邮件提醒
 - 首页「计划中」的工具：股票（澳股、美股、A 股指数）、汇率走势
@@ -680,6 +714,7 @@ ruby scripts/update_longrun.rb
   塔州的 11 项检查、SES 全州洪水图按点查、学校名单网页现查、没有犯罪数据时的说明；首页找房卡片变成 6 个州；`tools.js` 升到 `?v=4`。
 - 2026-11-29：全站加入中英文切换（新增 `assets/i18n.js`；四个页面、`site.js`、`site.css`、`tools.js`、`fengshui.js`、`events.json`、`cities.json` 加了英文），
   共用文件升到 `?v=3`；找房页手机上选州按钮放不下（看不到「南澳」）的问题修好了。
+- 2026-12-02（五）：找房页加「区域房价」：数据用 ABS Data by Region 按统计区（SA2）的独立屋、联排 / 单元房成交中位价和宗数（每年一个数，2019-20 到 2024-25），新脚本 `scripts/update_suburb_prices.rb`（每日工作流 ⑪，`suburb_prices`）写出六个州的 `prices.json`；区 → 统计区对照 `data/househunt/suburb_sa2.json` 由一次性脚本 `scripts/build_suburb_sa2.rb` 按 2021 年人口普查住宅数算出。页面：「所选区域房价」表格 + 走势图、每个候选房源的「区域房价」大方框（按位置查所在统计区，`c.sa2`）、地图弹出框一行、页脚来源；去掉「以后会加的」卡片。`tools.js` 升到 `?v=7`。
 - 2026-12-02（四）：找房页 ① 手机上按钮组放不下时按钮里的字换行（英文版犯罪率「No higher than the … average」、学校「Within 5 km」原来被截掉）；② 候选房源的检查改成查完一项就先显示一项（`runChecks` 的 `onEach`、内存里的 `partialChecks`），「符合 / 不符合」等全部查完才判断；③ `arcQuery` 每次最多等 10 秒，不行再试一次（第二次最多 15 秒）。原因：西澳 SLIP 的污染场地图层（Environment/MapServer/5，DWER-059）偶尔卡住约 20 秒后报错，其他 9 项都在 0.1–0.4 秒内回来，以前整张卡片要等它；不是整个政府网站坏了。
 - 2026-12-02（三）：风水融入找房页：每个候选房源加「风水」大方框（后台查、结果存 `c.fengshui`）、「风水详情 →」打开风水页（`?hh=`）、地图「风水」图层和图例、按风水分排序；风水页调的朝向和建成年份经 `ge_p_fengshui_hh` 同步回找房页。地图罗盘线条改成深红（`FS.LUO_COLOR`）、更粗、不透明。`fengshui.js` 升到 v0.3（`?v=10`）。
 - 2026-12-02（二）：地图大太极罗盘加「线条」开关：八宫线 / 二十四山线（默认）/ 加正中线。盘内画二十四山分界（虚线）和每山正中线（点线），向全城延伸的放射线也跟着加；选择存在 `st.luoLines`。`fengshui.js` 的 `mapLuopanSvg()` 多了 `lines` 参数，升到 `?v=9`。

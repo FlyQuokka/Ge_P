@@ -23,7 +23,8 @@ SOURCES = {
   "househunt_vic" => "找房 · 维州（区域、学校、学区、犯罪率）",
   "househunt_qld" => "找房 · 昆州（区域、学校、学区、犯罪率）",
   "househunt_sa"  => "找房 · 南澳（区域、学校、学区、规划覆盖区、犯罪率）",
-  "househunt_tas" => "找房 · 塔州（区域名单）"
+  "househunt_tas" => "找房 · 塔州（区域名单）",
+  "suburb_prices" => "找房 · 区域房价（ABS）"
 }
 
 old = (JSON.parse(File.read(FILE)) rescue {})

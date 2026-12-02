@@ -95,6 +95,12 @@ jobs:
         continue-on-error: true
         run: ruby scripts/update_househunt_tas.rb
 
+      # ⑪ 找房（第三页用）：区域房价（ABS 按统计区的成交中位价，每年更新一次；没变化时文件不变）
+      - name: Update suburb prices
+        id: suburb_prices
+        continue-on-error: true
+        run: ruby scripts/update_suburb_prices.rb
+
       # 记录每个数据源连续失败了几天（写到 data/run_status.json）。
       # 网站偶尔临时出故障时会保留旧数据，不影响网页；连续 3 天都失败才算真的出问题。
       - name: Track failures
@@ -110,6 +116,7 @@ jobs:
           OUTCOME_HOUSEHUNT_QLD: ${{ steps.househunt_qld.outcome }}
           OUTCOME_HOUSEHUNT_SA: ${{ steps.househunt_sa.outcome }}
           OUTCOME_HOUSEHUNT_TAS: ${{ steps.househunt_tas.outcome }}
+          OUTCOME_SUBURB_PRICES: ${{ steps.suburb_prices.outcome }}
         run: ruby scripts/track_failures.rb
 
       - name: Save changes

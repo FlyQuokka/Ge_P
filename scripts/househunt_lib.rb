@@ -1,6 +1,6 @@
 # 找房数据脚本共用的小工具（下载、读 shapefile、多边形计算、写 JSON 等）
 # 放置位置：仓库里的 scripts/househunt_lib.rb
-# 由 scripts/update_househunt.rb（西澳）、update_househunt_nsw.rb（新州）、update_househunt_vic.rb（维州）调用，自己不单独运行。
+# 由 scripts/update_househunt*.rb（各州）、update_suburb_prices.rb 和 build_suburb_sa2.rb（区域房价）调用，自己不单独运行。
 
 require "net/http"
 require "json"
@@ -278,4 +278,23 @@ def build_tiles(dir, box, feats, depth, tiles)
     File.write("#{dir}/#{name}", JSON.generate({ "b" => box.map { |v| v.round(6) }, "f" => body }) + "\n")
     tiles << box.map { |v| v.round(6) } + [name]
   end
+end
+
+# ---------- 区域房价用：澳洲统计局（ABS）的统计区 ----------
+# 各州的州代码（ABS 的 STATE_CODE_2021）和资料文件夹
+ABS_STATES = { "WA" => ["5", DIR], "NSW" => ["1", "#{DIR}/nsw"], "VIC" => ["2", "#{DIR}/vic"],
+               "QLD" => ["3", "#{DIR}/qld"], "SA" => ["4", "#{DIR}/sa"], "TAS" => ["6", "#{DIR}/tas"] }
+ABS_SA2_LAYER = "https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/SA2/MapServer/0"
+
+# 某个经纬度在哪个 SA2（ABS 的公开地图服务，按位置查一次）；查不到返回 nil
+def abs_sa2_at((x, y))
+  q = { f: "json", geometry: "#{x},#{y}", geometryType: "esriGeometryPoint", inSR: 4326,
+        spatialRel: "esriSpatialRelIntersects", outFields: "sa2_code_2021", returnGeometry: false }
+  f = (get_json("#{ABS_SA2_LAYER}/query?" + URI.encode_www_form(q))["features"] || [])[0]
+  f && f["attributes"].values.first.to_s
+end
+
+# suburbs.json 里一个区的钥匙："APPLECROSS|6153"（名字大写 + 邮编，同名不同邮编的区分开）
+def suburb_key(s)
+  "#{key_name(s["n"])}|#{s["p"]}"
 end
