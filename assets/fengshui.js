@@ -251,6 +251,7 @@
     return s + "</svg>";
   }
 
+  const LUO_COLOR = "#a3160d";   // 地图罗盘的深红色（航拍图上也看得清）
   // ---------- 地图叠图专用：全透明红线二十四山大太极罗盘（无任何白底遮挡，0°–350° 刻度 + 二十四山 + 八宫分界线） ----------
   // rotate = 相对地图正北顺时针旋转的度数（选磁北罗盘时传入当地磁偏角 decl，选真北时传 0）
   // lines = 盘内的放射线："palace" 只画八宫分界；"mountain" 再加二十四山分界（虚线）；"center" 再加每山正中线（点线）
@@ -258,7 +259,7 @@
     const C = 200, R_OUT = 176, R_M_OUT = 165, R_M_IN = 132;
     const pt = (deg, r) => [C + r * Math.sin(deg * RAD), C - r * Math.cos(deg * RAD)];
     const f = v => v.toFixed(2);
-    const col = "#c62f26";
+    const col = LUO_COLOR;
     let s = `<svg class="map-luopan" viewBox="0 0 400 400" width="${size}" height="${size}" style="opacity:${f(opacity)}" aria-hidden="true"><g transform="rotate(${f(rotate)} ${C} ${C})">`;
     for (const [r, w] of [[R_OUT, 1.35], [R_M_OUT, 1.25], [R_M_IN, 1.25]]) {
       s += `<circle cx="${C}" cy="${C}" r="${r}" style="fill:none;stroke:${col};stroke-width:${w}"/>`;
@@ -287,20 +288,20 @@
       for (let i = 0; i < 24; i++) {
         if (i % 3 === 1) continue;
         const [x1, y1] = pt(i * 15 + 7.5, 10), [x2, y2] = pt(i * 15 + 7.5, R_M_IN);
-        s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:0.9;stroke-dasharray:5 3;opacity:0.8"/>`;
+        s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:1.15;stroke-dasharray:5 3"/>`;
       }
     }
     // 每山正中线（点线，例如午 180°、丙 165°、丁 195°），看"正向 / 兼向"用
     if (lines === "center") {
       for (let i = 0; i < 24; i++) {
         const [x1, y1] = pt(i * 15, 10), [x2, y2] = pt(i * 15, R_M_IN);
-        s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:0.8;stroke-dasharray:1.2 3.2;opacity:0.75"/>`;
+        s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:1.05;stroke-dasharray:1.4 3"/>`;
       }
     }
     // 八宫内放射分界线（实线，从圆心直通二十四山内圈）
     for (let i = 0; i < 8; i++) {
       const [x2, y2] = pt(i * 45 + 22.5, R_M_IN);
-      s += `<line x1="${C}" y1="${C}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:1.15;opacity:0.85"/>`;
+      s += `<line x1="${C}" y1="${C}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:1.5"/>`;
     }
     // 正北 0° 醒目小三角与圆心十字准星
     s += `<path d="M${C} ${C - R_OUT - 3}L${C - 4} ${C - R_OUT + 4}L${C + 4} ${C - R_OUT + 4}Z" style="fill:${col}"/>`;
@@ -1302,11 +1303,121 @@
     return { ms, fs, combo: c, uses, quiet, score, personal, forWho };
   }
 
+  // ============================================================
+  //  找房页面的接口：候选房源的「风水」一行 + 地图上的「风水」图层
+  // ============================================================
+  // 风水页对某个候选房源调过的朝向（真北度数）、建成年份：按候选房源 id 存在浏览器里。
+  // 风水页写，找房页只读（两页都开着时不会互相覆盖找房页的资料）
+  const HH_KEY = "ge_p_fengshui_hh";
+  const hhAll = () => { try { return JSON.parse(localStorage.getItem(HH_KEY) || "{}") || {}; } catch (e) { return {}; } };
+  const hhOverride = id => (id && hhAll()[id]) || null;
+  function setHhOverride(id, val) {
+    if (!id) return;
+    try {
+      const all = hhAll();
+      if (val && (val.facing != null || val.year)) all[id] = { facing: val.facing != null ? Math.round(val.facing * 10) / 10 : null, year: val.year || "", at: Date.now() };
+      else delete all[id];
+      localStorage.setItem(HH_KEY, JSON.stringify(all));
+    } catch (e) {}
+  }
+  const escHtml = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  // 一次只查一间（OpenStreetMap 的公开服务器很忙，候选房源多的时候不要同时发很多请求）
+  let fsQueue = Promise.resolve();
+  const enqueue = fn => { const p = fsQueue.then(fn, fn); fsQueue = p.catch(() => {}); return p; };
+
+  // 候选房源的风水摘要。cand = 找房页的候选房源 { id, no, pt: [经度, 纬度], ring, address }
+  // 返回 { level, text, detail, fs }：level / text / detail 和找房页其他检查一样；fs 是画地图图层和排序用的数据
+  function check(cand) {
+    return enqueue(async () => {
+      const [lng, lat] = cand.pt;
+      const [osmR, elevR] = await Promise.allSettled([fetchSurroundings(lat, lng), fetchElevation(lat, lng)]);
+      if (osmR.status !== "fulfilled") throw osmR.reason;
+      const osm = osmR.value.elements, elev = elevR.status === "fulfilled" ? elevR.value : null;
+      const ov = hhOverride(cand.id) || {};
+      let facing = ov.facing, how = "manual", est = null;
+      if (facing == null) {
+        est = estimateFacing({ lat, lng, ring: cand.ring, osm, address: cand.address });
+        if (!est) return { level: "info", text: T("附近找不到路，估计不了朝向", "No street nearby, so the facing can't be estimated"),
+                           detail: T("点「风水详情」到风水页手动设定朝向。", "Use 'Feng shui details' to set the facing by hand.") };
+        facing = est.deg; how = est.how;
+      }
+      const yr = parseInt(ov.year, 10), hasYear = isFinite(yr) && yr > 1800;
+      const ev = evaluate({ lat, lng, facing, year: hasYear ? yr : new Date().getFullYear(), ring: cand.ring, osm, elev });
+      const S = ev.methods.std, F = ev.methods.flip, cp = ev.compass;
+      const kind = S.chart.kinds.find(k => ["wsw", "ssxs", "sxdx", "sxdz"].includes(k));
+      const kindShort = kind ? kindText(kind).split(/[：:]/)[0] : T("旺星不到山向", "period star at neither front nor back");
+      const items = ev.form.items;
+      const bad = items.filter(i => i.level === "bad" || i.level === "warn").sort((a, b) => a.pts - b.pts);
+      const good = items.filter(i => i.level === "good").sort((a, b) => b.pts - a.pts);
+      let level = S.score >= 70 ? "ok" : S.score >= 58 ? "info" : S.score >= 45 ? "warn" : "bad";
+      if (items.some(i => i.level === "bad") && (level === "ok" || level === "info")) level = "warn";   // 有路冲等明显的煞，至少标「注意」
+      const where = i => i.dir != null ? T(`（${dirName(i.dir)} ${fmtDist(i.dist)}）`, ` (${dirName(i.dir)}, ${fmtDist(i.dist)})`) : "";
+      const deg = Math.round(norm(facing));
+      const road = est && est.road ? est.road : T("门前的路", "the street");
+      const facingLine = how === "manual" ? T(`朝向：用你在风水页设定的 ${deg}°。`, `Facing: the ${deg}° you set on the Feng shui page.`)
+        : how === "lot" ? T(`朝向：按地块对着 ${road} 的那条边自动估计（${deg}°），不对的话点「风水详情」调整。`, `Facing: estimated from the lot boundary facing ${road} (${deg}°); use 'Feng shui details' if that's wrong.`)
+        : T(`朝向：按门前的 ${road} 自动估计（${deg}°），不对的话点「风水详情」调整。`, `Facing: estimated from ${road} in front (${deg}°); use 'Feng shui details' if that's wrong.`);
+      const fsy = ms => { const p = S.chart.palaces[ms ? S.chart.sitPalace : S.chart.facePalace][ms ? "mtn" : "fac"]; return starName(p) + T(`（${stateText(starState(p, ev.period))}）`, ` (${stateText(starState(p, ev.period))})`); };
+      const lines = [
+        facingLine,
+        T(`飞星：按${periodName(ev.period)}起盘${hasYear ? `（建成 ${yr} 年）` : "（没填建成年份，按现在的元运；可在风水页填）"}，${kindShort}；向首向星${fsy(false)}，坐山山星${fsy(true)}。`,
+          `Flying stars: ${periodName(ev.period)} chart${hasYear ? ` (built ${yr})` : " (no build year — current period used; set it on the Feng shui page)"}, ${kindShort}; facing star at the front ${fsy(false)}, mountain star at the back ${fsy(true)}.`)
+      ];
+      if (bad.length) lines.push(T("要注意：", "Watch: ") + bad.slice(0, 3).map(i => i.title + where(i)).join(T("；", "; ")) + T("。", "."));
+      if (good.length) lines.push(T("好的地方：", "Good: ") + good.slice(0, 2).map(i => i.title + where(i)).join(T("；", "; ")) + T("。", "."));
+      lines.push(T("全家八字、紫微、梅花和各方位用法，点「风水详情」看。", "For family BaZi, Zi Wei, Meihua and room-by-room advice, open 'Feng shui details'."));
+      // 地图图层用：房子点、朝向、磁偏角、周边要注意 / 好的东西的位置
+      const mapItems = [...bad.slice(0, 10), ...good.slice(0, 4)].filter(i => i.geo && i.geo[0] && i.geo[0].length).map(i => {
+        const g = i.geo[0];
+        return { level: i.level, title: i.title, where: where(i).trim(), at: g[g.length > 1 ? 1 : 0].map(v => +v.toFixed(6)), line: g.length > 1 ? g.map(p => p.map(v => +v.toFixed(6))) : null };
+      });
+      return {
+        level,
+        text: T(`${cp.label} · 不对调 ${S.score} / 对调 ${F.score} 分`, `${cp.label} · standard ${S.score} / flipped ${F.score}`) + (bad.length ? T(`；${bad[0].title}`, `; ${bad[0].title}`) : ""),
+        detail: lines.join("\n"),
+        fs: { lat, lng, facing: Math.round(norm(facing) * 10) / 10, how, decl: Math.round(cp.declination * 10) / 10, year: hasYear ? yr : null,
+              std: S.score, flip: F.score, items: mapItems }
+      };
+    });
+  }
+
+  // 地图上的「风水」图层：每个查过风水的候选房源画朝向箭头（红）、坐方虚线（灰）、罗盘八方分界线，
+  // 以及周边要注意（红点）/ 好的（绿点）东西；随地图缩放调整长短。候选房源更新后调用 layer.refresh()
+  function mapLayer({ state, L }) {
+    const COLORS = { good: "#1a7f37", info: "#2a62c9", warn: "#b25e00", bad: "#c9302c" };
+    const Layer = L.LayerGroup.extend({
+      onAdd(m) { L.LayerGroup.prototype.onAdd.call(this, m); this.h = () => this.refresh(); m.on("zoomend", this.h); this.refresh(); },
+      onRemove(m) { m.off("zoomend", this.h); this.clearLayers(); L.LayerGroup.prototype.onRemove.call(this, m); },
+      refresh() {
+        this.clearLayers();
+        const m = this._map; if (!m) return;
+        const k = Math.max(0.35, Math.min(3, Math.pow(2, 18 - m.getZoom())));
+        for (const c of state.candidates || []) {
+          const d = c.fengshui && c.fengshui.fs; if (!d) continue;
+          const dest = (deg, mm) => [d.lat + mm * Math.cos(deg * RAD) / 110540, d.lng + mm * Math.sin(deg * RAD) / (111320 * Math.cos(d.lat * RAD))];
+          const a = [d.lat, d.lng];
+          for (let i = 0; i < 8; i++)
+            this.addLayer(L.polyline([a, dest(i * 45 + 22.5 + d.decl, 70 * k)], { color: LUO_COLOR, weight: 1.2, opacity: 0.75, dashArray: "2 5", interactive: false }));
+          this.addLayer(L.polyline([a, dest(d.facing + 180, 22 * k)], { color: "#6b6a66", weight: 3, dashArray: "5 5", interactive: false }));
+          this.addLayer(L.polyline([a, dest(d.facing, 34 * k)], { color: LUO_COLOR, weight: 4, interactive: false }));
+          this.addLayer(L.polygon([dest(d.facing, 43 * k), dest(d.facing - 10, 30 * k), dest(d.facing + 10, 30 * k)],
+            { color: LUO_COLOR, weight: 1, fillColor: LUO_COLOR, fillOpacity: 1, interactive: false }));
+          for (const it of d.items || []) {
+            if (it.line) this.addLayer(L.polyline(it.line, { color: COLORS[it.level], weight: 3, opacity: 0.8, dashArray: "8 6", interactive: false }));
+            this.addLayer(L.circleMarker(it.at, { radius: 7, color: "#fff", weight: 2, fillColor: COLORS[it.level] || "#6b6a66", fillOpacity: 1 })
+              .bindPopup(`<b>#${escHtml(c.no)} ${escHtml(it.title)}</b>${it.where ? `<br>${escHtml(it.where)}` : ""}`, { maxWidth: 260 }));
+          }
+        }
+      }
+    });
+    return new Layer();
+  }
+
   window.FengShui = {
-    version: "0.2",
-    ready: false,   // 找房页面的「风水」检查和地图图层还没接上；接上以后改成 true
+    version: "0.3",
+    ready: true,   // 找房页面会显示「风水」一行和地图图层
     TRIGRAMS, TRIGRAM_ORDER, MOUNTAINS, DIR8, DIR8_EN, ELEMENTS, ELEMENTS_EN,
-    norm, dir8, dirIndex, dirName, mountainAt, mName, tName, elName, lineInfo, geomag, declination, compass, bearing, luopanSvg, mapLuopanSvg,
+    norm, dir8, dirIndex, dirName, mountainAt, mName, tName, elName, lineInfo, geomag, declination, compass, bearing, luopanSvg, mapLuopanSvg, LUO_COLOR,
     // 玄空飞星
     DIR_PALACE, PALACE_DIR, PALACE_TRIGRAM, STARS, STATE, KIND_INFO, period, periodStart, periodName, flyStars, chart, kindText,
     starName, starEl, starState, stateText, goodState, badState, combo, annualCenter, fsYear, flipDeg, mirrorDir, view, roomAdvice,
@@ -1315,10 +1426,10 @@
     // 峦头
     fetchSurroundings, fetchElevation, analyzeForm, estimateFacing, streetFromAddress, projector, parseOsm, nearestOnLine, POI_TYPES, relText, fmtDist,
     evaluate,
-    // 找房页面的接口（ready 是 true 时才会被调用）
-    //   check(candidate, ctx)：候选房源「风水」那一行，返回 { level: "ok" | "info" | "warn" | "bad", text, detail }
-    //   mapLayer(ctx)：地图上的「风水」图层（Leaflet 图层），ctx = { map, state, L }
-    check() { return { level: "info", text: T("风水功能还在准备中", "Feng shui is still being prepared") }; },
-    mapLayer(ctx) { return ctx && ctx.L ? ctx.L.layerGroup() : null; }
+    // 找房页面的接口
+    //   check(candidate)：候选房源「风水」那一行（异步，会查 OpenStreetMap 和地形），返回 { level, text, detail, fs }
+    //   mapLayer({ map, state, L })：地图上的「风水」图层，有 refresh()
+    //   hhOverride(id) / setHhOverride(id, { facing, year })：风水页给某个候选房源调过的朝向和建成年份
+    check, mapLayer, HH_KEY, hhOverride, setHhOverride
   };
 })();

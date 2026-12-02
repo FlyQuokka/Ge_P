@@ -202,10 +202,10 @@
   /* 地图大太极二十四山透明罗盘与控制栏 */
   .luo-ring-mk { pointer-events: none !important; background: transparent !important; border: 0 !important; }
   .luo-ring-mk svg { display: block; }
-  .luo-hub { width: 28px; height: 28px; border-radius: 50%; background: transparent; border: 1.8px dashed #c62f26;
+  .luo-hub { width: 28px; height: 28px; border-radius: 50%; background: transparent; border: 1.8px dashed #a3160d;
              display: grid; place-items: center; cursor: grab; }
   .luo-hub:active { cursor: grabbing; }
-  .luo-hub i { width: 7px; height: 7px; border-radius: 50%; background: #c62f26; display: block; }
+  .luo-hub i { width: 7px; height: 7px; border-radius: 50%; background: #a3160d; display: block; }
   .luo-panel { margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: 10px; background: var(--page); display: grid; gap: 8px; font-size: 13px; }
   .luo-presets { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 
@@ -318,6 +318,7 @@
       <button class="btn small" id="luoToggleBtn" type="button" aria-pressed="false" data-en="🧭 Show 24-mountain compass">🧭 显示罗盘</button>
       <span id="houseLabel"></span>
     </div>
+    <div class="note-box" id="hhBanner" style="margin-top:10px" hidden></div>
     <div class="luo-panel" id="luoPanel" hidden>
       <div class="luo-presets">
         <span style="color:var(--muted);font-weight:600" data-en="Taiji centre:">立极中心：</span>
@@ -514,7 +515,7 @@
 <script src="assets/calendar.js?v=1"></script>
 <script src="assets/cn_districts.js?v=1"></script>
 <script src="assets/ziwei.js?v=1"></script>
-<script src="assets/fengshui.js?v=9"></script>
+<script src="assets/fengshui.js?v=10"></script>
 <script src="assets/au_address.js?v=4"></script>
 <script src="assets/reverse_hunt.js?v=3"></script>
 <script>
@@ -576,7 +577,7 @@ const placeById = id => { const [g, i] = String(id).split(":").map(Number); retu
 // ============================================================
 const st = { lat: null, lng: null, label: "", address: "", ring: null, region: null, facing: null, facingAuto: false, degMode: "true",
              year: "", mhHow: "time", mhNum: "", mhAt: "", basemap: "street",
-             luoOn: false, luoLat: null, luoLng: null, luoCityId: "", luoLabel: "", luoNorth: "mag", luoLines: "mountain", luoSize: 320, luoAlpha: 0.88 };
+             luoOn: false, luoLat: null, luoLng: null, luoCityId: "", luoLabel: "", luoNorth: "mag", luoLines: "mountain", luoSize: 320, luoAlpha: 0.88, hhId: null, hhNo: null };
 let langSwap = null;
 function load() {
   try {
@@ -592,8 +593,28 @@ function load() {
     if (u.has("facing") && isFinite(+u.get("facing"))) st.facing = FS.norm(+u.get("facing"));
     if (u.has("year")) st.year = u.get("year");
   }
+  // 从找房页某个候选房源的「风水详情」进来：?hh=候选房源 id（地块边界、地址都从找房页的资料里读；以前在这里调过的朝向和年份也带上）
+  const hh = u.get("hh");
+  if (hh) {
+    const c = huntCandidates().find(x => x.id === hh);
+    if (c) {
+      const ov = FS.hhOverride(c.id) || {};
+      Object.assign(st, { lat: c.pt[1], lng: c.pt[0], label: c.address, address: c.address, ring: c.ring || null, region: c.region,
+                          hhId: c.id, hhNo: c.no, facing: null, facingAuto: false, year: ov.year || "" });
+      if (ov.facing != null) st.facing = st.degMode === "mag" ? FS.norm(ov.facing - FS.declination(st.lat, st.lng)) : ov.facing;
+      openedFromHunt = true;
+    }
+    // 网址里的 hh 用完就去掉：之后刷新页面不会又跳回这间房
+    u.delete("hh");
+    try { history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : "") + location.hash); } catch (e) {}
+  }
 }
-const save = () => { try { localStorage.setItem(STORE, JSON.stringify(st)); } catch (e) {} };
+let openedFromHunt = false;
+const save = () => {
+  try { localStorage.setItem(STORE, JSON.stringify(st)); } catch (e) {}
+  // 这间房是找房页的候选房源：手动调过的朝向（真北度数）和建成年份同步给找房页（找房页的「风水」一行会自动重查）
+  if (st.hhId) FS.setHhOverride(st.hhId, { facing: st.facingAuto || st.facing == null ? null : trueFacing(), year: st.year });
+};
 function loadBirth() { try { return JSON.parse(localStorage.getItem(BIRTH_STORE) || "null"); } catch (e) { return null; } }
 function saveBirth() {
   try {
@@ -682,6 +703,17 @@ function drawHouse() {
   if (st.ring) L.polygon(st.ring.map(p => [p[1], p[0]]), { color: "#c8402a", weight: 2, fillOpacity: 0.06, interactive: false }).addTo(lotLayer);
   $("houseLabel").innerHTML = `<b>${esc(houseName())}</b> · ${st.lat.toFixed(5)}, ${st.lng.toFixed(5)}`;
   if (st.luoOn) updateLuoReadout();
+  updateHhBanner();
+}
+// 这间房来自找房页的候选清单：说明朝向和年份会同步回去，并给一个返回找房页的链接
+function updateHhBanner() {
+  const el = $("hhBanner"); if (!el) return;
+  const c = st.hhId ? huntCandidates().find(x => x.id === st.hhId) : null;
+  el.hidden = !c;
+  if (!c) return;
+  el.innerHTML = T(`这是<b>找房页候选清单里的 #${esc(c.no)} ${esc(c.address)}</b>。在这里调整的朝向（拖红箭头或填度数）和建成年份，会自动同步回找房页，那边的「风水」一行会按新的重算。`,
+                   `This is <b>#${esc(c.no)} ${esc(c.address)} from your Home finder shortlist</b>. Any facing (drag the red arrow or type the degrees) or build year you set here syncs back, and its feng shui row there is recalculated.`) +
+    ` <a href="househunt.html" class="btn small" style="margin-left:6px">${T("← 回到找房页", "← Back to Home finder")}</a>`;
 }
 
 // ---------- 第 1 步地图上的「大太极二十四山透明罗盘」叠图（可隐藏、可拖圆心、支持市政厅立极） ----------
@@ -752,12 +784,12 @@ function drawMapLuopan() {
     const isPalace = i % 3 === 1;
     if (!isPalace && lines === "palace") continue;
     L.polyline([c, destLL(st.luoLat, st.luoLng, i * 15 + 7.5 + rot, 45000)], isPalace
-      ? { color: "#c62f26", weight: 1.35, opacity: alpha * 0.55, dashArray: "6 6", interactive: false }
-      : { color: "#c62f26", weight: 1, opacity: alpha * 0.4, dashArray: "4 6", interactive: false }).addTo(luoLayer);
+      ? { color: FS.LUO_COLOR, weight: 1.7, opacity: alpha * 0.85, dashArray: "6 6", interactive: false }
+      : { color: FS.LUO_COLOR, weight: 1.25, opacity: alpha * 0.7, dashArray: "4 6", interactive: false }).addTo(luoLayer);
   }
   if (lines === "center") {
     for (let i = 0; i < 24; i++)
-      L.polyline([c, destLL(st.luoLat, st.luoLng, i * 15 + rot, 45000)], { color: "#c62f26", weight: 1, opacity: alpha * 0.35, dashArray: "1 6", interactive: false }).addTo(luoLayer);
+      L.polyline([c, destLL(st.luoLat, st.luoLng, i * 15 + rot, 45000)], { color: FS.LUO_COLOR, weight: 1.2, opacity: alpha * 0.6, dashArray: "1 6", interactive: false }).addTo(luoLayer);
   }
   // 二十四山精细全透明矢量罗盘（无任何白底，不拦截鼠标点击，方便透过盘面直接看区名或点选屋顶）
   L.marker(c, {
@@ -873,6 +905,8 @@ function setHouse({ lat, lng, label, address, ring = null, region = null, keepAd
   // 在同一块地皮里面微调屋顶中心位置：继续保留这块地的红框边界和门牌地址
   const stayInLot = keepAddress && !ring && st.ring && inRing(lng, lat, st.ring);
   if (stayInLot) { ring = st.ring; region = st.region; }
+  // 换到别的房子了：不再是找房页的那个候选房源，不再同步朝向
+  if (far) { st.hhId = null; st.hhNo = null; }
   if (label == null) label = stayInLot ? st.label : (keepAddress && !far ? st.label : "");
   const prevAddr = st.address;
   Object.assign(st, { lat, lng, label, ring, region });
@@ -995,6 +1029,12 @@ function setupImport() {
   $("importSel").onchange = () => {
     const c = list[+$("importSel").value]; if (!c) return;
     setHouse({ lat: c.pt[1], lng: c.pt[0], label: c.address, address: c.address, ring: c.ring || null, region: c.region });
+    // 记住这是找房页的哪个候选房源；以前在这里给它调过的朝向和年份也带上
+    st.hhId = c.id; st.hhNo = c.no;
+    const ov = FS.hhOverride(c.id);
+    if (ov && ov.year) st.year = ov.year;
+    if (ov && ov.facing != null) setFacingTrue(ov.facing, false);
+    save(); updateFacingUI(); drawHouse();
     if (c.ring) map.fitBounds(L.polygon(c.ring.map(p => [p[1], p[0]])).getBounds(), { maxZoom: 19, padding: [40, 40] });
   };
 }
@@ -2402,6 +2442,12 @@ drawHouse();
 drawMapLuopan();
 updateFacingUI();
 if (langSwap && langSwap.hadRun) run(false);
+else if (openedFromHunt) {
+  // 从找房页的「风水详情」进来：先查周边（需要时自动估计朝向），然后直接出结果
+  map.setView([st.lat, st.lng], 18.5);
+  if (st.ring) map.fitBounds(L.polygon(st.ring.map(p => [p[1], p[0]])).getBounds(), { maxZoom: 19, padding: [36, 36] });
+  Promise.resolve(prefetch(st.facing == null || st.facingAuto)).then(() => { if (st.facing != null) run(true); });
+}
 else if (st.lat != null) prefetch(st.facing == null || st.facingAuto);
 if (langSwap && langSwap.hadRev) runReverseStage1(false);
 document.addEventListener("click", e => {

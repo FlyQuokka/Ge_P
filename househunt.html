@@ -407,6 +407,7 @@
           <option value="no" data-en="Order added">按添加顺序</option>
           <option value="price" data-en="Price (low to high)">按价格（低到高）</option>
           <option value="match" data-en="Matches first">符合条件的在前</option>
+          <option value="fengshui" data-en="Feng shui score (high to low)">按风水分（高到低）</option>
         </select>
       </label>
       <span class="spacer"></span>
@@ -478,8 +479,6 @@
   <section class="card">
     <h2><span data-en="Coming later">以后会加的</span> <span class="later-tag" data-en="reserved">预留</span></h2>
     <ul class="later-list">
-      <li data-l="zh"><b>风水</b>：独立的<a href="fengshui.html">风水页</a>已经上线（可以直接导入上面的候选房源）；后续会把风水摘要和地图图层直接融入本页。</li>
-      <li data-l="en"><b>Feng shui</b>: the standalone <a href="fengshui.html">Feng shui page</a> is now live (and can import your shortlisted homes above); next, its summary row and map layer will be built into this page too.</li>
       <li data-l="zh"><b>区域房价</b>：每个区的成交中位价和走势。</li>
       <li data-l="en"><b>Suburb prices</b>: median sale prices and trends for each suburb.</li>
     </ul>
@@ -631,7 +630,9 @@
 <script>GEP.applyLang();</script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<!-- 风水检查和图层启用（FengShui.ready = true）时，在这里一并引入 assets/calendar.js 和 assets/fengshui.js -->
+<!-- 风水：每个候选房源的「风水」一行和地图上的「风水」图层（计算都在 assets/fengshui.js，和风水页共用） -->
+<script src="assets/calendar.js?v=1"></script>
+<script src="assets/fengshui.js?v=10"></script>
 <script>
 // ============================================================
 //  设置
@@ -822,10 +823,48 @@ const REGIONS = {
                    "Flood areas: dark blue = council flood-prone areas in the planning scheme, light blue = land reached by a 1-in-100-year flood on the SES statewide flood map (modelled). Zoning, heritage, landslip and lot boundaries appear when you zoom in to street level; schools appear when you zoom in a little. Numbered circles are your shortlist: green = matches, red = doesn't match.") },
 };
 
-// 风水：具体内容在 assets/fengshui.js。那边的 FengShui.ready 还是 false 时，这里显示「以后添加」
+// 风水：计算在 assets/fengshui.js（和风水页共用）。assets/fengshui.js 没加载到时，这里显示「以后添加」
+// 每个候选房源的风水结果存在 c.fengshui（不放在 c.checks 里：风水要查 OpenStreetMap 和地形，比较慢，
+// 所以在其他检查做完以后在后台一间一间地查，不耽误其他检查先显示出来）
 const FS = window.FengShui || null;
 const FS_READY = !!(FS && FS.ready);
 const FENGSHUI_LAYER = { id: "fengshui", name: T("风水", "Feng shui"), later: !FS_READY, custom: "fengshui", minZoom: 15 };
+const fsBusy = new Set();   // 正在查风水的候选房源 id
+function fengshuiResult(c) {
+  return c.fengshui || { level: "pending", text: T("查询中…（风水要查周边路网和地形，会慢一点）", "Checking… (feng shui looks up nearby streets and terrain, so it takes a little longer)") };
+}
+// 风水页调过朝向 / 建成年份，或者语言换了、上次查失败：要重新查
+function fsNeedsRefresh(c) {
+  const r = c.fengshui;
+  if (!r || r.level === "err" || (r.lang || "zh") !== GEP.lang) return true;
+  const ov = FS.hhOverride(c.id) || {}, d = r.fs || {};
+  const ovFacing = ov.facing != null ? Math.round(ov.facing * 10) / 10 : null, usedFacing = d.how === "manual" ? d.facing : null;
+  const ovYear = parseInt(ov.year, 10) > 1800 ? parseInt(ov.year, 10) : null;
+  return ovFacing !== usedFacing || ovYear !== (d.year ?? null);
+}
+async function refreshFengshui(id) {
+  if (!FS_READY || fsBusy.has(id)) return;
+  const c0 = state.candidates.find(x => x.id === id); if (!c0) return;
+  const region = c0.region || state.region;
+  fsBusy.add(id);
+  let r;
+  try { r = await FS.check(c0); }
+  catch (e) { r = { level: "err", text: T("风水数据暂时查不到（地图服务器忙），稍后点「重新检查」", "Feng shui data is unavailable right now (map servers busy); try 'Check again' later"), detail: String(e.message || e) }; }
+  fsBusy.delete(id);
+  // 查的时候可能已经换了州：直接在那个州的候选房源里找
+  const live = ((state.regions[region] || {}).candidates || []).find(x => x.id === id); if (!live) return;
+  live.fengshui = { ...r, lang: GEP.lang, at: today() };
+  saveState();
+  if (state.region === region) {
+    renderCandidates(); refreshFsLayer();
+    if (popupCandId === id && candPopup && candPopup.isOpen()) showCandidateOnMap(id, false);
+  }
+}
+function syncFengshui() {
+  if (!FS_READY) return;
+  for (const c of state.candidates) if (c.checks && fsNeedsRefresh(c)) refreshFengshui(c.id);
+}
+const refreshFsLayer = () => { const l = overlayLayers && overlayLayers.fengshui; if (l && l.refresh && l._map) l.refresh(); };
 
 // 地图上可以打开的图层（以后加犯罪率等，在这里加一行即可）
 // style：自己定颜色（政府地图默认的洪水颜色太淡，看不清）。颜色是 [红, 绿, 蓝, 透明度 0–255]
@@ -2029,8 +2068,8 @@ const CHECKS = [
   // ---------- 犯罪率和学校：不用去政府服务器查，直接用 data/househunt/ 里的数据现算（live），所以总是最新的 ----------
   { id: "crime", name: T("犯罪率", "Crime"), main: true, live: c => crimeCheck(c) },
   { id: "school", name: T("学校", "Schools"), main: true, live: c => schoolCheck(c) },
-  // ---------- 风水（assets/fengshui.js 做好以后才显示） ----------
-  { id: "fengshui", name: T("风水", "Feng shui"), later: !FS_READY, live: c => FS.check(c, { state }) },
+  // ---------- 风水（assets/fengshui.js；结果在 c.fengshui，后台查，见上面 refreshFengshui） ----------
+  { id: "fengshui", name: T("风水", "Feng shui"), main: true, later: !FS_READY, live: c => fengshuiResult(c) },
 ];
 // 当前州要做的检查
 const activeChecks = () => CHECKS.filter(c => !c.later && (!c.region || c.region === state.region));
@@ -3193,6 +3232,9 @@ function renderLegend() {
   if (on("schools") && SCHOOLS) parts.push(`<span><b>${T("学校", "Schools")}</b></span><span><i class="dot" style="background:${SCHOOL_COLORS.P}"></i>${T("公立小学", "Government primary")}</span>` +
     `<span><i class="dot" style="background:${SCHOOL_COLORS.S}"></i>${T("公立中学（含小学到中学）", "Government secondary (incl. K–12)")}</span><span><i class="dot" style="background:${SCHOOL_COLORS.private}"></i>${T("私立学校", "Non-government")}</span>` +
     (map.getZoom() < 12 ? `<span>${T("（再放大一点才显示）", "(zoom in a little to see them)")}</span>` : ""));
+  if (on("fengshui") && FS_READY) parts.push(`<span><b>${T("风水", "Feng shui")}</b></span><span><i style="background:${FS.LUO_COLOR}"></i>${T("红箭头 = 房子朝向（向），虚线 = 罗盘八方分界", "red arrow = facing, dashed lines = the eight compass sectors")}</span>` +
+    `<span><i class="dot" style="background:#c9302c"></i>${T("要注意（路冲、反弓、医院、墓地等）", "watch (roads pointing at it, reverse bows, hospitals, cemeteries…)")}</span><span><i class="dot" style="background:#1a7f37"></i>${T("好的（前方有水、靠山等）", "good (water in front, backing hills…)")}</span>` +
+    (map.getZoom() < 15 ? `<span>${T("（放大到街道才显示）", "(zoom in to street level to see it)")}</span>` : ""));
   $("mapLegend").innerHTML = parts.join("");
 }
 
@@ -3245,6 +3287,7 @@ function drawCandidates() {
       title: c.address, keyboard: true
     }).on("click", () => showCandidateOnMap(c.id, false)).addTo(candLayer);
   }
+  refreshFsLayer();
 }
 let popupCandId = null, candPopup = null;   // 地图上正在显示哪个候选房源的弹出框（查询完成后要刷新）
 function showCandidateOnMap(id, pan) {
@@ -3256,7 +3299,7 @@ function showCandidateOnMap(id, pan) {
   candPopup = L.popup({ maxWidth: 300 }).setLatLng([c.pt[1], c.pt[0]]).setContent(
     `<div class="pop-addr">#${c.no} ${esc(c.address)}</div>` +
     `<div>${esc(factsLine(c))}</div>` +
-    `<div class="pop-checks">${["strata", "flood", "fire", "crime", "school"].map(id => miniCheck(id, resultOf(checkDef(id), c))).join("")}</div>` +
+    `<div class="pop-checks">${["strata", "flood", "fire", "crime", "school", "fengshui"].filter(id => checkDef(id)).map(id => miniCheck(id, resultOf(checkDef(id), c))).join("")}</div>` +
     `<div>${c.checks ? (ev.ok ? "✓ " + (c.price == null ? T("符合已知条件（价格还没填）", "Matches what we know (no price yet)") : T("符合条件", "Matches")) : T("✗ 不符合：", "✗ Doesn't match: ") + esc(ev.why.join(T("、", ", ")))) : T("查询中…", "Checking…")}</div>` +
     `<a href="#cand-${c.id}" data-jump="${c.id}">${T("看详细 ↓", "Details ↓")}</a>`).openOn(map);
   popupCandId = id;   // 要在 openOn 之后设：打开新弹出框时会先关掉旧的（关掉时会清空这个记录）
@@ -3587,12 +3630,13 @@ async function addCandidate(row, unit) {
 }
 async function recheck(id) {
   const c = state.candidates.find(x => x.id === id); if (!c) return;
-  c.checks = null; renderCandidates(); drawCandidates();
+  c.checks = null; c.fengshui = null; renderCandidates(); drawCandidates();
   const res = await runChecks({ pt: c.pt, ring: c.ring, area: c.area, units: c.strataLots || 0, unit: c.unit }, null, c);
   const live = state.candidates.find(x => x.id === id); if (!live) return;
   live.checks = res; live.checkedAt = today(); live.checkedLang = GEP.lang;   // 检查结果的文字是哪种语言
   saveState(); renderCandidates(); drawCandidates();
   if (popupCandId === id && candPopup && candPopup.isOpen()) showCandidateOnMap(id, false);
+  refreshFengshui(id);   // 其他检查都显示出来以后，再在后台查风水
 }
 let focusedId = null;   // 最近加入或点选的候选房源，卡片加个框
 function focusCard(id) {
@@ -3676,10 +3720,11 @@ function candCard(c) {
     <div class="cand-actions">
       <button class="btn small" type="button" data-act="map">${T("在地图上看", "Show on map")}</button>
       ${c.url ? `<a class="btn small" href="${esc(c.url)}" target="_blank" rel="noopener">${T("房源链接", "Listing")} ↗</a>` : ""}
+      ${FS_READY ? `<a class="btn small" href="fengshui.html?hh=${encodeURIComponent(c.id)}">${T("风水详情 →", "Feng shui details →")}</a>` : ""}
       <button class="btn small" type="button" data-act="recheck">${T("重新检查", "Check again")}</button>
       <button class="btn small" type="button" data-act="delete">${T("删除", "Remove")}</button>
     </div>
-    <div class="later-row">${T("以后添加：", "Coming later: ")}${CHECKS.filter(x => x.later).map(x => `<span class="later-tag">${x.name}</span>`).join("")}</div>
+    ${CHECKS.some(x => x.later) ? `<div class="later-row">${T("以后添加：", "Coming later: ")}${CHECKS.filter(x => x.later).map(x => `<span class="later-tag">${x.name}</span>`).join("")}</div>` : ""}
   </div>`;
 }
 
@@ -3697,7 +3742,9 @@ function renderCandidates() {
   const s = state.ui.sort;
   shown = shown.slice().sort((a, b) =>
     s === "price" ? (a.c.price ?? Infinity) - (b.c.price ?? Infinity) :
-    s === "match" ? (b.ev.ok - a.ev.ok) || a.c.no - b.c.no : a.c.no - b.c.no);
+    s === "match" ? (b.ev.ok - a.ev.ok) || a.c.no - b.c.no :
+    s === "fengshui" ? ((b.c.fengshui && b.c.fengshui.fs ? b.c.fengshui.fs.std : -1) - (a.c.fengshui && a.c.fengshui.fs ? a.c.fengshui.fs.std : -1)) || a.c.no - b.c.no :
+    a.c.no - b.c.no);
   $("candList").innerHTML = shown.length ? shown.map(x => candCard(x.c)).join("")
     : `<div class="empty">${state.candidates.length ? T("没有符合条件的房源。", "No homes match.") : T("还没有候选房源。在上面输入地址，或在地图上点一个房子。", "No shortlisted homes yet. Enter an address above, or click a house on the map.")}</div>`;
 }
@@ -3721,6 +3768,7 @@ function wireCandidates() {
       const c = state.candidates.find(x => x.id === id);
       if (c && confirm(T(`从候选清单删除「${c.address}」？`, `Remove "${c.address}" from your shortlist?`))) {
         state.candidates = state.candidates.filter(x => x.id !== id);
+        if (FS_READY) FS.setHhOverride(id, null);   // 风水页给这间房调过的朝向也一起删掉
         saveState(); renderCandidates(); drawCandidates(); lotLayer.clearLayers(); map.closePopup();
       }
     }
@@ -4026,6 +4074,8 @@ async function useRegion(code) {
   // 以前查询失败、还没查，或者是用另一种语言查的候选房源，自动再查一次（以前没有记录语言的都是中文）
   for (const c of state.candidates) {
     if (!c.checks || Object.values(c.checks).some(r => r.level === "err") || (c.checkedLang || "zh") !== GEP.lang) recheck(c.id);
+    // 其他检查不用重查、只是风水要更新（还没查过风水、在风水页调过朝向或年份）：只重查风水
+    else if (FS_READY && fsNeedsRefresh(c)) refreshFengshui(c.id);
   }
 }
 
@@ -4044,6 +4094,10 @@ async function useRegion(code) {
     e.preventDefault(); focusCard(a.dataset.jump);
   });
   await useRegion(state.region);
+  // 在风水页调了朝向 / 建成年份以后回到这一页（同一个分页返回，或另一个分页里改的）：只重查有变化的那几间的风水
+  window.addEventListener("storage", e => { if (FS_READY && e.key === FS.HH_KEY) syncFengshui(); });
+  window.addEventListener("pageshow", e => { if (e.persisted) syncFengshui(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncFengshui(); });
 })();
 </script>
 </body>

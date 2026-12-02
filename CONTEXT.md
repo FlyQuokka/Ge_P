@@ -504,7 +504,7 @@ Ge_P/                              ← 仓库根目录
   header 里原来放的控件（例如黄金石油页的货币选择）会被移到导航栏右边，旁边是「中文 / EN」切换；手机上导航换到单独一行。
   各页自己的 `<style>` 只放这一页专用的样式（图表颜色等）。基础颜色（`--page`、`--ink` 等）只在 `site.css` 里，图表的对比度是按这些颜色检查过的，改之前要重新检查。
 - **改了 `assets/` 里的文件**：把所有页面引用它的版本号加 1（例如 `?v=3` 改成 `?v=4`），否则浏览器可能要 10 分钟后才会用新的。
-  2026-12-02 起：`site.css`、`site.js` 是 `?v=3`，`tools.js` 是 `?v=6`，`fengshui.js` 是 `?v=9`，`au_address.js` 是 `?v=4`，`reverse_hunt.js` 是 `?v=3`，`calendar.js`、`cn_districts.js`、`ziwei.js`、`i18n.js` 是 `?v=1`。
+  2026-12-02 起：`site.css`、`site.js` 是 `?v=3`，`tools.js` 是 `?v=6`，`fengshui.js` 是 `?v=10`（首页、风水页、找房页都引用），`au_address.js` 是 `?v=4`，`reverse_hunt.js` 是 `?v=3`，`calendar.js`、`cn_districts.js`、`ziwei.js`、`i18n.js` 是 `?v=1`。
 - **加一个新工具**（例如股票）：① 新建页面（照着现有页面的开头和 header）；② 在 `tools.js` 的 `GEP_PAGES` 加一行，`GEP_TOOLS` 里那一项改成 `live` 并填上 `href`；
   ③ 想在首页卡片上显示数字，就在 `index.html` 的 `METRICS` 里加一个同名函数；④ 需要每天更新数据的话，照着其他 `scripts/update_*.rb` 写脚本，
   在 `.github/workflows/update-data.yml` 加一步，并在 `scripts/track_failures.rb` 的 `SOURCES` 里登记（首页卡片的 `sources` 也填上）；
@@ -599,9 +599,18 @@ Ge_P/                              ← 仓库根目录
 **数据和许可**（页脚都写了）：OpenStreetMap（ODbL，注明 © OpenStreetMap 贡献者）、Open-Meteo（CC BY 4.0）+ Copernicus DEM GLO-90（© DLR、© Airbus，Copernicus 计划）、
 Nominatim（使用规定：每秒最多 1 次、不能做输入联想，所以只在按“查找”时查）、各州航拍图（同找房页）。OpenStreetMap 是志愿者画的，可能漏掉新的变电站、私人医院等。
 
-**下一步（用户说“后面再融入进找房那里”）**：找房页每个候选房源加「风水」一行（`FengShui.check()`：用地块边界自动估计朝向、跑 `evaluate()`，显示两种分数和最重要的几条）；
-地图上的「风水」图层（`mapLayer()`：坐向线、八方分界、周边的煞）；候选房源卡片加“在风水页打开”（用上面的网址参数）；然后把 `ready` 改成 true。
-找房页没有建成年份，要让用户填，或默认用现在的元运。
+**和找房页融合（2026-12-02）**：`FengShui.ready` = true，找房页引用 `calendar.js` 和 `fengshui.js`。
+- 每个候选房源多一个「风水」大方框：坐向、不对调 / 对调两个分数、最需要注意的一条；说明里写朝向是怎么来的（按地块对着路的那条边自动估计，或用风水页设定的）、
+  按哪一运起盘、向首向星和坐山山星、要注意的和好的峦头。风水要查 OpenStreetMap 和地形（一间约 3–5 秒），所以**不放在 `c.checks` 里**：
+  其他检查先显示，风水在后台一间一间地查（`fengshui.js` 里排队，不同时发很多请求），结果存在候选房源的 `c.fengshui`（带 `lang`，换语言会重查）。
+  函数：找房页的 `refreshFengshui(id)`、`fsNeedsRefresh(c)`、`syncFengshui()`；`fengshui.js` 的 `check(cand)` 返回 `{ level, text, detail, fs }`（`fs` = 地图图层和排序用的数据）。
+- 卡片上的「风水详情 →」打开 `fengshui.html?hh=候选房源 id`：风水页从找房页的资料读地址、地块边界，自动估计朝向、直接出结果，上方说明这是哪一间并有「回到找房页」。
+  网址里的 `hh` 读完就去掉（刷新不会又跳回去）。在风水页拖箭头 / 填度数 / 填建成年份，会写进浏览器的 `ge_p_fengshui_hh`（`{ 候选房源 id: { facing 真北度数, year } }`），
+  **只由风水页写、找房页只读**（两页同时开着也不会互相覆盖找房页的资料）；找房页在载入、切回这个分页、另一个分页改了（`storage` 事件）时比对，有变化的那间只重查风水。
+  在风水页把房子换到 150 米以外就不再算是那个候选房源。找房页删除候选房源时，`ge_p_fengshui_hh` 里它的那条也删掉。
+- 地图「风水」图层（放大到 15 级以上）：每个查过风水的候选房源画红色朝向箭头、灰色坐方虚线、罗盘八方分界线，以及要注意（红点）/ 好的（绿点）周边东西，点开有说明；图例在地图下面。
+- 排序多了「按风水分（高到低）」（按不对调的分数）。地图弹出框也有风水一行。
+- 找房页没有建成年份：在风水页填（会同步回来）；没填就按现在的元运。全家八字 / 紫微只在风水页算（出生资料不进找房页）。
 
 ## 首次设置步骤（只做一次）
 
@@ -671,6 +680,7 @@ ruby scripts/update_longrun.rb
   塔州的 11 项检查、SES 全州洪水图按点查、学校名单网页现查、没有犯罪数据时的说明；首页找房卡片变成 6 个州；`tools.js` 升到 `?v=4`。
 - 2026-11-29：全站加入中英文切换（新增 `assets/i18n.js`；四个页面、`site.js`、`site.css`、`tools.js`、`fengshui.js`、`events.json`、`cities.json` 加了英文），
   共用文件升到 `?v=3`；找房页手机上选州按钮放不下（看不到「南澳」）的问题修好了。
+- 2026-12-02（三）：风水融入找房页：每个候选房源加「风水」大方框（后台查、结果存 `c.fengshui`）、「风水详情 →」打开风水页（`?hh=`）、地图「风水」图层和图例、按风水分排序；风水页调的朝向和建成年份经 `ge_p_fengshui_hh` 同步回找房页。地图罗盘线条改成深红（`FS.LUO_COLOR`）、更粗、不透明。`fengshui.js` 升到 v0.3（`?v=10`）。
 - 2026-12-02（二）：地图大太极罗盘加「线条」开关：八宫线 / 二十四山线（默认）/ 加正中线。盘内画二十四山分界（虚线）和每山正中线（点线），向全城延伸的放射线也跟着加；选择存在 `st.luoLines`。`fengshui.js` 的 `mapLuopanSvg()` 多了 `lines` 参数，升到 `?v=9`。
 - 2026-12-02：风水页检查修正：紫微命盘的庙旺利陷和禄权科忌标记原来显示成空白（页面读了 ziwei.js 里没有的字段）；`au_address.js` 的地址解析只在地址末尾认州名
   （原来 Victoria St、Queensland Rd、Tasmania Cres 会被当成州名把街名吃掉，"Western / South Australia" 全称也认不出），升到 `?v=4`；
