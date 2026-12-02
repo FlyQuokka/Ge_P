@@ -206,6 +206,8 @@
     /* 手机上输入框字号至少 16px，避免 iPhone 自动放大页面 */
     input, select, textarea { font-size: 16px; }
     .add-row { flex-direction: column; }
+    /* 按钮组放不下时（英文的"No higher than the Greater Melbourne average"、"Within 5 km"等），按钮里的字换行，不被截掉 */
+    .seg:not(.region-seg) button { white-space: normal; line-height: 1.25; padding: 5px 8px; }
   }
 </style>
 </head>
@@ -1137,12 +1139,25 @@ async function arcQuery(layerUrl, params) {
   const all = { f: "json", returnGeometry: false, outFields: "*", ...params };
   for (const [k, v] of Object.entries(all)) u.searchParams.set(k, typeof v === "object" ? JSON.stringify(v) : String(v));
   // 网址太长（例如带着整块地的边界）时有的服务器（维州 Vicmap）会拒绝，改成用表单发送
-  const send = () => u.href.length > 1800 ? fetch(`${layerUrl}/query`, { method: "POST", body: u.searchParams }) : fetch(u);
-  // 政府服务器有时刚"醒来"会连不上，等一秒再试一次
-  const res = await send().catch(() => new Promise(r => setTimeout(r, 1000)).then(send));
-  if (!res.ok) throw new Error(T("政府地图服务没有响应（", "The government map service did not respond (") + res.status + T("）", ")"));
-  const j = await res.json();
-  if (j.error) throw new Error(j.error.message || T("查询出错", "Query failed"));
+  const attempt = async ms => {
+    const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ms);
+    try {
+      const res = u.href.length > 1800 ? await fetch(`${layerUrl}/query`, { method: "POST", body: u.searchParams, signal: ac.signal })
+                                       : await fetch(u, { signal: ac.signal });
+      if (!res.ok) throw new Error(T("政府地图服务没有响应（", "The government map service did not respond (") + res.status + T("）", ")"));
+      const j = await res.json();
+      if (j.error) throw new Error(j.error.message || T("查询出错", "Query failed"));
+      return j;
+    } catch (e) {
+      if (e.name === "AbortError") throw new Error(T("政府地图服务太久没有回应", "The government map service took too long to respond"));
+      throw e;
+    } finally { clearTimeout(timer); }
+  };
+  // 政府服务器有时连不上、有时会卡住（例如西澳的污染场地图层偶尔 20 秒没反应、最后报错）：
+  // 第一次最多等 10 秒，不行就隔一下再试一次（第二次通常很快），第二次最多等 15 秒
+  let j;
+  try { j = await attempt(10000); }
+  catch (e) { await new Promise(r => setTimeout(r, 800)); j = await attempt(15000); }
   return (j.features || []).map(f => ({ ...f.attributes, _geom: f.geometry }));
 }
 const slip = (layer, params) => arcQuery(`${SLIP}/${layer}`, params);   // 西澳政府地图服务（SLIP）
@@ -2076,7 +2091,9 @@ const activeChecks = () => CHECKS.filter(c => !c.later && (!c.region || c.region
 const checkDef = id => activeChecks().find(c => c.id === id);
 const LEVEL = GEP.en ? { ok: ["✓", "OK"], info: ["i", "Info"], warn: ["!", "Note"], bad: ["✗", "Risk"], err: ["?", "Unavailable"], pending: ["…", "Checking"] } : { ok: ["✓", "正常"], info: ["i", "信息"], warn: ["!", "注意"], bad: ["✗", "风险"], err: ["?", "查不到"], pending: ["…", "查询中"] };
 // 某个候选房源某一项检查的结果
-const resultOf = (def, c) => def.live ? def.live(c) : (c.checks && c.checks[def.id]);
+// 正在查的候选房源已经查完的那几项（只放在内存里，不保存；全部查完后才写进 c.checks）
+const partialChecks = new Map();
+const resultOf = (def, c) => def.live ? def.live(c) : c.checks ? c.checks[def.id] : (partialChecks.get(c.id) || {})[def.id];
 
 // 新州规划分区的中文名
 const NSW_ZONE_CN = GEP.en ? {} : {   // 英文网页直接显示原来的英文名
@@ -2733,7 +2750,8 @@ function dataArrived() {
   });
 }
 
-async function runChecks(site, ids, cand) {
+// onEach(id, 结果)：每查完一项就调用一次（候选房源卡片用它一项一项地先显示出来）
+async function runChecks(site, ids, cand, onEach) {
   const out = {};
   // 规划要用到 strata 的结果，所以先查 strata
   const list = activeChecks().filter(c => !c.live && (!ids || ids.includes(c.id)));
@@ -2742,6 +2760,7 @@ async function runChecks(site, ids, cand) {
     await Promise.all(group.map(async c => {
       try { out[c.id] = await c.run(site, cand ? { ...cand, checks: { ...(cand.checks || {}), ...out } } : { checks: out }); }
       catch (e) { out[c.id] = { level: "err", text: T("查询失败，稍后点「重新检查」", "The check failed; try 'Check again' later"), detail: String(e.message || e) }; }
+      if (onEach) onEach(c.id, out[c.id]);
     }));
   }
   return out;
@@ -3631,7 +3650,16 @@ async function addCandidate(row, unit) {
 async function recheck(id) {
   const c = state.candidates.find(x => x.id === id); if (!c) return;
   c.checks = null; c.fengshui = null; renderCandidates(); drawCandidates();
-  const res = await runChecks({ pt: c.pt, ring: c.ring, area: c.area, units: c.strataLots || 0, unit: c.unit }, null, c);
+  // 查完一项就先显示一项（某个政府图层卡住时，只有那一行等着，其他的照常出来；"符合 / 不符合"等全部查完才判断）
+  partialChecks.set(id, {});
+  let paint = null;
+  const res = await runChecks({ pt: c.pt, ring: c.ring, area: c.area, units: c.strataLots || 0, unit: c.unit }, null, c, (cid, r) => {
+    const p = partialChecks.get(id); if (!p) return;
+    p[cid] = r;
+    clearTimeout(paint); paint = setTimeout(renderCandidates, 120);
+  });
+  clearTimeout(paint);
+  partialChecks.delete(id);
   const live = state.candidates.find(x => x.id === id); if (!live) return;
   live.checks = res; live.checkedAt = today(); live.checkedLang = GEP.lang;   // 检查结果的文字是哪种语言
   saveState(); renderCandidates(); drawCandidates();
