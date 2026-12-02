@@ -1288,7 +1288,8 @@
           forWho.sleep.push(m.name);
         }
         const starStudy = dv.mtn === 4 || dv.fac === 4 || (dv.mtn === 1 && dv.fac === 4) || (dv.mtn === 4 && dv.fac === 1);
-        if (!badState(ms) && ((zwStudy && !baziAvoid) || (m.role === "child" && (baziFav || starStudy)))) {
+        // 读书位不放在生年化忌方（原来文昌、化科和化忌同方位时，会同时说"适合读书"又说"化忌方"）
+        if (!badState(ms) && !zwJi && ((zwStudy && !baziAvoid) || (m.role === "child" && (baziFav || starStudy)))) {
           forWho.study.push(m.name);
         }
         if ((baziAvoid && zwJi) || (badState(ms) && baziAvoid)) {

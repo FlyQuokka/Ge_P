@@ -235,8 +235,8 @@
 </head>
 <body>
 <header class="site-header" id="siteHeader" data-page="househunt"></header>
-<script src="assets/tools.js?v=7"></script>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/tools.js?v=8"></script>
+<script src="assets/site.js?v=4"></script>
 <main>
   <div class="title-row">
     <h1 id="pageTitle" data-en="Home finder">找房助手</h1>
@@ -653,7 +653,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <!-- 风水：每个候选房源的「风水」一行和地图上的「风水」图层（计算都在 assets/fengshui.js，和风水页共用） -->
 <script src="assets/calendar.js?v=1"></script>
-<script src="assets/fengshui.js?v=10"></script>
+<script src="assets/fengshui.js?v=11"></script>
 <script>
 // ============================================================
 //  设置
@@ -4324,7 +4324,12 @@ async function useRegion(code) {
     const a = e.target.closest("a[data-jump]"); if (!a) return;
     e.preventDefault(); focusCard(a.dataset.jump);
   });
+  // 命理页等链接过来（househunt.html#cand-<id>）：切到那间房所在的州，再跳到它的卡片
+  const jumpId = decodeURIComponent((location.hash.match(/^#cand-(.+)$/) || [])[1] || "");
+  const jumpReg = jumpId && Object.keys(REGIONS).find(code => state.regions[code].candidates.some(c => c.id === jumpId));
+  if (jumpReg) state.region = jumpReg;
   await useRegion(state.region);
+  if (jumpReg) focusCard(jumpId);
   // 在风水页调了朝向 / 建成年份以后回到这一页（同一个分页返回，或另一个分页里改的）：只重查有变化的那几间的风水
   window.addEventListener("storage", e => { if (FS_READY && e.key === FS.HH_KEY) syncFengshui(); });
   window.addEventListener("pageshow", e => { if (e.persisted) syncFengshui(); });

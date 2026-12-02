@@ -1,0 +1,883 @@
+<!doctype html>
+<!-- 命理页：八字、紫微斗数、七政四余、西洋占星四种方法排盘，看年 / 月 / 日运势并互相对照；和风水页、找房页连起来。放置位置：仓库根目录 mingli.html -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/i18n.js?v=1"></script>
+<title data-en="Birth chart · Ge_P Toolbox">命理 · Ge_P 工具箱</title>
+<meta name="description" content="按出生日期、时间和地点排八字、紫微斗数、七政四余和西洋星盘（上升星座等），看今年、本月、今天的运势，四种方法互相对照；再接到风水和找房。全部在浏览器里算。"
+      data-en-content="BaZi, Zi Wei Dou Shu, the Seven Governors and a Western birth chart (rising sign and more) from your birth date, time and place; this year's, month's and today's outlook with the four methods side by side, linked to feng shui and the home finder. Everything is calculated in your browser.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<style>
+  :root {
+    /* 全站共用的颜色在 assets/site.css；这里只放这一页专用的（和风水页一样） */
+    --good: #1a7f37; --warn: #b25e00; --bad: #c9302c; --info: #2a62c9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --good: #3fb950; --warn: #d29922; --bad: #f85149; --info: #58a6ff; }
+  }
+  :root[data-theme="dark"] { --good: #3fb950; --warn: #d29922; --bad: #f85149; --info: #58a6ff; }
+
+  h3 { font-size: 15px; margin: 18px 0 8px; }
+  [hidden] { display: none !important; }
+  .error { color: var(--bad); }
+  .step { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; align-items: center; justify-content: center;
+          background: var(--c-violet-bg); color: var(--c-violet); font-weight: 700; font-size: 13px; margin-right: 8px; vertical-align: 1px; }
+  .card h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0; }
+  .card h2 small { font-weight: 500; font-size: 13px; color: var(--muted); margin-left: 8px; }
+
+  /* 表单（和风水页同一套样子） */
+  .form { display: grid; gap: 12px; }
+  .row { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: start; }
+  .row > .lbl { color: var(--ink-2); font-size: 14px; padding-top: 6px; }
+  .ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+  input, select { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); min-width: 0; }
+  input[type="checkbox"] { padding: 0; }
+  .btn { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+         cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .btn:hover { border-color: var(--ink-2); }
+  .btn.small { font-size: 13px; padding: 4px 10px; }
+  .btn[disabled] { opacity: .5; pointer-events: none; }
+  .note-box { font-size: 13px; color: var(--ink-2); background: var(--page); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; line-height: 1.6; }
+  .mtabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+  .mtabs button { font: inherit; font-size: 13.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--page); color: var(--ink-2); cursor: pointer; }
+  .mtabs button[aria-selected="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .mtabs button.add { border-style: dashed; font-weight: 500; }
+  .geo-list { display: grid; gap: 6px; margin-top: 6px; width: 100%; }
+  .geo-list .g { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 13px; border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; }
+
+  /* 有利 / 平 / 要注意：符号 + 文字 + 颜色 */
+  .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; color: var(--muted); }
+  .chip.good { color: var(--good); border-color: var(--good); }
+  .chip.bad { color: var(--warn); border-color: var(--warn); }
+  .chip small { font-weight: 500; opacity: .85; }
+  .agree { font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+  .agree.conflict { color: var(--bad); }
+  .agree b { font-weight: 650; }
+
+  /* 运势对照表：桌面上一行一个话题，手机上每个话题一块 */
+  .ftable { display: grid; border-top: 1px solid var(--grid); margin-top: 10px; }
+  .frow { display: grid; grid-template-columns: 96px repeat(4, minmax(0, 1fr)) minmax(0, 1.7fr); gap: 8px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--grid); }
+  .frow.head { color: var(--muted); font-size: 12.5px; padding: 6px 0; }
+  .frow .tn { font-weight: 650; font-size: 14px; }
+  .frow .sl { display: none; }
+  .seg-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ctx { font-size: 13.5px; color: var(--ink-2); margin: 10px 0 0; line-height: 1.6; }
+  details.sys { border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; margin-top: 8px; background: var(--page); }
+  details.sys summary { cursor: pointer; font-weight: 650; font-size: 14px; }
+  .why { display: grid; gap: 2px; margin: 6px 0 4px; font-size: 13px; color: var(--ink-2); }
+  .why .t { font-weight: 650; color: var(--ink); margin-top: 6px; }
+  .why .v { font-variant-numeric: tabular-nums; color: var(--muted); margin-left: 4px; font-size: 12px; }
+
+  /* 总览 */
+  .sum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .sum-card { border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; background: var(--page); font-size: 13.5px; line-height: 1.6; }
+  .sum-card .h { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+  .sum-card .big { font-size: 17px; font-weight: 700; line-height: 1.35; }
+  .bullets { margin: 8px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.7; }
+  .bullets li { margin: 2px 0; }
+
+  /* 表格 */
+  .tablewrap { overflow-x: auto; }
+  table.t { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+  table.t th, table.t td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--grid); vertical-align: top; }
+  table.t th { color: var(--muted); font-weight: 500; font-size: 12.5px; white-space: nowrap; }
+  table.t tr.now td { background: var(--c-violet-bg); }
+  table.t td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.pillars { border-collapse: collapse; font-size: 14px; min-width: 320px; }
+  table.pillars th, table.pillars td { text-align: center; padding: 5px 10px; border-top: 1px solid var(--grid); }
+  table.pillars th { color: var(--muted); font-weight: 500; font-size: 12.5px; text-align: left; }
+  table.pillars .gz { font-size: 24px; font-weight: 700; line-height: 1.2; }
+  table.pillars .ten { font-size: 12px; color: var(--ink-2); }
+  table.pillars .hid { font-size: 12px; color: var(--muted); }
+  table.pillars .dm { color: var(--c-red); }
+  .bars { display: grid; gap: 6px; max-width: 420px; }
+  .bar { display: grid; grid-template-columns: 50px 1fr 74px; gap: 8px; align-items: center; font-size: 13px; }
+  .bar .track { height: 10px; background: var(--grid); border-radius: 4px; overflow: hidden; }
+  .bar .track i { display: block; height: 100%; background: var(--c-violet); border-radius: 0 4px 4px 0; }
+  .bar .val { color: var(--ink-2); font-size: 12.5px; white-space: nowrap; }
+  .tag { display: inline-block; font-size: 11.5px; border-radius: 999px; padding: 0 7px; border: 1px solid var(--border); color: var(--ink-2); margin-left: 4px; }
+  .tag.fav { border-color: var(--good); color: var(--good); } .tag.avoid { border-color: var(--warn); color: var(--warn); }
+  .lists2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .lists2 > *, .wheel-wrap > *, .sum-grid > *, .frow > * { min-width: 0; }
+
+  /* 十二宫方盘（紫微、七政四余共用） */
+  .zw-wrap { overflow-x: auto; margin-top: 10px; }
+  .zw-board { display: grid; grid-template-columns: repeat(4, minmax(136px, 1fr)); gap: 5px; min-width: 560px; }
+  .zw-cell { border: 1px solid var(--border); border-radius: 9px; padding: 6px 8px; background: var(--surface); min-height: 104px; display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; position: relative; }
+  .zw-cell.is-ming { border-color: var(--c-red); box-shadow: inset 0 0 0 1px var(--c-red); }
+  .zw-cell.is-tz { border-color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+  .zw-cell .flag { position: absolute; top: 4px; right: 5px; font-size: 10.5px; font-weight: 700; color: var(--c-violet); background: var(--c-violet-bg); border-radius: 4px; padding: 0 4px; }
+  .zw-maj { display: flex; flex-wrap: wrap; gap: 3px 6px; font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.3; padding-right: 30px; }
+  .zw-maj small { font-weight: 500; font-size: 11px; color: var(--muted); }
+  .zw-min { display: flex; flex-wrap: wrap; gap: 2px 5px; font-size: 11.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.35; }
+  .zw-min .sha { color: var(--warn); }
+  .hua { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 0 4px; border-radius: 4px; margin-left: 2px; color: #fff; vertical-align: 1px; }
+  .hua-lu { background: #1a7f37; } .hua-quan { background: #2a62c9; } .hua-ke { background: #0f8a94; } .hua-ji { background: #c9302c; }
+  .hua.ln { outline: 1.5px dashed currentColor; outline-offset: -1px; background: transparent; }
+  .hua-lu.ln { color: var(--good); } .hua-quan.ln { color: var(--info); } .hua-ke.ln { color: var(--c-teal); } .hua-ji.ln { color: var(--bad); }
+  .zw-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; border-top: 1px dashed var(--grid); padding-top: 4px; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+  .zw-pname { font-weight: 700; color: var(--ink-2); }
+  .zw-cell.is-ming .zw-pname { color: var(--c-red); }
+  .zw-cell.is-tz .zw-pname { color: var(--good); }
+  .zw-mid { grid-column: 2 / 4; grid-row: 2 / 4; border: 1px dashed var(--border); border-radius: 9px; padding: 12px 14px; background: var(--page); display: flex; flex-direction: column; justify-content: center; gap: 6px; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+  .zw-mid b { color: var(--ink); }
+  .qz-body { display: block; font-size: 12.5px; font-weight: 650; color: var(--ink); }
+  .qz-body small { font-weight: 500; color: var(--muted); font-size: 11px; }
+  .qz-body.rx::after { content: " ℞"; color: var(--muted); font-weight: 500; }
+
+  /* 西洋星盘 */
+  .wheel-wrap { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 18px; align-items: start; }
+  .wheel { width: 100%; height: auto; display: block; }
+  .big3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  .glyph { font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols", "Noto Sans Symbols 2", sans-serif; }
+
+  /* 方位表 */
+  .dtable td.v { white-space: nowrap; }
+  .pill { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border); margin: 1px 2px 1px 0; white-space: nowrap; }
+  .pill.good { color: var(--good); border-color: var(--good); } .pill.bad { color: var(--warn); border-color: var(--warn); } .pill.conf { color: var(--bad); border-color: var(--bad); }
+  .days { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
+  .day { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; background: var(--page); line-height: 1.5; }
+  .day b { font-size: 14px; }
+  .day.good { border-color: var(--good); }
+  .hh { display: grid; gap: 8px; margin-top: 8px; }
+  .hh-card { border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; background: var(--page); font-size: 13.5px; line-height: 1.55; }
+  .hh-card .top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+  .hh-card ul { margin: 6px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 13px; }
+
+  @media (max-width: 720px) {
+    .wheel-wrap, .lists2 { grid-template-columns: 1fr; }
+    .wheel-wrap svg { max-width: 360px; margin: 0 auto; }
+  }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 1fr; gap: 4px; }
+    .row > .lbl { padding-top: 0; }
+    .frow { grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+    .frow.head { display: none; }
+    .frow .tn, .frow .agree { grid-column: 1 / -1; }
+    .frow .sl { display: inline; font-size: 12px; color: var(--muted); margin-right: 4px; }
+    .big3 { grid-template-columns: 1fr; }
+    table.pillars { min-width: 0; width: 100%; }
+    table.pillars th, table.pillars td { padding: 4px 3px; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header" id="siteHeader" data-page="mingli"></header>
+<script src="assets/tools.js?v=8"></script>
+<script src="assets/site.js?v=4"></script>
+<main>
+  <h1 data-en="Birth chart & outlook">个人命理与运势</h1>
+  <p class="sub" data-en="BaZi, Zi Wei Dou Shu, the Seven Governors (Qi Zheng Si Yu) and Western astrology from one set of birth details — with this year's, month's and today's outlook, the four methods side by side, and links to the feng shui and home finder pages.">
+    同一份出生资料，排八字、紫微斗数、七政四余和西洋星盘（上升星座等）；看今年、本月、今天的运势，四种方法并排对照、说法不一的地方直接标出来；再连到风水和找房。</p>
+
+  <section class="card" id="cBirth">
+    <h2><span class="step">1</span><span data-en="Birth details">出生资料</span></h2>
+    <div class="mtabs" id="people" role="tablist"></div>
+    <div class="form">
+      <div class="row"><span class="lbl" data-en="Name & gender">称呼和性别</span>
+        <div class="ctl"><input type="text" id="fName" style="width:150px" data-en-placeholder="Name, e.g. Me" placeholder="称呼，例如：我" data-en-aria-label="Name" aria-label="称呼">
+          <select id="fGender" data-en-aria-label="Gender" aria-label="性别">
+            <option value="" data-en="Gender (needed for luck cycles and Ming Gua)">性别（大运、命卦要用）</option>
+            <option value="M" data-en="Male">男</option><option value="F" data-en="Female">女</option></select></div></div>
+      <div class="row"><span class="lbl" data-en="Born">出生日期时间</span>
+        <div class="ctl"><input type="date" id="fDate" min="1901-01-01" max="2099-12-31" data-en-aria-label="Birth date" aria-label="出生日期">
+          <input type="time" id="fTime" data-en-aria-label="Birth time" aria-label="出生时间">
+          <label class="check"><input type="checkbox" id="fNoTime"><span data-en="Time unknown">不知道几点</span></label></div></div>
+      <div class="row"><span class="lbl" data-en="Birthplace">出生地</span>
+        <div class="ctl"><select id="fPlace" data-en-aria-label="Birthplace" aria-label="出生地"></select>
+          <select id="fDist" hidden data-en-aria-label="District" aria-label="区县"></select></div></div>
+      <div class="row" id="rowPrecise" hidden><span class="lbl" data-en="Exact spot (optional)">精确位置（可选）</span>
+        <div class="ctl"><input type="text" id="fGeoQ" style="width:220px" data-en-placeholder="e.g. a town or hospital" placeholder="例如：萧山区瓜沥镇、某某医院" data-en-aria-label="Place name" aria-label="地名">
+          <button type="button" class="btn small" id="fGeoBtn" data-en="Look up">按地名查经纬度</button>
+          <div class="geo-list" id="fGeoRes"></div></div></div>
+      <div class="row" id="rowCustom" hidden><span class="lbl" data-en="Time zone & position">时区和经纬度</span>
+        <div class="ctl"><span>UTC</span><input type="number" id="fOff" step="0.5" min="-12" max="14" style="width:80px" placeholder="+8" aria-label="UTC">
+          <span data-en="Lng">经度</span><input type="number" id="fLng" step="0.01" min="-180" max="180" style="width:96px" placeholder="116.40">
+          <span data-en="Lat">纬度</span><input type="number" id="fLat" step="0.01" min="-90" max="90" style="width:90px" placeholder="39.90"></div></div>
+      <div class="row"><span class="lbl" data-en="Options">选项</span>
+        <div class="ctl"><label class="check"><input type="checkbox" id="fSolar" checked><span data-en="True solar time (BaZi, Zi Wei)">真太阳时（八字、紫微用）</span></label>
+          <select id="fZi" data-en-aria-label="Day change" aria-label="换日">
+            <option value="23" data-en="Day changes at 23:00">23 点换日（子初换日）</option>
+            <option value="0" data-en="Day changes at midnight (late Zi hour)">0 点换日（夜子时）</option></select></div></div>
+      <p class="hint" id="placeNote"></p>
+      <div class="ctl">
+        <label class="check"><input type="checkbox" id="fRemember"><span data-en="Remember on this device (shared with the Feng shui page)">记住出生资料（存在这台设备的浏览器里，和风水页共用）</span></label>
+        <button type="button" class="btn small" id="fRemove" hidden data-en="Remove this person">移除这个人</button>
+        <button type="button" class="btn small" id="fClear" data-en="Clear birth details">清除出生资料</button>
+      </div>
+      <p class="hint" data-en="Privacy: birth details are only used in your browser and never sent anywhere. 'Look up' sends only the place name to OpenStreetMap.">隐私：出生资料只在你的浏览器里算，不会发送到任何地方；“按地名查经纬度”只把地名发给 OpenStreetMap。</p>
+    </div>
+    <p class="error" id="formErr" hidden></p>
+  </section>
+
+  <div id="results" hidden>
+    <section class="card" id="cSummary"></section>
+    <section class="card" id="cFortune">
+      <h2><span class="step">2</span><span data-en="Outlook — four methods side by side">运势：四种方法对照</span></h2>
+      <div class="seg-row" style="margin-top:8px">
+        <div class="seg" id="perSeg" role="group" data-en-aria-label="Period" aria-label="时间">
+          <button type="button" data-v="year" data-en="This year">今年</button><button type="button" data-v="month" data-en="This month">本月</button>
+          <button type="button" data-v="day" data-en="Today">今天</button><button type="button" data-v="pick" data-en="Pick a day">选一天</button></div>
+        <input type="date" id="perDate" hidden data-en-aria-label="Date" aria-label="日期">
+      </div>
+      <div id="fortuneBody"></div>
+    </section>
+    <section class="card" id="cHome"></section>
+    <section class="card" id="cBazi"></section>
+    <section class="card" id="cZiwei"></section>
+    <section class="card" id="cQz"></section>
+    <section class="card" id="cWest"></section>
+  </div>
+
+  <footer>
+    <p data-l="zh">怎么算的：八字的节气、农历和真太阳时用 <code>assets/calendar.js</code>（VSOP87 / Meeus 天文算法，和风水页一样）；紫微斗数用 <code>assets/ziwei.js</code>（流月按“斗君”起，流日从流月命宫顺数）；
+      月亮按 Meeus《天文算法》第 47 章，水星到冥王星按美国 JPL 公布的行星近似轨道根数（地心黄经误差一般在 0.1° 以内）；上升点、天顶按格林尼治恒星时，宫位默认普拉西度制。
+      七政四余：二十八宿用《元史·历志》授时历黄道宿度、以角宿距星（Spica）的实际位置定起点并按岁差推算；十二宫默认“恒星制”（宫随星宿，子宫从女宿二度起），也可以换“回归制”（随节气，和西洋星座同界）；
+      罗睺、计都默认按星命家沿用的旧法（罗睺 = 月亮降交点、计都 = 升交点），也可以换清代新法；月孛 = 月亮平均远地点；紫气没有对应的天体，按《授时历》记载的位置和速度推算——这几样各家说法不同，页面上都可以切换。</p>
+    <p data-l="en">How it works: solar terms, the Chinese calendar and true solar time come from <code>assets/calendar.js</code> (VSOP87 / Meeus, as on the Feng shui page); Zi Wei from <code>assets/ziwei.js</code> (monthly palaces from the Dou Jun rule, daily palaces counted on from the monthly one).
+      The Moon follows Meeus, <i>Astronomical Algorithms</i> ch. 47; Mercury to Pluto use JPL's approximate orbital elements (geocentric longitude usually within 0.1°); the ascendant and midheaven use Greenwich sidereal time, with Placidus houses by default.
+      Seven Governors: the 28 mansions use the Yuan-dynasty Shoushi ecliptic widths, anchored on Spica and precessed to date; the 12 palaces are sidereal by default (switchable to tropical); Luohou is the descending node and Jidu the ascending node as most Chinese astrologers still use (switchable to the Qing convention);
+      Yuebei is the mean lunar apogee; Ziqi has no physical body and follows the Shoushi calendar's recorded position and rate. Schools differ on these, so each is a switch.</p>
+    <p data-l="zh">运势打分：每种方法按它自己的传统说法给每个话题打 −2 到 +2 分，只分“有利 / 平 / 要注意”三档。四种方法说法一致的地方比较可信；说法相反的地方标“说法不一”，不会硬凑成一个结论。这些都是传统文化里的看法，<b>仅供参考</b>，不能代替医疗、法律、财务等专业意见。</p>
+    <p data-l="en">Scoring: each method scores each topic from −2 to +2 by its own tradition, shown only as favourable / neutral / take care. Where the four agree is more reliable; where they disagree the page says so instead of forcing one answer. These are traditional cultural views — <b>for reference only</b>, not a substitute for medical, legal or financial advice.</p>
+    <p data-l="zh">地名查询：OpenStreetMap Nominatim（© OpenStreetMap 贡献者，ODbL）。</p>
+    <p data-l="en">Place lookup: OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL).</p>
+  </footer>
+</main>
+<script src="assets/calendar.js?v=1"></script>
+<script src="assets/cn_districts.js?v=1"></script>
+<script src="assets/birth.js?v=1"></script>
+<script src="assets/ziwei.js?v=2"></script>
+<script src="assets/fengshui.js?v=11"></script>
+<script src="assets/astro.js?v=1"></script>
+<script src="assets/fortune.js?v=1"></script>
+<script>
+"use strict";
+GEP.applyLang();
+const CAL = window.GEPCal, ZW = window.GEPZiwei, AS = window.GEPAstro, F = window.GEPFortune, B = window.GEPBirth, FS = window.FengShui, en = !!GEP.en;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+const par = x => (en ? ` (${x})` : `（${x}）`);
+const SEP = en ? ", " : "、";
+const STORE = "ge_p_mingli";                      // 这一页的设置（不是出生资料）
+const LANG_SWAP = "ge_p_mingli_lang_swap";        // 切换中英文刷新时暂存表单（读完即删）
+const HUNT_STORE = "ge_p_househunt";              // 找房页的候选房源（只读）
+const seg = (el, v) => el.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+const onSeg = (el, fn) => el.addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b) { seg(el, b.dataset.v); fn(b.dataset.v); } });
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const dateText = d => en ? d.toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" }) : `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`;
+const WEEK = en ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : ["日", "一", "二", "三", "四", "五", "六"];
+
+// ============================================================
+//  设置和出生资料
+// ============================================================
+const st = { active: 0, sidereal: true, newLuoJi: false, houseSys: "placidus", per: "year", pick: "", dirFlip: false, dayMonth: 0 };
+try { Object.assign(st, JSON.parse(localStorage.getItem(STORE) || "{}")); } catch (e) {}
+const saveSt = () => { try { localStorage.setItem(STORE, JSON.stringify(st)); } catch (e) {} };
+
+const defaultName = role => ({ self: T("本人", "Me"), spouse: T("配偶", "Partner"), child: T("孩子", "Child"), other: T("家人", "Family") })[role] || T("家人", "Family");
+let data = null, remember = false;
+(function loadData() {
+  let swap = null;
+  try { const raw = sessionStorage.getItem(LANG_SWAP); if (raw) { sessionStorage.removeItem(LANG_SWAP); swap = JSON.parse(raw); } } catch (e) {}
+  if (swap && swap.data) { data = swap.data; remember = !!swap.remember; return; }
+  const saved = B.load();
+  if (saved && saved.members.length) { data = saved; remember = true; }
+  else data = { members: [B.emptyMember("self", defaultName("self"))], solar: true, zi: "23" };
+  // 风水页链接过来：?m=第几位家人
+  const u = new URLSearchParams(location.search);
+  if (u.has("m")) {
+    const i = parseInt(u.get("m"), 10);
+    if (i >= 0 && i < data.members.length) st.active = i;
+    u.delete("m");
+    try { history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : "") + location.hash); } catch (e) {}
+  }
+})();
+data.members.forEach(m => { if (!m.name) m.name = defaultName(m.role); });
+if (st.active >= data.members.length) st.active = 0;
+const cur = () => data.members[st.active];
+const persist = () => { if (remember) B.save(data); };
+
+// 另一个分页（例如风水页）改了出生资料：跟着更新
+window.addEventListener("storage", e => {
+  if (e.key !== B.STORE || !remember) return;
+  const saved = B.load();
+  if (!saved || !saved.members.length) return;
+  data = saved;
+  if (st.active >= data.members.length) st.active = 0;
+  fillForm(); schedule();
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-set-lang]");
+  if (!b || b.dataset.setLang === GEP.lang) return;
+  try { sessionStorage.setItem(LANG_SWAP, JSON.stringify({ data, remember })); } catch (err) {}
+}, true);
+
+// ============================================================
+//  出生资料表单
+// ============================================================
+function placeOptions(sel) {
+  return `<option value="">${T("选择出生地", "Choose a birthplace")}</option>` +
+    B.PLACES.map((g, gi) => `<optgroup label="${esc(T(g[0], g[1]))}">${g[2].map((p, i) =>
+      `<option value="${gi}:${i}"${sel === `${gi}:${i}` ? " selected" : ""}>${esc(T(p[0], p[1]))}</option>`).join("")}</optgroup>`).join("") +
+    `<option value="custom"${sel === "custom" ? " selected" : ""}>${T("其他地方（自己填时区和经纬度）", "Somewhere else (enter time zone and coordinates)")}</option>`;
+}
+function renderPeople() {
+  $("people").innerHTML = data.members.map((m, i) =>
+    `<button type="button" role="tab" data-p="${i}" aria-selected="${i === st.active}">${esc(m.name || defaultName(m.role))}</button>`).join("") +
+    (data.members.length < 8 ? `<button type="button" class="add" data-p="add">${T("＋ 加一个人", "+ Add a person")}</button>` : "");
+  $("fRemove").hidden = data.members.length <= 1;
+}
+function fillForm() {
+  const m = cur();
+  renderPeople();
+  $("fName").value = m.name || "";
+  $("fGender").value = m.gender || "";
+  $("fDate").value = m.date || "";
+  $("fTime").value = m.time || "";
+  $("fTime").disabled = !!m.noTime;
+  $("fNoTime").checked = !!m.noTime;
+  $("fPlace").innerHTML = placeOptions(m.place);
+  const p = m.place && m.place !== "custom" ? B.placeById(m.place) : null;
+  const ds = p && (window.GEP_CN_DISTRICTS || {})[p[0]];
+  $("fDist").hidden = !ds;
+  if (ds) $("fDist").innerHTML = `<option value="">${T("区县（不选 = 市中心）", "District (blank = city centre)")}</option>` +
+    ds.map((d, i) => `<option value="${i}"${String(m.dist) === String(i) ? " selected" : ""}>${esc(T(d[0], d[1]))}</option>`).join("");
+  $("rowPrecise").hidden = !p;
+  $("rowCustom").hidden = m.place !== "custom";
+  $("fGeoQ").value = m.plabel || "";
+  $("fGeoRes").innerHTML = "";
+  $("fOff").value = m.off ?? ""; $("fLng").value = m.lng ?? ""; $("fLat").value = m.clat ?? "";
+  $("fSolar").checked = data.solar !== false;
+  $("fZi").value = data.zi || "23";
+  $("fRemember").checked = remember;
+  placeNote();
+}
+function placeNote() {
+  const r = B.resolve(cur());
+  if (r.error) { $("placeNote").textContent = ""; return; }
+  const ll = (v, a, b) => v == null ? T("（未填）", " (not set)") : `${Math.abs(v).toFixed(2)}°${v >= 0 ? a : b}`;
+  $("placeNote").textContent = T(`排盘用：${r.label}，经度 ${ll(r.lng, "E", "W")}、纬度 ${ll(r.lat, "N", "S")}，时区 ${r.tz}。上升星座、宫位要用纬度。`,
+                                 `Using ${r.label}: longitude ${ll(r.lng, "E", "W")}, latitude ${ll(r.lat, "N", "S")}, time zone ${r.tz}. The rising sign and houses need the latitude.`);
+}
+function setupForm() {
+  fillForm();
+  $("people").addEventListener("click", e => {
+    const b = e.target.closest("[data-p]"); if (!b) return;
+    if (b.dataset.p === "add") {
+      data.members.push(B.emptyMember("other", T(`家人 ${data.members.length}`, `Person ${data.members.length + 1}`)));
+      st.active = data.members.length - 1;
+    } else st.active = Number(b.dataset.p);
+    saveSt(); persist(); fillForm(); schedule(true);
+  });
+  const on = (id, ev, fn) => $(id).addEventListener(ev, () => { fn(); persist(); placeNote(); schedule(); });
+  on("fName", "input", () => { cur().name = $("fName").value; renderPeople(); });
+  on("fGender", "change", () => { cur().gender = $("fGender").value; });
+  on("fDate", "change", () => { cur().date = $("fDate").value; });
+  on("fTime", "change", () => { cur().time = $("fTime").value; });
+  on("fNoTime", "change", () => { cur().noTime = $("fNoTime").checked; $("fTime").disabled = cur().noTime; });
+  on("fPlace", "change", () => { const m = cur(); m.place = $("fPlace").value; m.dist = ""; m.plng = ""; m.plat = ""; m.plabel = ""; fillForm(); });
+  on("fDist", "change", () => { cur().dist = $("fDist").value; });
+  on("fOff", "change", () => { cur().off = $("fOff").value; });
+  on("fLng", "change", () => { cur().lng = $("fLng").value; });
+  on("fLat", "change", () => { cur().clat = $("fLat").value; const v = parseFloat(cur().clat); if (isFinite(v)) cur().south = v < 0; });
+  on("fSolar", "change", () => { data.solar = $("fSolar").checked; });
+  on("fZi", "change", () => { data.zi = $("fZi").value; });
+  $("fRemember").addEventListener("change", () => { remember = $("fRemember").checked; if (remember) B.save(data); else B.clear(); });
+  $("fClear").addEventListener("click", () => {
+    if (!confirm(T("清除这台设备上保存的出生资料（风水页也会一起清掉）？", "Clear the birth details saved on this device (the Feng shui page uses the same data)?"))) return;
+    data = { members: [B.emptyMember("self", defaultName("self"))], solar: true, zi: "23" };
+    remember = false; B.clear(); st.active = 0; saveSt(); fillForm(); schedule(true);
+  });
+  $("fRemove").addEventListener("click", () => {
+    if (data.members.length <= 1) return;
+    data.members.splice(st.active, 1); st.active = 0; saveSt(); persist(); fillForm(); schedule(true);
+  });
+  const geo = async () => {
+    const m = cur(), p = B.placeById(m.place);
+    let q = $("fGeoQ").value.trim();
+    if (!q) { $("fGeoRes").innerHTML = `<span class="hint">${T("先输入地名", "Type a place name first")}</span>`; return; }
+    if (p && !q.includes(p[0]) && !q.toLowerCase().includes(p[1].toLowerCase())) q = `${en ? p[1] : p[0]} ${q}`;
+    $("fGeoRes").innerHTML = `<span class="hint">${T("正在查……", "Searching…")}</span>`;
+    $("fGeoBtn").disabled = true;
+    try {
+      const list = await B.geocode(q, en);
+      $("fGeoRes").innerHTML = list.length ? list.map((x, i) => `<div class="g"><span>${esc(x.name)}<br><span class="hint">${x.lat.toFixed(3)}, ${x.lng.toFixed(3)}</span></span>
+        <button type="button" class="btn small" data-g="${i}" data-lat="${x.lat.toFixed(3)}" data-lng="${x.lng.toFixed(3)}" data-name="${esc(x.name.split(",")[0])}">${T("用这个", "Use")}</button></div>`).join("")
+        : `<span class="error">${T("没找到，换个写法试试", "Not found — try another spelling")}</span>`;
+    } catch (err) { $("fGeoRes").innerHTML = `<span class="error">${esc(err.message)}</span>`; }
+    finally { $("fGeoBtn").disabled = false; }
+  };
+  $("fGeoBtn").addEventListener("click", geo);
+  $("fGeoQ").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); geo(); } });
+  $("fGeoRes").addEventListener("click", e => {
+    const b = e.target.closest("[data-g]"); if (!b) return;
+    const m = cur(); m.plng = b.dataset.lng; m.plat = b.dataset.lat; m.plabel = b.dataset.name || "";
+    $("fGeoRes").innerHTML = ""; persist(); placeNote(); schedule();
+  });
+}
+
+// ============================================================
+//  排盘和画结果
+// ============================================================
+let chart = null, timer = null;
+function schedule(now) { clearTimeout(timer); timer = setTimeout(run, now ? 0 : 300); }
+function run() {
+  const m = cur();
+  const filled = m.date && (m.time || m.noTime) && m.place;
+  if (!filled) { $("results").hidden = true; $("formErr").hidden = true; return; }
+  const ch = F.buildChart(m, { solar: data.solar !== false, zi: data.zi, sidereal: st.sidereal, newLuoJi: st.newLuoJi, houseSys: st.houseSys });
+  if (ch.error) { $("formErr").textContent = ch.error; $("formErr").hidden = false; $("results").hidden = true; return; }
+  $("formErr").hidden = true;
+  chart = ch;
+  $("results").hidden = false;
+  renderAll();
+}
+function renderAll() {
+  const now = new Date(), noon = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
+  const periods = { year: F.period(chart, noon, "year"), month: F.period(chart, noon, "month"), day: F.period(chart, noon, "day") };
+  renderSummary(periods);
+  renderFortune(periods);
+  renderHome();
+  renderBazi();
+  renderZiwei(periods.year);
+  renderQz();
+  renderWest();
+}
+
+// ---------- 小工具 ----------
+function chip(v, label) {
+  if (v == null) return `<span class="chip">—</span>`;
+  const k = v >= 0.5 ? "good" : v <= -0.5 ? "bad" : "flat";
+  const t = { good: T("▲ 有利", "▲ Good"), bad: T("▼ 注意", "▼ Care"), flat: T("● 平", "● Neutral") }[k];
+  return `<span class="chip ${k}" title="${F.sgn(v)}">${label ? `<small>${esc(label)}</small>` : ""}${t}</span>`;
+}
+const AGREE_CLASS = { conflict: "conflict", good3: "good", bad3: "bad", good2: "good", bad2: "bad" };
+function noteBits(ch) {
+  const out = [];
+  if (ch.noTime) out.push(T("没有出生时间：只排八字三柱；紫微斗数、上升星座、宫位和七政四余的命宫都排不了，月亮位置可能差几度。", "No birth time: only three BaZi pillars; Zi Wei, the rising sign, houses and the Seven Governors' Life palace can't be drawn, and the Moon may be off by a few degrees."));
+  else if (!ch.hasAngles) out.push(T("出生地没有纬度：上升星座、宫位、七政四余命宫排不了。在上面选城市或填纬度。", "No latitude for the birthplace: the rising sign, houses and Life palace need it — choose a city or enter the latitude above."));
+  if (!ch.gender) out.push(T("没选性别：大运、紫微大限、八宅命卦要用性别。", "No gender chosen: luck pillars, Zi Wei decades and the Ming Gua need it."));
+  return out;
+}
+
+// ---------- 总览 ----------
+function renderSummary(periods) {
+  const ch = chart, a = ch.an, P = ch.b.pillars, nat = ch.natal, qz = ch.qz;
+  const strength = { strong: T("身强", "strong"), weak: T("身弱", "weak"), balanced: T("中和", "balanced") }[a.strength];
+  const dy = ch.luck && ch.luck.at(Date.now());
+  const cards = [];
+  cards.push(`<div class="sum-card"><div class="h">${T("八字", "BaZi")}</div><div class="big">${esc(Object.values(P).filter(Boolean).map(p => p.name).join(" "))}</div>
+    ${T(`日主 <b>${CAL.STEMS[a.dm]}${CAL.elName(a.dmEl)}</b>，${strength}；喜 <b>${a.fav.map(CAL.elName).join("、")}</b>，忌 ${a.avoid.map(CAL.elName).join("、")}`,
+        `Day Master <b>${CAL.STEMS_PY[a.dm]} ${CAL.elName(a.dmEl)}</b>, ${strength}; favours <b>${a.fav.map(CAL.elName).join(", ")}</b>, avoid ${a.avoid.map(CAL.elName).join(", ")}`)}
+    ${dy ? `<br>${T(`现在走 <b>${dy.p.name}</b> 大运`, `Now in the <b>${CAL.gzText(dy.p)}</b> luck pillar`)}` : ""}</div>`);
+  if (ch.zw) {
+    const mg = ch.zw.byPalace.ming, eff = ch.zw.effectiveMajors(mg);
+    cards.push(`<div class="sum-card"><div class="h">${T("紫微斗数", "Zi Wei Dou Shu")}</div>
+      <div class="big">${T(`命宫 ${mg.branchZh}`, `Ming in ${mg.branchPy}`)} · ${esc(eff.list.map(s => T(s.zh, s.en.split(" (")[0])).join(SEP))}${eff.borrowed ? T("（借对宫）", " (borrowed)") : ""}</div>
+      ${esc(ch.zw.bureau.name)}${T(`，身宫在${ch.zw.cells[ch.zw.shenBranch].palaceZh}`, `, Body palace in ${ch.zw.cells[ch.zw.shenBranch].palaceEn}`)}</div>`);
+  }
+  if (qz.ming) {
+    const g = qz.ming.gong;
+    cards.push(`<div class="sum-card"><div class="h">${T("七政四余", "Seven Governors")}</div>
+      <div class="big">${T(`命宫 ${CAL.BRANCHES[g.branch]}宫（${AS.GONG_NAMES[g.branch]}）`, `Life palace ${CAL.BRANCHES_PY[g.branch]} (${AS.SIGNS_EN[g.sign]})`)}</div>
+      ${T(`命度 ${qz.ming.xiu.text}；命主${AS.QZ_BODIES[qz.ming.lord][0]}、度主${AS.QZ_BODIES[qz.ming.duLord][0]}`, `Life degree ${qz.ming.xiu.text}; ruler ${AS.QZ_BODIES[qz.ming.lord][1]}, mansion ruler ${AS.QZ_BODIES[qz.ming.duLord][1]}`)}</div>`);
+  }
+  const sunS = AS.signOf(nat.pts.sun), moonS = AS.signOf(nat.pts.moon);
+  cards.push(`<div class="sum-card"><div class="h">${T("西洋占星", "Western astrology")}</div>
+    <div class="big"><span class="glyph">☉︎</span> ${AS.signName(sunS)} · <span class="glyph">☽︎</span> ${AS.signName(moonS)}${nat.pts.asc != null ? ` · ${T("上升", "Rising")} ${AS.signName(AS.signOf(nat.pts.asc))}` : ""}</div>
+    ${T("太阳星座 · 月亮星座 · 上升星座", "Sun · Moon · Rising")}</div>`);
+  if (ch.kua) cards.push(`<div class="sum-card"><div class="h">${T("八宅命卦（个人风水）", "Ming Gua (personal feng shui)")}</div>
+    <div class="big">${esc(ch.kua.name)} · ${esc(ch.kua.groupName)}</div>
+    ${T("吉方：", "Good directions: ")}${ch.kua.dirs.slice(0, 4).map((d, i) => `${F.dirName(d)}${par(T(F.KUA_ROLE[i][0], F.KUA_ROLE[i][1].split(" (")[0]))}`).join(SEP)}</div>`);
+
+  // 通俗结论：今年 / 本月 / 今天，挑出几种方法说法一致或相反的话题
+  const lines = [];
+  for (const [lv, name] of [["year", T("今年", "This year")], ["month", T("本月", "This month")], ["day", T("今天", "Today")]]) {
+    const cr = periods[lv].cross, good = [], bad = [], conf = [];
+    for (const k of F.TOPICS) {
+      const c = cr[k];
+      if (c.agree === "conflict") conf.push(F.topicName(k));
+      else if (c.agree === "good3" || c.agree === "good2") good.push(F.topicName(k));
+      else if (c.agree === "bad3" || c.agree === "bad2") bad.push(F.topicName(k));
+    }
+    const bits = [];
+    if (good.length) bits.push(T(`<b>有利</b>：${good.join("、")}`, `<b>favourable</b>: ${good.join(", ")}`));
+    if (bad.length) bits.push(T(`<b>要注意</b>：${bad.join("、")}`, `<b>take care</b>: ${bad.join(", ")}`));
+    if (conf.length) bits.push(T(`<span class="agree conflict">说法不一：${conf.join("、")}</span>`, `<span class="agree conflict">methods disagree: ${conf.join(", ")}</span>`));
+    if (!bits.length) bits.push(T("各方面大致平稳，没有几种方法同时指向的事", "broadly steady — no topic where several methods agree"));
+    lines.push(`<li><b>${name}</b>${T("：", ": ")}${bits.join(T("；", "; "))}</li>`);
+  }
+  const notes = noteBits(ch);
+  $("cSummary").innerHTML = `<h2>${esc(ch.m.name || defaultName(ch.m.role))} · ${T("命盘总览", "Chart overview")}</h2>
+    <p class="hint" style="margin:2px 0 10px">${esc(ch.m.date)} ${ch.m.noTime ? T("（时间不详）", "(time unknown)") : esc(ch.m.time)} · ${esc(ch.place.label)}${ch.b.solarNote ? T(` · 真太阳时 ${new Date(ch.b.solarMs).toISOString().slice(11, 16)}`, ` · true solar time ${new Date(ch.b.solarMs).toISOString().slice(11, 16)}`) : ""}
+      · ${T(`农历${ch.zwLunar.year}年${CAL.lunarText(ch.zwLunar)}，属${CAL.zodiac(P.year.branch)}`, `${CAL.lunarText(ch.zwLunar)}, ${CAL.zodiac(P.year.branch)}`)}</p>
+    ${notes.map(n => `<p class="error" style="font-size:13px;margin:4px 0">${esc(n)}</p>`).join("")}
+    ${ch.b.nearTerm != null ? `<p class="error" style="font-size:13px;margin:4px 0">${T(`出生时间离节气交接只有约 ${ch.b.nearTerm} 分钟，月柱可能不同，请核对出生时间。`, `Born only about ${ch.b.nearTerm} min from a solar-term change — the month pillar may differ; please check the time.`)}</p>` : ""}
+    <div class="sum-grid">${cards.join("")}</div>
+    <h3>${T("通俗结论（只列几种方法一起指向、或说法相反的话题）", "Plain summary (only topics where methods agree or clash)")}</h3>
+    <ul class="bullets">${lines.join("")}</ul>
+    <p class="hint" style="margin-top:8px">${T("下面第 2 步可以看每个话题、每种方法的理由；也可以选某一天（例如打算搬家、签约的日子）来看。", "Step 2 below shows each method's reasons per topic; you can also pick a specific day (say, a planned moving or signing day).")}</p>`;
+}
+
+// ---------- 运势 ----------
+function renderFortune(periods) {
+  seg($("perSeg"), st.per);
+  $("perDate").hidden = st.per !== "pick";
+  if (st.per === "pick" && !$("perDate").value) $("perDate").value = st.pick || ymd(new Date());
+  let p;
+  if (st.per === "pick") {
+    const [y, m, d] = ($("perDate").value || ymd(new Date())).split("-").map(Number);
+    p = F.period(chart, new Date(y, m - 1, d, 12), "day");
+  } else p = periods[st.per];
+  const ch = chart, P = p.pillars, L = F.lunarOn(p.dt);
+  const pos = AS.positions(p.dt.getTime()).bodies;
+  let ctx;
+  if (p.level === "year") {
+    const zp = p.res.ziwei;
+    ctx = T(`流年 <b>${P.year.name}</b>（${CAL.zodiac(P.year.branch)}年，立春换年）· 紫微流年命宫在 <b>${zp ? zp.mingCell.branchZh + "宫（本命" + zp.mingCell.palaceZh + "）" : "—"}</b>${zp && zp.dx ? ` · 大限在${zp.dx.palaceZh}宫（${zp.dx.daxian[0]}–${zp.dx.daxian[1]} 岁）` : ""}
+             · 木星在${AS.signName(AS.signOf(pos.jupiter.lon))}、土星在${AS.signName(AS.signOf(pos.saturn.lon))}`,
+             `Year pillar <b>${CAL.gzText(P.year)}</b> (from Lichun) · Zi Wei year palace <b>${zp ? zp.mingCell.branchPy + " (natal " + zp.mingCell.palaceEn + ")" : "—"}</b>${zp && zp.dx ? ` · decade palace ${zp.dx.palaceEn} (ages ${zp.dx.daxian[0]}–${zp.dx.daxian[1]})` : ""}
+             · Jupiter in ${AS.signName(AS.signOf(pos.jupiter.lon))}, Saturn in ${AS.signName(AS.signOf(pos.saturn.lon))}`);
+  } else if (p.level === "month") {
+    const zp = p.res.ziwei;
+    ctx = T(`流月 <b>${P.month.name}</b>（按节气换月）· 农历${L.leap ? "闰" : ""}${["", "正", "二", "三", "四", "五", "六", "七", "八", "九", "十", "冬", "腊"][L.month]}月 · 紫微流月命宫在 <b>${zp ? zp.mingCell.branchZh + "宫（本命" + zp.mingCell.palaceZh + "）" : "—"}</b> · 太阳在${AS.signName(AS.signOf(pos.sun.lon))}${pos.mercury.retro ? " · 水星逆行中" : ""}`,
+            `Month pillar <b>${CAL.gzText(P.month)}</b> (by solar terms) · ${CAL.lunarText(L)} · Zi Wei month palace <b>${zp ? zp.mingCell.branchPy + " (natal " + zp.mingCell.palaceEn + ")" : "—"}</b> · Sun in ${AS.signName(AS.signOf(pos.sun.lon))}${pos.mercury.retro ? " · Mercury retrograde" : ""}`);
+  } else {
+    const zp = p.res.ziwei;
+    ctx = T(`${dateText(p.dt)}（星期${WEEK[p.dt.getDay()]}）· 流日 <b>${P.day.name}</b> · 农历${CAL.lunarText(L)} · 紫微流日命宫在 <b>${zp ? zp.mingCell.branchZh + "宫（本命" + zp.mingCell.palaceZh + "）" : "—"}</b> · 月亮在${AS.signName(AS.signOf(pos.moon.lon))}`,
+            `${dateText(p.dt)} (${WEEK[p.dt.getDay()]}) · day pillar <b>${CAL.gzText(P.day)}</b> · ${CAL.lunarText(L)} · Zi Wei day palace <b>${zp ? zp.mingCell.branchPy + " (natal " + zp.mingCell.palaceEn + ")" : "—"}</b> · Moon in ${AS.signName(AS.signOf(pos.moon.lon))}`);
+  }
+  const head = `<div class="frow head"><span>${T("话题", "Topic")}</span>${F.SYSTEMS.map(s => `<span>${esc(F.sysName(s))}</span>`).join("")}<span>${T("对照", "Cross-check")}</span></div>`;
+  const rows = F.TOPICS.map(k => {
+    const c = p.cross[k];
+    return `<div class="frow"><span class="tn">${esc(F.topicName(k))}</span>${F.SYSTEMS.map((s, i) => `<span><span class="sl">${esc(F.sysName(s))}</span>${chip(c.vals[i])}</span>`).join("")}
+      <span class="agree ${AGREE_CLASS[c.agree] || ""}">${c.agree === "conflict" ? "⚠ " : ""}${esc(c.text)}</span></div>`;
+  }).join("");
+  const missing = [];
+  if (!p.res.ziwei) missing.push(T("紫微斗数要出生时间", "Zi Wei needs the birth time"));
+  if (!p.res.qizheng) missing.push(T("七政四余要出生时间和纬度（排命宫）", "the Seven Governors need the birth time and latitude"));
+  if (p.res.west && p.res.west.noHouses) missing.push(T("西洋占星没有出生时间时只看相位、不看宫位", "Western uses aspects only (no houses) without a birth time"));
+  const details = F.SYSTEMS.map(s => {
+    const r = p.res[s];
+    if (!r) return "";
+    const body = F.TOPICS.map(k => {
+      const t = r.topics[k];
+      if (!t.why.length) return "";
+      return `<div class="t">${esc(F.topicName(k))} ${chip(t.v)}</div>${t.why.map(w => `<div>· ${esc(w.text)}${w.v ? `<span class="v">${F.sgn(w.v)}</span>` : ""}</div>`).join("")}`;
+    }).join("");
+    return `<details class="sys"><summary>${esc(F.sysName(s))}${T(" 的理由", " — reasons")}</summary><div class="why">${body || T("没有特别的事", "Nothing notable")}</div></details>`;
+  }).join("");
+  $("fortuneBody").innerHTML = `<p class="ctx">${ctx}</p>
+    ${missing.length ? `<p class="hint" style="margin-top:6px">${esc(missing.join(T("；", "; ")))}</p>` : ""}
+    <div class="ftable" role="table">${head}${rows}</div>
+    <div style="margin-top:10px">${details}</div>
+    <p class="hint" style="margin-top:10px">${T("“有利 / 平 / 注意”只是方向，不是精确预测；鼠标停在格子上可以看分数（−2 到 +2）。同一件事几种方法说法相反时，不要只挑好听的信。", "Good / neutral / care are only directions, not precise predictions; hover a cell for its score (−2 to +2). When methods disagree, don't just believe the pleasant one.")}</p>`;
+}
+
+// ---------- 个人风水、择日、找房 ----------
+function huntCandidates() {
+  try {
+    const s = JSON.parse(localStorage.getItem(HUNT_STORE) || "null");
+    if (!s || !s.regions) return [];
+    const out = [];
+    for (const [code, r] of Object.entries(s.regions)) for (const c of (r.candidates || [])) if (c.pt) out.push({ ...c, region: code });
+    return out;
+  } catch (e) { return []; }
+}
+function renderHome() {
+  const ch = chart, flip = !!st.dirFlip, rows = F.directions(ch, flip);
+  const cellTxt = c => c ? `<span class="pill ${c.v >= 0.5 ? "good" : c.v <= -0.5 ? "bad" : ""}">${esc(c.text)}</span>` : `<span class="hint">—</span>`;
+  // 合起来：多数说了算，但把唱反调的方法点名；一好一坏打平才算“说法不一”
+  const SYS3 = { bazhai: T("八宅", "Ming Gua"), bazi: T("八字", "BaZi"), ziwei: T("紫微", "Zi Wei") };
+  const dissent = (r, sign) => Object.entries(r.cells).filter(([, c]) => c && (sign > 0 ? c.v >= 0.5 : c.v <= -0.5)).map(([k]) => SYS3[k]).join(SEP);
+  const verdict = r => {
+    if (r.pos >= 2 && !r.neg) return `<span class="pill good">${T("首选", "best")}</span>`;
+    if (r.neg >= 2 && !r.pos) return `<span class="pill bad">${T("避开", "avoid")}</span>`;
+    if (r.pos > r.neg && r.neg) return `<span class="pill good">${T("可以", "fine")}</span> <span class="hint">${T(`（${dissent(r, -1)}不赞成）`, `(${dissent(r, -1)} disagrees)`)}</span>`;
+    if (r.neg > r.pos && r.pos) return `<span class="pill bad">${T("少用", "weak")}</span> <span class="hint">${T(`（${dissent(r, 1)}说好）`, `(${dissent(r, 1)} likes it)`)}</span>`;
+    if (r.conflict) return `<span class="pill conf">${T("⚠ 说法不一", "⚠ mixed")}</span>`;
+    return r.total >= 0.8 ? `<span class="pill good">${T("可以", "fine")}</span>` : r.total <= -0.8 ? `<span class="pill bad">${T("少用", "weak")}</span>` : `<span class="hint">${T("平", "neutral")}</span>`;
+  };
+  const rank = r => (r.pos - r.neg) * 2 + r.total;
+  const sorted = [...rows].sort((a, b) => rank(b) - rank(a));
+  const dirTable = `<div class="tablewrap"><table class="t dtable"><tr><th>${T("方位", "Direction")}</th><th>${T("八宅命卦", "Ming Gua")}</th><th>${T("八字五行", "BaZi element")}</th><th>${T("紫微", "Zi Wei")}</th><th>${T("合起来", "Together")}</th></tr>
+    ${sorted.map(r => `<tr><td><b>${F.dirName(r.d)}</b></td><td>${cellTxt(r.cells.bazhai)}</td><td>${cellTxt(r.cells.bazi)}</td><td>${cellTxt(r.cells.ziwei)}</td><td>${verdict(r)}</td></tr>`).join("")}</table></div>`;
+  // 今年方位
+  const ys = F.yearSectors(Date.now(), flip), nat = ch.b.pillars;
+  const secs = [[ys.taisui, T("太岁", "Tai Sui")], [ys.suipo, T("岁破", "Year Breaker")], [ys.sansha, T("三煞", "Three Killings")], [ys.wuhuang, T("五黄", "Five Yellow")], [ys.erhei, T("二黑", "Two Black")]]
+    .filter(([d]) => d != null).map(([d, n]) => `${n} ${F.dirName(d)}`);
+  const clash = F.chong(nat.year.branch, ys.gz.branch), same = nat.year.branch === ys.gz.branch;
+  // 择日
+  const now = new Date(), mOff = st.dayMonth || 0, md = new Date(now.getFullYear(), now.getMonth() + mOff, 1);
+  const pk = F.pickDays(ch, md.getFullYear(), md.getMonth() + 1);
+  if (!mOff) {   // 这个月已经过去的日子不列
+    const today = now.getDate();
+    pk.best = pk.best.filter(x => x.d >= today);
+    pk.avoid = pk.avoid.filter(x => x.d >= today);
+  }
+  const dayCard = x => `<div class="day ${x.avoid ? "" : "good"}"><b>${md.getMonth() + 1}/${x.d}</b> ${T("周", "")}${WEEK[x.date.getDay()]} · ${esc(en ? CAL.gzText(x.P.day) : x.P.day.name)} · ${esc(x.jcName)}
+    <div>${x.good.map(esc).join(SEP)}${x.bad.length ? `<div class="hint">${x.bad.map(esc).join(SEP)}</div>` : ""}</div></div>`;
+  // 找房候选
+  const cands = huntCandidates();
+  const fits = cands.map(c => ({ c, std: F.houseFit(ch, c, false), flp: F.houseFit(ch, c, true) })).filter(x => x.std);
+  fits.sort((a, b) => b.std.total - a.std.total);
+  const hhHtml = !cands.length
+    ? `<p class="hint">${T("找房页还没有候选房源。在找房页加入看中的房子、等“风水”那一行查完，这里就会按这个人的命盘排出最合适的。", "No candidate homes yet. Add homes on the Home finder page; once their feng shui check finishes, they'll be ranked here for this person.")} <a href="househunt.html">${T("去找房页 →", "Home finder →")}</a></p>`
+    : !fits.length ? `<p class="hint">${T(`找房页有 ${cands.length} 个候选房源，但风水（朝向）还没查完。打开找房页等一会儿，再回来看。`, `${cands.length} candidate homes, but their feng shui (facing) isn't checked yet. Open the Home finder and wait a moment, then come back.`)} <a href="househunt.html">${T("去找房页 →", "Home finder →")}</a></p>`
+    : `<div class="hh">${fits.map(({ c, std: s, flp: f }) => `<div class="hh-card"><div class="top"><b>${esc(c.address || "")}</b>
+        <span>${T("人宅配合", "Personal fit")} ${chip(s.total / 2)} <span class="hint">${T("对调", "flipped")} ${F.sgn(f ? f.total : 0)}</span> · ${T("房子风水", "House feng shui")} ${s.houseScore != null ? s.houseScore : "—"}${T(" 分", "")}</span></div>
+        <div class="hint">${T(`坐${F.dirName(s.sitDir)}朝${F.dirName(s.faceDir)}`, `sits ${F.dirName(s.sitDir)}, faces ${F.dirName(s.faceDir)}`)}${s.conflict ? ` · <span class="agree conflict">${T("⚠ 几种方法说法不一", "⚠ methods disagree")}</span>` : ""}</div>
+        <ul>${s.notes.map(n => `<li>${esc(n.text)} <span class="hint">${F.sgn(n.v)}</span></li>`).join("")}</ul>
+        <div class="ctl" style="margin-top:6px"><a class="btn small" href="fengshui.html?hh=${encodeURIComponent(c.id)}">${T("风水详情 →", "Feng shui details →")}</a>
+          <a class="btn small" href="househunt.html#cand-${encodeURIComponent(c.id)}">${T("在找房页看 →", "On the Home finder →")}</a></div></div>`).join("")}</div>
+      ${cands.length > fits.length ? `<p class="hint" style="margin-top:6px">${T(`另有 ${cands.length - fits.length} 个候选房源的风水（朝向）还没查完，查完后会出现在这里。`, `${cands.length - fits.length} more candidate(s) are still waiting for their feng shui (facing) check.`)}</p>` : ""}`;
+  $("cHome").innerHTML = `<h2><span class="step">3</span>${T("个人风水：方位、今年宜忌、搬家签约的日子、看中的房子", "Personal feng shui: directions, this year, moving days, your shortlisted homes")}</h2>
+    <div class="seg-row" style="margin:8px 0 6px"><div class="seg" id="dirSeg" role="group" aria-label="${T("读法", "Reading")}">
+      <button type="button" data-v="std">${T("不对调（主看）", "Standard (main)")}</button><button type="button" data-v="flip">${T("南北对调（参考）", "North–south flipped")}</button></div>
+      <span class="hint">${T("房子在南半球时，风水页主看“不对调”，“对调”作参考（两种都说好的方位最可信）。", "For homes in the southern hemisphere the Feng shui page mainly uses the standard reading, with the flipped one as a cross-check.")}</span></div>
+    ${ch.kua ? `<p style="font-size:14px;margin:6px 0">${T(`命卦 <b>${esc(ch.kua.name)}</b>，${esc(ch.kua.groupName)}：住“${ch.kua.group === "east" ? "东四宅（坐北、东、东南、南）" : "西四宅（坐西、西北、西南、东北）"}”最配；大门、床头、书桌朝生气、天医、延年方最好。`,
+      `Ming Gua <b>${esc(ch.kua.name)}</b>, ${esc(ch.kua.groupName)}: best suited to ${ch.kua.group === "east" ? "East-group homes (sitting N, E, SE or S)" : "West-group homes (sitting W, NW, SW or NE)"}; face the door, bed head and desk toward Sheng Qi, Tian Yi or Yan Nian.`)}</p>` : `<p class="hint">${T("选了性别才能算八宅命卦。", "Choose a gender to get the Ming Gua.")}</p>`}
+    ${dirTable}
+    <p class="hint" style="margin-top:6px">${T("八宅看出生年和性别；八字看方位的五行是不是喜用神；紫微看命盘里财禄、吉方、文昌和化忌的方位。三种方法看法不同很正常——表里“说法不一”的方位，不要只因为一种方法说好就用。", "Ming Gua uses birth year and gender; BaZi asks whether the direction's element is favourable; Zi Wei uses the sectors of wealth, support, study and Ji in your chart. Disagreement is normal — don't pick a 'mixed' direction just because one method likes it.")}</p>
+    <h3>${T(`${ys.fy} 年（${ys.gz.name}${CAL.zodiac(ys.gz.branch)}年）方位宜忌`, `${ys.fy} (${CAL.gzText(ys.gz)}) directions to treat gently`)}</h3>
+    <p style="font-size:14px;margin:4px 0">${esc(secs.join(SEP))}</p>
+    <p class="hint">${T("传统做法：今年在这几个方位尽量不动土、不大装修；搬家时新家大门不正对这些方向更稳。立春换年。", "Traditionally, avoid digging or major renovation in these sectors this year, and prefer a new home whose front door doesn't face them. The year changes at Lichun (~4 Feb).")}
+      ${clash ? `<br><span class="error">${T(`你属${CAL.zodiac(nat.year.branch)}，今年冲太岁：买房、搬家更要挑日子，签约前多核对。`, `Your zodiac (${CAL.zodiac(nat.year.branch)}) clashes with this year: choose dates for moving or signing carefully.`)}</span>` : same ? `<br><span class="error">${T("今年是你的本命年：大事求稳。", "It's your own zodiac year: keep big moves steady.")}</span>` : ""}</p>
+    <h3>${T("搬家、入宅、签约的日子", "Days for moving in or signing")}</h3>
+    <div class="seg-row"><div class="seg" id="monSeg" role="group" aria-label="${T("月份", "Month")}">
+      ${[0, 1, 2].map(i => { const d = new Date(now.getFullYear(), now.getMonth() + i, 1); return `<button type="button" data-v="${i}">${en ? GEP.fmt.monthName(d.getMonth() + 1) + " " + d.getFullYear() : `${d.getMonth() + 1} 月`}</button>`; }).join("")}</div>
+      ${pk.mercuryRetro ? `<span class="hint">${T("这个月水星逆行：签合同多核对条款。", "Mercury is retrograde this month: read contracts twice.")}</span>` : ""}</div>
+    ${pk.best.length ? `<div class="days">${pk.best.map(dayCard).join("")}</div>` : `<p class="hint">${T("这个月没有特别合适的日子，可以看下个月。", "No standout days this month — try the next one.")}</p>`}
+    <p class="hint" style="margin-top:6px">${T(`避开：${pk.avoid.map(x => `${x.d} 日`).join("、") || "无"}（岁破、月破、冲生肖或冲日柱）。按建除十二神、你的喜用五行、日支相合和紫微流日田宅宫挑选；黄历上其他神煞没有算进来，重要日子可以再找专业择日核对。`,
+      `Avoid: ${pk.avoid.map(x => x.d).join(", ") || "none"} (year/month breaker, or clashing your zodiac or day pillar). Picked by the 12 day officers, your favourable elements, day-branch harmony and the Zi Wei daily property palace; other almanac spirits aren't included — check important dates with a professional.`)}</p>
+    <h3>${T("找房页的候选房源 × 这个人", "Home finder candidates × this person")}</h3>
+    ${hhHtml}
+    <p class="hint" style="margin-top:8px">${T("想看某一间房的飞星、峦头和全家分房：点“风水详情”。风水页用同一份出生资料（勾选“记住”时）。", "For flying stars, surroundings and room-by-room advice for a home, open 'Feng shui details'. The Feng shui page uses the same birth details (when 'Remember' is ticked).")}
+      <a href="fengshui.html">${T("打开风水页 →", "Open Feng shui →")}</a></p>`;
+  seg($("dirSeg"), flip ? "flip" : "std");
+  onSeg($("dirSeg"), v => { st.dirFlip = v === "flip"; saveSt(); renderHome(); });
+  seg($("monSeg"), String(mOff));
+  onSeg($("monSeg"), v => { st.dayMonth = Number(v); saveSt(); renderHome(); });
+}
+
+// ---------- 八字 ----------
+function renderBazi() {
+  const ch = chart, P = ch.b.pillars, dm = P.day.stem, a = ch.an;
+  const cols = [["year", T("年柱", "Year")], ["month", T("月柱", "Month")], ["day", T("日柱", "Day")], ["hour", T("时柱", "Hour")]];
+  const tenOf = (k, p) => k === "day" ? `<span class="dm">${T("日主", "Day Master")}</span>` : esc(CAL.tenName(CAL.tenGod(dm, p.stem)));
+  const table = `<div class="tablewrap"><table class="pillars"><tr><th></th>${cols.map(c => `<td class="ten">${c[1]}</td>`).join("")}</tr>
+    <tr><th>${T("十神", "Ten gods")}</th>${cols.map(([k]) => `<td class="ten">${P[k] ? tenOf(k, P[k]) : "—"}</td>`).join("")}</tr>
+    <tr><th>${T("干支", "Pillar")}</th>${cols.map(([k]) => `<td class="gz${k === "day" ? " dm" : ""}">${P[k] ? esc(P[k].name) + (en ? `<div class="hid">${CAL.STEMS_PY[P[k].stem]}-${CAL.BRANCHES_PY[P[k].branch]}</div>` : "") : "?"}</td>`).join("")}</tr>
+    <tr><th>${T("五行", "Elements")}</th>${cols.map(([k]) => `<td class="hid">${P[k] ? esc(CAL.elName(CAL.stemEl(P[k].stem)) + " " + CAL.elName(CAL.BRANCH_EL[P[k].branch])) : ""}</td>`).join("")}</tr>
+    <tr><th>${T("藏干", "Hidden")}</th>${cols.map(([k]) => `<td class="hid">${P[k] ? CAL.HIDDEN[P[k].branch].map(s => esc(CAL.STEMS[s]) + " " + esc(CAL.tenName(CAL.tenGod(dm, s)))).join("<br>") : ""}</td>`).join("")}</tr></table></div>`;
+  const max = Math.max(...a.score);
+  const bars = `<div class="bars">${a.score.map((v, e) => `<div class="bar"><span>${esc(CAL.elName(e))}</span><div class="track"><i style="width:${(v / max * 100).toFixed(1)}%"></i></div>
+    <span class="val">${v.toFixed(1)}${a.fav.includes(e) ? `<span class="tag fav">${T("喜", "fav.")}</span>` : a.avoid.includes(e) ? `<span class="tag avoid">${T("忌", "avoid")}</span>` : ""}</span></div>`).join("")}</div>`;
+  const strength = { strong: T("身强", "strong"), weak: T("身弱", "weak"), balanced: T("中和", "balanced") }[a.strength];
+  const fvTxt = p => {
+    const f = e => a.fav.includes(e) ? 1 : a.avoid.includes(e) ? -1 : 0;
+    const v = (f(CAL.stemEl(p.stem)) + f(CAL.BRANCH_EL[p.branch])) / 2;
+    return chip(v);
+  };
+  const now = Date.now();
+  const luck = ch.luck ? `<div class="tablewrap"><table class="t"><tr><th>${T("大运", "Luck pillar")}</th><th>${T("起始年龄", "From age")}</th><th>${T("年份", "Years")}</th><th>${T("十神", "Ten god")}</th><th>${T("喜忌", "Fit")}</th></tr>
+    ${ch.luck.list.map(x => `<tr class="${now >= x.from && now < x.to ? "now" : ""}"><td><b>${esc(en ? CAL.gzText(x.p) : x.p.name)}</b></td><td class="num">${x.age.toFixed(1)}</td>
+      <td class="num">${new Date(x.from).getFullYear()}–${new Date(x.to).getFullYear()}</td><td>${esc(CAL.tenName(CAL.tenGod(dm, x.p.stem)))}</td><td>${fvTxt(x.p)}</td></tr>`).join("")}</table></div>
+    <p class="hint">${T(`${ch.luck.forward ? "顺排" : "逆排"}：离出生最近的节气 ${ch.luck.forward ? ch.b.nextJie.name : ch.b.prevJie.name} 每 3 天算 1 年，约 ${ch.luck.years.toFixed(1)} 岁起运。`, `${ch.luck.forward ? "Forward" : "Backward"}: 3 days to the nearest solar term (${ch.luck.forward ? ch.b.nextJie.name : ch.b.prevJie.name}) = 1 year; luck starts at about ${ch.luck.years.toFixed(1)}.`)}</p>`
+    : `<p class="hint">${T("选了性别才能排大运（阳男阴女顺排、阴男阳女逆排）。", "Choose a gender to see the luck pillars.")}</p>`;
+  const y0 = F.pillarsOn(new Date()).year;
+  const years = Array.from({ length: 10 }, (_, i) => { const g = CAL.gz(y0.i + i); return { y: new Date().getFullYear() + i, g }; });
+  const yearRows = `<div class="tablewrap"><table class="t"><tr><th>${T("年份", "Year")}</th><th>${T("流年", "Pillar")}</th><th>${T("十神", "Ten god")}</th><th>${T("喜忌", "Fit")}</th><th>${T("和原局", "With your chart")}</th></tr>
+    ${years.map(({ y, g }) => {
+      const rel = [];
+      for (const [k, n] of [["year", T("年支", "year")], ["month", T("月支", "month")], ["day", T("日支", "day")]]) {
+        if (F.chong(g.branch, P[k].branch)) rel.push(T(`冲${n}`, `clashes ${n}`));
+        if (F.he6(g.branch, P[k].branch)) rel.push(T(`合${n}`, `combines ${n}`));
+      }
+      if (g.branch === P.year.branch) rel.push(T("本命年", "own zodiac year"));
+      return `<tr><td class="num">${y}</td><td><b>${esc(en ? CAL.gzText(g) : g.name)}</b></td><td>${esc(CAL.tenName(CAL.tenGod(dm, g.stem)))}</td><td>${fvTxt(g)}</td><td>${esc(rel.join(SEP)) || "—"}</td></tr>`;
+    }).join("")}</table></div>`;
+  $("cBazi").innerHTML = `<h2>${T("八字（四柱）", "BaZi (Four Pillars)")}<small>${T("立春换年、节气换月", "year from Lichun, months by solar terms")}</small></h2>
+    ${table}
+    <div class="lists2" style="margin-top:12px"><div>
+      <p style="font-size:14px;margin:0 0 8px">${T(`日主 <b>${CAL.STEMS[a.dm]}${CAL.elName(a.dmEl)}</b>，${strength}（同我、生我的力量占 ${Math.round(a.share * 100)}%${a.deLing ? "，得令" : "，不得令"}）`,
+        `Day Master <b>${CAL.STEMS_PY[a.dm]} ${CAL.elName(a.dmEl)}</b>, ${strength} (support ${Math.round(a.share * 100)}%${a.deLing ? ", in season" : ", out of season"})`)}</p>${bars}
+      <p style="font-size:14px;margin:10px 0 0">${T(`喜用：<b>${a.fav.map(CAL.elName).join("、")}</b>；忌：${a.avoid.map(CAL.elName).join("、")}`, `Favourable: <b>${a.fav.map(CAL.elName).join(", ")}</b>; avoid: ${a.avoid.map(CAL.elName).join(", ")}`)}
+        ${a.tiaohou != null ? `<br><span class="hint">${T(`调候：生在${a.season === "winter" ? "冬" : "夏"}季，需要${CAL.elName(a.tiaohou)}${a.tiaohouConflict ? "（和喜用神有冲突，两者兼顾）" : ""}`, `Climate: born in ${a.season}, needs ${CAL.elName(a.tiaohou)}${a.tiaohouConflict ? " (conflicts with the favourable elements — balance both)" : ""}`)}</span>` : ""}</p>
+      ${ch.anFlip ? `<p class="hint" style="margin-top:8px">${T(`南半球出生：月令对调一派的喜用是 ${ch.anFlip.fav.map(CAL.elName).join("、")}（月柱 ${ch.b.flipped.month.name}）。运势按不对调算；风水的“对调”一栏用对调的。`, `Born in the south: the month-flip school's favourable elements are ${ch.anFlip.fav.map(CAL.elName).join(", ")} (month ${ch.b.flipped.month.name}). The outlook uses the standard chart; the flipped feng shui column uses this one.`)}</p>` : ""}
+    </div><div><div style="font-weight:650;font-size:14px;margin-bottom:6px">${T("大运（十年一步）", "10-year luck pillars")}</div>${luck}</div></div>
+    <h3>${T("未来十年流年", "The next ten years")}</h3>${yearRows}
+    <p class="hint" style="margin-top:6px">${T("喜用神是简化算法（和风水页一样），不同流派取法会有出入。", "Favourable elements use the same simplified method as the Feng shui page; schools differ.")}</p>`;
+}
+
+// ---------- 紫微斗数 ----------
+function renderZiwei(yp) {
+  const ch = chart, zw = ch.zw;
+  if (!zw) { $("cZiwei").innerHTML = `<h2>${T("紫微斗数", "Zi Wei Dou Shu")}</h2><p class="hint">${T("没有出生时间，排不了紫微斗数命盘。", "No birth time, so there's no Zi Wei chart.")}</p>`; return; }
+  const zp = yp.res.ziwei;
+  const lnHua = {};   // 流年四化：地支 → [[key, star]]
+  if (zp) for (const [key, b, star] of zp.hua) (lnHua[b] = lnHua[b] || []).push([key, star]);
+  const brightTxt = s => en ? "" : ((ZW.BRIGHT_LABEL[s.bright] || [""])[0]);
+  const huaTxt = h => en ? String(h.en).split(" ")[0] : h.zh;
+  const HZ = { lu: "禄", quan: "权", ke: "科", ji: "忌" }, HE = { lu: "Lu", quan: "Quan", ke: "Ke", ji: "Ji" };
+  const cellHtml = b => {
+    const c = zw.cells[b], isTz = c.palaceId === "tianzhai";
+    const maj = c.majors.length ? c.majors.map(s => `<span>${esc(T(s.zh, s.en.split(" (")[0]))}<small>${esc(brightTxt(s))}</small>${s.hua ? `<i class="hua hua-${s.hua.key}">${esc(huaTxt(s.hua))}</i>` : ""}</span>`).join("")
+      : `<span style="color:var(--muted);font-weight:500;font-size:12px">${T("无主星（借对宫）", "empty (borrow opp.)")}</span>`;
+    const min = c.minors.map(s => `<span class="${s.kind === "warn" ? "sha" : ""}">${esc(T(s.zh, s.en))}${s.hua ? `<i class="hua hua-${s.hua.key}">${esc(huaTxt(s.hua))}</i>` : ""}</span>`).join("");
+    const ln = (lnHua[b] || []).map(([k, star]) => `<i class="hua hua-${k} ln" title="${esc(T(`流年${star}化${HZ[k]}`, `Year ${star} ${HE[k]}`))}">${T("年", "Y")}${T(HZ[k], HE[k])}</i>`).join("");
+    const isLn = zp && zp.ming === b;
+    return `<div class="zw-cell${c.isMing ? " is-ming" : ""}${isTz ? " is-tz" : ""}">${isLn ? `<span class="flag">${T("流年命宫", "Year")}</span>` : ""}
+      <div><div class="zw-maj">${maj}</div>${min || ln ? `<div class="zw-min">${min}${ln}</div>` : ""}</div>
+      <div class="zw-foot"><span><span class="zw-pname">${esc(c.palaceName)}</span>${c.isShen ? ` · <b>${T("身", "Body")}</b>` : ""}</span><span>${c.daxian[0]}–${c.daxian[1]} · ${esc(en ? `${c.stemPy}-${c.branchPy}` : c.gz)}</span></div></div>`;
+  };
+  const hw = zw.huaWhere;
+  const huaLine = ["lu", "quan", "ke", "ji"].map(k => `<span><i class="hua hua-${k}">${T(HZ[k], HE[k])}</i> ${esc(hw[k].starName + par(hw[k].cell.palaceName))}</span>`).join(" · ");
+  const lnLine = zp ? zp.hua.map(([k, b, star]) => `<span><i class="hua hua-${k} ln">${T(HZ[k], HE[k])}</i> ${esc(star + par(zw.cells[b].palaceName))}</span>`).join(" · ") : "";
+  const mid = `<div class="zw-mid"><div><b>${esc(ch.m.name || "")} · ${T("紫微斗数命盘", "Zi Wei Dou Shu chart")}</b></div>
+    <div>${esc(zw.mingSummary)} · ${T(`生年 ${zw.yearGz}`, `year ${zw.yearGz}`)}</div>
+    <div style="font-size:12px">${T("生年四化：", "Natal: ")}${huaLine}</div>
+    ${zp ? `<div style="font-size:12px">${T(`${zp.lunar.year} 流年四化：`, `${zp.lunar.year} year: `)}${lnLine}</div>` : ""}
+    <div style="font-size:12.5px;border-top:1px dashed var(--grid);padding-top:5px">${esc(zw.tianzhaiSummary)}</div>
+    <div class="hint" style="font-size:11.5px">${T("红框 = 命宫，绿框 = 田宅宫；虚线框“年禄 / 年忌”= 今年流年四化；右下角数字是十年大限的虚岁。", "Red = Ming, green = Property; dashed 'Y' badges are this year's transformations; bottom-right numbers are decade ages.")}</div></div>`;
+  const cells = [cellHtml(5), cellHtml(6), cellHtml(7), cellHtml(8), cellHtml(4), mid, cellHtml(9), cellHtml(3), cellHtml(10), cellHtml(2), cellHtml(1), cellHtml(0), cellHtml(11)];
+  $("cZiwei").innerHTML = `<h2>${T("紫微斗数", "Zi Wei Dou Shu")}<small>${T("农历正月初一换年；闰月十五以前作本月", "year from Lunar New Year; leap months split on the 15th")}</small></h2>
+    <div class="zw-wrap"><div class="zw-board">${cells.join("")}</div></div>
+    ${!ch.gender ? `<p class="hint" style="margin-top:6px">${T("没选性别：大限按顺行示意，流年大限四化不算。", "No gender: decade ages assume forward order, and decade transformations are skipped.")}</p>` : ""}
+    <p class="hint" style="margin-top:6px">${T("戊、庚、壬年的四化各派略有不同，这里和风水页用同一套。", "Schools differ slightly on the transformations for Wu, Geng and Ren years; this page uses the same table as the Feng shui page.")}</p>`;
+}
+
+// ---------- 七政四余 ----------
+function renderQz() {
+  const ch = chart, qz = ch.qz, bodies = Object.entries(qz.bodies);
+  const nm = k => T(AS.QZ_BODIES[k][0], AS.QZ_BODIES[k][1]);
+  const byBranch = {};
+  for (const [k, b] of bodies) (byBranch[b.gong.branch] = byBranch[b.gong.branch] || []).push([k, b]);
+  const roleOf = br => { const h = qz.houseOfBranch(br); return h == null ? "" : T(AS.QZ_HOUSES[h][0], AS.QZ_HOUSES[h][1]); };
+  const cellHtml = br => {
+    const list = (byBranch[br] || []).sort((x, y) => x[1].gong.deg - y[1].gong.deg);
+    const isMing = qz.ming && qz.ming.gong.branch === br;
+    return `<div class="zw-cell${isMing ? " is-ming" : ""}">${qz.shen.branch === br ? `<span class="flag">${T("身宫", "Body")}</span>` : ""}
+      <div>${list.map(([k, b]) => `<span class="qz-body${b.retro && !["luohou", "jidu"].includes(k) ? " rx" : ""}">${esc(nm(k))} <small>${esc(b.xiu.text)}${b.dignity ? " · " + esc(b.dignity.text) : ""}</small></span>`).join("") || `<span class="hint">—</span>`}</div>
+      <div class="zw-foot"><span class="zw-pname">${esc(roleOf(br))}</span><span>${T(`${CAL.BRANCHES[br]}宫 ${AS.GONG_NAMES[br]}`, `${CAL.BRANCHES_PY[br]} · ${AS.SIGNS_EN[(10 - br + 12) % 12]}`)}</span></div></div>`;
+  };
+  let mid;
+  if (qz.ming) {
+    const lord = qz.bodies[qz.ming.lord] || null, du = qz.bodies[qz.ming.duLord] || null;
+    const where = b => b ? T(`在${CAL.BRANCHES[b.gong.branch]}宫（你的${roleOf(b.gong.branch)}宫）${b.dignity ? "，" + b.dignity.text : ""}`, `in ${CAL.BRANCHES_PY[b.gong.branch]} (your ${roleOf(b.gong.branch)} house)${b.dignity ? ", " + b.dignity.text : ""}`) : "";
+    mid = `<div class="zw-mid"><div><b>${T("七政四余盘", "Seven Governors chart")}</b> · ${st.sidereal ? T("恒星制", "sidereal") : T("回归制", "tropical")}</div>
+      <div>${T(`命宫 <b>${CAL.BRANCHES[qz.ming.gong.branch]}宫（${AS.GONG_NAMES[qz.ming.gong.branch]}）</b>，命度 ${qz.ming.xiu.text}`, `Life palace <b>${CAL.BRANCHES_PY[qz.ming.gong.branch]}</b>, degree ${qz.ming.xiu.text}`)}</div>
+      <div>${T(`命主 <b>${nm(qz.ming.lord)}</b> ${where(lord)}`, `Ruler <b>${nm(qz.ming.lord)}</b> ${where(lord)}`)}</div>
+      <div>${T(`度主 <b>${nm(qz.ming.duLord)}</b> ${where(du)}`, `Mansion ruler <b>${nm(qz.ming.duLord)}</b> ${where(du)}`)}</div>
+      <div>${T(`身宫 ${CAL.BRANCHES[qz.shen.branch]}宫（太阴所在），身主${nm(qz.shen.lord)}`, `Body palace ${CAL.BRANCHES_PY[qz.shen.branch]} (where the Moon is), ruler ${nm(qz.shen.lord)}`)}</div>
+      <div class="hint" style="font-size:11.5px">${T("红框 = 命宫；格子下面是人事宫和地支宫；星名后是宿度；℞ = 逆行（罗计永远逆行）。", "Red = Life palace; ℞ = retrograde (Luohou and Jidu always move backward).")}</div></div>`;
+  } else mid = `<div class="zw-mid">${T("没有出生时间或纬度，排不了命宫和人事宫，只列出各星的位置。", "Without a birth time or latitude there's no Life palace — only the positions are shown.")}</div>`;
+  const cells = [cellHtml(5), cellHtml(6), cellHtml(7), cellHtml(8), cellHtml(4), mid, cellHtml(9), cellHtml(3), cellHtml(10), cellHtml(2), cellHtml(1), cellHtml(0), cellHtml(11)];
+  const table = `<div class="tablewrap" style="margin-top:12px"><table class="t"><tr><th>${T("星", "Body")}</th><th>${T("宫", "Palace")}</th><th>${T("宿度", "Mansion")}</th><th>${T("庙旺", "Dignity")}</th><th>${T("人事宫", "House")}</th></tr>
+    ${bodies.map(([k, b]) => `<tr><td><b>${esc(nm(k))}</b>${b.retro && !["luohou", "jidu"].includes(k) ? " ℞" : ""}</td><td>${T(`${CAL.BRANCHES[b.gong.branch]}宫 ${b.gong.deg.toFixed(1)}°`, `${CAL.BRANCHES_PY[b.gong.branch]} ${b.gong.deg.toFixed(1)}°`)}</td>
+      <td>${esc(b.xiu.text)}</td><td>${b.dignity ? esc(b.dignity.text) : "—"}</td><td>${esc(roleOf(b.gong.branch)) || "—"}</td></tr>`).join("")}</table></div>`;
+  $("cQz").innerHTML = `<h2>${T("七政四余", "Seven Governors & Four Remainders")}<small>${T("日月五星 + 罗睺、计都、月孛、紫气", "Sun, Moon, five planets + Luohou, Jidu, Yuebei, Ziqi")}</small></h2>
+    <div class="seg-row" style="margin:8px 0">
+      <div class="seg" id="qzGong" role="group" aria-label="${T("宫制", "Palaces")}"><button type="button" data-v="sid">${T("恒星制（宫随星宿）", "Sidereal")}</button><button type="button" data-v="trop">${T("回归制（宫随节气）", "Tropical")}</button></div>
+      <div class="seg" id="qzLuo" role="group" aria-label="${T("罗计", "Nodes")}"><button type="button" data-v="old">${T("罗睺 = 降交点（星命家）", "Luohou = desc. node")}</button><button type="button" data-v="new">${T("罗睺 = 升交点（清新法）", "Luohou = asc. node")}</button></div>
+    </div>
+    <div class="zw-wrap"><div class="zw-board">${cells.join("")}</div></div>
+    ${table}
+    <p class="hint" style="margin-top:8px">${T("恒星制：宫和二十八宿一起随星空走（传统星命家多用）；回归制：宫随节气（清代时宪历），和西洋星座同界。罗睺、计都的定义历史上换过：星命家多沿用旧法（罗睺 = 降交点），清代新法反过来。紫气没有对应的天体，按《授时历》记载推算，各家起点不同。",
+      "Sidereal: palaces move with the mansions and stars (most traditional astrologers); tropical: palaces follow the solar terms (Qing calendar), matching Western signs. The node names swapped in history: astrologers mostly keep the old use (Luohou = descending node), the Qing reform reversed it. Ziqi has no physical body; it follows the Shoushi calendar's record, and starting points differ between schools.")}</p>`;
+  seg($("qzGong"), st.sidereal ? "sid" : "trop");
+  seg($("qzLuo"), st.newLuoJi ? "new" : "old");
+  onSeg($("qzGong"), v => { st.sidereal = v === "sid"; saveSt(); run(); });
+  onSeg($("qzLuo"), v => { st.newLuoJi = v === "new"; saveSt(); run(); });
+}
+
+// ---------- 西洋占星 ----------
+const SIGN_TRAITS = [["主动、直接、敢闯", "bold, direct, pioneering"], ["稳重、务实、重享受", "steady, practical, sensual"], ["好奇、灵活、善沟通", "curious, versatile, talkative"],
+  ["重感情、顾家、敏感", "caring, home-loving, sensitive"], ["自信、热情、重面子", "confident, warm, proud"], ["细致、讲条理、爱完善", "precise, orderly, improving"],
+  ["讲和谐、重关系、有审美", "harmonious, relational, aesthetic"], ["专注、深沉、意志强", "intense, private, determined"], ["乐观、爱自由、看得远", "optimistic, free, far-seeing"],
+  ["有耐心、重目标、负责任", "patient, ambitious, responsible"], ["独立、理性、有新想法", "independent, rational, inventive"], ["体贴、想象力强、随缘", "empathetic, imaginative, flowing"]];
+const ELEM = [["火", "Fire"], ["土", "Earth"], ["风", "Air"], ["水", "Water"]], MODE = [["本位", "Cardinal"], ["固定", "Fixed"], ["变动", "Mutable"]];
+function wheelSvg(nat) {
+  const S = 360, C = S / 2, R1 = 172, R2 = 146, R3 = 118, R4 = 64;
+  const asc = nat.pts.asc != null ? nat.pts.asc : 0;
+  const ang = lon => (180 + (lon - asc)) * Math.PI / 180;
+  const xy = (lon, r) => [C + r * Math.cos(ang(lon)), C - r * Math.sin(ang(lon))];
+  const f = v => v.toFixed(1);
+  let s = `<svg class="wheel" viewBox="-18 -18 ${S + 36} ${S + 36}" role="img" aria-label="${esc(T("西洋星盘", "Western birth chart wheel"))}">`;
+  s += `<circle cx="${C}" cy="${C}" r="${R1}" fill="none" stroke="var(--axis)"/><circle cx="${C}" cy="${C}" r="${R2}" fill="none" stroke="var(--axis)"/><circle cx="${C}" cy="${C}" r="${R4}" fill="none" stroke="var(--grid)"/>`;
+  for (let i = 0; i < 12; i++) {
+    const [x1, y1] = xy(i * 30, R2), [x2, y2] = xy(i * 30, R1), [tx, ty] = xy(i * 30 + 15, (R1 + R2) / 2);
+    s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="var(--axis)"/>`;
+    s += `<text x="${f(tx)}" y="${f(ty)}" text-anchor="middle" dominant-baseline="central" font-size="15" fill="var(--ink-2)" class="glyph">${AS.SIGN_GLYPH[i]}</text>`;
+  }
+  if (nat.houses) nat.houses.cusps.forEach((c, i) => {
+    const [x1, y1] = xy(c, R4), [x2, y2] = xy(c, R2), axis = i % 3 === 0;
+    s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${axis ? "var(--ink-2)" : "var(--grid)"}" stroke-width="${axis ? 1.6 : 1}"/>`;
+    const mid = c + AS.angDiff(nat.houses.cusps[(i + 1) % 12], c) / 2 + (AS.angDiff(nat.houses.cusps[(i + 1) % 12], c) < 0 ? 180 : 0);
+    const [hx, hy] = xy(mid, R4 + 11);
+    s += `<text x="${f(hx)}" y="${f(hy)}" text-anchor="middle" dominant-baseline="central" font-size="9.5" fill="var(--muted)">${i + 1}</text>`;
+  });
+  // 行星：按黄经排开，太挤时往外 / 往里错开
+  const list = AS.BODY_ORDER.map(n => ({ n, lon: nat.pts[n] })).sort((a, b) => a.lon - b.lon);
+  let lastLon = -99, lvl = 0;
+  for (const p of list) {
+    lvl = AS.angDiff(p.lon, lastLon) < 7 && AS.angDiff(p.lon, lastLon) >= 0 ? (lvl + 1) % 3 : 0;
+    lastLon = p.lon;
+    const r = R3 - lvl * 17, [x, y] = xy(p.lon, r), [mx, my] = xy(p.lon, R2), [mx2, my2] = xy(p.lon, R2 - 6);
+    s += `<line x1="${f(mx)}" y1="${f(my)}" x2="${f(mx2)}" y2="${f(my2)}" stroke="var(--ink)" stroke-width="1.4"/>`;
+    s += `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="central" font-size="15" fill="var(--ink)" class="glyph"><title>${esc(AS.bodyName(p.n) + " " + AS.posText(p.lon))}</title>${AS.glyph(p.n)}</text>`;
+  }
+  if (nat.pts.asc != null) {
+    const [ax, ay] = xy(asc, R1 + 2), [mx, my] = xy(nat.pts.mc, R1 + 2);
+    s += `<text x="${f(ax - 4)}" y="${f(ay)}" text-anchor="end" dominant-baseline="central" font-size="10.5" font-weight="700" fill="var(--c-red)">AC</text>`;
+    s += `<text x="${f(mx)}" y="${f(my - 5)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--c-red)">MC</text>`;
+  }
+  return s + `</svg>`;
+}
+function renderWest() {
+  const ch = chart, nat = ch.natal, pts = nat.pts;
+  const big = [["sun", T("太阳星座", "Sun sign"), T("你是什么样的人、想成为什么", "who you are and want to be")],
+               ["moon", T("月亮星座", "Moon sign"), T("情绪、安全感、在家里的样子", "feelings, comfort, you at home")],
+               ["asc", T("上升星座", "Rising sign"), T("给人的第一印象、做事的方式", "first impressions, how you start things")]]
+    .filter(([k]) => pts[k] != null).map(([k, h, d]) => { const s = AS.signOf(pts[k]); return `<div class="sum-card"><div class="h">${h}</div><div class="big">${AS.signName(s)} <span class="glyph">${AS.SIGN_GLYPH[s]}</span></div>
+      ${esc(T(SIGN_TRAITS[s][0], SIGN_TRAITS[s][1]))}<div class="hint">${esc(d)} · ${AS.degText(pts[k])}</div></div>`; }).join("");
+  const rows = [...AS.BODY_ORDER, "node"].map(n => {
+    const b = n === "node" ? null : nat.pos.bodies[n], h = nat.houses ? AS.houseOf(pts[n], nat.houses.cusps) : null;
+    return `<tr><td><span class="glyph">${AS.glyph(n)}</span> ${esc(AS.bodyName(n))}${b && b.retro ? " ℞" : ""}</td><td>${esc(AS.posText(pts[n]))}</td><td class="num">${h || "—"}</td></tr>`;
+  }).join("") + (pts.asc != null ? `<tr><td><b>AC</b> ${T("上升点", "Ascendant")}</td><td>${esc(AS.posText(pts.asc))}</td><td class="num">1</td></tr><tr><td><b>MC</b> ${T("天顶", "Midheaven")}</td><td>${esc(AS.posText(pts.mc))}</td><td class="num">10</td></tr>` : "");
+  const asp = nat.aspects.filter(x => x.a !== "node" && x.b !== "node").slice(0, 14).map(x => `<tr><td>${esc(AS.bodyName(x.a))} ${esc(x.name)} ${esc(AS.bodyName(x.b))}</td><td class="num">${x.orb.toFixed(1)}°</td></tr>`).join("");
+  // 元素、模式：十颗星各 1 分，上升点 1 分
+  const el = [0, 0, 0, 0], md = [0, 0, 0];
+  for (const n of [...AS.BODY_ORDER, ...(pts.asc != null ? ["asc"] : [])]) { const s = AS.signOf(pts[n]); el[s % 4]++; md[s % 3]++; }
+  const barsOf = (arr, names) => { const mx = Math.max(...arr); return `<div class="bars">${arr.map((v, i) => `<div class="bar"><span>${esc(T(names[i][0], names[i][1]))}</span><div class="track"><i style="width:${(v / mx * 100).toFixed(0)}%"></i></div><span class="val">${v}</span></div>`).join("")}</div>`; };
+  $("cWest").innerHTML = `<h2>${T("西洋占星（本命盘）", "Western astrology (natal chart)")}<small>${T("回归黄道", "tropical zodiac")}</small></h2>
+    <div class="seg-row" style="margin:8px 0"><div class="seg" id="hsSeg" role="group" aria-label="${T("宫位制", "House system")}">
+      <button type="button" data-v="placidus">${T("普拉西度制", "Placidus")}</button><button type="button" data-v="whole">${T("整宫制", "Whole sign")}</button></div>
+      ${nat.houses && nat.houses.fallback ? `<span class="hint">${T("出生地在极圈附近，普拉西度制求不出来，改用波菲利制。", "Placidus fails this close to the poles; Porphyry is used.")}</span>` : ""}</div>
+    <div class="big3">${big}</div>
+    <div class="wheel-wrap"><div>${wheelSvg(nat)}</div>
+      <div><div class="tablewrap"><table class="t"><tr><th>${T("星体", "Body")}</th><th>${T("位置", "Position")}</th><th>${T("宫", "House")}</th></tr>${rows}</table></div></div></div>
+    <div class="lists2" style="margin-top:12px">
+      <div><h3 style="margin-top:0">${T("主要相位（容许度从小到大）", "Main aspects (tightest first)")}</h3><div class="tablewrap"><table class="t">${asp || `<tr><td class="hint">—</td></tr>`}</table></div></div>
+      <div><h3 style="margin-top:0">${T("元素和模式", "Elements and modes")}</h3>${barsOf(el, ELEM)}<div style="height:10px"></div>${barsOf(md, MODE)}</div></div>
+    ${ch.noTime ? `<p class="hint" style="margin-top:8px">${T("没有出生时间：按中午排，没有上升点和宫位，月亮位置可能差几度。", "No birth time: drawn for noon, with no rising sign or houses; the Moon may be off by a few degrees.")}</p>` : ""}`;
+  seg($("hsSeg"), st.houseSys);
+  onSeg($("hsSeg"), v => { st.houseSys = v; saveSt(); run(); });
+}
+
+// ============================================================
+//  开始
+// ============================================================
+setupForm();
+onSeg($("perSeg"), v => { st.per = v; saveSt(); if (chart) renderFortune({ year: F.period(chart, noonToday(), "year"), month: F.period(chart, noonToday(), "month"), day: F.period(chart, noonToday(), "day") }); });
+$("perDate").addEventListener("change", () => { st.pick = $("perDate").value; saveSt(); if (chart) renderFortune({}); });
+function noonToday() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate(), 12); }
+if (st.per === "pick" && st.pick) $("perDate").value = st.pick;
+run();
+</script>
+</body>
+</html>

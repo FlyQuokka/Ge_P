@@ -153,8 +153,8 @@
 </head>
 <body class="home">
 <header class="site-header" id="siteHeader" data-page="home"></header>
-<script src="assets/tools.js?v=7"></script>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/tools.js?v=8"></script>
+<script src="assets/site.js?v=4"></script>
 
 <section class="hero">
   <div class="hero-in">
@@ -190,7 +190,8 @@
 <script>GEP.applyLang();</script>
 
 <script src="assets/calendar.js?v=1"></script>
-<script src="assets/fengshui.js?v=10"></script>
+<script src="assets/fengshui.js?v=11"></script>
+<script src="assets/astro.js?v=1"></script>
 <script>
 // ============================================================
 //  小工具
@@ -346,6 +347,17 @@ const METRICS = {
              sub: T(`${g.name}${C.zodiac(g.branch)}年 · ${FS.periodName(FS.period(fy))} · 流年${FS.starName(FS.annualCenter(fy))}入中 · 下个节气${C.termName(deg)}（${d.getMonth() + 1} 月 ${d.getDate()} 日）`,
                     `${C.gzText(g)} (${C.zodiac(g.branch)}) year · ${FS.periodName(FS.period(fy))} · year star ${FS.starName(FS.annualCenter(fy))} · next solar term ${C.termName(deg)} on ${d.getDate()} ${GEP.fmt.monthName(d.getMonth() + 1)}`),
              chips: GEP.en ? ["BaZi", "Flying stars", "Meihua", "Landforms"] : ["八字", "玄空飞星", "梅花易数", "峦头"] };
+  },
+  async mingli() {
+    const C = window.GEPCal, A = window.GEPAstro;
+    if (!A) throw new Error("astro.js");
+    const now = new Date(), b = A.positions(now.getTime()).bodies;
+    const P = C.bazi({ y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate(), h: 12, mi: 0, tz: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC", trueSolar: false }).pillars;
+    return { label: T("今天 · 星象", "Today · the sky"),
+             value: T(`月亮在${A.signName(A.signOf(b.moon.lon))}`, `Moon in ${A.signName(A.signOf(b.moon.lon))}`),
+             sub: T(`太阳在${A.signName(A.signOf(b.sun.lon))} · 水星${b.mercury.retro ? "逆行中" : "顺行"} · ${P.day.name}日`,
+                    `Sun in ${A.signName(A.signOf(b.sun.lon))} · Mercury ${b.mercury.retro ? "retrograde" : "direct"} · day ${C.gzText(P.day)}`),
+             chips: GEP.en ? ["BaZi", "Zi Wei", "Seven Governors", "Western"] : ["八字", "紫微斗数", "七政四余", "西洋占星"] };
   },
   async househunt() {
     const states = GEP.en ? ["WA", "NSW", "VIC", "QLD", "SA", "TAS"] : ["西澳", "新州", "维州", "昆州", "南澳", "塔州"];

@@ -15,6 +15,7 @@
     "house-chart": '<path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.6V20h13V9.6"/><path d="M9.5 17v-2.5M12 17v-4.5M14.5 17v-3.2"/>',
     "search-house": '<path d="M3 11 11 4.5l5.2 4.2"/><path d="M5 9.4V19.5h5"/><circle cx="16.3" cy="15.3" r="3.6"/><path d="m19 18 2.4 2.4"/>',
     "luopan": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21"/><path d="m12 8.2 1.5 3.8-1.5 3.8-1.5-3.8z" fill="currentColor" stroke="none"/>',
+    "moon-star": '<path d="M19.5 14.6A8 8 0 1 1 9.4 4.5a6.4 6.4 0 0 0 10.1 10.1z"/><path d="M17 3.2v4M15 5.2h4"/>',
     "gold": '<path d="M3 20 4.6 15h6.8L13 20z"/><path d="M11 20l1.6-5h6.8L21 20z"/><path d="M7 15l1.6-5h6.8L17 15"/>',
     "drop": '<path d="M12 3.5c3.4 4.2 6.2 7.5 6.2 10.8a6.2 6.2 0 0 1-12.4 0c0-3.3 2.8-6.6 6.2-10.8z"/><path d="M9.2 14.6A2.8 2.8 0 0 0 12 17.4"/>',
     "candles": '<path d="M7 3.5v3M7 15.5v5M17 3.5v5.5M17 17v3.5"/><rect x="5" y="6.5" width="4" height="9" rx="1"/><rect x="15" y="9" width="4" height="8" rx="1"/>',

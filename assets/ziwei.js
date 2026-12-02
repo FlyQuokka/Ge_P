@@ -226,7 +226,13 @@
     // 顺逆大限（阳男阴女顺行，阴男阳女逆行）
     const yangYear = yStem % 2 === 0;
     const forward = gender === "M" ? yangYear : gender === "F" ? !yangYear : true;
-    const nominalAge = Math.max(1, currentYear - lunar.year + 1);   // 虚岁
+    // 虚岁按农历年算（春节前还是上一个农历年）；没有 calendar.js 时退回用公历年
+    let nowLunarYear = currentYear;
+    if (window.GEPCal && arguments[0].currentYear == null) {
+      const d = new Date();
+      nowLunarYear = window.GEPCal.lunarFromDate(d.getFullYear(), d.getMonth() + 1, d.getDate()).year;
+    }
+    const nominalAge = Math.max(1, nowLunarYear - lunar.year + 1);   // 虚岁
 
     // 组装 12 个地支宫位（下标 0=子 … 11=亥）
     const cells = Array.from({ length: 12 }, (_, b) => {
@@ -288,9 +294,11 @@
 
     let tianzhaiSummary;
     if (tzGoodMaj.length && !tzHasJi) {
+      // 吉星坐守但同宫有两颗以上煞星：仍说根基稳，但要加一句提醒（不然和下面"见煞要留意"的说法互相矛盾）
+      const shaNote = tzSha.length >= 2;
       tianzhaiSummary = T(
-        `田宅宫在${tz.branchZh}宫（${tzMaj.borrowed ? "借对宫" : ""}${tzMaj.list.map(s => s.zh).join("、")}坐守${tzHasLu ? "，且见禄星" : ""}）：置业根基稳，适合长期持有、居家聚财。`,
-        `Property palace in ${tz.branchPy} (${tzMaj.borrowed ? "borrowing " : ""}${tzMaj.list.map(s => s.en).join(", ")}${tzHasLu ? ", with prosperity star" : ""}): steady property luck, good for long-term living and building equity.`
+        `田宅宫在${tz.branchZh}宫（${tzMaj.borrowed ? "借对宫" : ""}${tzMaj.list.map(s => s.zh).join("、")}坐守${tzHasLu ? "，且见禄星" : ""}）：置业根基稳，适合长期持有、居家聚财${shaNote ? `；但同宫见${tzSha.map(s => s.zh).join("、")}，买房入住时多核对房屋状况和产权` : ""}。`,
+        `Property palace in ${tz.branchPy} (${tzMaj.borrowed ? "borrowing " : ""}${tzMaj.list.map(s => s.en).join(", ")}${tzHasLu ? ", with prosperity star" : ""}): steady property luck, good for long-term living and building equity${shaNote ? "; with active sha stars here too, check the building and title carefully" : ""}.`
       );
     } else if (tzHasJi || tzSha.length >= 2) {
       tianzhaiSummary = T(
@@ -318,16 +326,19 @@
         mg.dir8, tz.dir8, byPalace.caibo.dir8, byPalace.fude.dir8,
         huaWhere.lu.dir8, BRANCH_DIR8[lucun], BRANCH_DIR8[kui], BRANCH_DIR8[yue]
       ].map(map))];
+      // 文昌、文曲本身化忌（辛年文昌忌、己年文曲忌）时，它的方位不当读书位用
       const studyDirs = [...new Set([
-        BRANCH_DIR8[minorPos.wenchang], BRANCH_DIR8[minorPos.wenqu], huaWhere.ke.dir8
-      ].map(map))];
+        starHua.wenchang && starHua.wenchang[0] === "ji" ? null : BRANCH_DIR8[minorPos.wenchang],
+        starHua.wenqu && starHua.wenqu[0] === "ji" ? null : BRANCH_DIR8[minorPos.wenqu],
+        huaWhere.ke.dir8
+      ].filter(d => d != null).map(map))];
       const wealthDirs = [...new Set([
         byPalace.caibo.dir8, tz.dir8, huaWhere.lu.dir8, BRANCH_DIR8[lucun]
       ].map(map))];
-      const avoidDirs = [...new Set([
-        huaWhere.ji.dir8
-      ].map(map))].filter(d => !wealthDirs.includes(d) || d === map(huaWhere.ji.dir8));
-      return { favDirs, studyDirs, wealthDirs, avoidDirs, jiDir: map(huaWhere.ji.dir8) };
+      const jiDir = map(huaWhere.ji.dir8);
+      // 同一个方位既是财禄 / 吉方又是化忌方（两个地支合成一个方位，常有这种情况）：标出来，读的时候算"吉凶参半"
+      const mixedDirs = [...new Set([...favDirs, ...wealthDirs, ...studyDirs])].filter(d => d === jiDir);
+      return { favDirs, studyDirs, wealthDirs, avoidDirs: [jiDir], jiDir, mixedDirs };
     }
 
     return {
@@ -355,20 +366,28 @@
     const DIR_EN = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"];
     const dName = i => T(DIR_ZH[i], DIR_EN[i]);
 
-    if (d.wealthDirs.includes(faceDir)) {
+    const jiStar = zw.huaWhere.ji.starName;
+    const faceGood = d.wealthDirs.includes(faceDir) ? "wealth" : d.favDirs.includes(faceDir) ? "fav" : null;
+    if (faceGood && d.jiDir === faceDir) {
+      // 禄忌同方：吉方和化忌方是同一个方位，不能同时说"正好引动财禄"又说"落在化忌方"，合成一条"吉凶参半"
+      notes.push({ level: "info", pts: 0, text: T(`向首朝${dName(faceDir)}：既是紫微${faceGood === "wealth" ? "财禄 / 田宅" : "命福贵人"}方，也是生年化忌方（${jiStar}化忌），吉凶参半；入户玄关保持整洁明亮`,
+        `Facing ${dName(faceDir)} is both a Zi Wei ${faceGood === "wealth" ? "wealth/property" : "supportive"} sector and your Hua Ji sector (${jiStar}) — mixed; keep the entrance bright and tidy`) });
+    } else if (faceGood === "wealth") {
       pts += 3;
       notes.push({ level: "good", pts: 3, text: T(`向首朝${dName(faceDir)}，正好引动紫微财禄/田宅吉位，利进财置业`, `Facing ${dName(faceDir)} activates your Zi Wei wealth/property sector`) });
-    } else if (d.favDirs.includes(faceDir)) {
+    } else if (faceGood === "fav") {
       pts += 2;
       notes.push({ level: "good", pts: 2, text: T(`向首朝${dName(faceDir)}，合紫微命福贵人方，出入顺遂`, `Facing ${dName(faceDir)} aligns with your Zi Wei supportive sector`) });
-    }
-    if (d.jiDir === faceDir) {
+    } else if (d.jiDir === faceDir) {
       pts -= 3;
-      notes.push({ level: "warn", pts: -3, text: T(`向首朝${dName(faceDir)}落在生年化忌方（${zw.huaWhere.ji.starName}化忌）：入户玄关宜保持整洁明亮、少堆杂物`, `Facing ${dName(faceDir)} sits in your Hua Ji sector (${zw.huaWhere.ji.starName}): keep the entrance bright and clutter-free`) });
+      notes.push({ level: "warn", pts: -3, text: T(`向首朝${dName(faceDir)}落在生年化忌方（${jiStar}化忌）：入户玄关宜保持整洁明亮、少堆杂物`, `Facing ${dName(faceDir)} sits in your Hua Ji sector (${jiStar}): keep the entrance bright and clutter-free`) });
     }
     const tzDir = flip ? (12 - zw.byPalace.tianzhai.dir8) % 8 : zw.byPalace.tianzhai.dir8;
     const mgDir = flip ? (12 - zw.byPalace.ming.dir8) % 8 : zw.byPalace.ming.dir8;
-    if (sitDir === tzDir || sitDir === mgDir) {
+    if ((sitDir === tzDir || sitDir === mgDir) && d.jiDir === sitDir) {
+      notes.push({ level: "info", pts: 0, text: T(`坐山在${dName(sitDir)}：与紫微${sitDir === tzDir ? "田宅宫" : "命宫"}同方位，但也是生年化忌方（${jiStar}化忌），吉凶参半；后方宜安静稳固`,
+        `Sitting ${dName(sitDir)} matches your Zi Wei ${sitDir === tzDir ? "Property" : "Ming"} palace but is also your Hua Ji sector (${jiStar}) — mixed; keep the back quiet and solid`) });
+    } else if (sitDir === tzDir || sitDir === mgDir) {
       pts += 2;
       notes.push({ level: "good", pts: 2, text: T(`坐山在${dName(sitDir)}，与紫微${sitDir === tzDir ? "田宅宫" : "命宫"}同气，坐得稳、睡眠安宁`, `Sitting ${dName(sitDir)} matches your Zi Wei ${sitDir === tzDir ? "Property" : "Ming"} palace — restful and grounding`) });
     } else if (d.jiDir === sitDir) {
@@ -382,7 +401,7 @@
   }
 
   window.GEPZiwei = {
-    PALACES, MAJOR_INFO, MINOR_INFO, BRIGHT_LABEL, BRANCH_DIR8,
+    PALACES, MAJOR_INFO, MINOR_INFO, BRIGHT_LABEL, BRANCH_DIR8, SIHUA, HUA_NAMES,
     bureauOf, ziweiBranch, computeChart, matchHouse
   };
 })();

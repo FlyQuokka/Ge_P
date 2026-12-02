@@ -15,7 +15,8 @@ window.GEP_PAGES = [
   { id: "houseprices", label: "房价",     label_en: "House prices", href: "houseprices.html" },
   { id: "commodities", label: "黄金石油", label_en: "Gold & oil",   href: "commodities.html" },
   { id: "househunt",   label: "找房",     label_en: "Home finder",  href: "househunt.html" },
-  { id: "fengshui",    label: "风水",     label_en: "Feng shui",    href: "fengshui.html" }
+  { id: "fengshui",    label: "风水",     label_en: "Feng shui",    href: "fengshui.html" },
+  { id: "mingli",      label: "命理",     label_en: "Birth chart",  href: "mingli.html" }
 ];
 
 // 首页的工具卡片
@@ -23,7 +24,7 @@ window.GEP_PAGES = [
 //   group：类别（卡片左上角的小字）
 //   icon：assets/site.js 里 ICONS 的名字；color：assets/site.css 里的 --c-颜色
 //   sources：data/run_status.json 里对应的数据源（首页用来显示"数据正常 / 更新失败"）
-window.GEP_GROUPS = { property: ["房产", "Property"], market: ["市场", "Markets"] };
+window.GEP_GROUPS = { property: ["房产", "Property"], personal: ["个人", "Personal"], market: ["市场", "Markets"] };
 window.GEP_TOOLS = [
   { id: "houseprices", group: "property", status: "live", icon: "house-chart", color: "blue", href: "houseprices.html",
     name: "房价监控", name_en: "House prices",
@@ -39,6 +40,10 @@ window.GEP_TOOLS = [
     name: "风水", name_en: "Feng shui",
     desc: "八字 + 紫微斗数（支持全家多人）、玄空飞星、梅花易数 + 峦头：看坐向、飞星盘、周边路水山煞与全家分房建议；南半球同时算不对调和南北对调。",
     desc_en: "BaZi & Zi Wei Dou Shu (whole family), flying stars, and Meihua with landforms: orientation, charts, surrounding roads/water/hills, and per-person room picks — both standard and flipped readings." },
+  { id: "mingli", group: "personal", status: "live", icon: "moon-star", color: "violet", href: "mingli.html",
+    name: "命理与运势", name_en: "Birth chart & outlook",
+    desc: "按出生日期、时间、地点排八字、紫微斗数、七政四余和西洋星盘（上升星座等），看今年、本月、今天的运势，四种方法对照；再配个人风水方位、搬家日子和找房候选。",
+    desc_en: "BaZi, Zi Wei, the Seven Governors and a Western chart (rising sign and more) from your birth details: this year's, month's and today's outlook with the four methods side by side, plus personal directions, moving days and your home-finder shortlist." },
   { id: "gold", group: "market", status: "live", icon: "gold", color: "amber", href: "commodities.html#gold",
     name: "黄金", name_en: "Gold",
     desc: "国际金价，可以换算成澳元、人民币、欧元，按盎司或按克看。",

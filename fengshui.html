@@ -270,8 +270,8 @@
 </head>
 <body>
 <header class="site-header" id="siteHeader" data-page="fengshui"></header>
-<script src="assets/tools.js?v=7"></script>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/tools.js?v=8"></script>
+<script src="assets/site.js?v=4"></script>
 <main>
   <h1 data-en="Feng shui">风水</h1>
   <p class="sub" data-l="zh">八字 + 紫微斗数（支持全家多人）、玄空飞星、梅花易数 + 峦头一起看。结果既有<b>给普通人的白话结论与分房建议</b>，也保留完整盘面供专业核对；南半球<b>主看“不对调”</b>，同时算“南北对调”并排对比。</p>
@@ -514,8 +514,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="assets/calendar.js?v=1"></script>
 <script src="assets/cn_districts.js?v=1"></script>
-<script src="assets/ziwei.js?v=1"></script>
-<script src="assets/fengshui.js?v=10"></script>
+<script src="assets/birth.js?v=1"></script>
+<script src="assets/ziwei.js?v=2"></script>
+<script src="assets/fengshui.js?v=11"></script>
 <script src="assets/au_address.js?v=4"></script>
 <script src="assets/reverse_hunt.js?v=3"></script>
 <script>
@@ -549,27 +550,8 @@ function inRing(x, y, ring) {
 }
 
 // 出生地：[中文, English, 时区, 经度, 南半球]
-const PLACES = [
-  ["中国大陆", "Mainland China", [["北京", "Beijing", 116.40], ["上海", "Shanghai", 121.47], ["天津", "Tianjin", 117.20], ["重庆", "Chongqing", 106.55],
-    ["广州", "Guangzhou", 113.26], ["深圳", "Shenzhen", 114.06], ["杭州", "Hangzhou", 120.16], ["南京", "Nanjing", 118.80], ["苏州", "Suzhou", 120.59],
-    ["武汉", "Wuhan", 114.31], ["成都", "Chengdu", 104.07], ["西安", "Xi'an", 108.94], ["长沙", "Changsha", 112.94], ["郑州", "Zhengzhou", 113.63],
-    ["济南", "Jinan", 117.12], ["青岛", "Qingdao", 120.38], ["沈阳", "Shenyang", 123.43], ["大连", "Dalian", 121.61], ["哈尔滨", "Harbin", 126.53],
-    ["长春", "Changchun", 125.32], ["石家庄", "Shijiazhuang", 114.51], ["太原", "Taiyuan", 112.55], ["呼和浩特", "Hohhot", 111.75], ["合肥", "Hefei", 117.23],
-    ["福州", "Fuzhou", 119.30], ["厦门", "Xiamen", 118.09], ["南昌", "Nanchang", 115.86], ["南宁", "Nanning", 108.37], ["海口", "Haikou", 110.20],
-    ["昆明", "Kunming", 102.83], ["贵阳", "Guiyang", 106.63], ["兰州", "Lanzhou", 103.83], ["西宁", "Xining", 101.78], ["银川", "Yinchuan", 106.23],
-    ["乌鲁木齐", "Ürümqi", 87.62], ["拉萨", "Lhasa", 91.11]].map(p => [...p.slice(0, 2), "Asia/Shanghai", p[2], false])],
-  ["港澳台", "Hong Kong, Macau, Taiwan", [["香港", "Hong Kong", "Asia/Hong_Kong", 114.17, false], ["澳门", "Macau", "Asia/Macau", 113.55, false], ["台北", "Taipei", "Asia/Taipei", 121.56, false],
-    ["高雄", "Kaohsiung", "Asia/Taipei", 120.30, false]]],
-  ["东南亚", "South-East Asia", [["新加坡", "Singapore", "Asia/Singapore", 103.82, false], ["吉隆坡", "Kuala Lumpur", "Asia/Kuala_Lumpur", 101.69, false],
-    ["曼谷", "Bangkok", "Asia/Bangkok", 100.50, false], ["雅加达", "Jakarta", "Asia/Jakarta", 106.85, true]]],
-  ["澳洲、新西兰", "Australia & New Zealand", [["珀斯", "Perth", "Australia/Perth", 115.86, true], ["阿德莱德", "Adelaide", "Australia/Adelaide", 138.60, true],
-    ["达尔文", "Darwin", "Australia/Darwin", 130.84, true], ["布里斯班", "Brisbane", "Australia/Brisbane", 153.03, true], ["悉尼", "Sydney", "Australia/Sydney", 151.21, true],
-    ["堪培拉", "Canberra", "Australia/Sydney", 149.13, true], ["墨尔本", "Melbourne", "Australia/Melbourne", 144.96, true], ["霍巴特", "Hobart", "Australia/Hobart", 147.33, true],
-    ["奥克兰", "Auckland", "Pacific/Auckland", 174.76, true], ["惠灵顿", "Wellington", "Pacific/Auckland", 174.78, true]]],
-  ["其他", "Elsewhere", [["伦敦", "London", "Europe/London", -0.13, false], ["纽约", "New York", "America/New_York", -74.01, false],
-    ["洛杉矶", "Los Angeles", "America/Los_Angeles", -118.24, false], ["温哥华", "Vancouver", "America/Vancouver", -123.12, false],
-    ["多伦多", "Toronto", "America/Toronto", -79.38, false], ["东京", "Tokyo", "Asia/Tokyo", 139.69, false], ["首尔", "Seoul", "Asia/Seoul", 126.98, false]]]
-];
+// 出生地城市表（时区、经纬度）在 assets/birth.js，和命理页共用
+const PLACES = window.GEPBirth.PLACES;
 const placeById = id => { const [g, i] = String(id).split(":").map(Number); return PLACES[g] && PLACES[g][2][i]; };
 
 // ============================================================
@@ -1134,7 +1116,7 @@ function localizeAutoName(name, role, idxInRole, totalInRole) {
 }
 function emptyMember(role = "self", members = []) {
   return { name: defaultMemberName(role, members), role, gender: "", date: "", time: "", noTime: false, place: "", off: "", lng: "", south: false,
-           dist: "", plng: "", plabel: "" };
+           dist: "", plng: "", plat: "", plabel: "", clat: "" };
 }
 
 // ---------- 出生地精确到区县 / 经度 ----------
@@ -1248,12 +1230,12 @@ function normalizeLoadedBirth(b) {
       name: m.name || "", role: ROLE_LABELS[m.role] ? m.role : "other", gender: m.gender === "M" || m.gender === "F" ? m.gender : "",
       date: m.date || "", time: m.time || "", noTime: !!m.noTime, place: m.place || "",
       off: m.off ?? "", lng: m.lng ?? "", south: !!m.south,
-      dist: m.dist ?? "", plng: m.plng ?? "", plabel: m.plabel || ""
+      dist: m.dist ?? "", plng: m.plng ?? "", plat: m.plat ?? "", plabel: m.plabel || "", clat: m.clat ?? ""
     }));
   } else if (b.date || b.time || b.place) {
     members = [{
       name: T("本人", "Me"), role: "self", gender: "", date: b.date || "", time: b.time || "",
-      noTime: !!b.noTime, place: b.place || "", off: b.off ?? "", lng: b.lng ?? "", south: !!b.south, dist: "", plng: "", plabel: ""
+      noTime: !!b.noTime, place: b.place || "", off: b.off ?? "", lng: b.lng ?? "", south: !!b.south, dist: "", plng: "", plat: "", plabel: "", clat: ""
     }];
   } else {
     members = [emptyMember("self", [])];
@@ -1305,10 +1287,10 @@ function setupBirth() {
     }
     if (f === "place") {
       // 换城市：区县和精确经度作废，重画这一张卡片的区县下拉
-      m.dist = ""; m.plng = ""; m.plabel = "";
+      m.dist = ""; m.plng = ""; m.plat = ""; m.plabel = "";
       renderMemberList();
     }
-    if (f === "plng" && m.plng === "") m.plabel = "";
+    if (f === "plng") { m.plat = ""; if (m.plng === "") m.plabel = ""; }   // 手改经度：查到的纬度不一定对，命理页改用城市纬度
     if (f === "dist" || f === "plng" || f === "place") {
       const c2 = $("memberList").querySelector(`.mcard[data-m-idx="${idx}"]`);
       const ro = c2 && c2.querySelector("[data-m-lng-readout]");
@@ -1351,7 +1333,7 @@ function setupBirth() {
         if (!list.length) resBox.innerHTML = `<span class="error">${T("没找到这个地名，换个写法或直接填经度", "Not found — try another spelling or enter the longitude")}</span>`;
         else resBox.innerHTML = `<div class="items">${list.map((x, i) => `<div class="it" style="align-items:center"><div style="flex:1">${esc(x.name)}
             <div class="m">${T("经度", "Lng")} ${x.lng.toFixed(3)}°</div></div>
-            <button type="button" class="btn small" data-m-geo-pick="${i}" data-lng="${x.lng.toFixed(3)}" data-name="${esc(x.name.split(",")[0])}">${T("用这个", "Use")}</button></div>`).join("")}</div>
+            <button type="button" class="btn small" data-m-geo-pick="${i}" data-lng="${x.lng.toFixed(3)}" data-lat="${x.lat.toFixed(3)}" data-name="${esc(x.name.split(",")[0])}">${T("用这个", "Use")}</button></div>`).join("")}</div>
           <span class="hint">${T("只把地名发给 OpenStreetMap（Nominatim），不会发送出生日期和时间。", "Only the place name is sent to OpenStreetMap (Nominatim) — never the birth date or time.")}</span>`;
       } catch (err) {
         resBox.innerHTML = `<span class="error">${esc(err.message)}</span>`;
@@ -1361,7 +1343,7 @@ function setupBirth() {
     const pick = e.target.closest("[data-m-geo-pick]");
     if (pick) {
       const card = pick.closest(".mcard"), idx = Number(card.dataset.mIdx), m = birthMembers[idx];
-      m.plng = pick.dataset.lng; m.plabel = pick.dataset.name || "";
+      m.plng = pick.dataset.lng; m.plat = pick.dataset.lat || ""; m.plabel = pick.dataset.name || "";
       card.querySelector('[data-m-field="plng"]').value = m.plng;
       card.querySelector("[data-m-geo-res]").innerHTML = "";
       card.querySelector("[data-m-lng-readout]").textContent = lngReadout(m);
@@ -1832,7 +1814,7 @@ function renderZiweiBoard(zw, bz) {
     <div>${esc(zw.mingSummary)} · ${T(`生年干支 ${zw.yearGz}`, `Lunar year ${zw.yearGz}`)}</div>
     <div style="font-size:12px">${T("生年四化：", "Four transformations: ")}${huaLine}</div>
     <div style="font-size:12.5px;border-top:1px dashed var(--grid);padding-top:5px;margin-top:2px">${esc(zw.tianzhaiSummary)}</div>
-    <div class="hint" style="font-size:11.5px">${T("红框 = 命宫，绿框 = 田宅宫；星名后小字为庙旺得利平陷；左下角数字为十年大限虚岁（未选性别时按顺行示意）。", "Red border = Ming (Self), green border = Tianzhai (Property); numbers show 10-year cycle ages.")}</div>
+    <div class="hint" style="font-size:11.5px">${T("红框 = 命宫，绿框 = 田宅宫；星名后小字为庙旺得利平陷；右下角数字为十年大限虚岁（未选性别时按顺行示意）。", "Red border = Ming (Self), green border = Tianzhai (Property); numbers show 10-year cycle ages.")}</div>
   </div>`;
 
   // 4×4 外圈顺序：顶行 巳(5) 午(6) 未(7) 申(8)；第2行 辰(4) [中宫2×2] 酉(9)；第3行 卯(3) 戌(10)；底行 寅(2) 丑(1) 子(0) 亥(11)
@@ -1878,6 +1860,7 @@ function renderBazi(ev, family) {
       <div class="hint" style="margin-top:4px">${T("出生地：", "Born: ")}${esc(m.placeName)}${m.pillars.hour ? ` · ${T("时柱", "hour")} ${esc(m.pillars.hour.name)}` : ""}</div>
       ${m.hourEdge ? `<div class="error" style="font-size:12.5px;margin-top:3px">${T(`⚠ 离时辰交界约 ${m.hourEdge.dist} 分钟${m.hourEdge.src === "city" && m.hourEdge.spreadMin ? "，建议选到区县" : "，请核对出生时间"}`, `⚠ ${m.hourEdge.dist} min from an hour boundary${m.hourEdge.src === "city" && m.hourEdge.spreadMin ? " — pick the district" : " — double-check the time"}`)}</div>` : ""}
       <div class="hint" style="margin-top:5px">${T(`有利方位（主看）：${dirsOf(m.std.fav, DIRS_STD)}`, `Helpful directions (main): ${dirsOf(m.std.fav, DIRS_STD)}`)}${sr ? ` · ${T("人宅配合", "fit")} <b>${signed(sr.totalPts)}</b>${fr ? `（${T("对调", "flipped")} ${signed(fr.totalPts)}）` : ""}` : ""}</div>
+      <div style="margin-top:6px"><a href="mingli.html?m=${m.memberIdx}">${T("看这个人的命理和运势 →", "This person's birth chart & outlook →")}</a>${$("bRemember").checked ? "" : `<span class="hint">${T("（先勾选上面的“在这台设备上记住”，命理页才能带过去）", " (tick 'Remember on this device' above so the Birth chart page gets these details)")}</span>`}</div>
     </div>`;
   }).join("");
 
