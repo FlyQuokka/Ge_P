@@ -53,6 +53,26 @@
   .chip.good { color: var(--good); border-color: var(--good); }
   .chip.bad { color: var(--warn); border-color: var(--warn); }
   .chip small { font-weight: 500; opacity: .85; }
+  /* 分数明细：鼠标停在（手机上点一下）有利 / 平 / 注意上，弹出加分、扣分各来自哪里 */
+  .chip[data-tip] { cursor: help; }
+  .chip[data-tip]:hover, .chip[data-tip][aria-describedby] { background: var(--page); box-shadow: 0 0 0 2px var(--grid); }
+  .chip[data-tip]:focus { outline: none; }
+  .chip[data-tip]:focus-visible { box-shadow: 0 0 0 2px var(--ink-2); }
+  .tip { position: fixed; z-index: 60; max-height: min(64vh, 480px); overflow: auto; background: var(--surface); color: var(--ink);
+         border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); padding: 10px 12px; font-size: 13px; line-height: 1.5; }
+  .tip-h { font-weight: 650; font-size: 13.5px; }
+  .tip-total { margin: 2px 0 4px; color: var(--ink-2); }
+  .tip-sec { font-size: 12px; font-weight: 650; color: var(--muted); margin: 8px 0 2px; }
+  .tip-sec.good { color: var(--good); }
+  .tip-sec.bad { color: var(--warn); }
+  .tip-row { display: grid; grid-template-columns: 3.6em minmax(0, 1fr); gap: 8px; padding: 2px 0; }
+  .tip-row.tip-part { font-size: 12.5px; color: var(--ink-2); }
+  .tip-row.tip-part .tv { font-weight: 500; }
+  .tip-row.tip-part > span:last-child { padding-left: 12px; }
+  .tv { font-variant-numeric: tabular-nums; font-weight: 650; text-align: right; color: var(--muted); white-space: nowrap; }
+  .tv.good { color: var(--good); }
+  .tv.bad { color: var(--warn); }
+  .tip-foot { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--grid); font-size: 12px; color: var(--muted); }
   .agree { font-size: 13px; line-height: 1.5; color: var(--ink-2); }
   .agree.conflict { color: var(--bad); }
   .agree b { font-weight: 650; }
@@ -274,7 +294,7 @@
 <script src="assets/ziwei.js?v=2"></script>
 <script src="assets/fengshui.js?v=11"></script>
 <script src="assets/astro.js?v=1"></script>
-<script src="assets/fortune.js?v=3"></script>
+<script src="assets/fortune.js?v=4"></script>
 <script>
 "use strict";
 GEP.applyLang();
@@ -471,12 +491,88 @@ function renderAll() {
 }
 
 // ---------- 小工具 ----------
-function chip(v, label) {
+const chipKind = v => v >= 0.5 ? "good" : v <= -0.5 ? "bad" : "flat";
+const chipText = k => ({ good: T("▲ 有利", "▲ Good"), bad: T("▼ 注意", "▼ Care"), flat: T("● 平", "● Neutral") }[k]);
+// tip = tipHtml(...) 的结果：有的话鼠标停上去（手机上点一下）显示分数明细
+function chip(v, label, tip) {
   if (v == null) return `<span class="chip">—</span>`;
-  const k = v >= 0.5 ? "good" : v <= -0.5 ? "bad" : "flat";
-  const t = { good: T("▲ 有利", "▲ Good"), bad: T("▼ 注意", "▼ Care"), flat: T("● 平", "● Neutral") }[k];
-  return `<span class="chip ${k}" title="${F.sgn(v)}">${label ? `<small>${esc(label)}</small>` : ""}${t}</span>`;
+  const k = chipKind(v);
+  const attrs = tip ? ` tabindex="0" role="button" aria-label="${esc(chipText(k) + " " + F.sgn(v) + T("，看分数明细", ", see the score breakdown"))}" data-tip="${esc(tip)}"` : ` title="${F.sgn(v)}"`;
+  return `<span class="chip ${k}"${attrs}>${label ? `<small>${esc(label)}</small>` : ""}${chipText(k)}</span>`;
 }
+// 分数：一位小数；不是 0.1 的整数倍时（例如 0.35、0.23）显示两位，免得四舍五入后看起来对不上
+const fmtV = v => { const a = Math.abs(v), d = Math.abs(Math.round(a * 10) - a * 10) < 1e-6 ? 1 : 2; return (v < 0 ? "−" : "+") + a.toFixed(d); };
+// 分数明细：t = { v（合计，已限制在 ±2）, why: [{ v, text, head?, parts? }] }；同一句理由出现几次就合并
+// unit：分数的尺度（找房候选的“人宅配合”是 ±4 的尺度，unit = 2，有利 / 注意的界线是 ±1）
+function tipHtml(head, t, unit = 1) {
+  if (!t) return "";
+  const m = new Map();
+  for (const w of t.why || []) {
+    const key = w.head || w.text, x = m.get(key);
+    if (x) x.v += w.v || 0; else m.set(key, { v: w.v || 0, text: key, parts: w.parts || null });
+  }
+  const all = [...m.values()], eps = 0.005;
+  const pos = all.filter(x => x.v > eps).sort((a, b) => b.v - a.v), neg = all.filter(x => x.v < -eps).sort((a, b) => a.v - b.v), info = all.filter(x => Math.abs(x.v) <= eps);
+  const raw = all.reduce((s, x) => s + x.v, 0), k = chipKind(t.v / unit), cut = fmtV(0.5 * unit).slice(1);
+  const cls = v => v > eps ? "good" : v < -eps ? "bad" : "";
+  const row = x => `<div class="tip-row"><span class="tv ${cls(x.v)}">${Math.abs(x.v) > eps ? fmtV(x.v) : "·"}</span><span>${esc(x.text)}</span></div>` +
+    (x.parts && x.parts.length ? x.parts.map(p => `<div class="tip-row tip-part"><span class="tv ${cls(p.v)}">${fmtV(p.v)}</span><span>${esc(p.text)}</span></div>`).join("") : "");
+  const sec = (title, list, c) => list.length ? `<div class="tip-sec ${c}">${title}</div>${list.map(row).join("")}` : "";
+  const capped = Math.abs(raw - t.v) > 0.01;
+  return `<div class="tip-h">${esc(head)}</div>
+    <div class="tip-total">${T("合计", "Total")} <b>${fmtV(t.v)}</b> → ${chipText(k)}${capped ? esc(T(`（加起来是 ${fmtV(raw)}，最多按 ±2 算）`, ` (adds up to ${fmtV(raw)}, capped at ±2)`)) : ""}</div>
+    ${sec(T("加分", "Adds"), pos, "good")}${sec(T("扣分", "Takes away"), neg, "bad")}${sec(T("只作说明，不计分", "Noted, no score"), info, "")}
+    ${all.length ? "" : `<div class="hint">${T("这段时间这个话题没有加分或扣分的事，所以是平。", "Nothing adds or takes away for this topic in this period, so it's neutral.")}</div>`}
+    <div class="tip-foot">${T(`合计到 +${cut} 以上算有利，−${cut} 以下算注意，中间是平。`, `+${cut} or more = good, −${cut} or less = care, in between = neutral.`)}${all.some(x => x.parts && x.parts.length) ? T("缩进的小字是上面那一行里各颗星的分。", " Indented lines are the stars that make up the line above.") : ""}</div>`;
+}
+// 弹出框：一个页面只放一个，跟着鼠标 / 焦点 / 点击走
+const tipEl = document.createElement("div");
+tipEl.id = "gepTip"; tipEl.className = "tip"; tipEl.setAttribute("role", "tooltip"); tipEl.hidden = true;
+document.body.appendChild(tipEl);
+let tipFor = null, tipPinned = false;
+function placeTip() {
+  if (!tipFor || !document.body.contains(tipFor)) { hideTip(); return; }
+  const r = tipFor.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  const w = Math.min(380, vw - 32);
+  tipEl.style.width = w + "px";
+  const h = tipEl.offsetHeight;
+  const left = Math.min(Math.max(16, r.left + r.width / 2 - w / 2), vw - w - 16);
+  let top = r.bottom + 8;
+  if (top + h > vh - 8) top = r.top - h - 8 >= 8 ? r.top - h - 8 : Math.max(8, vh - h - 8);
+  tipEl.style.left = left + "px"; tipEl.style.top = top + "px";
+}
+function showTip(el, pin) {
+  if (tipFor && tipFor !== el) tipFor.removeAttribute("aria-describedby");
+  tipFor = el; tipPinned = !!pin;
+  tipEl.innerHTML = el.dataset.tip; tipEl.hidden = false; tipEl.scrollTop = 0;
+  el.setAttribute("aria-describedby", tipEl.id);
+  placeTip();
+}
+function hideTip() {
+  if (tipFor) tipFor.removeAttribute("aria-describedby");
+  tipFor = null; tipPinned = false; tipEl.hidden = true;
+}
+const tipChip = t => t && t.closest ? t.closest(".chip[data-tip]") : null;
+document.addEventListener("pointerover", e => { if (e.pointerType !== "mouse" || tipPinned) return; const c = tipChip(e.target); if (c && c !== tipFor) showTip(c); });
+document.addEventListener("pointerout", e => {
+  if (e.pointerType !== "mouse" || tipPinned || !tipFor || tipChip(e.target) !== tipFor) return;
+  if (e.relatedTarget && tipFor.contains(e.relatedTarget)) return;
+  hideTip();
+});
+// 点一下：固定显示（手机、或想滚动看长内容）；再点一下或点别处：关掉
+document.addEventListener("click", e => {
+  const c = tipChip(e.target);
+  if (c) { if (tipFor === c && tipPinned) hideTip(); else showTip(c, true); return; }
+  if (!tipEl.contains(e.target)) hideTip();
+});
+document.addEventListener("focusin", e => { const c = tipChip(e.target); if (c && c !== tipFor) showTip(c); });
+document.addEventListener("focusout", e => { if (tipFor && e.target === tipFor && !tipPinned) hideTip(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") hideTip();
+  else if ((e.key === "Enter" || e.key === " ") && tipChip(e.target) === e.target) { e.preventDefault(); e.target.click(); }
+});
+window.addEventListener("scroll", () => { if (tipFor) placeTip(); }, { passive: true, capture: true });
+window.addEventListener("resize", () => { if (tipFor) placeTip(); });
 const AGREE_CLASS = { conflict: "conflict", good3: "good", bad3: "bad", good2: "good", bad2: "bad" };
 function noteBits(ch) {
   const out = [];
@@ -574,9 +670,11 @@ function renderFortune(periods) {
             `${dateText(p.dt)} (${WEEK[p.dt.getDay()]}) · day pillar <b>${CAL.gzText(P.day)}</b> · ${CAL.lunarText(L)} · Zi Wei day palace <b>${zp ? zp.mingCell.branchPy + " (natal " + zp.mingCell.palaceEn + ")" : "—"}</b> · Moon in ${AS.signName(AS.signOf(pos.moon.lon))}`);
   }
   const head = `<div class="frow head"><span>${T("话题", "Topic")}</span>${F.SYSTEMS.map(s => `<span>${esc(F.sysName(s))}</span>`).join("")}<span>${T("对照", "Cross-check")}</span></div>`;
+  const perName = st.per === "pick" ? dateText(p.dt) : { year: T("今年", "this year"), month: T("本月", "this month"), day: T("今天", "today") }[p.level];
+  const tipOf = (s, k) => p.res[s] ? tipHtml(`${F.sysName(s)} · ${F.topicName(k)} · ${perName}`, p.res[s].topics[k]) : "";
   const rows = F.TOPICS.map(k => {
     const c = p.cross[k];
-    return `<div class="frow"><span class="tn">${esc(F.topicName(k))}</span>${F.SYSTEMS.map((s, i) => `<span><span class="sl">${esc(F.sysName(s))}</span>${chip(c.vals[i])}</span>`).join("")}
+    return `<div class="frow"><span class="tn">${esc(F.topicName(k))}</span>${F.SYSTEMS.map((s, i) => `<span><span class="sl">${esc(F.sysName(s))}</span>${chip(c.vals[i], null, tipOf(s, k))}</span>`).join("")}
       <span class="agree ${AGREE_CLASS[c.agree] || ""}">${c.agree === "conflict" ? "⚠ " : ""}${esc(c.text)}</span></div>`;
   }).join("");
   const missing = [];
@@ -589,7 +687,7 @@ function renderFortune(periods) {
     const body = F.TOPICS.map(k => {
       const t = r.topics[k];
       if (!t.why.length) return "";
-      return `<div class="t">${esc(F.topicName(k))} ${chip(t.v)}</div>${t.why.map(w => `<div>· ${esc(w.text)}${w.v ? `<span class="v">${F.sgn(w.v)}</span>` : ""}</div>`).join("")}`;
+      return `<div class="t">${esc(F.topicName(k))} ${chip(t.v, null, tipOf(s, k))}</div>${t.why.map(w => `<div>· ${esc(w.text)}${w.v ? `<span class="v">${F.sgn(w.v)}</span>` : ""}</div>`).join("")}`;
     }).join("");
     return `<details class="sys"><summary>${esc(F.sysName(s))}${T(" 的理由", " — reasons")}</summary><div class="why">${body || T("没有特别的事", "Nothing notable")}</div></details>`;
   }).join("");
@@ -597,7 +695,7 @@ function renderFortune(periods) {
     ${missing.length ? `<p class="hint" style="margin-top:6px">${esc(missing.join(T("；", "; ")))}</p>` : ""}
     <div class="ftable" role="table">${head}${rows}</div>
     <div style="margin-top:10px">${details}</div>
-    <p class="hint" style="margin-top:10px">${T("“有利 / 平 / 注意”只是方向，不是精确预测；鼠标停在格子上可以看分数（−2 到 +2）。同一件事几种方法说法相反时，不要只挑好听的信。", "Good / neutral / care are only directions, not precise predictions; hover a cell for its score (−2 to +2). When methods disagree, don't just believe the pleasant one.")}</p>`;
+    <p class="hint" style="margin-top:10px">${T("“有利 / 平 / 注意”只是方向，不是精确预测。鼠标停在上面（手机上点一下）可以看分数明细：哪些加分、哪些扣分、各多少，合计在 −2 到 +2 之间。同一件事几种方法说法相反时，不要只挑好听的信。", "Good / neutral / care are only directions, not precise predictions. Hover over one (tap on a phone) to see the score breakdown: what adds, what takes away and by how much; totals run from −2 to +2. When methods disagree, don't just believe the pleasant one.")}</p>`;
   renderSky();
 }
 
@@ -731,7 +829,7 @@ function renderHome() {
     ? `<p class="hint">${T("找房页还没有候选房源。在找房页加入看中的房子、等“风水”那一行查完，这里就会按这个人的命盘排出最合适的。", "No candidate homes yet. Add homes on the Home finder page; once their feng shui check finishes, they'll be ranked here for this person.")} <a href="househunt.html">${T("去找房页 →", "Home finder →")}</a></p>`
     : !fits.length ? `<p class="hint">${T(`找房页有 ${cands.length} 个候选房源，但风水（朝向）还没查完。打开找房页等一会儿，再回来看。`, `${cands.length} candidate homes, but their feng shui (facing) isn't checked yet. Open the Home finder and wait a moment, then come back.`)} <a href="househunt.html">${T("去找房页 →", "Home finder →")}</a></p>`
     : `<div class="hh">${fits.map(({ c, std: s, flp: f }) => `<div class="hh-card"><div class="top"><b>${esc(c.address || "")}</b>
-        <span>${T("人宅配合", "Personal fit")} ${chip(s.total / 2)} <span class="hint">${T("对调", "flipped")} ${F.sgn(f ? f.total : 0)}</span> · ${T("房子风水", "House feng shui")} ${s.houseScore != null ? s.houseScore : "—"}${T(" 分", "")}</span></div>
+        <span>${T("人宅配合", "Personal fit")} ${chip(s.total / 2, null, tipHtml(T(`人宅配合 · ${c.address || ""}`, `Personal fit · ${c.address || ""}`), { v: s.total, why: s.notes }, 2))} <span class="hint">${T("对调", "flipped")} ${F.sgn(f ? f.total : 0)}</span> · ${T("房子风水", "House feng shui")} ${s.houseScore != null ? s.houseScore : "—"}${T(" 分", "")}</span></div>
         <div class="hint">${T(`坐${F.dirName(s.sitDir)}朝${F.dirName(s.faceDir)}`, `sits ${F.dirName(s.sitDir)}, faces ${F.dirName(s.faceDir)}`)}${s.conflict ? ` · <span class="agree conflict">${T("⚠ 几种方法说法不一", "⚠ methods disagree")}</span>` : ""}</div>
         <ul>${s.notes.map(n => `<li>${esc(n.text)} <span class="hint">${F.sgn(n.v)}</span></li>`).join("")}</ul>
         <div class="ctl" style="margin-top:6px"><a class="btn small" href="fengshui.html?hh=${encodeURIComponent(c.id)}">${T("风水详情 →", "Feng shui details →")}</a>
@@ -855,7 +953,7 @@ function renderRes() {
       : T(`从${esc(bp.label)}到${esc(rp.label)}：在地图上往<b>${F.dirName(rel.dir)}</b>约 ${Math.round(rel.km).toLocaleString()} 公里${rel.crossEq ? `，跨过赤道到了<b>${rp.lat < 0 ? "南" : "北"}半球</b>` : ""}；${tz}。`,
           `From ${esc(bp.label)} to ${esc(rp.label)}: about ${Math.round(rel.km).toLocaleString()} km <b>${F.dirName(rel.dir)}</b> on the map${rel.crossEq ? `, across the equator into the <b>${rp.lat < 0 ? "southern" : "northern"} hemisphere</b>` : ""}; ${tz}.`))
     : T(`出生地没有经纬度，算不了方向和冷暖；在第 1 步选城市或填经纬度。`, `The birthplace has no coordinates, so direction and climate can't be worked out — choose a city in step 1.`);
-  const cards = rel.items.map(x => `<div class="sum-card"><div class="h">${ITEM[x.key]}</div><div style="margin:2px 0 4px">${chip(x.v)}</div>${esc(x.text)}</div>`).join("");
+  const cards = rel.items.map(x => `<div class="sum-card"><div class="h">${ITEM[x.key]}</div><div style="margin:2px 0 4px">${chip(x.v, null, tipHtml(ITEM[x.key], { v: x.v, why: [{ v: x.v, text: x.text }] }))}</div>${esc(x.text)}</div>`).join("");
   const names = sign => rel.items.filter(x => sign > 0 ? x.v >= 0.5 : x.v <= -0.5).map(x => ITEM[x.key]).join(SEP);
   const verdict = {
     good: T("几种方法都说这个居住地对你有帮助。", "Several methods say this place helps you."),
@@ -871,10 +969,10 @@ function renderRes() {
       "Year and month pillars change with the solar terms, the same worldwide; the standard reading (used in step 2) doesn't flip. The southern 'month flip' school says that living south of the equator the seasons reverse, so the local month branch swaps with its opposite (Yin↔Shen, Mao↔You…). Both are shown; months both readings like are the most reliable.")}</p>
     <div class="tablewrap"><table class="t"><tr><th>${T("月份", "Month")}</th><th>${T(`${esc(rp.label)}的季节`, `Season in ${esc(rp.label)}`)}</th><th>${T("流月（主看）", "Month pillar (main)")}</th><th>${T("对调后（参考）", "Flipped (reference)")}</th></tr>
     ${rel.months.map(x => `<tr><td class="num">${en ? GEP.fmt.monthName(x.dt.getMonth() + 1) + " " + x.dt.getFullYear() : `${x.dt.getFullYear()} 年 ${x.dt.getMonth() + 1} 月`}</td><td>${esc(x.season)}</td>
-      <td>${esc(en ? CAL.gzText(x.std) : x.std.name)} ${chip(x.vStd)}</td><td>${esc(en ? CAL.gzText(x.flip) : x.flip.name)} ${chip(x.vFlip)}${(x.vStd >= 0.5 && x.vFlip <= -0.5) || (x.vStd <= -0.5 && x.vFlip >= 0.5) ? ` <span class="pill conf">${T("相反", "opposite")}</span>` : ""}</td></tr>`).join("")}</table></div>` : "";
+      <td>${esc(en ? CAL.gzText(x.std) : x.std.name)} ${chip(x.vStd, null, tipHtml(T(`八字 · 整体 · ${x.std.name}月（不对调）`, `BaZi · overall · ${CAL.gzText(x.std)} month (standard)`), x.tStd))}</td><td>${esc(en ? CAL.gzText(x.flip) : x.flip.name)} ${chip(x.vFlip, null, tipHtml(T(`八字 · 整体 · ${x.flip.name}月（对调后）`, `BaZi · overall · ${CAL.gzText(x.flip)} month (flipped)`), x.tFlip))}${(x.vStd >= 0.5 && x.vFlip <= -0.5) || (x.vStd <= -0.5 && x.vFlip >= 0.5) ? ` <span class="pill conf">${T("相反", "opposite")}</span>` : ""}</td></tr>`).join("")}</table></div>` : "";
   // 紫微迁移宫
   const zwHtml = rel.zw ? `<h3>${T("紫微：迁移宫（在外地、离乡发展）", "Zi Wei: the Travel palace (life away from home)")}</h3>
-    <p style="font-size:14px;margin:4px 0">${chip(rel.zw.v)} ${esc(rel.items.find(x => x.key === "ziwei").text)}</p>
+    <p style="font-size:14px;margin:4px 0">${chip(rel.zw.v, null, tipHtml(ITEM.ziwei, { v: rel.zw.v, why: [{ v: rel.zw.v, text: rel.items.find(x => x.key === "ziwei").text }] }))} ${esc(rel.items.find(x => x.key === "ziwei").text)}</p>
     <p class="hint">${T(`紫微斗数不因搬家重排命盘：迁移宫是命里本来就有的“出外运”。${rel.zw.dx ? `现在走的大限在${esc(rel.zw.dx.palaceZh)}宫（${rel.zw.dx.daxian[0]}–${rel.zw.dx.daxian[1]} 岁）${rel.zw.dx.palaceId === "qianyi" ? "，正好是迁移宫，这十年外出、移居的事特别多" : rel.zw.dx.palaceId === "ming" ? "，是命宫，这十年看自己" : ""}。` : ""}流日按你所在地的日期换日。`,
       `Zi Wei doesn't recast the chart when you move: the Travel palace is the 'luck abroad' you were born with.${rel.zw.dx ? ` Your current decade is in the ${esc(rel.zw.dx.palaceEn)} palace (ages ${rel.zw.dx.daxian[0]}–${rel.zw.dx.daxian[1]})${rel.zw.dx.palaceId === "qianyi" ? " — the Travel palace itself, a decade of moves and life abroad" : ""}.` : ""} Daily palaces follow your local date.`)}</p>` : "";
   // 西洋：搬迁盘、太阳回归
@@ -884,7 +982,7 @@ function renderRes() {
     const prow = AS.BODY_ORDER.map(n => { const a = hB(n), b = hR(n), chg = a !== b;
       return `<tr><td><span class="glyph">${AS.glyph(n)}</span> ${esc(AS.bodyName(n))}</td><td class="num">${a}</td><td class="num">${chg ? `<b>${b}</b>` : b}</td><td>${chg ? esc(T(`${HOUSE_MEAN[a] ? HOUSE_MEAN[a][0] : ""} → ${HOUSE_MEAN[b][0]}`, `${HOUSE_MEAN[a] ? HOUSE_MEAN[a][1] : ""} → ${HOUSE_MEAN[b][1]}`)) : `<span class="hint">${T("不变", "same")}</span>`}</td></tr>`; }).join("");
     const angTxt = list => list.length ? list.map(x => `${AS.bodyName(x.body)}${T("在", " on the ")}${T(ANGLE_NAME[x.angle][0], ANGLE_NAME[x.angle][1])}${T("线", " line")}${par(T(ANGLE_MEAN[x.body][0], ANGLE_MEAN[x.body][1]))}`).join(SEP) : T("没有", "none");
-    const yr = w.year, yrows = F.TOPICS.map(k => `<tr><td>${esc(F.topicName(k))}</td><td>${chip(yr.birth.topics[k].v)}</td><td>${chip(yr.res.topics[k].v)}</td></tr>`).join("");
+    const yr = w.year, yrows = F.TOPICS.map(k => `<tr><td>${esc(F.topicName(k))}</td><td>${chip(yr.birth.topics[k].v, null, tipHtml(T(`西洋 · ${F.topicName(k)} · 今年 · 按出生地宫位`, `Western · ${F.topicName(k)} · this year · birthplace houses`), yr.birth.topics[k]))}</td><td>${chip(yr.res.topics[k].v, null, tipHtml(T(`西洋 · ${F.topicName(k)} · 今年 · 按${rp.label}宫位`, `Western · ${F.topicName(k)} · this year · ${rp.label} houses`), yr.res.topics[k]))}</td></tr>`).join("");
     const sr = w.sr, srDate = new Date(sr.ms), srSunH = n => AS.houseOf(n.pts.sun, n.houses.cusps);
     const srLocal = new Date(sr.ms + CAL.tzOffsetMin(rp.tz, sr.ms) * 60000).toISOString().slice(0, 16).replace("T", " ");
     westHtml = `<h3>${T("西洋：搬迁盘（同一个出生时刻，换成居住地）", "Western: the relocated chart (same birth moment, cast for where you live)")}</h3>
@@ -928,8 +1026,11 @@ function renderBazi() {
   const strength = { strong: T("身强", "strong"), weak: T("身弱", "weak"), balanced: T("中和", "balanced") }[a.strength];
   const fvTxt = p => {
     const f = e => a.fav.includes(e) ? 1 : a.avoid.includes(e) ? -1 : 0;
-    const v = (f(CAL.stemEl(p.stem)) + f(CAL.BRANCH_EL[p.branch])) / 2;
-    return chip(v);
+    const fn = x => x > 0 ? T("是喜用", "favourable") : x < 0 ? T("是忌神", "unfavourable") : T("不喜不忌", "neutral");
+    const se = CAL.stemEl(p.stem), be = CAL.BRANCH_EL[p.branch], vs = f(se) / 2, vb = f(be) / 2, v = vs + vb;
+    const why = [{ v: vs, text: T(`天干${CAL.STEMS[p.stem]}属${CAL.elName(se)}，${fn(vs)}`, `Stem ${CAL.STEMS_PY[p.stem]} (${CAL.elName(se)}) is ${fn(vs)}`) },
+                 { v: vb, text: T(`地支${CAL.BRANCHES[p.branch]}属${CAL.elName(be)}，${fn(vb)}`, `Branch ${CAL.BRANCHES_PY[p.branch]} (${CAL.elName(be)}) is ${fn(vb)}`) }];
+    return chip(v, null, tipHtml(T(`八字 · ${p.name} 的喜忌`, `BaZi · fit of ${CAL.gzText(p)}`), { v, why }));
   };
   const now = Date.now();
   const luck = ch.luck ? `<div class="tablewrap"><table class="t"><tr><th>${T("大运", "Luck pillar")}</th><th>${T("起始年龄", "From age")}</th><th>${T("年份", "Years")}</th><th>${T("十神", "Ten god")}</th><th>${T("喜忌", "Fit")}</th></tr>

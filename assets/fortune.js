@@ -240,13 +240,14 @@
       const v = zwPalaceScore(zw, pb, hua, why);
       const pn = T(ZW.PALACES[idx][1], ZW.PALACES[idx][2]);
       o[k].v += v;
-      o[k].why.push({ v, text: T(`${LV}${pn}在${cell.branchZh}宫（本命${cell.palaceZh}）：`, `${LV} ${pn} falls in ${cell.branchPy} (natal ${cell.palaceEn}): `) +
-        (why.length ? why.map(w => w.text).join(T("、", ", ")) : T("没有特别的吉凶星", "nothing notable")) });
+      // head + parts：页面上的分数明细会把这一宫里每颗星各加 / 扣多少分开列
+      const head = T(`${LV}${pn}在${cell.branchZh}宫（本命${cell.palaceZh}）`, `${LV} ${pn} falls in ${cell.branchPy} (natal ${cell.palaceEn})`);
+      o[k].why.push({ v, head, parts: why, text: head + T("：", ": ") + (why.length ? why.map(w => w.text).join(T("、", ", ")) : T("没有特别的吉凶星", "nothing notable")) });
       // 这个话题的本命宫有没有被流年 / 大限四化引动
       const nb = zw.byPalace[ZW.PALACES[idx][0]].branch;
       for (const [key, b, star] of hua) if (b === nb && nb !== pb) {
         const x = { lu: 0.8, quan: 0.4, ke: 0.4, ji: -1.0 }[key];
-        add(o, k, x, T(`${LV}${star}化${{ lu: "禄", quan: "权", ke: "科", ji: "忌" }[key]}进本命${ZW.PALACES[idx][1]}宫`, `${LV} ${star} ${key} enters your natal ${ZW.PALACES[idx][2]} palace`));
+        add(o, k, x, T(`${LV}${star}化${{ lu: "禄", quan: "权", ke: "科", ji: "忌" }[key]}进本命${ZW.PALACES[idx][1]}宫`, `${LV} ${star} ${{ lu: "Lu", quan: "Quan", ke: "Ke", ji: "Ji" }[key]} enters your natal ${ZW.PALACES[idx][2]} palace`));
       }
       for (const [key, b, star] of dxHua) if (b === nb) {
         const x = { lu: 0.5, quan: 0.25, ke: 0.25, ji: -0.6 }[key];
@@ -483,6 +484,9 @@
       const zm = ZW.matchHouse(zw, { faceDir, sitDir, flip });
       parts.ziwei = zm.pts / 2;
       for (const n of zm.notes) notes.push({ v: n.pts / 2, text: n.text });
+      // matchHouse 把紫微这一项封顶在 ±4（这里折半 = ±2）：多出来的分单独列一行，列出来的分加起来才等于合计
+      const over = zm.notes.reduce((s, n) => s + n.pts, 0) / 2 - parts.ziwei;
+      if (Math.abs(over) > 1e-9) notes.push({ v: -over, text: T(`紫微这一项最多算 ±2，多出的 ${sgn(over)} 不计`, `Zi Wei counts at most ±2 here; the extra ${sgn(over)} is dropped`) });
     }
     const vals = Object.values(parts), total = vals.reduce((s, v) => s + v, 0);
     const pos = vals.filter(v => v >= 0.5).length, neg = vals.filter(v => v <= -0.5).length;
@@ -577,8 +581,8 @@
       const now = new Date(nowMs);
       out.months = Array.from({ length: 12 }, (_, i) => {
         const dt = new Date(now.getFullYear(), now.getMonth() + i, 15, 12), P = pillarsOn(dt), fm = flipMonth(P.year, P.month);
-        return { dt, std: P.month, flip: fm, season: seasonAt(dt.getMonth() + 1, rp.lat),
-                 vStd: baziPeriod(ch, P.month, "month", dt.getTime()).topics.overall.v, vFlip: baziPeriod(ch, fm, "month", dt.getTime()).topics.overall.v };
+        const tStd = baziPeriod(ch, P.month, "month", dt.getTime()).topics.overall, tFlip = baziPeriod(ch, fm, "month", dt.getTime()).topics.overall;
+        return { dt, std: P.month, flip: fm, season: seasonAt(dt.getMonth() + 1, rp.lat), vStd: tStd.v, vFlip: tFlip.v, tStd, tFlip };
       });
     }
     // ④ 紫微：迁移宫（在外地、离乡发展顺不顺）
