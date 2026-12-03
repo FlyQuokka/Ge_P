@@ -277,7 +277,7 @@
         const hn = T(AS.QZ_HOUSES[h][0], AS.QZ_HOUSES[h][1]), bn = T(AS.QZ_BODIES[body][0], AS.QZ_BODIES[body][1]);
         const dv = s.dig ? (s.dig.pts > 0 ? 0.2 : -0.2) : 0;   // 入垣、升殿的星力量好（吉星更吉、凶星减凶），失垣落陷相反
         const when = s.i > 0 ? T("（之后）", " (later)") : "";
-        const txt = T(`${bn}行到${AS.GONG_NAMES[br]}（${CAL.BRANCHES[br]}宫）= 你的${hn}宫${when}${s.dig ? "，" + s.dig.text : ""}`,
+        const txt = T(`${bn}行到${AS.GONG_NAMES[br]}（${CAL.BRANCHES[br]}宫）= 你的${hn.endsWith("宫") ? hn : hn + "宫"}${when}${s.dig ? "，" + s.dig.text : ""}`,
                       `${bn} transits ${CAL.BRANCHES_PY[br]} = your ${hn} house${when}${s.dig ? ", " + s.dig.text : ""}`);
         const topics = QZ_TOPIC[h];
         if (topics) for (const [k, f] of topics) add(o, k, (w + dv) * f * frac, txt);
@@ -303,7 +303,8 @@
   };
   function westPeriod(ch, dt, level) {
     const nat = ch.natal, cfg = W_LEVEL[level], o = mkTopics();
-    const t0 = dt.getTime(), samples = level === "year" ? [t0, t0 + 182 * DAY] : [t0];
+    // 取样：年 = 现在和半年后；月 = 现在、10 天后、20 天后（太阳、水星一个月能走一个星座，只看一个时刻不够）；日 = 当时
+    const t0 = dt.getTime(), samples = level === "year" ? [t0, t0 + 182 * DAY] : level === "month" ? [t0, t0 + 10 * DAY, t0 + 20 * DAY] : [t0];
     const seenA = {}, posList = samples.map(ms => AS.positions(ms).bodies);
     // 行运星落在本命哪一宫：按这段时间里停留的比例算分
     if (nat.houses) for (const [body, w] of Object.entries(cfg.houses)) {
@@ -332,12 +333,20 @@
         for (const [k, f] of W_POINT_TOPIC[tg] || []) add(o, k, (val + adj) * f * (samples.length > 1 ? 0.7 : 1), txt);
       }
     }
-    // 水星逆行：签约、文书多核对（月、日）
+    // 内行星逆行（月、日）：水星 = 合同文书，金星 = 感情和花钱，火星 = 冲劲变慢、事情返工
     if (level !== "year") {
-      const pos = AS.positions(t0).bodies;
-      if (pos.mercury.retro) {
-        add(o, "career", -0.2, T("水星逆行中：合同、文书、沟通多核对", "Mercury retrograde: double-check contracts and messages"));
-        add(o, "home", -0.2, T("水星逆行中：签买房合同前多看几遍条款", "Mercury retrograde: read property contracts twice"));
+      const rx = b => posList.some(pos => pos[b].retro), when = b => posList[0][b].retro ? T("中", "") : T("（这段时间里开始）", " (starts in this period)");
+      if (rx("mercury")) {
+        add(o, "career", -0.2, T(`水星逆行${when("mercury")}：合同、文书、沟通多核对`, `Mercury retrograde${when("mercury")}: double-check contracts and messages`));
+        add(o, "home", -0.2, T(`水星逆行${when("mercury")}：签买房合同前多看几遍条款`, `Mercury retrograde${when("mercury")}: read property contracts twice`));
+      }
+      if (rx("venus")) {
+        add(o, "love", -0.2, T(`金星逆行${when("venus")}：旧感情、旧关系容易重提，新关系慢慢看`, `Venus retrograde${when("venus")}: old ties resurface; go slowly with new ones`));
+        add(o, "wealth", -0.2, T(`金星逆行${when("venus")}：大额消费、奢侈品先缓一缓`, `Venus retrograde${when("venus")}: hold off on big or luxury purchases`));
+      }
+      if (rx("mars")) {
+        add(o, "career", -0.2, T(`火星逆行${when("mars")}：冲劲变慢，计划容易返工、延期`, `Mars retrograde${when("mars")}: momentum slows; expect rework and delays`));
+        add(o, "health", -0.2, T(`火星逆行${when("mars")}：别硬撑、少逞强，运动注意拉伤`, `Mars retrograde${when("mars")}: don't push through; watch for strains`));
       }
     }
     return { topics: finish(o), noHouses: !nat.houses };
@@ -614,10 +623,54 @@
     return out;
   }
 
+  // ---------- 一段时间里的星象：换星座、停滞转向（顺 ↔ 逆）、新月满月 ----------
+  // 也就是“上升X座月运”视频按日期列的那些事；fromMs ~ toMs 之间的都列出来，顺逆转向再往后多看 aheadMs（预告）
+  const SKY_BODIES = ["sun", "mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"];
+  // 在 [a, b] 之间找 test 由 false 变 true 的时刻（二分 12 次：6 小时的区间精确到几秒）
+  function bisect(a, b, test) { for (let i = 0; i < 12; i++) { const m = (a + b) / 2; if (test(m)) b = m; else a = m; } return b; }
+  function skyEvents(fromMs, toMs, aheadMs = 0) {
+    const STEP = 6 * 3600e3, end = toMs + aheadMs, out = [], at = ms => AS.positions(ms).bodies;
+    let t = fromMs, prev = at(t);
+    while (t < end) {
+      const t2 = Math.min(t + STEP, end), cur = at(t2), main = t < toMs;
+      for (const k of SKY_BODIES) {
+        const s1 = Math.floor(cur[k].lon / 30);
+        if (main && Math.floor(prev[k].lon / 30) !== s1) {
+          const ms = bisect(t, t2, m => Math.floor(at(m)[k].lon / 30) === s1);
+          if (ms < toMs) out.push({ ms, type: "ingress", body: k, sign: s1, back: AS.angDiff(cur[k].lon, prev[k].lon) < 0 });
+        }
+        if (k !== "sun" && prev[k].retro !== cur[k].retro) {
+          const ms = bisect(t, t2, m => at(m)[k].retro === cur[k].retro), lon = at(ms)[k].lon;
+          out.push({ ms, type: cur[k].retro ? "retro" : "direct", body: k, sign: Math.floor(lon / 30), deg: lon % 30, ahead: ms >= toMs });
+        }
+      }
+      if (main) {
+        const e0 = AS.norm(prev.moon.lon - prev.sun.lon), e1 = AS.norm(cur.moon.lon - cur.sun.lon), el = m => { const b = at(m); return AS.norm(b.moon.lon - b.sun.lon); };
+        const lunation = (type, test) => {
+          const ms = bisect(t, t2, test); if (ms >= toMs) return;
+          const b = at(ms), lon = type === "new" ? b.sun.lon : b.moon.lon;
+          // 太阳离月亮交点很近 = 日食 / 月食（日食约 16° 以内、月食约 11° 以内必有，粗算）
+          const dn = Math.min(Math.abs(AS.angDiff(b.sun.lon, b.meanNode.lon)), Math.abs(AS.angDiff(b.sun.lon, AS.norm(b.meanNode.lon + 180))));
+          out.push({ ms, type, body: "moon", sign: Math.floor(lon / 30), deg: lon % 30, eclipse: dn < (type === "new" ? 16 : 11) });
+        };
+        if (e0 > 270 && e1 < 90) lunation("new", m => el(m) < 90);
+        if (e0 < 180 && e1 >= 180) lunation("full", m => el(m) >= 180);
+      }
+      prev = cur; t = t2;
+    }
+    return out.sort((x, y) => x.ms - y.ms);
+  }
+  // 上升点离星座交界多近：出生时间早 / 晚几分钟就会换一个上升星座（出生时间常常是约的）
+  function ascEdge(ms, lat, lng, maxMin = 60) {
+    const sign = AS.signOf(AS.angles(ms, lat, lng).asc);
+    const find = dir => { for (let m = 1; m <= maxMin; m++) { const s = AS.signOf(AS.angles(ms + dir * m * 60000, lat, lng).asc); if (s !== sign) return { min: m, sign: s }; } return null; };
+    return { sign, later: find(1), earlier: find(-1) };
+  }
+
   window.GEPFortune = {
     TOPICS, TOPIC_NAMES, topicName, SYSTEMS, SYSTEM_NAMES, sysName, DIR_EL, dirName, mirror, KUA_ROLE, JIANCHU,
     chong, he6, hai, sanhe, xing, kuaOf, kuaRole, luckPillars, buildChart, pillarsOn, lunarOn,
     baziPeriod, zwPeriod, qzPeriod, westPeriod, period, pickDays, directions, yearSectors, houseFit, sgn,
-    residence, flipMonth, seasonAt, warmth, warmName, angularPlanets, solarReturn, geoLeg
+    residence, flipMonth, seasonAt, warmth, warmName, angularPlanets, solarReturn, geoLeg, skyEvents, ascEdge
   };
 })();

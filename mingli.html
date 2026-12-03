@@ -86,6 +86,12 @@
   table.t th { color: var(--muted); font-weight: 500; font-size: 12.5px; white-space: nowrap; }
   table.t tr.now td { background: var(--c-violet-bg); }
   table.t td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* 本月星象表：窄屏时表格自己横向滚动，不把文字挤成一字一行 */
+  table.sky td:first-child { white-space: nowrap; }
+  table.sky td.ev { min-width: 11em; }
+  table.sky td.hs { min-width: 8.5em; }
+  table.sky .nw { white-space: nowrap; }
+  table.sky .hm { font-size: 12px; }
   table.pillars { border-collapse: collapse; font-size: 14px; min-width: 320px; }
   table.pillars th, table.pillars td { text-align: center; padding: 5px 10px; border-top: 1px solid var(--grid); }
   table.pillars th { color: var(--muted); font-weight: 500; font-size: 12.5px; text-align: left; }
@@ -224,6 +230,7 @@
         <input type="date" id="perDate" hidden data-en-aria-label="Date" aria-label="日期">
       </div>
       <div id="fortuneBody"></div>
+      <div id="skyBody"></div>
     </section>
     <section class="card" id="cHome"></section>
     <section class="card" id="cRes">
@@ -267,7 +274,7 @@
 <script src="assets/ziwei.js?v=2"></script>
 <script src="assets/fengshui.js?v=11"></script>
 <script src="assets/astro.js?v=1"></script>
-<script src="assets/fortune.js?v=2"></script>
+<script src="assets/fortune.js?v=3"></script>
 <script>
 "use strict";
 GEP.applyLang();
@@ -591,6 +598,86 @@ function renderFortune(periods) {
     <div class="ftable" role="table">${head}${rows}</div>
     <div style="margin-top:10px">${details}</div>
     <p class="hint" style="margin-top:10px">${T("“有利 / 平 / 注意”只是方向，不是精确预测；鼠标停在格子上可以看分数（−2 到 +2）。同一件事几种方法说法相反时，不要只挑好听的信。", "Good / neutral / care are only directions, not precise predictions; hover a cell for its score (−2 to +2). When methods disagree, don't just believe the pleasant one.")}</p>`;
+  renderSky();
+}
+
+// ---------- 本月星象 × 你的宫位：“上升X座月运”的算法（整宫制），换成这个人自己的上升 ----------
+let skyOff = 0;   // 往前 / 往后翻几个月（不保存）
+const withGong = s => s.endsWith("宫") ? s : s + "宫";   // 七政人事宫：“命宫”本身带“宫”，其他（财帛、田宅……）要补
+const wsHouse = (lon, asc) => ((AS.signOf(lon) - AS.signOf(asc) + 12) % 12) + 1;   // 整宫制：上升所在的星座 = 第 1 宫
+const skyDay = ms => { const d = new Date(ms); return en ? `${d.getDate()} ${GEP.fmt.monthName(d.getMonth() + 1)}` : `${d.getMonth() + 1} 月 ${d.getDate()} 日`; };
+const skyTime = ms => { const d = new Date(ms); return `${skyDay(ms)} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+const signDeg = lon => `${AS.signName(AS.signOf(lon))} ${(AS.norm(lon) % 30).toFixed(0)}°`;
+// 上升靠近星座交界时的提醒（出生时间早 / 晚 20 分钟以内就会换星座）
+function edgeNote(e, who, asc) {
+  const x = e.later && e.later.min <= 20 ? ["later", e.later] : e.earlier && e.earlier.min <= 20 ? ["earlier", e.earlier] : null;
+  if (!x) return "";
+  return T(`${who}的上升${signDeg(asc)}靠近星座交界：出生时间${x[0] === "later" ? "晚" : "早"} ${x[1].min} 分钟就是${AS.signName(x[1].sign)}。出生时间如果是约的（很多记录按 5 或 10 分钟取整），两个都看看。`,
+           `${who}'s rising sign, ${signDeg(asc)}, sits near a sign boundary: ${x[1].min} min ${x[0]} it would be ${AS.signName(x[1].sign)}. If the birth time was rounded (many records round to 5 or 10 minutes), read both.`);
+}
+function renderSky() {
+  const box = $("skyBody");
+  if (!chart || st.per !== "month") { box.innerHTML = ""; return; }
+  const ch = chart, now = new Date();
+  const from = new Date(now.getFullYear(), now.getMonth() + skyOff, 1), to = new Date(now.getFullYear(), now.getMonth() + skyOff + 1, 1);
+  const f0 = from.getTime(), t0 = to.getTime(), ev = F.skyEvents(f0, t0, 30 * 86400000);
+  const P0 = AS.positions(f0).bodies;
+  const ascB = ch.natal.pts.asc, rp = resolveRes();
+  const ascR = ascB != null && rp && !rp.error ? AS.angles(ch.b.utc, rp.lat, rp.lng).asc : null;
+  const showR = ascR != null && AS.signOf(ascR) !== AS.signOf(ascB);
+  const hc = (lon, asc) => { const h = wsHouse(lon, asc); return `<span class="nw">${T(`第 ${h} 宫`, `House ${h}`)}</span> <span class="hint hm">${esc(T(HOUSE_MEAN[h][0], HOUSE_MEAN[h][1]))}</span>`; };
+  const houseCells = lons => ascB == null ? "" : `<td class="hs">${lons.map(l => hc(l, ascB)).join("<br>→ ")}</td>${showR ? `<td class="hs">${lons.map(l => hc(l, ascR)).join("<br>→ ")}</td>` : ""}`;
+  const rows = [];
+  // 每颗星：月初在哪，这个月里换星座、转逆 / 转顺的日期
+  for (const k of ["sun", "mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"]) {
+    const mine = ev.filter(e => e.body === k && !e.ahead);
+    const lons = [P0[k].lon, ...mine.filter(e => e.type === "ingress").map(e => e.sign * 30 + 0.5)];
+    const bits = mine.map(e => e.type === "ingress" ? (e.back ? T(`${skyDay(e.ms)}退回${AS.signName(e.sign)}`, `back into ${AS.signName(e.sign)} ${skyDay(e.ms)}`) : T(`${skyDay(e.ms)}进入${AS.signName(e.sign)}`, `enters ${AS.signName(e.sign)} ${skyDay(e.ms)}`))
+      : e.type === "retro" ? T(`${skyDay(e.ms)}开始逆行`, `turns retrograde ${skyDay(e.ms)}`) : T(`${skyDay(e.ms)}转顺行`, `turns direct ${skyDay(e.ms)}`));
+    rows.push(`<tr><td><span class="glyph">${AS.glyph(k)}</span> <b>${esc(AS.bodyName(k))}</b></td><td class="ev">${esc(signDeg(P0[k].lon))}${P0[k].retro ? " ℞" : ""}${bits.length ? T("；", "; ") + esc(bits.join(T("；", "; "))) : ""}</td>${houseCells(lons)}</tr>`);
+  }
+  // 新月、满月（日食 / 月食）
+  for (const e of ev.filter(e => e.type === "new" || e.type === "full")) {
+    const lon = e.sign * 30 + e.deg;
+    const name = e.type === "new" ? T(`新月${e.eclipse ? " · 日食" : ""}`, `New Moon${e.eclipse ? " · solar eclipse" : ""}`) : T(`满月${e.eclipse ? " · 月食" : ""}`, `Full Moon${e.eclipse ? " · lunar eclipse" : ""}`);
+    rows.push(`<tr><td><b>${esc(name)}</b></td><td class="ev">${esc(skyTime(e.ms))} · ${esc(e.type === "full" ? T("月亮在", "Moon in ") : "")}${esc(signDeg(lon))}</td>${houseCells([lon])}</tr>`);
+  }
+  // 下个月头上的顺逆转向（预告）：例如火星快要逆行时，这个月就会慢下来
+  for (const e of ev.filter(e => e.ahead)) {
+    const lon = e.sign * 30 + e.deg;
+    rows.push(`<tr><td><b>${T("预告", "Coming up")}</b></td><td class="ev">${esc(T(`${AS.bodyName(e.body)} ${skyDay(e.ms)}在${signDeg(lon)}${e.type === "retro" ? "开始逆行（这个月已经越走越慢）" : "转顺行"}`,
+      `${AS.bodyName(e.body)} turns ${e.type === "retro" ? "retrograde" : "direct"} ${skyDay(e.ms)} at ${signDeg(lon)}${e.type === "retro" ? " (already slowing this month)" : ""}`))}</td>${houseCells([lon])}</tr>`);
+  }
+  const th = `<tr><th>${T("星", "Body")}</th><th>${T("这个月", "This month")}</th>${ascB == null ? "" : `<th>${esc(T(`出生地 · 上升${AS.signName(AS.signOf(ascB))}`, `Birthplace · ${AS.signName(AS.signOf(ascB))} rising`))}</th>`}${showR ? `<th>${esc(T(`${rp.label} · 上升${AS.signName(AS.signOf(ascR))}`, `${rp.label} · ${AS.signName(AS.signOf(ascR))} rising`))}</th>` : ""}</tr>`;
+  // 七政四余的四余：和下面七政四余盘同一套宫制（恒星制 / 回归制）、同一个罗计定义
+  let yu = "";
+  if (ch.qz && ch.qz.ming) {
+    const opt = { sidereal: ch.opt.sidereal !== false, newLuoJi: !!ch.opt.newLuoJi }, q = AS.qizheng(f0 + 15 * 86400000, null, null, opt);
+    // 七政恒星宫和西洋星座相差多少度（宫界是“子宫起女宿二度”，所以不是印度占星常说的 24°）
+    const gs = AS.gongOf(q.bodies.sun.lon, q.jde, true), off = Math.round(AS.norm(q.bodies.sun.lon - (gs.sign * 30 + gs.deg)));
+    const list = ["ziqi", "yuebei", "luohou", "jidu"].map(k => { const b = q.bodies[k], br = b.gong.branch, h = ch.qz.houseOfBranch(br);
+      return T(`${AS.QZ_BODIES[k][0]}在${CAL.BRANCHES[br]}宫 = 你的${withGong(AS.QZ_HOUSES[h][0])}${opt.sidereal ? `（西洋星座${signDeg(b.lon)}）` : ""}`,
+               `${AS.QZ_BODIES[k][1]} in ${CAL.BRANCHES_PY[br]} = your ${AS.QZ_HOUSES[h][1]} house${opt.sidereal ? ` (tropical ${signDeg(b.lon)})` : ""}`); });
+    yu = `<p style="font-size:13.5px;margin:10px 0 0"><b>${T("七政四余的四余", "The Four Remainders")}</b>${esc(T(`（${opt.sidereal ? "恒星制" : "回归制"}，罗睺 = ${opt.newLuoJi ? "升交点" : "降交点"}，跟着下面七政四余盘的设置）：`, ` (${opt.sidereal ? "sidereal" : "tropical"}, Luohou = ${opt.newLuoJi ? "ascending" : "descending"} node, as set in the Seven Governors chart below): `))}${esc(list.join(SEP))}</p>
+      <p class="hint">${T(`四余走得慢，一年才换一两个宫，算是这个月的背景。四余要和七政用同一套宫制：这里的恒星宫和西洋星座差约 ${off}°，七政用西洋星座、紫气却按恒星宫算，常常会差出一宫。`,
+        `The Remainders move slowly (a palace or two a year), so they're background. Keep them in the same frame as the seven bodies: the sidereal palaces here sit about ${off}° from the Western signs, so mixing frames often shifts a body by a whole palace.`)}</p>`;
+  }
+  // 看“上升X座”的月运，用哪一个上升
+  let which = "";
+  if (ascB != null) {
+    const edges = [edgeNote(F.ascEdge(ch.b.utc, ch.place.lat, ch.place.lng), T("出生地", "Birthplace"), ascB)];
+    if (ascR != null) edges.push(edgeNote(F.ascEdge(ch.b.utc, rp.lat, rp.lng), rp.label, ascR));
+    which = `<p class="agree" style="margin:10px 0 0;font-size:13.5px"><b>${T("看“上升X座”的月运时：", "Reading 'X rising' monthly horoscopes: ")}</b>${T(`以<b>上升${AS.signName(AS.signOf(ascB))}</b>为主${showR ? `；长住${esc(rp.label)}可以把<b>上升${AS.signName(AS.signOf(ascR))}</b>当第二参考` : ""}。生日那天太阳回归盘的上升只管那一年的重心，不用来看月运（见第 4 步）。`,
+      `go by <b>${AS.signName(AS.signOf(ascB))} rising</b>${showR ? `; living in ${esc(rp.label)}, use <b>${AS.signName(AS.signOf(ascR))} rising</b> as a second reference` : ""}. The solar-return rising sign only sets the theme of that year; it isn't used for monthly readings (see step 4).`)} ${esc(edges.filter(Boolean).join(" "))}</p>`;
+  }
+  const title = en ? `The sky in ${GEP.fmt.monthName(from.getMonth() + 1)} ${from.getFullYear()} × your houses` : `${from.getFullYear()} 年 ${from.getMonth() + 1} 月的星象 × 你的宫位`;
+  box.innerHTML = `<div class="seg-row" style="justify-content:space-between;margin-top:18px"><h3 style="margin:0">${esc(title)}</h3>
+      <div class="seg-row"><button type="button" class="btn small" data-sky="-1">‹ ${T("上个月", "Previous")}</button>${skyOff ? `<button type="button" class="btn small" data-sky="0">${T("本月", "This month")}</button>` : ""}<button type="button" class="btn small" data-sky="1">${T("下个月", "Next")} ›</button></div></div>
+    <p class="hint" style="margin-top:6px">${T("“上升X座月运”就是这样算的：把上升星座当第 1 宫，行星走到哪个星座就算哪一宫（整宫制）。这里换成你自己的上升，日期按这台设备的时区。上面的打分用普拉西度分宫，偶尔会和这里差一宫。",
+      "This is how 'X rising' monthly horoscopes work: the rising sign is house 1 and each sign is one house (whole-sign houses). Here it uses your own rising sign; dates are in this device's time zone. The scores above use Placidus houses, which can differ by one house.")}</p>
+    ${ascB == null ? `<p class="hint">${T("没有出生时间或出生地纬度：只列星象，不分宫。", "No birth time or latitude: positions only, no houses.")}</p>` : ""}
+    <div class="tablewrap"><table class="t sky">${th}${rows.join("")}</table></div>${yu}${which}`;
+  box.onclick = e => { const b = e.target.closest("[data-sky]"); if (!b) return; skyOff = b.dataset.sky === "0" ? 0 : skyOff + Number(b.dataset.sky); renderSky(); };
 }
 
 // ---------- 个人风水、择日、找房 ----------
@@ -705,9 +792,35 @@ function setupRes() {
     `<option value="custom"${r.place === "custom" ? " selected" : ""}>${T("其他地方（自己填时区和经纬度）", "Somewhere else (enter time zone and coordinates)")}</option>`;
   $("rowRCustom").hidden = r.place !== "custom";
   $("rOff").value = r.off ?? ""; $("rLng").value = r.lng ?? ""; $("rLat").value = r.lat ?? "";
-  const upd = () => { saveSt(); if (chart) renderRes(); };
+  const upd = () => { saveSt(); if (chart) { renderRes(); renderSky(); } };
   $("rPlace").addEventListener("change", () => { st.res.place = $("rPlace").value; $("rowRCustom").hidden = st.res.place !== "custom"; upd(); });
   for (const [id, k] of [["rOff", "off"], ["rLng", "lng"], ["rLat", "lat"]]) $(id).addEventListener("change", () => { st.res[k] = $(id).value; upd(); });
+}
+// 本命盘、搬迁盘、太阳回归盘的上升各管什么：看“上升X座”运势时到底用哪一个
+function whichAscHtml(ch, rp, w, sr, birthAsc, relocAsc) {
+  const nat = ch.natal, bp = ch.place, DAYMS = 86400000;
+  const nextMs = F.solarReturn(ch.b.utc, nat.pts.sun, sr.ms + 380 * DAYMS), nextAsc = AS.angles(nextMs, rp.lat, rp.lng).asc;
+  const loc = ms => new Date(ms + CAL.tzOffsetMin(rp.tz, ms) * 60000).toISOString().slice(0, 10);
+  const srAsc = sr.here.pts.asc, srSign = AS.signName(AS.signOf(srAsc)), moved = birthAsc !== relocAsc;
+  const hN = wsHouse(srAsc, nat.pts.asc), hR = wsHouse(srAsc, w.rel.pts.asc);
+  const shift = (AS.signOf(nat.pts.asc) - AS.signOf(w.rel.pts.asc) + 12) % 12, eg = ((10 - 1 + shift) % 12) + 1;
+  const edges = [edgeNote(F.ascEdge(ch.b.utc, bp.lat, bp.lng), T("出生地", "Birthplace"), nat.pts.asc), edgeNote(F.ascEdge(ch.b.utc, rp.lat, rp.lng), rp.label, w.rel.pts.asc)].filter(Boolean);
+  const row = (name, sub, asc, span, use) => `<tr><td><b>${name}</b><br><span class="hint">${sub}</span></td><td class="num">${esc(signDeg(asc))}</td><td>${span}</td><td>${use}</td></tr>`;
+  return `<h3>${T("看“上升X座”运势时，用哪一个上升？", "Which rising sign do you read 'X rising' horoscopes for?")}</h3>
+    <div class="tablewrap"><table class="t"><tr><th>${T("盘", "Chart")}</th><th>${T("上升", "Rising")}</th><th>${T("管多久", "Covers")}</th><th>${T("怎么用", "How to use it")}</th></tr>
+    ${row(T("本命盘", "Natal chart"), esc(T(`${bp.label}，出生那一刻`, `${bp.label}, the birth moment`)), nat.pts.asc, T("一辈子", "Your whole life"),
+      esc(T(`主看。“上升X座”的月运、年运看“上升${birthAsc}”那一篇。`, `Main. Read the '${birthAsc} rising' horoscopes.`)))}
+    ${row(T("搬迁盘", "Relocated chart"), esc(T(`同一个出生时刻，换成${rp.label}`, `same birth moment, cast for ${rp.label}`)), w.rel.pts.asc, esc(T(`住在${rp.label}的这些年`, `While you live in ${rp.label}`)),
+      esc(moved ? T(`参考。每颗行星落进的宫会挪一挪（例如本命第 10 宫的星，在这里算第 ${eg} 宫）；“上升${relocAsc}”那一篇可以当第二参考。`, `Reference. Every planet's house shifts (e.g. natal house 10 counts as house ${eg} here); the '${relocAsc} rising' horoscope is a second reference.`)
+        : T("和本命盘同一个上升，不用另看。", "Same rising sign as the natal chart.")))}
+    ${row(T("太阳回归盘", "Solar return"), esc(T(`生日 ${loc(sr.ms)}，人在${rp.label}`, `birthday ${loc(sr.ms)}, spent in ${rp.label}`)), srAsc, `${loc(sr.ms)} → ${loc(nextMs)}`,
+      esc(T(`只看这一年的重心，不代替你的上升星座。回归上升${srSign}落在你本命的第 ${hN} 宫${moved ? `、搬迁盘的第 ${hR} 宫` : ""}（整宫制）：这一年“${HOUSE_MEAN[hN][0]}”${moved ? `和“${HOUSE_MEAN[hR][0]}”` : ""}方面的事比较突出。`,
+        `Only the theme of this year; it doesn't replace your rising sign. The return's ${srSign} rising falls in your natal house ${hN}${moved ? ` and relocated house ${hR}` : ""} (whole-sign): ${HOUSE_MEAN[hN][1]}${moved ? ` and ${HOUSE_MEAN[hR][1]}` : ""} come forward this year.`)))}
+    ${row(T("下一次太阳回归", "Next solar return"), esc(T(`假设下个生日也在${rp.label}过`, `assuming you're in ${rp.label} again`)), nextAsc, esc(T(`${loc(nextMs)} 起一年`, `A year from ${loc(nextMs)}`)),
+      esc(T("每年生日都会换一个，所以它不能当“上升星座”用。", "It changes every birthday, so it can't serve as your rising sign.")))}
+    </table></div>
+    <p class="agree" style="margin:8px 0 0;font-size:14px"><b>${T("结论：", "In short: ")}</b>${esc(T(`看“上升X座”的月运，以上升${birthAsc}为主${moved ? `，上升${relocAsc}为辅` : ""}；回归盘的上升${srSign}只管 ${loc(sr.ms)} 到 ${loc(nextMs)} 这一年的主题。`,
+      `for 'X rising' monthly horoscopes go by ${birthAsc} rising${moved ? `, with ${relocAsc} rising as a second reference` : ""}; the return's ${srSign} rising only sets the theme from ${loc(sr.ms)} to ${loc(nextMs)}.`))}${edges.length ? " " + esc(edges.join(" ")) : ""}</p>`;
 }
 function renderRes() {
   const ch = chart, rp = resolveRes();
@@ -787,7 +900,8 @@ function renderRes() {
       <h3>${T("太阳回归盘（每年生日那一刻，看这一年）", "Solar return (the moment of your birthday, for the year ahead)")}</h3>
       <p style="font-size:14px;margin:4px 0">${T(`最近一次是 ${srLocal}（${esc(rp.label)}时间）。在${esc(rp.label)}过这个生日：回归盘上升${AS.signName(AS.signOf(sr.here.pts.asc))}，太阳落第 ${srSunH(sr.here)} 宫（这一年重心在${HOUSE_MEAN[srSunH(sr.here)][0]}）${sr.home ? `；如果人在${esc(bp.label)}：上升${AS.signName(AS.signOf(sr.home.pts.asc))}，太阳第 ${srSunH(sr.home)} 宫（${HOUSE_MEAN[srSunH(sr.home)][0]}）` : ""}。`,
         `Most recent: ${srLocal} (${esc(rp.label)} time). Spent in ${esc(rp.label)}: return rising ${AS.signName(AS.signOf(sr.here.pts.asc))}, Sun in house ${srSunH(sr.here)} (the year centres on ${HOUSE_MEAN[srSunH(sr.here)][1]})${sr.home ? `; if you were in ${esc(bp.label)}: rising ${AS.signName(AS.signOf(sr.home.pts.asc))}, Sun in house ${srSunH(sr.home)} (${HOUSE_MEAN[srSunH(sr.home)][1]})` : ""}.`)}</p>
-      <p class="hint">${T("太阳回归盘按生日那天你人在哪里排，所以这一项是真正“跟着人走”的；不少西洋占星师会建议在想要的地方过生日。", "The solar return is cast for wherever you are on your birthday, so this one truly follows you; some astrologers even suggest choosing where to spend it.")}</p>`;
+      <p class="hint">${T("太阳回归盘按生日那天你人在哪里排，所以这一项是真正“跟着人走”的；不少西洋占星师会建议在想要的地方过生日。这里用最常见的回归黄道算法；少数人用岁差修正的回归盘，出生后每过 10 年时刻约晚 3.4 小时，上升也会跟着变。", "The solar return is cast for wherever you are on your birthday, so this one truly follows you; some astrologers even suggest choosing where to spend it. This uses the usual tropical method; a minority precession-correct the return, which moves it about 3.4 hours later for every 10 years of age and changes the rising sign.")}</p>
+      ${whichAscHtml(ch, rp, w, sr, birthAsc, relocAsc)}`;
   } else if (!ch.noTime) westHtml = "";
   else westHtml = `<p class="hint">${T("没有出生时间：排不了西洋搬迁盘和太阳回归盘。", "No birth time: no relocated chart or solar return.")}</p>`;
   $("resBody").innerHTML = `<p style="font-size:14.5px;margin:10px 0 8px">${head}</p>
@@ -902,7 +1016,7 @@ function renderQz() {
   let mid;
   if (qz.ming) {
     const lord = qz.bodies[qz.ming.lord] || null, du = qz.bodies[qz.ming.duLord] || null;
-    const where = b => b ? T(`在${CAL.BRANCHES[b.gong.branch]}宫（你的${roleOf(b.gong.branch)}宫）${b.dignity ? "，" + b.dignity.text : ""}`, `in ${CAL.BRANCHES_PY[b.gong.branch]} (your ${roleOf(b.gong.branch)} house)${b.dignity ? ", " + b.dignity.text : ""}`) : "";
+    const where = b => b ? T(`在${CAL.BRANCHES[b.gong.branch]}宫（你的${withGong(roleOf(b.gong.branch))}）${b.dignity ? "，" + b.dignity.text : ""}`, `in ${CAL.BRANCHES_PY[b.gong.branch]} (your ${roleOf(b.gong.branch)} house)${b.dignity ? ", " + b.dignity.text : ""}`) : "";
     mid = `<div class="zw-mid"><div><b>${T("七政四余盘", "Seven Governors chart")}</b> · ${st.sidereal ? T("恒星制", "sidereal") : T("回归制", "tropical")}</div>
       <div>${T(`命宫 <b>${CAL.BRANCHES[qz.ming.gong.branch]}宫（${AS.GONG_NAMES[qz.ming.gong.branch]}）</b>，命度 ${qz.ming.xiu.text}`, `Life palace <b>${CAL.BRANCHES_PY[qz.ming.gong.branch]}</b>, degree ${qz.ming.xiu.text}`)}</div>
       <div>${T(`命主 <b>${nm(qz.ming.lord)}</b> ${where(lord)}`, `Ruler <b>${nm(qz.ming.lord)}</b> ${where(lord)}`)}</div>
@@ -921,8 +1035,8 @@ function renderQz() {
     </div>
     <div class="zw-wrap"><div class="zw-board">${cells.join("")}</div></div>
     ${table}
-    <p class="hint" style="margin-top:8px">${T("恒星制：宫和二十八宿一起随星空走（传统星命家多用）；回归制：宫随节气（清代时宪历），和西洋星座同界。罗睺、计都的定义历史上换过：星命家多沿用旧法（罗睺 = 降交点），清代新法反过来。紫气没有对应的天体，按《授时历》记载推算，各家起点不同。",
-      "Sidereal: palaces move with the mansions and stars (most traditional astrologers); tropical: palaces follow the solar terms (Qing calendar), matching Western signs. The node names swapped in history: astrologers mostly keep the old use (Luohou = descending node), the Qing reform reversed it. Ziqi has no physical body; it follows the Shoushi calendar's record, and starting points differ between schools.")}</p>`;
+    <p class="hint" style="margin-top:8px">${T("恒星制：宫和二十八宿一起随星空走（传统星命家多用）；回归制：宫随节气（清代时宪历），和西洋星座同界。罗睺、计都的定义历史上换过：星命家多沿用旧法（罗睺 = 降交点），清代新法反过来。紫气没有对应的天体，按《授时历》记载推算，各家起点不同。网上“上升X座 + 七政四余”的月运多半用回归制（和西洋星座同界），对照时把上面切到回归制。",
+      "Sidereal: palaces move with the mansions and stars (most traditional astrologers); tropical: palaces follow the solar terms (Qing calendar), matching Western signs. The node names swapped in history: astrologers mostly keep the old use (Luohou = descending node), the Qing reform reversed it. Ziqi has no physical body; it follows the Shoushi calendar's record, and starting points differ between schools. Online 'X rising + Seven Governors' monthly readings mostly use the tropical frame — switch to it above when comparing.")}</p>`;
   seg($("qzGong"), st.sidereal ? "sid" : "trop");
   seg($("qzLuo"), st.newLuoJi ? "new" : "old");
   onSeg($("qzGong"), v => { st.sidereal = v === "sid"; saveSt(); run(); });
