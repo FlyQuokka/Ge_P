@@ -668,10 +668,10 @@
     ["jobloss", /失业|被裁|裁员|辞职|离职|被炒|丢了?工作|没了工作|laid off|lost (my |the )?job|fired|quit|resign|redundan/i],
     ["promo", /升职|加薪|晋升|提拔|升了?(主管|经理|总监)|涨工资|promot|pay rise|\braise\b/i],
     ["buyhome", /买房|购房|置业|买了?(房|房子|公寓|别墅|一套)|交房|过户|房贷|bought (a |our |my )?(house|home|flat|apartment|property)|settlement|mortgage/i],
-    ["relocate", /移民|出国|移居|定居|搬到(了)?(国外|海外|另一个城市|别的城市|外地)|去了?(澳洲|澳大利亚|国外|海外|美国|英国|加拿大|新西兰|日本|新加坡)|来了?(澳洲|澳大利亚)|emigrat|moved (abroad|overseas|interstate|to another (city|country))|relocat/i],
+    ["relocate", /移民|出国|移居|定居|签证|下签|绿卡|永居|入籍|拿到.{0,4}(身份|居留)|\bvisa\b|\bPR\b|permanent resid|citizenship|搬到(了)?(国外|海外|另一个城市|别的城市|外地)|去了?(澳洲|澳大利亚|国外|海外|美国|英国|加拿大|新西兰|日本|新加坡)|来了?(澳洲|澳大利亚)|emigrat|moved (abroad|overseas|interstate|to another (city|country))|relocat/i],
     ["child", /生了?(孩子|娃|宝宝|儿子|女儿|小孩|老大|老二)|有了?(娃|孩子|宝宝|小孩)|怀孕|怀上|当了?(爸|妈|父亲|母亲)|添丁|宝宝出生|孩子出生|\bbaby\b|gave birth|had (a |our )?(son|daughter|child|kid)|(son|daughter|child|kid|baby) (was )?born|welcomed (a |our )?(son|daughter|baby|child)|pregnan|became (a )?(mum|mom|dad|father|mother|parent)/i],
     ["marry", /结了?婚|领了?证|成婚|成了家|婚礼|办酒|嫁给|嫁了|娶了|订了?婚|求婚|married|wedding|\bmarry\b|engaged/i],
-    ["romance", /恋爱|在一起|谈对象|脱单|交往|表白|认识了?我?的?(老婆|老公|对象|男朋友|女朋友|爱人|另一半|现任)|(老婆|老公|对象|男朋友|女朋友|爱人|另一半|现任).{0,12}(认识|相识|遇到|在一起)|start(ed)? dating|met (my )?(partner|wife|husband|girlfriend|boyfriend)|got together|relationship (began|started)/i],
+    ["romance", /恋爱|在一起|谈对象|脱单|交往|表白|确定了?(恋爱)?关系|官宣|认识了?我?的?(未来的?|现在的?|后来的?)?(老婆|老公|对象|男朋友|女朋友|爱人|另一半|现任)|(老婆|老公|对象|男朋友|女朋友|爱人|另一半|现任).{0,12}(认识|相识|遇到|在一起)|start(ed)? dating|met (my )?(partner|wife|husband|girlfriend|boyfriend)|got together|relationship (began|started)/i],
     ["study", /考试|考上|毕业|升学|入学|读研|读博|留学|考研|高考|中考|雅思|拿到?(证|学位|文凭|offer)|graduat|\bexams?\b|\bdegree\b|admitted|enrol/i],
     ["health", /生病|病了|住院|手术|开刀|受伤|骨折|车祸|意外|确诊|大病|\bill\b|illness|\bsick\b|surgery|operation|hospital|injur|accident|diagnos/i],
     ["loss", /破财|亏了|亏钱|亏损|被骗|损失|赔了|赔钱|投资失败|套牢|lost money|\bloss\b|scam/i],
@@ -707,7 +707,7 @@
     return n + cur;
   }
   function normText(s) {
-    return String(s || "").replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/：/g, ":").replace(/／/g, "/").replace(/[－—–]/g, "-")
+    return String(s || "").replace(/\u{1F237}\uFE0F?/gu, "月").replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/：/g, ":").replace(/／/g, "/").replace(/[－—–]/g, "-")
       .replace(/([〇零一二两三四五六七八九十]+)(?=\s*(年|月|日|号|点|时|个月|岁))/g, m => { const n = cnToNum(m); return isNaN(n) ? m : String(n); });
   }
   const MON_EN = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
@@ -786,16 +786,20 @@
     return best;
   }
   // 拆句：句号、分号、问号、换行分开；一句里有几个日期、几件事时再按逗号拆
+  const INTENT = /考虑|打算|准备要?|计划|想要?|正在等|在等|等待|还在等|还没(下|批|拿到|出)|thinking (about|of)|planning|plan to|want to|waiting (for|on)/i;   // 打算、在等：当问题
+  const CONTRACT = /签(订|了)?.{0,4}(合同|约|租约)|signed (the |a )?(contract|lease)/i;
   function segments(text) {
     const out = [];
     for (const piece of text.replace(/([\n。；;！!？?])/g, "$1\u0000").replace(/\.(\s+|$)/g, ".\u0000").split("\u0000")) {
       const p = piece.trim(); if (!p) continue;
       const clauses = p.split(/[，,]/).map(x => x.trim()).filter(Boolean);
       let cur = null;
+      // 一句里几件事：带日期的分句各算一件；“签合同”跟着前面那件事；打算 / 在等的话（问题）和已经发生的事分开
       for (const c of clauses) {
-        const hasDate = findDates(c).length > 0, hasKw = KW.some(([, re]) => re.test(c));
-        if (cur && hasDate && cur.hasDate && (hasKw || cur.hasKw)) { out.push(cur.text); cur = null; }
-        if (!cur) cur = { text: c, hasDate, hasKw };
+        const n = normText(c), hasDate = findDates(n).length > 0, hasKw = KW.some(([, re]) => re.test(n)), q = Q_MARK.test(n) || INTENT.test(n);
+        const split = cur && !(CONTRACT.test(n) && !hasKw) && ((hasDate && (cur.hasDate || hasKw)) || q !== cur.q);
+        if (split) { out.push(cur.text); cur = null; }
+        if (!cur) cur = { text: c, hasDate, hasKw, q };
         else { cur.text += "，" + c; cur.hasDate = cur.hasDate || hasDate; cur.hasKw = cur.hasKw || hasKw; }
       }
       if (cur) out.push(cur.text);
@@ -808,7 +812,7 @@
     let prev = opt.prev || null;   // 上一个住处的经纬度（出生地或上一次搬去的地方）
     for (const raw of segments(String(text || "").slice(0, 4000))) {
       const s = normText(raw), dates = findDates(s, now);
-      const isQ = Q_MARK.test(s);
+      const isQ = Q_MARK.test(s) || (INTENT.test(s) && !dates.some(d => evDate(d.date).dt <= now));
       const role = ROLE_RE.find(([, , re]) => re.test(s));
       // 家人的出生资料：称呼 + 出生 + 完整日期
       if (!isQ && role && BIRTH_RE.test(s) && dates.some(d => d.d)) {
