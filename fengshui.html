@@ -514,7 +514,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="assets/calendar.js?v=1"></script>
 <script src="assets/cn_districts.js?v=1"></script>
-<script src="assets/birth.js?v=1"></script>
+<script src="assets/birth.js?v=2"></script>
 <script src="assets/ziwei.js?v=2"></script>
 <script src="assets/fengshui.js?v=11"></script>
 <script src="assets/au_address.js?v=4"></script>
@@ -1230,7 +1230,9 @@ function normalizeLoadedBirth(b) {
       name: m.name || "", role: ROLE_LABELS[m.role] ? m.role : "other", gender: m.gender === "M" || m.gender === "F" ? m.gender : "",
       date: m.date || "", time: m.time || "", noTime: !!m.noTime, place: m.place || "",
       off: m.off ?? "", lng: m.lng ?? "", south: !!m.south,
-      dist: m.dist ?? "", plng: m.plng ?? "", plat: m.plat ?? "", plabel: m.plabel || "", clat: m.clat ?? ""
+      dist: m.dist ?? "", plng: m.plng ?? "", plat: m.plat ?? "", plabel: m.plabel || "", clat: m.clat ?? "",
+      // 命理页第 5 步写下的经历和问题：这一页不用，原样留着，保存时才不会丢
+      events: Array.isArray(m.events) ? m.events : [], asks: Array.isArray(m.asks) ? m.asks : []
     }));
   } else if (b.date || b.time || b.place) {
     members = [{

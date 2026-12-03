@@ -173,6 +173,37 @@
   .hh-card .top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
   .hh-card ul { margin: 6px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 13px; }
 
+  /* 第 5 步 提问模式 */
+  .ask-in { display: block; width: 100%; min-height: 84px; resize: vertical; font: inherit; font-size: 14px; line-height: 1.6; padding: 8px 10px; border-radius: 8px;
+            border: 1px solid var(--border); background: var(--surface); color: var(--ink); box-sizing: border-box; }
+  .ask-msg { list-style: none; padding: 0; margin: 10px 0 0; font-size: 13px; display: grid; gap: 2px; color: var(--ink-2); }
+  .ask-msg .ok::before { content: "✓ "; color: var(--good); font-weight: 700; }
+  .ask-msg .no { color: var(--bad); }
+  .ask-msg .no::before { content: "? "; font-weight: 700; }
+  table.ev-edit td { vertical-align: middle; }
+  table.ev-edit input[type="text"] { width: 8.5em; }
+  table.ev-edit select { max-width: 13em; }
+  table.ev-edit .note { font-size: 12px; color: var(--muted); max-width: 22em; }
+  .xbtn { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 17px; line-height: 1; padding: 2px 6px; border-radius: 6px; }
+  .xbtn:hover { color: var(--bad); background: var(--page); }
+  .qchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .qchip { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; border: 1px solid var(--border); border-radius: 999px; padding: 2px 4px 2px 10px; background: var(--page); }
+  .evs { display: grid; gap: 10px; }
+  .ev-card { border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; background: var(--page); font-size: 13.5px; line-height: 1.6; }
+  .ev-card .top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+  .ev-card .top b { font-size: 14.5px; }
+  .ev-card p { margin: 6px 0 0; }
+  .ev-card table.t { margin-top: 6px; }
+  .ev-card { min-width: 0; }   /* 网格里的卡片别被表格撑宽（手机上表格自己横向滚动） */
+  .ev-card table.t td:first-child { min-width: 5.2em; }   /* 方法名（七政四余）不要一字一行 */
+  .ans { border-left: 3px solid var(--c-violet); padding: 6px 12px; margin: 8px 0; background: var(--page); border-radius: 0 10px 10px 0; font-size: 14px; line-height: 1.65; }
+  .ans .q { font-weight: 650; }
+  .ans ul { margin: 4px 0 0; padding-left: 18px; }
+  .marks { letter-spacing: 3px; }
+  .fix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .fix-grid > * { min-width: 0; }
+  .fix-grid ul { margin: 4px 0 0; padding-left: 18px; }
+
   @media (max-width: 720px) {
     .wheel-wrap, .lists2 { grid-template-columns: 1fr; }
     .wheel-wrap svg { max-width: 360px; margin: 0 auto; }
@@ -267,6 +298,18 @@
       </div>
       <div id="resBody"></div>
     </section>
+    <section class="card" id="cAsk">
+      <h2><span class="step">5</span><span data-en="Ask: test the chart against your life, then plan ahead">提问模式：用经历验证命盘，再看以后怎么应对</span></h2>
+      <p class="hint" style="margin:4px 0 10px" data-en="Write what has happened (with the year and month, a day if you know it), or ask a question. Each event is checked against all four methods — not just 'is there a sign' (there nearly always is) but 'was it stronger than in the years and months around it'. The more events, the better the page can tell which method suits you; it then weights the outlook and the advice by that.">写下发生过的事（写清楚年月，知道哪天更好），或者直接提问。每件事都会拿四种方法去对：不只看“有没有信号”（几乎每年都能找到一点），而是看“那个时候是不是比前后几年、几个月都强”。写的事越多，越能看出哪种方法对你准，往后的预测和建议也按这个来加权。</p>
+      <textarea id="askIn" class="ask-in" rows="3" data-en-placeholder="e.g. Moved to Melbourne in March 2019. Married on 8 October 2022. Had a daughter in June 2024. My wife was born on 2 March 1993 at 10:20 in Chengdu. When is a good time to change jobs? Which colours suit me?" placeholder="例如：2019 年 3 月搬到墨尔本。2022 年 10 月 8 日结婚。2024 年 6 月生了女儿。我老婆 1993 年 3 月 2 日 10 点 20 分在成都出生。什么时候适合换工作？我适合穿什么颜色？" data-en-aria-label="Events or a question" aria-label="经历或问题"></textarea>
+      <div class="ctl" style="margin-top:8px">
+        <button type="button" class="btn" id="askGo" data-en="Add / ask">加入 / 提问</button>
+        <button type="button" class="btn small" id="askEx" data-en="Show an example">看例子怎么写</button>
+        <span class="hint" data-en="Ctrl + Enter also works">也可以按 Ctrl + Enter</span>
+      </div>
+      <div id="askList"></div>
+      <div id="askBody"></div>
+    </section>
     <section class="card" id="cBazi"></section>
     <section class="card" id="cZiwei"></section>
     <section class="card" id="cQz"></section>
@@ -290,11 +333,12 @@
 </main>
 <script src="assets/calendar.js?v=1"></script>
 <script src="assets/cn_districts.js?v=1"></script>
-<script src="assets/birth.js?v=1"></script>
+<script src="assets/birth.js?v=2"></script>
 <script src="assets/ziwei.js?v=2"></script>
 <script src="assets/fengshui.js?v=11"></script>
 <script src="assets/astro.js?v=1"></script>
 <script src="assets/fortune.js?v=4"></script>
+<script src="assets/ask.js?v=1"></script>
 <script>
 "use strict";
 GEP.applyLang();
@@ -412,6 +456,7 @@ function setupForm() {
       data.members.push(B.emptyMember("other", T(`家人 ${data.members.length}`, `Person ${data.members.length + 1}`)));
       st.active = data.members.length - 1;
     } else st.active = Number(b.dataset.p);
+    askMsg = null;
     saveSt(); persist(); fillForm(); schedule(true);
   });
   const on = (id, ev, fn) => $(id).addEventListener(ev, () => { fn(); persist(); placeNote(); schedule(); });
@@ -484,6 +529,8 @@ function renderAll() {
   renderFortune(periods);
   renderHome();
   renderRes();
+  renderAskLists();
+  renderAsk();
   renderBazi();
   renderZiwei(periods.year);
   renderQz();
@@ -1010,6 +1057,529 @@ function renderRes() {
       `Time: daily pillars and lunar days change at local midnight; this page uses this device's time zone for 'today'. ${rp.lat < 0 ? "Living in the south, also look at the flipped column for home directions (step 3). " : ""}Climate is a rough latitude band (no altitude or ocean); all traditional views, for reference only.`)}</p>`;
 }
 
+// ============================================================
+//  第 5 步 提问模式：写下发生过的事 → 命理上为什么在那个时候；问以后 → 怎么应对（算法在 assets/ask.js）
+//  经历和问题跟着每个人存（member.events / member.asks），和出生资料一样：勾选“记住”才存在这台设备上
+// ============================================================
+const A = window.GEPAsk;
+let askMsg = null, askToken = 0, askTimer = null;
+const monthText = dt => (en ? `${GEP.fmt.monthName(dt.getMonth() + 1)} ${dt.getFullYear()}` : `${dt.getFullYear()} 年 ${dt.getMonth() + 1} 月`);
+function evDateText(date) {
+  const [y, m, d] = String(date).split("-").map(Number);
+  return d ? dateText(new Date(y, m - 1, d)) : m ? monthText(new Date(y, m - 1, 1)) : (en ? String(y) : `${y} 年`);
+}
+const placeName = id => { const p = id && id !== "custom" ? B.placeById(id) : null; return p ? T(p[0], p[1]) : ""; };
+const evsOf = m => (Array.isArray(m.events) ? m.events : (m.events = []));
+const asksOf = m => (Array.isArray(m.asks) ? m.asks : (m.asks = []));
+const typeOpts = sel => A.TYPES.map(t => `<option value="${t.id}"${t.id === sel ? " selected" : ""}>${esc(T(t.zh, t.en))}</option>`).join("");
+const placeSel = (sel, attrs) => `<select ${attrs}><option value="">${T("（没写地点）", "(no place)")}</option>${B.PLACES.map((g, gi) => `<optgroup label="${esc(T(g[0], g[1]))}">${g[2].map((p, i) =>
+  `<option value="${gi}:${i}"${sel === `${gi}:${i}` ? " selected" : ""}>${esc(T(p[0], p[1]))}</option>`).join("")}</optgroup>`).join("")}</select>`;
+// 日期框：2024、2024-05、2024-05-18（也认 2024年5月18日、2024/5/18）
+function normDate(s) {
+  const m = String(s || "").trim().replace(/[年月/.]/g, "-").replace(/[日号\s]/g, "").replace(/-+$/, "").match(/^(\d{4})(?:-(\d{1,2})(?:-(\d{1,2}))?)?$/);
+  if (!m) return null;
+  const y = +m[1], mo = m[2] ? +m[2] : 0, d = m[3] ? +m[3] : 0;
+  if (y < 1900 || y > 2100 || (mo && (mo < 1 || mo > 12)) || (d && (d < 1 || d > new Date(y, mo, 0).getDate()))) return null;
+  return [String(y), mo && String(mo).padStart(2, "0"), d && String(d).padStart(2, "0")].filter(Boolean).join("-");
+}
+// 伴侣是谁：自己选的；没选就找“配偶”（当前的人是配偶时找“本人”）
+function partnerIdx() {
+  const p = st.askPartner;
+  if (p === "none") return -1;
+  if (p != null && p !== "" && p !== "auto") { const i = Number(p); if (i >= 0 && i < data.members.length && i !== st.active) return i; }
+  const want = cur().role === "spouse" ? "self" : "spouse";
+  return data.members.findIndex((m, i) => i !== st.active && m.role === want);
+}
+const chartOf = m => F.buildChart(m, { solar: data.solar !== false, zi: data.zi, sidereal: st.sidereal, newLuoJi: st.newLuoJi, houseSys: st.houseSys });
+
+function setupAsk() {
+  $("askGo").addEventListener("click", askSubmit);
+  $("askIn").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); askSubmit(); } });
+  $("askEx").addEventListener("click", () => {
+    $("askIn").value = T("2019 年 3 月搬到墨尔本。2022 年 10 月 8 日结婚。2024 年 6 月生了女儿。什么时候适合换工作？我适合穿什么颜色？",
+      "Moved to Melbourne in March 2019. Married on 8 October 2022. Had a daughter in June 2024. When is a good time to change jobs? Which colours suit me?");
+    $("askIn").focus();
+  });
+  $("cAsk").addEventListener("change", onAskEdit);
+  $("cAsk").addEventListener("click", onAskClick);
+}
+function askSubmit() {
+  const text = $("askIn").value.trim();
+  if (!text) { $("askIn").focus(); return; }
+  const m = cur(), msg = [], left = [];
+  const moves = evsOf(m).filter(e => A.MOVES.has(e.type) && e.place).sort((a, b) => (a.date < b.date ? -1 : 1));
+  const lastP = moves.length ? A.placeObj(moves[moves.length - 1].place) : null;
+  const prev = lastP ? { lat: lastP.lat, lng: lastP.lng } : chart && chart.place.lat != null ? { lat: chart.place.lat, lng: chart.place.lng } : null;
+  for (const it of A.parse(text, { prev })) {
+    if (it.kind === "event") {
+      const dup = evsOf(m).some(e => e.type === it.type && e.date === it.date);
+      if (!dup) evsOf(m).push({ id: it.id, type: it.type, date: it.date, place: it.place || "", note: it.note || "" });
+      msg.push({ ok: true, text: T(`经历：${evDateText(it.date)} · ${A.typeName(it.type)}${it.place ? " · " + placeName(it.place) : ""}${it.approx ? "（日期是推算的，下面可以改）" : ""}${dup ? "（已经有这一条）" : ""}`,
+        `Event: ${evDateText(it.date)} · ${A.typeName(it.type)}${it.place ? " · " + placeName(it.place) : ""}${it.approx ? " (date inferred — edit below if needed)" : ""}${dup ? " (already listed)" : ""}`) });
+    } else if (it.kind === "person") {
+      let idx = data.members.findIndex(x => x.date === it.date && x.role === it.role);
+      const isNew = idx < 0;
+      if (isNew && data.members.length < 8) {
+        const me = cur(), nm = B.emptyMember(it.role, it.role === "spouse" ? T("伴侣", "Partner") : it.role === "child" ? T("孩子", "Child") : T("家人", "Family"));
+        Object.assign(nm, { gender: it.gender, date: it.date, time: it.time, noTime: !it.time });
+        if (it.place) nm.place = it.place;
+        else Object.assign(nm, { place: me.place, dist: me.dist, off: me.off, lng: me.lng, clat: me.clat, south: me.south, plng: me.plng, plat: me.plat, plabel: me.plabel });
+        data.members.push(nm); idx = data.members.length - 1;
+      }
+      if (it.role === "spouse" && idx >= 0) { st.askPartner = String(idx); saveSt(); }
+      const who = { spouse: T("伴侣", "partner"), child: T("孩子", "child"), other: T("家人", "family member") }[it.role] || T("家人", "family member");
+      msg.push({ ok: idx >= 0, text: idx < 0 ? T("最多 8 个人，没有再加。", "Up to 8 people — not added.")
+        : T(`${who}的出生资料：${it.date}${it.time ? " " + it.time : "（没写时间，按“不知道几点”排）"}${it.placeName ? " · " + it.placeName : "（没写出生地，先用你的出生地，可到第 1 步改）"}${isNew ? "，已加到第 1 步的人里" : "，第 1 步已经有这个人"}`,
+            `${who[0].toUpperCase() + who.slice(1)}'s birth details: ${it.date}${it.time ? " " + it.time : " (no time — treated as unknown)"}${it.placeName ? " · " + it.placeName : " (no place — using your birthplace for now; edit in step 1)"}${isNew ? ", added in step 1" : ", already in step 1"}`) });
+    } else if (it.kind === "ask") {
+      asksOf(m).push({ id: it.id, text: it.text, types: it.types, topics: it.topics, q: it.q, range: it.range });
+      msg.push({ ok: true, text: T(`问题：${it.text}`, `Question: ${it.text}`) });
+    } else {
+      left.push(it.raw.trim());
+      msg.push({ ok: false, text: it.why === "noDate" ? T(`“${it.raw.trim()}”：看懂了是什么事，但没找到日期——加上年月，例如“2024 年 5 月”`, `"${it.raw.trim()}": no date found — add a year and month, e.g. "May 2024"`)
+        : T(`“${it.raw.trim()}”：没看懂，换个说法（写清楚哪年哪月、发生了什么），或者用下面的表格加`, `"${it.raw.trim()}": not understood — say what happened and when, or use the table below`) });
+    }
+  }
+  evsOf(m).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  if (m.events.length > 60) m.events.length = 60;
+  if (asksOf(m).length > 20) m.asks.splice(0, m.asks.length - 20);
+  askMsg = msg;
+  $("askIn").value = left.join("\n");
+  persist(); renderPeople(); renderAskLists(); scheduleAsk();
+}
+function onAskEdit(e) {
+  const t = e.target, m = cur(), ev = t.dataset.ev ? evsOf(m).find(x => x.id === t.dataset.ev) : null;
+  if (t.id === "askPartner") { st.askPartner = t.value; saveSt(); scheduleAsk(); return; }
+  if (!ev) return;
+  if (t.dataset.f === "type") ev.type = t.value;
+  else if (t.dataset.f === "place") ev.place = t.value;
+  else if (t.dataset.f === "date") {
+    const d = normDate(t.value);
+    if (!d) { t.setCustomValidity(T("写成 2024、2024-05 或 2024-05-18", "Use 2024, 2024-05 or 2024-05-18")); t.reportValidity(); return; }
+    t.setCustomValidity(""); ev.date = d; evsOf(m).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  }
+  askMsg = null; persist(); renderAskLists(); scheduleAsk();
+}
+function onAskClick(e) {
+  const b = e.target.closest("button"); if (!b || !$("cAsk").contains(b)) return;
+  const m = cur();
+  if (b.dataset.evDel) { m.events = evsOf(m).filter(x => x.id !== b.dataset.evDel); }
+  else if (b.dataset.askDel) { m.asks = asksOf(m).filter(x => x.id !== b.dataset.askDel); }
+  else if (b.id === "askAddBtn") {
+    const d = normDate($("askAddDate").value);
+    if (!d) { $("askAddDate").setCustomValidity(T("写成 2024、2024-05 或 2024-05-18", "Use 2024, 2024-05 or 2024-05-18")); $("askAddDate").reportValidity(); return; }
+    evsOf(m).push({ id: A.uid(), type: $("askAddType").value, date: d, place: "", note: "" });
+    evsOf(m).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  } else if (b.dataset.askClear) {
+    if (!confirm(T("清空这个人写下的经历和问题？", "Clear this person's events and questions?"))) return;
+    m.events = []; m.asks = [];
+  } else if (b.dataset.apply) {
+    const [k, v] = b.dataset.apply.split(":");
+    if (k === "sidereal") st.sidereal = v === "1"; else if (k === "newLuoJi") st.newLuoJi = v === "1"; else if (k === "houseSys") st.houseSys = v;
+    saveSt(); run(); return;
+  } else return;
+  askMsg = null; persist(); renderAskLists(); scheduleAsk();
+}
+function renderAskLists() {
+  const m = cur(), evs = evsOf(m), asks = asksOf(m);
+  const msgHtml = askMsg && askMsg.length ? `<ul class="ask-msg">${askMsg.map(x => `<li class="${x.ok ? "ok" : "no"}">${esc(x.text)}</li>`).join("")}</ul>` : "";
+  const rows = evs.map(ev => `<tr><td><input type="text" data-ev="${esc(ev.id)}" data-f="date" value="${esc(ev.date)}" aria-label="${T("日期", "Date")}"></td>
+    <td><select data-ev="${esc(ev.id)}" data-f="type" aria-label="${T("什么事", "What happened")}">${typeOpts(ev.type)}</select></td>
+    <td>${A.MOVES.has(ev.type) ? placeSel(ev.place, `data-ev="${esc(ev.id)}" data-f="place" aria-label="${T("搬到哪里", "Moved to")}"`) : `<span class="hint">—</span>`}</td>
+    <td class="note">${esc(ev.note || "")}</td>
+    <td><button type="button" class="xbtn" data-ev-del="${esc(ev.id)}" aria-label="${T("删除这一条", "Delete")}" title="${T("删除", "Delete")}">×</button></td></tr>`).join("");
+  const others = data.members.map((x, i) => [x, i]).filter(([, i]) => i !== st.active);
+  const pi = partnerIdx();
+  const partnerHtml = others.length ? `<div class="ctl" style="margin-top:10px"><span class="hint">${T("伴侣（合盘用）：", "Partner (for compatibility): ")}</span>
+    <select id="askPartner" aria-label="${T("伴侣", "Partner")}"><option value="auto"${!st.askPartner || st.askPartner === "auto" ? " selected" : ""}>${T("自动（第 1 步里的“配偶”）", "Auto (the 'partner' in step 1)")}</option>
+      ${others.map(([x, i]) => `<option value="${i}"${String(st.askPartner) === String(i) ? " selected" : ""}>${esc(x.name || defaultName(x.role))}</option>`).join("")}
+      <option value="none"${st.askPartner === "none" ? " selected" : ""}>${T("不看合盘", "None")}</option></select>
+    ${pi >= 0 ? `<span class="hint">${T(`现在用：${esc(data.members[pi].name || defaultName(data.members[pi].role))}`, `Using: ${esc(data.members[pi].name || defaultName(data.members[pi].role))}`)}</span>` : ""}</div>`
+    : `<p class="hint" style="margin-top:10px">${T("想看合盘：在上面写“我老婆 1993 年 3 月 2 日 10 点 20 分在成都出生”，或者在第 1 步加一个人。", "For compatibility, write e.g. \"My wife was born on 2 March 1993 at 10:20 in Chengdu\", or add a person in step 1.")}</p>`;
+  $("askList").innerHTML = `${msgHtml}
+    <h3>${T(`写下的经历（${evs.length} 件）`, `Your events (${evs.length})`)}</h3>
+    ${evs.length ? `<div class="tablewrap"><table class="t ev-edit"><tr><th>${T("日期", "Date")}</th><th>${T("什么事", "What")}</th><th>${T("搬到哪里", "Moved to")}</th><th>${T("原话", "As written")}</th><th></th></tr>${rows}</table></div>` : `<p class="hint">${T("还没有。在上面的框里写，或者用下面一行直接加。", "None yet — write them above, or add one below.")}</p>`}
+    <div class="ctl" style="margin-top:8px"><select id="askAddType" aria-label="${T("什么事", "What happened")}">${typeOpts("marry")}</select>
+      <input type="text" id="askAddDate" placeholder="${T("2024-05 或 2024-05-18", "2024-05 or 2024-05-18")}" style="width:11em" aria-label="${T("日期", "Date")}">
+      <button type="button" class="btn small" id="askAddBtn">${T("加一条", "Add")}</button>
+      ${evs.length || asks.length ? `<button type="button" class="btn small" data-ask-clear="1">${T("全部清空", "Clear all")}</button>` : ""}</div>
+    ${asks.length ? `<h3>${T("问的问题", "Your questions")}</h3><div class="qchips">${asks.map(a => `<span class="qchip">${esc(a.text)}<button type="button" class="xbtn" data-ask-del="${esc(a.id)}" aria-label="${T("删除这个问题", "Delete this question")}">×</button></span>`).join("")}</div>` : ""}
+    ${partnerHtml}
+    ${evs.length || asks.length ? `<p class="hint" style="margin-top:8px">${remember ? T("经历和问题跟出生资料一起存在这台设备上（第 1 步勾了“记住”）。", "Events and questions are saved with the birth details on this device (step 1 'Remember' is on).") : T("经历和问题现在只在这个页面里；想下次还在，到第 1 步勾选“记住”。", "Events and questions are only on this page for now; tick 'Remember' in step 1 to keep them.")}</p>` : ""}`;
+}
+function scheduleAsk() { clearTimeout(askTimer); askTimer = setTimeout(renderAsk, 60); }
+
+// ---------- 小工具：命中的标记和信号明细 ----------
+const hitKind = f => (f >= A.HIT - 1e-9 ? "hit" : f >= 0.55 ? "some" : "none");
+const hitText = f => ({ hit: T("✓ 命中", "✓ Hit"), some: T("◐ 有一点", "◐ Some"), none: T("· 不明显", "· Weak") })[hitKind(f)];
+const pct = p => `${Math.round(p * 100)}%`;
+function sigTip(head, r) {
+  const rows = list => list.length ? list.slice().sort((a, b) => b.w - a.w).map(x => `<div class="tip-row"><span class="tv">${x.w.toFixed(1)}</span><span>${esc(x.text)}</span></div>`).join("")
+    : `<div class="hint">${T("没有信号", "No signals")}</div>`;
+  return `<div class="tip-h">${esc(head)}</div>
+    <div class="tip-total">${T("合起来", "Overall")} <b>${pct(r.fit)}</b> → ${hitText(r.fit)}</div>
+    <div class="tip-sec">${esc(T(`这一年：${r.sY.toFixed(1)} 分，在 ${r.yFrom}–${r.yTo} 这 ${r.nY} 年里排第 ${r.rankY}${r.tieY > 1 ? `（${r.tieY} 年并列）` : ""}`,
+      `This year: ${r.sY.toFixed(1)}, rank ${r.rankY} of ${r.nY} years (${r.yFrom}–${r.yTo})${r.tieY > 1 ? `, ${r.tieY} tied` : ""}`))}</div>${rows(r.sigY)}
+    ${r.sM != null ? `<div class="tip-sec">${esc(T(`这个月：${r.sM.toFixed(1)} 分，在前后 ${r.nM} 个月里排第 ${r.rankM}${r.tieM > 1 ? `（${r.tieM} 个月并列）` : ""}`,
+      `This month: ${r.sM.toFixed(1)}, rank ${r.rankM} of ${r.nM} months${r.tieM > 1 ? `, ${r.tieM} tied` : ""}`))}</div>${rows(r.sigM)}` : ""}
+    <div class="tip-foot">${esc(T(`分数是“引动”有多强，不分吉凶。名次换成百分比（第 1 名 = 100%），年和月取平均，70% 以上算命中。如果随便挑一个日子，也有约 ${pct(r.p0)} 的机会算命中。`,
+      `Scores measure how strongly the topic is triggered, not good or bad. Ranks become percentiles (1st = 100%), year and month are averaged, and 70% or more counts as a hit. A random date would also hit about ${pct(r.p0)} of the time.`))}</div>`;
+}
+const hitChip = (r, head) => (r ? `<span class="chip ${hitKind(r.fit) === "hit" ? "good" : ""}" tabindex="0" role="button" aria-label="${esc(hitText(r.fit) + T("，看信号明细", ", see the signals"))}" data-tip="${esc(sigTip(head, r))}">${hitText(r.fit)}</span>` : `<span class="chip">—</span>`);
+const noSys = s => ({ ziwei: T("要出生时间", "needs the birth time"), qizheng: T("要出生时间和纬度", "needs the birth time and latitude") })[s] || T("算不了", "not available");
+const topSigs = (r, n = 2) => [...r.sigY, ...r.sigM].sort((a, b) => b.w - a.w).slice(0, n).map(x => x.text);
+// 某个月某个话题：四种方法按权重平均（有分数明细）
+function wTopic(ctx, dt, topic) {
+  const p = A.periodOf(ctx, dt, "month"), W = ctx.weights;
+  let s = 0, sw = 0;
+  const parts = [];
+  for (const sys of F.SYSTEMS) { const r = p.res[sys]; if (!r) continue; s += W[sys] * r.topics[topic].v; sw += W[sys]; parts.push([sys, r.topics[topic].v, W[sys]]); }
+  const why = parts.map(([sys, v, w]) => ({ v: sw ? (v * w) / sw : 0, text: `${F.sysName(sys)} ${F.sgn(v)}${Math.abs(w - 1) > 0.01 ? T(`，权重 ${w.toFixed(2)}`, `, weight ${w.toFixed(2)}`) : ""}` }));
+  return { v: sw ? s / sw : 0, why };
+}
+const wChip = (ctx, dt, topic) => { const t = wTopic(ctx, dt, topic); return chip(t.v, null, tipHtml(T(`${F.topicName(topic)} · ${monthText(dt)} · 四种方法加权平均`, `${F.topicName(topic)} · ${monthText(dt)} · weighted average of the four methods`), t)); };
+const sysList = list => list.map(F.sysName).join(SEP);
+
+// ---------- 每件事 ----------
+function evCard(ctx, r, wins) {
+  const ev = r.ev, tn = A.typeName(ev.type), topic = A.TYPE[ev.type].topic, head = `${evDateText(ev.date)} · ${tn}`;
+  const hitS = F.SYSTEMS.filter(s => r.sys[s] && r.sys[s].hit), someS = F.SYSTEMS.filter(s => r.sys[s] && !r.sys[s].hit && hitKind(r.sys[s].fit) === "some");
+  const rows = F.SYSTEMS.map(s => {
+    const x = r.sys[s], vr = r.per.res[s];
+    return `<tr><td><b>${esc(F.sysName(s))}</b></td><td>${hitChip(x, `${F.sysName(s)} · ${head}`)}</td>
+      <td>${x ? esc(topSigs(x).join(T("；", "; ")) || T("没有信号", "no signals")) : `<span class="hint">${esc(noSys(s))}</span>`}</td>
+      <td>${vr ? chip(vr.topics[topic].v, null, tipHtml(`${F.sysName(s)} · ${F.topicName(topic)} · ${evDateText(ev.date)}`, vr.topics[topic])) : "—"}</td></tr>`;
+  }).join("");
+  // 为什么：命中的方法里最强的几条信号
+  const why = hitS.map(s => `${F.sysName(s)}${T("：", ": ")}${topSigs(r.sys[s], 1)[0] || ""}`).filter(Boolean);
+  const verdict = r.n === 0 ? T("资料不够，算不了。", "Not enough data.")
+    : r.hits >= 3 ? T(`${r.n} 种方法里 ${r.hits} 种在这个时间有明显的信号（${sysList(hitS)}），命盘上有迹可循。`, `${r.hits} of ${r.n} methods show a clear signal at this time (${sysList(hitS)}): the chart saw it coming.`)
+    : r.hits === 2 ? T(`${sysList(hitS)}在这个时间有明显信号，另外的方法不明显。`, `${sysList(hitS)} show a clear signal here; the others don't.`)
+    : r.hits === 1 ? T(`只有${sysList(hitS)}有明显信号${someS.length ? `，${sysList(someS)}有一点` : ""}。可能出生时间有出入，也可能这件事更多是自己的安排（例如择日结婚、公司调动）。`,
+                       `Only ${sysList(hitS)} shows a clear signal${someS.length ? `; ${sysList(someS)} a little` : ""}. The birth time may be off, or this was more of a planned choice (a chosen wedding date, a company transfer).`)
+    : T(`四种方法在这个时间都没有比平常更强的信号${someS.length ? `（${sysList(someS)}有一点）` : ""}：可能出生时间或日期不准，也可能这件事不太“走命”。`,
+        `No method shows a stronger-than-usual signal here${someS.length ? ` (${sysList(someS)} a little)` : ""}: the birth time or date may be off, or this event simply wasn't 'in the chart'.`);
+  const vals = F.SYSTEMS.map(s => r.per.res[s] && r.per.res[s].topics[topic].v).filter(v => v != null), avg = vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length);
+  const tone = avg >= 0.4 ? T("偏有利", "leaned favourable") : avg <= -0.4 ? T("偏要注意", "leaned towards caution") : T("平", "was neutral");
+  const lived = r.lived ? T(`那时你住在${placeName(r.lived.id)}。`, `You were living in ${placeName(r.lived.id)}. `) : "";
+  const w = wins && wins[ev.type], nx = w ? w.top.filter(x => x.dt > new Date()).slice(0, 2) : [];
+  return `<div class="ev-card"><div class="top"><b>${esc(head)}</b><span class="pill ${r.hits >= 2 ? "good" : ""}">${T(`${r.hits} / ${r.n} 种方法命中`, `${r.hits} of ${r.n} methods hit`)}</span></div>
+    ${ev.note ? `<div class="hint">${esc(T(`原话：${ev.note}`, `As written: ${ev.note}`))}</div>` : ""}
+    <p><b>${T("为什么：", "Why: ")}</b>${esc(verdict)}${why.length ? `<br>${esc(T("主要的信号：", "Main signals: ") + why.join(T("；", "; ")))}` : ""}</p>
+    <div class="tablewrap"><table class="t"><tr><th>${T("方法", "Method")}</th><th>${T("那个时候", "At the time")}</th><th>${T("最强的信号", "Strongest signals")}</th><th>${esc(T(`${F.topicName(topic)}吉凶`, `${F.topicName(topic)} tone`))}</th></tr>${rows}</table></div>
+    <p class="hint">${esc(T(`${lived}吉凶一栏是第 2 步的打分：那段时间“${F.topicName(topic)}”整体${tone}。“引动”和吉凶是两回事——传统上夫妻宫被冲也会结婚，事情发生了不等于是好是坏。`,
+      `${lived}The tone column is step 2's score: '${F.topicName(topic)}' ${tone} then. Being triggered and being good are different things — a clash on the spouse palace traditionally also brings marriage.`))}
+      ${nx.length ? `<br>${esc(T(`同类信号下一次强的时候：${nx.map(x => `${monthText(x.dt)}${x.agree.length ? `（${sysList(x.agree)}）` : ""}`).join("、")}。`,
+        `Next time this kind of signal is strong: ${nx.map(x => `${monthText(x.dt)}${x.agree.length ? ` (${sysList(x.agree)})` : ""}`).join(", ")}.`))}` : ""}</p></div>`;
+}
+function evsHtml(ctx, results, wins) {
+  const h = `<h3>${T("每件事：命理上为什么在那个时候", "Each event: why then, by each method")}</h3>`;
+  if (!results.length) return `${h}<p class="hint">${T("还没写经历。写几件人生大事（结婚、生孩子、搬家、换工作、生病……），写清楚年月，这里会逐件分析，并看出哪种方法对你最准。", "No events yet. Add a few big life events (marriage, a child, moves, job changes, illness…) with the year and month; each will be analysed here, and the page will learn which method suits you.")}</p>`;
+  return `${h}<p class="hint">${T("“命中”= 那个时候这类事的信号比前后 11 年、前后 25 个月里的大多数时候都强（排前三成左右）。鼠标停在“命中 / 有一点 / 不明显”上（手机点一下）看每条信号和排名。", "'Hit' = the signal for this kind of event was stronger than most of the surrounding 11 years and 25 months (roughly the top 30%). Hover (or tap) a mark to see each signal and the ranks.")}</p>
+    <div class="evs">${results.map(r => evCard(ctx, r, wins)).join("")}</div>`;
+}
+// ---------- 合起来：哪种方法对你准 ----------
+function infHtml(inf, results, W) {
+  if (!results.length) return "";
+  const n = results.length;
+  const verdictOf = x => x.n < 3 ? T("事件太少，先不下结论", "too few events to judge") : x.tail < 0.05 ? T("明显比碰运气准", "clearly better than chance")
+    : x.tail < 0.2 ? T("比碰运气好一些", "somewhat better than chance") : x.hits <= x.expect - 1 ? T("还不如碰运气", "worse than chance") : T("和碰运气差不多", "about the same as chance");
+  const rows = F.SYSTEMS.map(s => {
+    const x = inf[s];
+    if (!x.n) return `<tr><td><b>${esc(F.sysName(s))}</b></td><td colspan="4" class="hint">${esc(noSys(s))}</td></tr>`;
+    return `<tr><td><b>${esc(F.sysName(s))}</b></td><td class="num">${x.hits} / ${x.n}</td><td class="num">${x.expect.toFixed(1)}</td><td>${esc(verdictOf(x))}</td>
+      <td class="num marks">${results.map(r => (r.sys[s] ? (r.sys[s].hit ? "✓" : "·") : "—")).join("")}</td></tr>`;
+  }).join("");
+  const ranked = F.SYSTEMS.filter(s => inf[s].n).sort((a, b) => (inf[b].hits - inf[b].expect) - (inf[a].hits - inf[a].expect));
+  const best = ranked.filter(s => inf[s].n >= 3 && inf[s].tail < 0.2);
+  const all = inf.all;
+  const concl = n < 3 ? T(`现在只有 ${n} 件事，每种方法命中或没中都可能是巧合。再多写几件（最好 5 件以上、不同类型），结论才有参考价值。`, `With only ${n} event${n > 1 ? "s" : ""}, any hit or miss could be luck. Add more (ideally 5+, of different kinds) for this to mean something.`)
+    : best.length ? T(`按你写的 ${n} 件事，<b>${sysList(best)}</b>对你最准。往后看时间、给建议都会更看重${best.length > 1 ? "它们" : "它"}。`, `Across your ${n} events, <b>${sysList(best)}</b> ${best.length > 1 ? "fit" : "fits"} you best, so the outlook and advice below lean on ${best.length > 1 ? "them" : "it"}.`)
+    : T(`按你写的 ${n} 件事，还没有哪种方法明显比碰运气准（四种方法一共命中 ${all.hits} 次，碰运气平均也会中 ${all.expect.toFixed(1)} 次）。可能出生时间不准，或者事件还不够多。`, `Across your ${n} events, no method beats chance yet (${all.hits} hits in total; luck alone would give about ${all.expect.toFixed(1)}). The birth time may be off, or there aren't enough events yet.`);
+  const wTxt = n >= 3 ? `<p class="hint">${esc(T(`往后的预测按这个结果加权：${F.SYSTEMS.map(s => `${F.sysName(s)} ${W[s].toFixed(2)}`).join("、")}（没有事件时都是 1）。`, `The outlook below is weighted by this: ${F.SYSTEMS.map(s => `${F.sysName(s)} ${W[s].toFixed(2)}`).join(", ")} (all 1 without events).`))}</p>` : "";
+  return `<h3>${T(`合起来（${n} 件事）：哪种方法对你最准`, `Together (${n} event${n > 1 ? "s" : ""}): which method suits you`)}</h3>
+    <div class="tablewrap"><table class="t"><tr><th>${T("方法", "Method")}</th><th>${T("命中", "Hits")}</th><th>${T("碰运气平均也会中", "By luck alone")}</th><th>${T("结论", "Verdict")}</th><th>${T("每件事（按时间）", "Each event (by date)")}</th></tr>${rows}</table></div>
+    <p style="font-size:14px;margin:8px 0 0">${concl}</p>${wTxt}
+    <p class="hint">${T("“碰运气平均也会中”：假设这些事发生在前后几年、几个月里随便哪一天，平均也会有几件算命中。命中数要明显多过它，才说明这种方法对你真的有用。这是在你自己的经历里做“样本推断”：事件越多、类型越不同，越可信。", "'By luck alone': if each event had happened on a random nearby date, this many would still count as hits on average. A method is only useful for you if it clearly beats that. This is inference from your own life as the sample: more events, and more varied ones, make it more reliable.")}</p>`;
+}
+// ---------- 设置和出生时间 ----------
+const APPLY = { qzSid: ["sidereal:1", "sidereal:0"], qzLuo: ["newLuoJi:0", "newLuoJi:1"], wHouse: ["houseSys:placidus", "houseSys:whole"] };
+function varHtml(vs, bt, nEv) {
+  if (!vs.length && !bt) return "";
+  const groups = vs.map(g => {
+    const cur0 = g.rows.find(r => r.cur) || g.rows[0];
+    const best = g.rows.slice().sort((a, b) => b.hits - a.hits || (b.meanFit || 0) - (a.meanFit || 0))[0], bi = g.rows.indexOf(best), diff = best.hits - cur0.hits;
+    const note = best === cur0 || diff <= 0 ? T("差不多，或者现在用的已经是对得最好的。", "About the same, or the current setting already fits best.")
+      : diff === 1 ? T(`“${best.label}”多中 1 件，差别不大。`, `'${best.label}' gets 1 more hit — not much difference.`)
+      : T(`“${best.label}”多中 ${diff} 件。`, `'${best.label}' gets ${diff} more hits.`);
+    const btn = diff >= 2 && APPLY[g.id] ? ` <button type="button" class="btn small" data-apply="${APPLY[g.id][bi]}">${T("改用这个设置", "Use this setting")}</button>` : "";
+    return `<div><div style="font-weight:650;font-size:14px;margin:10px 0 4px">${esc(g.title)}</div>
+      <div class="tablewrap"><table class="t"><tr><th>${T("设置", "Setting")}</th><th>${T("命中", "Hits")}</th><th>${T("平均名次", "Mean percentile")}</th></tr>
+      ${g.rows.map(r => `<tr${r.cur ? ` class="now"` : ""}><td>${esc(r.label)}${r.cur ? T("（现在用的）", " (current)") : ""}</td><td class="num">${r.hits} / ${r.n}</td><td class="num">${r.meanFit != null ? pct(r.meanFit) : "—"}</td></tr>`).join("")}</table></div>
+      <p class="hint" style="margin:4px 0 0">${esc(note)}${btn}</p></div>`;
+  }).join("");
+  let btHtml = "";
+  if (bt && bt.length) {
+    const cur0 = bt.find(r => r.cur), best = bt.slice().sort((a, b) => b.hits - a.hits || (b.meanFit || 0) - (a.meanFit || 0))[0], diff = best.hits - cur0.hits;
+    const hz = b => (b == null ? "—" : T(`${CAL.BRANCHES[b]}时`, `${CAL.BRANCHES_PY[b]} hour`));
+    const note = nEv < 5 ? T("事件少于 5 件时，这张表多半是巧合，先别改出生时间。", "With fewer than 5 events this table is mostly luck — don't change the birth time on it.")
+      : best === cur0 || diff < 2 ? T("你填的出生时间和这些事对得不比前后一两个小时差，不用改。", "Your recorded time fits these events as well as the hours around it — no reason to change it.")
+      : T(`按你写的事，${best.time} 前后（${hz(best.hourBranch)}）的盘多中 ${diff} 次。如果出生时间是估的，可以向家里人或出生证明核对一下；本页不会自动改。`, `By your events, a chart around ${best.time} (${hz(best.hourBranch)}) gets ${diff} more hits. If your birth time was an estimate, check it with family or the birth certificate; this page won't change it for you.`);
+    btHtml = `<div><div style="font-weight:650;font-size:14px;margin:10px 0 4px">${T("出生时间：前后一两个小时，哪个和这些事对得最好（定时辰）", "Birth time: which nearby time fits these events best (rectification)")}</div>
+      <div class="tablewrap"><table class="t"><tr><th>${T("出生时间", "Time")}</th><th>${T("时辰", "Hour")}</th><th>${T("上升", "Rising")}</th><th>${T("紫微命宫", "Zi Wei Ming")}</th><th>${T("命中", "Hits")}</th><th>${T("平均名次", "Mean percentile")}</th></tr>
+      ${bt.map(r => `<tr${r.cur ? ` class="now"` : ""}><td class="num">${esc(r.time)}${r.date !== chart.m.date ? ` <span class="hint">${esc(r.date)}</span>` : ""}${r.cur ? T("（你填的）", " (yours)") : ""}</td><td>${hz(r.hourBranch)}</td>
+        <td>${r.asc != null ? AS.signName(r.asc) : "—"}</td><td>${r.zwMing != null ? T(CAL.BRANCHES[r.zwMing] + "宫", CAL.BRANCHES_PY[r.zwMing]) : "—"}</td><td class="num">${r.hits} / ${r.n}</td><td class="num">${r.meanFit != null ? pct(r.meanFit) : "—"}</td></tr>`).join("")}</table></div>
+      <p class="hint" style="margin:4px 0 0">${esc(note)} ${T("（命中是四种方法 × 每件事一起算的。）", "(Hits count every method × every event.)")}</p></div>`;
+  }
+  return `<h3>${T("设置和出生时间：用你的经历来比", "Settings and birth time, compared on your events")}</h3>
+    <p class="hint">${T("各派做法不同的地方（七政四余的宫制、罗计，西洋的宫位制和搬迁盘，南半球流月对调），还有出生时间差一点会怎样——都拿你写的事来比一比。", "Where schools differ (Seven Governors palaces and nodes, Western house systems and relocation, the southern month flip), and what a slightly different birth time would do — all compared on your events.")}</p>
+    <div class="lists2">${groups}${btHtml}</div>`;
+}
+// ---------- 以后：同类信号强的月份 ----------
+function winTypes(m, asks) {
+  const t = [];
+  for (const e of evsOf(m)) if (!t.includes(e.type) && e.type !== "other") t.push(e.type);
+  for (const a of asks) for (const x of a.types || []) if (!t.includes(x)) t.push(x);
+  if (!t.length) { t.push("job", "gain", "move"); if (partnerIdx() < 0) t.unshift("romance"); }
+  return t.slice(0, 6);
+}
+function winHtml(ctx, types, wins) {
+  const rows = types.map(ty => {
+    const w = wins[ty]; if (!w) return "";
+    const topic = A.TYPE[ty].topic;
+    return `<tr><td><b>${esc(A.typeName(ty))}</b>${NEG_TYPES.has(ty) ? `<div class="hint">${T("不想发生的事：信号强 = 要多留心", "unwanted: strong = take care")}</div>` : ""}</td><td>${w.top.map(x => `<div style="margin:2px 0">${esc(monthText(x.dt))} <span class="hint">${pct(x.fit)}${x.agree.length ? T(`，${sysList(x.agree)}`, `, ${sysList(x.agree)}`) : ""}</span> ${wChip(ctx, x.dt, topic)}</div>`).join("")}</td></tr>`;
+  }).join("");
+  return `<h3>${T("以后：类似的事什么时候信号强（未来 24 个月）", "Ahead: when each kind of event is most triggered (next 24 months)")}</h3>
+    <p class="hint">${T("同样的算法往后看：每个月和它前后几年、几个月比，排得越前信号越强（百分比 = 四种方法按上面的权重平均）。后面的“有利 / 注意”是那个月这个话题的吉凶（第 2 步的打分，加权平均）——信号强又有利，是比较好的时机；信号强但要注意，事情可能会来，但要多留心。", "The same method looking forward: each month is ranked against the years and months around it (percent = the four methods averaged with the weights above). The good / care mark is that month's tone for the topic (step 2's scores, weighted) — strong and good is a better window; strong but 'care' means it may come, handle with care.")}</p>
+    <div class="tablewrap"><table class="t"><tr><th>${T("哪类事", "Kind")}</th><th>${T("信号最强的月份", "Strongest months")}</th></tr>${rows}</table></div>`;
+}
+// ---------- 问题的回答 ----------
+const NEG_TYPES = new Set(["health", "loss", "jobloss", "breakup"]);   // 不想发生的事
+const ymToDate = (s, end) => { const [y, m] = s.split("-").map(Number); return end ? new Date(y, m, 0, 12) : new Date(y, m - 1, 15, 12); };
+function qaHtml(ctx, asks, wins, plan, guide) {
+  if (!asks.length) return "";
+  const items = asks.map(a => {
+    const lines = [];
+    for (const ty of a.types || []) {
+      const topic = A.TYPE[ty] ? A.TYPE[ty].topic : "overall";
+      if (!A.TYPE[ty]) continue;
+      if (a.range) {
+        const from = ymToDate(a.range.from), to = ymToDate(a.range.to, true), w = A.rangeCheck(ctx, ty, from, to), best = w.all.slice().sort((x, y) => y.fit - x.fit)[0];
+        const span = a.range.from === a.range.to ? monthText(from) : a.range.from.slice(0, 4) === a.range.to.slice(0, 4) && a.range.from.endsWith("-01") && a.range.to.endsWith("-12") ? T(`${a.range.from.slice(0, 4)} 年`, a.range.from.slice(0, 4)) : `${monthText(from)} – ${monthText(to)}`;
+        const tv = w.all.map(x => wTopic(ctx, x.dt, topic).v), tAvg = tv.reduce((s, v) => s + v, 0) / Math.max(1, tv.length);
+        const neg = NEG_TYPES.has(ty);
+        if (neg) {   // 生病、破财、失业、分手：信号强 = 要多留心，不是“适合去做”
+          lines.push(T(`「${A.typeName(ty)}」在${span}：${best && best.fit >= A.HIT ? `${monthText(best.dt)} 这类事的信号偏强（${pct(best.fit)}${best.agree.length ? "，" + sysList(best.agree) : ""}），那段时间多留心` : `没有特别容易出这类事的月份${best ? `，相对要留意的是 ${monthText(best.dt)}（${pct(best.fit)}）` : ""}`}；“${F.topicName(topic)}”的吉凶${tAvg >= 0.4 ? "偏有利" : tAvg <= -0.4 ? "偏要注意" : "平"}。` + (to < new Date() ? "" : `建议：${A.ACT[topic].bad[0]}。`),
+            `'${A.typeName(ty)}' in ${span}: ${best && best.fit >= A.HIT ? `signals for this run high in ${monthText(best.dt)} (${pct(best.fit)}${best.agree.length ? ", " + sysList(best.agree) : ""}) — take extra care then` : `no month stands out${best ? `; relatively, watch ${monthText(best.dt)} (${pct(best.fit)})` : ""}`}; the tone for '${F.topicName(topic)}' ${tAvg >= 0.4 ? "leans favourable" : tAvg <= -0.4 ? "leans towards caution" : "is neutral"}.` + (to < new Date() ? "" : ` Advice: ${A.ACT[topic].bad[1]}.`)));
+          continue;
+        }
+        lines.push(T(`「${A.typeName(ty)}」在${span}：${best && best.fit >= A.HIT ? `有信号强的月份，最强是 ${monthText(best.dt)}（${pct(best.fit)}${best.agree.length ? "，" + sysList(best.agree) : ""}）` : `信号不算强${best ? `，相对最强的是 ${monthText(best.dt)}（${pct(best.fit)}）` : ""}`}；这段时间“${F.topicName(topic)}”的吉凶${tAvg >= 0.4 ? "偏有利" : tAvg <= -0.4 ? "偏要注意" : "平"}。`,
+          `'${A.typeName(ty)}' in ${span}: ${best && best.fit >= A.HIT ? `there are strong months — the strongest is ${monthText(best.dt)} (${pct(best.fit)}${best.agree.length ? ", " + sysList(best.agree) : ""})` : `signals are not strong${best ? `; relatively strongest ${monthText(best.dt)} (${pct(best.fit)})` : ""}`}; the tone for '${F.topicName(topic)}' ${tAvg >= 0.4 ? "leans favourable" : tAvg <= -0.4 ? "leans towards caution" : "is neutral"}.`) +
+          (to < new Date() ? "" : " " + (() => {
+            if (tAvg <= -0.4) return T(`建议：${A.ACT[topic].bad[0]}。`, `Advice: ${A.ACT[topic].bad[1]}.`);
+            if ((best && best.fit >= A.HIT) || tAvg >= 0.4) return T(`建议：${A.ACT[topic].good[0]}。`, `Advice: ${A.ACT[topic].good[1]}.`);
+            // 信号弱、吉凶也平：不算特别的时机，告诉他挑哪个月，或者等下一次信号强的时候
+            const nx = (wins[ty] || (wins[ty] = A.windows(ctx, ty))).top.find(x => x.dt > to && wTopic(ctx, x.dt, topic).v > -0.4);
+            return T(`不算特别的时机：要做的话挑 ${best ? monthText(best.dt) : "信号相对强的月份"} 前后；不急的话${nx ? `，下一次信号强是 ${monthText(nx.dt)}` : "可以再等等"}。`,
+                     `Not a standout time: if you go ahead, aim for ${best ? monthText(best.dt) : "the relatively strongest month"}; if it can wait, ${nx ? `the next strong window is ${monthText(nx.dt)}` : "waiting may be better"}.`);
+          })()));
+      } else {
+        const w = wins[ty] || (wins[ty] = A.windows(ctx, ty));
+        if (NEG_TYPES.has(ty)) {
+          lines.push(T(`「${A.typeName(ty)}」：接下来 24 个月这类事信号偏强、要多留心的是 ${w.top.map(x => `${monthText(x.dt)}（${pct(x.fit)}）`).join("、")}。建议：${A.ACT[topic].bad[0]}。`,
+            `'${A.typeName(ty)}': over the next 24 months, take extra care around ${w.top.map(x => `${monthText(x.dt)} (${pct(x.fit)})`).join(", ")}. Advice: ${A.ACT[topic].bad[1]}.`));
+          continue;
+        }
+        const good = w.top.filter(x => wTopic(ctx, x.dt, topic).v > -0.4);
+        lines.push(T(`「${A.typeName(ty)}」：接下来 24 个月信号最强的是 ${w.top.map(x => `${monthText(x.dt)}（${pct(x.fit)}${x.agree.length ? "，" + sysList(x.agree) : ""}）`).join("、")}。${good.length && good.length < w.top.length ? `其中吉凶不差的是 ${good.map(x => monthText(x.dt)).join("、")}，更适合主动去做。` : ""}`,
+          `'${A.typeName(ty)}': over the next 24 months the strongest signals are ${w.top.map(x => `${monthText(x.dt)} (${pct(x.fit)}${x.agree.length ? ", " + sysList(x.agree) : ""})`).join(", ")}.${good.length && good.length < w.top.length ? ` Of these, ${good.map(x => monthText(x.dt)).join(", ")} also have a decent tone — better for acting on purpose.` : ""}`));
+      }
+    }
+    const tp = a.topics || [];
+    if (tp.includes("colors")) lines.push(T(`颜色：多用 ${guide.fav.map(e => A.EL_COLOR[e][0]).join("；")}（你的喜用 ${guide.fav.map(CAL.elName).join("、")}），少用 ${guide.avoid.map(e => A.EL_COLOR[e][0]).join("；")}。每个月怎么调，看下面“每个月怎么应对”。`,
+      `Colours: lean on ${guide.fav.map(e => A.EL_COLOR[e][1]).join("; ")} (your favourable ${guide.fav.map(CAL.elName).join(", ")}); go easy on ${guide.avoid.map(e => A.EL_COLOR[e][1]).join("; ")}. See the month-by-month table below.`));
+    if (tp.includes("work")) lines.push(T(`工作类型：喜用五行对应的行业——${guide.fav.map(e => A.EL_WORK[e][0]).join("；")}。详见下面“应对方法 · 工作”。`, `Work: fields matching your favourable elements — ${guide.fav.map(e => A.EL_WORK[e][1]).join("; ")}. See 'What to do · work' below.`));
+    if (tp.includes("partner")) lines.push(T("找什么样的对象：看下面“应对方法 · 感情”里的生肖、五行、桃花方位和星盘。", "What kind of partner: see 'What to do · love' below for zodiac, elements, Peach Blossom direction and the chart."));
+    if (tp.includes("dirs")) lines.push(T(`方位：喜用的方向是 ${guide.dirs.map(F.dirName).join("、")}；八宅吉方看第 3 步。`, `Directions: your favourable ones are ${guide.dirs.map(F.dirName).join(", ")}; for Ba Zhai see step 3.`));
+    // 某段时间某方面（钱、事业、感情、身体、家宅、整体）怎么样、为什么：按月加权平均，再列出那一年里各方法给的主要原因
+    const areas = [...new Set([...tp.filter(k => F.TOPICS.includes(k)), ...(tp.includes("outlook") && a.range ? ["overall"] : [])])];
+    if (areas.length) {
+      const now = new Date(), f0 = a.range ? ymToDate(a.range.from) : new Date(now.getFullYear(), now.getMonth(), 15, 12), t0 = a.range ? ymToDate(a.range.to, true) : new Date(now.getFullYear(), now.getMonth() + 11, 15, 12);
+      const months = [];
+      for (let d = new Date(f0.getFullYear(), f0.getMonth(), 15, 12); d <= t0 && months.length < 24; d = new Date(d.getFullYear(), d.getMonth() + 1, 15, 12)) months.push(d);
+      const past = t0 < now, span = a.range ? (a.range.from === a.range.to ? monthText(f0) : a.range.from.slice(0, 4) === a.range.to.slice(0, 4) && a.range.from.endsWith("-01") && a.range.to.endsWith("-12") ? T(`${a.range.from.slice(0, 4)} 年`, a.range.from.slice(0, 4)) : `${monthText(f0)} – ${monthText(t0)}`) : T("接下来 12 个月", "the next 12 months");
+      for (const k of areas) {
+        if (!months.length) break;
+        const vs = months.map(d => ({ d, v: wTopic(ctx, d, k).v })), avg = vs.reduce((s, x) => s + x.v, 0) / vs.length;
+        const lo = vs.reduce((m, x) => x.v < m.v ? x : m), hi = vs.reduce((m, x) => x.v > m.v ? x : m);
+        const tone = avg >= 0.4 ? T("偏有利", "leans favourable") : avg <= -0.4 ? T("偏要注意", "leans towards caution") : T("平", "is neutral");
+        const sign = avg <= -0.4 ? -1 : avg >= 0.4 ? 1 : 0, reasons = [];
+        for (const y of [...new Set(months.map(d => d.getFullYear()))].slice(0, 2)) {
+          const p = A.periodOf(ctx, new Date(y, 6, 1, 12), "year");
+          for (const sys of F.SYSTEMS) { const r = p.res[sys]; if (!r) continue; for (const w of r.topics[k].why) if (w.v && (!sign || Math.sign(w.v) === sign)) reasons.push({ sys, v: w.v * ctx.weights[sys], text: w.text }); }
+        }
+        reasons.sort((x, y) => Math.abs(y.v) - Math.abs(x.v));
+        const why = reasons.slice(0, 3).map(r => `${F.sysName(r.sys)}${T("：", ": ")}${r.text}`).join(T("；", "; "));
+        const adv = past ? "" : avg <= -0.4 ? T(`建议：${A.ACT[k].bad[0]}。`, `Advice: ${A.ACT[k].bad[1]}.`) : avg >= 0.4 ? T(`建议：${A.ACT[k].good[0]}。`, `Advice: ${A.ACT[k].good[1]}.`) : "";
+        lines.push(T(`${span}的“${F.topicName(k)}”：四种方法加权平均${tone}（${F.sgn(avg)}）${months.length > 1 ? `，最差是 ${monthText(lo.d)}（${F.sgn(lo.v)}），最好是 ${monthText(hi.d)}（${F.sgn(hi.v)}）` : ""}。${why ? `${past ? "那时" : ""}主要${sign < 0 ? "扣分" : sign > 0 ? "加分" : ""}的原因——${why}。` : ""}${adv}`,
+          `'${F.topicName(k)}' in ${span}: the weighted average ${tone} (${F.sgn(avg)})${months.length > 1 ? `; weakest ${monthText(lo.d)} (${F.sgn(lo.v)}), strongest ${monthText(hi.d)} (${F.sgn(hi.v)})` : ""}.${why ? ` Main reasons — ${why}.` : ""}${adv ? " " + adv : ""}`));
+      }
+    }
+    if (tp.includes("outlook") && !a.range || (!lines.length && !(a.types || []).length)) {
+      const p = A.periodOf(ctx, new Date(), "year"), good = F.TOPICS.filter(k => ["good3", "good2"].includes(p.cross[k].agree)).map(F.topicName), bad = F.TOPICS.filter(k => ["bad3", "bad2"].includes(p.cross[k].agree)).map(F.topicName);
+      lines.push(T(`今年：${good.length ? `有利的是${good.join("、")}` : "没有几种方法一起说好的方面"}；${bad.length ? `要注意${bad.join("、")}` : "没有几种方法一起说要注意的方面"}。每个月的细节看下面的表。`,
+        `This year: ${good.length ? `favourable — ${good.join(", ")}` : "no topic where several methods agree it's good"}; ${bad.length ? `take care — ${bad.join(", ")}` : "no topic where several agree on caution"}. Month by month is below.`));
+    }
+    if (!lines.length) lines.push(T("这个问题我能从这几方面答：什么时候（结婚、搬家、换工作……）、某段时间适不适合、穿什么颜色、什么方位、什么工作、找什么样的对象、今年运势。换个说法试试。", "I can answer: when (marriage, a move, a job change…), whether a period suits something, colours, directions, work, what partner, this year's outlook. Try rephrasing."));
+    return `<div class="ans"><div class="q">${T("问：", "Q: ")}${esc(a.text)}</div><ul>${lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>`;
+  }).join("");
+  return `<h3>${T("你问的问题", "Your questions")}</h3>${items}<p class="hint">${T("回答用的是同一套算法（每种方法按你的经历加权）；只是传统说法的推算，仅供参考。", "Answers use the same method (each system weighted by your events); traditional reckoning, for reference only.")}</p>`;
+}
+// ---------- 每个月怎么应对 ----------
+function planHtml(ctx, plan, guide) {
+  const rows = plan.map(x => {
+    const care = x.care.map(k => `<div><b>${esc(F.topicName(k))}</b>${T("：", ": ")}${esc(T(A.ACT[k].bad[0], A.ACT[k].bad[1]))}</div>`).join("") || `<span class="hint">${T("没有特别要注意的", "nothing in particular")}</span>`;
+    const good = x.good.map(k => `<div><b>${esc(F.topicName(k))}</b>${T("：", ": ")}${esc(T(A.ACT[k].good[0], A.ACT[k].good[1]))}</div>`).join("") || `<span class="hint">—</span>`;
+    const col = T(A.EL_COLOR[x.color][0], A.EL_COLOR[x.color][1]) + (x.badEl.length ? T(`（这个月${x.badEl.map(CAL.elName).join("、")}偏旺，是你的忌神，用${CAL.elName(x.color)}来化）`, ` (this month's ${x.badEl.map(CAL.elName).join(", ")} is unfavourable for you; ${CAL.elName(x.color)} balances it)`) : T(`（${CAL.elName(x.color)}，你的喜用）`, ` (${CAL.elName(x.color)}, favourable)`));
+    const ov = x.wv.overall;
+    return `<tr${x === plan[0] ? ` class="now"` : ""}><td class="num">${esc(monthText(x.dt))}<br><span class="hint">${esc(en ? CAL.gzText(x.P) : x.P.name)}</span></td>
+      <td>${chip(ov.v, null, tipHtml(T(`整体 · ${monthText(x.dt)} · 四种方法加权平均`, `Overall · ${monthText(x.dt)} · weighted average`), ov))}${x.conflict.length ? `<div class="hint">${T("说法不一：", "Mixed: ")}${esc(x.conflict.map(F.topicName).join(SEP))}</div>` : ""}</td>
+      <td>${care}</td><td>${good}</td><td>${esc(col)}</td></tr>`;
+  }).join("");
+  return `<h3>${T("以后：每个月怎么应对（未来 12 个月）", "Ahead: what to do each month (next 12 months)")}</h3>
+    <div class="tablewrap"><table class="t"><tr><th>${T("月份", "Month")}</th><th>${T("整体", "Overall")}</th><th>${T("要注意", "Take care")}</th><th>${T("可以做", "Good for")}</th><th>${T("穿 / 用的颜色", "Colours")}</th></tr>${rows}</table></div>
+    <p class="hint">${T("每个月的话题吉凶是四种方法按你的经历加权平均（只有一种方法说的，分数会被拉平）；颜色按你的喜用神，那个月的五行如果是你的忌神，就用克它或泄它的喜用五行来化。", "Each month's topics are the four methods averaged with your weights (a lone voice gets averaged down); colours follow your favourable elements — when the month's element is unfavourable, use the favourable element that controls or drains it.")}</p>`;
+}
+// ---------- 应对方法：颜色、方位和居住地、工作、感情、身体 ----------
+const BRANCH_DIR8_ASK = [0, 1, 1, 2, 3, 3, 4, 5, 5, 6, 7, 7];   // 地支 → 八方（桃花方位用）
+function fixHtml(ctx, guide, wins) {
+  const ch = ctx.ch, an = ch.an, li = arr => `<ul>${arr.filter(Boolean).map(x => `<li>${x}</li>`).join("")}</ul>`;
+  const cards = [];
+  cards.push(`<div class="sum-card"><div class="h">${T("颜色、布置、数字", "Colours, objects, numbers")}</div>${li([
+    esc(T(`多用：${an.fav.map(e => `${A.EL_COLOR[e][0]}（${CAL.elName(e)}）`).join("；")}`, `Lean on: ${an.fav.map(e => `${A.EL_COLOR[e][1]} (${CAL.elName(e)})`).join("; ")}`)),
+    esc(T(`少用：${an.avoid.map(e => `${A.EL_COLOR[e][0]}（${CAL.elName(e)}）`).join("；")}`, `Go easy on: ${an.avoid.map(e => `${A.EL_COLOR[e][1]} (${CAL.elName(e)})`).join("; ")}`)),
+    esc(T(`家里、办公桌：${an.fav.map(e => A.EL_ITEM[e][0]).join("；")}`, `At home or work: ${an.fav.map(e => A.EL_ITEM[e][1]).join("; ")}`)),
+    esc(T(`数字：${an.fav.map(e => A.EL_NUM[e]).join("、")}；对你比较顺的月份：${an.fav.map(e => A.EL_MONTH[e][0]).join("、")}`, `Numbers: ${an.fav.map(e => A.EL_NUM[e]).join(", ")}; smoother months: ${an.fav.map(e => A.EL_MONTH[e][1]).join(", ")}`))])}</div>`);
+  // 方位和居住地
+  const rp = resolveRes(), dirs = guide.dirs;
+  const resBits = [esc(T(`喜用的方向：${dirs.map(F.dirName).join("、")}（${an.fav.map(CAL.elName).join("、")}）；坐、睡、办公朝这些方向，出门发展也优先这些方向。八宅吉方见第 3 步。`, `Favourable directions: ${dirs.map(F.dirName).join(", ")} (${an.fav.map(CAL.elName).join(", ")}) — sit, sleep, work facing them; also good directions to grow towards. Ba Zhai directions are in step 3.`))];
+  if (rp && !rp.error) {
+    const rel = F.residence(ch, rp), it = k => rel.items.find(x => x.key === k);
+    const d = it("dir"), c = it("climate"), wv = it("west");
+    resBits.push(`<b>${esc(T(`你现在住在${rp.label}`, `You live in ${rp.label}`))}</b>${esc(T("（第 4 步）：", " (step 4): "))}${esc(d ? (d.v > 0 ? T(`在出生地的${F.dirName(rel.dir)}方，是你的喜用方向，传统上有利，可以安心扎根。`, `${F.dirName(rel.dir)} of your birthplace — a favourable direction, traditionally good for putting down roots.`) : d.v < 0 ? T(`在出生地的${F.dirName(rel.dir)}方，属${CAL.elName(rel.dirEl)}，是你的忌神方向：在当地更要用喜用来补——穿喜用色、家里多放喜用的东西、工作选喜用行业。`, `${F.dirName(rel.dir)} of your birthplace (${CAL.elName(rel.dirEl)}), an unfavourable direction: make up for it locally — favourable colours, objects and fields of work.`) : T(`在出生地的${F.dirName(rel.dir)}方，对你的八字是平的。`, `${F.dirName(rel.dir)} of your birthplace, neutral for your chart.`)) : "")}`);
+    if (c && c.v < 0) resBits.push(esc(an.tiaohou === 1 || an.fav.includes(1) ? T("当地气候不太帮你（你的八字喜暖）：多晒太阳、多运动，家里用暖色、暖光。", "The local climate doesn't help (your chart wants warmth): get sun and exercise, use warm colours and light at home.")
+      : T("当地气候不太帮你（你的八字喜润、喜凉）：多补水、少熬夜，家里用蓝黑、白色，放点水景。", "The local climate doesn't help (your chart wants cooling): hydrate, avoid late nights, use blue, black and white at home, maybe a water feature.")));
+    else if (c && c.v > 0) resBits.push(esc(T("当地的冷暖对你的八字是帮忙的。", "The local climate suits your chart.")));
+    if (rp.lat < 0) {
+      const fl = ctx.variants && ctx.variants.find(g => g.id === "bzFlip");
+      const flTxt = fl ? (fl.rows[1].hits > fl.rows[0].hits + 1 ? T("按你写的事，“对调”那一派对你更准，第 4 步的对调一栏值得多看。", "By your events the 'flip' reading fits you better — the flipped column in step 4 is worth a look.") : fl.rows[0].hits > fl.rows[1].hits + 1 ? T("按你写的事，“不对调”对你更准，按第 2 步的主流算法看就好。", "By your events the standard (no flip) reading fits better — stick with step 2.") : T("按你写的事，对调和不对调差不多。", "By your events, flipped and standard months fit about equally.")) : T("在这里写几件住在南半球时发生的事，就能比出对调准不准。", "Add a few events from your time in the south to test the flip.");
+      resBits.push(esc(T(`住在南半球：流月有“对调”一派（第 4 步并排算了）。${flTxt}`, `Living in the south: some flip the month pillar (step 4 shows both). ${flTxt}`)));
+    }
+    if (wv && rel.west) {
+      const a1 = AS.signOf(ch.natal.pts.asc), a2 = AS.signOf(rel.west.rel.pts.asc);
+      if (a1 !== a2) resBits.push(esc(T(`西洋搬迁盘：在这里上升从${AS.signName(a1)}变成${AS.signName(a2)}，给人的印象更“${SIGN_TRAITS[a2][0]}”；想让人看到你本来的一面，多发挥上升${AS.signName(a1)}的特点（${SIGN_TRAITS[a1][0]}）。`,
+        `Relocated chart: rising moves from ${AS.signName(a1)} to ${AS.signName(a2)} here, so you come across as more ${SIGN_TRAITS[a2][1]}; to show your natural side, lean on your ${AS.signName(a1)} rising (${SIGN_TRAITS[a1][1]}).`)));
+    }
+  } else resBits.push(esc(T("在第 4 步选了居住地，这里会按当地给建议（方向、冷暖、南半球、搬迁盘）。", "Choose where you live in step 4 for local advice (direction, climate, southern hemisphere, relocated chart).")));
+  cards.push(`<div class="sum-card"><div class="h">${T("方位和居住地", "Directions and where you live")}</div>${li(resBits)}</div>`);
+  // 工作
+  const wg = A.workGuide(ch, rp && !rp.error && !ch.noTime && ch.natal.pts.asc != null ? AS.natal(ch.natal.ms, rp.lat, rp.lng, st.houseSys) : null);
+  const jw = wins.job || wins.promo;
+  cards.push(`<div class="sum-card"><div class="h">${T("工作类型和时机", "Work and timing")}</div>${li([
+    esc(T(`适合的行业（喜用 ${wg.favEl.map(CAL.elName).join("、")}）：${wg.favEl.map(e => A.EL_WORK[e][0]).join("；")}`, `Fields that suit you (favourable ${wg.favEl.map(CAL.elName).join(", ")}): ${wg.favEl.map(e => A.EL_WORK[e][1]).join("; ")}`)),
+    esc(T(`少碰的（忌 ${wg.avoid.map(CAL.elName).join("、")}）：${wg.avoid.map(e => A.EL_WORK[e][0].split("、").slice(0, 3).join("、")).join("；")}`, `Less suited (unfavourable ${wg.avoid.map(CAL.elName).join(", ")}): ${wg.avoid.map(e => A.EL_WORK[e][1].split(", ").slice(0, 3).join(", ")).join("; ")}`)),
+    wg.zwG ? esc(T(`紫微官禄宫：${wg.zwG.list.map(s => `${s.zh}（${ZW.MAJOR_INFO[s.id][2]}）`).join("、")}${wg.zwG.borrowed ? "（借对宫）" : ""}`, `Zi Wei Career palace: ${wg.zwG.list.map(s => `${s.en.split(" (")[0]} (${ZW.MAJOR_INFO[s.id][3]})`).join(", ")}${wg.zwG.borrowed ? " (borrowed)" : ""}`)) : "",
+    wg.mc != null ? esc(T(`西洋天顶${AS.signName(wg.mc)}：适合“${SIGN_TRAITS[wg.mc][0]}”的角色${wg.mcReloc != null && wg.mcReloc !== wg.mc ? `；在居住地天顶变成${AS.signName(wg.mcReloc)}（${SIGN_TRAITS[wg.mcReloc][0]}）` : ""}`, `Western midheaven ${AS.signName(wg.mc)}: roles that are ${SIGN_TRAITS[wg.mc][1]}${wg.mcReloc != null && wg.mcReloc !== wg.mc ? `; where you live it becomes ${AS.signName(wg.mcReloc)} (${SIGN_TRAITS[wg.mcReloc][1]})` : ""}`)) : "",
+    jw ? esc(T(`换工作、争取机会信号强的月份：${jw.top.map(x => monthText(x.dt)).join("、")}`, `Strongest months for job moves: ${jw.top.map(x => monthText(x.dt)).join(", ")}`)) : ""])}</div>`);
+  // 感情
+  const pg = A.partnerGuide(ch), pi = partnerIdx(), rw = wins.romance || wins.marry;
+  const zod = b => T(`属${CAL.ZODIAC[b]}`, CAL.ZODIAC_EN[b]);
+  const pnm = pi >= 0 && data.members[pi].name && ![defaultName(data.members[pi].role), "伴侣", "Partner"].includes(data.members[pi].name) ? data.members[pi].name : "";
+  const loveBits = pi >= 0 ? [esc(T(`已经有伴侣${pnm ? `（${pnm}）` : ""}：看下面的合盘。`, `You have a partner${pnm ? ` (${pnm})` : ""}: see the compatibility below.`))] : [];
+  loveBits.push(esc(T(`生肖合得来：${pg.zodiacGood.map(zod).join("、")}；相冲、相害：${pg.zodiacBad.map(zod).join("、")}`, `Zodiac matches: ${pg.zodiacGood.map(zod).join(", ")}; clashes: ${pg.zodiacBad.map(zod).join(", ")}`)));
+  loveBits.push(esc(T(`对方日主（日柱天干）属${pg.favEl.map(CAL.elName).join("或")}，最能补你${pg.spouseEl != null ? `；你命里配偶星的五行是${CAL.elName(pg.spouseEl)}` : ""}`, `A partner whose Day Master is ${pg.favEl.map(CAL.elName).join(" or ")} balances you best${pg.spouseEl != null ? `; your spouse star's element is ${CAL.elName(pg.spouseEl)}` : ""}`)));
+  loveBits.push(esc(T(`桃花方位：${pg.taohua.map(b => `${F.dirName(BRANCH_DIR8_ASK[b])}（${CAL.BRANCHES[b]}）`).join("、")}——传统上说在这些方向的场所多社交`, `Peach Blossom direction: ${pg.taohua.map(b => F.dirName(BRANCH_DIR8_ASK[b])).join(", ")} — traditionally, socialise in places that way`)));
+  if (pg.zwSp) loveBits.push(esc(T(`紫微夫妻宫：${pg.zwSp.list.map(s => `${s.zh}（${ZW.MAJOR_INFO[s.id][2]}）`).join("、")}${pg.zwSp.borrowed ? "（借对宫）" : ""}——传统上看配偶的性格`, `Zi Wei Spouse palace: ${pg.zwSp.list.map(s => `${s.en.split(" (")[0]} (${ZW.MAJOR_INFO[s.id][3]})`).join(", ")}${pg.zwSp.borrowed ? " (borrowed)" : ""} — traditionally your partner's character`)));
+  if (pg.dsc != null) loveBits.push(esc(T(`西洋下降星座${AS.signName(pg.dsc)}（容易被“${SIGN_TRAITS[pg.dsc][0]}”的人吸引），金星${AS.signName(pg.venus)}（你表达爱的方式：${SIGN_TRAITS[pg.venus][0]}）`, `Western Descendant ${AS.signName(pg.dsc)} (drawn to people who are ${SIGN_TRAITS[pg.dsc][1]}), Venus in ${AS.signName(pg.venus)} (how you love: ${SIGN_TRAITS[pg.venus][1]})`)));
+  if (rw) loveBits.push(esc(T(`感情信号强的月份：${rw.top.map(x => monthText(x.dt)).join("、")}`, `Strongest months for love: ${rw.top.map(x => monthText(x.dt)).join(", ")}`)));
+  cards.push(`<div class="sum-card"><div class="h">${T("感情、找对象", "Love and finding a partner")}</div>${li(loveBits)}</div>`);
+  // 身体
+  const hw = wins.health;
+  cards.push(`<div class="sum-card"><div class="h">${T("身体和作息（传统五行对应）", "Health and routine (traditional element links)")}</div>${li([
+    esc(T(`你的忌神是${an.avoid.map(CAL.elName).join("、")}：传统上对应${an.avoid.map(e => A.EL_BODY[e][0]).join("；")}，这些方面平时多留意`, `Your unfavourable ${an.avoid.map(CAL.elName).join(", ")} are traditionally linked to ${an.avoid.map(e => A.EL_BODY[e][1]).join("; ")} — keep an eye on these`)),
+    esc(T("忌神旺的月份（看上面每个月的表）少熬夜、少冒险，按时体检", "In months when unfavourable elements are strong (see the table above) avoid late nights and risks, keep up check-ups")),
+    hw ? esc(T(`健康方面信号强的月份：${hw.top.map(x => monthText(x.dt)).join("、")}`, `Months when health is most triggered: ${hw.top.map(x => monthText(x.dt)).join(", ")}`)) : "",
+    esc(T("这只是传统说法，不是医疗意见；身体不舒服请看医生。", "Traditional associations only — not medical advice; see a doctor if unwell."))])}</div>`);
+  return `<h3>${T("应对方法：颜色、方位、工作、感情、身体", "What to do: colours, directions, work, love, health")}</h3><div class="fix-grid">${cards.join("")}</div>`;
+}
+// ---------- 伴侣合盘 ----------
+function pairHtml(ctx, pch, pm) {
+  if (!pch) return "";
+  if (pch.error) return `<h3>${T("伴侣合盘", "Compatibility")}</h3><p class="hint">${esc(T(`${pm.name || defaultName(pm.role)}的出生资料还不全：${pch.error}（到第 1 步点这个人补上）`, `${pm.name || defaultName(pm.role)}'s birth details are incomplete: ${pch.error} (fill them in step 1)`))}</p>`;
+  const syn = A.synastry(ctx.ch, pch), nm = pm.name || defaultName(pm.role);
+  const rows = F.SYSTEMS.map(s => { const x = syn[s]; return `<tr><td><b>${esc(F.sysName(s))}</b></td><td>${x ? chip(x.v, null, tipHtml(T(`${F.sysName(s)} · 和${nm}合盘`, `${F.sysName(s)} · with ${nm}`), x)) : "—"}</td><td>${x ? esc(x.why.slice().sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 3).map(w => w.text).join(T("；", "; "))) : `<span class="hint">${esc(noSys(s))}</span>`}</td></tr>`; }).join("");
+  // 结婚那件事：对方的盘那时也有没有婚动（两个人的盘同时应验，传统上更可信）
+  const mar = ctx.events.filter(e => e.type === "marry");
+  const sync = mar.map(ev => {
+    const mine = F.SYSTEMS.filter(s => { const r = A.fitTest(ctx.ch, s, "marry", ev); return r && r.hit; });
+    const theirs = F.SYSTEMS.filter(s => { const r = A.fitTest(pch, s, "marry", ev); return r && r.hit; });
+    return esc(T(`${evDateText(ev.date)} 结婚：你的盘 ${mine.length ? sysList(mine) : "没有方法"}命中，${nm}的盘 ${theirs.length ? sysList(theirs) : "没有方法"}命中${mine.length && theirs.length ? "——两个人的盘同时有婚动，传统上说这段缘分是“命里带的”" : ""}。`,
+      `Married ${evDateText(ev.date)}: your chart hits on ${mine.length ? sysList(mine) : "no method"}, ${nm}'s on ${theirs.length ? sysList(theirs) : "no method"}${mine.length && theirs.length ? " — both charts show it, which tradition takes as a bond 'written in the stars'" : ""}.`));
+  });
+  const vals = F.SYSTEMS.map(s => syn[s] && syn[s].v).filter(v => v != null), pos = vals.filter(v => v >= 0.5).length, neg = vals.filter(v => v <= -0.5).length;
+  const verdict = pos && neg ? T("说法不一：有的方法说很合，有的说要磨合——两边都看看。", "Mixed: some methods say a great match, others say you'll need to work at it.")
+    : pos >= 2 ? T("几种方法都说你们合得来。", "Several methods say you're well matched.") : neg >= 2 ? T("几种方法都说需要多磨合：多体谅彼此的节奏。", "Several methods say it takes work — make room for each other's rhythm.")
+    : T("大体平稳，没有特别合或特别冲的地方。", "Broadly steady — nothing strongly for or against.");
+  return `<h3>${T(`伴侣合盘：你和${esc(nm)}`, `Compatibility: you and ${esc(nm)}`)}</h3>
+    <div class="tablewrap"><table class="t"><tr><th>${T("方法", "Method")}</th><th>${T("合不合", "Match")}</th><th>${T("主要的几条", "Main points")}</th></tr>${rows}</table></div>
+    <p class="agree ${pos && neg ? "conflict" : ""}" style="margin:8px 0 0;font-size:14px"><b>${T("合起来：", "Together: ")}</b>${esc(verdict)}</p>
+    ${sync.length ? `<p style="font-size:14px;margin:6px 0 0">${sync.join("<br>")}</p>` : `<p class="hint">${T("写上结婚的日子，还能看两个人的盘那时是不是同时有婚动。", "Add your wedding date to see whether both charts showed it at the time.")}</p>`}
+    <p class="hint">${T("八字看日柱天合地合、生肖、五行互补；紫微看你的夫妻宫和对方命宫的主星；七政看对方命宫是否落在你的夫妻宫；西洋看两人太阳月亮、金星火星等的相位。", "BaZi: day pillars, zodiac, elements; Zi Wei: your Spouse palace vs their Ming palace; Seven Governors: whether their Life palace falls in your Marriage house; Western: Sun–Moon, Venus–Mars and other cross-aspects.")}</p>`;
+}
+
+// ---------- 分几步算（每步之后先画出来，页面不会卡住）----------
+function renderAsk() {
+  if (!chart) {
+    ++askToken;
+    $("askBody").innerHTML = evsOf(cur()).length || asksOf(cur()).length ? `<p class="hint">${T("先在第 1 步填好这个人的出生日期、时间和地点，上面写的经历和问题才能拿去对照。", "Fill in this person's birth date, time and place in step 1 first; then the events and questions above can be checked.")}</p>` : "";
+    return;
+  }
+  const tok = ++askToken, ch = chart, m = cur(), asks = asksOf(m), out = $("askBody");
+  const ctx = A.makeCtx(ch, evsOf(m));
+  const an = ch.an, guide = { fav: an.fav, avoid: an.avoid, dirs: [0, 1, 2, 3, 4, 5, 6, 7].filter(d => an.fav.includes(F.DIR_EL[d])) };
+  const H = { qa: "", ev: "", inf: "", vr: "", win: "", plan: "", fix: "", pair: "" };
+  let busy = true, results = [], wins = {};
+  const paint = () => {
+    if (tok !== askToken) return;
+    out.innerHTML = [H.qa, H.ev, H.inf, H.vr, H.win, H.plan, H.fix, H.pair].join("") + (busy ? `<p class="hint">${T("还在算……", "Still working…")}</p>` : "");
+  };
+  const steps = [
+    () => {
+      results = ctx.events.map(ev => A.analyzeEvent(ctx, ev));
+      const inf = A.infer(results);
+      ctx.weights = A.weightsFrom(inf);
+      H.ev = evsHtml(ctx, results, wins); H.inf = infHtml(inf, results, ctx.weights);
+    },
+    () => { ctx.variants = A.variants(ctx); H.vr = varHtml(ctx.variants, A.birthTimeRows(ctx), ctx.events.length); },
+    () => {
+      const types = winTypes(m, asks);
+      for (const ty of new Set([...types, "job", "romance", "health"])) wins[ty] = A.windows(ctx, ty);
+      H.win = winHtml(ctx, types, wins); H.ev = evsHtml(ctx, results, wins);
+    },
+    () => { H.qa = qaHtml(ctx, asks, wins, null, guide); },
+    () => { H.plan = planHtml(ctx, A.monthlyPlan(ctx), guide); },
+    () => { H.fix = fixHtml(ctx, guide, wins); },
+    () => { const pi = partnerIdx(); if (pi >= 0) { const pm = data.members[pi]; H.pair = pairHtml(ctx, chartOf(pm), pm); } }
+  ];
+  const step = i => {
+    if (tok !== askToken) return;
+    if (i >= steps.length) { busy = false; paint(); return; }
+    try { steps[i](); } catch (err) { console.error(err); H.pair += `<p class="error">${esc(T("这一部分算错了：", "This part failed: ") + err.message)}</p>`; }
+    paint(); setTimeout(() => step(i + 1), 0);
+  };
+  paint(); setTimeout(() => step(0), 0);
+}
+
 // ---------- 八字 ----------
 function renderBazi() {
   const ch = chart, P = ch.b.pillars, dm = P.day.stem, a = ch.an;
@@ -1223,6 +1793,7 @@ function renderWest() {
 // ============================================================
 setupForm();
 setupRes();
+setupAsk();
 onSeg($("perSeg"), v => { st.per = v; saveSt(); if (chart) renderFortune({ year: F.period(chart, noonToday(), "year"), month: F.period(chart, noonToday(), "month"), day: F.period(chart, noonToday(), "day") }); });
 $("perDate").addEventListener("change", () => { st.pick = $("perDate").value; saveSt(); if (chart) renderFortune({}); });
 function noonToday() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate(), 12); }

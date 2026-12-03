@@ -9,6 +9,7 @@
 //   place（城市表里的 "组:序号"，或 "custom"）, dist（中国城市的区县序号）,
 //   plng / plat / plabel（按地名查到的精确经纬度和地名）,
 //   off / lng / clat / south（"custom" 时自己填的 UTC 时差、经度、纬度、是否南半球）
+//   events（命理页第 5 步写下的经历：[{ id, type, date "YYYY[-MM[-DD]]", place, note }]）、asks（问过的问题），2026-12-03 起
 (function () {
   "use strict";
   const T = (zh, en) => (window.T ? window.T(zh, en) : zh);
@@ -43,8 +44,14 @@
 
   function emptyMember(role = "self", name = "") {
     return { name, role, gender: "", date: "", time: "", noTime: false, place: "", off: "", lng: "", clat: "", south: false,
-             dist: "", plng: "", plat: "", plabel: "" };
+             dist: "", plng: "", plat: "", plabel: "", events: [], asks: [] };
   }
+  // 命理页第 5 步的经历和问题：只留认得的字段，最多 60 件 / 20 个
+  const cleanEvents = list => (Array.isArray(list) ? list : []).filter(e => e && typeof e.type === "string" && /^\d{4}(-\d{2}(-\d{2})?)?$/.test(e.date || ""))
+    .slice(0, 60).map(e => ({ id: String(e.id || Math.random().toString(36).slice(2, 9)), type: e.type, date: e.date, place: String(e.place || ""), note: String(e.note || "").slice(0, 200) }));
+  const cleanAsks = list => (Array.isArray(list) ? list : []).filter(a => a && typeof a.text === "string").slice(0, 20)
+    .map(a => ({ id: String(a.id || Math.random().toString(36).slice(2, 9)), text: a.text.slice(0, 200), types: Array.isArray(a.types) ? a.types.slice(0, 3).map(String) : [],
+                 topics: Array.isArray(a.topics) ? a.topics.slice(0, 5).map(String) : [], q: String(a.q || "how"), range: a.range && a.range.from ? { from: String(a.range.from), to: String(a.range.to || a.range.from) } : null }));
   // 存的资料可能是旧格式（只有一个人），或缺字段：补齐
   function normalizeMember(m) {
     const e = emptyMember(m && m.role || "self");
@@ -53,7 +60,8 @@
       ...e, name: m.name || "", role: ["self", "spouse", "child", "other"].includes(m.role) ? m.role : "other",
       gender: m.gender === "M" || m.gender === "F" ? m.gender : "", date: m.date || "", time: m.time || "", noTime: !!m.noTime,
       place: m.place || "", off: m.off ?? "", lng: m.lng ?? "", clat: m.clat ?? "", south: !!m.south,
-      dist: m.dist ?? "", plng: m.plng ?? "", plat: m.plat ?? "", plabel: m.plabel || ""
+      dist: m.dist ?? "", plng: m.plng ?? "", plat: m.plat ?? "", plabel: m.plabel || "",
+      events: cleanEvents(m.events), asks: cleanAsks(m.asks)
     };
   }
   function load() {
