@@ -792,15 +792,17 @@
     const out = [];
     for (const piece of text.replace(/([\n。；;！!？?])/g, "$1\u0000").replace(/\.(\s+|$)/g, ".\u0000").split("\u0000")) {
       const p = piece.trim(); if (!p) continue;
-      const clauses = p.split(/[，,]/).map(x => x.trim()).filter(Boolean);
+      // 按逗号拆；拼回去时用原来的逗号（英文句子里不会变成中文逗号）
+      const bits = p.split(/([，,])/), clauses = [];
+      for (let i = 0; i < bits.length; i += 2) { const c = bits[i].trim(); if (c) clauses.push({ c, join: (bits[i - 1] || "，") + bits[i].trimEnd() }); }
       let cur = null;
       // 一句里几件事：带日期的分句各算一件；“签合同”跟着前面那件事；打算 / 在等的话（问题）和已经发生的事分开
-      for (const c of clauses) {
+      for (const { c, join } of clauses) {
         const n = normText(c), hasDate = findDates(n).length > 0, hasKw = KW.some(([, re]) => re.test(n)), q = Q_MARK.test(n) || INTENT.test(n);
         const split = cur && !(CONTRACT.test(n) && !hasKw) && ((hasDate && (cur.hasDate || hasKw)) || q !== cur.q);
         if (split) { out.push(cur.text); cur = null; }
         if (!cur) cur = { text: c, hasDate, hasKw, q };
-        else { cur.text += "，" + c; cur.hasDate = cur.hasDate || hasDate; cur.hasKw = cur.hasKw || hasKw; }
+        else { cur.text += join; cur.hasDate = cur.hasDate || hasDate; cur.hasKw = cur.hasKw || hasKw; }
       }
       if (cur) out.push(cur.text);
     }
