@@ -14,6 +14,7 @@ window.GEP_PAGES = [
   { id: "home",        label: "首页",     label_en: "Home",         href: "index.html" },
   { id: "houseprices", label: "房价",     label_en: "House prices", href: "houseprices.html" },
   { id: "commodities", label: "黄金石油", label_en: "Gold & oil",   href: "commodities.html" },
+  { id: "fx",          label: "汇率",     label_en: "Currencies",   href: "fx.html" },
   { id: "househunt",   label: "找房",     label_en: "Home finder",  href: "househunt.html" },
   { id: "fengshui",    label: "风水",     label_en: "Feng shui",    href: "fengshui.html" },
   { id: "mingli",      label: "命理",     label_en: "Birth chart",  href: "mingli.html" }
@@ -58,8 +59,9 @@ window.GEP_TOOLS = [
     name: "股票", name_en: "Shares",
     desc: "澳股、美股、A 股的主要指数和走势。",
     desc_en: "Main indices and trends for Australian, US and Chinese shares." },
-  { id: "fx", group: "market", status: "plan", icon: "swap", color: "teal",
-    name: "汇率", name_en: "Exchange rates",
-    desc: "澳元、人民币、美元、欧元之间的汇率走势。",
-    desc_en: "Exchange rate trends between the Australian dollar, Chinese yuan, US dollar and euro." }
+  { id: "fx", group: "market", status: "live", icon: "swap", color: "teal", href: "fx.html",
+    name: "汇率助手", name_en: "Exchange rates",
+    desc: "澳元、人民币、美元、欧元之间的汇率：短期、中期、长期趋势，支撑和阻力价位，利差和央行议息，大事件前后怎么走，还有这些判断过去准不准。",
+    desc_en: "The Australian dollar, Chinese yuan, US dollar and euro: short, medium and long-term trends, support and resistance levels, interest rate gaps and central bank meetings, how rates moved around big events — and how reliable each reading has been.",
+    sources: ["commodities", "fx"] }
 ];

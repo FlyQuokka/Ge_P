@@ -153,14 +153,14 @@
 </head>
 <body class="home">
 <header class="site-header" id="siteHeader" data-page="home"></header>
-<script src="assets/tools.js?v=8"></script>
+<script src="assets/tools.js?v=9"></script>
 <script src="assets/site.js?v=4"></script>
 
 <section class="hero">
   <div class="hero-in">
     <span class="eyebrow"><span class="pulse" id="heroPulse"></span><span id="heroStatus" data-en="Data updates automatically every morning">数据每天早上自动更新</span></span>
     <h1><span data-l="zh">常用数据，<span class="grad">一站查询</span></span><span data-l="en">Everyday numbers, <span class="grad">all in one place</span></span></h1>
-    <p class="lead" data-en="Australian house prices, gold, oil, finding a home, feng shui… the numbers and tools you use often are all here, and always up to date. Shares and exchange-rate tools are on the way.">澳洲房价、黄金、石油、找房、风水……平时常用的查询都放在这里，打开就是最新的。以后还会加入股票、汇率等工具。</p>
+    <p class="lead" data-en="Australian house prices, gold, oil, finding a home, feng shui… the numbers and tools you use often are all here, and always up to date. A shares tool is on the way.">澳洲房价、黄金、石油、汇率、找房、风水……平时常用的查询都放在这里，打开就是最新的。以后还会加入股票等工具。</p>
     <div class="facts" id="facts"></div>
     <p class="facts-note" id="factsNote"></p>
   </div>
@@ -192,6 +192,7 @@
 <script src="assets/calendar.js?v=1"></script>
 <script src="assets/fengshui.js?v=11"></script>
 <script src="assets/astro.js?v=1"></script>
+<script src="assets/fx.js?v=1"></script>
 <script>
 // ============================================================
 //  小工具
@@ -371,6 +372,31 @@ const METRICS = {
   async oil() {
     const c = await loadCommodities(), w = c.latestInfo("wti").now, cur = savedCurrency(), r = c.fxRate(cur, w.p);
     return commodityMetric(c, "brent", T("布伦特原油 · 国际基准", "Brent crude · global benchmark"), T("每桶", "barrel"), r == null ? null : "WTI " + fmtMoney(w.v * r, cur));
+  },
+  // 汇率：和汇率页一样的货币对（记在 ge_p_fx，默认澳元兑人民币）、最近一年的走势和三个周期的趋势
+  async fx() {
+    const c = await loadCommodities(), F = window.GEPFx, fx = c.fxDaily;
+    let a = "AUD", b = "CNY";
+    try { const s = JSON.parse(localStorage.getItem("ge_p_fx") || "null"); if (s && F.CURS.includes(s.from) && F.CURS.includes(s.to) && s.from !== s.to) { a = s.from; b = s.to; } } catch (e) {}
+    const rows = fx.dates.map((d, k) => ({ d, AUD: fx.AUD[k], CNY: fx.CNY[k], EUR: fx.EUR[k] }));
+    const s = F.dailySeries(rows, a, b), ctx = F.makeCtx(s), i = ctx.n - 1, v = s.v[i];
+    const nm = { AUD: T("澳元", "AUD"), CNY: T("人民币", "CNY"), USD: T("美元", "USD"), EUR: T("欧元", "EUR") };
+    const sym = { AUD: "A$", CNY: "¥", USD: "US$", EUR: "€" };
+    const f = x => x.toFixed(x >= 100 ? 2 : x >= 10 ? 3 : 4);
+    const ch = n => i - n >= 0 ? (v / s.v[i - n] - 1) * 100 : null;
+    const pts = []; for (let k = Math.max(0, i - 252); k <= i; k += 3) pts.push(k);
+    if (last(pts) !== i) pts.push(i);
+    const dirTxt = d => d > 0 ? T("▲ 上涨", "▲ up") : d < 0 ? T("▼ 下跌", "▼ down") : T("▶ 横盘", "▶ flat");
+    const hz = [["short", T("短期", "Short")], ["mid", T("中期", "Medium")], ["long", T("长期", "Long")]];
+    const others = F.CURS.filter(k => k !== a && k !== b).map(k => sym[k] + f(F.dailySeries(rows.slice(-10), a, k).v.slice(-1)[0]));
+    return {
+      label: T(`${nm[a]}兑${nm[b]} · 1 ${nm[a]}换多少${nm[b]}`, `${a}/${b} · ${b} per ${a}`), value: sym[b] + f(v), unit: nm[a],
+      deltas: [[T("1 个月", "1 month"), ch(21)], [T("1 年", "1 year"), ch(252)]],
+      sub: T(`1 ${nm[a]} ≈ `, `1 ${a} ≈ `) + others.join(" · "),
+      chips: hz.map(([h, label]) => { const t = F.trendAt(ctx, i, h); return label + " " + (t ? dirTxt(t.dir) : "—"); }),
+      spark: pts.map(k => ({ v: s.v[k], t: periodLabel(s.d[k]) + " " + f(s.v[k]) })),
+      from: periodLabel(s.d[pts[0]]), to: periodLabel(s.d[i]), asOf: periodLabel(s.d[i])
+    };
   }
 };
 
