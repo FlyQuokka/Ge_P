@@ -1109,7 +1109,8 @@ function askSubmit() {
   const m = cur(), msg = [], left = [];
   const moves = evsOf(m).filter(e => A.MOVES.has(e.type) && e.place).sort((a, b) => (a.date < b.date ? -1 : 1));
   const lastP = moves.length ? A.placeObj(moves[moves.length - 1].place) : null;
-  const prev = lastP ? { lat: lastP.lat, lng: lastP.lng } : chart && chart.place.lat != null ? { lat: chart.place.lat, lng: chart.place.lng } : null;
+  const bp = B.resolve(m);   // 出生地（不等排盘算完也能用）
+  const prev = lastP ? { lat: lastP.lat, lng: lastP.lng } : !bp.error && bp.lat != null ? { lat: bp.lat, lng: bp.lng } : chart && chart.place.lat != null ? { lat: chart.place.lat, lng: chart.place.lng } : null;
   for (const it of A.parse(text, { prev })) {
     if (it.kind === "event") {
       const dup = evsOf(m).some(e => e.type === it.type && e.date === it.date);
