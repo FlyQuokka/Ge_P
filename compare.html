@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- 走势对比：选一段走势，在历史里找最像的时期，看那些时期之后怎么走。放置位置：仓库根目录 compare.html
      计算在 assets/analog.js（window.GEPAnalog）。
-     数据：data/stocks/weekly.json（股票页那些指数和股票的周收盘价，雅虎财经）、weekly.json 里的 shiller（标普 500 1871 年起的月度数据，开放数据）。
+     数据：data/stocks/weekly.json（股票页那些指数和股票的周收盘价，东方财富）、weekly.json 里的 shiller（标普 500 1871 年起的月度数据，开放数据）。
      设置只存在这个浏览器里（ge_p_compare），不会上传。 -->
 <html lang="zh-CN">
 <head>
@@ -229,7 +229,7 @@
     <details>
       <summary><b data-en="How the comparison works">怎么算的</b></summary>
       <ol data-l="zh">
-        <li>每只指数和股票用每周的收盘价；标普 500 在 1928 年以前接上 Shiller 整理的月度数据，所以能比到 1871 年。</li>
+        <li>每只指数和股票用每周的收盘价；标普 500 在 1986 年以前接上 Shiller 整理的月度数据，所以能比到 1871 年。</li>
         <li>把你选的这一段和历史上同样长的每一段都取 61 个等距的点，比两样：<b>形状</b>（对数价格的相关系数，看整体怎么涨怎么跌）和<b>节奏</b>（分成 10 小段，每小段涨跌的相关系数，看起伏是不是同步）。相似度 = 0.7 × 形状 + 0.3 × 节奏。</li>
         <li><b>快一些或慢一些</b>：也比 0.67、0.8、1.25、1.5 倍长的历史时期（缩放成同样 61 个点）。表里的“快慢”就是那段历史比你选的这段长多少或短多少。</li>
         <li><b>大中小周期</b>：除了这一段本身（小），也比往前 2 倍（中）和 4 倍（大）长的走势，三个按 0.5、0.3、0.2 加权。这样找到的历史时期，不光这一段像，所处的大趋势也像。</li>
@@ -239,7 +239,7 @@
         <li><b>随机对照</b>：把历史换成同样长度、同样平均涨跌和波动的随机走势，再找一遍。几千段里挑最像的，随机走势也常常能有 80%–90% 的相似度，所以“很像”本身并不说明什么。</li>
       </ol>
       <ol data-l="en">
-        <li>Each index and stock uses weekly closing prices; before 1928 the S&amp;P 500 is extended with Robert Shiller's monthly data, so comparisons go back to 1871.</li>
+        <li>Each index and stock uses weekly closing prices; before 1986 the S&amp;P 500 is extended with Robert Shiller's monthly data, so comparisons go back to 1871.</li>
         <li>Your period and every period of the same length in history are sampled at 61 evenly spaced points and compared two ways: <b>shape</b> (correlation of log prices: the overall path) and <b>rhythm</b> (split into 10 parts, the correlation of each part's rise or fall: whether the swings line up). Similarity = 0.7 × shape + 0.3 × rhythm.</li>
         <li><b>Faster or slower versions</b>: periods 0.67, 0.8, 1.25 and 1.5 times as long are compared too (squeezed to the same 61 points). “Speed” in the table shows how much longer or shorter that period was.</li>
         <li><b>Longer cycles</b>: besides the period itself (small), the run-up 2× (medium) and 4× (big) as long is compared too, weighted 0.5, 0.3 and 0.2, so the matches also sit in a similar bigger trend.</li>
@@ -254,11 +254,11 @@
   <footer>
     <p class="disclaim" data-l="zh"><b>不是投资建议。</b>这一页只比较历史价格的形状，不考虑公司业绩、估值、利率、政策和新闻。相似的走势之后怎么走，只是历史上发生过的情况，不代表以后一定这样；上面的“随机对照”和“准不准”也说明了这一点。买卖前请自己研究，或者咨询持牌的理财顾问；只用亏得起的钱。</p>
     <p class="disclaim" data-l="en"><b>Not financial advice.</b> This page only compares the shapes of past prices; it ignores earnings, valuation, interest rates, policy and news. What followed similar patterns is only what happened in the past, not what will happen next, as the random check and the track record above show. Do your own research or talk to a licensed adviser before buying or selling, and only invest money you can afford to lose.</p>
-    <p data-l="zh"><b>数据</b>：指数和个股是 <a href="https://finance.yahoo.com/" target="_blank" rel="noopener">雅虎财经 (Yahoo Finance)</a> 的日 K 线取每周最后一个收盘价（和<a href="stocks.html">股票页</a>是同一份数据，按拆股调整、不按分红调整）。
-    标普 500 在 1928 年以前、以及“扣除通胀”的那条，用的是 <a href="https://shillerdata.com/" target="_blank" rel="noopener">Robert Shiller</a> 整理的月度数据（月平均价，经 <a href="https://github.com/datasets/s-and-p-500" target="_blank" rel="noopener">datasets/s-and-p-500</a> 以公共领域许可发布）；1957 年以前是标普 500 的前身指数。
+    <p data-l="zh"><b>数据</b>：指数和个股是 <a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">东方财富</a> 的日 K 线取每周最后一个收盘价（和<a href="stocks.html">股票页</a>是同一份数据，按拆股、送转调整，不按分红调整；日、韩、欧的个股是美国上市的 ADR，美元价）。
+    标普 500 在 1986 年以前、以及“扣除通胀”的那条，用的是 <a href="https://shillerdata.com/" target="_blank" rel="noopener">Robert Shiller</a> 整理的月度数据（月平均价，经 <a href="https://github.com/datasets/s-and-p-500" target="_blank" rel="noopener">datasets/s-and-p-500</a> 以公共领域许可发布）；1957 年以前是标普 500 的前身指数。
     每天由 GitHub Actions 自动更新。所有计算都在你的浏览器里完成，不会把你的选择发到任何地方。</p>
-    <p data-l="en"><b>Data</b>: indices and stocks use the last daily close of each week from <a href="https://finance.yahoo.com/" target="_blank" rel="noopener">Yahoo Finance</a> (the same data as the <a href="stocks.html">Stocks page</a>, adjusted for splits but not dividends).
-    The S&amp;P 500 before 1928, and the inflation-adjusted series, use <a href="https://shillerdata.com/" target="_blank" rel="noopener">Robert Shiller</a>'s monthly data (monthly average prices, published in the public domain by <a href="https://github.com/datasets/s-and-p-500" target="_blank" rel="noopener">datasets/s-and-p-500</a>); before 1957 it is the S&amp;P 500's predecessor index.
+    <p data-l="en"><b>Data</b>: indices and stocks use the last daily close of each week from <a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">East Money</a> (the same data as the <a href="stocks.html">Stocks page</a>, adjusted for splits and bonus shares but not dividends; Japanese, Korean and European stocks are US-listed ADRs priced in US dollars).
+    The S&amp;P 500 before 1986, and the inflation-adjusted series, use <a href="https://shillerdata.com/" target="_blank" rel="noopener">Robert Shiller</a>'s monthly data (monthly average prices, published in the public domain by <a href="https://github.com/datasets/s-and-p-500" target="_blank" rel="noopener">datasets/s-and-p-500</a>); before 1957 it is the S&amp;P 500's predecessor index.
     Updated daily by GitHub Actions. Everything is worked out in your browser; your choices are not sent anywhere.</p>
     <p><span data-en="Data is checked and updated daily by GitHub Actions · last checked: ">数据由 GitHub Actions 每天自动检查更新 · 上次检查：</span><span id="lastChecked">—</span></p>
   </footer>
@@ -325,7 +325,7 @@ function series(y) {
     const pts = w.w.map((v, k) => [Math.min(d0 + 7 * k, last), v]);
     if (pts.length > 1 && pts[pts.length - 1][0] <= pts[pts.length - 2][0]) pts.splice(pts.length - 2, 1);
     let dense = d0;
-    // 标普 500：1928 年以前接上 Shiller 的月度数据（按接头那个月的比例换算）
+    // 标普 500：日数据开始以前（1986 年）接上 Shiller 的月度数据（按接头那个月的比例换算）
     if (y === "^GSPC" && sh && sh.p.length) {
       const k0 = monthDiff(sh.m0, w.d0.slice(0, 7));
       if (k0 > 0 && k0 < sh.p.length) {
@@ -362,7 +362,7 @@ function renderControls() {
   for (const [m, mk] of Object.entries(D.markets)) {
     const idx = D.list.filter(s => s.m === m && isIdx(s)), stk = D.list.filter(s => s.m === m && !isIdx(s));
     if (idx.length) groups.push([T(mk.zh + " · 指数", mk.en + " · indices"), idx]);
-    if (stk.length) groups.push([T(mk.zh + " · 个股", mk.en + " · stocks"), stk]);
+    if (stk.length) groups.push([stk.every(s => s.adr) ? T(mk.zh + " · 个股（美国上市 ADR，美元）", mk.en + " · stocks (US-listed ADRs, USD)") : T(mk.zh + " · 个股", mk.en + " · stocks"), stk]);
   }
   $("symSel").innerHTML = groups.map(([g, xs]) => `<optgroup label="${esc(g)}">${xs.map(s => `<option value="${esc(s.y)}">${esc(nameOf(s))}${s.y === REAL ? "" : " · " + esc(s.y)}</option>`).join("")}</optgroup>`).join("");
   $("symSel").value = st.sym;

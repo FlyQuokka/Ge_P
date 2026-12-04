@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- 股票：美股、A 股、港股、日股、韩股、欧元区的主要指数和大公司。放置位置：仓库根目录 stocks.html
      计算在 assets/stocks.js（window.GEPStocks）；K 线图用 TradingView 开源的 Lightweight Charts（Apache-2.0）。
-     数据：data/stocks/（雅虎财经的日 K，GitHub Actions 每天用 scripts/update_stocks.rb 更新）。
+     数据：data/stocks/（东方财富的日 K，GitHub Actions 每天用 scripts/update_stocks.rb 更新；日、韩、欧的个股是美国上市的 ADR）。
      自选股、指标开关等设置只存在这个浏览器里（ge_p_stocks），不会上传。 -->
 <html lang="zh-CN">
 <head>
@@ -474,14 +474,16 @@
     买卖股票前请自己研究，或者咨询持牌的理财顾问；只用亏得起的钱。</p>
     <p class="disclaim" data-l="en"><b>Not financial advice.</b> This page shows technical indicators and statistics worked out from past prices only; it ignores earnings, valuation and news. Most of the time technical signals do little better than buying on a random day, as the track records above show, and past patterns may not hold in future.
     Do your own research or talk to a licensed adviser before buying or selling, and only invest money you can afford to lose.</p>
-    <p data-l="zh"><b>价格</b>：<a href="https://finance.yahoo.com/" target="_blank" rel="noopener">雅虎财经 (Yahoo Finance)</a> 的日 K 线（开、高、低、收、成交量），按拆股调整、不按分红调整；指数从雅虎有数据开始，个股从 2010 年开始。
-    每天收盘后由 GitHub Actions 自动下载；各市场收盘时间不同，所以最新日期可能不一样。雅虎偶尔限流时，那几只先保留前一天的数据。
+    <p data-l="zh"><b>价格</b>：<a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">东方财富</a> 的日 K 线（开、高、低、收、成交量）。本站按拆股、送转调整（用东方财富的“不复权”和“后复权”两份价格算出每次拆股的日子和比例），不按分红调整；指数从东方财富有数据开始，个股从 2010 年开始。
+    东方财富没有日本、韩国、欧洲本地上市的个股，这几个市场的个股用的是这些公司<b>在美国上市的存托凭证（ADR）</b>，价格是美元：走势和本地股票大体一样，但会受汇率影响。
+    每天收盘后由 GitHub Actions 自动下载；各市场收盘时间不同，所以最新日期可能不一样。东方财富读不到时，那几只先保留前一天的数据。
     K 线图用 <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>（开源）；指标、信号和评分是本站按常用公式自己算的，和别的软件可能有小差别（比如复权方式不同）。
-    “TradingView 官方图”是 <a href="https://www.tradingview.com/widget-docs/" target="_blank" rel="noopener">TradingView 的免费嵌入图</a>，数据由 TradingView 提供；日本、韩国、香港的个股交易所不允许嵌入，只能在 TradingView 网站上看。</p>
-    <p data-l="en"><b>Prices</b>: daily bars (open, high, low, close, volume) from <a href="https://finance.yahoo.com/" target="_blank" rel="noopener">Yahoo Finance</a>, adjusted for splits but not dividends; indices go back as far as Yahoo has them, stocks to 2010.
-    They are downloaded by GitHub Actions after each day's close; markets close at different times, so the latest date can differ between them. If Yahoo limits requests on a day, the affected symbols keep the previous day's data.
+    “TradingView 官方图”是 <a href="https://www.tradingview.com/widget-docs/" target="_blank" rel="noopener">TradingView 的免费嵌入图</a>，数据由 TradingView 提供；香港的个股交易所不允许嵌入，只能在 TradingView 网站上看。</p>
+    <p data-l="en"><b>Prices</b>: daily bars (open, high, low, close, volume) from <a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">East Money</a>. This site adjusts them for splits and bonus shares (working out the date and ratio of each split from East Money's unadjusted and back-adjusted prices) but not for dividends; indices go back as far as East Money has them, stocks to 2010.
+    East Money has no local listings for Japanese, Korean or European single stocks, so for those markets the stocks are the companies' <b>US-listed depositary receipts (ADRs)</b>, priced in US dollars: they move much like the local shares but are also affected by exchange rates.
+    They are downloaded by GitHub Actions after each day's close; markets close at different times, so the latest date can differ between them. If East Money can't be reached on a day, the affected symbols keep the previous day's data.
     Charts use <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts</a> (open source); indicators, signals and ratings are worked out on this site with the usual formulas and may differ slightly from other software (for example in how prices are adjusted).
-    The “TradingView chart” is <a href="https://www.tradingview.com/widget-docs/" target="_blank" rel="noopener">TradingView's free embedded chart</a> with TradingView's own data; exchanges in Japan, Korea and Hong Kong do not allow their single stocks to be embedded, so those can only be viewed on the TradingView website.</p>
+    The “TradingView chart” is <a href="https://www.tradingview.com/widget-docs/" target="_blank" rel="noopener">TradingView's free embedded chart</a> with TradingView's own data; the Hong Kong exchange does not allow its single stocks to be embedded, so those can only be viewed on the TradingView website.</p>
     <p><span data-en="Data is checked and updated daily by GitHub Actions · last checked: ">数据由 GitHub Actions 每天自动检查更新 · 上次检查：</span><span id="lastChecked">—</span></p>
   </footer>
 </main>
@@ -667,7 +669,7 @@ function renderHead() {
   const s = D.by[st.sym], r = D.sum[st.sym], q = quick(st.sym), cur = curOf(st.sym), money = currency(st.sym);
   const watched = st.watch.includes(st.sym);
   $("qhead").innerHTML = `
-    <div class="qname"><b>${esc(nameOf(s))}</b><span class="code">${esc(s.y)} · ${esc(mktOf(s))}${isIdx(s) ? T(" · 指数", " · index") : ""} · ${esc(money)}</span></div>
+    <div class="qname"><b>${esc(nameOf(s))}</b><span class="code">${esc(s.y)} · ${esc(mktOf(s))}${isIdx(s) ? T(" · 指数", " · index") : ""}${s.adr ? T(" · 美国上市 ADR", " · US-listed ADR") : ""} · ${esc(money)}</span></div>
     <div class="qpx"><span class="px">${fp(r.c, cur)}</span><span class="chg">${chg(q.d1)}</span>
       <span class="qwhen">${T("收盘 ", "Close ")}${day(r.last)}</span></div>
     <span class="qact"><button type="button" class="star" id="starBtn" aria-pressed="${watched}">
@@ -759,10 +761,10 @@ function renderSearch() {
     if (s.m !== lastM) { html += `<li class="grp">${esc(mktOf(s))}</li>`; lastM = s.m; }
     const qq = quick(s.y);
     html += `<li><button type="button" role="option" data-y="${esc(s.y)}" data-k="${k}" class="${k === 0 ? "sel" : ""}">
-      <span>${esc(nameOf(s))} <span class="c">${esc(s.y)}${isIdx(s) ? T(" · 指数", " · index") : ""}</span></span>
+      <span>${esc(nameOf(s))} <span class="c">${esc(s.y)}${isIdx(s) ? T(" · 指数", " · index") : ""}${s.adr ? " · ADR" : ""}</span></span>
       <span class="num">${qq ? chg(qq.d1) : ""}</span></button></li>`;
   });
-  $("symList").innerHTML = html || `<li class="grp">${T("没有找到。这一页有 16 个指数和每个市场约 20 只大公司。", "Nothing found. This page covers 16 indices and about 20 large companies per market.")}</li>`;
+  $("symList").innerHTML = html || `<li class="grp">${T(`没有找到。这一页有 ${D.list.filter(isIdx).length} 个指数和 ${D.list.filter(s => !isIdx(s)).length} 只大公司。`, `Nothing found. This page covers ${D.list.filter(isIdx).length} indices and ${D.list.filter(s => !isIdx(s)).length} large companies.`)}</li>`;
 }
 $("symInput").addEventListener("input", renderSearch);
 $("symInput").addEventListener("keydown", e => {
@@ -1125,7 +1127,7 @@ function placeSubLegends() {
 function chartNote() {
   const b = CH.b, s = D.by[CUR.y];
   const parts = [T(`${t2(TF_NAME[CH.tf])}，${GEP.fmt.day(b.t[0])} 起，共 ${b.n} 根`, `${t2(TF_NAME[CH.tf])} bars from ${GEP.fmt.day(b.t[0])}, ${b.n} in all`)];
-  if (!b.v.some(v => v > 0)) parts.push(T("雅虎没有这个指数的成交量", "Yahoo has no volume for this index"));
+  if (!b.v.some(v => v > 0)) parts.push(T("数据源没有这个指数的成交量", "The data source has no volume for this index"));
   if (st.ind.avwap) parts.push(T("VWAP 从 ", "VWAP from ") + barDate(CUR.av, CH.tf) + T(" 开始（点图上任意一根 K 线可以换）", " (click any bar to move it)"));
   if (isIdx(s) && st.ind.vp) parts.push(T("指数的成交量分布只作参考", "volume profile on an index is only a rough guide"));
   return parts.join(" · ");
@@ -1445,8 +1447,8 @@ async function init() {
   D.list.forEach(s => D.by[s.y] = s);
   const lastDays = D.list.map(s => D.sum[s.y].last).sort();
   const nIdx = D.list.filter(isIdx).length;
-  $("latest").innerHTML = T(`美股、A 股、港股、日股、韩股和欧元区的 ${nIdx} 个指数和 ${D.list.length - nIdx} 只大公司。日 K 数据更新到 ${day(lastDays[lastDays.length - 1])}（各市场收盘时间不同），每天自动更新。<b>不是投资建议。</b>`,
-    `${nIdx} indices and ${D.list.length - nIdx} large companies in the US, China, Hong Kong, Japan, Korea and the euro area. Daily prices up to ${day(lastDays[lastDays.length - 1])} (markets close at different times), updated every day. <b>Not financial advice.</b>`);
+  $("latest").innerHTML = T(`美股、A 股、港股、日股、韩股和欧元区的 ${nIdx} 个指数和 ${D.list.length - nIdx} 只大公司（日、韩、欧的个股是美国上市的 ADR，美元价）。日 K 数据更新到 ${day(lastDays[lastDays.length - 1])}（各市场收盘时间不同），每天自动更新。<b>不是投资建议。</b>`,
+    `${nIdx} indices and ${D.list.length - nIdx} large companies in the US, China, Hong Kong, Japan, Korea and the euro area (Japanese, Korean and European stocks are US-listed ADRs in US dollars). Daily prices up to ${day(lastDays[lastDays.length - 1])} (markets close at different times), updated every day. <b>Not financial advice.</b>`);
   renderToolbar(); renderStrip(); renderScanControls(); renderScan(); renderHeat();
   const want = new URLSearchParams(location.search).get("s");
   await loadSymbol(want && D.by[want] ? want : st.sym);
