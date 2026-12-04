@@ -1,0 +1,19 @@
+# 测试 GitHub 的服务器能不能连上新浪、腾讯的日 K 接口（只能手动运行，不改任何数据）。
+# 用法：GitHub 网页 → Actions → Test stock data sources → Run workflow。测完可以删掉这个文件和 scripts/test_sources.rb。
+name: Test stock data sources
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Try Sina and Tencent once each
+        run: ruby scripts/test_sources.rb
