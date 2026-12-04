@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- 股票：美股、A 股、港股、日股、韩股、欧元区的主要指数和大公司。放置位置：仓库根目录 stocks.html
      计算在 assets/stocks.js（window.GEPStocks）；K 线图用 TradingView 开源的 Lightweight Charts（Apache-2.0）。
-     数据：data/stocks/（东方财富的日 K，GitHub Actions 每天用 scripts/update_stocks.rb 更新；日、韩、欧的个股是美国上市的 ADR）。
+     数据：data/stocks/（新浪财经、腾讯财经的日 K，较早的历史是从东方财富下载的；GitHub Actions 每天用 scripts/update_stocks.rb 更新；日、韩、欧的个股是美国上市的 ADR）。
      自选股、指标开关等设置只存在这个浏览器里（ge_p_stocks），不会上传。 -->
 <html lang="zh-CN">
 <head>
@@ -474,14 +474,14 @@
     买卖股票前请自己研究，或者咨询持牌的理财顾问；只用亏得起的钱。</p>
     <p class="disclaim" data-l="en"><b>Not financial advice.</b> This page shows technical indicators and statistics worked out from past prices only; it ignores earnings, valuation and news. Most of the time technical signals do little better than buying on a random day, as the track records above show, and past patterns may not hold in future.
     Do your own research or talk to a licensed adviser before buying or selling, and only invest money you can afford to lose.</p>
-    <p data-l="zh"><b>价格</b>：<a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">东方财富</a> 的日 K 线（开、高、低、收、成交量）。本站按拆股、送转调整（用东方财富的“不复权”和“后复权”两份价格算出每次拆股的日子和比例），不按分红调整；指数从东方财富有数据开始，个股从 2010 年开始。
-    东方财富没有日本、韩国、欧洲本地上市的个股，这几个市场的个股用的是这些公司<b>在美国上市的存托凭证（ADR）</b>，价格是美元：走势和本地股票大体一样，但会受汇率影响。
-    每天收盘后由 GitHub Actions 自动下载；各市场收盘时间不同，所以最新日期可能不一样。东方财富读不到时，那几只先保留前一天的数据。
+    <p data-l="zh"><b>价格</b>：日 K 线（开、高、低、收、成交量）每天从<a href="https://finance.sina.com.cn/" target="_blank" rel="noopener">新浪财经</a>（美股、A 股、日韩欧指数）和<a href="https://gu.qq.com/" target="_blank" rel="noopener">腾讯财经</a>（港股）下载，较早的历史是 2026 年 12 月从<a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">东方财富</a>下载的。本站按拆股、送转调整（用这些网站的拆股记录，或者比较“不复权”和“复权”两份价格算出每次拆股的日子和比例），不按分红调整；指数从有数据开始，个股从 2010 年开始。
+    这些网站没有日本、韩国、欧洲本地上市的个股，这几个市场的个股用的是这些公司<b>在美国上市的存托凭证（ADR）</b>，价格是美元：走势和本地股票大体一样，但会受汇率影响。
+    每天收盘后由 GitHub Actions 自动下载；各市场收盘时间不同，所以最新日期可能不一样。读不到时，那几只先保留前一天的数据。
     K 线图用 <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>（开源）；指标、信号和评分是本站按常用公式自己算的，和别的软件可能有小差别（比如复权方式不同）。
     “TradingView 官方图”是 <a href="https://www.tradingview.com/widget-docs/" target="_blank" rel="noopener">TradingView 的免费嵌入图</a>，数据由 TradingView 提供；香港的个股交易所不允许嵌入，只能在 TradingView 网站上看。</p>
-    <p data-l="en"><b>Prices</b>: daily bars (open, high, low, close, volume) from <a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">East Money</a>. This site adjusts them for splits and bonus shares (working out the date and ratio of each split from East Money's unadjusted and back-adjusted prices) but not for dividends; indices go back as far as East Money has them, stocks to 2010.
-    East Money has no local listings for Japanese, Korean or European single stocks, so for those markets the stocks are the companies' <b>US-listed depositary receipts (ADRs)</b>, priced in US dollars: they move much like the local shares but are also affected by exchange rates.
-    They are downloaded by GitHub Actions after each day's close; markets close at different times, so the latest date can differ between them. If East Money can't be reached on a day, the affected symbols keep the previous day's data.
+    <p data-l="en"><b>Prices</b>: daily bars (open, high, low, close, volume) are downloaded each day from <a href="https://finance.sina.com.cn/" target="_blank" rel="noopener">Sina Finance</a> (US, China A-shares and the Japanese, Korean and European indices) and <a href="https://gu.qq.com/" target="_blank" rel="noopener">Tencent Finance</a> (Hong Kong); older history was downloaded from <a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">East Money</a> in December 2026. This site adjusts them for splits and bonus shares (from these sites' split records, or by comparing their unadjusted and adjusted prices to work out the date and ratio of each split) but not for dividends; indices go back as far as the data does, stocks to 2010.
+    These sites have no local listings for Japanese, Korean or European single stocks, so for those markets the stocks are the companies' <b>US-listed depositary receipts (ADRs)</b>, priced in US dollars: they move much like the local shares but are also affected by exchange rates.
+    They are downloaded by GitHub Actions after each day's close; markets close at different times, so the latest date can differ between them. If a source can't be reached on a day, the affected symbols keep the previous day's data.
     Charts use <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts</a> (open source); indicators, signals and ratings are worked out on this site with the usual formulas and may differ slightly from other software (for example in how prices are adjusted).
     The “TradingView chart” is <a href="https://www.tradingview.com/widget-docs/" target="_blank" rel="noopener">TradingView's free embedded chart</a> with TradingView's own data; the Hong Kong exchange does not allow its single stocks to be embedded, so those can only be viewed on the TradingView website.</p>
     <p><span data-en="Data is checked and updated daily by GitHub Actions · last checked: ">数据由 GitHub Actions 每天自动检查更新 · 上次检查：</span><span id="lastChecked">—</span></p>

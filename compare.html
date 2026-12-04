@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- 走势对比：选一段走势，在历史里找最像的时期，看那些时期之后怎么走。放置位置：仓库根目录 compare.html
      计算在 assets/analog.js（window.GEPAnalog）。
-     数据：data/stocks/weekly.json（股票页那些指数和股票的周收盘价，东方财富）、weekly.json 里的 shiller（标普 500 1871 年起的月度数据，开放数据）。
+     数据：data/stocks/weekly.json（股票页那些指数和股票的周收盘价，新浪财经、腾讯财经）、weekly.json 里的 shiller（标普 500 1871 年起的月度数据，开放数据）。
      设置只存在这个浏览器里（ge_p_compare），不会上传。 -->
 <html lang="zh-CN">
 <head>
@@ -254,10 +254,10 @@
   <footer>
     <p class="disclaim" data-l="zh"><b>不是投资建议。</b>这一页只比较历史价格的形状，不考虑公司业绩、估值、利率、政策和新闻。相似的走势之后怎么走，只是历史上发生过的情况，不代表以后一定这样；上面的“随机对照”和“准不准”也说明了这一点。买卖前请自己研究，或者咨询持牌的理财顾问；只用亏得起的钱。</p>
     <p class="disclaim" data-l="en"><b>Not financial advice.</b> This page only compares the shapes of past prices; it ignores earnings, valuation, interest rates, policy and news. What followed similar patterns is only what happened in the past, not what will happen next, as the random check and the track record above show. Do your own research or talk to a licensed adviser before buying or selling, and only invest money you can afford to lose.</p>
-    <p data-l="zh"><b>数据</b>：指数和个股是 <a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">东方财富</a> 的日 K 线取每周最后一个收盘价（和<a href="stocks.html">股票页</a>是同一份数据，按拆股、送转调整，不按分红调整；日、韩、欧的个股是美国上市的 ADR，美元价）。
+    <p data-l="zh"><b>数据</b>：指数和个股是日 K 线取每周最后一个收盘价（和<a href="stocks.html">股票页</a>是同一份数据：每天从<a href="https://finance.sina.com.cn/" target="_blank" rel="noopener">新浪财经</a>、<a href="https://gu.qq.com/" target="_blank" rel="noopener">腾讯财经</a>（港股）下载，较早的历史是 2026 年 12 月从<a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">东方财富</a>下载的；按拆股、送转调整，不按分红调整；日、韩、欧的个股是美国上市的 ADR，美元价）。
     标普 500 在 1986 年以前、以及“扣除通胀”的那条，用的是 <a href="https://shillerdata.com/" target="_blank" rel="noopener">Robert Shiller</a> 整理的月度数据（月平均价，经 <a href="https://github.com/datasets/s-and-p-500" target="_blank" rel="noopener">datasets/s-and-p-500</a> 以公共领域许可发布）；1957 年以前是标普 500 的前身指数。
     每天由 GitHub Actions 自动更新。所有计算都在你的浏览器里完成，不会把你的选择发到任何地方。</p>
-    <p data-l="en"><b>Data</b>: indices and stocks use the last daily close of each week from <a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">East Money</a> (the same data as the <a href="stocks.html">Stocks page</a>, adjusted for splits and bonus shares but not dividends; Japanese, Korean and European stocks are US-listed ADRs priced in US dollars).
+    <p data-l="en"><b>Data</b>: indices and stocks use the last daily close of each week (the same data as the <a href="stocks.html">Stocks page</a>: downloaded daily from <a href="https://finance.sina.com.cn/" target="_blank" rel="noopener">Sina Finance</a> and <a href="https://gu.qq.com/" target="_blank" rel="noopener">Tencent Finance</a> (Hong Kong), with older history downloaded from <a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">East Money</a> in December 2026; adjusted for splits and bonus shares but not dividends; Japanese, Korean and European stocks are US-listed ADRs priced in US dollars).
     The S&amp;P 500 before 1986, and the inflation-adjusted series, use <a href="https://shillerdata.com/" target="_blank" rel="noopener">Robert Shiller</a>'s monthly data (monthly average prices, published in the public domain by <a href="https://github.com/datasets/s-and-p-500" target="_blank" rel="noopener">datasets/s-and-p-500</a>); before 1957 it is the S&amp;P 500's predecessor index.
     Updated daily by GitHub Actions. Everything is worked out in your browser; your choices are not sent anywhere.</p>
     <p><span data-en="Data is checked and updated daily by GitHub Actions · last checked: ">数据由 GitHub Actions 每天自动检查更新 · 上次检查：</span><span id="lastChecked">—</span></p>
