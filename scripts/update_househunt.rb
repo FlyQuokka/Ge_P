@@ -3,7 +3,7 @@
 #
 # 生成的文件（都在 data/househunt/ 里）：
 #   suburbs.json               珀斯和皮尔地区的区域名单：名称、邮编、范围            —— 西澳 Landgate 区域边界（SLIP 公开服务）
-#   rates.json                 澳洲平均房贷利率（自住、新贷款）和现金利率            —— 澳洲储备银行 RBA 统计表 F6、F1.1
+#   rates.json                 澳洲平均房贷利率（自住、新贷款）和现金利率            —— 澳洲储备银行 RBA 统计表 F6、F1
 #   schools_wa.json            珀斯和皮尔地区所有学校（公立 + 私立）：位置、年级、人数 —— 西澳教育部（SLIP 公开服务，每年一份）
 #   wa_police_districts.json   西澳每个区（suburb）属于哪个警区、各警区人口          —— 西澳警察局警区边界 + 澳洲统计局估计人口（每年）和 2021 年人口普查
 #   wa_police_districts.geojson 珀斯 8 个警区的简化边界（地图上画犯罪率用）
@@ -49,22 +49,27 @@ def rba_latest(table, series_id)
   lines = csv.delete_prefix([0xFEFF].pack("U")).split(/\r?\n/)
   ids = (lines.find { |l| l.start_with?("Series ID,") } or raise "RBA #{table} 格式变了").split(",")
   i = ids.index(series_id) or raise "RBA #{table} 找不到 #{series_id}"
-  row = lines.reverse.map { |l| l.split(",") }.find { |c| c[0] =~ %r{\A\d{2}/\d{2}/\d{4}\z} && c[i].to_s =~ /\d/ }
+  # 日期有两种写法：月度表 "30/11/2026"，每日表 "03-Dec-2026"
+  date_of = lambda do |x|
+    if x =~ %r{\A(\d{2})/(\d{2})/(\d{4})\z} then "#{$3}-#{$2}-#{$1}"
+    elsif x =~ /\A(\d{2})-([A-Za-z]{3})-(\d{4})\z/ then (m = Date::ABBR_MONTHNAMES.index($2.capitalize)) && format("%s-%02d-%s", $3, m, $1)
+    end
+  end
+  row = lines.reverse.map { |l| l.split(",") }.find { |c| date_of.(c[0].to_s) && c[i].to_s =~ /\d/ }
   raise "RBA #{table} 没有数据" unless row
-  d, m, y = row[0].split("/")
-  { "value" => row[i].to_f, "date" => "#{y}-#{m}-#{d}" }
+  { "value" => row[i].to_f, "date" => date_of.(row[0]) }
 end
 
 step("房贷利率") do
   variable = rba_latest("f6", "FLRHOFVA")   # 新贷款、自住、浮动利率、所有银行的平均
   fixed    = rba_latest("f6", "FLRHOFFA")   # 新贷款、自住、固定 3 年以内
-  cash     = rba_latest("f1.1", "FIRMMCRT") # 现金利率目标
+  cash     = rba_latest("f1", "FIRMMCRTD")  # 现金利率目标，每日表（月度表 f1.1 是当月平均，月中改了利率时会是两个利率之间的数）
   raise "利率不合理：#{variable["value"]}" unless variable["value"].between?(1, 20)
   out = {
     "mortgage_variable_new" => variable.merge("label" => "新贷款 · 自住 · 浮动利率（所有银行平均）"),
     "mortgage_fixed_new"    => fixed.merge("label" => "新贷款 · 自住 · 固定 3 年以内（平均）"),
     "cash_rate"             => cash.merge("label" => "澳洲储备银行现金利率"),
-    "source"                => "Reserve Bank of Australia, Statistical Tables F6 and F1.1",
+    "source"                => "Reserve Bank of Australia, Statistical Tables F6 and F1",
     "updated"               => Time.now.utc.iso8601
   }
   write_json("rates.json", out)

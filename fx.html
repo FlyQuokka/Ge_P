@@ -569,7 +569,7 @@ function renderSummary() {
   const ba = F.BANK_OF[P.A], bb = F.BANK_OF[P.B], today = P.s.d[P.i];
   const ra = F.rateOn(D.book, ba, today), rb = F.rateOn(D.book, bb, today);
   const half = F.addDays(today, -182), ra0 = F.rateOn(D.book, ba, half), rb0 = F.rateOn(D.book, bb, half);
-  let rateDir = 0;
+  let rateDir = 0, rateQuiet = T("没有利率数据", "no interest-rate data");
   if (ra != null && rb != null) {
     const gap = ra - rb, ch = ra0 != null && rb0 != null ? gap - (ra0 - rb0) : null;
     rateDir = ch == null || Math.abs(ch) < 0.1 ? 0 : Math.sign(ch);
@@ -578,6 +578,7 @@ function renderSummary() {
       (L ? `<div class="note">${L.from.slice(0, 4)} 年以来，利差变化和这对汇率同方向的时候占 ${share(L.same)}，${works ? "关系比较明显" : "关系不明显"}。</div>` : ""),
       `${t2(BANK_PLACE[ba]).replace(/^./, c => c.toUpperCase())} ${rt(ra)} − ${t2(BANK_PLACE[bb])} ${rt(rb)} = ${pp(gap)} percentage points` + (ch == null ? "." : `; over six months it has ${Math.abs(ch) < 0.1 ? "barely changed" : (ch > 0 ? "widened by " : "narrowed by ") + Math.abs(ch).toFixed(2)}, which in theory is ${rateDir > 0 ? "good for the " + P.A : rateDir < 0 ? "bad for the " + P.A : "neutral"}.`) +
       (L ? `<div class="note">Since ${L.from.slice(0, 4)}, changes in the gap and in this rate have moved the same way ${share(L.same)} of the time — ${works ? "a fairly clear link" : "not a clear link"}.</div>` : ""))]);
+    rateQuiet = rateDir === 0 ? T("利差半年来变化不大", "the rate gap has barely moved in six months") : T("利差和这对汇率过去关系不明显", "the rate gap hasn't tracked this pair");
     if (!works) rateDir = 0;
   }
 
@@ -600,7 +601,13 @@ function renderSummary() {
   const overall = score >= 2 ? 1 : score <= -2 ? -1 : 0;
   const side = d => why.filter(w => w[0] === d).map(w => w[1]).join(T("、", ", "));
   const parts = [[1, T("看涨：", "pointing up: ")], [-1, T("看跌：", "pointing down: ")]].filter(([d]) => side(d)).map(([d, lab]) => lab + side(d));
-  const whyTxt = parts.length ? T("（" + parts.join("；") + "）", " (" + parts.join("; ") + ")") : "";
+  const quiet = [];   // 没有算进来的信号和原因
+  if (!useful.length) quiet.push(T("趋势判断过去不准", "trend readings haven't worked for this pair"));
+  else if (!useful.some(([, t]) => t.dir)) quiet.push(T("过去有用的趋势现在横盘", "the trend readings that have worked are flat now"));
+  if (!revert) quiet.push(T("这个位置之后涨跌各半", "from this level it has gone either way"));
+  if (!rateDir) quiet.push(rateQuiet);
+  const whyTxt = parts.length ? T("（" + parts.join("；") + "）", " (" + parts.join("; ") + ")")
+    : T(`（${quiet.join("，")}，没有可以加起来的信号）`, ` (${quiet.join("; ")} — nothing to add up)`);
   items.push([T("合起来", "Overall"), `${dirChip(overall, false, [["▲ 偏涨", "▲ Leaning up"], ["▼ 偏跌", "▼ Leaning down"], ["● 方向不明", "● No clear direction"]])}${whyTxt}<div class="note">${T("只把上面过去对这对货币有用的信号加在一起，不是预测；遇到突发大事，什么信号都可能失灵。", "This only adds up the signals above that have worked for this pair before. It is not a forecast, and any signal can fail when something big and sudden happens.")}</div>`, "overall"]);
 
   document.getElementById("sumHint").textContent = T(`${pairShort()}：把趋势、位置、利差和大事件放在一起看`, `${pairShort()}: trend, level, interest rates and events together`);
@@ -611,8 +618,11 @@ function renderSummary() {
 //  大事件
 // ============================================================
 const relevantBank = b => P.banks.includes(b) || b === "US";
-const shortWhen = utc => new Date(utc).toLocaleString(GEP.en ? "en-AU" : "zh-CN", { timeZone: "Asia/Shanghai", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
-const fullWhen = utc => new Date(utc).toLocaleString(GEP.en ? "en-AU" : "zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "short", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+// 北京时间（= 珀斯时间）的年月日、星期、时分
+const bj = utc => { const o = {}; new Intl.DateTimeFormat("en-AU", { timeZone: "Asia/Shanghai", year: "numeric", month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(utc)).forEach(p => { o[p.type] = p.value; }); o.day = String(+o.day); o.month = String(+o.month); return o; };
+const WEEK_ZH = { Sun: "日", Mon: "一", Tue: "二", Wed: "三", Thu: "四", Fri: "五", Sat: "六" };
+const shortWhen = utc => { const o = bj(utc); return GEP.en ? `${o.day} ${GEP.fmt.monthName(+o.month)}, ${o.hour}:${o.minute}` : `${o.month} 月 ${o.day} 日 ${o.hour}:${o.minute}`; };
+const fullWhen = utc => { const o = bj(utc); return GEP.en ? `${o.weekday}, ${o.day} ${GEP.fmt.monthName(+o.month)} ${o.year}, ${o.hour}:${o.minute}` : `${o.year} 年 ${o.month} 月 ${o.day} 日（周${WEEK_ZH[o.weekday] || o.weekday}）${o.hour}:${o.minute}`; };
 
 let _kindCache = null;
 function kindStats() {
