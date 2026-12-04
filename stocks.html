@@ -1,7 +1,8 @@
 <!doctype html>
 <!-- 股票：美股、A 股、港股、日股、韩股、欧元区的主要指数和大公司。放置位置：仓库根目录 stocks.html
      计算在 assets/stocks.js（window.GEPStocks）；K 线图用 TradingView 开源的 Lightweight Charts（Apache-2.0）。
-     数据：data/stocks/（新浪财经、腾讯财经的日 K，较早的历史是从东方财富下载的；GitHub Actions 每天用 scripts/update_stocks.rb 更新；日、韩、欧的个股是美国上市的 ADR）。
+     数据：data/stocks/（新浪财经、腾讯财经的日 K，较早的历史是从东方财富下载的；GitHub Actions 每天用 scripts/update_stocks.rb 更新；
+     基本面卡片读 data/stocks/fundamentals.json（美国证监会 SEC 的财报数据，scripts/update_fundamentals.rb）；日、韩、欧的个股是美国上市的 ADR）。
      自选股、指标开关等设置只存在这个浏览器里（ge_p_stocks），不会上传。 -->
 <html lang="zh-CN">
 <head>
@@ -193,6 +194,13 @@
   /* ---------- 分析 ---------- */
   .ana { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
   .ana > .card { margin-bottom: 0; }
+  .fund { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 10px; }
+  .fund > div { border: 1px solid var(--grid); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+  .fund .k { font-size: 12.5px; color: var(--muted); }
+  .fund .v { display: block; font-size: 20px; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; margin: 2px 0 3px; }
+  .fund small { display: block; font-size: 12px; color: var(--muted); line-height: 1.45; }
+  #fundNote { margin-top: 10px; line-height: 1.6; }
+  #fundNote .stale { color: var(--s-amber); }
   .dir { display: inline-flex; align-items: center; gap: 5px; font-weight: 650; font-size: 13px; padding: 1px 10px; border-radius: 999px; background: rgba(127,127,120,0.12); color: var(--ink); white-space: nowrap; }
   .dir.up { background: var(--c-up-soft); color: var(--tc-up); }
   .dir.dn { background: var(--c-dn-soft); color: var(--tc-dn); }
@@ -324,6 +332,8 @@
   }
   @media (max-width: 520px) {
     .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .fund { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .fund .v { font-size: 18px; }
     .heat-tiles { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
     .lv-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     .rate { grid-template-columns: 3em minmax(0, 1fr) auto; gap: 4px 8px; }
@@ -414,6 +424,15 @@
     </section>
   </div>
 
+  <section class="card" id="fundCard" hidden>
+    <div class="card-head"><div>
+      <h2 data-en="Fundamentals from company filings">基本面（公司财报）</h2>
+      <p class="hint" id="fundHint"></p>
+    </div></div>
+    <div class="fund" id="fund"></div>
+    <p class="note" id="fundNote"></p>
+  </section>
+
   <section class="card" id="sigCard">
     <div class="card-head"><div>
       <h2 data-en="Recent signals and their track record">最近的信号和它们过去灵不灵</h2>
@@ -477,11 +496,13 @@
     <p data-l="zh"><b>价格</b>：日 K 线（开、高、低、收、成交量）每天从<a href="https://finance.sina.com.cn/" target="_blank" rel="noopener">新浪财经</a>（美股、A 股、日韩欧指数）和<a href="https://gu.qq.com/" target="_blank" rel="noopener">腾讯财经</a>（港股）下载，较早的历史是 2026 年 12 月从<a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">东方财富</a>下载的。本站按拆股、送转调整（用这些网站的拆股记录，或者比较“不复权”和“复权”两份价格算出每次拆股的日子和比例），不按分红调整；指数从有数据开始，个股从 2010 年开始。
     这些网站没有日本、韩国、欧洲本地上市的个股，这几个市场的个股用的是这些公司<b>在美国上市的存托凭证（ADR）</b>，价格是美元：走势和本地股票大体一样，但会受汇率影响。
     每天收盘后由 GitHub Actions 自动下载；各市场收盘时间不同，所以最新日期可能不一样。读不到时，那几只先保留前一天的数据。
+    “基本面”是美国证监会 <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener">SEC EDGAR</a> 公开的公司财报数据（只有美股和日、韩、欧的 ADR），每周更新；外币用<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">欧洲央行</a>的参考汇率换成美元。
     K 线图用 <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>（开源）；指标、信号和评分是本站按常用公式自己算的，和别的软件可能有小差别（比如复权方式不同）。
     “TradingView 官方图”是 <a href="https://www.tradingview.com/widget-docs/" target="_blank" rel="noopener">TradingView 的免费嵌入图</a>，数据由 TradingView 提供；香港的个股交易所不允许嵌入，只能在 TradingView 网站上看。</p>
     <p data-l="en"><b>Prices</b>: daily bars (open, high, low, close, volume) are downloaded each day from <a href="https://finance.sina.com.cn/" target="_blank" rel="noopener">Sina Finance</a> (US, China A-shares and the Japanese, Korean and European indices) and <a href="https://gu.qq.com/" target="_blank" rel="noopener">Tencent Finance</a> (Hong Kong); older history was downloaded from <a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">East Money</a> in December 2026. This site adjusts them for splits and bonus shares (from these sites' split records, or by comparing their unadjusted and adjusted prices to work out the date and ratio of each split) but not for dividends; indices go back as far as the data does, stocks to 2010.
     These sites have no local listings for Japanese, Korean or European single stocks, so for those markets the stocks are the companies' <b>US-listed depositary receipts (ADRs)</b>, priced in US dollars: they move much like the local shares but are also affected by exchange rates.
     They are downloaded by GitHub Actions after each day's close; markets close at different times, so the latest date can differ between them. If a source can't be reached on a day, the affected symbols keep the previous day's data.
+    “Fundamentals” come from the company filings data published by the US Securities and Exchange Commission (<a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener">SEC EDGAR</a>; US stocks and the Japanese, Korean and European ADRs only), updated weekly; other currencies are converted to US dollars at the <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">European Central Bank</a>'s reference rates.
     Charts use <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts</a> (open source); indicators, signals and ratings are worked out on this site with the usual formulas and may differ slightly from other software (for example in how prices are adjusted).
     The “TradingView chart” is <a href="https://www.tradingview.com/widget-docs/" target="_blank" rel="noopener">TradingView's free embedded chart</a> with TradingView's own data; the Hong Kong exchange does not allow its single stocks to be embedded, so those can only be viewed on the TradingView website.</p>
     <p><span data-en="Data is checked and updated daily by GitHub Actions · last checked: ">数据由 GitHub Actions 每天自动检查更新 · 上次检查：</span><span id="lastChecked">—</span></p>
@@ -659,7 +680,7 @@ async function loadSymbol(y, scroll) {
 function refresh() {
   build(false);
   applyRange();
-  renderRates(); renderLevels(); renderSignals(); renderTv();
+  renderRates(); renderLevels(); renderSignals(); renderFund(); renderTv();
 }
 
 // ============================================================
@@ -1175,6 +1196,62 @@ function renderRates() {
 }
 
 // ============================================================
+//  基本面：美国证监会 SEC 的财报数字（美股和日、韩、欧 ADR；scripts/update_fundamentals.rb）
+// ============================================================
+const CUR_NAME = { USD: ["美元", "USD"], EUR: ["欧元", "EUR"], JPY: ["日元", "JPY"], KRW: ["韩元", "KRW"] };
+const FRAC = { 0.5: "1/2", 0.25: "1/4", 0.2: "1/5", 0.6: "3/5", 0.555556: "5/9" };
+// 大数：中文用 亿 / 万亿，英文用 M / B / T
+function money(v, cur) {
+  if (v == null || !isFinite(v)) return "—";
+  const a = Math.abs(v), c = CUR_NAME[cur] || [cur, cur];
+  const [d, u] = GEP.en ? (a >= 1e12 ? [1e12, "T"] : a >= 1e9 ? [1e9, "B"] : [1e6, "M"])
+    : (a >= 1e12 ? [1e12, " 万亿"] : a >= 1e8 ? [1e8, " 亿"] : [1e4, " 万"]);
+  const x = v / d, dp = Math.abs(x) >= 100 ? 0 : Math.abs(x) >= 10 ? 1 : 2;
+  return GEP.en ? `${nf(x, dp)}${u} ${c[1]}` : `${nf(x, dp)}${u}${c[0]}`;
+}
+const FORM_NAME = { "10-K": ["年报（10-K）", "annual report (10-K)"], "10-Q": ["季报（10-Q）", "quarterly report (10-Q)"],
+  "20-F": ["年报（20-F）", "annual report (20-F)"], "40-F": ["年报（40-F）", "annual report (40-F)"] };
+function renderFund() {
+  const f = D.fund && D.fund[st.sym];
+  $("fundCard").hidden = !f;
+  if (!f) return;
+  const s = D.by[st.sym], cur = f.cur, cn = CUR_NAME[cur] || [cur, cur], fy = f.basis === "fy";
+  const per = fy ? T("年度", "full year") : T("近四季", "last 4 quarters");
+  const yoy = r => r == null || !isFinite(r) ? "" : T("比上一年 ", "vs a year earlier ") + chg(r, 0);
+  const tile = (k, v, sub) => `<div><span class="k">${k}</span><span class="v">${v}</span><small>${sub || ""}</small></div>`;
+  const epsTxt = f.eps == null ? "—" : `${fp(f.eps, cur)} ${T(cn[0], cn[1])}`;
+  const ads = f.ads != null ? (FRAC[f.ads] || String(f.ads)) : null;
+  let peSub = "";
+  if (f.eps == null) peSub = T("SEC 的数据里没有这家的每股收益（几类股份分开报），所以不算", "SEC's data has no earnings per share for this company (it reports several share classes separately)");
+  else if (s.adr && (cur !== "USD" || f.ads !== 1))
+    peSub = T(`股价 ÷ 每份 ADR 的收益 ${fp(f.eps_usd, "USD")} 美元（每股 ${epsTxt} × ${ads} 股${cur !== "USD" ? ` ÷ 汇率 ${nf(f.fx, cur === "EUR" ? 4 : 2)}` : ""}）`,
+              `price ÷ earnings per ADR, ${fp(f.eps_usd, "USD")} USD (${epsTxt} per share × ${ads}${cur !== "USD" ? ` ÷ ${nf(f.fx, cur === "EUR" ? 4 : 2)}` : ""})`);
+  else peSub = T(`股价 ÷ 每股收益（${per} ${epsTxt}）`, `price ÷ earnings per share (${per}: ${epsTxt})`);
+  const epsYoy = f.eps != null && f.eps0 > 0 ? f.eps / f.eps0 - 1 : null;
+  $("fund").innerHTML = [
+    tile(T("市盈率", "P/E"), f.eps == null ? "—" : f.pe == null ? T("亏损", "Loss") : nf(f.pe, 1), peSub),
+    tile(T("市净率", "P/B"), f.pb == null ? "—" : nf(f.pb, f.pb >= 10 ? 1 : 2), f.pb == null ? "" : T("股价 ÷ 每股净资产（约）", "price ÷ book value per share (approx.)")),
+    tile(T(`营收（${per}）`, `Revenue (${per})`), money(f.rev, cur), f.rev == null ? T("银行等金融公司的财报里没有通常的“营收”一项", "banks and similar firms don't report a usual revenue line") : yoy(f.rev_yoy)),
+    tile(T(`净利润（${per}）`, `Net income (${per})`), money(f.ni, cur), yoy(f.ni_yoy)),
+    tile(T("净利率", "Net margin"), f.margin == null ? "—" : (f.margin * 100).toFixed(1) + "%", f.margin == null ? "" : T("净利润 ÷ 营收", "net income ÷ revenue")),
+    tile(T(`每股收益（${per}）`, `EPS (${per})`), epsTxt, yoy(epsYoy))
+  ].join("");
+  const fx = D.fundFx;
+  $("fundHint").innerHTML = T(`美国证监会（SEC）收到的公司财报里的数字（公开的 XBRL 数据），每周自动更新。${fy ? "这家在美国只交年报，只有每年的数字。" : "美股用最近四个季度合计。"}市盈率、市净率用最新收盘价 ${fp(f.px, "USD")} 美元（${day(f.px_date)}）算。`
+      + (cur !== "USD" && fx ? `金额是${cn[0]}；换成美元用欧洲央行 ${day(fx.date)} 的汇率（1 美元 = ${nf(f.fx, cur === "EUR" ? 4 : 2)} ${cn[0]}）。` : "")
+      + (s.adr ? `1 份 ADR = ${ads} 股原股。` : ""),
+    `Figures from the filings companies make with the US Securities and Exchange Commission (SEC; public XBRL data), updated weekly. ${fy ? "This company files only annual reports in the US, so the figures are yearly." : "US companies' figures add up the last four quarters."} P/E and P/B use the latest close, ${fp(f.px, "USD")} USD (${day(f.px_date)}).`
+      + (cur !== "USD" && fx ? ` Amounts are in ${cn[1]}; converted to US dollars at the ECB rate of ${day(fx.date)} (1 USD = ${nf(f.fx, cur === "EUR" ? 4 : 2)} ${cn[1]}).` : "")
+      + (s.adr ? ` 1 ADR = ${ads} ${f.ads < 1 ? "of an ordinary share" : f.ads === 1 ? "ordinary share" : "ordinary shares"}.` : ""));
+  const fn = FORM_NAME[f.form.replace("/A", "")] || [f.form, f.form];
+  const stale = (Date.now() - new Date(f.end + "T00:00:00Z")) / 864e5 > (fy ? 470 : 200);
+  $("fundNote").innerHTML = T(`财报：${fn[0]}，截至 ${day(f.end)}，${day(f.filed)} 交给 SEC · <a href="${esc(f.url)}" target="_blank" rel="noopener">看原文</a>。`,
+      `Filing: ${fn[1]} for the period to ${day(f.end)}, filed with the SEC on ${day(f.filed)} · <a href="${esc(f.url)}" target="_blank" rel="noopener">view the filing</a>.`)
+    + (stale ? ` <span class="stale">${T("⚠ SEC 的数据里这家最新只到这一期，更新的财报还没被收录，数字可能过时。", "⚠ This is the latest period in SEC's data; newer reports haven't been added yet, so the figures may be out of date.")}</span>` : "")
+    + `<br>${T("只看财报数字不能决定买卖；不是投资建议。", "Financial figures alone can't tell you whether to buy or sell. Not financial advice.")}`;
+}
+
+// ============================================================
 //  关键价位（日 K）
 // ============================================================
 function renderLevels() {
@@ -1433,16 +1510,17 @@ function loadTv(s) {
 // ============================================================
 //  开始
 // ============================================================
-function renderAllLists() { renderStrip(); renderSide(); renderScan(); renderHeat(); if (CUR.b0) { renderHead(); renderSignals(); renderRates(); renderLevels(); } }
+function renderAllLists() { renderStrip(); renderSide(); renderScan(); renderHeat(); if (CUR.b0) { renderHead(); renderSignals(); renderRates(); renderLevels(); renderFund(); } }
 
 async function init() {
-  const [L, Sm] = await Promise.all([getJson(BASE + "list.json"), getJson(BASE + "summary.json")]);
+  const [L, Sm, Fu] = await Promise.all([getJson(BASE + "list.json"), getJson(BASE + "summary.json"), getJson(BASE + "fundamentals.json")]);
   if (!L || !Sm || !Sm.symbols || !Object.keys(Sm.symbols).length) {
     $("latest").textContent = T("股票数据还没准备好（每天自动更新），请明天再来看。", "Stock data isn't ready yet (it updates daily). Please check back tomorrow.");
     $("ws").hidden = true; document.querySelectorAll(".ana, #sigCard, #scanCard, #heatCard, #tvCard, #strip").forEach(el => el.hidden = true);
     return;
   }
   D.markets = L.markets; D.sectors = L.sectors; D.sum = Sm.symbols; D.updated = Sm.updated;
+  D.fund = (Fu && Fu.symbols) || {}; D.fundFx = Fu && Fu.fx;
   D.list = L.symbols.filter(s => D.sum[s.y] && D.markets[s.m]);
   D.list.forEach(s => D.by[s.y] = s);
   const lastDays = D.list.map(s => D.sum[s.y].last).sort();

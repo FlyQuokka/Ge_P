@@ -113,7 +113,8 @@ Ge_P/                              ← 仓库根目录
 5. 第 ④ 步运行 `scripts/update_commodities.rb`：下载黄金、石油价格和汇率（见下方第 ⑦ 部分）
 6. 第 ⑤ 步运行 `scripts/update_househunt.rb`（西澳），第 ⑥ 步运行 `scripts/update_househunt_nsw.rb`（新州），第 ⑦ 步运行 `scripts/update_househunt_vic.rb`（维州），第 ⑧ 步运行 `scripts/update_househunt_qld.rb`（昆州），第 ⑨ 步运行 `scripts/update_househunt_sa.rb`（南澳），第 ⑩ 步运行 `scripts/update_househunt_tas.rb`（塔州）：更新找房页面用的区域名单和平均房贷利率（见下方第 ⑧ 部分）
    第 ⑪ 步运行 `scripts/update_suburb_prices.rb`（找房页的区域房价），第 ⑫ 步运行 `scripts/update_fx.rb`（汇率页的央行利率和议息日程，见「汇率」一节），
-   第 ⑬ 步运行 `scripts/update_stocks.rb`（股票页和走势对比的日 K，东方财富，见「股票」一节）
+   第 ⑬ 步运行 `scripts/update_stocks.rb`（股票页和走势对比的日 K，新浪财经 + 腾讯财经，见「股票」一节），
+   第 ⑭ 步运行 `scripts/update_fundamentals.rb`（股票页的基本面卡片，美国证监会 SEC 的财报，见「股票」一节的「基本面」）
 7. 各步互不影响：一个失败，其他照常更新，失败的那一项保留旧数据不动。
    `scripts/track_failures.rb` 把每个数据源连续失败的天数记在 `data/run_status.json`；**连续失败 3 天**才让运行显示红色 ✗（GitHub 发邮件），
    偶尔一天的网站故障不再报警（2026-11-27 改，之前 11 月 16、19、24 日的三次失败都是外部网站临时故障）
@@ -759,8 +760,9 @@ Nominatim（使用规定：每秒最多 1 次、不能做输入联想，所以�
 2. **开启 Pages**：仓库 → Settings → Pages → Source 选 "Deploy from a branch" → Branch 选 `main`、文件夹 `/ (root)` → Save
    - ⚠️ 私有仓库使用 GitHub Pages 需要付费账户（GitHub Pro）。免费账户需要把仓库改为 Public，或改用其他托管方式
 3. **允许 Actions 写入**：Settings → Actions → General → Workflow permissions → 选 "Read and write permissions" → Save
-4. **手动运行一次测试**：仓库 → Actions → "Update house price data" → Run workflow
-5. 几分钟后打开 `https://<你的用户名>.github.io/Ge_P/`
+4. **股票页基本面要的 Secret**：Settings → Secrets and variables → Actions → New repository secret，名字 `SEC_CONTACT`，值是给美国证监会的联系邮箱（用户自己填，不写进任何文件）
+5. **手动运行一次测试**：仓库 → Actions → "Update house price data" → Run workflow
+6. 几分钟后打开 `https://<你的用户名>.github.io/Ge_P/`
 
 ## 本地预览
 
@@ -799,7 +801,8 @@ ruby scripts/update_longrun.rb
 - **清单**：`data/stocks/list.json`（手动维护，一只一行）：16 个指数（含 QQQ）+ 美股、A 股、港股各 20 只 + 日本 7、韩国 8、欧元区 15 只 ADR，共 106 只。
   字段 `y` 本站代码（网址 `?s=`、文件名、自选股用；沿用雅虎的写法，所以旧的自选还能用）、`src` 每天从哪里下载（见「脚本」）、`em` 东方财富代码（历史是用它下载的；脚本现在只用它的市场号显示交易所：105 纳斯达克、106 纽交所、
   1 上交所、0 深交所、116 港交所、100 / 124 指数）、`m` 市场、`t` index / stock、`s` 行业、`zh` / `en` 名称、`tv` TradingView 代码（`null` = 交易所不让嵌入：港股个股、韩国指数）、
-  `adr` 美国上市的存托凭证、`cur` 和市场不同的币种（ADR 是 USD）、`full` 个股也下载完整历史、`splits` 来源没记录的拆股（`[[日期, 1 拆几]]`，下载完整历史时用）。指数在 TradingView 上用 OANDA 的差价合约代替（SPX500USD、NAS100USD、US30USD、JP225USD、EU50EUR）。
+  `adr` 美国上市的存托凭证、`cur` 和市场不同的币种（ADR 是 USD）、`full` 个股也下载完整历史、`splits` 来源没记录的拆股（`[[日期, 1 拆几]]`，下载完整历史时用）、
+  `cik` 美国证监会 SEC 的公司编号（美股和 ADR 有；埃克森美孚 2026 年改成控股公司，写新旧两个 `[2115436, 34088]`）、`ads` 一份 ADR 等于几股本地股票（见「基本面」）。指数在 TradingView 上用 OANDA 的差价合约代替（SPX500USD、NAS100USD、US30USD、JP225USD、EU50EUR）。
   换成东方财富时的取舍：**东方财富没有日、韩、欧本地上市的个股**，换成这些公司在美国上市的 ADR（美元价，页面上标“美国上市 ADR”；基恩士、三星电子、LVMH 这类没有在美国正式上市的就没了）；
   没有 KOSDAQ（删了）；纳斯达克 100 指数只有 2019 年起的，改用 **QQQ ETF**（2001 年起，`full`）；沃尔玛 2025-12 从纽交所转到纳斯达克后东方财富只有转板后的一年，换成宝洁 PG。
   东方财富的美股多数从 1984–2001 年起有数据，标普 500 从 1986 年、纳斯达克综合从 1991 年起。加一只：加一行，第二天自动下载完整历史。
@@ -824,6 +827,25 @@ ruby scripts/update_longrun.rb
   同一步还写走势对比页用的 `data/stocks/weekly.json`（每只每周五那一周最后一个收盘价，五位有效数字，从有数据开始；整周休市用上一周的；一只一行）
   和 `data/stocks/shiller.csv`（标普 500 1871 年起的月度数据：`month,close,real`，见「走势对比」一节；从 GitHub 下载，读不到就保留原来的），
   weekly.json 最后的 `shiller` 是同一份数据（`m0` 起始月、`p` 名义、`r` 扣除通胀）。
+- **基本面**（2026-12-04 深夜加入；每日第 ⑭ 步 `fundamentals`，`scripts/update_fundamentals.rb` → `data/stocks/fundamentals.json`）：
+  用户的朋友给了一包数据源清单，用户选先试 **美国证监会 SEC EDGAR**（官方公开数据，`data.sec.gov/api/xbrl/companyfacts/CIK##########.json`，每家 0.1–8 MB），然后要“美股和 ADR 都做”（20 只美股 + 30 只 ADR）。
+  - **SEC 要求自动程序在请求里写联系邮箱**：用户专门开了一个邮箱，**只放在 GitHub 仓库的 Secret `SEC_CONTACT`（用户自己添加）和本机的环境变量里，绝不写进仓库、文档、提交记录**。
+    没设置时脚本只用新股价重算、不下载，并让这一步算失败（连续 3 天会发邮件提醒）。
+  - 每天轮流下载 8 家（`fetched` 最旧的先来，`PER_DAY` 可改），每次请求之间等 1.5 秒；连着两家失败就停。读到的财报存下来，市盈率、市净率每天按 `summary.json` 的最新收盘价重算。
+    本机手动全部重下：`SEC_CONTACT=邮箱 PER_DAY=60 FORCE=1 ruby scripts/update_fundamentals.rb`（`SEC_CACHE=目录` 先读已下载的原始文件）。
+  - **怎么取数**：营收、净利润（归属母公司）、每股收益（摊薄）、股东权益，各有几个备选名目（`CONCEPTS`），选最新一期的那个，同样新就按清单顺序。
+    美股用**最近四个季度（TTM）**：有一整年的就用，没有就“上一财年 + 今年到目前 − 去年同期”；和一年前的同样算法比同比。ADR 只有年报（20-F，本地货币）。
+    同一个期间以最晚提交的为准；只用不分股份类别的数字，所以**伯克希尔（BRK-B）和 Visa 没有每股收益**（两类股票分开报），也就没有市盈率、市净率。
+    同一个名目有两种货币的（道达尔的每股收益）只用财报货币。银行没有“营收”这一行（显示不了）。
+  - **ADR 换算**：`ads` 是一份 ADR 等于几股本地股票，从各公司 20-F 封面和附件 2（存托协议）核对：日本 TM 10、SONY 1、MUFG 1、SMFG 0.6、MFG 0.2、HMC 3、TAK 0.5；
+    韩国 KB 1、SHG 1、WF 3、PKX 0.25、SKM 5/9、KT 0.5、LPL 0.5、KEP 0.5；欧洲 E（埃尼）2、SNY 0.5，其他 13 只都是 1。
+    **瑞穗（MFG）的 20-F 写“两股”，但 2020-10 本地 10 合 1 时 ADR 价格没有跳，按现在 ADR 价推算的本地股价也只对得上 0.2**，所以用 0.2（`list.json` 的说明里有写）。
+    本地货币换美元用**欧洲央行每天的参考汇率**（`eurofxref-daily.xml`，欧元、日元、韩元；读不到用上次的）。ADR 市盈率 = ADR 价 ÷（本地每股收益 × `ads` ÷ 汇率）；
+    市净率的股数用 净利润 ÷ 每股收益 估。
+  - **已知的滞后**：用国际会计准则（IFRS）的公司，SEC 的这个接口缺最新一份 20-F 的数字：丰田、索尼、本田、武田、三井住友到 2025-03 财年，韩国 8 家到 2024 年，德意志银行到 2023 年。
+    卡片上标“较旧”（年报超过 470 天、季度超过 200 天）。ASML 等用美国会计准则的 ADR 是最新的。
+  - **卡片**（股票页信号卡上面，指数不显示）：市盈率、市净率、营收、净利润、净利率、每股收益（带同比），说明写财报类型、期间、提交日期、SEC 原文链接、用的股价和汇率、ADR 比例，和“不是投资建议”。
+    2026-12-04 第一次下载 50 家（约 130 次请求，全部成功）：苹果市盈率 38.6、摩根大通 13.5、丰田 9.5。
 - **计算都在 `assets/stocks.js`（`window.GEPStocks`）**：
   - 指标：MA、EMA、BOLL、RSI、MACD、KDJ、随机、随机 RSI、ATR、OBV、CCI、W%R、DMI/ADX、MFI、AO、UO、VWMA、SuperTrend、SAR、一目均衡表、唐奇安、锚定 VWAP、成交量分布（POC、价值区）、斐波那契。
   - `levels`：最近一年的转折点（前后各 5 根），1.5% 以内合成一个价位，上方三个阻力、下方三个支撑。`divergences`：MACD 柱 / RSI 的顶底背离。`tdSetup`：神奇九转。
@@ -833,7 +855,7 @@ ruby scripts/update_longrun.rb
   - **技术评分**（`ratingSeries`，参照 TradingView 的 Technical Ratings）：14 条均线 + 一目基准线 + VWMA 投“价格在上 / 下”，10 个震荡指标按常用规则投票，
     合起来 −1 到 +1，五档（≥0.5 强烈看多、≥0.1 偏多……）。`ratingBacktest`：每 5 根（周线、月线每根）看一次，偏多 / 偏空之后 20 天（4 周、3 个月）方向对不对，和照涨跌比例瞎猜比。
   - `quick`：只用 summary.json 的 300 个收盘价算的简化版（选股扫描、列表用）。
-- **页面**：六大指数小卡 → 工作区（左边图表，右边自选 / 各市场列表）→ 技术面评分（日 / 周 / 月）、关键价位 → 最近的信号和它们过去灵不灵（展开看全部 30 种的表）
+- **页面**：六大指数小卡 → 工作区（左边图表，右边自选 / 各市场列表）→ 基本面（美股和 ADR）→ 技术面评分（日 / 周 / 月）、关键价位 → 最近的信号和它们过去灵不灵（展开看全部 30 种的表）
   → 选股扫描（13 种条件 + 市场 / 类型，表头可排序）→ 市场热力图（1 日 / 1 周 / 1 月 / 3 月 / 今年 / 1 年）和指数涨跌排行 → TradingView 官方图（点了才加载）。
   - 图表用 TradingView 开源的 **Lightweight Charts 5.2.1**（jsdelivr；Apache-2.0，保留它的标志）。日 / 周 / 月，K 线、空心 K 线、平均 K 线、美国线、折线，
     3 月到全部的范围，对数坐标。主图 12 种、副图 10 种指标；布林带填充、云图、成交量分布、斐波那契用 primitive 插件画在 K 线后面（`Painter`）。
@@ -887,7 +909,7 @@ ruby scripts/update_longrun.rb
 - 租金数据、租金回报率
 - 价格变化超过某个幅度时发邮件提醒
 - 走势对比：用 Shiller 的数据画长周期（康波、朱格拉、基钦）分解，看现在在各个周期的什么位置；首页卡片显示“标普 500 最近两年最像哪一段”（在脚本里预先算好）
-- 股票页：加澳股（ASX 200 和大公司）；更多股票（用户可以在清单里加）；财报、估值等基本面数据（需要找能用的数据源）
+- 股票页：加澳股（ASX 200 和大公司）；更多股票（用户可以在清单里加）；A 股、港股的基本面（美股和 ADR 已用 SEC 做了；朋友清单里的 BaoStock 有 A 股市盈率、市净率，但不是官方数据，要用户同意）
 - 汇率页加更多货币（欧洲央行也有英镑、日元、新西兰元、港币等）：`update_commodities.rb` 多存几列，`fx.js` 的 `CURS` / `BANK_OF` 和页面的货币名加上；BIS 的政策利率也有这些国家
 
 ## 更新记录
@@ -913,6 +935,8 @@ ruby scripts/update_longrun.rb
   塔州的 11 项检查、SES 全州洪水图按点查、学校名单网页现查、没有犯罪数据时的说明；首页找房卡片变成 6 个州；`tools.js` 升到 `?v=4`。
 - 2026-11-29：全站加入中英文切换（新增 `assets/i18n.js`；四个页面、`site.js`、`site.css`、`tools.js`、`fengshui.js`、`events.json`、`cities.json` 加了英文），
   共用文件升到 `?v=3`；找房页手机上选州按钮放不下（看不到「南澳」）的问题修好了。
+- 2026-12-04（深夜，之后）：股票页加「基本面」卡片：美股和 ADR 的市盈率、市净率、营收、净利润等，来自美国证监会 SEC 的公开财报（新增 `scripts/update_fundamentals.rb`、`data/stocks/fundamentals.json`、每日第 ⑭ 步 `fundamentals`）；
+  `list.json` 加 `cik`、`ads`；联系邮箱放在 GitHub Secret `SEC_CONTACT`（用户添加）。详见「股票」一节的「基本面」。
 - 2026-12-04（深夜）：东方财富把 GitHub 的服务器也全部断开（第 36 次运行 40 次全断），用户同意改用新浪财经 + 腾讯财经（先上传一个手动测试任务确认 GitHub 能连，6 个接口全通；通达信不给 K 线）。
   `update_stocks.rb` 重写：`list.json` 加 `src`；已存的历史保留，每天只接新的日子；缺的 35 只（5 只港股和全部 ADR）由 GitHub 运行时下载完整历史；
   股票页、走势对比页的数据来源说明改成新浪 + 腾讯（较早的历史来自东方财富）；删掉测试任务（`source-test.yml`、`test_sources.rb`）。详见「股票」一节。

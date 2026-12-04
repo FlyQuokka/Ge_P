@@ -115,6 +115,16 @@ jobs:
         continue-on-error: true
         run: ruby scripts/update_stocks.rb
 
+      # ⑭ 股票页的基本面卡片：美股和 ADR 的营收、净利润、市盈率等（美国证监会 SEC 的公开财报数据）
+      #    每天只轮流更新 8 家（最久没更新的先来），市盈率每天按最新股价重算。
+      #    SEC 要求说明联系人：邮箱放在仓库的 Secret「SEC_CONTACT」里，不写进代码。没设置时只重算，不下载
+      - name: Update fundamentals (SEC EDGAR)
+        id: fundamentals
+        continue-on-error: true
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: ruby scripts/update_fundamentals.rb
+
       # 记录每个数据源连续失败了几天（写到 data/run_status.json）。
       # 网站偶尔临时出故障时会保留旧数据，不影响网页；连续 3 天都失败才算真的出问题。
       - name: Track failures
@@ -133,6 +143,7 @@ jobs:
           OUTCOME_SUBURB_PRICES: ${{ steps.suburb_prices.outcome }}
           OUTCOME_FX: ${{ steps.fx.outcome }}
           OUTCOME_STOCKS: ${{ steps.stocks.outcome }}
+          OUTCOME_FUNDAMENTALS: ${{ steps.fundamentals.outcome }}
         run: ruby scripts/track_failures.rb
 
       - name: Save changes

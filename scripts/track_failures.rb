@@ -26,7 +26,8 @@ SOURCES = {
   "househunt_tas" => "找房 · 塔州（区域名单）",
   "suburb_prices" => "找房 · 区域房价（ABS）",
   "fx"            => "汇率页 · 央行利率和议息日程",
-  "stocks"        => "股票页和走势对比 · 六个市场日 K（新浪财经、腾讯财经）、标普 1871 年起月度（Shiller）"
+  "stocks"        => "股票页和走势对比 · 六个市场日 K（新浪财经、腾讯财经）、标普 1871 年起月度（Shiller）",
+  "fundamentals"  => "股票页 · 基本面（美国证监会 SEC 财报、欧洲央行汇率）"
 }
 
 old = (JSON.parse(File.read(FILE)) rescue {})
