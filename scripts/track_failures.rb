@@ -25,7 +25,8 @@ SOURCES = {
   "househunt_sa"  => "找房 · 南澳（区域、学校、学区、规划覆盖区、犯罪率）",
   "househunt_tas" => "找房 · 塔州（区域名单）",
   "suburb_prices" => "找房 · 区域房价（ABS）",
-  "fx"            => "汇率页 · 央行利率和议息日程"
+  "fx"            => "汇率页 · 央行利率和议息日程",
+  "stocks"        => "股票页和走势对比 · 六个市场日 K（雅虎）、标普 1871 年起月度（Shiller）"
 }
 
 old = (JSON.parse(File.read(FILE)) rescue {})

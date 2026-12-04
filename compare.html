@@ -1,0 +1,870 @@
+<!doctype html>
+<!-- 走势对比：选一段走势，在历史里找最像的时期，看那些时期之后怎么走。放置位置：仓库根目录 compare.html
+     计算在 assets/analog.js（window.GEPAnalog）。
+     数据：data/stocks/weekly.json（股票页那些指数和股票的周收盘价，雅虎财经）、weekly.json 里的 shiller（标普 500 1871 年起的月度数据，开放数据）。
+     设置只存在这个浏览器里（ge_p_compare），不会上传。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/i18n.js?v=1"></script>
+<title data-en="Pattern match">走势对比</title>
+<meta name="description" content="选一段股票或指数的走势，在 1871 年以来的历史里找形状最像的时期，看那些时期之后怎么走，并检验这种对比过去准不准。" data-en-content="Pick a stretch of a stock or index chart, find the most similar periods in history back to 1871, see what happened after them, and check how reliable this kind of comparison has been.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<style>
+  :root {
+    /* 全站共用的颜色在 assets/site.css；这里只放这一页专用的。
+       图上：目标走势用正文颜色，选中的相似时期用蓝色，十段相似时期之后的范围用橙色，“平时”用灰色。蓝橙两色色弱也分得清。
+       涨跌颜色跟股票页的设置（红涨绿跌 / 绿涨红跌）。 */
+    --page-max: 1180px;
+    --k-red: #e0434a;  --k-green: #0c9a6a;
+    --t-red: #c9343b;  --t-green: #0a7f57;
+    --k-red-soft: rgba(224, 67, 74, 0.13); --k-green-soft: rgba(12, 154, 106, 0.13);
+    --s-blue: #2a78d6; --s-orange: #eb6834; --s-gray: #6b6a65;
+    --fan-1: rgba(235, 104, 52, 0.20); --fan-2: rgba(235, 104, 52, 0.09);
+    --sel-bg: rgba(127, 127, 120, 0.16); --hit-bg: rgba(42, 120, 214, 0.20);
+    --after-bg: rgba(127, 127, 120, 0.06);
+    --chart-grid: rgba(127, 127, 120, 0.15);
+    --hover: rgba(127, 127, 120, 0.09);
+    --c-up: var(--k-red); --c-dn: var(--k-green); --tc-up: var(--t-red); --tc-dn: var(--t-green);
+    --c-up-soft: var(--k-red-soft); --c-dn-soft: var(--k-green-soft);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --k-red: #f0605f; --k-green: #23b07e; --t-red: #ff7d7a; --t-green: #45cf98;
+      --k-red-soft: rgba(240, 96, 95, 0.16); --k-green-soft: rgba(35, 176, 126, 0.16);
+      --s-blue: #3987e5; --s-orange: #e06a35; --s-gray: #a9a89f;
+      --fan-1: rgba(224, 106, 53, 0.26); --fan-2: rgba(224, 106, 53, 0.12);
+      --sel-bg: rgba(200, 200, 190, 0.14); --hit-bg: rgba(57, 135, 229, 0.28);
+      --after-bg: rgba(200, 200, 190, 0.05);
+      --chart-grid: rgba(200, 200, 190, 0.09);
+      --hover: rgba(200, 200, 190, 0.08);
+    }
+  }
+  :root[data-theme="dark"] {
+    --k-red: #f0605f; --k-green: #23b07e; --t-red: #ff7d7a; --t-green: #45cf98;
+    --k-red-soft: rgba(240, 96, 95, 0.16); --k-green-soft: rgba(35, 176, 126, 0.16);
+    --s-blue: #3987e5; --s-orange: #e06a35; --s-gray: #a9a89f;
+    --fan-1: rgba(224, 106, 53, 0.26); --fan-2: rgba(224, 106, 53, 0.12);
+    --sel-bg: rgba(200, 200, 190, 0.14); --hit-bg: rgba(57, 135, 229, 0.28);
+    --after-bg: rgba(200, 200, 190, 0.05);
+    --chart-grid: rgba(200, 200, 190, 0.09);
+    --hover: rgba(200, 200, 190, 0.08);
+  }
+  html.ud-green {
+    --c-up: var(--k-green); --c-dn: var(--k-red); --tc-up: var(--t-green); --tc-dn: var(--t-red);
+    --c-up-soft: var(--k-green-soft); --c-dn-soft: var(--k-red-soft);
+  }
+  .up { color: var(--tc-up); }
+  .dn { color: var(--tc-dn); }
+  .num { font-variant-numeric: tabular-nums; }
+  .muted { color: var(--muted); }
+  .note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; line-height: 1.6; }
+  select, input[type="date"] {
+    font: inherit; font-size: 13.5px; padding: 5px 8px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink); max-width: 100%;
+  }
+  input[type="date"] { padding: 4px 6px; }
+  h3 { font-size: 14px; margin: 18px 0 8px; color: var(--ink-2); }
+
+  /* ---------- 设置 ---------- */
+  .row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font-size: 13.5px; color: var(--ink-2); }
+  .row + .row { margin-top: 10px; }
+  .row label { display: inline-flex; align-items: center; gap: 6px; }
+  .row label > span { white-space: nowrap; }
+  .row .grp { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  #symSel { font-weight: 650; max-width: 17em; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
+  .seg button { font: inherit; font-size: 12.5px; padding: 4px 9px; border: 0; background: var(--surface); color: var(--ink-2); cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--border); }
+  .seg button:hover { color: var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+  .chk { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .chk input { width: 15px; height: 15px; accent-color: var(--ink); margin: 0; }
+  .opts { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--grid); }
+  .ov { position: relative; margin-top: 12px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .ov svg { display: block; width: 100%; cursor: crosshair; }
+  .ov-hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .msg { font-size: 13.5px; color: var(--attn); margin-top: 10px; }
+  .msg:empty { display: none; }
+
+  /* ---------- 结果 ---------- */
+  .verdict { font-size: 16px; line-height: 1.6; margin: 0 0 12px; }
+  .verdict b { font-weight: 650; }
+  .pill { display: inline-block; font-weight: 650; font-size: 13.5px; padding: 1px 10px; border-radius: 999px; background: rgba(127,127,120,0.13); color: var(--ink); white-space: nowrap; }
+  .pill.up { background: var(--c-up-soft); color: var(--tc-up); }
+  .pill.dn { background: var(--c-dn-soft); color: var(--tc-dn); }
+  .pill.ok { background: var(--c-blue-bg); color: var(--c-blue); }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .tile { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; min-width: 0; }
+  .tile .k { font-size: 12px; color: var(--muted); }
+  .tile .v { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; margin: 2px 0; }
+  .tile .s { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--ink-2); margin-bottom: 6px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { display: inline-block; width: 16px; height: 0; border-top: 2px solid; }
+  .sw.dash { border-top-style: dashed; }
+  .sw.band { height: 9px; border: 0; border-radius: 2px; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; }
+  .tip {
+    position: absolute; z-index: 5; pointer-events: none; min-width: 150px; max-width: 260px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-2);
+    padding: 8px 10px; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); font-variant-numeric: tabular-nums;
+  }
+  .tip b { color: var(--ink); }
+  .tip[hidden] { display: none; }
+  .tip .r { display: flex; justify-content: space-between; gap: 12px; }
+  .ax { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .lbl { font-size: 11.5px; fill: var(--ink-2); }
+  .tblwrap { overflow-x: auto; margin: 0 -4px; }
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .tbl th { text-align: right; font-weight: 600; color: var(--muted); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  .tbl td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  .tbl th:nth-child(-n+2), .tbl td:nth-child(-n+2) { text-align: left; }
+  .tbl td:nth-child(2) { white-space: normal; min-width: 9em; }
+  .tbl tbody tr { cursor: pointer; }
+  .tbl tbody tr:hover td { background: var(--hover); }
+  .tbl tbody tr[aria-selected="true"] td { background: var(--hover); }
+  .tbl tbody tr[aria-selected="true"] td:first-child { box-shadow: inset 3px 0 0 var(--s-blue); }
+  .tbl .nm { font-weight: 600; color: var(--ink); }
+  .tbl small { color: var(--muted); font-size: 11.5px; }
+  .simbar { display: inline-block; width: 52px; height: 6px; border-radius: 3px; background: var(--grid); vertical-align: middle; margin-right: 6px; position: relative; overflow: hidden; }
+  .simbar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--s-blue); border-radius: 3px; }
+  .lvls { display: inline-flex; gap: 3px; }
+  .lvls span { display: inline-block; min-width: 2.2em; text-align: center; font-size: 11.5px; padding: 0 3px; border-radius: 4px; background: rgba(127,127,120,0.12); }
+  .btn {
+    font: inherit; font-size: 13.5px; font-weight: 600; padding: 7px 14px; border-radius: 9px; border: 1px solid var(--ink);
+    background: var(--ink); color: var(--surface); cursor: pointer;
+  }
+  .btn:hover { opacity: .9; }
+  .btn[disabled] { opacity: .4; cursor: default; }
+  .prog { height: 6px; border-radius: 3px; background: var(--grid); overflow: hidden; margin-top: 10px; max-width: 360px; }
+  .prog i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .15s; }
+  .wf ul { margin: 10px 0 0; padding-left: 1.2em; line-height: 1.75; font-size: 14px; }
+  .wf .concl { margin-top: 10px; font-size: 14.5px; }
+  .how ol { margin: 8px 0 0; padding-left: 1.3em; line-height: 1.75; font-size: 13.5px; color: var(--ink-2); }
+  .how li + li { margin-top: 4px; }
+  .loading { padding: 40px 0; text-align: center; color: var(--muted); }
+  footer .disclaim { color: var(--ink-2); }
+  @media (max-width: 860px) {
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .tbl .hide-s, .simbar { display: none; }
+    .tbl td:nth-child(2) { min-width: 0; }
+    .tbl th, .tbl td { padding: 7px 5px; }
+    .tile .v { font-size: 18px; }
+    .verdict { font-size: 15px; }
+    .row { gap: 8px 12px; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header" id="siteHeader" data-page="compare"></header>
+<script src="assets/tools.js?v=11"></script>
+<script src="assets/site.js?v=5"></script>
+
+<main>
+  <h1 data-en="Pattern match">走势对比</h1>
+  <p class="sub" data-l="zh">选一段走势，在历史里找形状最像的时期，看那些时期<b>之后</b>怎么走，再检验这种对比过去准不准。历史不会一模一样地重演，但涨跌的节奏常常相似。<b>不是投资建议。</b></p>
+  <p class="sub" data-l="en">Pick a stretch of a chart, find the periods in history that looked most like it, and see what happened <b>after</b> them, then check how reliable this kind of comparison has been. History never repeats exactly, but its rhythm often rhymes. <b>Not financial advice.</b></p>
+
+  <section class="card" id="setCard">
+    <div class="row">
+      <label><span data-en="Compare">对比</span> <select id="symSel" aria-label="品种" data-en-aria-label="Symbol"></select></label>
+      <span class="grp">
+        <input type="date" id="fromIn" aria-label="开始日期" data-en-aria-label="Start date">
+        <span class="muted">→</span>
+        <input type="date" id="toIn" aria-label="结束日期" data-en-aria-label="End date">
+      </span>
+      <span class="seg" id="quickSeg" role="group" aria-label="最近一段" data-en-aria-label="Recent period"></span>
+    </div>
+    <div class="ov" id="ov"></div>
+    <div class="ov-hint" data-en="Drag on the chart above to pick a period, or drag the shaded part to move it. Blue marks are the similar periods found in this symbol's own history.">在上面的长期走势图上拖动可以选时段，拖动灰色那块可以移动它。蓝色是在它自己的历史里找到的相似时期。</div>
+    <div class="row opts">
+      <label><span data-en="Search in">在哪里找</span> <select id="poolSel">
+        <option value="idx" data-en="All indices (S&amp;P 500 back to 1871)">全部指数（标普 500 从 1871 年起）</option>
+        <option value="self" data-en="Only its own history">只找它自己的历史</option>
+        <option value="mkt" data-en="Same market (indices and stocks)">同一个市场（指数和个股）</option>
+        <option value="all" data-en="Everything (indices and stocks)">全部（指数和个股）</option>
+      </select></label>
+      <label><span data-en="Then look ahead">之后看多久</span> <select id="hSel"></select></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label class="chk" title="历史上同样的走势可能走得快一些或慢一些：也比 0.67 到 1.5 倍长的时期" data-en-title="A similar move in the past may have run faster or slower: also compare periods 0.67 to 1.5 times as long"><input type="checkbox" id="optStretch"> <span data-en="Allow faster or slower versions">允许快一些或慢一些</span></label>
+      <label class="chk" title="除了这一段本身，往前 2 倍和 4 倍长的走势也要像（大、中、小周期都比）" data-en-title="Besides the period itself, the run-up 2× and 4× as long must look alike too (big, medium and small cycles)"><input type="checkbox" id="optMulti"> <span data-en="Longer cycles must match too">大中小周期都要像</span></label>
+      <label class="chk" title="不光形状像，涨跌的幅度也要差不多" data-en-title="Not just the shape: the size of the moves should be similar too"><input type="checkbox" id="optAmp"> <span data-en="Similar size of moves">涨跌幅度也要接近</span></label>
+      <label class="chk" title="只在这一段开始以前的历史里找，“之后”也只用这一段结束以前已经知道的数据，避免事后诸葛亮" data-en-title="Only search history before this period starts, and only use what was known when it ended — no hindsight"><input type="checkbox" id="optBefore"> <span data-en="Only use earlier history">只用这段之前的历史</span></label>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </section>
+
+  <section class="card" id="resCard">
+    <div class="loading" id="loading" data-en="Loading…">加载中…</div>
+    <div id="res" hidden>
+      <p class="verdict" id="verdict"></p>
+      <div class="tiles" id="tiles"></div>
+      <div class="legend" id="legend"></div>
+      <div class="chart" id="chart"><div class="tip" id="tip" hidden></div></div>
+      <p class="note" id="chartNote"></p>
+      <h3 data-en="The most similar periods">最像的十个历史时期</h3>
+      <div class="tblwrap"><table class="tbl" id="tbl"></table></div>
+      <p class="note" id="tblNote"></p>
+    </div>
+  </section>
+
+  <section class="card wf" id="wfCard">
+    <div class="card-head"><div>
+      <h2 data-en="Has this worked before?">这个方法在这里准不准</h2>
+      <p class="hint" data-en="Goes back through this symbol's history and, every few months, pretends to stand on that day: using only data from before it, finds the similar periods, calls the direction from what happened after them, then compares with what really happened.">在这只自己的历史里，每隔几个月假装站在那一天：只用那天以前的数据找相似时期，按它们之后的涨跌判断方向，再和真实结果比。</p>
+    </div></div>
+    <button type="button" class="btn" id="wfBtn" data-en="Run the check">开始检验</button>
+    <div class="prog" id="wfProg" hidden><i></i></div>
+    <div id="wfOut"></div>
+  </section>
+
+  <section class="card how">
+    <details>
+      <summary><b data-en="How the comparison works">怎么算的</b></summary>
+      <ol data-l="zh">
+        <li>每只指数和股票用每周的收盘价；标普 500 在 1928 年以前接上 Shiller 整理的月度数据，所以能比到 1871 年。</li>
+        <li>把你选的这一段和历史上同样长的每一段都取 61 个等距的点，比两样：<b>形状</b>（对数价格的相关系数，看整体怎么涨怎么跌）和<b>节奏</b>（分成 10 小段，每小段涨跌的相关系数，看起伏是不是同步）。相似度 = 0.7 × 形状 + 0.3 × 节奏。</li>
+        <li><b>快一些或慢一些</b>：也比 0.67、0.8、1.25、1.5 倍长的历史时期（缩放成同样 61 个点）。表里的“快慢”就是那段历史比你选的这段长多少或短多少。</li>
+        <li><b>大中小周期</b>：除了这一段本身（小），也比往前 2 倍（中）和 4 倍（大）长的走势，三个按 0.5、0.3、0.2 加权。这样找到的历史时期，不光这一段像，所处的大趋势也像。</li>
+        <li>同一个历史时期（时间重叠一半以上）只留最像的一段，不同市场同一时期也算同一件事，免得一件事算好几次。</li>
+        <li><b>之后怎么走</b>：每一段相似时期结束后真实的涨跌（按同样的快慢换算时间）。上涨的比例给出 90% 的可信范围（Wilson 区间）：样本只有十段，范围通常很宽。</li>
+        <li><b>平时</b>：同一批历史里随便哪一天之后同样长的时间的涨跌。相似时期之后的结果只有明显不同于平时，才说明这次的走势有参考价值。</li>
+        <li><b>随机对照</b>：把历史换成同样长度、同样平均涨跌和波动的随机走势，再找一遍。几千段里挑最像的，随机走势也常常能有 80%–90% 的相似度，所以“很像”本身并不说明什么。</li>
+      </ol>
+      <ol data-l="en">
+        <li>Each index and stock uses weekly closing prices; before 1928 the S&amp;P 500 is extended with Robert Shiller's monthly data, so comparisons go back to 1871.</li>
+        <li>Your period and every period of the same length in history are sampled at 61 evenly spaced points and compared two ways: <b>shape</b> (correlation of log prices: the overall path) and <b>rhythm</b> (split into 10 parts, the correlation of each part's rise or fall: whether the swings line up). Similarity = 0.7 × shape + 0.3 × rhythm.</li>
+        <li><b>Faster or slower versions</b>: periods 0.67, 0.8, 1.25 and 1.5 times as long are compared too (squeezed to the same 61 points). “Speed” in the table shows how much longer or shorter that period was.</li>
+        <li><b>Longer cycles</b>: besides the period itself (small), the run-up 2× (medium) and 4× (big) as long is compared too, weighted 0.5, 0.3 and 0.2, so the matches also sit in a similar bigger trend.</li>
+        <li>Only the best match is kept from any one stretch of history (overlapping by more than half), even across different markets, so one event isn't counted several times.</li>
+        <li><b>What happened next</b>: the real move after each similar period ended (with time stretched the same way). The share that rose comes with a 90% range (Wilson interval); with only ten periods it is usually wide.</li>
+        <li><b>Usual</b>: the move over the same length of time after any day in the same history. Only if the similar periods were followed by something clearly different from usual does today's pattern tell you anything.</li>
+        <li><b>Random check</b>: the history is replaced with random paths of the same length, average change and volatility, and searched again. Picking the best of thousands, random paths often reach 80–90% similarity too, so “very similar” alone means little.</li>
+      </ol>
+    </details>
+  </section>
+
+  <footer>
+    <p class="disclaim" data-l="zh"><b>不是投资建议。</b>这一页只比较历史价格的形状，不考虑公司业绩、估值、利率、政策和新闻。相似的走势之后怎么走，只是历史上发生过的情况，不代表以后一定这样；上面的“随机对照”和“准不准”也说明了这一点。买卖前请自己研究，或者咨询持牌的理财顾问；只用亏得起的钱。</p>
+    <p class="disclaim" data-l="en"><b>Not financial advice.</b> This page only compares the shapes of past prices; it ignores earnings, valuation, interest rates, policy and news. What followed similar patterns is only what happened in the past, not what will happen next, as the random check and the track record above show. Do your own research or talk to a licensed adviser before buying or selling, and only invest money you can afford to lose.</p>
+    <p data-l="zh"><b>数据</b>：指数和个股是 <a href="https://finance.yahoo.com/" target="_blank" rel="noopener">雅虎财经 (Yahoo Finance)</a> 的日 K 线取每周最后一个收盘价（和<a href="stocks.html">股票页</a>是同一份数据，按拆股调整、不按分红调整）。
+    标普 500 在 1928 年以前、以及“扣除通胀”的那条，用的是 <a href="https://shillerdata.com/" target="_blank" rel="noopener">Robert Shiller</a> 整理的月度数据（月平均价，经 <a href="https://github.com/datasets/s-and-p-500" target="_blank" rel="noopener">datasets/s-and-p-500</a> 以公共领域许可发布）；1957 年以前是标普 500 的前身指数。
+    每天由 GitHub Actions 自动更新。所有计算都在你的浏览器里完成，不会把你的选择发到任何地方。</p>
+    <p data-l="en"><b>Data</b>: indices and stocks use the last daily close of each week from <a href="https://finance.yahoo.com/" target="_blank" rel="noopener">Yahoo Finance</a> (the same data as the <a href="stocks.html">Stocks page</a>, adjusted for splits but not dividends).
+    The S&amp;P 500 before 1928, and the inflation-adjusted series, use <a href="https://shillerdata.com/" target="_blank" rel="noopener">Robert Shiller</a>'s monthly data (monthly average prices, published in the public domain by <a href="https://github.com/datasets/s-and-p-500" target="_blank" rel="noopener">datasets/s-and-p-500</a>); before 1957 it is the S&amp;P 500's predecessor index.
+    Updated daily by GitHub Actions. Everything is worked out in your browser; your choices are not sent anywhere.</p>
+    <p><span data-en="Data is checked and updated daily by GitHub Actions · last checked: ">数据由 GitHub Actions 每天自动检查更新 · 上次检查：</span><span id="lastChecked">—</span></p>
+  </footer>
+</main>
+<script>GEP.applyLang();</script>
+
+<script src="assets/analog.js?v=1"></script>
+<script>
+"use strict";
+const A = window.GEPAnalog;
+const BASE = "data/stocks/";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LOCALE = GEP.en ? "en-AU" : "zh-CN";
+const getJson = p => fetch(p, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
+const pctS = (r, dp = 1) => r == null || !isFinite(r) ? "—" : (r > 0 ? "+" : "") + (r * 100).toFixed(dp) + "%";
+const ud = r => r > 0 ? "up" : r < 0 ? "dn" : "";
+const chg = (r, dp = 1) => `<span class="${ud(r)}">${pctS(r, dp)}</span>`;
+const share = p => p == null ? "—" : Math.round(p * 100) + "%";
+const ym = d => A.isoOf(d).slice(0, 7).replace("-", ".");
+const dayStr = d => GEP.fmt.day(A.isoOf(d));
+const monStr = d => GEP.fmt.month(A.isoOf(d).slice(0, 7));
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+// 涨跌颜色跟股票页的设置
+try {
+  const s0 = JSON.parse(localStorage.getItem("ge_p_stocks") || "null");
+  const updown = s0 && s0.updown || (GEP.en ? "green" : "red");
+  document.documentElement.classList.toggle("ud-green", updown === "green");
+} catch (e) {}
+
+// ============================================================
+//  设置（只存在这个浏览器里）
+// ============================================================
+const KEY = "ge_p_compare";
+const HS = [[91, "3 个月", "3 months"], [182, "半年", "6 months"], [365, "1 年", "1 year"], [730, "2 年", "2 years"], [1095, "3 年", "3 years"], [1826, "5 年", "5 years"]];
+const QUICK = [[182, "半年", "6M"], [365, "1年", "1Y"], [730, "2年", "2Y"], [1095, "3年", "3Y"], [1826, "5年", "5Y"], [3652, "10年", "10Y"]];
+const SCALES = [0.67, 0.8, 1, 1.25, 1.5];
+const DEF = { sym: "^GSPC", a: null, b: null, pool: "idx", h: 365, stretch: true, multi: true, amp: false, before: true };
+let st;
+try { st = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { st = Object.assign({}, DEF); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+// ============================================================
+//  数据
+// ============================================================
+const REAL = "SPX-REAL";   // 标普 500 扣除通胀（Shiller 月度），只在这一页
+const D = { list: [], by: {}, markets: {}, wk: null, ser: {} };
+const nameOf = s => T(s.zh, s.en);
+const mktOf = s => D.markets[s.m] ? T(D.markets[s.m].zh, D.markets[s.m].en) : "";
+const isIdx = s => s.t === "index";
+
+function series(y) {
+  if (D.ser[y]) return D.ser[y];
+  const sh = D.wk.shiller, info = D.by[y];
+  let ser = null;
+  if (y === REAL) {
+    const m0 = sh.m0, pts = sh.r.map((v, k) => [A.dayOf(monthAdd(m0, k) + "-15"), v]);
+    ser = A.makeSeries(y, pts, { step: 30.4 });
+  } else {
+    const w = D.wk.symbols[y];
+    if (!w) return null;
+    const d0 = A.dayOf(w.d0), last = A.dayOf(w.last);
+    const pts = w.w.map((v, k) => [Math.min(d0 + 7 * k, last), v]);
+    if (pts.length > 1 && pts[pts.length - 1][0] <= pts[pts.length - 2][0]) pts.splice(pts.length - 2, 1);
+    let dense = d0;
+    // 标普 500：1928 年以前接上 Shiller 的月度数据（按接头那个月的比例换算）
+    if (y === "^GSPC" && sh && sh.p.length) {
+      const k0 = monthDiff(sh.m0, w.d0.slice(0, 7));
+      if (k0 > 0 && k0 < sh.p.length) {
+        const f = w.w[0] / sh.p[k0];
+        const pre = [];
+        for (let k = 0; k < k0; k++) pre.push([A.dayOf(monthAdd(sh.m0, k) + "-15"), sh.p[k] * f]);
+        pts.unshift(...pre);
+      }
+    }
+    ser = A.makeSeries(y, pts, { dense });
+  }
+  if (ser) { ser.info = info; D.ser[y] = ser; }
+  return ser;
+}
+function monthAdd(m, k) { const t = +m.slice(0, 4) * 12 + (+m.slice(5, 7) - 1) + k; return Math.floor(t / 12) + "-" + String(t % 12 + 1).padStart(2, "0"); }
+function monthDiff(a, b) { return (+b.slice(0, 4) * 12 + +b.slice(5, 7)) - (+a.slice(0, 4) * 12 + +a.slice(5, 7)); }
+
+function poolOf(kind, y) {
+  const me = D.by[y];
+  let ids;
+  if (kind === "self") ids = [y];
+  else if (kind === "idx") ids = D.list.filter(s => isIdx(s) && s.y !== REAL).map(s => s.y);   // 扣除通胀的那条只在选它的时候用（别的都是名义价格）
+  else if (kind === "mkt") ids = D.list.filter(s => s.m === me.m && s.y !== REAL).map(s => s.y);
+  else ids = D.list.filter(s => s.y !== REAL).map(s => s.y);
+  if (!ids.includes(y)) ids.unshift(y);
+  return ids.map(series).filter(Boolean);
+}
+
+// ============================================================
+//  设置区
+// ============================================================
+function renderControls() {
+  const groups = [];
+  for (const [m, mk] of Object.entries(D.markets)) {
+    const idx = D.list.filter(s => s.m === m && isIdx(s)), stk = D.list.filter(s => s.m === m && !isIdx(s));
+    if (idx.length) groups.push([T(mk.zh + " · 指数", mk.en + " · indices"), idx]);
+    if (stk.length) groups.push([T(mk.zh + " · 个股", mk.en + " · stocks"), stk]);
+  }
+  $("symSel").innerHTML = groups.map(([g, xs]) => `<optgroup label="${esc(g)}">${xs.map(s => `<option value="${esc(s.y)}">${esc(nameOf(s))}${s.y === REAL ? "" : " · " + esc(s.y)}</option>`).join("")}</optgroup>`).join("");
+  $("symSel").value = st.sym;
+  $("symSel").onchange = () => { st.sym = $("symSel").value; clampRange(true); save(); renderRange(); schedule(); };
+  $("hSel").innerHTML = HS.map(([d, zh, en]) => `<option value="${d}">${T(zh, en)}</option>`).join("");
+  $("hSel").value = String(st.h);
+  $("hSel").onchange = () => { st.h = +$("hSel").value; save(); schedule(); };
+  $("poolSel").value = st.pool;
+  $("poolSel").onchange = () => { st.pool = $("poolSel").value; save(); schedule(); };
+  for (const [id, k] of [["optStretch", "stretch"], ["optMulti", "multi"], ["optAmp", "amp"], ["optBefore", "before"]]) {
+    $(id).checked = !!st[k];
+    $(id).onchange = () => { st[k] = $(id).checked; save(); schedule(); };
+  }
+  $("quickSeg").innerHTML = QUICK.map(([d, zh, en]) => `<button type="button" data-d="${d}">${T(zh, en)}</button>`).join("");
+  $("quickSeg").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const ser = series(st.sym);
+    st.b = A.isoOf(ser.last); st.a = A.isoOf(ser.last - +b.dataset.d);
+    clampRange(false); save(); renderRange(); schedule();
+  };
+  const onDate = () => {
+    if (!$("fromIn").value || !$("toIn").value) return;
+    st.a = $("fromIn").value; st.b = $("toIn").value;
+    clampRange(false); save(); renderRange(); schedule();
+  };
+  $("fromIn").onchange = onDate; $("toIn").onchange = onDate;
+}
+
+// 时段不能超出这只的数据；换了品种时，如果原来的时段在它的数据范围外，就改成最近两年
+function clampRange(symChanged) {
+  const ser = series(st.sym);
+  let a = st.a ? A.dayOf(st.a) : null, b = st.b ? A.dayOf(st.b) : null;
+  if (a == null || b == null || (symChanged && (b > ser.last + 7 || a < ser.d0 - 7)) || b <= a) { b = ser.last; a = b - 730; }
+  b = Math.min(Math.max(b, ser.d0 + 30), ser.last);
+  a = Math.max(Math.min(a, b - 30), ser.d0);
+  st.a = A.isoOf(a); st.b = A.isoOf(b);
+}
+
+function renderRange() {
+  const ser = series(st.sym);
+  $("symSel").value = st.sym;
+  for (const id of ["fromIn", "toIn"]) { $(id).min = A.isoOf(ser.d0); $(id).max = A.isoOf(ser.last); }
+  $("fromIn").value = st.a; $("toIn").value = st.b;
+  const len = A.dayOf(st.b) - A.dayOf(st.a), atEnd = A.dayOf(st.b) >= ser.last - 3;
+  $("quickSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", atEnd && Math.abs(+b.dataset.d - len) <= 3));
+  renderOverview();
+}
+
+// ============================================================
+//  长期走势图（可以拖动选时段）
+// ============================================================
+let OV = null;
+function renderOverview() {
+  const ser = series(st.sym), box = $("ov");
+  const W = box.clientWidth || 600, H = innerWidth < 640 ? 84 : 100, pb = 16, n = 400;
+  const d0 = ser.d0, d1 = ser.last;
+  const ys = A.path(ser, d0, d1, n);
+  let mn = Infinity, mx = -Infinity; for (const v of ys) { if (v < mn) mn = v; if (v > mx) mx = v; }
+  const X = d => (d - d0) / (d1 - d0) * W, Y = v => 4 + (1 - (v - mn) / ((mx - mn) || 1)) * (H - pb - 8);
+  const line = Array.from(ys, (v, i) => (i ? "L" : "M") + (i * W / (n - 1)).toFixed(1) + " " + Y(v).toFixed(1)).join("");
+  const a = A.dayOf(st.a), b = A.dayOf(st.b);
+  // 年份刻度
+  const y0 = +A.isoOf(d0).slice(0, 4), y1 = +A.isoOf(d1).slice(0, 4), span = y1 - y0;
+  const stepY = [1, 2, 5, 10, 20, 25, 50].find(s => span / s <= (W < 500 ? 5 : 9)) || 50;
+  let ticks = "";
+  for (let y = Math.ceil(y0 / stepY) * stepY; y <= y1; y += stepY) {
+    const x = X(A.dayOf(y + "-01-01"));
+    if (x < 14 || x > W - 14) continue;
+    ticks += `<line x1="${x}" x2="${x}" y1="${H - pb}" y2="${H - pb + 3}" stroke="var(--axis)"/><text class="ax" x="${x}" y="${H - 3}" text-anchor="middle">${y}</text>`;
+  }
+  const hits = (RES && RES.matches || []).filter(m => m.id === st.sym)
+    .map(m => `<rect x="${X(m.s)}" y="2" width="${Math.max(2, X(m.e) - X(m.s))}" height="${H - pb - 2}" fill="var(--hit-bg)"/>`).join("");
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(T("长期走势，灰色是选中的时段", "Long-term chart; the shaded part is the selected period"))}">
+    ${hits}
+    <rect id="ovSel" x="${X(a)}" y="1" width="${Math.max(2, X(b) - X(a))}" height="${H - pb - 1}" fill="var(--sel-bg)" stroke="var(--ink)" stroke-width="1" rx="2"/>
+    <path d="${line}" fill="none" stroke="var(--ink-2)" stroke-width="1.4" stroke-linejoin="round"/>
+    <line x1="0" x2="${W}" y1="${H - pb}" y2="${H - pb}" stroke="var(--grid)"/>
+    ${ticks}
+  </svg>`;
+  OV = { X, W, d0, d1, toDay: x => d0 + Math.max(0, Math.min(W, x)) / W * (d1 - d0) };
+}
+
+// 拖动：在选中块里面 = 移动；在边上 = 改开始或结束；在外面 = 重新选
+(function brush() {
+  const box = $("ov");
+  let drag = null;
+  const xOf = e => { const r = box.getBoundingClientRect(); return (e.clientX - r.left) / r.width * OV.W; };
+  box.addEventListener("pointerdown", e => {
+    if (!OV) return;
+    const x = xOf(e), a = A.dayOf(st.a), b = A.dayOf(st.b), xa = OV.X(a), xb = OV.X(b), edge = 7;
+    if (Math.abs(x - xa) <= edge) drag = { mode: "a" };
+    else if (Math.abs(x - xb) <= edge) drag = { mode: "b" };
+    else if (x > xa && x < xb) drag = { mode: "move", x0: x, a, b };
+    else drag = { mode: "new", x0: x };
+    box.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  box.addEventListener("pointermove", e => {
+    if (!OV) return;
+    const x = xOf(e);
+    if (!drag) {
+      const xa = OV.X(A.dayOf(st.a)), xb = OV.X(A.dayOf(st.b));
+      box.querySelector("svg").style.cursor = Math.abs(x - xa) <= 7 || Math.abs(x - xb) <= 7 ? "ew-resize" : x > xa && x < xb ? "grab" : "crosshair";
+      return;
+    }
+    let a = A.dayOf(st.a), b = A.dayOf(st.b);
+    if (drag.mode === "a") a = OV.toDay(x);
+    else if (drag.mode === "b") b = OV.toDay(x);
+    else if (drag.mode === "move") {
+      const dd = OV.toDay(x) - OV.toDay(drag.x0), len = drag.b - drag.a;
+      a = Math.max(OV.d0, Math.min(OV.d1 - len, drag.a + dd)); b = a + len;
+    } else { a = OV.toDay(Math.min(x, drag.x0)); b = OV.toDay(Math.max(x, drag.x0)); }
+    if (a > b) [a, b] = [b, a];
+    st.a = A.isoOf(a); st.b = A.isoOf(b);
+    const r = $("ovSel");
+    if (r) { r.setAttribute("x", OV.X(a)); r.setAttribute("width", Math.max(2, OV.X(b) - OV.X(a))); }
+    $("fromIn").value = st.a; $("toIn").value = st.b;
+  });
+  const end = () => {
+    if (!drag) return;
+    drag = null;
+    if (A.dayOf(st.b) - A.dayOf(st.a) < 20) { st.a = A.isoOf(A.dayOf(st.b) - 182); }
+    clampRange(false); save(); renderRange(); schedule();
+  };
+  box.addEventListener("pointerup", end);
+  box.addEventListener("pointercancel", end);
+})();
+
+// ============================================================
+//  计算
+// ============================================================
+let RES = null, RB = null, sel = 0, runT = null, runId = 0;
+function schedule() { clearTimeout(runT); runT = setTimeout(run, 120); }
+function opts() {
+  return { scales: st.stretch ? SCALES : [1], multi: st.multi, amp: st.amp, before: st.before, H: st.h, K: 10 };
+}
+function checkRange() {
+  const ser = series(st.sym), a = A.dayOf(st.a), b = A.dayOf(st.b), len = b - a;
+  const minLen = ser.step > 20 ? 610 : 182;
+  if (len < minLen) return ser.step > 20
+    ? T("这条是月度数据，时段至少要选 20 个月。", "This series is monthly: pick at least 20 months.")
+    : T("时段至少要选半年（太短的走势比不出什么）。", "Pick at least six months (shorter stretches are too noisy to compare).");
+  return "";
+}
+function run() {
+  const id = ++runId;
+  const bad = checkRange();
+  $("msg").textContent = bad;
+  WF = null; renderWF();
+  if (bad) { RES = null; $("res").hidden = true; $("loading").hidden = false; $("loading").textContent = bad; renderOverview(); return; }
+  const u = new URL(location.href);
+  u.searchParams.set("s", st.sym); u.searchParams.set("a", st.a); u.searchParams.set("b", st.b);
+  history.replaceState(null, "", u.href);
+  const tSer = series(st.sym), a = A.dayOf(st.a), b = A.dayOf(st.b);
+  const pool = poolOf(st.pool, st.sym), o = opts();
+  RES = A.search(tSer, a, b, pool, o);
+  RB = null; sel = 0;
+  if (!RES || !RES.matches.length) {
+    $("res").hidden = true; $("loading").hidden = false;
+    $("loading").textContent = RES ? T("在选的范围里没有找到可以比的历史时期。可以换“在哪里找”，或者把“只用这段之前的历史”关掉。", "No periods to compare with in this search. Try searching in more places, or untick “Only use earlier history”.")
+      : T("这一段前面的数据不够，比不了。", "Not enough data around this period to compare.");
+    renderOverview(); return;
+  }
+  RES.tSer = tSer; RES.pool = pool; RES.opt = o;
+  $("loading").hidden = true; $("res").hidden = false;
+  renderAll();
+  // 随机对照慢一些，先把结果画出来再算
+  setTimeout(() => {
+    if (id !== runId) return;
+    RB = A.randomBaseline(tSer, a, b, pool, o, pool.length > 30 ? 1 : 2);
+    if (id === runId) { renderVerdict(); renderTiles(); }
+  }, 60);
+}
+
+function renderAll() { renderVerdict(); renderTiles(); renderLegend(); renderChart(); renderTable(); renderOverview(); }
+
+// ============================================================
+//  结论和数字
+// ============================================================
+const hName = () => T(...HS.find(h => h[0] === st.h).slice(1));
+const symName = y => D.by[y] ? nameOf(D.by[y]) : y;
+function lean() {
+  const s = RES.stats, b = RES.base;
+  if (!s.n || s.n < 5 || !b) return null;
+  if (s.ci[0] > b.up) return 1;
+  if (s.ci[1] < b.up) return -1;
+  return 0;
+}
+function renderVerdict() {
+  const R = RES, m = R.matches[0], s = R.stats, b = R.base, h = hName();
+  let t = T(`和 <b>${esc(symName(st.sym))}</b> 这一段（${ym(R.a)}–${ym(R.b)}）最像的是 <b>${esc(symName(m.id))} ${ym(m.s)}–${ym(m.e)}</b>，相似度 <b>${Math.round(m.score * 100)}%</b>。`,
+    `The period most like <b>${esc(symName(st.sym))}</b> ${ym(R.a)}–${ym(R.b)} is <b>${esc(symName(m.id))} ${ym(m.s)}–${ym(m.e)}</b>, ${Math.round(m.score * 100)}% similar. `);
+  const L = lean();
+  if (R.matches.length < 5) t += T(` 但历史里只找到 ${R.matches.length} 段可以比的时期，太少，看不出之后怎么走。`, ` But only ${R.matches.length} comparable period${R.matches.length > 1 ? "s were" : " was"} found in history, too few to say what came next.`);
+  else if (!s.n || s.n < 5) t += T(` 但只有 ${s.n || 0} 段之后有完整的 ${h} 数据，看不出之后怎么走。`, ` But only ${s.n || 0} of them have a full ${h} afterwards, too few to say what came next.`);
+  else {
+    t += T(` 最像的 ${s.n} 段之后 ${h}：<b>${s.up} 段上涨</b>，中间值 ${chg(s.med)}；平时同样的时间上涨的比例是 ${share(b && b.up)}。`,
+      ` In the ${h} after the ${s.n} closest periods, <b>${s.up} rose</b>, with a middle result of ${chg(s.med)}; usually ${share(b && b.up)} of such stretches rose.`);
+    t += " " + (L === 1 ? `<span class="pill up">${T("比平时更常上涨", "Rose more often than usual")}</span>`
+      : L === -1 ? `<span class="pill dn">${T("比平时更常下跌", "Fell more often than usual")}</span>`
+      : `<span class="pill">${T("和平时差不多，看不出方向", "No different from usual")}</span>`);
+  }
+  $("verdict").innerHTML = t;
+}
+function renderTiles() {
+  const R = RES, m = R.matches[0], s = R.stats, b = R.base, h = hName();
+  const tiles = [];
+  tiles.push([T("最像的一段", "Closest match"), `${Math.round(m.score * 100)}%`,
+    `${esc(symName(m.id))}<br>${ym(m.s)}–${ym(m.e)}${Math.abs(m.sc - 1) > 0.01 ? T(`（快慢 ×${m.sc}）`, ` (speed ×${m.sc})`) : ""}`]);
+  tiles.push([T(`相似时期之后 ${h}`, `${h} after similar periods`), s.n ? `${s.up} / ${s.n} ${T("上涨", "rose")}` : "—",
+    s.n ? T(`上涨比例 90% 可信范围 ${share(s.ci[0])}–${share(s.ci[1])}<br>中间值 ${chg(s.med)}，最好 ${chg(s.best)}，最差 ${chg(s.worst)}`,
+      `90% range for the share that rose: ${share(s.ci[0])}–${share(s.ci[1])}<br>Middle ${chg(s.med)}, best ${chg(s.best)}, worst ${chg(s.worst)}`) : T("之后的数据还不够", "Not enough data afterwards yet")]);
+  tiles.push([T(`平时之后 ${h}`, `Any day, ${h} later`), b ? share(b.up) + T(" 上涨", " rose") : "—",
+    b ? T(`同一批历史里随便哪天开始<br>中间值 ${chg(b.med)}，一半在 ${pctS(b.q25)} 到 ${pctS(b.q75)} 之间`, `Starting on any day in the same history<br>Middle ${chg(b.med)}, half between ${pctS(b.q25)} and ${pctS(b.q75)}`) : ""]);
+  if (RB) {
+    const gap = m.score - RB.best;
+    tiles.push([T("随机对照", "Random check"), `${Math.round(RB.best * 100)}%`,
+      T(`随机走势里最像的一段也有这么像（第 10 像的 ${Math.round(RB.kth * 100)}%）。`, `How alike the best random path was (10th best ${Math.round(RB.kth * 100)}%). `) +
+      (gap > 0.03 ? T("真实历史比随机巧合更像一些。", "Real history matched better than chance.") : T("真实历史<b>并不比</b>随机巧合更像。", "Real history matched <b>no better</b> than chance."))]);
+  } else tiles.push([T("随机对照", "Random check"), "…", T("正在用随机走势再找一遍…", "Searching random paths…")]);
+  $("tiles").innerHTML = tiles.map(([k, v, s2]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s2}</div></div>`).join("");
+}
+
+// ============================================================
+//  主图：左边是这一段和选中的相似时期，右边是之后
+// ============================================================
+function renderLegend() {
+  const R = RES, m = R.matches[sel];
+  const k = scaleK(m);
+  const items = [
+    [`<span class="sw" style="border-color:var(--ink)"></span>`, T(`${esc(symName(st.sym))}（这一段${R.actual ? "和之后真实的走势" : ""}）`, `${esc(symName(st.sym))} (this period${R.actual ? " and what really came next" : ""})`)],
+    [`<span class="sw" style="border-color:var(--s-blue)"></span>`, T(`第 ${sel + 1} 像：${esc(symName(m.id))} ${ym(m.s)}–${ym(m.e)}`, `No. ${sel + 1}: ${esc(symName(m.id))} ${ym(m.s)}–${ym(m.e)}`) + (Math.abs(k - 1) > 0.15 ? T(`（幅度缩放 ×${k.toFixed(2)}）`, ` (scaled ×${k.toFixed(2)})`) : "")],
+    [`<span class="sw dash" style="border-color:var(--s-blue)"></span>`, T("它之后真实的涨跌", "What it did next")],
+    [`<span class="sw band" style="background:var(--fan-1)"></span><span class="sw" style="border-color:var(--s-orange);margin-left:-4px"></span>`, T(`${R.stats.n || R.matches.length} 段相似时期之后：中间值和中间一半的范围`, `After the ${R.stats.n || R.matches.length} similar periods: middle and middle half`)],
+  ];
+  if (R.base) items.push([`<span class="sw dash" style="border-color:var(--s-gray)"></span>`, T("平时的中间值", "Usual middle")]);
+  $("legend").innerHTML = items.map(([sw, t]) => `<span>${sw}${t}</span>`).join("");
+  $("chartNote").textContent = T("左边的蓝线只是用来对比形状（结尾对在这一段的结尾，幅度按比例缩放到最贴合）；右边的“之后”都是那些历史时期真实的涨跌幅度，时间按它们的快慢换算过。浅橙色是十段里涨得第 2 到第 9 的范围。",
+    "On the left the blue line is only there to compare shapes (its end placed on this period's end and its size scaled for the closest fit); on the right, everything is the real percentage move after those periods, with time stretched by their speed. The light orange band covers all but the best and worst.");
+}
+// 相似时期画在图上时的幅度缩放：结尾对齐，按最小二乘让两条线尽量重合
+function scaleK(m) {
+  const R = RES, t = A.path(R.tSer, R.a, R.b, 121), c = A.path(m.ser, m.s, m.e, 121), te = t[120], ce = c[120];
+  let sxy = 0, sxx = 0;
+  for (let i = 0; i < 121; i++) { sxy += (t[i] - te) * (c[i] - ce); sxx += (c[i] - ce) ** 2; }
+  const k = sxx ? sxy / sxx : 1;
+  return k > 0.05 ? k : 1;
+}
+
+let CH = null;
+function renderChart() {
+  const R = RES, m = R.matches[sel], box = $("chart");
+  const W = box.clientWidth || 700, H = innerWidth < 640 ? 300 : 380;
+  const pad = { l: 8, r: 58, t: 22, b: 24 };
+  const NP = 241, NF = A.NF;
+  const a = R.a, b = R.b, x1 = b + R.H;
+  const X = d => pad.l + (d - a) / (x1 - a) * (W - pad.l - pad.r);
+  const tp = A.path(R.tSer, a, b, NP), yb = A.at(R.tSer, b);
+  const ap = A.path(m.ser, m.s, m.e, NP), k = scaleK(m), ae = ap[NP - 1];
+  const mapped = Array.from(ap, v => (v - ae) * k + yb);
+  const fd = j => b + R.H * j / (NF - 1);
+  const lf = r => r == null || isNaN(r) ? null : yb + Math.log(1 + r);
+  const selF = Array.from(m.fut, lf);
+  const F = R.fan, q = key => F[key].map(lf);
+  const q10 = q("q10"), q25 = q("q25"), q50 = q("q50"), q75 = q("q75"), q90 = q("q90");
+  const act = R.actual ? Array.from(R.actual, lf) : null;
+  const baseEnd = R.base ? yb + Math.log(1 + R.base.med) : null;
+  // 纵轴范围
+  let mn = Infinity, mx = -Infinity;
+  const take = v => { if (v != null && isFinite(v)) { if (v < mn) mn = v; if (v > mx) mx = v; } };
+  tp.forEach(take); mapped.forEach(take); selF.forEach(take); q10.forEach(take); q90.forEach(take); if (act) act.forEach(take); take(baseEnd);
+  const padY = (mx - mn) * 0.06 || 0.05; mn -= padY; mx += padY;
+  const Y = v => pad.t + (1 - (v - mn) / (mx - mn)) * (H - pad.t - pad.b);
+  const P = (pts) => { let s = "", on = false; for (const [d, v] of pts) { if (v == null || !isFinite(v)) { on = false; continue; } s += (on ? "L" : "M") + X(d).toFixed(1) + " " + Y(v).toFixed(1); on = true; } return s; };
+  const td = i => a + (b - a) * i / (NP - 1);
+  const band = (lo, hi) => {
+    const up = [], dn = [];
+    for (let j = 0; j < NF; j++) if (lo[j] != null && hi[j] != null) { up.push([fd(j), hi[j]]); dn.unshift([fd(j), lo[j]]); }
+    if (up.length < 2) return "";
+    return "M" + up.concat(dn).map(([d, v]) => X(d).toFixed(1) + " " + Y(v).toFixed(1)).join("L") + "Z";
+  };
+  // 刻度
+  const ticksY = priceTicks(Math.exp(mn), Math.exp(mx));
+  const grid = ticksY.map(p => { const y = Y(Math.log(p)); return `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y}" y2="${y}" stroke="var(--chart-grid)"/><text class="ax" x="${W - pad.r + 6}" y="${y + 4}">${fmtP(p)}</text>`; }).join("");
+  const xt = timeTicks(a, x1, W < 520 ? 4 : 7).map(([d, t]) => `<line x1="${X(d)}" x2="${X(d)}" y1="${H - pad.b}" y2="${H - pad.b + 4}" stroke="var(--axis)"/><text class="ax" x="${X(d)}" y="${H - 6}" text-anchor="middle">${t}</text>`).join("");
+  const now = b >= R.tSer.last - 3;
+  box.querySelector("svg") && box.querySelector("svg").remove();
+  box.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(T("这一段、最像的历史时期和之后的涨跌", "This period, the closest historical match and what followed"))}">
+    <rect x="${X(b)}" y="${pad.t - 16}" width="${X(x1) - X(b)}" height="${H - pad.b - pad.t + 16}" fill="var(--after-bg)"/>
+    ${grid}
+    <line x1="${pad.l}" x2="${W - pad.r}" y1="${H - pad.b}" y2="${H - pad.b}" stroke="var(--axis)"/>
+    ${xt}
+    <line x1="${X(b)}" x2="${X(b)}" y1="${pad.t - 16}" y2="${H - pad.b}" stroke="var(--axis)" stroke-dasharray="3 3"/>
+    <text class="lbl" x="${X(b) + 6}" y="${pad.t - 5}">${T("之后 " + hName(), hName() + " after")}</text>
+    <text class="lbl" x="${X(b) - 6}" y="${pad.t - 5}" text-anchor="end">${now ? T("最新", "Latest") : T("这段结束", "Period ends")}</text>
+    <path d="${band(q10, q90)}" fill="var(--fan-2)"/>
+    <path d="${band(q25, q75)}" fill="var(--fan-1)"/>
+    <path d="${P(q50.map((v, j) => [fd(j), v]))}" fill="none" stroke="var(--s-orange)" stroke-width="2" stroke-linejoin="round"/>
+    ${baseEnd != null ? `<path d="M${X(b)} ${Y(yb)}L${X(x1)} ${Y(baseEnd)}" stroke="var(--s-gray)" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>` : ""}
+    <path d="${P(mapped.map((v, i) => [td(i), v]))}" fill="none" stroke="var(--s-blue)" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+    <path d="${P(selF.map((v, j) => [fd(j), v]))}" fill="none" stroke="var(--s-blue)" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+    ${act ? `<path d="${P(act.map((v, j) => [fd(j), v]))}" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>` : ""}
+    <path d="${P(Array.from(tp, (v, i) => [td(i), v]))}" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="${X(b)}" cy="${Y(yb)}" r="4" fill="var(--ink)" stroke="var(--surface)" stroke-width="2"/>
+    <line id="cx" x1="0" x2="0" y1="${pad.t - 16}" y2="${H - pad.b}" stroke="var(--ink-2)" stroke-width="1" visibility="hidden"/>
+    <rect x="${pad.l}" y="0" width="${W - pad.l - pad.r}" height="${H}" fill="transparent" id="hit"/>
+  </svg>`);
+  CH = { X, a, b, x1, W, pad, tp, mapped, selF, q25, q50, q75, act, NP, m, yb };
+}
+function fmtP(p) {
+  const a = Math.abs(p);
+  return p.toLocaleString(LOCALE, { maximumFractionDigits: a >= 100 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : 3 });
+}
+// 对数坐标的价格刻度：范围不大时用整齐的等差数，范围很大时用 1、2、5 × 10 的几次方
+function priceTicks(lo, hi) {
+  const out = [];
+  if (hi / lo > 4) {
+    for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++)
+      for (const f of hi / lo > 60 ? [1] : [1, 2, 5]) { const v = f * 10 ** e; if (v >= lo && v <= hi) out.push(v); }
+    return out;
+  }
+  const raw = (hi - lo) / 5, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(x => x * mag).find(s => s >= raw);
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) out.push(+v.toPrecision(12));
+  return out;
+}
+function timeTicks(d0, d1, max) {
+  const yrs = (d1 - d0) / 365.25, out = [];
+  if (yrs > 2.5) {
+    const step = [1, 2, 5, 10, 20, 25, 50].find(s => yrs / s <= max) || 50;
+    for (let y = Math.ceil(+A.isoOf(d0).slice(0, 4) / step) * step; ; y += step) { const d = A.dayOf(y + "-01-01"); if (d > d1) break; if (d >= d0) out.push([d, String(y)]); }
+  } else {
+    const step = [1, 2, 3, 6].find(s => yrs * 12 / s <= max) || 6;
+    let m = A.isoOf(d0).slice(0, 7);
+    for (let i = 0; i < 80; i++) {
+      m = monthAdd(m, 1);
+      const d = A.dayOf(m + "-01");
+      if (d > d1) break;
+      if ((+m.slice(5, 7) - 1) % step === 0) out.push([d, m.slice(5) === "01" ? m.slice(0, 4) : GEP.en ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+m.slice(5) - 1] : +m.slice(5) + "月"]);
+    }
+  }
+  return out;
+}
+
+// 鼠标移上去：这一天两条线各是多少
+(function hover() {
+  const box = $("chart"), tip = $("tip");
+  const hide = () => { tip.hidden = true; const c = box.querySelector("#cx"); if (c) c.setAttribute("visibility", "hidden"); };
+  box.addEventListener("pointerleave", hide);
+  box.addEventListener("pointermove", e => {
+    if (!CH) return;
+    const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * CH.W;
+    const d = CH.a + (x - CH.pad.l) / (CH.W - CH.pad.l - CH.pad.r) * (CH.x1 - CH.a);
+    if (d < CH.a || d > CH.x1) return hide();
+    const c = box.querySelector("#cx"); c.setAttribute("x1", x); c.setAttribute("x2", x); c.setAttribute("visibility", "visible");
+    const m = CH.m, ex = Math.exp(CH.yb);
+    let h;
+    if (d <= CH.b) {
+      const i = Math.round((d - CH.a) / (CH.b - CH.a) * (CH.NP - 1));
+      const ad = m.e - (CH.b - d) * m.sc;
+      h = `<div><b>${dayStr(d)}</b></div><div class="r"><span>${esc(symName(st.sym))}</span><b>${fmtP(Math.exp(CH.tp[i]))}</b></div>
+        <div class="r"><span style="color:var(--s-blue)">${T("相似时期", "Match")}</span><span>${dayStr(ad)}</span></div>`;
+    } else {
+      const j = Math.round((d - CH.b) / (CH.x1 - CH.b) * (A.NF - 1)), rel = v => v == null ? null : Math.exp(v) / ex - 1;
+      const mo = Math.round((d - CH.b) / 30.44);
+      h = `<div><b>${T(`之后第 ${mo} 个月`, `${mo} month${mo === 1 ? "" : "s"} later`)}</b> <span class="muted">${monStr(d)}</span></div>
+        <div class="r"><span style="color:var(--s-blue)">${T("第 " + (sel + 1) + " 像之后", "No. " + (sel + 1) + " after")}</span>${chg(rel(CH.selF[j]))}</div>
+        <div class="r"><span style="color:var(--s-orange)">${T("中间值", "Middle")}</span>${chg(rel(CH.q50[j]))}</div>
+        <div class="r"><span>${T("中间一半", "Middle half")}</span><span>${pctS(rel(CH.q25[j]))} ~ ${pctS(rel(CH.q75[j]))}</span></div>
+        ${CH.act && CH.act[j] != null ? `<div class="r"><span>${T("真实", "Actual")}</span>${chg(rel(CH.act[j]))}</div>` : ""}`;
+    }
+    tip.innerHTML = h; tip.hidden = false;
+    const tw = tip.offsetWidth, px = (x / CH.W) * r.width;
+    tip.style.left = (px + 14 + tw > r.width ? px - tw - 14 : px + 14) + "px";
+    tip.style.top = "8px";
+  });
+})();
+
+// ============================================================
+//  表：最像的十个历史时期
+// ============================================================
+function renderTable() {
+  const R = RES, h = hName(), multi = R.levels.length > 1;
+  const lvTxt = { 1: T("小", "S"), 2: T("中", "M"), 4: T("大", "L") };
+  const head = `<thead><tr><th>#</th><th>${T("历史时期", "Period")}</th><th>${T("相似度", "Similarity")}</th>
+    <th class="hide-s" title="${esc(T("分成 10 小段，涨跌方向相同的有几段", "Of 10 parts, how many moved the same way"))}">${T("方向相同", "Same direction")}</th>
+    ${multi ? `<th class="hide-s" title="${esc(T("小 = 这一段本身，中 = 往前 2 倍长，大 = 往前 4 倍长", "S = the period itself, M = 2× as long, L = 4× as long"))}">${T("大中小周期", "Cycles")}</th>` : ""}
+    <th class="hide-s">${T("那段涨跌", "Its move")}</th><th>${T("之后 " + h, h + " after")}</th></tr></thead>`;
+  const rows = R.matches.map((m, i) => {
+    const s = D.by[m.id];
+    const lv = multi ? `<td class="hide-s"><span class="lvls">${R.levels.slice().reverse().map(k => `<span title="${lvTxt[k]}">${lvTxt[k]} ${m.lv[k] == null ? "—" : Math.round(m.lv[k] * 100)}</span>`).join("")}</span></td>` : "";
+    const after = m.done ? chg(m.fret) : `<small>${T("数据不够", "not yet")}</small>`;
+    return `<tr data-i="${i}" aria-selected="${i === sel}" tabindex="0">
+      <td>${i + 1}</td>
+      <td><span class="nm">${esc(s ? nameOf(s) : m.id)}</span> <small>${esc(s ? mktOf(s) : "")}</small><br>
+        <span class="num" style="white-space:nowrap">${ym(m.s)}–${ym(m.e)}</span>${Math.abs(m.sc - 1) > 0.01 ? ` <small>${T(m.sc > 1 ? "慢" : "快", m.sc > 1 ? "slower" : "faster")} ×${m.sc}</small>` : ""}</td>
+      <td><span class="simbar"><i style="width:${Math.max(0, m.score) * 100}%"></i></span>${Math.round(m.score * 100)}%</td>
+      <td class="hide-s">${m.dir} / 10</td>
+      ${lv}
+      <td class="hide-s">${chg(m.ret)}</td>
+      <td>${after}</td></tr>`;
+  }).join("");
+  $("tbl").innerHTML = head + `<tbody>${rows}</tbody>`;
+  $("tbl").querySelectorAll("tbody tr").forEach(tr => {
+    const pick = () => { sel = +tr.dataset.i; renderLegend(); renderChart(); $("tbl").querySelectorAll("tbody tr").forEach(x => x.setAttribute("aria-selected", x === tr)); };
+    tr.onclick = pick;
+    tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
+  });
+  const lvNote = multi ? T(`大中小周期：这一段本身和往前 ${R.levels.includes(4) ? "2 倍、4 倍" : "2 倍"}长的走势各自的相似度。`, `Cycles: similarity of the period itself and of the run-up ${R.levels.includes(4) ? "2× and 4×" : "2×"} as long. `) :
+    (st.multi ? T("这一段前面的数据不够长，没有比大中周期。", "Not enough data before this period to compare the longer cycles. ") : "");
+  $("tblNote").textContent = T(`点一行，上面的图就换成那一段。共比较了 ${R.count.toLocaleString(LOCALE)} 段历史。`, `Click a row to show it in the chart. ${R.count.toLocaleString(LOCALE)} historical stretches were compared. `) + lvNote +
+    (st.before ? T("只用了这一段开始以前的历史；“之后”只算到这一段结束为止已经知道的数据。", "Only history before this period was searched, and “after” only uses what was known when it ended.") : "");
+}
+
+// ============================================================
+//  检验：这个方法在这只的历史上准不准
+// ============================================================
+let WF = null, wfBusy = false;
+$("wfBtn").onclick = async () => {
+  if (wfBusy || !RES) return;
+  wfBusy = true; $("wfBtn").disabled = true;
+  const id = runId, tSer = RES.tSer, W = RES.W, o = RES.opt;
+  // 全部个股一起找太慢：检验时在全部指数加上它自己里找
+  let pool = RES.pool;
+  if (pool.length > 25) pool = poolOf("idx", st.sym);
+  $("wfProg").hidden = false; $("wfProg").firstElementChild.style.width = "0";
+  $("wfOut").innerHTML = "";
+  const res = await A.walkForward(tSer, W, pool, Object.assign({}, o, { lvMax: Math.max(...RES.levels) }), (i, n) => { $("wfProg").firstElementChild.style.width = (i / n * 100) + "%"; });
+  wfBusy = false; $("wfBtn").disabled = false; $("wfProg").hidden = true;
+  if (id !== runId) return;
+  WF = { res, smaller: pool !== RES.pool };
+  renderWF();
+};
+function renderWF() {
+  if (!WF) { $("wfOut").innerHTML = ""; return; }
+  const r = WF.res, h = hName(), nm = esc(symName(st.sym));
+  if (!r || r.n < 10) {
+    $("wfOut").innerHTML = `<p class="note">${T(`${nm} 的历史不够长，只能测 ${r ? r.n : 0} 次，说明不了什么。可以选短一点的时段或者短一点的“之后”。`, `${nm} doesn't have enough history: only ${r ? r.n : 0} tests, too few to mean anything. Try a shorter period or a shorter look-ahead.`)}</p>`;
+    return;
+  }
+  const gap = r.hit - r.always;
+  const sep = r.upAvg != null && r.dnAvg != null ? r.upAvg - r.dnAvg : null;
+  const strongSep = sep != null && r.nUp >= 8 && r.nDn >= 8 && Math.abs(sep) > 0.05;
+  const good = gap > 0.05 || strongSep;
+  const dirW = r.alwaysUp ? T("涨", "up") : T("跌", "down");
+  let concl = gap > 0.05 ? T(`猜对的比例比一直猜“${dirW}”高 ${Math.round(gap * 100)} 个百分点。`, `It was right ${Math.round(gap * 100)} points more often than always guessing “${dirW}”. `)
+    : T(`猜对的比例没有比一直猜“${dirW}”高多少。`, `It was not right much more often than always guessing “${dirW}”. `);
+  if (strongSep) concl += sep > 0
+    ? T(`不过判断“跌”的那些次，之后平均 ${pctS(r.dnAvg)}，比判断“涨”的 ${pctS(r.upAvg)} 差很多，可以当作一种风险提示。`, `But after the “down” calls the move averaged ${pctS(r.dnAvg)}, much worse than ${pctS(r.upAvg)} after the “up” calls, so it may work as a warning sign. `)
+    : T(`而且判断“跌”的那些次之后反而涨得更多（${pctS(r.dnAvg)} 对 ${pctS(r.upAvg)}），说明判断方向常常是反的。`, `And the “down” calls were followed by bigger gains (${pctS(r.dnAvg)} vs ${pctS(r.upAvg)}), so the calls were often backwards. `);
+  concl += good && !(strongSep && sep < 0) ? T(`但次数有限、互相重叠，也可能是运气。`, `With few, overlapping tests, this may still be luck.`)
+    : T(`在这只上，相似走势对之后的涨跌没有明显的参考价值。`, `On this symbol, similar patterns have not been a useful guide to what came next.`);
+  const useful = good && !(strongSep && sep < 0);
+  $("wfOut").innerHTML = `<ul>
+    <li>${T(`从 ${monStr(r.from)} 到 ${monStr(r.to)} 测了 <b>${r.n}</b> 次（每次只用那天以前的数据）。`, `<b>${r.n}</b> tests from ${monStr(r.from)} to ${monStr(r.to)}, each using only earlier data.`)}</li>
+    <li>${T(`相似时期多数之后上涨就判断“涨”，多数下跌就判断“跌”：判断了 ${r.decided} 次，<b>对了 ${share(r.hit)}</b>。`, `Calling “up” when most similar periods rose and “down” when most fell: ${r.decided} calls, <b>${share(r.hit)} right</b>.`)}</li>
+    <li>${T(`同一段时间里一直猜“${r.alwaysUp ? "涨" : "跌"}”能对 <b>${share(r.always)}</b>。`, `Always guessing “${r.alwaysUp ? "up" : "down"}” over the same tests: <b>${share(r.always)}</b> right.`)}</li>
+    ${r.upAvg != null && r.dnAvg != null ? `<li>${T(`判断“涨”的 ${r.nUp} 次，之后 ${h} 平均 ${chg(r.upAvg)}；判断“跌”的 ${r.nDn} 次，平均 ${chg(r.dnAvg)}。`, `After the ${r.nUp} “up” calls, the next ${h} averaged ${chg(r.upAvg)}; after the ${r.nDn} “down” calls, ${chg(r.dnAvg)}.`)}</li>` : ""}
+  </ul>
+  <p class="concl"><span class="pill ${useful ? "ok" : ""}">${useful ? T("有一点参考价值", "Somewhat useful") : T("参考价值不大", "Not much use")}</span> ${concl}</p>
+  <p class="note">${T("相邻的几次测试“之后”的时间互相重叠，实际上独立的次数比上面的少，所以差几个百分点不算数。", "The look-ahead windows of nearby tests overlap, so there are fewer truly independent tests than shown; a few points either way mean little.")}
+  ${WF.smaller ? T("为了算得快，检验时只在全部指数和它自己的历史里找。", "To keep it quick, the check searches all indices plus this symbol only.") : ""}</p>`;
+}
+
+// ============================================================
+//  开始
+// ============================================================
+async function init() {
+  const [L, Wk] = await Promise.all([getJson(BASE + "list.json"), getJson(BASE + "weekly.json")]);
+  if (!L || !Wk || !Wk.symbols || !Object.keys(Wk.symbols).length) {
+    $("loading").textContent = T("股票数据还没准备好（每天自动更新），请明天再来看。", "Stock data isn't ready yet (it updates daily). Please check back tomorrow.");
+    return;
+  }
+  D.markets = L.markets; D.wk = Wk;
+  D.list = L.symbols.filter(s => Wk.symbols[s.y] && D.markets[s.m]);
+  if (Wk.shiller && Wk.shiller.r && Wk.shiller.r.length > 100) {
+    const at = D.list.findIndex(s => s.y === "^GSPC") + 1;
+    D.list.splice(at, 0, { y: REAL, m: "US", t: "index", zh: "标普 500 扣除通胀（1871 起，月度）", en: "S&P 500 after inflation (from 1871, monthly)" });
+  }
+  D.list.forEach(s => D.by[s.y] = s);
+  const q = new URLSearchParams(location.search);
+  if (q.get("s") && D.by[q.get("s")]) { st.sym = q.get("s"); if (q.get("a") && q.get("b")) { st.a = q.get("a"); st.b = q.get("b"); } }
+  if (!D.by[st.sym]) st.sym = D.by[DEF.sym] ? DEF.sym : D.list[0].y;
+  renderControls();
+  clampRange(false); save();
+  renderRange();
+  run();
+  try {
+    const t = await fetch("data/last_checked.txt", { cache: "no-store" });
+    const d = t.ok ? new Date((await t.text()).trim()) : null;
+    if (d && !isNaN(d)) $("lastChecked").textContent = d.toLocaleString(LOCALE, { timeZone: "Australia/Perth" }) + T("（珀斯时间）", " (Perth time)");
+  } catch (e) {}
+}
+
+let lastW = innerWidth, rT = null;
+addEventListener("resize", () => {
+  clearTimeout(rT);
+  rT = setTimeout(() => { if (innerWidth === lastW) return; lastW = innerWidth; if (D.wk) renderOverview(); if (RES) renderChart(); }, 150);
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (RES) renderChart(); });
+
+if (!A) $("loading").textContent = T("计算程序没有加载成功，请刷新页面。", "The calculation script failed to load. Please refresh the page.");
+else init().catch(e => { console.error(e); $("loading").textContent = T("加载失败，请刷新页面。", "Loading failed. Please refresh the page."); });
+</script>
+</body>
+</html>

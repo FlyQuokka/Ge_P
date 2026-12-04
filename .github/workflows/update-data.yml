@@ -108,6 +108,13 @@ jobs:
         continue-on-error: true
         run: ruby scripts/update_fx.rb
 
+      # ⑬ 股票页：六个市场的指数和大公司的日 K（雅虎财经；清单在 data/stocks/list.json）
+      #    这时（珀斯早上 6 点）六个市场前一天都已收盘。雅虎限流时那几只保留旧数据，明天再试
+      - name: Update stock data (Yahoo Finance)
+        id: stocks
+        continue-on-error: true
+        run: ruby scripts/update_stocks.rb
+
       # 记录每个数据源连续失败了几天（写到 data/run_status.json）。
       # 网站偶尔临时出故障时会保留旧数据，不影响网页；连续 3 天都失败才算真的出问题。
       - name: Track failures
@@ -125,6 +132,7 @@ jobs:
           OUTCOME_HOUSEHUNT_TAS: ${{ steps.househunt_tas.outcome }}
           OUTCOME_SUBURB_PRICES: ${{ steps.suburb_prices.outcome }}
           OUTCOME_FX: ${{ steps.fx.outcome }}
+          OUTCOME_STOCKS: ${{ steps.stocks.outcome }}
         run: ruby scripts/track_failures.rb
 
       - name: Save changes
@@ -145,5 +153,5 @@ jobs:
         if: steps.track.outputs.alert == 'true'
         run: |
           echo "有数据源连续失败，详情见上面 Track failures 这一步和 data/run_status.json"
-          echo "这次的结果：月度数据: ${{ steps.monthly.outcome }}，季度数据: ${{ steps.quarterly.outcome }}，长期数据: ${{ steps.longrun.outcome }}，黄金石油: ${{ steps.commodities.outcome }}，找房（西澳）: ${{ steps.househunt.outcome }}，找房（新州）: ${{ steps.househunt_nsw.outcome }}，找房（维州）: ${{ steps.househunt_vic.outcome }}，找房（昆州）: ${{ steps.househunt_qld.outcome }}，找房（南澳）: ${{ steps.househunt_sa.outcome }}，找房（塔州）: ${{ steps.househunt_tas.outcome }}，区域房价: ${{ steps.suburb_prices.outcome }}，汇率页: ${{ steps.fx.outcome }}"
+          echo "这次的结果：月度数据: ${{ steps.monthly.outcome }}，季度数据: ${{ steps.quarterly.outcome }}，长期数据: ${{ steps.longrun.outcome }}，黄金石油: ${{ steps.commodities.outcome }}，找房（西澳）: ${{ steps.househunt.outcome }}，找房（新州）: ${{ steps.househunt_nsw.outcome }}，找房（维州）: ${{ steps.househunt_vic.outcome }}，找房（昆州）: ${{ steps.househunt_qld.outcome }}，找房（南澳）: ${{ steps.househunt_sa.outcome }}，找房（塔州）: ${{ steps.househunt_tas.outcome }}，区域房价: ${{ steps.suburb_prices.outcome }}，汇率页: ${{ steps.fx.outcome }}，股票页: ${{ steps.stocks.outcome }}"
           exit 1

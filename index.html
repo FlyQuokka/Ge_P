@@ -7,8 +7,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="assets/i18n.js?v=1"></script>
-<title data-en="Ge_P Toolbox · House prices, gold, oil, currencies, home finder, feng shui">Ge_P 工具箱 · 房价 黄金 石油 汇率 找房 风水</title>
-<meta name="description" content="澳洲房价、黄金、石油、汇率、找房助手、风水等常用查询，每天自动更新。" data-en-content="Australian house prices, gold, oil, exchange rates, a home finder and feng shui — everyday numbers, updated automatically every day.">
+<title data-en="Ge_P Toolbox · House prices, gold, oil, currencies, stocks, home finder, feng shui">Ge_P 工具箱 · 房价 黄金 石油 汇率 股票 找房 风水</title>
+<meta name="description" content="澳洲房价、黄金、石油、汇率、股票、找房助手、风水等常用查询，每天自动更新。" data-en-content="Australian house prices, gold, oil, exchange rates, stocks, a home finder and feng shui — everyday numbers, updated automatically every day.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css?v=3">
 <style>
@@ -153,14 +153,14 @@
 </head>
 <body class="home">
 <header class="site-header" id="siteHeader" data-page="home"></header>
-<script src="assets/tools.js?v=9"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/tools.js?v=11"></script>
+<script src="assets/site.js?v=5"></script>
 
 <section class="hero">
   <div class="hero-in">
     <span class="eyebrow"><span class="pulse" id="heroPulse"></span><span id="heroStatus" data-en="Data updates automatically every morning">数据每天早上自动更新</span></span>
     <h1><span data-l="zh">常用数据，<span class="grad">一站查询</span></span><span data-l="en">Everyday numbers, <span class="grad">all in one place</span></span></h1>
-    <p class="lead" data-en="Australian house prices, gold, oil, exchange rates, finding a home, feng shui… the numbers and tools you use often are all here, and always up to date. A shares tool is on the way.">澳洲房价、黄金、石油、汇率、找房、风水……平时常用的查询都放在这里，打开就是最新的。以后还会加入股票等工具。</p>
+    <p class="lead" data-en="Australian house prices, gold, oil, exchange rates, stocks, finding a home, feng shui… the numbers and tools you use often are all here, and always up to date.">澳洲房价、黄金、石油、汇率、股票、找房、风水……平时常用的查询都放在这里，打开就是最新的。</p>
     <div class="facts" id="facts"></div>
     <p class="facts-note" id="factsNote"></p>
   </div>
@@ -372,6 +372,28 @@ const METRICS = {
   async oil() {
     const c = await loadCommodities(), w = c.latestInfo("wti").now, cur = savedCurrency(), r = c.fxRate(cur, w.p);
     return commodityMetric(c, "brent", T("布伦特原油 · 国际基准", "Brent crude · global benchmark"), T("每桶", "barrel"), r == null ? null : "WTI " + fmtMoney(w.v * r, cur));
+  },
+  // 股票：股票页自选里的第一只（ge_p_stocks，默认标普 500）的走势，再加六大指数最近一天的涨跌
+  async stocks() {
+    const [L, Sm] = await Promise.all([json("data/stocks/list.json"), json("data/stocks/summary.json")]);
+    const by = {}; L.symbols.forEach(x => by[x.y] = x);
+    const sum = Sm.symbols, six = ["^GSPC", "000001.SS", "^HSI", "^N225", "^KS11", "^STOXX50E"].filter(y => sum[y] && by[y]);
+    let y = "^GSPC";
+    try { const st = JSON.parse(localStorage.getItem("ge_p_stocks") || "null"); const w = st && Array.isArray(st.watch) && st.watch.find(k => sum[k] && by[k]); if (w) y = w; } catch (e) {}
+    if (!sum[y]) y = six[0];
+    const r = sum[y], c = r.closes, n = c.length, s = by[y];
+    const dp = v => (r.cur === "JPY" || r.cur === "KRW") && s.t !== "index" && v >= 100 ? 0 : 2;   // 指数两位小数，日元、韩元的股票不要小数
+    const f = v => v.toLocaleString(GEP.en ? "en-AU" : "zh-CN", { minimumFractionDigits: dp(v), maximumFractionDigits: dp(v) });
+    const ch = k => n > k ? (c[n - 1] / c[n - 1 - k] - 1) * 100 : null;
+    const day = d => (r.p ? (r.c / r.p - 1) * 100 : null);
+    const pts = c.slice(-250);
+    return {
+      label: T(s.zh, s.en) + (s.t === "index" ? T(" · 指数", " · index") : "") + " · " + (r.cur || ""), value: f(r.c),
+      deltas: [[T("1 天", "1 day"), day()], [T("1 个月", "1 month"), ch(21)], [T("1 年", "1 year"), ch(250)]],
+      chips: six.filter(k => k !== y).map(k => { const x = sum[k]; return T(by[k].zh, by[k].en) + " " + pct(x.p ? (x.c / x.p - 1) * 100 : null); }),
+      spark: pts.map(v => ({ v, t: f(v) })),
+      from: T("约一年前", "about a year ago"), to: periodLabel(r.last), asOf: periodLabel(r.last) + T(" 收盘", " close")
+    };
   },
   // 汇率：和汇率页一样的货币对（记在 ge_p_fx，默认澳元兑人民币）、最近一年的走势和三个周期的趋势
   async fx() {
