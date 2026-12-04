@@ -270,6 +270,11 @@ def build(s, since)
              else
                raise "不认识的来源 #{s['src']}"
              end
+  # list.json 里手动补的拆股（来源没记录的，比如新韩金融 2012-10-15 的 ADR 1 拆 2）；来源前后三天内已经有的不重复算
+  if adj && s["splits"]
+    s["splits"].each { |d, x| ev += [[d, x.to_f]] unless ev.any? { |e, _| (Date.parse(e) - Date.parse(d)).abs <= 3 } }
+    ev = ev.sort_by(&:first)
+  end
   bars = bars.select { |b| b.c > 0 && b.d >= beg }.sort_by(&:d).uniq(&:d)
   bars = drop_open_bar(bars, s)
   raise "没有数据" if bars.empty?

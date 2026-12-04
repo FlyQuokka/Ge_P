@@ -1,5 +1,5 @@
 {
-  "note": "股票页和走势对比的清单（手动维护）。y = 本站代码（网址、文件名、自选股用，沿用雅虎的写法）；src = 每天从哪里下载：sina_us 新浪美股（含 ADR、美股指数）、sina_cn 新浪 A 股（含指数）、sina_gi 新浪全球指数、tx_hk 腾讯港股、tx_hki 腾讯港股指数，冒号后面是那边的代码；em = 东方财富代码（2026-12-04 用它下载了历史数据；东方财富断开 GitHub 的一切请求，脚本现在不用它）；tv = TradingView 嵌入图的代码（null = 交易所不授权嵌入，只看本站的日 K）；m = 市场；t = index 指数 / stock 个股；s = 行业；adr = 美国上市的存托凭证（日、韩、欧本地上市的个股拿不到，用它们在美国上市的 ADR，美元价）；cur = 和市场不同的币种；full = 个股也下载完整历史（默认个股从 2010 年起）。加一只：加一行，第二天自动下载。",
+  "note": "股票页和走势对比的清单（手动维护）。y = 本站代码（网址、文件名、自选股用，沿用雅虎的写法）；src = 每天从哪里下载：sina_us 新浪美股（含 ADR、美股指数）、sina_cn 新浪 A 股（含指数）、sina_gi 新浪全球指数、tx_hk 腾讯港股、tx_hki 腾讯港股指数，冒号后面是那边的代码；em = 东方财富代码（2026-12-04 用它下载了历史数据；东方财富断开 GitHub 的一切请求，脚本现在不用它）；tv = TradingView 嵌入图的代码（null = 交易所不授权嵌入，只看本站的日 K）；m = 市场；t = index 指数 / stock 个股；s = 行业；adr = 美国上市的存托凭证（日、韩、欧本地上市的个股拿不到，用它们在美国上市的 ADR，美元价）；cur = 和市场不同的币种；full = 个股也下载完整历史（默认个股从 2010 年起）。splits = 来源没记录的拆股 [[日期, 1 拆几]]（下载完整历史时用；新韩金融 2012-10-15 的 ADR 1 拆 2 见它的 SEC 6-K）。加一只：加一行，第二天自动下载。",
   "markets": {
     "US": { "zh": "美股", "en": "US", "tz": "America/New_York", "cur": "USD" },
     "CN": { "zh": "A 股", "en": "China A", "tz": "Asia/Shanghai", "cur": "CNY" },
@@ -98,7 +98,7 @@
     { "y": "HMC",       "src": "sina_us:HMC",         "em": "106.HMC",    "m": "JP", "t": "stock", "s": "auto", "zh": "本田", "en": "Honda", "tv": "NYSE:HMC", "adr": true, "cur": "USD" },
     { "y": "TAK",       "src": "sina_us:TAK",         "em": "106.TAK",    "m": "JP", "t": "stock", "s": "health", "zh": "武田药品", "en": "Takeda", "tv": "NYSE:TAK", "adr": true, "cur": "USD" },
     { "y": "KB",        "src": "sina_us:KB",          "em": "106.KB",     "m": "KR", "t": "stock", "s": "fin", "zh": "KB 金融", "en": "KB Financial", "tv": "NYSE:KB", "adr": true, "cur": "USD" },
-    { "y": "SHG",       "src": "sina_us:SHG",         "em": "106.SHG",    "m": "KR", "t": "stock", "s": "fin", "zh": "新韩金融", "en": "Shinhan Financial", "tv": "NYSE:SHG", "adr": true, "cur": "USD" },
+    { "y": "SHG",       "src": "sina_us:SHG",         "em": "106.SHG",    "m": "KR", "t": "stock", "s": "fin", "zh": "新韩金融", "en": "Shinhan Financial", "tv": "NYSE:SHG", "adr": true, "cur": "USD", "splits": [["2012-10-15", 2]] },
     { "y": "WF",        "src": "sina_us:WF",          "em": "106.WF",     "m": "KR", "t": "stock", "s": "fin", "zh": "友利金融", "en": "Woori Financial", "tv": "NYSE:WF", "adr": true, "cur": "USD" },
     { "y": "PKX",       "src": "sina_us:PKX",         "em": "106.PKX",    "m": "KR", "t": "stock", "s": "mat", "zh": "POSCO 控股", "en": "POSCO Holdings", "tv": "NYSE:PKX", "adr": true, "cur": "USD" },
     { "y": "SKM",       "src": "sina_us:SKM",         "em": "106.SKM",    "m": "KR", "t": "stock", "s": "comm", "zh": "SK 电讯", "en": "SK Telecom", "tv": "NYSE:SKM", "adr": true, "cur": "USD" },
