@@ -1,78 +1,78 @@
 {
-  "checked": "2026-12-04T22:52:01Z",
+  "checked": "2026-12-05T01:42:15Z",
   "alert_after_days": 3,
   "sources": {
     "monthly": {
       "label": "月度房价（realestate.com.au）",
       "fail_days": 0,
-      "last_success": "2026-12-04T22:52:01Z"
+      "last_success": "2026-12-05T01:42:15Z"
     },
     "quarterly": {
       "label": "季度房价（ABS）",
       "fail_days": 0,
-      "last_success": "2026-12-04T22:52:01Z"
+      "last_success": "2026-12-05T01:42:15Z"
     },
     "longrun": {
       "label": "长期数据（BIS 等）",
       "fail_days": 0,
-      "last_success": "2026-12-04T22:52:01Z"
+      "last_success": "2026-12-05T01:42:15Z"
     },
     "commodities": {
       "label": "黄金和石油",
       "fail_days": 0,
-      "last_success": "2026-12-04T22:52:01Z"
+      "last_success": "2026-12-05T01:42:15Z"
     },
     "househunt": {
       "label": "找房 · 西澳（区域、利率、学校、犯罪率）",
       "fail_days": 0,
-      "last_success": "2026-12-04T22:52:01Z"
+      "last_success": "2026-12-05T01:42:15Z"
     },
     "househunt_nsw": {
       "label": "找房 · 新州（区域、学校、学区、犯罪率）",
       "fail_days": 0,
-      "last_success": "2026-12-04T22:52:01Z"
+      "last_success": "2026-12-05T01:42:15Z"
     },
     "househunt_vic": {
       "label": "找房 · 维州（区域、学校、学区、犯罪率）",
       "fail_days": 0,
-      "last_success": "2026-12-04T22:52:01Z",
+      "last_success": "2026-12-05T01:42:15Z",
       "last_failure": "2026-12-02T23:47:56Z"
     },
     "househunt_qld": {
       "label": "找房 · 昆州（区域、学校、学区、犯罪率）",
       "fail_days": 0,
-      "last_success": "2026-12-04T22:52:01Z"
+      "last_success": "2026-12-05T01:42:15Z"
     },
     "househunt_sa": {
       "label": "找房 · 南澳（区域、学校、学区、规划覆盖区、犯罪率）",
       "fail_days": 0,
-      "last_success": "2026-12-04T22:52:01Z"
+      "last_success": "2026-12-05T01:42:15Z"
     },
     "househunt_tas": {
       "label": "找房 · 塔州（区域名单）",
       "fail_days": 0,
-      "last_success": "2026-12-04T22:52:01Z"
+      "last_success": "2026-12-05T01:42:15Z"
     },
     "suburb_prices": {
       "label": "找房 · 区域房价（ABS）",
       "fail_days": 0,
-      "last_success": "2026-12-04T22:52:01Z"
+      "last_success": "2026-12-05T01:42:15Z"
     },
     "fx": {
       "label": "汇率页 · 央行利率和议息日程",
       "fail_days": 0,
-      "last_success": "2026-12-04T22:52:01Z"
+      "last_success": "2026-12-05T01:42:15Z"
     },
     "stocks": {
       "label": "股票页和走势对比 · 六个市场日 K（新浪财经、腾讯财经）、标普 1871 年起月度（Shiller）",
       "fail_days": 0,
-      "last_success": "2026-12-04T22:52:01Z",
+      "last_success": "2026-12-05T01:42:15Z",
       "last_failure": "2026-12-04T08:03:05Z"
     },
     "fundamentals": {
       "label": "股票页 · 基本面（美国证监会 SEC 财报、欧洲央行汇率）",
       "fail_days": 0,
-      "last_success": "2026-12-04T22:52:01Z"
+      "last_success": "2026-12-05T01:42:15Z"
     }
   }
 }
