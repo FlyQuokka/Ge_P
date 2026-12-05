@@ -198,6 +198,17 @@
   .money { width: 150px; }
   .narrow { width: 90px; }
 
+  /* ⑤ 面积：每平米价格一行、面积说明 */
+  .loanline.perm2 { margin: -4px 0 10px; }
+  .perm2 a { color: var(--info); white-space: nowrap; }
+  .explain { margin-top: 18px; font-size: 14px; }
+  .explain summary { cursor: pointer; font-weight: 600; }
+  .explain dl { margin: 6px 0 0; }
+  .explain dt { font-weight: 600; margin-top: 12px; }
+  .explain dd { margin: 3px 0 0; color: var(--ink-2); line-height: 1.65; }
+  .explain .notes { margin-top: 4px; }
+  .explain a { color: var(--info); }
+
   /* 区域房价：走势图（每条线一个统计区，颜色按「所选区域」的顺序固定；虚线 = 首府整体） */
   :root { --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; } }
@@ -249,8 +260,8 @@
       <button type="button" data-v="TAS" data-en="TAS">塔州<span class="rc"> TAS</span></button>
     </div>
   </div>
-  <p class="sub"><span data-l="zh">① 设好条件，一键去 Domain / realestate.com.au 看房源，并对比所选区域的犯罪率、学校和房价走势 → ② 在地图上看洪水区、山火区 → ③ 把看中的地址加进候选清单，自动查 strata、洪水、山火、规划、区域房价、犯罪率、学校等隐藏信息 → ④ 算贷款和买房成本。
-    每个州的条件和候选房源分开保存，切换不会互相影响。</span><span data-l="en">① Set your criteria, open the matching listings on Domain or realestate.com.au, and compare crime, schools and price trends in your suburbs → ② check flood and bushfire areas on the map → ③ add the addresses you like to your shortlist to check strata, flood, bushfire, planning, area prices, crime, schools and other hidden information → ④ work out the loan and buying costs. Each state keeps its own criteria and shortlist.</span><span class="error" id="regionError"></span></p>
+  <p class="sub"><span data-l="zh">① 设好条件，一键去 Domain / realestate.com.au 看房源，并对比所选区域的犯罪率、学校和房价走势 → ② 在地图上看洪水区、山火区 → ③ 把看中的地址加进候选清单，自动查 strata、面积、洪水、山火、规划、区域房价、犯罪率、学校等隐藏信息 → ④ 算贷款和买房成本 → ⑤ 面积换算、算每平米价格。
+    每个州的条件和候选房源分开保存，切换不会互相影响。</span><span data-l="en">① Set your criteria, open the matching listings on Domain or realestate.com.au, and compare crime, schools and price trends in your suburbs → ② check flood and bushfire areas on the map → ③ add the addresses you like to your shortlist to check strata, land and building area, flood, bushfire, planning, area prices, crime, schools and other hidden information → ④ work out the loan and buying costs → ⑤ convert areas and compare prices per m². Each state keeps its own criteria and shortlist.</span><span class="error" id="regionError"></span></p>
 
   <!-- ① 找房条件 -->
   <section class="card">
@@ -500,6 +511,106 @@
     <ul class="notes" id="loanNotes"></ul>
   </section>
 
+  <!-- ⑤ 面积：换算、每平米价格、澳洲的几种面积怎么看（2026-12-05 加入） -->
+  <section class="card" id="areaCard">
+    <div class="card-head">
+      <div>
+        <h2 data-en="⑤ Area and price per m²">⑤ 面积换算和每平米价格</h2>
+        <p class="hint" data-en="Enter the figures from a listing: convert units, work out the price per m² and how much is living space. Just arithmetic, not a valuation or advice">把房源写的面积填进来：换算单位、算每平米多少钱、看室内占多少。只是计算，不是估价或买房建议</p>
+      </div>
+    </div>
+    <div class="form">
+      <div class="row">
+        <span class="lbl" data-en="From shortlist">从候选带入</span>
+        <div class="ctl"><select id="arFrom" aria-label="从候选房源带入" data-en-aria-label="Fill in from a shortlisted home"></select></div>
+      </div>
+      <div class="row">
+        <span class="lbl" data-en="Price">房价</span>
+        <div class="ctl"><input id="arPrice" class="money" inputmode="decimal" placeholder="例如 75万" data-en-placeholder="e.g. 750k"><span class="hint" id="arPriceHint"></span></div>
+      </div>
+      <div class="row">
+        <span class="lbl" data-en="Land size">土地面积</span>
+        <div class="ctl"><input id="arLand" class="money" inputmode="decimal" aria-label="土地面积" data-en-aria-label="Land size"><select id="arLandU" aria-label="单位" data-en-aria-label="Unit"></select></div>
+      </div>
+      <div class="row">
+        <span class="lbl" data-en="Total floor area">建筑总面积</span>
+        <div class="ctl"><input id="arFloor" class="money" inputmode="decimal" aria-label="建筑总面积" data-en-aria-label="Total floor area"><select id="arFloorU" aria-label="单位" data-en-aria-label="Unit"></select>
+          <span class="hint" data-en="Everything under the roof: inside + garage + covered alfresco + porch">屋顶下面全部：室内 + 车库 + 有顶的 alfresco + 门廊</span></div>
+      </div>
+      <div class="row">
+        <span class="lbl" data-en="Internal area">室内面积</span>
+        <div class="ctl"><input id="arInt" class="money" inputmode="decimal" aria-label="室内居住面积" data-en-aria-label="Internal living area"><select id="arIntU" aria-label="单位" data-en-aria-label="Unit"></select>
+          <span class="hint" data-en="Living space only (no garage, alfresco or balcony)">只算住人的室内部分（不含车库、alfresco、阳台）</span></div>
+      </div>
+    </div>
+    <div class="tiles" id="arTiles"></div>
+    <ul class="notes" id="arNotes"></ul>
+
+    <details class="explain" id="areaExplain">
+      <summary data-en="How to read areas: the different areas on Australian listings">面积怎么看：澳洲房源上的几种面积，和国内的对照</summary>
+      <div data-l="zh">
+          <dl>
+          <dt>土地面积（land size / block size）</dt>
+          <dd>地契（Certificate of Title）上这块地的面积。独立屋的地是你一个人的；strata（公寓、很多联排和 villa）的地是全体业主共有的。候选房源的「面积」一项：有官方登记面积就用它（昆州全州、新州近年新登记的地块、塔州部分地块），其他按地块边界算，和地契上的一般只差几个百分点；南澳没有公开的地块资料。</dd>
+          <dt>建筑总面积（total floor area / building area / house size）</dt>
+          <dd>屋顶下面全部加起来：室内 + 车库 + 有顶的 alfresco（户外用餐区）+ 门廊（porch），有的还算阳台；两层的房子两层相加。建筑商常用 <b>squares</b>：1 square = 100 平方英尺 ≈ 9.29 m²，所以「30 squares」约 279 m²。</dd>
+          <dt>室内居住面积（internal living area / living area）</dt>
+          <dd>住人的室内部分，不算车库、alfresco、门廊、阳台，<b>最接近「实际使用面积」</b>。双车库一般就有 30–40 m²，所以同样写「总面积 250 m²」的两套房，室内可能差很多。有的量到外墙外面（含墙的厚度），有的量到墙里面，能差几平米到十几平米；房源没写怎么量的，可以问中介。</dd>
+          <dt>房屋占地（building footprint）</dt>
+          <dd>从空中看屋顶盖住的面积（候选房源的「面积」一项在昆州、塔州会显示）。包括车库和有顶的 alfresco；两层的只算一层，只能粗略参考。</dd>
+          <dt>Strata 单位面积（strata lot area：公寓、联排、villa）</dt>
+          <dd>strata plan（维州叫 plan of subdivision）上这个单位的面积。<b>可能包括阳台、庭院、车位、储藏间</b>（如果它们是这个单位的一部分），所以写「总面积 110 m²」的公寓，可能是室内 80 + 阳台 12 + 车位 15 + 储藏间 3。有的车位是单独的一个 lot，或者是「专用的公共部分」（exclusive use），就不算在面积里。量到墙里面、墙中间还是墙外面，各州、各张图不一样，图上会写。走廊、电梯、大堂、花园是公共部分，不分到任何单位。</dd>
+          </dl>
+          <h3>和国内的对照</h3>
+          <ul class="notes">
+          <li>国内的<b>建筑面积 = 套内面积 + 公摊</b>。澳洲<b>没有公摊</b>：房源写的公寓面积相当于套内面积（可能另外加了阳台、车位）。所以写的数字一样时，澳洲公寓实际能用的面积通常比国内的大。</li>
+          <li>国内常说的<b>得房率</b>（套内 ÷ 建筑面积），在澳洲可以看「室内 ÷ 总面积」：独立屋少掉的是车库、alfresco 等，公寓少掉的是阳台、车位。</li>
+          <li>独立屋的「建筑总面积 ÷ 土地面积」类似国内的容积率（新州叫 FSR，其他州一般叫 plot ratio）。</li>
+          <li>单位：1 平米 = 1 m²；1 坪 ≈ 3.306 m²；1 平方英尺 ≈ 0.0929 m²（1 m² ≈ 10.76 平方英尺）；1 square ≈ 9.29 m²；1 亩 ≈ 666.7 m²；1 英亩 ≈ 4,047 m²；1 公顷 = 10,000 m²。</li>
+          </ul>
+          <h3>去哪里找真实的数字</h3>
+          <ul class="notes">
+          <li>房源的平面图（floor plan）：通常写室内（living / internal）和总面积（total）。</li>
+          <li>卖房合同：新州的 contract for sale、维州的 Section 32 一般会附上地契和 strata plan / plan of subdivision；其他州可以向中介要。也可以在州土地登记处付费买：<a href="https://www.nswlrs.com.au/" target="_blank" rel="noopener">NSW LRS</a>、<a href="https://www.landgate.wa.gov.au/" target="_blank" rel="noopener">Landgate</a>、<a href="https://www.landata.vic.gov.au/" target="_blank" rel="noopener">LANDATA</a>、<a href="https://www.titlesqld.com.au/" target="_blank" rel="noopener">Titles Queensland</a>、<a href="https://www.landservices.com.au/" target="_blank" rel="noopener">Land Services SA</a>、<a href="https://www.thelist.tas.gov.au/" target="_blank" rel="noopener">theLIST</a>。</li>
+          <li>新房：建筑商的图纸和合同；老房子：市政府的建筑批准记录（有的要申请才能看）。</li>
+          <li>实在没有，就自己量或请人量（一般的验房报告不一定量面积）。</li>
+          </ul>
+          <p class="hint">实际使用面积哪个州都没有公开数据；这里只是帮你看懂房源和合同上的数字。</p>
+      </div>
+      <div data-l="en">
+        <dl>
+          <dt>Land size (block size)</dt>
+          <dd>The area of the lot on the Certificate of Title. A house's land is yours alone; in a strata scheme (apartments and many townhouses and villas) the land belongs to all the owners together.
+            The "Area" check on shortlisted homes uses the registered area where there is one (all of Queensland, recently registered NSW lots, some Tasmanian lots); otherwise it is calculated from the lot boundary, usually within a few per cent of the title. SA has no public lot data.</dd>
+          <dt>Total floor area (building area, house size)</dt>
+          <dd>Everything under the roof: inside + garage + covered alfresco + porch, sometimes balconies too; both floors of a two-storey house are added together.
+            Builders often use <b>squares</b>: 1 square = 100 sq ft ≈ 9.29 m², so "30 squares" is about 279 m².</dd>
+          <dt>Internal living area</dt>
+          <dd>The lived-in space inside, without the garage, alfresco, porch or balconies; <b>the closest thing to usable area</b>. A double garage alone is usually 30–40 m², so two homes listed at "250 m² total" can differ a lot inside.
+            Some measure to the outside of the external walls (including the wall thickness), others to the inside, which can differ by several to more than ten square metres; if the listing doesn't say, ask the agent.</dd>
+          <dt>Building footprint</dt>
+          <dd>The area under the roof seen from above (shown in the "Area" check in Queensland and Tasmania). It includes the garage and covered alfresco, and counts a two-storey house once; a rough guide only.</dd>
+          <dt>Strata lot area (apartments, townhouses, villas)</dt>
+          <dd>The unit's area on the strata plan (in Victoria, the plan of subdivision). <b>It can include the balcony, courtyard, car space and storage</b> if they are part of the lot,
+            so an apartment listed at "110 m² total" might be 80 inside + 12 balcony + 15 car space + 3 storage. Some car spaces are a separate lot or exclusive-use common property and aren't counted.
+            Whether it is measured to the inside, middle or outside of the walls varies by state and by plan; the plan says which. Corridors, lifts, lobbies and gardens are common property and belong to no unit.</dd>
+        </dl>
+        <h3>Where to find the real figures</h3>
+        <ul class="notes">
+          <li>The listing's floor plan: it usually gives the internal (living) and total areas.</li>
+          <li>The contract: a NSW contract for sale and a Victorian Section 32 usually include the title and the strata plan / plan of subdivision; in other states, ask the agent.
+            You can also buy them from the state land registry: <a href="https://www.nswlrs.com.au/" target="_blank" rel="noopener">NSW LRS</a>, <a href="https://www.landgate.wa.gov.au/" target="_blank" rel="noopener">Landgate</a>,
+            <a href="https://www.landata.vic.gov.au/" target="_blank" rel="noopener">LANDATA</a>, <a href="https://www.titlesqld.com.au/" target="_blank" rel="noopener">Titles Queensland</a>,
+            <a href="https://www.landservices.com.au/" target="_blank" rel="noopener">Land Services SA</a>, <a href="https://www.thelist.tas.gov.au/" target="_blank" rel="noopener">theLIST</a>.</li>
+          <li>New homes: the builder's plans and contract; older homes: the council's building approval records (some need an application to view).</li>
+          <li>If there's nothing else, measure it yourself or have it measured (a standard building inspection doesn't always include areas).</li>
+          <li>Units: 1 m² ≈ 10.76 sq ft; 1 square ≈ 9.29 m²; 1 acre ≈ 4,047 m²; 1 hectare = 10,000 m².</li>
+        </ul>
+        <p class="hint">No state publishes internal living areas; this is only to help you read the figures on listings and contracts.</p>
+      </div>
+    </details>
+  </section>
+
   <footer>
     <p data-l="zh"><b>房源</b>：本页只按你的条件生成 <a href="https://www.domain.com.au" target="_blank" rel="noopener">Domain</a> 和
       <a href="https://www.realestate.com.au" target="_blank" rel="noopener">realestate.com.au</a> 的搜索链接，不读取、不保存它们的房源数据。</p>
@@ -509,6 +620,11 @@
       每个财年（7 月到次年 6 月）一个数，来自各州土地登记的成交记录；成交太少的统计区 ABS 不公布。区和统计区的对应按 ABS 的 2021 年地理分区（ASGS）算，
       候选房源按它的位置查 ABS 的公开地图服务。</p>
     <p data-l="en"><b>Area prices</b>: median sale prices and numbers of sales from the <a href="https://www.abs.gov.au/statistics/people/population/regional-population/data-by-region" target="_blank" rel="noopener">ABS Data by Region</a> (CC BY 4.0): houses (established house transfers) and units / townhouses (attached dwelling transfers), by statistical area (SA2, usually one suburb or two or three neighbouring suburbs) and by capital city / rest of state, one figure per financial year (July to June), from each state's land title records; the ABS doesn't publish figures for areas with too few sales. Suburbs are matched to statistical areas using the ABS's 2021 geography (ASGS), and shortlisted homes by their location on the ABS's public map service.</p>
+    <p data-l="zh"><b>面积</b>：土地面积有官方登记面积时用它（新州 Spatial Services 地籍图的 planlotarea、昆州地籍图 DCDB 的 lot_area、塔州 theLIST 地籍图的测量面积），其他按地块边界算；房屋占地来自昆州政府的 <a href="https://www.data.qld.gov.au/dataset/buildings-queensland-series" target="_blank" rel="noopener">Buildings – Queensland series</a>（激光扫描自动生成，只覆盖部分地区，CC BY 4.0）和塔州 theLIST 的 Building Footprints（CC BY 3.0 AU）；塔州 strata 单位的面积来自 theLIST 地籍图。西澳、新州、维州没有公开的逐栋房屋轮廓，南澳没有公开的地块资料，实际使用面积（室内）哪个州都没有公开数据。</p>
+    <p data-l="en"><b>Area</b>: land size uses the registered area where there is one (planlotarea in the NSW Spatial Services cadastre, lot_area in the Queensland cadastre DCDB, the measured area in Tasmania's theLIST cadastre),
+      otherwise it is calculated from the lot boundary. Building footprints come from the Queensland Government's <a href="https://www.data.qld.gov.au/dataset/buildings-queensland-series" target="_blank" rel="noopener">Buildings – Queensland series</a> (generated from LiDAR, only some areas, CC BY 4.0)
+      and theLIST Building Footprints in Tasmania (CC BY 3.0 AU); Tasmanian strata unit areas come from theLIST cadastre. WA, NSW and Victoria have no public building outlines, SA has no public lot data,
+      and no state publishes internal living areas.</p>
     <p data-region="WA" data-l="zh"><b>隐藏信息</b>：查地址时，网页直接查询西澳政府的公开地图服务
       <a href="https://data.wa.gov.au/slip" target="_blank" rel="noopener">SLIP</a>：
       地址和地块（Landgate LGATE-002）、规划图（LGATE-284，"SP" 开头 = strata plan）、
@@ -738,6 +854,7 @@ const LYQ = {
   stormMed:  QSPATIAL + "/PlanningCadastre/CoastalManagement/MapServer/12",  // 风暴潮淹没区：中风险
   seqLand:   QSPATIAL + "/PlanningCadastre/StatePlanning/MapServer/140",     // 东南昆州区域规划土地类别
   bpaTiles:  "https://tiles.arcgis.com/tiles/vkTwD8kHw2woKBqV/arcgis/rest/services/Bushfire_Prone_Areas/MapServer",  // 山火易发区（QFES，只有图片）
+  buildings: QSPATIAL + "/Structure/BuildingsAndSettlements/MapServer/11",   // 房屋轮廓：激光扫描（LiDAR）自动生成，按项目区、不是全州；status='Current' 是最新的（Buildings - Queensland series，CC BY 4.0）
 };
 const QLD_ADDR_FIELDS = "lot,plan,lotplan,unit_number,unit_suffix,street_no_1,street_no_1_suffix,street_no_2,street_no_2_suffix," +
   "street_name,street_type,street_suffix,locality,latitude,longitude";
@@ -784,6 +901,7 @@ const LYT = {
   flood:    LIST_TAS + "/Public/SES_FloodMapping/MapServer",              // SES 全州洪水图（栅格，按点查）：2/3 = 50 年一遇的深度（河流 / 地表径流），12/13 = 百年一遇，22/23 = 两百年一遇；10/11 = 百年一遇的危险等级 H1–H6
   schools:  LIST_TAS + "/Public/Education/MapServer",                     // 5 公立学校、10 天主教学校、11 独立学校（只现查位置，不转存）
   ortho:    LIST_TAS + "/Basemaps/Orthophoto/MapServer/tile/{z}/{y}/{x}", // 航拍图（CC BY-NC-ND 3.0 AU：只能非商业使用、不能改图）
+  buildings: LIST_TAS + "/Public/TopographyAndRelief/MapServer/35",     // 房屋轮廓 Building Footprints（城镇住宅都有；CC BY 3.0 AU）
 };
 const TAS_ADDR_FIELDS = "PID,UNIT_NUMB,ST_NO_FROM,NO1_SUFFIX,ST_NO_TO,NO2_SUFFIX,STREET,ST_TYPE,ST_SUFFIX,LOCALITY,POSTCODE,GEO_TYPE";
 const TAS_STRATA = /^(Vertical Strata|Horizontal Strata|Body Corporate)$/;   // strata 的单位和公共部分
@@ -1087,7 +1205,9 @@ const DEFAULT_STATE = {
   region: "WA",
   regions: { WA: newRegionState(), NSW: newRegionState(), VIC: newRegionState(), QLD: newRegionState(), SA: newRegionState(), TAS: newRegionState() },
   loan: { price: 0, depositPct: 20, rate: null, years: 30, firstHome: false, ppr: true, land: false, other: 3000 },
-  ui: { overlays: { flood: true, fire: true }, basemap: "street", onlyMatch: false, sort: "no" }
+  ui: { overlays: { flood: true, fire: true }, basemap: "street", onlyMatch: false, sort: "no",
+        // ⑤ 面积换算：数字按所选单位存（landU 等是 AREA_UNITS 的 id），from = 从哪个候选房源带入的
+        area: { from: "", price: null, land: null, landU: "m2", floor: null, floorU: "m2", inner: null, innerU: "m2" } }
 };
 let state;
 // state.criteria / state.candidates / state.nextNo 指向当前州的那一份（不单独保存）
@@ -1149,6 +1269,25 @@ function parseMoney(s) {
   return Math.round(Number(m[1]) * mult);
 }
 const numOrNull = v => (v === "" || v == null || !isFinite(Number(v))) ? null : Number(v);
+// 面积单位：每个单位是多少平方米。1 square = 100 平方英尺（澳洲建筑商常用）；1 坪 = 400/121 m²（台湾）；1 亩 = 10000/15 m²
+const AREA_UNITS = [
+  { id: "m2", m2: 1, re: /^(m2|m²|㎡|sqm|sq\.?m|平米|平方米|平|平方)$/, zh: "m²（平米）", en: "m²" },
+  { id: "sqft", m2: 0.09290304, re: /^(sq\.?ft|sqfeet|squarefeet|ft2|ft²|平方英尺|平方呎|呎|尺)$/, zh: "平方英尺", en: "sq ft" },
+  { id: "sq", m2: 9.290304, re: /^(sq|sqs|squares?)$/, zh: "squares", en: "squares" },
+  { id: "ping", m2: 400 / 121, re: /^坪$/, zh: "坪", en: null },
+  { id: "mu", m2: 10000 / 15, re: /^亩$/, zh: "亩", en: null },
+  { id: "acre", m2: 4046.8564224, re: /^(acres?|ac|英亩)$/, zh: "英亩", en: "acres" },
+  { id: "ha", m2: 10000, re: /^(ha|hectares?|公顷)$/, zh: "公顷", en: "hectares" },
+];
+const areaUnit = id => AREA_UNITS.find(u => u.id === id) || AREA_UNITS[0];
+// "650" / "30 squares" / "2,000 sqft" / "60坪" → 平方米（保留一位小数）；看不懂返回 null。unit：没写单位时用哪个
+function parseArea(s, unit = "m2") {
+  const t = String(s ?? "").trim().toLowerCase().replace(/[,\s]/g, "");
+  const m = t.match(/^(\d+(?:\.\d+)?)(.*)$/);
+  if (!m) return null;
+  const u = m[2] ? AREA_UNITS.find(x => x.re.test(m[2])) : areaUnit(unit);
+  return u ? Math.round(Number(m[1]) * u.m2 * 10) / 10 : null;
+}
 
 // ============================================================
 //  政府地图服务查询
@@ -1216,15 +1355,30 @@ function interiorPoint(ring) {
   for (let i = 0; i + 1 < xs.length; i += 2) if (xs[i + 1] - xs[i] > w) { w = xs[i + 1] - xs[i]; best = [(xs[i] + xs[i + 1]) / 2, cy]; }
   return best;
 }
-// 面积（平方米）：地块很小，用局部平面近似
-function ringArea(ring) {
+// 面积（平方米）：地块很小，用局部平面近似。带正负号的版本：ArcGIS 的外圈是顺时针、洞是逆时针，加起来就扣掉了洞
+function ringAreaSigned(ring) {
   const lat0 = ring[0][1] * Math.PI / 180, R = 6378137;
   let s = 0;
   for (let i = 0; i < ring.length - 1; i++) {
     const [x0, y0] = ring[i], [x1, y1] = ring[i + 1];
     s += (x0 * Math.cos(lat0)) * y1 - (x1 * Math.cos(lat0)) * y0;
   }
-  return Math.abs(s / 2) * (Math.PI / 180) ** 2 * R * R;
+  return s / 2 * (Math.PI / 180) ** 2 * R * R;
+}
+function ringArea(ring) { return Math.abs(ringAreaSigned(ring)); }
+const geomArea = rings => Math.abs(rings.reduce((s, r) => s + ringAreaSigned(r), 0));
+// 点在不在一个（可能有几圈、有洞的）多边形里
+const inRings = (p, rings) => rings.filter(r => pointInRing(p, r)).length % 2 === 1;
+// 一个建筑有多少在地块里面（0–1）：在建筑的范围里均匀取 20×20 个点来数。用来去掉隔壁的房子、只算跨界建筑在地块里的部分
+function shareInLot(rings, lot) {
+  const pts = rings.flat(), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), N = 20;
+  let inB = 0, both = 0;
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const p = [x0 + (i + 0.5) * (x1 - x0) / N, y0 + (j + 0.5) * (y1 - y0) / N];
+    if (inRings(p, rings)) { inB++; if (pointInRing(p, lot)) both++; }
+  }
+  return inB ? both / inB : 0;
 }
 // 稍微往里收一点（约 3%），避免只是"擦边"碰到旁边的区域也算进去
 function shrinkRing(ring, [cx, cy]) { return ring.map(([x, y]) => [+(cx + (x - cx) * 0.97).toFixed(7), +(cy + (y - cy) * 0.97).toFixed(7)]); }
@@ -2100,6 +2254,8 @@ const CHECKS = [
       return { level: "ok", text: rows.length ? T("酸性硫酸盐土可能性低", "Low probability of acid sulfate soils") : T("没有酸性硫酸盐土记录", "No acid sulfate soils recorded") };
     }
   },
+  // ---------- 面积（六个州共用一项，按州查不同的图层，见下面 areaCheck）：土地面积、房屋占地、strata 单位面积 ----------
+  { id: "area", name: T("面积", "Area"), main: true, run: (site, cand) => areaCheck(site, cand) },
   // ---------- 犯罪率和学校：不用去政府服务器查，直接用 data/househunt/ 里的数据现算（live），所以总是最新的 ----------
   // 区域房价：用 prices.json 现算（ABS 每年更新，数字总是最新的）
   { id: "price", name: T("区域房价", "Area prices"), main: true, live: c => priceCheck(c) },
@@ -2115,7 +2271,128 @@ const LEVEL = GEP.en ? { ok: ["✓", "OK"], info: ["i", "Info"], warn: ["!", "No
 // 某个候选房源某一项检查的结果
 // 正在查的候选房源已经查完的那几项（只放在内存里，不保存；全部查完后才写进 c.checks）
 const partialChecks = new Map();
-const resultOf = (def, c) => def.live ? def.live(c) : c.checks ? c.checks[def.id] : (partialChecks.get(c.id) || {})[def.id];
+// 以前查过、但那时还没有这一项（例如后来加的「面积」）：先看正在补查的结果（fillMissingChecks）
+const resultOf = (def, c) => def.live ? def.live(c) : (c.checks && c.checks[def.id]) || (partialChecks.get(c.id) || {})[def.id];
+
+// ============================================================
+//  面积（2026-12-05 加入）。各州公开的不一样：
+//  · 土地：有官方登记面积就用（新州近年新登记的地块 planlotarea、昆州全州 lot_area、塔州部分地块 MEAS_AREA），其他按地块边界算（和地契一般只差几个百分点）；南澳没有地块资料
+//  · 房屋占地（屋顶轮廓）：昆州（激光扫描自动生成，带高度，按项目区）、塔州（theLIST）；其他州没有公开的逐栋轮廓
+//  · strata 单位：只有塔州的地籍图上有每个单位的面积
+//  · 实际使用面积（室内）：哪个州都没有公开数据，用户自己在候选房源里填（c.floor、c.internal），卡片上算每平米价格
+// ============================================================
+const m2 = v => Math.round(v).toLocaleString("en-US");
+const AREA_LINK = { u: "#areaCard", t: T("面积怎么看、怎么算 ↓", "How to read and compare areas ↓") };
+// 官方登记的土地面积：{ m2, what（哪块地）, src（来源） }；这个州没有或这块地没有时返回 null
+async function officialLand(site, region) {
+  if (region === "NSW") {
+    const rows = await arcQuery(LYN.lot, atPoint(site.pt, { outFields: "planlabel,lotnumber,planlotarea,planlotareaunits" }));
+    const r = rows.find(x => x.planlotarea > 0);
+    return r ? { m2: r.planlotarea * (/hect/i.test(r.planlotareaunits || "") ? 10000 : 1), what: `${r.lotnumber ? "Lot " + r.lotnumber + " " : ""}${r.planlabel}`,
+                 src: T("新州 Spatial Services 地籍图", "NSW Spatial Services cadastre") } : null;
+  }
+  if (region === "QLD") {
+    const rows = await arcQuery(LYQ.parcel, atPoint(site.pt, { outFields: "lot,plan,lot_area,cover_typ" }));
+    const r = rows.find(x => x.cover_typ === "Base" && x.lot_area > 0) || rows.find(x => x.lot_area > 0);
+    return r ? { m2: r.lot_area, what: `Lot ${r.lot} ${r.plan}`, src: T("昆州地籍图 DCDB", "Queensland cadastre DCDB") } : null;
+  }
+  if (region === "TAS") {
+    const rows = await arcQuery(LYT.parcel, atPoint(site.pt, { outFields: "VOLUME,FOLIO,TENURE_TY,MEAS_AREA" }));
+    // strata 的整块地是 body corporate 那一块（它的 MEAS_AREA 一般是 0）；一般地块是 Freehold Title
+    const r = rows.find(x => x.MEAS_AREA > 0 && !/Strata/.test(x.TENURE_TY || ""));
+    return r ? { m2: r.MEAS_AREA, what: `${String(r.VOLUME).trim()}/${r.FOLIO}`, src: T("theLIST 地籍图的测量面积", "theLIST cadastre, measured area") } : null;
+  }
+  return null;
+}
+// 地块上的房屋轮廓（昆州、塔州）：[{ area, inLot（在地块里的面积）, share, h（昆州：最高处离地面几米）, year（昆州：激光扫描年份） }]，大的在前
+async function buildingsOn(site, region) {
+  const qld = region === "QLD";
+  const rows = await arcQuery(qld ? LYQ.buildings : LYT.buildings, { ...onArea(site.ring), returnGeometry: true, outSR: 4326,
+    ...(qld ? { where: "status='Current'", outFields: "bsm_max,dtm_centre,capturestartdate" } : { outFields: "BUILD_TY" }) });
+  return rows.filter(r => r._geom && r._geom.rings && r._geom.rings.length).map(r => {
+    const area = geomArea(r._geom.rings), share = shareInLot(r._geom.rings, site.ring);
+    const h = qld && typeof r.bsm_max === "number" && typeof r.dtm_centre === "number" ? r.bsm_max - r.dtm_centre : null;
+    return { area, share, inLot: area * share, h: h > 1 && h < 300 ? h : null, year: qld && r.capturestartdate ? new Date(r.capturestartdate).getFullYear() : null };
+  }).filter(b => b.inLot >= 8).sort((a, b) => b.inLot - a.inLot);
+}
+// 塔州 strata：这个 plan 每个单位的面积，和候选房源那个单位（按单位号找门牌的产权编号 PID）
+async function tasUnitAreas(site, unit) {
+  const lot = await arcQuery(LYT.parcel, atPoint(site.pt, { outFields: "VOLUME,TENURE_TY" }));
+  const sp = lot.find(r => TAS_STRATA.test(r.TENURE_TY || "")); if (!sp) return null;
+  const vol = String(sp.VOLUME || "").trim();
+  const [lots, addrs] = await Promise.all([
+    arcQuery(LYT.parcel, { where: `VOLUME='${sq(vol)}' AND FOLIO>0 AND TENURE_TY IN ('Vertical Strata','Horizontal Strata')`, outFields: "FOLIO,PID,MEAS_AREA,COMP_AREA", resultRecordCount: 2000 }),
+    unit ? arcQuery(LYT.address, { ...onArea(site.ring), outFields: "PID,UNIT_NUMB", resultRecordCount: 2000 }) : []]);
+  const size = r => r.MEAS_AREA > 0 ? r.MEAS_AREA : r.COMP_AREA;
+  const sizes = lots.map(size).filter(v => v > 0);
+  if (!sizes.length) return null;
+  const a = unit && addrs.find(x => x.UNIT_NUMB != null && String(x.UNIT_NUMB).toUpperCase() === String(unit).toUpperCase());
+  const mine = a && lots.find(r => r.PID && String(r.PID) === String(a.PID));
+  return { vol, n: lots.length, min: Math.min(...sizes), max: Math.max(...sizes), mine: mine ? { m2: size(mine), plan: mine.MEAS_AREA > 0 } : null };
+}
+async function areaCheck(site, cand) {
+  const region = (cand && cand.region) || state.region;
+  const noInternal = T("实际使用面积（室内居住面积）哪个州都没有公开数据：看房源的平面图或卖房合同，在下面「填写 / 修改房源信息」里填上，卡片上就会算每平米价格。",
+                       "No state publishes internal living area: check the listing's floor plan or the contract, then enter it under 'Add or edit property details' to see the price per m².");
+  if (!site.ring) return { level: "info", text: T("查不到（南澳没有公开的地块资料）", "Not available (SA has no public lot data)"), links: [AREA_LINK],
+    detail: T("南澳没有公开的地块边界，所以看不到土地面积，也没有公开的房屋轮廓。土地面积以地契（Certificate of Title）为准，房源上一般也会写。", "SA has no public lot boundaries, so land size can't be shown, and there is no public building outline data either. The Certificate of Title has the land size, and listings usually show it too.") + "\n" + noInternal };
+  const strata = !!(cand && cand.checks && cand.checks.strata && cand.checks.strata.flag);
+  const hasBld = region === "QLD" || region === "TAS";
+  const [land, blds, units] = await Promise.all([
+    officialLand(site, region).catch(() => null),
+    hasBld ? buildingsOn(site, region).catch(() => undefined) : null,   // undefined = 这次没查到（服务器没回应）
+    region === "TAS" && strata ? tasUnitAreas(site, site.unit || (cand && cand.unit)).catch(() => null) : null]);
+  const calc = site.area;
+  const landM2 = land ? land.m2 : calc;
+  const text = [], detail = [];
+  // 塔州 strata：先写这个单位的面积
+  if (units && units.mine) text.push(T(`单位 ${site.unit || cand.unit}：${m2(units.mine.m2)} m²`, `Unit ${site.unit || cand.unit}: ${m2(units.mine.m2)} m²`));
+  // 土地
+  if (landM2) text.push(strata ? (land ? T(`整块地 ${m2(landM2)} m²（官方登记，多户共用）`, `whole site ${m2(landM2)} m² (registered, shared)`) : T(`整块地约 ${m2(landM2)} m²（多户共用）`, `whole site about ${m2(landM2)} m² (shared)`))
+                               : (land ? T(`土地 ${m2(landM2)} m²（官方登记）`, `land ${m2(landM2)} m² (registered)`) : T(`土地约 ${m2(landM2)} m²（按地块边界算）`, `land about ${m2(landM2)} m² (from the lot boundary)`)));
+  if (land) {
+    detail.push(T(`土地面积是官方登记的（${land.what}，${land.src}）。按地块边界算约 ${m2(calc)} m²。`, `The land size is the registered area (${land.what}, ${land.src}). From the lot boundary it is about ${m2(calc)} m².`) +
+      (calc && Math.abs(land.m2 - calc) / land.m2 > 0.1 ? T("两个数差得比较多：这个门牌可能包括几块地，或者地块图画得不准；以地契为准。", " The two differ a lot: this address may cover several lots, or the lot map may be inaccurate; the title is what counts.") : ""));
+  } else {
+    detail.push(({ NSW: T("这块地没有官方登记面积（新州只有近年新登记的地块有），", "This lot has no registered area (in NSW only recently registered lots do), so it is "),
+                   TAS: T("theLIST 没有这块地的测量面积，", "theLIST has no measured area for this lot, so it is "),
+                   QLD: T("没查到官方登记面积，", "No registered area was found, so it is ") }[region] || T("这个州公开的地块资料里没有登记面积，", "This state's public lot data has no registered areas, so it is ")) +
+      T("土地面积是按地块边界算的，和地契（Certificate of Title）上的一般只差几个百分点，以地契为准。", "calculated from the lot boundary; it is usually within a few per cent of the Certificate of Title, which is what counts."));
+  }
+  if (strata) {
+    detail.push(T("strata 的土地是全体业主共有的。", "In a strata scheme the land is owned by all the owners together. ") +
+      (units ? (units.mine ? T(`单位 ${site.unit || cand.unit} 在 theLIST 地籍图上是 ${m2(units.mine.m2)} m²${units.mine.plan ? "（strata plan 上的面积）" : "（按图上画的算，strata plan 上的可能不同）"}；`, `Unit ${site.unit || cand.unit} is ${m2(units.mine.m2)} m² on theLIST cadastre${units.mine.plan ? " (the strata plan area)" : " (measured from the map; the strata plan may differ)"}; `)
+                           : T("加入候选时写上单位号（例如 3/12 …），就能显示那一个单位的面积；", "Add the home with its unit number (e.g. 3/12 …) to see that unit's area; ")) +
+                T(`这个 strata（${units.vol}）共 ${units.n} 个单位，每个 ${m2(units.min)}–${m2(units.max)} m²。可能包括阳台、庭院或车位，以 strata plan 为准。`, `this strata scheme (${units.vol}) has ${units.n} units of ${m2(units.min)}–${m2(units.max)} m² each. That may include balconies, courtyards or car spaces; the strata plan is what counts.`)
+             : T("每个单位自己的面积在 strata plan（维州叫 plan of subdivision）上，公开地图里没有：新州、维州的卖房合同一般会附上，其他州可以向中介要。strata 面积可能包括阳台、车位、储藏间。",
+                 "Each unit's own area is on the strata plan (in Victoria, the plan of subdivision), not on public maps: NSW and Victorian contracts usually include it; elsewhere ask the agent. A strata area may include the balcony, car space and storage.")));
+  }
+  // 房屋占地
+  if (blds && blds.length) {
+    const total = blds.reduce((s, b) => s + b.inLot, 0), big = blds[0];
+    text.push(strata ? T(`楼房占地约 ${m2(total)} m²`, `buildings cover about ${m2(total)} m²`) : T(`房屋占地约 ${m2(total)} m²`, `buildings cover about ${m2(total)} m²`));
+    let d = T("房屋占地是从空中看屋顶盖住的面积（包括车库、有顶的 alfresco），不是居住面积；两层的房子建筑面积大约是它的两倍。", "The building footprint is the area under the roof seen from above (including the garage and any covered alfresco), not the living area; a two-storey house has roughly twice this floor area. ");
+    if (blds.length > 1) d += T(`地块上有 ${blds.length} 个建筑，最大的约 ${m2(big.inLot)} m²（小的可能是车棚、棚屋等）。`, `There are ${blds.length} structures on the lot; the largest is about ${m2(big.inLot)} m² (smaller ones may be carports or sheds). `);
+    if (big.h) d += T(`最大那个最高处离地面约 ${big.h.toFixed(1)} 米（一般单层约 4–6 米、两层约 7–9 米；昆州的高脚屋只有一层住人也可能到 7 米，坡地上不准）。`, `Its highest point is about ${big.h.toFixed(1)} m above the ground (a single-storey house is usually 4–6 m, two storeys 7–9 m; a Queensland highset can reach 7 m with one living level, and slopes make it less reliable). `);
+    if (blds.some(b => b.share < 0.85)) d += T("有建筑跨过地块边界（例如和隔壁连在一起），只算了地块里面的部分。", "A building crosses the lot boundary (for example it is joined to the neighbour's), so only the part inside the lot is counted. ");
+    const yr = blds.map(b => b.year).filter(Boolean);
+    if (yr.length) d += T(`激光扫描时间：${Math.max(...yr)} 年，之后新建或拆掉的看不出来。`, `Laser scan (LiDAR) year: ${Math.max(...yr)}; anything built or demolished since then won't show. `);
+    d += region === "QLD" ? T("（昆州政府 Buildings – Queensland series，激光扫描自动生成，CC BY 4.0）", "(Queensland Government Buildings – Queensland series, generated from LiDAR, CC BY 4.0)")
+                          : T("（theLIST Building Footprints，CC BY 3.0 AU）", "(theLIST Building Footprints, CC BY 3.0 AU)");
+    detail.push(d.trim());
+  } else if (hasBld) {
+    detail.push(blds === undefined ? T("房屋轮廓这次没查到（政府服务器没回应），稍后点「重新检查」。", "The building outlines couldn't be read this time (the government server didn't respond); try 'Check again' later.")
+      : T("这块地上没查到房屋轮廓：可能是空地，或者这份数据还没有覆盖这里", "No building outline was found on this lot: it may be vacant, or the data doesn't cover this spot yet") +
+        (region === "QLD" ? T("（昆州的只覆盖做过激光扫描的地区）。", " (Queensland's only covers areas that have been laser-scanned).") : T("。", ".")));
+  } else {
+    detail.push(T("这个州没有公开的逐栋房屋轮廓数据，看不到房屋占地。", "This state has no public building outline data, so the building footprint isn't shown."));
+  }
+  detail.push(noInternal);
+  const line = text.join(" · ");
+  return { level: "info", text: GEP.en ? line.charAt(0).toUpperCase() + line.slice(1) : line, detail: detail.join("\n"), links: [AREA_LINK],
+           land: landM2 || null, official: !!land, footprint: blds && blds.length ? Math.round(blds.reduce((s, b) => s + b.inLot, 0)) : null,
+           unitArea: units && units.mine ? Math.round(units.mine.m2) : null };
+}
 
 // 新州规划分区的中文名
 const NSW_ZONE_CN = GEP.en ? {} : {   // 英文网页直接显示原来的英文名
@@ -2804,7 +3081,7 @@ function evaluate(c) {
   if (k.baths && c.baths != null && c.baths < k.baths) why.push(T(`浴室少于 ${k.baths}`, `fewer than ${k.baths} bathrooms`));
   if (k.cars && c.cars != null && c.cars < k.cars) why.push(T(`车位少于 ${k.cars}`, `fewer than ${k.cars} car spaces`));
   const st = c.checks && c.checks.strata;
-  const land = c.land != null ? c.land : (st && st.flag === false ? c.area : null);
+  const land = landFor(c);
   if (land != null) {
     if (k.minLand && land < k.minLand) why.push(T(`土地小于 ${k.minLand} m²`, `land under ${k.minLand} m²`));
     if (k.maxLand && land > k.maxLand) why.push(T(`土地大于 ${k.maxLand} m²`, `land over ${k.maxLand} m²`));
@@ -3519,7 +3796,7 @@ function showCandidateOnMap(id, pan) {
   candPopup = L.popup({ maxWidth: 300 }).setLatLng([c.pt[1], c.pt[0]]).setContent(
     `<div class="pop-addr">#${c.no} ${esc(c.address)}</div>` +
     `<div>${esc(factsLine(c))}</div>` +
-    `<div class="pop-checks">${["strata", "flood", "fire", "price", "crime", "school", "fengshui"].filter(id => checkDef(id)).map(id => miniCheck(id, resultOf(checkDef(id), c))).join("")}</div>` +
+    `<div class="pop-checks">${["strata", "area", "flood", "fire", "price", "crime", "school", "fengshui"].filter(id => checkDef(id)).map(id => miniCheck(id, resultOf(checkDef(id), c))).join("")}</div>` +
     `<div>${c.checks ? (ev.ok ? "✓ " + (c.price == null ? T("符合已知条件（价格还没填）", "Matches what we know (no price yet)") : T("符合条件", "Matches")) : T("✗ 不符合：", "✗ Doesn't match: ") + esc(ev.why.join(T("、", ", ")))) : T("查询中…", "Checking…")}</div>` +
     `<a href="#cand-${c.id}" data-jump="${c.id}">${T("看详细 ↓", "Details ↓")}</a>`).openOn(map);
   popupCandId = id;   // 要在 openOn 之后设：打开新弹出框时会先关掉旧的（关掉时会清空这个记录）
@@ -3538,16 +3815,19 @@ async function onMapClick(e) {
     const site = row ? siteFromRow(row) : { pt, ring: null, area: null };
     lotLayer.clearLayers();
     if (site.ring) L.polygon(site.ring.map(([x, y]) => [y, x]), { color: "#e8590c", weight: 2, fillOpacity: 0.1, interactive: false }).addTo(lotLayer);
-    const head = row ? `<div class="pop-addr">${esc(formatAddress(row))}</div><div>${site.area ? T(`地块约 ${site.area.toLocaleString()} m²`, `Lot about ${site.area.toLocaleString()} m²`) : T("（南澳没有公开的地块边界）", "(SA has no public lot boundaries)")}</div>`
+    // 地块面积看下面的「面积」一项（有官方登记面积时用它，和按边界算的可能差几个百分点，所以这里不再写）
+    const head = row ? `<div class="pop-addr">${esc(formatAddress(row))}</div>${site.ring ? "" : `<div>${T("（南澳没有公开的地块边界）", "(SA has no public lot boundaries)")}</div>`}`
                      : `<div class="pop-addr">${T("这里没有门牌地址", "No street address here")}</div><div>${T("可能是道路、公园或河流", "Possibly a road, park or river")}</div>`;
     // 犯罪率和学校是现算的，马上就有；strata、洪水、山火要去政府服务器查
     await ensureCatchments(site.pt);
     const here = { pt: site.pt, suburb: row && row.locality, region: state.region, postcode: row && (row.postcode || postcodeFor(row.locality, site.pt)) };
     const live = ["price", "crime", "school"].map(id => miniCheck(id, checkDef(id).live(here))).join("");
-    pop.setContent(head + `<div class="pop-checks">${["strata", "flood", "fire"].map(id => miniCheck(id)).join("")}${live}</div>`);
-    const res = await runChecks(site, row ? ["strata", "flood", "fire"] : ["flood", "fire"]);
+    // 「面积」：有地块才查（官方登记面积、昆州 / 塔州的房屋占地）
+    const ids = row ? (site.ring ? ["strata", "area", "flood", "fire"] : ["strata", "flood", "fire"]) : ["flood", "fire"];
+    pop.setContent(head + `<div class="pop-checks">${ids.map(id => miniCheck(id)).join("")}${live}</div>`);
+    const res = await runChecks(site, ids);
     const box = document.createElement("div");
-    box.innerHTML = head + `<div class="pop-checks">${(row ? ["strata", "flood", "fire"] : ["flood", "fire"]).map(id => miniCheck(id, res[id])).join("")}${live}</div>`;
+    box.innerHTML = head + `<div class="pop-checks">${ids.map(id => miniCheck(id, res[id])).join("")}${live}</div>`;
     if (row) {
       const btn = document.createElement("button");
       btn.className = "btn small primary"; btn.type = "button"; btn.textContent = T("加入候选清单", "Add to shortlist");
@@ -3868,6 +4148,21 @@ async function recheck(id) {
   if (popupCandId === id && candPopup && candPopup.isOpen()) showCandidateOnMap(id, false);
   refreshFengshui(id);   // 其他检查都显示出来以后，再在后台查风水
 }
+// 只补查还没有结果的那几项（其他的结果不动）
+async function fillMissingChecks(id) {
+  const c = state.candidates.find(x => x.id === id); if (!c || !c.checks) return;
+  const ids = activeChecks().filter(d => !d.live && !c.checks[d.id]).map(d => d.id);
+  if (!ids.length) return;
+  partialChecks.set(id, {});
+  const res = await runChecks({ pt: c.pt, ring: c.ring, area: c.area, units: c.strataLots || 0, unit: c.unit }, ids, c, (cid, r) => {
+    const p = partialChecks.get(id); if (p) p[cid] = r;
+    renderCandidates();
+  });
+  partialChecks.delete(id);
+  const live = state.candidates.find(x => x.id === id); if (!live || !live.checks) return;
+  Object.assign(live.checks, res);
+  saveState(); renderCandidates();
+}
 let focusedId = null;   // 最近加入或点选的候选房源，卡片加个框
 function focusCard(id) {
   focusedId = id;
@@ -3885,18 +4180,43 @@ function factsLine(c) {
   if (c.type) bits.push(TYPES[c.type]);
   const rooms = [c.beds != null ? c.beds + T(" 卧", " bed") : "", c.baths != null ? c.baths + T(" 浴", " bath") : "", c.cars != null ? c.cars + T(" 车位", " car") : ""].filter(Boolean).join(" ");
   if (rooms) bits.push(rooms);
-  if (c.land != null) bits.push(T("土地 ", "land ") + c.land + " m²");
+  if (c.land != null) bits.push(T("土地 ", "land ") + m2(c.land) + " m²");
+  if (c.floor != null) bits.push(T("建筑总面积 ", "total floor area ") + m2(c.floor) + " m²");
+  if (c.internal != null) bits.push(T("室内 ", "internal ") + m2(c.internal) + " m²");
   const isStrata = c.checks && c.checks.strata && c.checks.strata.flag;
-  if (c.area) bits.push((isStrata ? T("整块地（多户共用）约 ", "whole site (shared) about ") : T("地块约 ", "lot about ")) + c.area.toLocaleString() + " m²");
+  // 有官方登记面积（「面积」一项查到的）就用它，没有就用按地块边界算的
+  const ar = c.checks && c.checks.area, lotM2 = ar && ar.land ? ar.land : c.area, exact = !!(ar && ar.official);
+  if (lotM2) bits.push((isStrata ? T(`整块地（多户共用）${exact ? "" : "约 "}`, `whole site (shared) ${exact ? "" : "about "}`) : T(`地块${exact ? " " : "约 "}`, `lot ${exact ? "" : "about "}`)) + m2(lotM2) + " m²");
   if (c.strataFee != null) bits.push(T("Strata 费 ", "Strata levy ") + money(c.strataFee) + T(" / 季度", " / quarter"));
   const line = bits.join(" · ");   // 英文：句首大写（"Lot about 885 m²"）
   return (GEP.en ? line.charAt(0).toUpperCase() + line.slice(1) : line) || T("还没填价格、房型等信息", "No price, type or other details yet");
 }
 
+// 土地面积：自己填的优先；没填时独立产权用查到的（官方登记或按边界算）；strata 的土地是共用的，不算
+function landFor(c) {
+  if (c.land != null) return c.land;
+  const st = c.checks && c.checks.strata, ar = c.checks && c.checks.area;
+  return st && st.flag === false ? (ar && ar.land) || c.area || null : null;
+}
+// 每平米价格一行：按土地、建筑总面积、室内面积，和室内占建筑总面积的比例（只是计算，不是估价）
+function perM2Line(c) {
+  const land = landFor(c), bits = [];
+  if (c.price) {
+    if (land) bits.push(T(`土地每平米 <b>${money(c.price / land)}</b>`, `<b>${money(c.price / land)}</b> per m² of land`));
+    if (c.floor) bits.push(T(`建筑每平米 <b>${money(c.price / c.floor)}</b>`, `<b>${money(c.price / c.floor)}</b> per m² of floor area`));
+    if (c.internal) bits.push(T(`室内每平米 <b>${money(c.price / c.internal)}</b>`, `<b>${money(c.price / c.internal)}</b> per m² inside`));
+  }
+  if (c.floor && c.internal) bits.push(T(`室内占建筑总面积 <b>${Math.round(c.internal / c.floor * 100)}%</b>`, `internal is <b>${Math.round(c.internal / c.floor * 100)}%</b> of the total floor area`));
+  if (!bits.length) return "";
+  return `<div class="loanline perm2">${bits.join(" · ")} <a href="#areaCard">${T("怎么看 ↓", "How to read this ↓")}</a></div>`;
+}
+
 // 主要三项（strata、洪水、山火）：大方框，带说明
 function checkRow(def, r) {
   r = r || { level: "pending", text: T("查询中…", "Checking…") };
-  const links = (r.links || []).map(l => `<a class="lnk" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join("");
+  // 「#」开头的是这一页里的位置（例如面积说明），不开新窗口
+  const links = (r.links || []).map(l => l.u.startsWith("#") ? `<a class="lnk" href="${esc(l.u)}">${esc(l.t)}</a>`
+    : `<a class="lnk" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join("");
   return `<div class="chk ${r.level}"><span class="ic" aria-label="${LEVEL[r.level][1]}">${LEVEL[r.level][0]}</span>` +
     `<div><b>${def.name}</b><span class="txt">${esc(r.text)}</span>${r.spark || ""}${r.detail ? `<small>${esc(r.detail)}</small>` : ""}${links}</div></div>`;
 }
@@ -3914,7 +4234,9 @@ function candCard(c) {
     : ev.ok ? `<span class="verdict pass"><span class="ic">✓</span>${c.price == null ? T("符合已知条件（价格还没填）", "Matches what we know (no price yet)") : T("符合条件", "Matches")}</span>`
             : `<span class="verdict fail"><span class="ic">✗</span>${T("不符合：", "Doesn't match: ")}${esc(ev.why.join(T("、", ", ")))}</span>`;
   const get = def => resultOf(def, c);
-  const checks = `<div class="checks">${activeChecks().filter(d => d.main).map(d => checkRow(d, get(d))).join("")}</div>` +
+  const mains = activeChecks().filter(d => d.main && d.id !== "area"), areaDef = checkDef("area");
+  if (areaDef) mains.splice(mains.findIndex(d => d.id === "strata") + 1, 0, areaDef);   // 「面积」放在 strata 后面
+  const checks = `<div class="checks">${mains.map(d => checkRow(d, get(d))).join("")}</div>` +
                  `<div class="checks2">${activeChecks().filter(d => !d.main).map(d => checkLine(d, get(d))).join("")}</div>`;
   const allDetails = c.checks ? activeChecks().map(d => [d, get(d)]).filter(([, r]) => r && r.detail)
     .map(([d, r]) => `<li><b>${d.name}</b>${T("：", ": ")}${esc(r.detail + (r.more ? "\n" + r.more : ""))}</li>`).join("") : "";
@@ -3930,6 +4252,7 @@ function candCard(c) {
       ${verdict}
     </div>
     <div class="facts">${esc(factsLine(c))}</div>
+    ${perM2Line(c)}
     ${checks}
     ${loanLine}
     <details${editOpen.has(c.id) ? " open" : ""} data-edit>
@@ -3940,7 +4263,9 @@ function candCard(c) {
         <label>${T("卧室", "Bedrooms")}<input data-f="beds" type="number" min="0" value="${val(c.beds)}"></label>
         <label>${T("浴室", "Bathrooms")}<input data-f="baths" type="number" min="0" value="${val(c.baths)}"></label>
         <label>${T("车位", "Car spaces")}<input data-f="cars" type="number" min="0" value="${val(c.cars)}"></label>
-        <label>${T("土地面积 m²", "Land size m²")}<input data-f="land" type="number" min="0" value="${val(c.land)}"></label>
+        <label>${T("土地面积 m²", "Land size m²")}<input data-f="land" inputmode="decimal" value="${val(c.land)}"></label>
+        <label>${T("建筑总面积 m²（含车库等）", "Total floor area m² (incl. garage)")}<input data-f="floor" inputmode="decimal" value="${val(c.floor)}" placeholder="${T("可写 30 squares", "or e.g. 30 squares")}"></label>
+        <label>${T("室内居住面积 m²", "Internal living area m²")}<input data-f="internal" inputmode="decimal" value="${val(c.internal)}"></label>
         <label>${T("Strata 费（每季度）", "Strata levy (per quarter)")}<input data-f="strataFee" inputmode="decimal" value="${val(c.strataFee)}"></label>
         <label class="wide">${T("房源链接", "Listing link")}<input data-f="url" value="${esc(c.url)}" placeholder="https://www.domain.com.au/…"></label>
         <label class="wide">${T("备注", "Notes")}<textarea data-f="note" rows="2">${esc(c.note)}</textarea></label>
@@ -3975,6 +4300,7 @@ function renderCandidates() {
     s === "match" ? (b.ev.ok - a.ev.ok) || a.c.no - b.c.no :
     s === "fengshui" ? ((b.c.fengshui && b.c.fengshui.fs ? b.c.fengshui.fs.std : -1) - (a.c.fengshui && a.c.fengshui.fs ? a.c.fengshui.fs.std : -1)) || a.c.no - b.c.no :
     a.c.no - b.c.no);
+  if ($("arFrom").options.length !== state.candidates.length + 1) renderAreaCalc();   // 候选房源增删后，⑤ 的「从候选带入」跟着变
   $("candList").innerHTML = shown.length ? shown.map(x => candCard(x.c)).join("")
     : `<div class="empty">${state.candidates.length ? T("没有符合条件的房源。", "No homes match.") : T("还没有候选房源。在上面输入地址，或在地图上点一个房子。", "No shortlisted homes yet. Enter an address above, or click a house on the map.")}</div>`;
 }
@@ -4018,7 +4344,8 @@ function wireCandidates() {
     const c = state.candidates.find(x => x.id === e.target.closest(".cand").dataset.id); if (!c) return;
     const v = e.target.value;
     if (f === "price" || f === "strataFee") c[f] = parseMoney(v);
-    else if (["beds", "baths", "cars", "land"].includes(f)) c[f] = numOrNull(v);
+    else if (["beds", "baths", "cars"].includes(f)) c[f] = numOrNull(v);
+    else if (["land", "floor", "internal"].includes(f)) c[f] = parseArea(v);   // 可以写 30 squares、2000 sqft、60坪 等，存成平方米
     else if (f === "type") c[f] = v || null;
     else c[f] = v.trim();
     saveState(); renderCandidates(); drawCandidates();
@@ -4265,6 +4592,82 @@ function wireLoan() {
 }
 
 // ============================================================
+//  ⑤ 面积换算和每平米价格（数字只记在这台设备的浏览器里：state.ui.area）
+// ============================================================
+const AREA_FIELDS = [["land", "arLand", "arLandU"], ["floor", "arFloor", "arFloorU"], ["inner", "arInt", "arIntU"]];
+const unitShown = u => GEP.en ? u.en : u.zh;   // 英文版不列坪、亩
+const num = (v, d = 1) => v.toLocaleString("en-US", { maximumFractionDigits: d });
+const calcM2 = k => { const a = state.ui.area; return a[k] != null ? a[k] * areaUnit(a[k + "U"]).m2 : null; };
+function renderAreaCalc() {
+  const a = state.ui.area;
+  const from = state.candidates.some(c => c.id === a.from) ? a.from : "";
+  $("arFrom").innerHTML = `<option value="">${T("—（自己填）", "— (enter your own)")}</option>` +
+    state.candidates.map(c => `<option value="${esc(c.id)}">${c.no}. ${esc(c.address)}</option>`).join("");
+  $("arFrom").value = from;
+  for (const [k, inp, sel] of AREA_FIELDS) {
+    if (!unitShown(areaUnit(a[k + "U"])) && a[k] != null) { a[k] = Math.round(calcM2(k) * 10) / 10; a[k + "U"] = "m2"; }   // 中文版选了坪 / 亩、切到英文：换成平方米
+    if (!$(sel).options.length) $(sel).innerHTML = AREA_UNITS.filter(unitShown).map(u => `<option value="${u.id}">${unitShown(u)}</option>`).join("");
+    $(sel).value = areaUnit(a[k + "U"]).id;
+    if (document.activeElement !== $(inp)) $(inp).value = a[k] != null ? num(a[k], 2) : "";
+  }
+  if (document.activeElement !== $("arPrice")) $("arPrice").value = a.price ? a.price.toLocaleString("en-US") : "";
+  $("arPriceHint").textContent = a.price ? "= " + money(a.price) + (GEP.en ? "" : "（" + wan(a.price) + "）") : "";
+
+  const price = a.price, land = calcM2("land"), floor = calcM2("floor"), inner = calcM2("inner");
+  if (!land && !floor && !inner) {
+    $("arTiles").innerHTML = `<div class="empty">${T("填上房源写的面积（和价格），这里会换算单位、算每平米价格。也可以从上面选一个候选房源带入。", "Enter the areas from a listing (and the price) to convert units and see the price per m². You can also pick a shortlisted home above.")}</div>`;
+    $("arNotes").innerHTML = "";
+    return;
+  }
+  const tile = (label, value, note) => `<div class="tile"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note}</div></div>`;
+  // 换算：中文写坪、平方英尺（土地加亩，房子加 squares）；英文写平方英尺（土地加英亩，房子加 squares）
+  const conv = (v, isLand) => "= " + (GEP.en
+    ? [`${num(v / 0.09290304, 0)} sq ft`, isLand ? `${num(v / 4046.8564224, 2)} acres` : `${num(v / 9.290304)} squares`]
+    : [`${num(v / (400 / 121))} 坪`, `${num(v / 0.09290304, 0)} 平方英尺`, isLand ? `${num(v / (10000 / 15), 2)} 亩` : `${num(v / 9.290304)} squares`]).join(" · ");
+  const perTile = (name, v, isLand) => tile(`${name} ${m2(v)} m²`, price ? money(price / v) + T(" / 平米", " / m²") : m2(v) + " m²",
+    conv(v, isLand) + (price ? T(`；每坪 ${money(price / v * 400 / 121)}`, `; ${money(price / v * 0.09290304)} / sq ft`) : ""));
+  let html = "";
+  if (land) html += perTile(T("土地", "Land"), land, true);
+  if (floor) html += perTile(T("建筑总面积", "Total floor area"), floor, false);
+  if (inner) html += perTile(T("室内", "Internal"), inner, false);
+  if (floor && inner) html += tile(T("室内 ÷ 建筑总面积", "Internal ÷ total floor area"), Math.round(inner / floor * 100) + "%",
+    inner > floor ? T("室内比总面积还大：可能填反了，或者单位选错了", "Internal is larger than the total: the figures may be swapped or the unit is wrong")
+                  : T(`差 ${m2(floor - inner)} m²：车库、alfresco、门廊等（公寓是阳台、车位等）`, `${m2(floor - inner)} m² difference: garage, alfresco, porch and so on (balcony, car space for apartments)`));
+  if (floor && land) html += tile(T("建筑总面积 ÷ 土地", "Total floor area ÷ land"), (floor / land).toFixed(2),
+    T("类似容积率（plot ratio，新州叫 FSR）；两层的房子会高一些", "the plot ratio (FSR in NSW); higher for two-storey homes"));
+  $("arTiles").innerHTML = html;
+  const notes = [];
+  if (price) notes.push(T("同一个区、同一种房子比较每平米价格才有意义：独立屋的价钱很大一部分在土地上，公寓主要看室内面积。", "Price per m² only compares well within the same suburb and type of home: much of a house's price is the land, while for apartments the internal area matters most."));
+  notes.push(T("只是计算，不是估价，也不是买房建议。面积以平面图、合同和地契为准。", "Just arithmetic, not a valuation or buying advice. The floor plan, contract and title are what count."));
+  $("arNotes").innerHTML = notes.map(n => `<li>${n}</li>`).join("");
+}
+function wireAreaCalc() {
+  const a = () => state.ui.area;
+  const changed = () => { saveState(); renderAreaCalc(); };
+  $("arPrice").addEventListener("change", e => { a().price = parseMoney(e.target.value); a().from = ""; changed(); });
+  for (const [k, inp, sel] of AREA_FIELDS) {
+    $(inp).addEventListener("change", e => {
+      // 可以只写数字（按旁边选的单位），也可以带单位，例如 30 squares、2,000 sqft、60坪
+      const m = e.target.value.trim().toLowerCase().replace(/[,\s]/g, "").match(/^(\d+(?:\.\d+)?)(.*)$/);
+      const u = m && (m[2] ? AREA_UNITS.find(x => x.re.test(m[2])) : areaUnit(a()[k + "U"]));
+      if (!u) a()[k] = null;
+      else if (unitShown(u)) { a()[k] = Number(m[1]); a()[k + "U"] = u.id; }
+      else { a()[k] = Math.round(Number(m[1]) * u.m2 * 10) / 10; a()[k + "U"] = "m2"; }
+      a().from = ""; changed();
+    });
+    $(sel).addEventListener("change", e => { a()[k + "U"] = e.target.value; changed(); });   // 只换单位，数字不变（先填数字、再选单位）
+  }
+  // 候选房源上的「面积怎么看 ↓」：跳过来时顺便打开说明
+  document.addEventListener("click", e => { if (e.target.closest('a[href="#areaCard"]')) $("areaExplain").open = true; });
+  $("arFrom").addEventListener("change", e => {
+    const c = state.candidates.find(x => x.id === e.target.value);
+    if (!c) { a().from = ""; return changed(); }
+    Object.assign(a(), { from: c.id, price: c.price || null, land: landFor(c) || null, landU: "m2", floor: c.floor ?? null, floorU: "m2", inner: c.internal ?? null, innerU: "m2" });
+    changed();
+  });
+}
+
+// ============================================================
 //  启动
 // ============================================================
 // 下载一个州的数据（区域名单必须有；其他文件加载不到时，相关功能显示"没有数据"，页面照常用）
@@ -4299,12 +4702,14 @@ async function useRegion(code) {
   renderRegionUI(); renderCriteria(); renderLinks(); renderCompare();
   map.closePopup(); lotLayer.clearLayers();
   setupOverlays();
-  renderCandidates(); drawCandidates(); renderLoan();
+  renderCandidates(); drawCandidates(); renderLoan(); renderAreaCalc();
   fitMap(); drawSuburbs(false);
   // 以前查询失败、还没查，或者是用另一种语言查的候选房源，自动再查一次（以前没有记录语言的都是中文）
   for (const c of state.candidates) {
     ensureSa2(c);
     if (!c.checks || Object.values(c.checks).some(r => r.level === "err") || (c.checkedLang || "zh") !== GEP.lang) recheck(c.id);
+    // 以前查过、但那时还没有的检查（例如 2026-12-05 加的「面积」）：只补查这几项
+    else if (activeChecks().some(d => !d.live && !c.checks[d.id])) fillMissingChecks(c.id);
     // 其他检查不用重查、只是风水要更新（还没查过风水、在风水页调过朝向或年份）：只重查风水
     else if (FS_READY && fsNeedsRefresh(c)) refreshFengshui(c.id);
   }
@@ -4318,6 +4723,7 @@ async function useRegion(code) {
   initMap();
   wireCandidates();
   wireLoan();
+  wireAreaCalc();
   onSeg($("regionSeg"), v => { if (v !== state.region) useRegion(v); });
   // 弹出框里的"看详细"链接
   document.addEventListener("click", e => {
