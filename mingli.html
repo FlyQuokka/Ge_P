@@ -203,6 +203,16 @@
   .fix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
   .fix-grid > * { min-width: 0; }
   .fix-grid ul { margin: 4px 0 0; padding-left: 18px; }
+  /* 补运（2026-12-05）：小卡片，左边一条颜色——要补的（橙）、强项（绿）、说明（灰） */
+  .rm-card { border-left-width: 4px; }
+  .rm-card.fix { border-left-color: var(--warn); }
+  .rm-card.good { border-left-color: var(--good); }
+  .rm-t { font-size: 15px; font-weight: 700; line-height: 1.4; margin: 1px 0 3px; }
+  .rm-basis { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .rm-daily { border: 1px solid var(--border); border-left: 4px solid var(--good); border-radius: 11px; padding: 10px 12px; background: var(--page); margin-top: 10px; }
+  .rm-daily ol { margin: 4px 0 0; padding-left: 22px; font-size: 14px; line-height: 1.7; }
+  .rm-daily .hint { font-size: 12px; }
+  details.rm-g summary .rm-sum { display: block; font-weight: 500; font-size: 12.5px; color: var(--muted); margin: 2px 0 0 18px; }
 
   @media (max-width: 720px) {
     .wheel-wrap, .lists2 { grid-template-columns: 1fr; }
@@ -272,6 +282,7 @@
 
   <div id="results" hidden>
     <section class="card" id="cSummary"></section>
+    <section class="card" id="cRemedy"></section>
     <section class="card" id="cFortune">
       <h2><span class="step">2</span><span data-en="Outlook — four methods side by side">运势：四种方法对照</span></h2>
       <div class="seg-row" style="margin-top:8px">
@@ -339,6 +350,7 @@
 <script src="assets/astro.js?v=1"></script>
 <script src="assets/fortune.js?v=4"></script>
 <script src="assets/ask.js?v=3"></script>
+<script src="assets/remedy.js?v=1"></script>
 <script>
 "use strict";
 GEP.applyLang();
@@ -526,6 +538,7 @@ function renderAll() {
   const now = new Date(), noon = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
   const periods = { year: F.period(chart, noon, "year"), month: F.period(chart, noon, "month"), day: F.period(chart, noon, "day") };
   renderSummary(periods);
+  renderRemedy();
   renderFortune(periods);
   renderHome();
   renderRes();
@@ -686,6 +699,33 @@ function renderSummary(periods) {
     <h3>${T("通俗结论（只列几种方法一起指向、或说法相反的话题）", "Plain summary (only topics where methods agree or clash)")}</h3>
     <ul class="bullets">${lines.join("")}</ul>
     <p class="hint" style="margin-top:8px">${T("下面第 2 步可以看每个话题、每种方法的理由；也可以选某一天（例如打算搬家、签约的日子）来看。", "Step 2 below shows each method's reasons per topic; you can also pick a specific day (say, a planned moving or signing day).")}</p>`;
+}
+
+// ---------- 补运：怎么补八字和紫微的不足（2026-12-05，assets/remedy.js） ----------
+let remedyOpen = new Set();   // 重画时保留展开的组（不保存）
+function renderRemedy() {
+  const box = $("cRemedy");
+  if (box.querySelector("details[data-g]")) remedyOpen = new Set([...box.querySelectorAll("details[data-g]")].filter(d => d.open).map(d => d.dataset.g));
+  const r = window.GEPRemedy.build(chart);
+  const card = c => `<div class="sum-card rm-card ${c.kind || ""}">${c.tag ? `<div class="h">${esc(c.tag)}</div>` : ""}<div class="rm-t">${esc(c.title)}</div>
+    ${c.basis ? `<div class="rm-basis">${T("依据：", "Based on: ")}${esc(c.basis)}</div>` : ""}<ul>${c.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`;
+  const group = (g, title, cards) => `<details class="sys rm-g" data-g="${g}"${remedyOpen.has(g) ? " open" : ""}><summary>${esc(title)}${T(`（${cards.length} 项）`, ` (${cards.length})`)}<span class="rm-sum">${esc(cards.map(c => c.short || c.title).join(SEP))}</span></summary>
+    <div class="fix-grid" style="margin:10px 0 4px">${cards.map(card).join("")}</div></details>`;
+  const daily = `<div class="rm-daily"><div class="rm-t">${T("先从这几件做起", "Start with these")}</div>
+    <ol>${r.daily.map(x => `<li>${esc(x.text)}<span class="hint">${esc(par(x.src))}</span></li>`).join("")}</ol></div>`;
+  $("cRemedy").innerHTML = `<h2>${T("补运：怎么补八字和紫微的不足", "Making up for gaps in your BaZi and Zi Wei charts")}</h2>
+    <p class="hint" style="margin:2px 0 0">${T("按这个人的八字和紫微斗数，先找出盘里不足的地方，再看传统上怎么补、自己平时能做什么。每一条都写了依据（盘里的哪一部分）；点开下面每一组看详细。",
+      "From this person's BaZi and Zi Wei charts: where the charts are thin, how tradition makes up for it, and what you can do day to day. Each item says what in the chart it comes from; open a group below for details.")}</p>
+    ${daily}
+    ${group("bazi", T("八字：五行、喜用、身强身弱、十神", "BaZi: elements, favourable elements, strength, ten gods"), r.bazi)}
+    ${r.ziwei ? group("ziwei", T("紫微：化忌、命宫、煞星、空宫、落陷", "Zi Wei: Ji, Ming palace, malefics, empty and weak palaces"), r.ziwei)
+      : `<details class="sys"><summary>${T("紫微", "Zi Wei")}</summary><p class="hint">${T("没有出生时间，排不了紫微斗数，所以这一部分没有。在第 1 步填上出生时间就能看到。", "No birth time, so there's no Zi Wei chart and this part is skipped. Add the birth time in step 1 to see it.")}</p></details>`}
+    ${group("plus", T("用长补短、这十年的重点", "Use your strengths; this decade's focus"), r.plus)}
+    ${!r.flip ? "" : [...r.flip].sort().join() === [...chart.an.fav].sort().join()
+      ? `<p class="hint" style="margin-top:8px">${T(`南半球出生：月令对调一派算出的喜用也是 ${r.flip.map(CAL.elName).join("、")}，两种说法一致。`, `Born in the south: the month-flip school also gets ${r.flip.map(CAL.elName).join(", ")} as favourable, so both readings agree.`)}</p>`
+      : `<p class="hint" style="margin-top:8px">${T(`南半球出生：月令对调一派的喜用是 ${r.flip.map(CAL.elName).join("、")}（见下面八字盘）；这里按不对调（多数人用的）算。`, `Born in the south: the month-flip school's favourable elements are ${r.flip.map(CAL.elName).join(", ")} (see the BaZi chart below); this section uses the standard reading.`)}</p>`}
+    <p class="hint" style="margin-top:8px">${T("这些都是传统命理的说法，供参考，不保证效果，不是建议；不能代替医疗、心理、理财方面的专业意见。不需要买任何开运物品——用家里已有的颜色和东西、改改作息习惯就够了。喜用神是简化算法，不同流派会有出入。",
+      "These are traditional sayings for reference only — no guarantees, and not advice. They are no substitute for medical, mental-health or financial professionals. You don't need to buy any lucky charms: colours and things you already own, and small changes to your routine, are enough. The favourable elements use a simplified method; schools differ.")}</p>`;
 }
 
 // ---------- 运势 ----------
