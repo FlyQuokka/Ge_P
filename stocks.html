@@ -167,6 +167,22 @@
   .indcol input { width: 15px; height: 15px; accent-color: var(--ink); }
   .popfoot { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--grid); font-size: 13px; color: var(--ink-2); }
   .popfoot label { display: inline-flex; gap: 6px; align-items: center; }
+  /* 均线周期（指标面板最上面）：预设用共用的按钮组 .seg，自定义是三个数字 */
+  .maset { display: grid; gap: 7px; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--grid); }
+  .maset-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .maset h4 { margin: 0; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .maset-c { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .maset-c[hidden] { display: none; }
+  .maset-c label { display: inline-flex; align-items: center; gap: 5px; }
+  .maset-c input {
+    width: 4.4em; font: inherit; font-size: 14px; padding: 4px 6px; border-radius: 8px; font-variant-numeric: tabular-nums;
+    border: 1px solid var(--border); background: var(--page); color: var(--ink);
+  }
+  .maset-c input[aria-invalid="true"] { border-color: var(--attn); box-shadow: 0 0 0 1px var(--attn); }
+  .maset .sw { width: 12px; height: 3px; margin: 0; top: 0; }
+  .maset-err { margin: 0; font-size: 13px; color: var(--attn); }
+  .maset-note { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+  .ma-per { white-space: nowrap; }   /* 勾选框旁边的“10 / 30 / 200”不拆开 */
 
   /* 自选 / 各市场列表 */
   .side { display: flex; flex-direction: column; max-height: 760px; }
@@ -336,6 +352,11 @@
     .fund .v { font-size: 18px; }
     .heat-tiles { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
     .lv-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .maset .seg { display: flex; width: 100%; }   /* 四个按钮平分一整行，手机上放得下 */
+    .maset .seg button { flex: 1 1 auto; padding: 5px 4px; }
+    .maset-c { gap: 6px 8px; }
+    .maset-c input { width: 3.8em; }               /* 三个框和“应用”放在同一行 */
+    .ma-def { display: none; }                      /* “默认”两个字只在宽屏上显示，手机上看下面的说明 */
     .rate { grid-template-columns: 3em minmax(0, 1fr) auto; gap: 4px 8px; }
     html[data-lang="en"] .rate { grid-template-columns: 4.6em minmax(0, 1fr) auto; }
   }
@@ -374,6 +395,20 @@
           <ul class="sr" id="symList" role="listbox"></ul>
         </div>
         <div class="pop" id="indPop" hidden>
+          <div class="maset" id="maSet">
+            <div class="maset-row">
+              <h4 data-en="Moving average periods">均线周期</h4>
+              <span class="seg" id="maSeg" role="group" aria-label="均线周期" data-en-aria-label="Moving average periods"></span>
+            </div>
+            <div class="maset-c" id="maCustom" hidden>
+              <label><i class="sw" style="background:var(--s-blue)"></i><input type="number" id="maC0" min="2" max="400" step="1" inputmode="numeric" aria-label="短期均线（蓝线）" data-en-aria-label="Short average (blue line)"></label>
+              <label><i class="sw" style="background:var(--s-orange)"></i><input type="number" id="maC1" min="2" max="400" step="1" inputmode="numeric" aria-label="中期均线（橙线）" data-en-aria-label="Medium average (orange line)"></label>
+              <label><i class="sw" style="background:var(--s-gray)"></i><input type="number" id="maC2" min="2" max="400" step="1" inputmode="numeric" aria-label="长期均线（灰线）" data-en-aria-label="Long average (grey line)"></label>
+              <button type="button" class="tbtn" id="maApply" data-en="Apply">应用</button>
+            </div>
+            <p class="maset-err" id="maErr" role="alert" hidden></p>
+            <p class="maset-note" id="maNote"></p>
+          </div>
           <div class="indgrid">
             <div class="indcol"><h4 data-en="On the price chart">主图</h4><div id="indMain" class="indcol"></div></div>
             <div class="indcol"><h4 data-en="Below the chart">副图</h4><div id="indSub" class="indcol"></div></div>
@@ -529,8 +564,30 @@ const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct
 const KEY = "ge_p_stocks";
 const SIX = ["^GSPC", "000001.SS", "^HSI", "^N225", "^KS11", "^STOXX50E"];
 const DEF_IND = { vol: true, ma: true, macd: true };
+// 均线周期：三个数字都是 K 线的根数（周线上 10 = 10 周，月线上 = 10 个月）。
+// 「默认」在日、周、月线上各不相同（20/60/250、10/26/52、6/12/60，和以前一样）；其他预设和自定义在三种周期上用同样的根数。
+// 存在 st.ma（选了哪一个）和 st.maC（自定义的三个数，从小到大）；旧设置里没有就是默认。
+const MA_DEF = { D: [20, 60, 250], W: [10, 26, 52], M: [6, 12, 60] };
+const MA_SETS = [["def", null], ["10-30-200", [10, 30, 200]], ["5-20-100", [5, 20, 100]], ["custom", null]];
+const MA_MIN = 2, MA_MAX = 400;
+// 检查自定义的三个数：都要填、整数、在 MA_MIN–MA_MAX 之间、互不相同。合格 → { p: 从小到大 }；不合格 → { msg, bad: 出错的是第几个 }
+function maCheck(vals) {
+  const s = [0, 1, 2].map(k => String(vals && vals[k] != null ? vals[k] : "").trim());
+  const which = f => [0, 1, 2].filter(f);
+  let bad = which(k => s[k] === "" || !isFinite(+s[k]));
+  if (bad.length) return { bad, msg: T("三个都要填数字。", "Fill in all three numbers.") };
+  const n = s.map(Number);
+  bad = which(k => !Number.isInteger(n[k]));
+  if (bad.length) return { bad, msg: T("要填整数，例如 10、30、200。", "Use whole numbers, e.g. 10, 30, 200.") };
+  bad = which(k => n[k] < MA_MIN || n[k] > MA_MAX);
+  if (bad.length) return { bad, msg: T(`每个数字要在 ${MA_MIN} 到 ${MA_MAX} 之间。`, `Each number must be between ${MA_MIN} and ${MA_MAX}.`) };
+  bad = which(k => n.indexOf(n[k]) !== n.lastIndexOf(n[k]));
+  if (bad.length) return { bad, msg: T("三个数字不能相同。", "The three numbers must be different.") };
+  return { p: n.slice().sort((a, z) => a - z) };
+}
+
 const DEF = {
-  sym: "^GSPC", tf: "D", type: "candle", range: "1y", log: false, mk: "td", ind: { ...DEF_IND },
+  sym: "^GSPC", tf: "D", type: "candle", range: "1y", log: false, mk: "td", ind: { ...DEF_IND }, ma: "def", maC: null,
   watch: SIX.slice(), updown: GEP.en ? "green" : "red", side: "watch",
   scan: "all", scanM: "all", scanT: "all", sort: ["d1", -1], heat: "d1"
 };
@@ -538,6 +595,15 @@ let st;
 try { st = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { st = { ...DEF }; }
 if (!st.ind || typeof st.ind !== "object") st.ind = { ...DEF_IND };
 if (!Array.isArray(st.watch)) st.watch = SIX.slice();
+if (!MA_SETS.some(m => m[0] === st.ma)) st.ma = "def";
+st.maC = st.maC == null ? null : maCheck(st.maC).p || null;   // 存的自定义不合格（例如手改坏了）就不用
+if (st.ma === "custom" && !st.maC) st.ma = "def";
+// 现在这个周期（日 / 周 / 月）要画的三条均线
+function maPeriods(tf) {
+  if (st.ma === "custom") return st.maC;
+  const m = MA_SETS.find(x => x[0] === st.ma);
+  return m && m[1] ? m[1] : MA_DEF[tf];
+}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 const applyUpdown = () => document.documentElement.classList.toggle("ud-green", st.updown === "green");
 applyUpdown();
@@ -599,7 +665,6 @@ const MARK_TXT = {
   div_rsi_bull: ["RSI 底背离", "RSI bull div"], div_rsi_bear: ["RSI 顶背离", "RSI bear div"], st_up: ["翻多", "Up"], st_dn: ["翻空", "Down"],
   vol_break: ["放量突破", "Breakout"], vol_breakdown: ["放量跌破", "Breakdown"], high52: ["新高", "High"], low52: ["新低", "Low"]
 };
-const MA_P = { D: [20, 60, 250], W: [10, 26, 52], M: [6, 12, 60] };
 const H_OF = { D: [5, 20, 60], W: [4, 13, 26], M: [3, 6, 12] };
 const H_NAME = { D: [["1 周", "1 week"], ["1 个月", "1 month"], ["3 个月", "3 months"]], W: [["1 个月", "1 month"], ["3 个月", "3 months"], ["半年", "6 months"]], M: [["3 个月", "3 months"], ["半年", "6 months"], ["1 年", "1 year"]] };
 const RECENT = { D: 10, W: 4, M: 3 };
@@ -739,20 +804,79 @@ function renderToolbar() {
 $("typeSel").onchange = e => { st.type = e.target.value; save(); if (CUR.b0) build(true); };
 $("logBtn").onclick = () => { st.log = !st.log; save(); renderToolbar(); if (chart) chart.priceScale("right", 0).applyOptions({ mode: st.log ? LW.PriceScaleMode.Logarithmic : LW.PriceScaleMode.Normal }); };
 
-function renderIndPop() {
-  const box = (list, el) => { el.innerHTML = list.map(([id, zh, en]) => `<label><input type="checkbox" data-id="${id}"${st.ind[id] ? " checked" : ""}> ${esc(T(zh, en))}</label>`).join(""); };
+function renderIndChecks() {
+  const box = (list, el) => { el.innerHTML = list.map(([id, zh, en]) => `<label><input type="checkbox" data-id="${id}"${st.ind[id] ? " checked" : ""}> <span>${esc(T(zh, en))}${id === "ma" ? ` <span class="muted num ma-per">${maPeriods(st.tf).join(" / ")}</span>` : ""}</span></label>`).join(""); };
   box(OVER, $("indMain")); box(SUBS, $("indSub"));
+}
+function renderIndPop() {
+  renderIndChecks(); renderMaSet();
   $("mkSel").innerHTML = MARKS.map(([id, zh, en]) => `<option value="${id}"${id === st.mk ? " selected" : ""}>${esc(T(zh, en))}</option>`).join("");
   $("udSel").value = st.updown;
 }
+
+// 均线周期：预设按钮、自定义的三个数字、说明
+function renderMaSet() {
+  const tf = st.tf;
+  $("maSeg").innerHTML = MA_SETS.map(([id, p]) => {
+    const txt = id === "custom" ? esc(T("自定义", "Custom"))
+      : id === "def" ? `<span class="ma-def">${esc(T("默认 ", "Default "))}</span>${MA_DEF[tf].join("/")}` : p.join("/");
+    return `<button type="button" data-v="${id}" aria-pressed="${id === st.ma}"${id === "def" ? ` title="${esc(T("默认", "Default"))}"` : ""}>${txt}</button>`;
+  }).join("");
+  showMaCustom(true);
+}
+function maNote() {
+  const d = MA_DEF, j = a => a.join(" / ");
+  return (st.ma === "custom" ? T(`填 ${MA_MIN} 到 ${MA_MAX} 之间的整数，会从短到长排好：蓝线、橙线、灰线。`, `Whole numbers from ${MA_MIN} to ${MA_MAX}, sorted shortest first: blue, orange, grey. `) : "")
+    + T(`数字是 K 线的根数：周线上 10 就是 10 周，月线上就是 10 个月；默认是日线 ${j(d.D)}、周线 ${j(d.W)}、月线 ${j(d.M)}。`,
+      `The numbers count bars: 10 means 10 weeks on the weekly chart and 10 months on the monthly. Default: ${j(d.D)} daily, ${j(d.W)} weekly, ${j(d.M)} monthly. `)
+    + T("信号、技术评分和选股扫描用固定的标准均线（金叉看 50 / 200 日，年线是 250 日），不跟着变。", "Signals, ratings and the screener keep their standard fixed averages (50 / 200-day for the golden cross, 250-day line).");
+}
+// fill：把自定义的三个数填进输入框（刚切到“自定义”或打开面板时）
+function showMaCustom(fill) {
+  const on = st.ma === "custom";
+  $("maCustom").hidden = !on;
+  $("maErr").hidden = true;
+  if (on && fill) [0, 1, 2].forEach(k => { const x = $("maC" + k); x.value = st.maC[k]; x.setAttribute("aria-invalid", "false"); });
+  $("maNote").textContent = maNote();
+}
+function setMa(v, fill) {
+  st.ma = v; st.ind.ma = true; save();
+  // 原地改按下的状态，不重画这组按钮：点中的按钮要留在页面上，否则“点面板外面就关”的判断会把面板关掉
+  $("maSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+  showMaCustom(fill);
+  renderIndChecks(); renderToolbar();
+  if (CUR.b0) { build(true); renderLevels(); }
+}
+$("maSeg").onclick = e => {
+  const b = e.target.closest("button[data-v]");
+  if (!b || (b.dataset.v === st.ma && st.ind.ma)) return;
+  const v = b.dataset.v, entering = v === "custom" && st.ma !== "custom";
+  if (v === "custom" && !st.maC) st.maC = maPeriods(st.tf).slice();   // 第一次用自定义：先填上现在的三个数
+  setMa(v, entering);
+};
+function applyMaCustom() {
+  const ins = [0, 1, 2].map(k => $("maC" + k)), r = maCheck(ins.map(x => x.value));
+  ins.forEach((x, k) => x.setAttribute("aria-invalid", String(!!r.bad && r.bad.includes(k))));
+  if (r.msg) { $("maErr").textContent = "⚠ " + r.msg; $("maErr").hidden = false; return; }
+  st.maC = r.p;
+  ins.forEach((x, k) => x.value = r.p[k]);
+  setMa("custom", false);
+}
+$("maApply").onclick = applyMaCustom;
+$("maCustom").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); applyMaCustom(); } });
+
 $("indPop").addEventListener("change", e => {
+  if (e.target.closest("#maSet")) return;   // 均线周期的输入框按“应用”才生效
   const id = e.target.dataset && e.target.dataset.id;
   if (id) { st.ind[id] = e.target.checked; }
   else if (e.target.id === "mkSel") st.mk = e.target.value;
   else if (e.target.id === "udSel") { st.updown = e.target.value; applyUpdown(); renderAllLists(); }
   save(); renderToolbar(); if (CUR.b0) build(true);
 });
-$("indReset").onclick = () => { st.ind = { ...DEF_IND }; st.mk = DEF.mk; save(); renderIndPop(); renderToolbar(); if (CUR.b0) build(true); };
+$("indReset").onclick = () => {   // 自定义的三个数留着（st.maC），下次点“自定义”还在
+  st.ind = { ...DEF_IND }; st.mk = DEF.mk; st.ma = DEF.ma; save(); renderIndPop(); renderToolbar();
+  if (CUR.b0) { build(true); renderLevels(); }
+};
 
 // 弹出面板：点按钮开关，点外面或按 Esc 关
 function popToggle(btn, pop, open) {
@@ -906,7 +1030,7 @@ function build(keep) {
     vs.setData(time.map((t, i) => ({ time: t, value: b.v[i], color: b.c[i] >= b.o[i] ? cu : cd })));
     LG.push({ l: T("量", "Vol"), c: null, a: b.v, f: fvol });
   }
-  if (st.ind.ma) MA_P[tf].forEach((p, k) => {
+  if (st.ind.ma) maPeriods(tf).forEach((p, k) => {   // 从短到长：蓝、橙、灰（设置在指标面板最上面）
     const a = S.sma(b.c, p), c = [C.blue, C.orange, C.gray][k];
     line(a, c); LG.push({ l: "MA" + p, c, a });
   });
@@ -1149,6 +1273,8 @@ function chartNote() {
   const b = CH.b, s = D.by[CUR.y];
   const parts = [T(`${t2(TF_NAME[CH.tf])}，${GEP.fmt.day(b.t[0])} 起，共 ${b.n} 根`, `${t2(TF_NAME[CH.tf])} bars from ${GEP.fmt.day(b.t[0])}, ${b.n} in all`)];
   if (!b.v.some(v => v > 0)) parts.push(T("数据源没有这个指数的成交量", "The data source has no volume for this index"));
+  const tooLong = st.ind.ma ? maPeriods(CH.tf).filter(p => p > b.n) : [];
+  if (tooLong.length) parts.push(T(`只有 ${b.n} 根，不够画 ${tooLong.map(p => "MA" + p).join("、")}`, `only ${b.n} bars, too few for ${tooLong.map(p => "MA" + p).join(", ")}`));
   if (st.ind.avwap) parts.push(T("VWAP 从 ", "VWAP from ") + barDate(CUR.av, CH.tf) + T(" 开始（点图上任意一根 K 线可以换）", " (click any bar to move it)"));
   if (isIdx(s) && st.ind.vp) parts.push(T("指数的成交量分布只作参考", "volume profile on an index is only a rough guide"));
   return parts.join(" · ");
@@ -1264,7 +1390,7 @@ function renderLevels() {
   const vp = hasVol ? S.volumeProfile(b, i0, n - 1, 40) : null;
   const fib = S.fibonacci(b, i0, n - 1);
   const atr = S.atr(b)[n - 1];
-  const mas = [20, 60, 250].map(k => ({ k, v: S.sma(b.c, k)[n - 1] })).filter(m => m.v != null);
+  const mas = maPeriods("D").map(k => ({ k, v: S.sma(b.c, k)[n - 1] })).filter(m => m.v != null);   // 跟着均线设置（这张卡片看日 K，用日线的三条）
   const pos = Math.max(0, Math.min(1, lv.pos));
   $("levels").innerHTML = `
     <div class="lv-row"><b>${T("一年区间", "1-year range")}</b><div>
