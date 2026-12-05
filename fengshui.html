@@ -1210,7 +1210,7 @@ function renderMemberList() {
               <span>${T("或直接填经度", "or longitude")}</span>
               <input type="number" data-m-field="plng" step="0.01" min="-180" max="180" style="width:96px" placeholder="${esc(T("如 120.26", "e.g. 120.26"))}" value="${esc(m.plng ?? "")}" aria-label="${esc(T("精确经度", "Exact longitude"))}">
             </div>
-            <div data-m-geo-res></div>
+            <div data-m-geo-res style="justify-self:stretch;max-width:640px"></div>
             <span class="hint" data-m-lng-readout>${esc(lngReadout(m))}</span>
           </div></div>
         <div class="row" data-m-custom${m.place === "custom" ? "" : " hidden"}><span class="lbl">${T("时区和经度", "Time zone & lng")}</span>
@@ -1333,7 +1333,7 @@ function setupBirth() {
       try {
         const list = await geocodeBirthplace(q);
         if (!list.length) resBox.innerHTML = `<span class="error">${T("没找到这个地名，换个写法或直接填经度", "Not found — try another spelling or enter the longitude")}</span>`;
-        else resBox.innerHTML = `<div class="items">${list.map((x, i) => `<div class="it" style="align-items:center"><div style="flex:1">${esc(x.name)}
+        else resBox.innerHTML = `<div class="items">${list.map((x, i) => `<div class="it" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><div>${esc(x.name)}
             <div class="m">${T("经度", "Lng")} ${x.lng.toFixed(3)}°</div></div>
             <button type="button" class="btn small" data-m-geo-pick="${i}" data-lng="${x.lng.toFixed(3)}" data-lat="${x.lat.toFixed(3)}" data-name="${esc(x.name.split(",")[0])}">${T("用这个", "Use")}</button></div>`).join("")}</div>
           <span class="hint">${T("只把地名发给 OpenStreetMap（Nominatim），不会发送出生日期和时间。", "Only the place name is sent to OpenStreetMap (Nominatim) — never the birth date or time.")}</span>`;
