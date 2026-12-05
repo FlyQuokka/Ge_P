@@ -243,9 +243,15 @@
       if (a.tiaohouConflict) t.push(T(`不过${el(a.tiaohou)}在你的盘里也是忌神：身体上${winter ? "保暖" : "降温"}就好，颜色、方向还是按喜用来`, `But ${el(a.tiaohou)} is also unfavourable in your chart: ${winter ? "keep your body warm" : "keep your body cool"}, but follow the favourable elements for colours and directions`));
       cards.push({
         kind: "fix", tag: T("调候", "Climate balance"),
-        title: winter ? T("生在冬天：盘偏冷，要暖", "Born in winter: a cold chart that wants warmth") : T("生在夏天：盘偏燥热，要润", "Born in summer: a hot, dry chart that wants moisture"),
+        title: a.localSeason
+          ? (winter ? T("生在当地的冬天：天冷，要暖", "Born in the local winter: wants warmth") : T("生在当地的夏天：天热，要润", "Born in the local summer: wants cooling and moisture"))
+          : winter ? T("生在冬天：盘偏冷，要暖", "Born in winter: a cold chart that wants warmth") : T("生在夏天：盘偏燥热，要润", "Born in summer: a hot, dry chart that wants moisture"),
         short: winter ? T("偏冷要暖", "needs warmth") : T("偏燥要润", "needs cooling"),
-        basis: T(`月支${CAL.BRANCHES[mb]}，生在${winter ? "冬" : "夏"}季；传统“调候”要用${el(a.tiaohou)}`, `month branch ${CAL.BRANCHES_PY[mb]}, born in ${a.season}; the traditional climate balance calls for ${el(a.tiaohou)}`),
+        // 南半球选了"只按当地季节看冷暖"：季节是出生地真实的季节，和月支的季节相反，要说清楚
+        basis: a.localSeason
+          ? T(`月支${CAL.BRANCHES[mb]}按北半球是${winter ? "夏" : "冬"}季，但出生地（南半球）当时是${winter ? "冬" : "夏"}天；按当地季节，传统“调候”要用${el(a.tiaohou)}`,
+              `month branch ${CAL.BRANCHES_PY[mb]} is a ${winter ? "summer" : "winter"} month up north, but it was ${a.season} where you were born (southern hemisphere); by the local season the climate balance calls for ${el(a.tiaohou)}`)
+          : T(`月支${CAL.BRANCHES[mb]}，生在${winter ? "冬" : "夏"}季；传统“调候”要用${el(a.tiaohou)}`, `month branch ${CAL.BRANCHES_PY[mb]}, born in ${a.season}; the traditional climate balance calls for ${el(a.tiaohou)}`),
         tips: t
       });
     }
@@ -467,7 +473,8 @@
 
   function build(ch) {
     const bazi = baziPart(ch), ziwei = ziweiPart(ch), plus = plusPart(ch);
-    return { bazi, ziwei, plus, daily: dailyList(ch, bazi, ziwei), flip: ch.anFlip ? ch.anFlip.fav : null };
+    // south：南半球出生时，三种算法各自的喜用和调候（页面上说明用的是哪一种、别的算法差在哪里）
+    return { bazi, ziwei, plus, daily: dailyList(ch, bazi, ziwei), south: ch.shAlt ? { sh: ch.sh, alts: ch.shAlt } : null };
   }
 
   window.GEPRemedy = { build, EL_TIME, EL_FOOD, EL_HABIT, EL_AVOID, TEN, JI_PAL, JI_STAR, STAR_WEAK, SHA_TIP, AREA_TIP };

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- 风水页：八字 + 玄空飞星、梅花易数 + 峦头；南半球主看不对调，同时算南北对调作对比。放置位置：仓库根目录 fengshui.html -->
+<!-- 风水页：八字 + 玄空飞星、梅花易数 + 峦头；南半球的房子两种都算（默认以不对调为主，可以换），南半球出生的家人八字可选三种算法。放置位置：仓库根目录 fengshui.html -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -100,6 +100,8 @@
   table.cmp th, table.cmp td { text-align: left; padding: 7px 8px; border-top: 1px solid var(--grid); vertical-align: top; }
   table.cmp th { color: var(--ink-2); font-weight: 600; white-space: nowrap; }
   table.cmp thead th { border-top: 0; color: var(--muted); font-size: 12.5px; }
+  table.sh-cmp tr.on td { background: var(--c-violet-bg); }
+  .main-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 12px 0 2px; font-size: 13.5px; }
   .same { color: var(--good); font-weight: 600; white-space: nowrap; } .diff { color: var(--warn); font-weight: 600; white-space: nowrap; }
   .tablewrap { overflow-x: auto; }
   .pts { font-size: 12px; color: var(--muted); white-space: nowrap; }
@@ -208,6 +210,9 @@
   .luo-hub i { width: 7px; height: 7px; border-radius: 50%; background: #a3160d; display: block; }
   .luo-panel { margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: 10px; background: var(--page); display: grid; gap: 8px; font-size: 13px; }
   .luo-presets { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  /* 手机上“磁北/真北”两个按钮太长：允许按钮里的字换行，盘面设置不撑出屏幕 */
+  .luo-panel { grid-template-columns: minmax(0, 1fr); }
+  .luo-panel .seg button { white-space: normal; }
 
   /* 反向 AI 选房（三级漏斗） */
   .rev-jump { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--c-red-bg); border: 1px solid rgba(200, 64, 42, 0.25);
@@ -274,8 +279,8 @@
 <script src="assets/site.js?v=5"></script>
 <main>
   <h1 data-en="Feng shui">风水</h1>
-  <p class="sub" data-l="zh">八字 + 紫微斗数（支持全家多人）、玄空飞星、梅花易数 + 峦头一起看。结果既有<b>给普通人的白话结论与分房建议</b>，也保留完整盘面供专业核对；南半球<b>主看“不对调”</b>，同时算“南北对调”并排对比。</p>
-  <p class="sub" data-l="en">BaZi &amp; Zi Wei Dou Shu (for one person or the whole family), flying stars, and Meihua with landforms — with both a <b>plain-English takeaway &amp; room guide</b> and the full practitioner charts. In the southern hemisphere the <b>standard reading is the main one</b>, alongside the north–south flipped reading.</p>
+  <p class="sub" data-l="zh">八字 + 紫微斗数（支持全家多人）、玄空飞星、梅花易数 + 峦头一起看。结果既有<b>给普通人的白话结论与分房建议</b>，也保留完整盘面供专业核对；南半球的房子<b>“不对调”和“南北对调”两种都算</b>（默认以不对调为主，可以换），南半球出生的家人，八字也可以选三种算法。</p>
+  <p class="sub" data-l="en">BaZi &amp; Zi Wei Dou Shu (for one person or the whole family), flying stars, and Meihua with landforms — with both a <b>plain-English takeaway &amp; room guide</b> and the full practitioner charts. In the southern hemisphere the home is read <b>both ways — standard and flipped north–south</b> (standard leads by default; you can switch), and family members born in the south can pick one of three BaZi methods.</p>
 
   <details class="card" id="aboutCard">
     <summary><b data-en="What these methods are (tap to open)">这几种方法是什么？（点开看）</b></summary>
@@ -284,14 +289,14 @@
       <p><b>八字 + 紫微斗数（支持全家多人）</b>：八字排年月日时四柱看五行强弱与喜用神；紫微斗数排出十二宫（命宫、田宅宫、财帛宫、官禄宫等）与十四主星、生年四化，看个人置业气场、财禄位、文昌读书位与化忌避忌位。把全家人（例如本人、配偶、孩子）都填上，可以一起看房子合不合全家，以及哪间房适合谁住、哪里适合放孩子书桌。</p>
       <p><b>梅花易数</b>：用时间或门牌号起卦，看体用生克。这里还用“宅卦（坐山的卦）为体、周边东西所在方位的卦为用”，看周边环境对房子是生还是克（这是本页把梅花和峦头结合的做法）。</p>
       <p><b>峦头</b>：看实际的形势——路冲、反弓、环抱、河湖海、前后高低、青龙白虎、靠山朝山，以及医院、墓地、殡仪馆、宗教场所、变电站、高压线等。地图数据来自 OpenStreetMap，地形高程来自 Copernicus 卫星高程。</p>
-      <p><b>南半球要不要对调</b>：一派认为南半球太阳在北边、季节相反，坐向九宫、青龙白虎、八字月令都要南北对调；另一派认为罗盘跟着地球磁场走，方位不变，不用对调。两派争论最多，所以这里两种都算、并排对比。</p>
+      <p><b>南半球要不要对调</b>：一派认为南半球太阳在北边、季节相反，坐向九宫、青龙白虎、八字月令都要南北对调；另一派认为罗盘跟着地球磁场走，方位不变，不用对调。两派争论最多，所以这里两种都算、并排对比，结果里可以选以哪一种为主。南半球出生的人，八字还有第三种说法：四柱不变，只按出生地真实的季节看冷暖（调候）；在第 3 步“南半球出生”里选不对调、月柱对调或只按当地季节看冷暖。</p>
     </div>
     <div data-l="en" style="margin-top:10px;font-size:14px;color:var(--ink-2);line-height:1.7">
       <p><b>Flying stars (Xuan Kong)</b>: the home's construction period and orientation give a nine-palace chart. Mountain stars govern health and family, facing stars govern money; what matters is where the period's prosperous stars land and whether the hills and water around the home support them.</p>
       <p><b>BaZi + Zi Wei Dou Shu (whole family)</b>: BaZi works out each person's five-element balance and favourable elements; Zi Wei Dou Shu (Purple Star Astrology) maps the 12 palaces (including Self, Property/Home, Wealth and Career), 14 major stars and four transformations to cross-check property affinity, wealth/study sectors and sectors to keep quiet. Add your partner and children to see how the home suits everyone and who suits which bedroom or study.</p>
       <p><b>Meihua (Plum Blossom numerology)</b>: a hexagram cast from the time or the house number, read by how the 'self' and 'other' trigrams support or control each other. This page also treats the home's sitting trigram as the self and the direction of each nearby feature as the other — this page's way of combining Meihua with the landforms.</p>
       <p><b>Landforms (Luan Tou)</b>: the physical setting — roads pointing at the home, curving roads, water, the lie of the land, backing and facing hills, and nearby hospitals, cemeteries, funeral homes, places of worship, substations and power lines. Map data from OpenStreetMap; elevation from the Copernicus satellite model.</p>
-      <p><b>Flip or not in the southern hemisphere</b>: one school says that because the sun is in the north and the seasons are reversed, the orientation, the nine palaces, the Dragon/Tiger sides and the BaZi month should all be flipped north–south; the other says the compass follows the Earth's magnetic field, so nothing changes. This is the most debated point, so this page works out both and shows them side by side.</p>
+      <p><b>Flip or not in the southern hemisphere</b>: one school says that because the sun is in the north and the seasons are reversed, the orientation, the nine palaces, the Dragon/Tiger sides and the BaZi month should all be flipped north–south; the other says the compass follows the Earth's magnetic field, so nothing changes. This is the most debated point, so this page works out both, shows them side by side and lets you choose which one leads. For people born in the south there is a third view on BaZi: keep the pillars but judge warmth and cold (climate balance) by the real local season — choose no change, a flipped month pillar or the local season under 'Born in the south' in step 3.</p>
     </div>
   </details>
 
@@ -404,6 +409,10 @@
             <option value="23" data-en="Day changes at 23:00 (most common)">23 点换日（子初换日，最常用）</option>
             <option value="0" data-en="Day changes at midnight (late Zi hour)">0 点换日（夜子时）</option>
           </select></div></div>
+      <div class="row" id="bShRow" hidden><span class="lbl" data-en="Born in the south">南半球出生</span>
+        <div class="ctl" style="display:grid;gap:4px;justify-items:start">
+          <select id="bSh" aria-label="南半球出生的八字怎么算" data-en-aria-label="How to read a southern-hemisphere birth"></select>
+          <span class="hint" id="bShNote" style="max-width:640px"></span></div></div>
       <div class="row"><span class="lbl"></span>
         <div class="ctl"><label class="check"><input id="bRemember" type="checkbox"><span data-en="Remember on this device">在这台设备上记住</span></label>
           <button class="btn small" id="bClear" type="button" data-en="Clear all birth details">清除出生资料</button></div></div>
@@ -512,13 +521,13 @@
 <script>GEP.applyLang();</script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="assets/calendar.js?v=1"></script>
+<script src="assets/calendar.js?v=2"></script>
 <script src="assets/cn_districts.js?v=1"></script>
-<script src="assets/birth.js?v=2"></script>
-<script src="assets/ziwei.js?v=2"></script>
+<script src="assets/birth.js?v=3"></script>
+<script src="assets/ziwei.js?v=3"></script>
 <script src="assets/fengshui.js?v=11"></script>
 <script src="assets/au_address.js?v=4"></script>
-<script src="assets/reverse_hunt.js?v=3"></script>
+<script src="assets/reverse_hunt.js?v=4"></script>
 <script>
 "use strict";
 // ============================================================
@@ -559,7 +568,8 @@ const placeById = id => { const [g, i] = String(id).split(":").map(Number); retu
 // ============================================================
 const st = { lat: null, lng: null, label: "", address: "", ring: null, region: null, facing: null, facingAuto: false, degMode: "true",
              year: "", mhHow: "time", mhNum: "", mhAt: "", basemap: "street",
-             luoOn: false, luoLat: null, luoLng: null, luoCityId: "", luoLabel: "", luoNorth: "mag", luoLines: "mountain", luoSize: 320, luoAlpha: 0.88, hhId: null, hhNo: null };
+             luoOn: false, luoLat: null, luoLng: null, luoCityId: "", luoLabel: "", luoNorth: "mag", luoLines: "mountain", luoSize: 320, luoAlpha: 0.88, hhId: null, hhNo: null,
+             main: "std" };   // main：房子以哪一种为主（std 不对调 / flip 南北对调）
 let langSwap = null;
 function load() {
   try {
@@ -1249,16 +1259,18 @@ function normalizeLoadedBirth(b) {
     roleSeen[m.role] = idxInRole + 1;
     m.name = localizeAutoName(m.name, m.role, idxInRole, roleCounts[m.role]);
   }
-  return { members, solar: b.solar !== false, zi: b.zi || "23" };
+  return { members, solar: b.solar !== false, zi: b.zi || "23", sh: window.GEPBirth.SOUTH_IDS.includes(b.sh) ? b.sh : "none" };
 }
 
 function setupBirth() {
+  $("bSh").innerHTML = window.GEPBirth.SOUTH.map(x => `<option value="${x[0]}">${esc(T(x[1], x[2]))}</option>`).join("");
   const saved = loadBirth(), raw = (langSwap && langSwap.birth) || saved;
   const loaded = normalizeLoadedBirth(raw);
   if (loaded) {
     birthMembers = loaded.members;
     $("bSolar").checked = loaded.solar;
     $("bZi").value = loaded.zi;
+    $("bSh").value = loaded.sh;
     $("bRemember").checked = langSwap ? !!langSwap.remember : !!saved;
   } else {
     birthMembers = [emptyMember("self", [])];
@@ -1299,6 +1311,7 @@ function setupBirth() {
       if (ro) ro.textContent = lngReadout(m);
     }
     saveBirth();
+    syncShRow();
     if (triggerRun && lastRun) scheduleRun();
   };
 
@@ -1377,9 +1390,10 @@ function setupBirth() {
     });
   });
 
-  for (const id of ["bSolar", "bZi", "bRemember"]) {
+  for (const id of ["bSolar", "bZi", "bSh", "bRemember"]) {
     $(id).addEventListener("change", () => {
       saveBirth();
+      syncShRow();
       if (lastRun) scheduleRun();
     });
   }
@@ -1388,13 +1402,27 @@ function setupBirth() {
     activeMemberIdx = 0;
     $("bRemember").checked = false;
     renderMemberList();
+    syncShRow();
     try { localStorage.removeItem(BIRTH_STORE); } catch (e) {}
     if (lastRun) scheduleRun();
   });
+  syncShRow();
 }
 
 function readBirthForm() {
-  return { members: birthMembers.map(m => ({ ...m })), solar: $("bSolar").checked, zi: $("bZi").value };
+  return { members: birthMembers.map(m => ({ ...m })), solar: $("bSolar").checked, zi: $("bZi").value, sh: $("bSh").value || "none" };
+}
+// 这位家人是不是在南半球出生（和 computeFamily 的判断一样）
+function memberSouth(m) {
+  if (!m || !m.place) return false;
+  if (m.place === "custom") return !!m.south;
+  const p = placeById(m.place);
+  return !!(p && p[4]);
+}
+// 有南半球出生的家人时，才显示"八字怎么算"的选择（整份出生资料共用一个设置，命理页也用它）
+function syncShRow() {
+  $("bShRow").hidden = !birthMembers.some(memberSouth);
+  $("bShNote").textContent = window.GEPBirth.southDesc($("bSh").value || "none") + T("（命理页也用这个设置）", " The Birth chart page uses this too.");
 }
 
 // 排全家人的八字与紫微斗数
@@ -1441,21 +1469,20 @@ function computeFamily() {
       const spreadMin = lngInfo && lngInfo.src === "city" && lngInfo.spread ? lngInfo.spread * 4 : 0;
       if (dist < Math.max(6, spreadMin + 1)) hourEdge = { dist: Math.round(dist * 10) / 10, spreadMin: Math.round(spreadMin * 10) / 10, src: lngInfo ? lngInfo.src : "custom" };
     }
-    const std = CAL.analyze(b.pillars), flipA = CAL.analyze(b.flipped);
-    let zwStd = null, zwFlip = null, zwLunar = b.lunar;
+    // 南半球出生：按第 3 步选的算法（不对调 / 月柱对调 / 只按当地季节看冷暖）。房子"南北对调"那一栏只对调房子，
+    // 人的八字、紫微两栏一样（以前对调一栏会同时对调月令，没法单独选）
+    const sc = CAL.southChart(b, south, f.sh);
+    const std = sc.an;
+    let zwStd = null, zwLunar = b.lunar;
     if (!m.noTime && ZW && b.pillars.hour) {
       const zwDate = new Date(b.solarMs + (b.lateZi && f.zi !== "0" ? 86400000 : 0));
       zwLunar = CAL.lunarFromDate(zwDate.getUTCFullYear(), zwDate.getUTCMonth() + 1, zwDate.getUTCDate());
-      zwStd = ZW.computeChart({ lunar: zwLunar, hourBranch: b.pillars.hour.branch, gender: m.gender, southFlipMonth: false });
-      zwFlip = south ? ZW.computeChart({ lunar: zwLunar, hourBranch: b.pillars.hour.branch, gender: m.gender, southFlipMonth: true }) : zwStd;
+      zwStd = ZW.computeChart({ lunar: zwLunar, hourBranch: b.pillars.hour.branch, gender: m.gender, southFlipMonth: sc.sh === "flip" });
     }
-    const item = { ...b, zwLunar, std, flipA, zwStd, zwFlip, south, placeName, tz, lng, hourEdge, name: label, role: m.role, gender: m.gender, input: m, memberIdx: idx };
+    const item = { ...b, pillars: sc.pillars, pillarsStd: b.pillars, sh: sc.sh, alts: sc.alts, zwLunar, std, zwStd, zwFlip: zwStd, south, placeName, tz, lng, hourEdge,
+                   name: label, role: m.role, gender: m.gender, input: m, memberIdx: idx };
     list.push(item);
-    peopleForEval.push({
-      name: label, role: m.role,
-      std, flip: south ? flipA : std,
-      zwStd, zwFlip: south ? zwFlip : zwStd
-    });
+    peopleForEval.push({ name: label, role: m.role, std, flip: std, zwStd, zwFlip: zwStd });
   });
   return { list, peopleForEval, warnings };
 }
@@ -1545,6 +1572,13 @@ function render() {
   drawFeatures(ev);
 }
 const verdictOf = s => s >= 75 ? T("较好", "good") : s >= 62 ? T("中等偏好", "fairly good") : s >= 48 ? T("一般", "average") : T("较差", "poor");
+// 房子的方位要不要南北对调，各派说法不同：用户可以选以哪一种为主（st.main：std 不对调，默认；flip 南北对调）。
+// 只影响"主看 / 参考"、综合分的权重（主看占 2/3）、白话结论和最适合睡的方位；两种都照样算出来并排给人看
+const mainKey = () => st.main === "flip" ? "flip" : "std";
+const otherKey = () => mainKey() === "flip" ? "std" : "flip";
+const methodName = k => k === "flip" ? T("南北对调", "Flipped") : T("不对调", "Standard");
+const roleTag = k => k === mainKey() ? T("（主看）", " (main)") : T("（参考）", " (reference)");
+const combinedScore = ev => Math.round((ev.methods[mainKey()].score * 2 + ev.methods[otherKey()].score) / 3);
 const kindsShort = m => {
   const k = m.chart.kinds.find(x => ["wsw", "ssxs", "sxdx", "sxdz"].includes(x));
   return k ? FS.kindText(k).split("：")[0].split(":")[0] : T("旺星不到山向", "period star at neither front nor back");
@@ -1559,12 +1593,12 @@ function partLine(m, group) {
 
 // 生成给非专业人士看的白话总结要点
 function buildPlainTakeaways(ev, family) {
-  const S = ev.methods.std, F = ev.methods.flip, avg = Math.round((S.score * 2 + F.score) / 3);
+  const S = ev.methods[mainKey()], F = ev.methods[otherKey()], avg = combinedScore(ev);
   const bullets = [];
   const sameBand = Math.abs(S.score - F.score) <= 10;
   bullets.push(T(
-    `<b>整体底子${verdictOf(avg)}（综合 ${avg} 分）</b>：南半球主看的“不对调”得 ${S.score} 分（${kindsShort(S)}），参考的“南北对调”得 ${F.score} 分（${kindsShort(F)}）——${sameBand ? "两派结论大体一致，不用纠结门派差异" : "两派分差较大，建议重点把下面两派都一致看好的方位用做主卧和客厅"}。`,
-    `<b>Overall rating: ${verdictOf(avg)} (combined ${avg}/100)</b> — the main standard reading scores ${S.score} (${kindsShort(S)}) and the flipped reading scores ${F.score} (${kindsShort(F)}). ${sameBand ? "Both schools broadly agree." : "The two schools differ noticeably, so prioritise directions that look good under both."}`
+    `<b>整体底子${verdictOf(avg)}（综合 ${avg} 分）</b>：主看的“${methodName(mainKey())}”得 ${S.score} 分（${kindsShort(S)}），参考的“${methodName(otherKey())}”得 ${F.score} 分（${kindsShort(F)}）——${sameBand ? "两派结论大体一致，不用纠结门派差异" : "两派分差较大，建议重点把下面两派都一致看好的方位用做主卧和客厅"}。`,
+    `<b>Overall rating: ${verdictOf(avg)} (combined ${avg}/100)</b> — the main ${methodName(mainKey()).toLowerCase()} reading scores ${S.score} (${kindsShort(S)}) and the ${methodName(otherKey()).toLowerCase()} reading scores ${F.score} (${kindsShort(F)}). ${sameBand ? "Both schools broadly agree." : "The two schools differ noticeably, so prioritise directions that look good under both."}`
   ));
 
   const items = ev.form.items;
@@ -1587,10 +1621,10 @@ function buildPlainTakeaways(ev, family) {
     const parts = S.familyResults.map((r, idx) => {
       const m = family.list[idx];
       const tag = r.totalPts >= 3 ? T("很合", "strong fit") : r.totalPts <= -3 ? T("偏冲（靠选房调和）", "needs room matching") : T("平稳", "balanced");
-      // 找最适合此人睡的方位（按主看的不对调盘）
+      // 找最适合此人睡的方位（按主看的那一种盘）
       const bestSleep = [];
       for (let d = 0; d < 8; d++) {
-        const adv = FS.roomAdvice(S.view.dirs[d], ev.period, null, [family.peopleForEval[idx]], d, false);
+        const adv = FS.roomAdvice(S.view.dirs[d], ev.period, null, [family.peopleForEval[idx]], d, mainKey() === "flip");
         if (adv.forWho.sleep.length) bestSleep.push(FS.dirName(d));
       }
       const roomBit = bestSleep.length ? T(`（宜住${bestSleep.slice(0, 3).join("/")}侧房间）`, ` (best in ${bestSleep.slice(0, 3).join("/")} rooms)`) : "";
@@ -1616,7 +1650,7 @@ function buildPlainTakeaways(ev, family) {
 }
 
 function renderSummary(ev, family) {
-  const S = ev.methods.std, F = ev.methods.flip, avg = Math.round((S.score * 2 + F.score) / 3);
+  const S = ev.methods.std, F = ev.methods.flip, avg = combinedScore(ev);
   const tile = (title, score, cls, sub) => `<div class="tile ${cls}"><div class="t">${title}</div>
       <div class="num">${score}<small>/ 100</small></div><div class="v">${verdictOf(score)}</div><div class="meter"><i style="width:${score}%"></i></div>
       ${sub ? `<div class="hint" style="margin-top:6px">${sub}</div>` : ""}</div>`;
@@ -1637,12 +1671,13 @@ function renderSummary(ev, family) {
   row(T("梅花 × 峦头", "Meihua × landforms"), `<span class="pts">${signed(S.parts.meihua)}</span>`, `<span class="pts">${signed(F.parts.meihua)}</span>`, Math.sign(S.parts.meihua) === Math.sign(F.parts.meihua));
   if (S.personNotes) {
     const a = S.parts.person, b = F.parts.person;
-    const anySouth = family && family.list.some(x => x.south);
+    const southers = family ? family.list.filter(x => x.south) : [];
     const label = family && family.list.length > 1
       ? T(`全家八字 + 紫微（${family.list.length}人）`, `Family BaZi & Zi Wei (${family.list.length})`)
       : T("八字 + 紫微配合", "Fit with BaZi & Zi Wei");
     row(label, `<span class="pts">${signed(a)}</span>`, `<span class="pts">${signed(b)}</span>`, Math.sign(a) === Math.sign(b),
-        anySouth ? T("含南半球出生家人：对调一栏同时对调月令", "Includes southern-born member(s): flipped column also flips lunar month") : "");
+        southers.length ? T(`南半球出生的家人八字按「${window.GEPBirth.southName(southers[0].sh)}」算，两栏一样（第 3 步可以换）`,
+                             `Southern-born members' BaZi uses "${window.GEPBirth.southName(southers[0].sh)}" in both columns (change it in step 3)`) : "");
   }
   row(T("峦头（两种一样）", "Landforms (same for both)"), `<span class="pts">${signed(S.parts.form)}</span>`, `<span class="pts">${signed(F.parts.form)}</span>`, true);
   // 最需要注意、好的地方（不分南北的峦头 + 两种都有的盘面结论）
@@ -1657,10 +1692,15 @@ function renderSummary(ev, family) {
   $("rSummary").innerHTML = `<div class="card-head"><div><h2>${T("结果总览", "Overview")}</h2>
       <p class="hint">${esc(houseName())} · ${T(`按${FS.periodName(ev.period)}起盘`, `${FS.periodName(ev.period)} chart`)} · ${T(`流年 ${ev.fsYear}`, `year ${ev.fsYear}`)}</p></div></div>
     <div class="tiles">
-      ${tile(T("不对调（主看）", "Standard (main)"), S.score, "main", T("罗盘方位照用", "compass directions as they are"))}
-      ${tile(T("南北对调（参考）", "Flipped (reference)"), F.score, "", T("坐向、九宫、青龙白虎南北对调", "orientation, palaces and sides flipped"))}
-      ${tile(T("综合", "Combined"), avg, "", T("不对调占 2/3、对调占 1/3", "standard 2/3, flipped 1/3"))}
+      ${tile(T("不对调", "Standard") + roleTag("std"), S.score, mainKey() === "std" ? "main" : "", T("罗盘方位照用", "compass directions as they are"))}
+      ${tile(T("南北对调", "Flipped") + roleTag("flip"), F.score, mainKey() === "flip" ? "main" : "", T("坐向、九宫、青龙白虎南北对调", "orientation, palaces and sides flipped"))}
+      ${tile(T("综合", "Combined"), avg, "", T(`${methodName(mainKey())}占 2/3、${methodName(otherKey())}占 1/3`, `${methodName(mainKey()).toLowerCase()} 2/3, ${methodName(otherKey()).toLowerCase()} 1/3`))}
     </div>
+    <div class="main-pick"><span>${T("房子在南半球，以哪一种为主：", "In the southern hemisphere, which reading leads:")}</span>
+      <div class="seg" id="mainSeg" role="group" aria-label="${esc(T("以哪一种为主", "Which reading leads"))}">
+        <button type="button" data-v="std" aria-pressed="${mainKey() === "std"}">${T("不对调（多数人用）", "Standard (most common)")}</button>
+        <button type="button" data-v="flip" aria-pressed="${mainKey() === "flip"}">${T("南北对调", "Flipped")}</button></div>
+      <span class="hint">${T("换了以后，综合分、白话结论和最适合睡的方位跟着换；两种都照样算。", "Switching changes the combined score, the takeaway and the best bedroom directions; both are still worked out.")}</span></div>
     <div class="plain-box">
       <h3>${T("通俗结论（先看这里）", "Plain-English takeaway")}<small>${T("不需要懂术语，直接看重点与做法；专业排盘细节在下方各栏", "Key points in everyday language; full practitioner charts follow below")}</small></h3>
       <ul class="plain-list">${plainBullets.map(b => `<li>${b}</li>`).join("")}</ul>
@@ -1694,7 +1734,7 @@ function chartGrid(ev, key) {
   };
   const ch = m.chart;
   const how = ch.replaced ? T("替卦", "replacement stars") : T("下卦", "standard stars");
-  return `<div><div class="chart-h">${key === "std" ? T("不对调（主看）", "Standard (main)") : T("南北对调（参考）", "Flipped north–south (reference)")}
+  return `<div><div class="chart-h">${(key === "std" ? T("不对调", "Standard") : T("南北对调", "Flipped north–south")) + roleTag(key)}
       <small>${T(`坐${ch.sit.name}向${ch.face.name}`, `sitting ${FS.mName(ch.sit)}, facing ${FS.mName(ch.face)}`)} · ${FS.periodName(ev.period)} · ${how}</small></div>
     <div class="fsgrid" role="img" aria-label="${esc(T("九宫飞星盘", "Nine-palace flying star chart"))}">${order.map(cell).join("")}</div></div>`;
 }
@@ -1813,7 +1853,7 @@ function renderZiweiBoard(zw, bz) {
   }).join(" · ");
   const midHtml = `<div class="zw-mid">
     <div><b>${esc(bz.name)} · ${T("紫微斗数十二宫盘", "Zi Wei Dou Shu 12-Palace Chart")}</b></div>
-    <div>${esc(zw.mingSummary)} · ${T(`生年干支 ${zw.yearGz}`, `Lunar year ${zw.yearGz}`)}</div>
+    <div>${esc(zw.mingSummary)} · ${T(`生年干支 ${zw.yearGz}`, `Lunar year ${zw.yearGzEn || zw.yearGz}`)}</div>
     <div style="font-size:12px">${T("生年四化：", "Four transformations: ")}${huaLine}</div>
     <div style="font-size:12.5px;border-top:1px dashed var(--grid);padding-top:5px;margin-top:2px">${esc(zw.tianzhaiSummary)}</div>
     <div class="hint" style="font-size:11.5px">${T("红框 = 命宫，绿框 = 田宅宫；星名后小字为庙旺得利平陷；右下角数字为十年大限虚岁（未选性别时按顺行示意）。", "Red border = Ming (Self), green border = Tianzhai (Property); numbers show 10-year cycle ages.")}</div>
@@ -1827,6 +1867,29 @@ function renderZiweiBoard(zw, bz) {
     cellHtml(2), cellHtml(1), cellHtml(0), cellHtml(11)
   ];
   return `<div class="zw-wrap"><div class="zw-board">${cells.join("")}</div></div>`;
+}
+
+// 南半球出生：三种算法（不对调 / 月柱对调 / 只按当地季节看冷暖）各自的月柱、调候、喜用、有利方位，标出正在用的那一种
+function southCompare(bz) {
+  const A = bz.alts, B = window.GEPBirth, orig = bz.pillarsStd.month, flipM = bz.flipped.month;
+  const SEASON = { spring: T("春", "spring"), summer: T("夏", "summer"), autumn: T("秋", "autumn"), winter: T("冬", "winter") };
+  const DIRS = mainKey() === "flip" ? [[2, 1], [0], [3, 7], [6, 5], [4]] : [[2, 3], [4], [1, 5], [6, 7], [0]];
+  const dirs = els => [...new Set(els.flatMap(e => DIRS[e]))].map(FS.dirName).join(T("、", ", "));
+  const row = k => {
+    const a = A[k], mp = k === "flip" ? flipM : orig;
+    return `<tr class="${k === bz.sh ? "on" : ""}"><td><b>${esc(B.southName(k))}</b>${k === bz.sh ? `<br><small>${T("正在用", "in use")}</small>` : ""}</td>
+      <td>${esc(CAL.gzText(mp))}</td>
+      <td>${SEASON[a.season]}${a.localSeason ? T("（当地）", " (local)") : ""}${a.tiaohou != null ? T(`，要${CAL.elName(a.tiaohou)}`, `, needs ${CAL.elName(a.tiaohou)}`) : T("，不用调候", ", no adjustment")}</td>
+      <td>${a.fav.map(CAL.elName).join(T("、", ", "))}</td><td>${esc(dirs(a.fav))}</td></tr>`;
+  };
+  const same = [...A.none.fav].sort().join() === [...A.flip.fav].sort().join() && A.none.tiaohou === A.flip.tiaohou && A.none.tiaohou === A.season.tiaohou;
+  return `<div><div class="group-h">${T("南半球出生：三种算法对照", "Born in the south: three ways to read it")}</div>
+    <p class="hint" style="margin:4px 0 6px">${T("各派说法不同：多数人不对调；有人把月柱换成对冲的月（大运、紫微跟着换）；也有人四柱不变，只按出生地真实的季节看冷暖。在第 3 步“南半球出生”选用哪一种，命理页也跟着用。",
+      "Schools differ: most change nothing; some swap the month pillar for its opposite (luck pillars and Zi Wei follow); others keep the pillars but judge warmth and cold by the real local season. Choose in step 3 under 'Born in the south'; the Birth chart page follows it.")}</p>
+    <div class="tablewrap"><table class="cmp sh-cmp"><thead><tr><th>${T("算法", "Method")}</th><th>${T("月柱", "Month")}</th><th>${T("季节和调候", "Season & climate")}</th><th>${T("喜用", "Favourable")}</th><th>${T("有利方位（主看）", "Helpful directions (main)")}</th></tr></thead>
+    <tbody>${["none", "flip", "season"].map(row).join("")}</tbody></table></div>
+    <p class="hint" style="margin-top:6px">${same ? T("三种算法的喜用和调候都一样，不用纠结。", "All three give the same favourable elements and climate balance, so the choice doesn't matter here.")
+      : T("三种算法的结果不完全一样：三种都说好的方位最可信。", "The three don't fully agree: directions that all three like are the safest bet.")}</p></div>`;
 }
 
 function renderBazi(ev, family) {
@@ -1850,6 +1913,7 @@ function renderBazi(ev, family) {
   const famCards = family.list.map((m, idx) => {
     const sr = S.familyResults && S.familyResults[idx];
     const fr = F.familyResults && F.familyResults[idx];
+    const mr = mainKey() === "flip" ? fr : sr, or = mainKey() === "flip" ? sr : fr;   // 主看的、参考的
     const roleLabel = ROLE_LABELS[m.role] ? T(ROLE_LABELS[m.role][0], ROLE_LABELS[m.role][1]) : "";
     const zwLine = m.zwStd
       ? `<div style="margin-top:4px;color:var(--ink-2)"><b>${T("紫微：", "Zi Wei: ")}</b>${esc(m.zwStd.tianzhaiSummary)}</div>`
@@ -1859,9 +1923,9 @@ function renderBazi(ev, family) {
       <div>${T(`八字日主 <b>${CAL.STEMS[m.std.dm]}${CAL.elName(m.std.dmEl)}</b>（${strength(m.std)}）· 喜 <b>${m.std.fav.map(CAL.elName).join("、")}</b>`,
                `Day Master <b>${CAL.STEMS_PY[m.std.dm]} (${CAL.elName(m.std.dmEl)}, ${strength(m.std)})</b> · fav. <b>${m.std.fav.map(CAL.elName).join(", ")}</b>`)}</div>
       ${zwLine}
-      <div class="hint" style="margin-top:4px">${T("出生地：", "Born: ")}${esc(m.placeName)}${m.pillars.hour ? ` · ${T("时柱", "hour")} ${esc(m.pillars.hour.name)}` : ""}</div>
+      <div class="hint" style="margin-top:4px">${T("出生地：", "Born: ")}${esc(m.placeName)}${m.pillars.hour ? ` · ${T("时柱", "hour")} ${esc(CAL.gzText(m.pillars.hour))}` : ""}${m.south ? ` · ${T("八字按", "BaZi: ")}${esc(window.GEPBirth.southName(m.sh))}` : ""}</div>
       ${m.hourEdge ? `<div class="error" style="font-size:12.5px;margin-top:3px">${T(`⚠ 离时辰交界约 ${m.hourEdge.dist} 分钟${m.hourEdge.src === "city" && m.hourEdge.spreadMin ? "，建议选到区县" : "，请核对出生时间"}`, `⚠ ${m.hourEdge.dist} min from an hour boundary${m.hourEdge.src === "city" && m.hourEdge.spreadMin ? " — pick the district" : " — double-check the time"}`)}</div>` : ""}
-      <div class="hint" style="margin-top:5px">${T(`有利方位（主看）：${dirsOf(m.std.fav, DIRS_STD)}`, `Helpful directions (main): ${dirsOf(m.std.fav, DIRS_STD)}`)}${sr ? ` · ${T("人宅配合", "fit")} <b>${signed(sr.totalPts)}</b>${fr ? `（${T("对调", "flipped")} ${signed(fr.totalPts)}）` : ""}` : ""}</div>
+      <div class="hint" style="margin-top:5px">${T(`有利方位（主看）：${dirsOf(m.std.fav, mainKey() === "flip" ? DIRS_FLIP : DIRS_STD)}`, `Helpful directions (main): ${dirsOf(m.std.fav, mainKey() === "flip" ? DIRS_FLIP : DIRS_STD)}`)}${mr ? ` · ${T("人宅配合", "fit")} <b>${signed(mr.totalPts)}</b>${or ? `${T(`（${methodName(otherKey())} `, ` (${methodName(otherKey()).toLowerCase()} `)}${signed(or.totalPts)}${T("）", ")")}` : ""}` : ""}</div>
       <div style="margin-top:6px"><a href="mingli.html?m=${m.memberIdx}">${T("看这个人的命理和运势 →", "This person's birth chart & outlook →")}</a>${$("bRemember").checked ? "" : `<span class="hint">${T("（先勾选上面的“在这台设备上记住”，命理页才能带过去）", " (tick 'Remember on this device' above so the Birth chart page gets these details)")}</span>`}</div>
     </div>`;
   }).join("");
@@ -1894,7 +1958,7 @@ function renderBazi(ev, family) {
       ${bars(a)}
       <p style="margin:10px 0 0;font-size:14px">${T(`喜用神：<b>${a.fav.map(CAL.elName).join("、")}</b>${a.fav2.length ? "（次喜 " + a.fav2.map(CAL.elName).join("、") + "）" : ""}；忌：${a.avoid.map(CAL.elName).join("、")}`,
         `Favourable: <b>${a.fav.map(CAL.elName).join(", ")}</b>${a.fav2.length ? " (then " + a.fav2.map(CAL.elName).join(", ") + ")" : ""}; avoid: ${a.avoid.map(CAL.elName).join(", ")}`)}
-      ${a.tiaohou != null ? `<br>${T(`调候：生在${SEASON[a.season]}季，八字偏${a.season === "winter" ? "寒" : "热"}，需要${CAL.elName(a.tiaohou)}${a.tiaohouConflict ? "（和喜用神有冲突，两者兼顾）" : ""}`, `Climate balance: born in ${SEASON[a.season]}, the chart runs ${a.season === "winter" ? "cold" : "hot"} and needs ${CAL.elName(a.tiaohou)}${a.tiaohouConflict ? " (conflicts with the favourable elements — balance both)" : ""}`)}` : ""}</p>
+      ${a.tiaohou != null ? `<br>${T(`调候：${a.localSeason ? "按出生地当地的季节，" : ""}生在${SEASON[a.season]}季，${a.localSeason ? "天气" : "八字"}偏${a.season === "winter" ? "寒" : "热"}，需要${CAL.elName(a.tiaohou)}${a.tiaohouConflict ? "（和喜用神有冲突，两者兼顾）" : ""}`, `Climate balance: ${a.localSeason ? "by the local season, " : ""}born in ${SEASON[a.season]}, ${a.localSeason ? "the weather was" : "the chart runs"} ${a.season === "winter" ? "cold" : "hot"} and needs ${CAL.elName(a.tiaohou)}${a.tiaohouConflict ? " (conflicts with the favourable elements — balance both)" : ""}`)}` : ""}</p>
       <p class="hint" style="margin-top:6px">${T(`八字有利方位：不对调 ${dirsOf(a.fav, DIRS_STD)}；南北对调 ${dirsOf(a.fav, DIRS_FLIP)}`, `BaZi helpful directions: standard ${dirsOf(a.fav, DIRS_STD)}; flipped ${dirsOf(a.fav, DIRS_FLIP)}`)}</p></div>`;
 
   const born = bz.input;
@@ -1922,13 +1986,13 @@ function renderBazi(ev, family) {
     <p class="hint">${T(`${born.date}${born.noTime ? "（时辰不详，只排三柱）" : " " + born.time}，${bz.placeName}${lngTxt}；农历${(bz.zwLunar || bz.lunar).year}年${lunar}，属${CAL.zodiac(P.year.branch)}${solar ? "；" + solar : ""}。出生在${bz.prevJie.name}之后、${bz.nextJie.name}之前。`,
       `${born.date}${born.noTime ? " (hour unknown — three pillars only)" : " " + born.time}, ${bz.placeName}${lngTxt}; lunar year ${(bz.zwLunar || bz.lunar).year}, ${lunar}, ${CAL.zodiac(P.year.branch)}${solar ? "; " + solar : ""}. Born after ${bz.prevJie.name} and before ${bz.nextJie.name}.`)}</p>
     ${near}
-    <div style="margin-top:10px">${pillarTable(P, false)}</div>
+    <div style="margin-top:10px">${pillarTable(P, bz.sh === "flip")}</div>
     <div class="lists2" style="margin-top:12px">${analysis(bz.std, T("五行和喜用神", "Elements and favourable elements"))}
-      ${bz.south ? analysis(bz.flipA, T(`南半球出生：月令对调后（月柱 ${bz.flipped.month.name}）`, `Born in the south: with the month flipped (month pillar ${bz.flipped.month.name})`)) : `<div class="note-box">${T("此人在北半球出生，八字与紫微不用考虑南半球月令对调；下面“对调”一栏只把房子的方位对调。", "Born in the northern hemisphere, so the birth chart needs no month flip; the flipped column below only flips the home's directions.")}</div>`}</div>
+      ${bz.south ? southCompare(bz) : `<div class="note-box">${T("此人在北半球出生，八字和紫微不用考虑南半球的算法；下面“南北对调”一栏只把房子的方位对调。", "Born in the northern hemisphere, so the birth chart needs no southern-hemisphere method; the flipped column below only flips the home's directions.")}</div>`}</div>
     <h3>${esc(bz.name)} · ${T("紫微斗数命盘与阳宅合参", "Zi Wei Dou Shu Chart & Home Sectors")}</h3>
     ${renderZiweiBoard(bz.zwStd, bz)}
     <h3>${esc(bz.name)} · ${T("人宅配合（八字 + 紫微）", "How the home fits (BaZi + Zi Wei)")}</h3>
-    <div class="lists2">${memberDetailNotes(S, T("不对调（主看）", "Standard (main)"))}${memberDetailNotes(F, T("南北对调（参考）", "Flipped (reference)"))}</div>
+    <div class="lists2">${memberDetailNotes(S, T("不对调", "Standard") + roleTag("std"))}${memberDetailNotes(F, T("南北对调", "Flipped") + roleTag("flip"))}</div>
     <p class="hint" style="margin-top:10px">${T("注：八字按节气“立春”换年、按十二节气换月；紫微斗数按农历正月初一换年、按农历月排盘（闰月十五日及以前作本月，十六日起作下月）。不同流派在喜用神、四化（如戊庚壬年）和闰月上取法略有差异，仅供置业与分房参考。",
       "Note: BaZi changes year at Lichun (~4 Feb) and months by solar terms; Zi Wei Dou Shu changes year at Lunar New Year and uses lunar months (leap months split on the 15th). Schools vary slightly on favourable elements and certain transformations — treat as a practical reference.")}</p>`;
 
@@ -1994,7 +2058,8 @@ function renderRooms(ev, family) {
     const uses = a.uses.length ? a.uses.join(en ? ", " : "、") : T("一般", "ordinary");
     const extra = [];
     if (a.combo) extra.push(a.combo.text);
-    if (a.quiet) extra.push(T("宜静，忌动土", "keep quiet, avoid renovating"));
+    // 五黄组合的说明里已经有"宜静，忌动土"时不再重复
+    if (a.quiet && !extra.some(x => /宜静|keep quiet/i.test(x))) extra.push(T("宜静，忌动土", "keep quiet, avoid renovating"));
     if (people && people.length === 1) {
       if (a.personal > 0.2) extra.push(T("合你的八字/紫微", "suits your BaZi/Zi Wei"));
       if (a.personal < -0.2) extra.push(T("偏冲你的忌方", "less suited to your chart"));
@@ -2013,10 +2078,11 @@ function renderRooms(ev, family) {
   const cards = [];
   for (let i = 0; i < 8; i++) {
     const sa = FS.roomAdvice(S.view.dirs[i], per, null, people, i, false), fa = FS.roomAdvice(F.view.dirs[i], per, null, people, i, true);
-    const agree = Math.sign(Math.round(sa.score)) === Math.sign(Math.round(fa.score));
+    // 两派"一致"按建议的用法比（有一样相同就算一致），不按分数正负比：以前一边说放厕所、一边说做客厅，也会显示"一致"
+    const agree = (!sa.uses.length && !fa.uses.length) || sa.uses.some(u => fa.uses.includes(u));
     const where = S.view.dirs[i].isFace ? T("前面（向）", "front") : S.view.dirs[i].isSit ? T("后面（坐）", "back") : "";
     cards.push(`<div class="rm"><div class="rm-h"><b>${esc(FS.dirName(i))}</b>${where ? `<span class="pts">${where}</span>` : ""}
-        <span class="${agree ? "same" : "diff"}" style="margin-left:auto">${agree ? "✓ " + T("一致", "agree") : "≠ " + T("不同", "differ")}</span></div>
+        <span class="${agree ? "same" : "diff"}" style="margin-left:auto">${agree ? "✓ " + T("用法一致", "same use") : "≠ " + T("用法不同", "different use")}</span></div>
       ${line(S, i, "std")}${line(F, i, "flip")}</div>`);
   }
   $("rRooms").innerHTML = `<h2>${T("各方位适合做什么（含全家分房建议）", "What each direction suits (with family room guide)")}</h2>
@@ -2104,7 +2170,7 @@ async function runReverseStage1(scrollToIt) {
     const period = Number($("revPeriod").value) || 9;
     const res = REV.rankSuburbs({
       suburbs: idx.all, state: orig.state, centerLat: orig.lat, centerLng: orig.lng,
-      maxDistKm, people: family.peopleForEval, period
+      maxDistKm, people: family.peopleForEval, period, main: mainKey()
     });
     revState = { stage1: { ...res, family, orig, period }, stage2: null, stage3: null, activeSubIdx: -1, activeStIdx: -1 };
     $("revStage2Box").hidden = true;
@@ -2148,6 +2214,9 @@ function renderReverseProfile() {
       <li>${whoNote}${T("。", ".")}</li>
       <li><b>${T(`相对「${esc(s1.orig.label)}」最旺你们的大方位`, `Best city sectors from ${esc(s1.orig.label)}`)}</b>${T("：", ": ")}${topSecs}${T("。", ".")}</li>
       <li><b>${T(`选房优先看的房屋朝向（${FS.periodName(s1.period)}）`, `Best house orientations (${FS.periodName(s1.period)})`)}</b>${T("：", ": ")}${topOris}${T("。", ".")}</li>
+      <li>${(() => { const pm = p.main === "flip" ? "flip" : "std", po = pm === "flip" ? "std" : "flip";
+        return T(`分数两种都算：${methodName(pm)}占 2/3、${methodName(po)}占 1/3${pm === "flip" ? "；方位和卦名仍按实际罗盘写" : ""}（点「开始分析」后，可以在结果总览里换以哪一种为主）。`,
+                 `Both readings are scored: ${methodName(pm).toLowerCase()} 2/3, ${methodName(po).toLowerCase()} 1/3${pm === "flip" ? "; directions and trigrams are still named by the real compass" : ""} (after Analyse you can switch which leads in the summary).`); })()}</li>
       <li><b>${T("契合喜用神的门牌尾数（河图五行）", "Auspicious house-number last digits (Hetu)")}</b>${T("：", ": ")}<b>${esc(digits)}</b>${esc(par(T(`主旺${FS.elName(p.topEl)}气`, `supports ${FS.elName(p.topEl)}`)))}${T("。", ".")}</li>
     </ul>
   </div>`;
@@ -2165,7 +2234,7 @@ function renderReverseStage1() {
   }
   const cards = top.map((it, idx) => {
     const why = it.reasons.length
-      ? it.reasons.map(r => esc(r.text)).join("<br>")
+      ? (s1.profile.main === "flip" && !it.isCenter ? esc(T("按南北对调看：", "Flipped reading:")) + "<br>" : "") + it.reasons.map(r => esc(r.text)).join("<br>")
       : esc(T(`合${FS.periodName(s1.period)}吉方气场`, `Aligns with ${FS.periodName(s1.period)} sector`));
     return `<div class="rev-card${revState.activeSubIdx === idx ? " active" : ""}">
       <div class="rev-top"><b>${idx + 1}. ${esc(it.name)} <small style="font-weight:500;color:var(--muted)">${esc(it.postcode)}</small></b>
@@ -2202,7 +2271,7 @@ async function runReverseStage2(subEntry, subIdx = -1) {
   try {
     const family = (revState.stage1 && revState.stage1.family) || computeFamily();
     const period = Number($("revPeriod").value) || 9;
-    const profile = (revState.stage1 && revState.stage1.profile) || REV.buildFamilyProfile(family.peopleForEval, period);
+    const profile = (revState.stage1 && revState.stage1.profile) || REV.buildFamilyProfile(family.peopleForEval, period, mainKey());
     // 确保后台缓存里有这套 profile/family（方便用户直接搜区名跳过第 1 步时也能跑第 3 步）
     if (!revState.stage1) {
       const orig = resolveRevOrigin();
@@ -2288,14 +2357,18 @@ function renderReverseStage3() {
   const odd = s3.oddSummary, even = s3.evenSummary;
   let sideHtml = "";
   if (odd || even) {
-    const oddBetter = odd && (!even || odd.avgScore >= even.avgScore);
-    const evenBetter = even && (!odd || even.avgScore >= odd.avgScore);
+    // 两侧都有门牌、分数又分得出高低时才标“优先看这一侧”；只有一侧时没什么可比的
+    const both = !!(odd && even);
+    const oddBetter = both && odd.avgScore > even.avgScore;
+    const evenBetter = both && even.avgScore > odd.avgScore;
     const sideCard = (title, sum, better) => sum ? `<div class="side-box${better ? " better" : ""}">
       <b>${title}${better ? ` · <span style="color:var(--good)">${T("优先看这一侧", "Preferred side")}</span>` : ""}</b>
       <div style="margin-top:3px;color:var(--ink-2)">${T(`共 ${sum.count} 个门牌 · 平均 <b>${sum.avgScore}</b> 分`, `${sum.count} addresses · avg <b>${sum.avgScore}</b>/100`)}</div>
       <div class="hint">${T(`主要朝向：${sum.mainOri.label}`, `Main orientation: ${sum.mainOri.label}`)}</div>
     </div>` : "";
-    sideHtml = `<div class="side-cmp">${sideCard(T("单号侧（1, 3, 5…）", "Odd numbers (1, 3, 5…)"), odd, oddBetter)}${sideCard(T("双号侧（2, 4, 6…）", "Even numbers (2, 4, 6…)"), even, evenBetter)}</div>`;
+    sideHtml = `<div class="side-cmp">${sideCard(T("单号侧（1, 3, 5…）", "Odd numbers (1, 3, 5…)"), odd, oddBetter)}${sideCard(T("双号侧（2, 4, 6…）", "Even numbers (2, 4, 6…)"), even, evenBetter)}</div>`
+      + (both ? "" : `<p class="hint">${odd ? T("地址库里这条街只查到单号一侧的门牌。", "The address records only list the odd side of this street.")
+                                             : T("地址库里这条街只查到双号一侧的门牌。", "The address records only list the even side of this street.")}</p>`);
   }
 
   const list = s3.recommended.length ? s3.recommended : s3.allRanked.slice(0, 8);
@@ -2462,6 +2535,13 @@ onSeg($("degMode"), v => {
   save(); updateFacingUI();
 });
 $("yearIn").addEventListener("change", e => { st.year = e.target.value.trim(); save(); updateFacingUI(); if (lastRun) scheduleRun(); });
+$("rSummary").addEventListener("click", e => {
+  const b = e.target.closest("#mainSeg button[data-v]");
+  if (!b || b.dataset.v === mainKey()) return;
+  st.main = b.dataset.v; save();
+  if (lastRun) render();
+  if (revState.stage1) runReverseStage1(false);   // 反向选房的排名也按新的主看重排（第 1 级不联网，毫秒级）
+});
 $("goBtn").addEventListener("click", () => run(true));
 </script>
 </body>

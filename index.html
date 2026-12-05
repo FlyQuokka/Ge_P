@@ -51,6 +51,7 @@
 
   /* ---------- 分区标题 ---------- */
   .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin: 36px 0 14px; }
+  .section-head[hidden], .grid-soon[hidden] { display: none; }
   .section-head h2 { font-size: 21px; margin: 0; letter-spacing: -0.015em; }
   .section-head p { margin: 0; color: var(--muted); font-size: 13px; }
 
@@ -173,7 +174,7 @@
   </div>
   <div class="grid-live" id="gridLive"></div>
 
-  <div class="section-head">
+  <div class="section-head" id="soonHead">
     <h2 data-en="Coming soon">正在准备</h2>
     <p data-en="Tools on the way">接下来会加入的工具</p>
   </div>
@@ -189,7 +190,7 @@
 </main>
 <script>GEP.applyLang();</script>
 
-<script src="assets/calendar.js?v=1"></script>
+<script src="assets/calendar.js?v=2"></script>
 <script src="assets/fengshui.js?v=11"></script>
 <script src="assets/astro.js?v=1"></script>
 <script src="assets/fx.js?v=1"></script>
@@ -502,7 +503,10 @@ function statusHtml(st, sources) {
 
 function render() {
   $("gridLive").innerHTML = TOOLS.filter(t => t.status === "live").map(cardHtml).join("");
-  $("gridSoon").innerHTML = TOOLS.filter(t => t.status !== "live").map(cardHtml).join("");
+  // 所有工具都上线了时，「正在准备」整块不显示（不留一个空标题）
+  const soon = TOOLS.filter(t => t.status !== "live");
+  $("gridSoon").innerHTML = soon.map(cardHtml).join("");
+  $("soonHead").hidden = $("gridSoon").hidden = !soon.length;
   for (const t of TOOLS.filter(x => x.status === "live")) {
     const box = $("metric-" + t.id), fn = METRICS[t.id];
     if (!fn) { box.remove(); continue; }
@@ -541,7 +545,9 @@ async function renderHero() {
     const r = await loadRates();
     facts.push([T("房贷平均利率（浮动）", "Average mortgage rate (variable)"), r.mortgage_variable_new.value.toFixed(2) + "%"]);
     facts.push([T("澳储行现金利率", "RBA cash rate"), r.cash_rate.value.toFixed(2) + "%"]);
-    notes.push(T("利率：澳洲储备银行 ", "Interest rates: Reserve Bank of Australia, ") + monthLabel(r.mortgage_variable_new.date));
+    // 房贷利率是月度数据（澳储行 F6，晚两三个月公布），现金利率是每天的：两个日期分开写，免得以为都是同一个月
+    notes.push(T(`利率：澳洲储备银行（房贷 ${monthLabel(r.mortgage_variable_new.date)}，现金利率 ${GEP.fmt.day(r.cash_rate.date)}）`,
+                 `Interest rates: Reserve Bank of Australia (mortgages ${monthLabel(r.mortgage_variable_new.date)}, cash rate ${GEP.fmt.day(r.cash_rate.date)})`));
   } catch (e) {}
   $("facts").innerHTML = facts.map(([k, v]) => `<div class="fact"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
   $("factsNote").textContent = notes.join(" · ");

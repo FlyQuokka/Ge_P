@@ -250,7 +250,7 @@
   <section class="card">
     <div class="card-head"><div>
       <h2 data-en="Interest rates and the gap between them">利率和利差</h2>
-      <p class="hint" data-en="Money tends to flow towards the currency that pays more interest, so a widening gap often supports the higher-rate currency — but expectations are usually priced in early, so it does not always work. The line shows how it has played out for this pair.">钱往往流向利息高的货币，所以利差扩大常常对高息货币有利；但市场通常提前反应，并不总是这样。下面一行是这对货币过去的实际情况。</p>
+      <p class="hint" data-en="Money tends to flow towards the currency that pays more interest, so when one currency's rate rises relative to the other's, that often supports it — but expectations are usually priced in early, so it does not always work. The line shows how it has played out for this pair.">钱往往流向利息高的货币，所以一种货币的利率相对另一种升高，常常对它有利；但市场通常提前反应，并不总是这样。下面一行是这对货币过去的实际情况。</p>
     </div></div>
     <p id="rateText" style="margin:0 0 4px; line-height:1.7"></p>
     <div class="legend" id="rateLegend"></div>
@@ -574,9 +574,9 @@ function renderSummary() {
     const gap = ra - rb, ch = ra0 != null && rb0 != null ? gap - (ra0 - rb0) : null;
     rateDir = ch == null || Math.abs(ch) < 0.1 ? 0 : Math.sign(ch);
     const L = P.link, works = L && L.same != null && L.moved >= 12 && L.same >= 0.58;
-    items.push([T("利差", "Rate gap"), T(`${t2(BANK_PLACE[ba])} ${rt(ra)} − ${t2(BANK_PLACE[bb])} ${rt(rb)} = ${pp(gap)} 个百分点` + (ch == null ? "。" : `，半年来${Math.abs(ch) < 0.1 ? "基本没变" : (ch > 0 ? "扩大" : "缩小") + " " + Math.abs(ch).toFixed(2)}，${rateDir > 0 ? `按道理对${nm(P.A)}有利` : rateDir < 0 ? `按道理对${nm(P.A)}不利` : "影响不大"}。`) +
+    items.push([T("利差", "Rate gap"), T(`${t2(BANK_PLACE[ba])} ${rt(ra)} − ${t2(BANK_PLACE[bb])} ${rt(rb)} = ${pp(gap)} 个百分点` + (ch == null ? "。" : `，半年前是 ${pp(gap - ch)}，${Math.abs(ch) < 0.1 ? "基本没变" : (ch > 0 ? "升高了 " : "降低了 ") + Math.abs(ch).toFixed(2)}，${rateDir > 0 ? `按道理对${nm(P.A)}有利` : rateDir < 0 ? `按道理对${nm(P.A)}不利` : "影响不大"}。`) +
       (L ? `<div class="note">${L.from.slice(0, 4)} 年以来，利差变化和这对汇率同方向的时候占 ${share(L.same)}，${works ? "关系比较明显" : "关系不明显"}。</div>` : ""),
-      `${t2(BANK_PLACE[ba]).replace(/^./, c => c.toUpperCase())} ${rt(ra)} − ${t2(BANK_PLACE[bb])} ${rt(rb)} = ${pp(gap)} percentage points` + (ch == null ? "." : `; over six months it has ${Math.abs(ch) < 0.1 ? "barely changed" : (ch > 0 ? "widened by " : "narrowed by ") + Math.abs(ch).toFixed(2)}, which in theory is ${rateDir > 0 ? "good for the " + P.A : rateDir < 0 ? "bad for the " + P.A : "neutral"}.`) +
+      `${t2(BANK_PLACE[ba]).replace(/^./, c => c.toUpperCase())} ${rt(ra)} − ${t2(BANK_PLACE[bb])} ${rt(rb)} = ${pp(gap)} percentage points` + (ch == null ? "." : `; six months ago it was ${pp(gap - ch)}, so it has ${Math.abs(ch) < 0.1 ? "barely changed" : (ch > 0 ? "risen by " : "fallen by ") + Math.abs(ch).toFixed(2)}, which in theory is ${rateDir > 0 ? "good for the " + P.A : rateDir < 0 ? "bad for the " + P.A : "neutral"}.`) +
       (L ? `<div class="note">Since ${L.from.slice(0, 4)}, changes in the gap and in this rate have moved the same way ${share(L.same)} of the time — ${works ? "a fairly clear link" : "not a clear link"}.</div>` : ""))]);
     rateQuiet = rateDir === 0 ? T("利差半年来变化不大", "the rate gap has barely moved in six months") : T("利差和这对汇率过去关系不明显", "the rate gap hasn't tracked this pair");
     if (!works) rateDir = 0;

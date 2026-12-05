@@ -344,6 +344,8 @@
     return {
       lunarYear: lunar.year, effMonth, lunarDay: lunar.day, hourBranch, gender, southFlipMonth,
       yearGz: STEMS[yStem] + BRANCHES[yBranch],
+      // 英文页的写法：拼音 + 汉字（和八字盘一样，例如 Ji-Hai 己亥）
+      yearGzEn: window.GEPCal ? `${window.GEPCal.STEMS_PY[yStem]}-${window.GEPCal.BRANCHES_PY[yBranch]} ${STEMS[yStem]}${BRANCHES[yBranch]}` : STEMS[yStem] + BRANCHES[yBranch],
       bureau, mingBranch, shenBranch, cells, byPalace, effectiveMajors,
       majorPos, minorPos, huaWhere, tianzhaiSummary,
       mingSummary: T(

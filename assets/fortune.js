@@ -85,21 +85,24 @@
     if (pl.error) return { error: pl.error };
     const [y, mo, d] = m.date.split("-").map(Number);
     const [hh, mi] = m.noTime ? [12, 0] : m.time.split(":").map(Number);
-    const b = CAL.bazi({ y, m: mo, d, h: hh, mi, tz: pl.tz, lng: pl.lng, trueSolar: opt.solar !== false && pl.lng != null, zi: opt.zi || "23", noHour: m.noTime });
-    const an = CAL.analyze(b.pillars), anFlip = pl.south ? CAL.analyze(b.flipped) : null;
-    let zw = null, zwFlip = null, zwLunar = b.lunar;
+    const b0 = CAL.bazi({ y, m: mo, d, h: hh, mi, tz: pl.tz, lng: pl.lng, trueSolar: opt.solar !== false && pl.lng != null, zi: opt.zi || "23", noHour: m.noTime });
+    // 南半球出生：按 opt.sh 选的算法（不对调 / 月柱对调 / 只按当地季节看冷暖）。月柱对调时整页都用对调后的四柱（大运也跟着），
+    // b.pillarsStd 留着原来的四柱；shAlt 是三种算法各自的分析，给页面并排列出来
+    const sc = CAL.southChart(b0, pl.south, opt.sh);
+    const b = sc.sh === "flip" ? { ...b0, pillars: sc.pillars, pillarsStd: b0.pillars } : b0;
+    const an = sc.an;
+    let zw = null, zwLunar = b.lunar;
     if (!m.noTime) {
       const zd = new Date(b.solarMs + (b.lateZi && opt.zi !== "0" ? DAY : 0));
       zwLunar = CAL.lunarFromDate(zd.getUTCFullYear(), zd.getUTCMonth() + 1, zd.getUTCDate());
-      zw = ZW.computeChart({ lunar: zwLunar, hourBranch: b.pillars.hour.branch, gender: m.gender });
-      if (pl.south) zwFlip = ZW.computeChart({ lunar: zwLunar, hourBranch: b.pillars.hour.branch, gender: m.gender, southFlipMonth: true });
+      zw = ZW.computeChart({ lunar: zwLunar, hourBranch: b.pillars.hour.branch, gender: m.gender, southFlipMonth: sc.sh === "flip" });
     }
     const hasAngles = !m.noTime && pl.lat != null && pl.lng != null;
     const natal = AS.natal(b.utc, hasAngles ? pl.lat : null, hasAngles ? pl.lng : null, opt.houseSys || "placidus");
     const qz = AS.qizheng(b.utc, hasAngles ? pl.lat : null, hasAngles ? pl.lng : null, { sidereal: opt.sidereal !== false, newLuoJi: !!opt.newLuoJi });
     const gy = new Date(b.utc + b.offMin * 60000).getUTCFullYear();
     const baziYear = b.utc < CAL.termMs(gy, 315) ? gy - 1 : gy;
-    return { m, place: pl, opt, b, an, anFlip, zw, zwFlip, zwLunar, natal, qz, hasAngles, baziYear,
+    return { m, place: pl, opt, b, an, sh: sc.sh, shAlt: sc.alts, zw, zwLunar, natal, qz, hasAngles, baziYear,
              kua: kuaOf(baziYear, m.gender), luck: luckPillars(b, m.gender), gender: m.gender, noTime: !!m.noTime };
   }
 
@@ -422,8 +425,9 @@
 
   // ---------- 个人有利方位（八宅、八字、紫微），不对调 / 南北对调 ----------
   function directions(ch, flip) {
-    const an = flip && ch.place.south && ch.anFlip ? ch.anFlip : ch.an;
-    const zw = flip && ch.zwFlip ? ch.zwFlip : ch.zw, zd = zw ? (flip ? zw.dirsFlip : zw.dirsStd) : null;
+    // flip 只把房子 / 方位南北对调；人的八字、紫微按出生资料里选的南半球算法（两栏一样）
+    const an = ch.an;
+    const zw = ch.zw, zd = zw ? (flip ? zw.dirsFlip : zw.dirsStd) : null;
     const rows = [];
     for (let d = 0; d < 8; d++) {
       const cd = flip ? mirror(d) : d, cells = {};
@@ -473,13 +477,13 @@
       if (r >= 0) { const rv = KUA_ROLE[r][2] * 0.6; v += rv; notes.push({ v: rv, text: T(`大门朝${dirName(faceDir)}是你的${KUA_ROLE[r][0]}方`, `Front faces ${dirName(faceDir)}: your ${KUA_ROLE[r][1]} direction`) }); }
       parts.bazhai = v;
     }
-    const an = flip && ch.place.south && ch.anFlip ? ch.anFlip : ch.an;
+    const an = ch.an;   // 人的八字不随房子对调（见 directions）
     const fv = e => an.fav.includes(e) ? 1 : an.avoid.includes(e) ? -1 : 0;
     const sv = fv(DIR_EL[cs]) * 1.2, fvv = fv(DIR_EL[cf]) * 0.6;
     parts.bazi = sv + fvv;
     notes.push({ v: sv, text: T(`坐方五行${CAL.elName(DIR_EL[cs])}${sv > 0 ? "是喜用" : sv < 0 ? "是忌神" : "对八字中性"}`, `Sitting element ${CAL.elName(DIR_EL[cs])} ${sv > 0 ? "is favourable" : sv < 0 ? "is unfavourable" : "is neutral"} for BaZi`) });
     if (fvv) notes.push({ v: fvv, text: T(`向方五行${CAL.elName(DIR_EL[cf])}${fvv > 0 ? "是喜用" : "是忌神"}`, `Facing element ${CAL.elName(DIR_EL[cf])} ${fvv > 0 ? "is favourable" : "is unfavourable"}`) });
-    const zw = flip && ch.zwFlip ? ch.zwFlip : ch.zw;
+    const zw = ch.zw;
     if (zw) {
       const zm = ZW.matchHouse(zw, { faceDir, sitDir, flip });
       parts.ziwei = zm.pts / 2;

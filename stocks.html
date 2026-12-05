@@ -1287,8 +1287,11 @@ function renderLevels() {
 function verdict(st0, dir, min = 8) {
   if (!st0 || st0.n < min) return [T("次数太少，看不出规律", "too few to judge"), ""];
   const e = S.edgeOf(st0, dir);
-  if (e >= 0.08) return [T("过去明显比平时好", "clearly better than usual"), "b"];
-  if (e >= 0.03) return [T("过去稍好于平时", "a little better than usual"), ""];
+  // 结论按"方向对了几次"算；如果平均涨跌反而比平时更往相反方向走（例如看跌信号后平均涨得比平时还多），要说出来
+  const against = st0.mean != null && st0.baseMean != null && (dir > 0 ? st0.mean < st0.baseMean : st0.mean > st0.baseMean);
+  const but = against ? T("（按次数算；平均涨跌反而不如平时）", " (by count; the average move was worse than usual)") : "";
+  if (e >= 0.08) return [T("过去明显比平时好", "clearly better than usual") + but, against ? "" : "b"];
+  if (e >= 0.03) return [T("过去稍好于平时", "a little better than usual") + but, ""];
   if (e > -0.03) return [T("过去和平时差不多", "about the same as usual"), ""];
   return [T("过去反而不如平时", "worse than usual"), ""];
 }

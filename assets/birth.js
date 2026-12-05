@@ -10,6 +10,7 @@
 //   plng / plat / plabel（按地名查到的精确经纬度和地名）,
 //   off / lng / clat / south（"custom" 时自己填的 UTC 时差、经度、纬度、是否南半球）
 //   events（命理页第 5 步写下的经历：[{ id, type, date "YYYY[-MM[-DD]]", place, note }]）、asks（问过的问题），2026-12-03 起
+// 整份资料还有：solar（真太阳时）、zi（换日）、sh（南半球出生的人八字怎么算：none / flip / season，2026-12-05 起，见 SOUTH）
 (function () {
   "use strict";
   const T = (zh, en) => (window.T ? window.T(zh, en) : zh);
@@ -39,6 +40,23 @@
       ["多伦多", "Toronto", "America/Toronto", -79.38, false, 43.65], ["东京", "Tokyo", "Asia/Tokyo", 139.69, false, 35.68], ["首尔", "Seoul", "Asia/Seoul", 126.98, false, 37.57]]]
   ];
   const placeById = id => { const [g, i] = String(id).split(":").map(Number); return PLACES[g] && PLACES[g][2][i]; };
+
+  // 南半球出生的八字怎么算（各派说法不同，让用户自己选；北半球出生的人不受影响）
+  // [id, 中文名, 英文名, 中文说明, 英文说明]
+  const SOUTH = [
+    ["none", "不对调（主流）", "No change (most common)",
+     "四柱照常排，冷暖（调候）按月支的季节。大多数命理师这样算。",
+     "Pillars as usual; warmth and cold (climate balance) judged by the month branch. What most practitioners do."],
+    ["flip", "月柱对调", "Flip the month pillar",
+     "南北半球季节相反，所以月支换成对冲的地支（例如午月换成子月），月干重排；年、日、时柱不变。大运从新的月柱排，紫微斗数的出生月也加六个月。",
+     "Seasons are reversed in the south, so the month branch swaps with its opposite (e.g. a Wu month becomes Zi) and the month stem is redone; year, day and hour stay. Luck pillars run from the new month, and Zi Wei moves the birth month by six."],
+    ["season", "只按当地季节看冷暖", "Local season for warmth only",
+     "四柱不变；只有看冷暖（调候）时按出生地真实的季节。例如在澳洲 7 月出生是冬天，调候要火，而不是按午月的夏天要水。",
+     "Pillars unchanged; only the climate balance follows the real local season. Born in July in Australia is winter, so it needs Fire, not the Water a Wu (summer) month would suggest."]
+  ];
+  const SOUTH_IDS = SOUTH.map(x => x[0]);
+  const southName = id => { const x = SOUTH.find(y => y[0] === id) || SOUTH[0]; return T(x[1], x[2]); };
+  const southDesc = id => { const x = SOUTH.find(y => y[0] === id) || SOUTH[0]; return T(x[3], x[4]); };
   const DISTRICTS = () => window.GEP_CN_DISTRICTS || {};
   const num = v => (v === "" || v == null ? NaN : parseFloat(v));
 
@@ -70,7 +88,7 @@
       if (!b) return null;
       const members = Array.isArray(b.members) && b.members.length ? b.members.map(normalizeMember)
         : (b.date || b.time || b.place ? [normalizeMember({ ...b, role: "self" })] : []);
-      return { members, solar: b.solar !== false, zi: b.zi || "23" };
+      return { members, solar: b.solar !== false, zi: b.zi || "23", sh: SOUTH_IDS.includes(b.sh) ? b.sh : "none" };
     } catch (e) { return null; }
   }
   function save(data) { try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {} }
@@ -107,5 +125,5 @@
     return arr.map(x => ({ name: x.display_name, lat: +x.lat, lng: +x.lon })).filter(x => isFinite(x.lng) && isFinite(x.lat));
   }
 
-  window.GEPBirth = { STORE, PLACES, placeById, emptyMember, normalizeMember, load, save, clear, resolve, geocode };
+  window.GEPBirth = { STORE, PLACES, placeById, emptyMember, normalizeMember, load, save, clear, resolve, geocode, SOUTH, SOUTH_IDS, southName, southDesc };
 })();

@@ -333,7 +333,9 @@
   const REL = ["比劫", "食伤", "财星", "官杀", "印星"];
   const REL_EN = ["Companion", "Output", "Wealth", "Power", "Resource"];
 
-  function analyze(p) {
+  // o.localSeason = true：南半球出生、按出生地当地真实的季节看寒暖（月支是冬天的月份，当地其实是夏天）。
+  //   只改"生在哪个季节"和调候，四柱、强弱、喜用神都不变（陈益峰等人的说法，见 CONTEXT.md）
+  function analyze(p, o = {}) {
     const dm = p.day.stem, d = stemEl(dm);
     const score = [0, 0, 0, 0, 0];
     const parts = [];
@@ -367,18 +369,33 @@
     }
     // 调候：冬天（亥子丑月）出生偏寒，喜火；夏天（巳午未月）出生偏热，喜水
     const mb = p.month.branch;
-    const season = [11, 0, 1].includes(mb) ? "winter" : [5, 6, 7].includes(mb) ? "summer" :
-                   [2, 3, 4].includes(mb) ? "spring" : "autumn";
+    let season = [11, 0, 1].includes(mb) ? "winter" : [5, 6, 7].includes(mb) ? "summer" :
+                 [2, 3, 4].includes(mb) ? "spring" : "autumn";
+    if (o.localSeason) season = { winter: "summer", summer: "winter", spring: "autumn", autumn: "spring" }[season];
     const tiaohou = season === "winter" ? 1 : season === "summer" ? 4 : null;
     return { dm, dmEl: d, score, total, byRel, share, strength, deLing, fav: fav.slice(0, 2), fav2: fav.slice(2),
-             avoid, tiaohou, season, tiaohouConflict: tiaohou != null && avoid.includes(tiaohou) };
+             avoid, tiaohou, season, localSeason: !!o.localSeason, tiaohouConflict: tiaohou != null && avoid.includes(tiaohou) };
+  }
+
+  // ---------- 南半球出生：三种算法 ----------
+  // none   不对调（主流，默认）：四柱照排，调候按月支
+  // flip   月柱对调：月支换成对冲的地支（寅↔申、子↔午…），月干按五虎遁重排；年、日、时柱不变；大运从新的月柱排
+  // season 只按当地季节调候：四柱不变，寒暖按出生地真实的季节判断
+  // 北半球出生的人永远按 none。返回这个人实际用的四柱和分析；south 时也返回三种算法各自的分析，给页面并排列出来
+  const SOUTH_METHODS = ["none", "flip", "season"];
+  function southChart(b, south, method) {
+    const sh = south && SOUTH_METHODS.includes(method) ? method : "none";
+    const pillars = sh === "flip" ? b.flipped : b.pillars;
+    const an = analyze(pillars, { localSeason: sh === "season" });
+    const alts = south ? { none: analyze(b.pillars), flip: analyze(b.flipped), season: analyze(b.pillars, { localSeason: true }) } : null;
+    return { sh, pillars, an, alts };
   }
 
   window.GEPCal = {
     STEMS, BRANCHES, STEMS_PY, BRANCHES_PY, ZODIAC, ZODIAC_EN, TERMS, TERMS_EN, ELEMENTS, ELEMENTS_EN, HIDDEN, BRANCH_EL,
     norm, jdFromMs, msFromJd, deltaT, sunLongitude, sunLongitudeAt, termJd, termMs, termName, newMoonJde, newMoonJd,
     sui, lunarFromJdn, lunarFromDate, lunarText, newYearDate, leapMonthOf, tzOffsetMin, localToUtc, equationOfTime,
-    gz, gzIndex, gzText, bazi, analyze, tenGod, tenName, relOf, REL, REL_EN, elName, stemEl,
+    gz, gzIndex, gzText, bazi, analyze, southChart, SOUTH_METHODS, tenGod, tenName, relOf, REL, REL_EN, elName, stemEl,
     zodiac: b => T(ZODIAC[b], ZODIAC_EN[b]),
     // 农历年的地支（梅花易数起卦用：子 = 1 … 亥 = 12）
     yearBranch: lunarYear => (((lunarYear - 4) % 12) + 12) % 12

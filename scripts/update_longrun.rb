@@ -70,8 +70,12 @@ end
 
 # 把月度数据变成季度平均：{ "2011-01" => 1.0, ... } → { "2011-Q1" => 1.0, ... }
 def monthly_to_quarterly(by_month)
-  by_month.group_by { |m, _| quarter_of(m) }
-          .map { |q, list| [q, (list.sum { |_, v| v } / list.size).round(4)] }.to_h
+  groups = by_month.group_by { |m, _| quarter_of(m) }
+  # 最新一个季度还没满（比上一个季度少几个月，例如 12 月初只有 10 月的数）时先不要：
+  # 不完整的平均数会被网页当成"现在的物价"来换算
+  last2 = groups.keys.sort.last(2)
+  groups.delete(last2[1]) if last2.size == 2 && groups[last2[1]].size < groups[last2[0]].size
+  groups.map { |q, list| [q, (list.sum { |_, v| v } / list.size).round(4)] }.to_h
 end
 
 # ---------- 1. 全国房价指数（BIS WS_SPP） ----------

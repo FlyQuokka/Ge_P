@@ -38,11 +38,14 @@
   };
 
   // ---------- 汇总全家人的方位喜忌、最佳房屋坐向与旺运门牌尾数 ----------
-  function buildFamilyProfile(people, period) {
+  // main：以哪一种为主（"std" 不对调 / "flip" 南北对调），主看的占 2/3，和页面上的结果总览一样
+  function buildFamilyProfile(people, period, main = "std") {
     const FS = window.FengShui, ZW = window.GEPZiwei;
     const hasPeople = Array.isArray(people) && people.length > 0;
     const weights = hasPeople ? people.map(p => ROLE_WEIGHT[p.role] || 0.75) : [1];
     const wSum = weights.reduce((a, b) => a + b, 0);
+    const flipMain = main === "flip";
+    const mix = (s, f) => Math.round(flipMain ? (f * 2 + s) / 3 : (s * 2 + f) / 3);
 
     // 对单个实际罗盘八方 dirIdx (0=北..7=西北) 按不对调(flip=false)或南北对调(flip=true)打分
     function scoreDirection(dirIdx, flip) {
@@ -95,7 +98,7 @@
     for (let d = 0; d < 8; d++) {
       const std = scoreDirection(d, false);
       const flp = scoreDirection(d, true);
-      const combined = Math.round((std.score * 2 + flp.score) / 3);
+      const combined = mix(std.score, flp.score);
       sectors.push({
         dir: d,
         dirName: FS.dirName(d),
@@ -106,7 +109,7 @@
         stdScore: std.score,
         flipScore: flp.score,
         score: combined,
-        reasons: std.reasons
+        reasons: (flipMain ? flp : std).reasons   // 理由跟着主看的那一种
       });
     }
     const rankedSectors = [...sectors].sort((a, b) => b.score - a.score);
@@ -161,9 +164,9 @@
         shortLabel: T(`坐${sitM.name}向${faceM.name}`, `Sit ${sitM.py} / Face ${faceM.py}`),
         stdScore: std.score,
         flipScore: flp.score,
-        score: Math.round((std.score * 2 + flp.score) / 3),
-        isWsw: std.ch.kinds.includes("wsw"),
-        tags: std.tags
+        score: mix(std.score, flp.score),
+        isWsw: (flipMain ? flp : std).ch.kinds.includes("wsw"),
+        tags: (flipMain ? flp : std).tags
       });
     }
     const rankedOrientations = [...orientations].sort((a, b) => b.score - a.score);
@@ -186,6 +189,7 @@
     return {
       hasPeople,
       period,
+      main: flipMain ? "flip" : "std",
       sectors,
       rankedSectors,
       orientations,
@@ -198,9 +202,9 @@
   }
 
   // ---------- 第 1 级：全城扫描各区（Suburb） ----------
-  function rankSuburbs({ suburbs, state, centerLat, centerLng, maxDistKm = 35, people, period }) {
+  function rankSuburbs({ suburbs, state, centerLat, centerLng, maxDistKm = 35, people, period, main = "std" }) {
     const FS = window.FengShui;
-    const profile = buildFamilyProfile(people, period);
+    const profile = buildFamilyProfile(people, period, main);
     const decl = FS.declination(centerLat, centerLng);
     const scored = [];
 
@@ -223,7 +227,7 @@
       const distBonus = isCenter ? 0 : (km >= 2 && km <= 18 ? 2 : km <= 28 ? 1 : -1);
       const stdScore = isCenter ? 68 : Math.min(99, sec.stdScore + distBonus);
       const flipScore = isCenter ? 68 : Math.min(99, sec.flipScore + distBonus);
-      const total = Math.round((stdScore * 2 + flipScore) / 3);
+      const total = Math.round(profile.main === "flip" ? (flipScore * 2 + stdScore) / 3 : (stdScore * 2 + flipScore) / 3);
 
       scored.push({
         subEntry: s,
