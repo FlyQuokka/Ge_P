@@ -101,11 +101,13 @@
   table.cmp th { color: var(--ink-2); font-weight: 600; white-space: nowrap; }
   table.cmp thead th { border-top: 0; color: var(--muted); font-size: 12.5px; }
   table.sh-cmp tr.on td { background: var(--c-violet-bg); }
+  table.sh-cmp th { white-space: normal; }   /* 英文表头较长，允许换行，电脑上半栏放得下 */
   .main-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 12px 0 2px; font-size: 13.5px; }
   .same { color: var(--good); font-weight: 600; white-space: nowrap; } .diff { color: var(--warn); font-weight: 600; white-space: nowrap; }
   .tablewrap { overflow-x: auto; }
   .pts { font-size: 12px; color: var(--muted); white-space: nowrap; }
-  .lists2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  /* minmax(0, 1fr)：里面的宽表格（如南半球三种算法对照）在自己的格子里左右滑，不把整页撑宽 */
+  .lists2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   .items { display: grid; }
   .it { display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--grid); font-size: 13.5px; line-height: 1.5; }
   .it:first-child { border-top: 0; }
@@ -248,7 +250,8 @@
   .rm-x { display: block; color: var(--ink-2); font-size: 12.5px; }
 
   @media (max-width: 760px) {
-    .charts, .lists2 { grid-template-columns: 1fr; }
+    .charts { grid-template-columns: 1fr; }
+    .lists2 { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 560px) {
     .row { grid-template-columns: 1fr; gap: 4px; }
