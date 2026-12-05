@@ -5,8 +5,9 @@ name: Update house price data
 
 on:
   schedule:
-    # 每天 UTC 22:00（= 珀斯早上 6 点）
-    - cron: "0 22 * * *"
+    # 每天 UTC 0:10（= 珀斯早上 8:10）。2026-12-05 从早上 6 点改晚：新浪要到珀斯 7–8 点才出美股前一天的日 K，6 点运行美股总是晚一天。
+    # 不放在整点：GitHub 整点最忙，定时任务常常推迟
+    - cron: "10 0 * * *"
   # 允许在 GitHub 网页上手动点 "Run workflow" 立即运行
   workflow_dispatch:
 
@@ -109,7 +110,7 @@ jobs:
         run: ruby scripts/update_fx.rb
 
       # ⑬ 股票页：六个市场的指数和大公司的日 K（新浪财经、腾讯财经；清单在 data/stocks/list.json）
-      #    这时（珀斯早上 6 点）六个市场前一天都已收盘。读不到时那几只保留旧数据，明天再试
+      #    这时（珀斯早上 8 点多）六个市场前一天都已收盘（日本、韩国刚开盘，今天还没收盘的那根不存）。读不到时那几只保留旧数据，明天再试
       - name: Update stock data (Sina, Tencent)
         id: stocks
         continue-on-error: true

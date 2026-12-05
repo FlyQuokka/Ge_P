@@ -328,12 +328,22 @@ def merge(old, recent, s)
   off = ks.count { |x| (x / k - 1).abs > 0.015 }
   raise Mismatch, "和已存的数据对不上（#{off} / #{ks.size} 天差 1.5% 以上）" if off > 2
   note = nil
+  # 已存的、但来源这次没给的日子（来源还没更新到那天，或者那天的数据坏了，比如 2026-12-05 新浪的 KOSPI 12-04 收盘价变成 0）：保留已存的，不删
+  last = recent.last[0]
+  tail = old.select { |r| r[0] > last }
   if (k - 1).abs > 0.005
     raise Mismatch, "和已存的数据整体差 #{((k - 1) * 100).round(1)}%" unless s["t"] == "stock" || s["full"]
-    old = old.map { |r| rescale(r, k) }
+    # 来源最新一天以后的已存日子：价格离来源最新收盘价近（已经是拆股后的）就不换算，离“没换算的”近才换算
+    lc = recent.last[4].to_f
+    old = old.map { |r| r[0] > last && ((x = r[4].to_f / lc) - 1).abs < (x - 1 / k).abs ? r : rescale(r, k) }
     note = "以前的价格乘以 #{k.round(5)}（新的拆股、送转）"
   end
-  [old.reject { |r| r[0] >= recent.first[0] } + recent, note]
+  got = recent.map { |r| [r[0], true] }.to_h
+  gap = old.count { |r| r[0] >= recent.first[0] && r[0] <= last && !got[r[0]] }
+  kept = tail.size + gap
+  note = [note, "来源缺 #{kept} 天（#{(old.select { |r| r[0] >= recent.first[0] && !got[r[0]] }.map(&:first)).join('、')}），保留已存的"].compact.join("；") if kept > 0
+  rows = old.reject { |r| r[0] >= recent.first[0] && (got[r[0]] || false) } + recent
+  [rows.sort_by(&:first), note]
 end
 
 # ---------- 逐只更新 ----------
