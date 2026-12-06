@@ -787,6 +787,19 @@
       why: ["尖角煞", "a 'sharp point' harm"] }
   ];
   const LEVEL_PTS = { bad: -6, warn: -3, info: -1 };
+  // 峦头优先（2026-12-06 起，用户说 10 米的丁字路口比豪宅分还高“逻辑不对”）：有“重煞”时总分最多 SEVERE_CAP（找房页显示红色）。
+  // 重煞 = 30 米内的路冲（车多的路 60 米内）、35 米内的反弓路、100 米内的反弓水、在“较重”距离以内的周边设施（items 里 severe: true）
+  const SEVERE_CAP = 44;
+  // 水离得越远影响越小：100 米内算足，300 米内一半，600 米内四分之一，再远只提一句、不计分；
+  // 海的距离放大 4 倍（400 米 / 1.2 公里 / 2.4 公里），小溪、池塘缩小一半（50 / 150 / 300 米）
+  const WATER_SCALE = { sea: 4, river: 1, lake: 1, creek: 0.5, pond: 0.5 };
+  const waterWeight = (d, k) => { const x = (d || 0) / (WATER_SCALE[k] || 1); return x <= 100 ? 1 : x <= 300 ? 0.5 : x <= 600 ? 0.25 : 0; };
+  const waterWeightText = w => w === 0
+    ? T("离得远，只提一句、不计分。", " It is far away, so it is noted but not scored.")
+    : T(`离得比较远，按${w === 0.5 ? "一半" : "四分之一"}算分（100 米内算足、300 米内一半、600 米内四分之一；海的范围大 4 倍，小溪、池塘小一半）。`,
+        ` It is some way off, so it counts ${w === 0.5 ? "half" : "a quarter"} (full within 100 m, half within 300 m, a quarter within 600 m; four times further for the sea, half as far for creeks and ponds).`);
+  // 分数规则的版本：找房页存着的结果版本不一样就重查（1 = 2026-12-06 以前）
+  const SCORE_VERSION = 2;
   const relPos = (b, facing) => { const r = norm(b - facing); return r <= 45 || r >= 315 ? "front" : r >= 135 && r <= 225 ? "back" : r < 180 ? "right" : "left"; };
   const REL_TEXT = { front: ["前方", "in front"], back: ["后方", "behind"], left: ["左边（青龙方）", "on the left (Green Dragon side)"],
                      right: ["右边（白虎方）", "on the right (White Tiger side)"] };
@@ -886,16 +899,20 @@
         const key = (r.name || r.id) + ":" + Math.round(E[0] / 10) + "," + Math.round(E[1] / 10);
         if (hitDone.has(key)) continue;
         hitDone.add(key);
-        const deadEnd = others.length === 0;
-        const level = r.cls >= 2 || hitAlong < 40 ? "bad" : "warn";
-        const pts2 = { bad: r.cls >= 2 ? -12 : -9, warn: deadEnd ? -4 : -6 }[level];
+        const deadEnd = others.length === 0, busy = r.cls >= 2;
+        // 2026-12-06 起按距离扣（峦头优先）：30 米内 −20、30–60 米 −12、60–110 米 −6，车多的路（cls ≥ 2）再重约 1/4。
+        // 30 米内（车多的路 60 米内）= 重煞：总分最多 SEVERE_CAP（见 evaluate）
+        const pts2 = (hitAlong <= 30 ? [-20, -25] : hitAlong <= 60 ? [-12, -15] : [-6, -8])[busy ? 1 : 0];
+        const severe = hitAlong <= 30 || (busy && hitAlong <= 60);
+        const level = busy || hitAlong <= 60 ? "bad" : "warn";
         const nm = r.name || T("一条路", "a road");
-        add({ id: "hit:" + r.id + ":" + end, cat: "road", kind: "luchong", level, pts: pts2, sha: true, bearing: bearingXY(E[0], E[1]), dist: hitAlong,
+        add({ id: "hit:" + r.id + ":" + end, cat: "road", kind: "luchong", level, pts: pts2, sha: true, severe, bearing: bearingXY(E[0], E[1]), dist: hitAlong,
               title: T(`路冲：${nm} 正对着房子`, `Road pointing at the home: ${nm}`),
               detail: T(`${nm}${deadEnd ? "（尽头路）" : ""}有一段约 ${Math.round(run)} 米的直路，路的尽头正对房子，相距约 ${Math.round(hitAlong)} 米。路冲是峦头里最忌的一种：车灯、车流直冲大门，气急不聚。` +
-                        `常见的化解：门口种树或建围墙挡住、改开侧门。`,
+                        (severe ? `离得这么近是重煞：飞星再好，总分也最多 ${SEVERE_CAP} 分。` : "") + `常见的化解：门口种树或建围墙挡住、改开侧门。`,
                         `${nm}${deadEnd ? " (a dead end)" : ""} runs straight for about ${Math.round(run)} m and ends pointing at the home, about ${Math.round(hitAlong)} m away. ` +
-                        `This is one of the most-avoided forms: headlights and traffic rush straight at the door. Common fixes: a hedge, trees or a wall in front, or a side entrance.`),
+                        `This is one of the most-avoided forms: headlights and traffic rush straight at the door. ` +
+                        (severe ? `This close it is a severe harm: however good the flying stars are, the score is capped at ${SEVERE_CAP}. ` : "") + `Common fixes: a hedge, trees or a wall in front, or a side entrance.`),
               geo: [[toLL(E[0] - dir0[0] * run, E[1] - dir0[1] * run), toLL(E[0], E[1]), toLL(E[0] + dir0[0] * hitAlong, E[1] + dir0[1] * hitAlong)]] });
       }
     }
@@ -910,11 +927,16 @@
         detail: T(`房子在弯路的内侧（转弯约 ${Math.round(c.turn)}°，离房子约 ${Math.round(c.d)} 米），叫“玉带环腰”，气聚，吉。`,
                   `The home sits on the inside of the bend (about ${Math.round(c.turn)}°, ${Math.round(c.d)} m away) — the 'jade belt' form: energy gathers here, which is good.`),
         geo: [[toLL(c.x, c.y)]] });
-      else add({ id: "bow:" + r.id, cat: "road", kind: "fangong", level: c.d < 35 || r.cls >= 2 ? "bad" : "warn", pts: rel === "front" ? -8 : -5, sha: true, bearing: b, dist: c.d,
-        title: T(`反弓：${nm} 弯背向房子`, `Reverse bow: ${nm} curves away from the home`),
-        detail: T(`房子在弯路的外侧（转弯约 ${Math.round(c.turn)}°，离房子约 ${Math.round(c.d)} 米），像弓背对着房子，叫“反弓煞”，主是非、破财，车也容易冲出来。化解：围墙、绿篱。`,
-                  `The home sits on the outside of the bend (about ${Math.round(c.turn)}°, ${Math.round(c.d)} m away), like the back of a bow aimed at it. Said to bring disputes and losses, and cars can run wide here. Fixes: a wall or hedge.`),
-        geo: [[toLL(c.x, c.y)]] });
+      else {
+        const severe = c.d < 35;   // 35 米内的反弓路 = 重煞
+        add({ id: "bow:" + r.id, cat: "road", kind: "fangong", level: severe || r.cls >= 2 ? "bad" : "warn", pts: rel === "front" ? -8 : -5, sha: true, severe, bearing: b, dist: c.d,
+          title: T(`反弓：${nm} 弯背向房子`, `Reverse bow: ${nm} curves away from the home`),
+          detail: T(`房子在弯路的外侧（转弯约 ${Math.round(c.turn)}°，离房子约 ${Math.round(c.d)} 米），像弓背对着房子，叫“反弓煞”，主是非、破财，车也容易冲出来。` +
+                    (severe ? `离得这么近是重煞：总分最多 ${SEVERE_CAP} 分。` : "") + `化解：围墙、绿篱。`,
+                    `The home sits on the outside of the bend (about ${Math.round(c.turn)}°, ${Math.round(c.d)} m away), like the back of a bow aimed at it. Said to bring disputes and losses, and cars can run wide here. ` +
+                    (severe ? `This close it is a severe harm: the score is capped at ${SEVERE_CAP}. ` : "") + `Fixes: a wall or hedge.`),
+          geo: [[toLL(c.x, c.y)]] });
+      }
     }
     // 角位、临大路
     const near = new Map();
@@ -977,12 +999,12 @@
     for (const { w, k, n, name } of wlist) {
       const b = bearingXY(n.x, n.y), rel = relPos(b, facing), big = k === "sea" || k === "lake" || k === "river";
       const nm = name ? `${name}（${T(WATER[k][0], WATER[k][1])}）` : T(WATER[k][0], WATER[k][1]);
-      const far = k === "sea" && n.d > 1200;
+      const wt = waterWeight(n.d, k);   // 离得越远算得越少（以前海在 1.2 公里外减半，现在统一按距离）
       let level = "info", pts = 0, title, detail;
-      if (rel === "front") { level = "good"; pts = (big ? 4 : 2) / (far ? 2 : 1);
+      if (rel === "front") { level = "good"; pts = big ? 4 : 2;
         title = T(`前方有水：${nm}`, `Water in front: ${en ? (name || WATER[k][1]) : nm}`);
         detail = T("明堂见水，水主财，气在门前聚，吉。", "Water in front of the home (the 'bright hall') gathers energy and stands for wealth — good."); }
-      else if (rel === "back") { level = big && !far ? "bad" : "warn"; pts = big ? (far ? -2 : -4) : -2;
+      else if (rel === "back") { level = big ? "bad" : "warn"; pts = big ? -4 : -2;
         title = T(`背后有水：${nm}`, `Water behind: ${en ? (name || WATER[k][1]) : nm}`);
         detail = T("背水而居，后无靠山，主不稳、人丁弱（峦头讲究前水后山）。", "Water behind means no backing — traditionally unsettled (the ideal is water in front, hills behind)."); }
       else { title = T(`${relText(rel).slice(0, 2)}有水：${nm}`, `Water ${relText(rel)}: ${en ? (name || WATER[k][1]) : nm}`);
@@ -991,24 +1013,47 @@
         level = level === "good" ? "warn" : level; pts -= 2;
         detail += T("不过离水太近，容易潮湿，也要看洪水风险（找房页面有洪水图）。", " But it is very close: damp, and check the flood risk (the Home finder has flood maps).");
       }
-      add({ id: "water:" + w.id, cat: "water", kind: k, kindName: T(WATER[k][0], WATER[k][1]), level, pts, good: pts > 0, water: true, bearing: b, dist: n.d, name: name, title,
-            detail: detail + T(` 距离约 ${fmtDist(n.d)}。`, ` About ${fmtDist(n.d)} away.`), raw: w.raw, geo: [[toLL(n.x, n.y)]] });
-      // 河流弯曲：玉带水 / 反弓水
+      let wNote = "";
+      if (wt < 1 && pts) {
+        pts = Math.round(pts * wt * 100) / 100 || 0;
+        if (wt === 0) level = "info"; else if (level === "bad" && pts > -3) level = "warn";
+        wNote = waterWeightText(wt);
+      }
+      add({ id: "water:" + w.id, cat: "water", kind: k, kindName: T(WATER[k][0], WATER[k][1]), level, pts, good: pts > 0, water: true, w: wt, bearing: b, dist: n.d, name: name, title,
+            detail: detail + T(` 距离约 ${fmtDist(n.d)}。`, ` About ${fmtDist(n.d)} away.`) + wNote, raw: w.raw, geo: [[toLL(n.x, n.y)]] });
+      // 河流弯曲：玉带水 / 反弓水（也按距离打折；100 米内的反弓水 = 重煞）
       if (k === "river" || k === "creek") {
         for (const p of w.parts) {
           const c = curveAt(p, k === "river" ? 400 : 200, 120);
           if (!c) continue;
-          const bb = bearingXY(c.x, c.y);
+          const bb = bearingXY(c.x, c.y), cw = waterWeight(c.d, k), cNote = cw < 1 ? waterWeightText(cw) : "", sev = !c.inside && c.d <= 100;
           add(c.inside
-            ? { id: "whug:" + w.id, cat: "water", kind: "yudai", level: "good", pts: 4, good: true, bearing: bb, dist: c.d,
+            ? { id: "whug:" + w.id, cat: "water", kind: "yudai", level: cw > 0 ? "good" : "info", pts: 4 * cw, good: cw > 0, w: cw, bearing: bb, dist: c.d, name: w.name,
                 title: T(`玉带水：${w.name || "河"} 弯向房子`, `Jade-belt water: ${w.name || "the river"} curves around the home`),
-                detail: T(`河道在房子这边转了个弯（约 ${Math.round(c.turn)}°），房子在弯的里面，叫“玉带缠腰”，聚气，吉。`,
-                          `The river bends (about ${Math.round(c.turn)}°) with the home on the inside — the 'jade belt' form: energy gathers, good.`), geo: [[toLL(c.x, c.y)]] }
-            : { id: "wbow:" + w.id, cat: "water", kind: "fangongshui", level: "warn", pts: -5, sha: true, bearing: bb, dist: c.d,
+                detail: T(`河道在房子这边转了个弯（约 ${Math.round(c.turn)}°，离房子约 ${fmtDist(c.d)}），房子在弯的里面，叫“玉带缠腰”，聚气，吉。`,
+                          `The river bends (about ${Math.round(c.turn)}°, ${fmtDist(c.d)} away) with the home on the inside — the 'jade belt' form: energy gathers, good.`) + cNote, geo: [[toLL(c.x, c.y)]] }
+            : { id: "wbow:" + w.id, cat: "water", kind: "fangongshui", level: sev ? "bad" : cw > 0 ? "warn" : "info", pts: (-5 * cw) || 0, sha: cw > 0, severe: sev, w: cw, bearing: bb, dist: c.d, name: w.name,
                 title: T(`反弓水：${w.name || "河"} 弯背向房子`, `Reverse-bow water: ${w.name || "the river"} bends away from the home`),
-                detail: T(`河道转弯（约 ${Math.round(c.turn)}°），房子在弯的外面，像弓背对着房子，叫“反弓水”，主破财、不稳；洪水时外侧也最容易被冲。`,
-                          `The river bends (about ${Math.round(c.turn)}°) with the home on the outside — like the back of a bow. Said to bring losses; in floods the outer bank also takes the hit.`), geo: [[toLL(c.x, c.y)]] });
+                detail: T(`河道转弯（约 ${Math.round(c.turn)}°，离房子约 ${fmtDist(c.d)}），房子在弯的外面，像弓背对着房子，叫“反弓水”，主破财、不稳；洪水时外侧也最容易被冲。` +
+                          (sev ? `离得这么近是重煞：总分最多 ${SEVERE_CAP} 分。` : ""),
+                          `The river bends (about ${Math.round(c.turn)}°, ${fmtDist(c.d)} away) with the home on the outside — like the back of a bow. Said to bring losses; in floods the outer bank also takes the hit.` +
+                          (sev ? ` This close it is a severe harm: the score is capped at ${SEVERE_CAP}.` : "")) + cNote, geo: [[toLL(c.x, c.y)]] });
           break;
+        }
+      }
+    }
+    // 同一边（前 / 后 / 左 / 右）的水只算最重的一处；反弓水、玉带水另外只算一处（2026-12-06 起：
+    // 以前同一条河分成几段、旁边再有个池塘，“背后有水”会重复扣好几次）。没算分的那几处还列出来，说明为什么不算
+    for (const grp of [items.filter(i => i.water), items.filter(i => i.kind === "fangongshui" || i.kind === "yudai")]) {
+      const bySide = new Map();
+      for (const it of grp) { if (!it.pts) continue; if (!bySide.has(it.rel)) bySide.set(it.rel, []); bySide.get(it.rel).push(it); }
+      for (const list of bySide.values()) {
+        list.sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts) || a.dist - b.dist);
+        const first = list[0], fn = first.name || first.kindName;
+        for (const it of list.slice(1)) {
+          Object.assign(it, { pts: 0, dup: true, level: "info", good: false, sha: false, severe: false });
+          it.detail += T(`同一边已经算了${fn ? `「${fn}」` : "更重的那一处"}，这一处不重复计分。`,
+                         ` ${fn ? `"${fn}"` : "A stronger one"} on the same side already counts, so this one isn't scored again.`);
         }
       }
     }
@@ -1036,9 +1081,11 @@
       }
       const volt = type.id === "powerline" && p.tags.voltage ? ` ${Math.round(Math.max(...String(p.tags.voltage).split(";").map(Number).filter(isFinite)) / 1000)} kV` : "";
       const nm = p.name || "";
-      add({ id: "poi:" + p.id, cat: "poi", kind: type.id, level, pts: LEVEL_PTS[level], sha: true, bearing: b, dist, name: nm,
+      const severe = dist <= type.r[0];   // 在“较重”那一档的距离以内（紧挨着）= 重煞
+      add({ id: "poi:" + p.id, cat: "poi", kind: type.id, level, pts: LEVEL_PTS[level], sha: true, severe, bearing: b, dist, name: nm,
             title: T(`${type.zh}${nm ? "：" + nm : ""}${volt}`, `${type.en}${nm ? ": " + nm : ""}${volt}`),
-            detail: T(`${type.why[0]}。距离约 ${fmtDist(dist)}，在${relText(rel)}。`, `${type.why[1]}. About ${fmtDist(dist)} away, ${relText(rel)}.`) + (extra ? " " + extra : ""),
+            detail: T(`${type.why[0]}。距离约 ${fmtDist(dist)}，在${relText(rel)}。`, `${type.why[1]}. About ${fmtDist(dist)} away, ${relText(rel)}.`) + (extra ? " " + extra : "") +
+                    (severe ? T(`离得这么近是重煞：总分最多 ${SEVERE_CAP} 分。`, ` This close it is a severe harm: the score is capped at ${SEVERE_CAP}.`) : ""),
             raw: p.raw, geo: [[toLL(n.x, n.y)]] });
     }
 
@@ -1102,20 +1149,34 @@
     const date = ctx.date || new Date();
     const cp = compass(ctx.facing, ctx.lat, ctx.lng, date);
     const yr = fsYear(date.getTime()), ann = annualCenter(yr);
-    const per = period(ctx.year || yr);
+    const yNum = parseInt(ctx.year, 10), yearKnown = isFinite(yNum) && yNum > 1800;
+    const per = period(yearKnown ? yNum : yr);
+    // 没填建成（或大修）年份：按现在的元运起盘，但盘不一定对，飞星这部分（格局、山向星、水和山配星、零神正神）只算一半（2026-12-06 起）
+    const kStar = yearKnown ? 1 : 0.5;
+    const r2 = x => Math.round(x * 100) / 100 || 0;
     const form = analyzeForm({ lat: ctx.lat, lng: ctx.lng, facing: ctx.facing, ring: ctx.ring, osm: ctx.osm, elev: ctx.elev, decl: cp.declination });
+    // 水配飞星（玄空 × 峦头、零神正神）：每个方位只算一处水（算得最多、离得最近的那处），也按距离打折（远到不计分的不算）
+    const waterByDir = new Map();
+    for (const it of form.items) if (it.water && it.dir != null && it.w > 0) {
+      const o = waterByDir.get(it.dir);
+      if (!o || it.w > o.w || (it.w === o.w && it.dist < o.dist)) waterByDir.set(it.dir, it);
+    }
+    const dirWaters = [...waterByDir.values()];
+    const farNote = it => it.w < 1 ? T(`（${fmtDist(it.dist)}，按距离打折）`, ` (${fmtDist(it.dist)} away, reduced for distance)`) : "";
     const methods = {};
     for (const flip of [false, true]) {
       const mag = flip ? flipDeg(cp.magnetic) : cp.magnetic;
       const ch = chart(mag, per, { replace: ctx.replace == null ? "auto" : ctx.replace });
       const v = view(ch, flip, ann);
       const notes = [];
-      const note = (key, group, level, pts, text) => notes.push({ key, group, level, pts, text });
+      const note = (key, group, level, pts, text) => notes.push({ key, group, level, pts: r2(pts), text });
+      if (!yearKnown) note("half", "chart", "info", 0, T(`没填建成（或大修）年份：按现在的${periodName(per)}起盘，盘不一定对，所以飞星这部分（格局、山向星、水和山配星、零神正神）只算一半分；填了年份就算足`,
+        `No build (or renovation) year: the chart uses the current ${periodName(per)}, which may be wrong, so the flying-star points (pattern, facing and mountain stars, water and hills meeting the stars, zero/main spirit) count half; enter the year for full weight`));
       // 1. 格局
       for (const k of ch.kinds) {
         let pts = KIND_INFO[k][0];
         if (k.startsWith("f") && ch.kinds.includes("wsw")) pts = Math.round(pts / 2);
-        note("kind:" + k, "chart", pts > 0 ? "good" : "bad", pts, kindText(k));
+        note("kind:" + k, "chart", pts > 0 ? "good" : "bad", pts * kStar, kindText(k));
       }
       if (!ch.kinds.some(k => ["wsw", "ssxs", "sxdx", "sxdz"].includes(k)))
         note("kind:none", "chart", "info", 0, T("旺星没有到坐、到向（不算旺山旺向，也不是上山下水）：吉凶主要看各宫的星和峦头配合",
@@ -1123,45 +1184,45 @@
       // 2. 向首的向星（财）、坐山的山星（人丁）
       const fs = ch.palaces[ch.facePalace].fac, ms = ch.palaces[ch.sitPalace].mtn;
       const fst = starState(fs, per), mst = starState(ms, per);
-      note("face-star", "chart", goodState(fst) ? "good" : badState(fst) ? "bad" : "info", STATE[fst].pts + 1,
+      note("face-star", "chart", goodState(fst) ? "good" : badState(fst) ? "bad" : "info", (STATE[fst].pts + 1) * kStar,
            T(`向首的向星是${starName(fs)}（${STATE[fst].long}）：管财运、外面的机会`, `The facing star at the front is ${starName(fs)} (${STATE[fst].long_en}) — money and opportunities`));
-      note("sit-star", "chart", goodState(mst) ? "good" : badState(mst) ? "bad" : "info", STATE[mst].pts + 1,
+      note("sit-star", "chart", goodState(mst) ? "good" : badState(mst) ? "bad" : "info", (STATE[mst].pts + 1) * kStar,
            T(`坐山的山星是${starName(ms)}（${STATE[mst].long}）：管人丁、健康`, `The mountain star at the back is ${starName(ms)} (${STATE[mst].long_en}) — health and family`));
       if (ch.line.kind !== "正向" && ch.line.kind !== "兼向")
         note("void", "chart", "bad", -6, T(`房子朝向在空亡线上（${ch.line.text}）：气不纯，飞星盘也不准，最好重新量准朝向`,
                                            `The facing is on a void line (${ch.line.text}): the chart is unreliable — measure the direction again`));
       // 3. 玄空 × 峦头：水的位置（向星旺宜见水）、山的位置（山星旺宜见山）
       let xk = 0;
-      const xkNote = (key, level, pts, text) => { const p = Math.max(-12 - xk, Math.min(12 - xk, pts)); xk += p; note(key, "xk", level, p, text); };
-      for (const it of form.items) if (it.water && it.dir != null) {
-        const dv = v.dirs[it.dir], fst2 = starState(dv.fac, per), mst2 = starState(dv.mtn, per);
-        if (goodState(fst2)) xkNote("xkw:" + it.id, "good", 3, T(`${dirName(it.dir)}的水（${it.name || it.kindName}）遇到向星${starName(dv.fac)}（${stateText(fst2)}）：旺星见水，利财`,
-          `Water to the ${dirName(it.dir)} meets facing star ${starName(dv.fac)} (${stateText(fst2)}): prosperous star sees water — good for money`));
-        else if (badState(fst2)) xkNote("xkw:" + it.id, "warn", -2, T(`${dirName(it.dir)}的水遇到向星${starName(dv.fac)}（${stateText(fst2)}）：衰星见水，不利`,
-          `Water to the ${dirName(it.dir)} meets facing star ${starName(dv.fac)} (${stateText(fst2)}): a weak star sees water — unhelpful`));
-        if (mst2 === "wang") xkNote("xkm:" + it.id, "warn", -3, T(`${dirName(it.dir)}的山星是当运旺星${starName(dv.mtn)}，却见水：“旺山星下水”，不利健康、人丁`,
-          `To the ${dirName(it.dir)} the prosperous mountain star ${starName(dv.mtn)} falls into water — hard on health and family`));
+      const xkNote = (key, level, pts, text) => { const p = r2(Math.max(-12 - xk, Math.min(12 - xk, pts))); xk += p; note(key, "xk", level, p, text); };
+      for (const it of dirWaters) {
+        const dv = v.dirs[it.dir], fst2 = starState(dv.fac, per), mst2 = starState(dv.mtn, per), k = kStar * it.w;
+        if (goodState(fst2)) xkNote("xkw:" + it.id, "good", 3 * k, T(`${dirName(it.dir)}的水（${it.name || it.kindName}）遇到向星${starName(dv.fac)}（${stateText(fst2)}）：旺星见水，利财${farNote(it)}`,
+          `Water to the ${dirName(it.dir)} meets facing star ${starName(dv.fac)} (${stateText(fst2)}): prosperous star sees water — good for money${farNote(it)}`));
+        else if (badState(fst2)) xkNote("xkw:" + it.id, "warn", -2 * k, T(`${dirName(it.dir)}的水遇到向星${starName(dv.fac)}（${stateText(fst2)}）：衰星见水，不利${farNote(it)}`,
+          `Water to the ${dirName(it.dir)} meets facing star ${starName(dv.fac)} (${stateText(fst2)}): a weak star sees water — unhelpful${farNote(it)}`));
+        if (mst2 === "wang") xkNote("xkm:" + it.id, "warn", -3 * k, T(`${dirName(it.dir)}的山星是当运旺星${starName(dv.mtn)}，却见水：“旺山星下水”，不利健康、人丁${farNote(it)}`,
+          `To the ${dirName(it.dir)} the prosperous mountain star ${starName(dv.mtn)} falls into water — hard on health and family${farNote(it)}`));
       }
       if (form.terrain) form.terrain.sectorRise.forEach((rise, i) => {
         if (rise < 10) return;
         const dv = v.dirs[i], mst2 = starState(dv.mtn, per), fst2 = starState(dv.fac, per);
-        if (goodState(mst2)) xkNote("xkh:" + i, "good", 2, T(`${dirName(i)}地势高（约 ${Math.round(rise)} 米），山星${starName(dv.mtn)}（${stateText(mst2)}）：旺山见山，利人丁`,
+        if (goodState(mst2)) xkNote("xkh:" + i, "good", 2 * kStar, T(`${dirName(i)}地势高（约 ${Math.round(rise)} 米），山星${starName(dv.mtn)}（${stateText(mst2)}）：旺山见山，利人丁`,
           `Higher ground to the ${dirName(i)} (about ${Math.round(rise)} m) with mountain star ${starName(dv.mtn)} (${stateText(mst2)}): good for health and family`));
-        if (fst2 === "wang") xkNote("xkf:" + i, "warn", -2, T(`${dirName(i)}地势高，但那里的向星是当运旺星${starName(dv.fac)}：“旺向星被山挡”，财气受阻`,
+        if (fst2 === "wang") xkNote("xkf:" + i, "warn", -2 * kStar, T(`${dirName(i)}地势高，但那里的向星是当运旺星${starName(dv.fac)}：“旺向星被山挡”，财气受阻`,
           `Higher ground to the ${dirName(i)} blocks the prosperous facing star ${starName(dv.fac)} — money is held back`));
       });
       // 4. 零神、正神：当运的宫位（正神）宜山不宜水，对面（零神）宜水不宜山
       if (per !== 5) {
         const zheng = v.dirs.findIndex(x => x.palace === per), ling = v.dirs.findIndex(x => x.palace === 10 - per);
         let lz = 0;
-        const lzNote = (key, level, pts, text) => { const p = Math.max(-6 - lz, Math.min(6 - lz, pts)); lz += p; note(key, "lz", level, p, text); };
-        for (const it of form.items) if (it.water && it.dir != null) {
-          if (it.dir === ling) lzNote("lzw:" + it.id, "good", 2, T(`水在${dirName(it.dir)}，是${periodName(per)}的零神方：零神见水，吉`, `Water to the ${dirName(it.dir)}, the 'zero spirit' direction of ${periodName(per)} — good`));
-          if (it.dir === zheng) lzNote("lzw:" + it.id, "warn", -2, T(`水在${dirName(it.dir)}，是${periodName(per)}的正神方：正神下水，不吉`, `Water to the ${dirName(it.dir)}, the 'main spirit' direction of ${periodName(per)} — unlucky`));
+        const lzNote = (key, level, pts, text) => { const p = r2(Math.max(-6 - lz, Math.min(6 - lz, pts))); lz += p; note(key, "lz", level, p, text); };
+        for (const it of dirWaters) {
+          if (it.dir === ling) lzNote("lzw:" + it.id, "good", 2 * kStar * it.w, T(`水在${dirName(it.dir)}，是${periodName(per)}的零神方：零神见水，吉${farNote(it)}`, `Water to the ${dirName(it.dir)}, the 'zero spirit' direction of ${periodName(per)} — good${farNote(it)}`));
+          if (it.dir === zheng) lzNote("lzw:" + it.id, "warn", -2 * kStar * it.w, T(`水在${dirName(it.dir)}，是${periodName(per)}的正神方：正神下水，不吉${farNote(it)}`, `Water to the ${dirName(it.dir)}, the 'main spirit' direction of ${periodName(per)} — unlucky${farNote(it)}`));
         }
         if (form.terrain) {
-          if (form.terrain.sectorRise[zheng] >= 10) lzNote("lzh:z", "good", 1, T(`正神方（${dirName(zheng)}）地势高：正神见山，吉`, `High ground in the main-spirit direction (${dirName(zheng)}) — good`));
-          if (form.terrain.sectorRise[ling] >= 10) lzNote("lzh:l", "warn", -1, T(`零神方（${dirName(ling)}）地势高：零神见山，不吉`, `High ground in the zero-spirit direction (${dirName(ling)}) — unlucky`));
+          if (form.terrain.sectorRise[zheng] >= 10) lzNote("lzh:z", "good", 1 * kStar, T(`正神方（${dirName(zheng)}）地势高：正神见山，吉`, `High ground in the main-spirit direction (${dirName(zheng)}) — good`));
+          if (form.terrain.sectorRise[ling] >= 10) lzNote("lzh:l", "warn", -1 * kStar, T(`零神方（${dirName(ling)}）地势高：零神见山，不吉`, `High ground in the zero-spirit direction (${dirName(ling)}) — unlucky`));
         }
       }
       // 5. 青龙白虎：不对调 = 左青龙右白虎；对调派认为南半球左右也要互换
@@ -1249,14 +1310,19 @@
         }
         personNotes = notes.filter(n => n.group === "person" || n.group === "personSummary");
       }
-      // 合计：60 分起，峦头（不分南北的）最多 ±25
-      const formPts = Math.max(-25, Math.min(25, form.items.reduce((s, it) => s + (it.pts || 0), 0)));
-      const sum = g => notes.filter(n => n.group === g).reduce((s, n) => s + n.pts, 0);
+      // 合计：60 分起，峦头（不分南北的）最多加 25、最多扣 40（2026-12-06 以前是 ±25：几种煞同时有时扣不下去）
+      const formPts = r2(Math.max(-40, Math.min(25, form.items.reduce((s, it) => s + (it.pts || 0), 0))));
+      const sum = g => r2(notes.filter(n => n.group === g).reduce((s, n) => s + n.pts, 0));
       const parts = { chart: sum("chart"), form: formPts, xk: sum("xk"), lz: sum("lz"), terrain: sum("terrain"), meihua: mh, person: familyPts };
-      const score = Math.max(0, Math.min(100, Math.round(60 + Object.values(parts).reduce((a, b) => a + b, 0))));
-      methods[flip ? "flip" : "std"] = { flip, mag, chart: ch, view: v, notes, mhItems, zhai, score, parts, personNotes, familyResults };
+      let score = Math.max(0, Math.min(100, Math.round(60 + Object.values(parts).reduce((a, b) => a + b, 0))));
+      // 峦头优先（先看峦头、后看理气）：有重煞时总分最多 SEVERE_CAP，飞星、八字再好也拉不上去
+      const severe = form.items.filter(it => it.severe);
+      const cap = severe.length ? { max: SEVERE_CAP, before: score, applied: score > SEVERE_CAP,
+                                    items: severe.map(it => ({ id: it.id, title: it.title, dist: it.dist, dir: it.dir })) } : null;
+      if (cap && cap.applied) score = SEVERE_CAP;
+      methods[flip ? "flip" : "std"] = { flip, mag, chart: ch, view: v, notes, mhItems, zhai, score, parts, cap, personNotes, familyResults };
     }
-    return { compass: cp, period: per, fsYear: yr, annual: ann, form, methods, date };
+    return { compass: cp, period: per, fsYear: yr, annual: ann, form, methods, date, yearKnown };
   }
 
   // 各方位适合做什么 & 适合哪位家人（按某一套方法的盘）：卧室、书房看山星；大门、客厅看向星；凶星的方位放厕所、储物
@@ -1338,12 +1404,12 @@
       let facing = ov.facing, how = "manual", est = null;
       if (facing == null) {
         est = estimateFacing({ lat, lng, ring: cand.ring, osm, address: cand.address });
-        if (!est) return { level: "info", text: T("附近找不到路，估计不了朝向", "No street nearby, so the facing can't be estimated"),
+        if (!est) return { v: SCORE_VERSION, level: "info", text: T("附近找不到路，估计不了朝向", "No street nearby, so the facing can't be estimated"),
                            detail: T("点「风水详情」到风水页手动设定朝向。", "Use 'Feng shui details' to set the facing by hand.") };
         facing = est.deg; how = est.how;
       }
       const yr = parseInt(ov.year, 10), hasYear = isFinite(yr) && yr > 1800;
-      const ev = evaluate({ lat, lng, facing, year: hasYear ? yr : new Date().getFullYear(), ring: cand.ring, osm, elev });
+      const ev = evaluate({ lat, lng, facing, year: hasYear ? yr : null, ring: cand.ring, osm, elev });
       const S = ev.methods.std, F = ev.methods.flip, cp = ev.compass;
       const kind = S.chart.kinds.find(k => ["wsw", "ssxs", "sxdx", "sxdz"].includes(k));
       const kindShort = kind ? kindText(kind).split(/[：:]/)[0] : T("旺星不到山向", "period star at neither front nor back");
@@ -1351,8 +1417,16 @@
       const bad = items.filter(i => i.level === "bad" || i.level === "warn").sort((a, b) => a.pts - b.pts);
       const good = items.filter(i => i.level === "good").sort((a, b) => b.pts - a.pts);
       let level = S.score >= 70 ? "ok" : S.score >= 58 ? "info" : S.score >= 45 ? "warn" : "bad";
-      if (items.some(i => i.level === "bad") && (level === "ok" || level === "info")) level = "warn";   // 有路冲等明显的煞，至少标「注意」
+      if (items.some(i => i.level === "bad") && (level === "ok" || level === "info")) level = "warn";   // 有明显的煞，至少标「注意」
+      if (S.cap) level = "bad";   // 有重煞（门口的路冲等）：红色
       const where = i => i.dir != null ? T(`（${dirName(i.dir)} ${fmtDist(i.dist)}）`, ` (${dirName(i.dir)}, ${fmtDist(i.dist)})`) : "";
+      // 分数拆开写：峦头（周边形势 + 青龙白虎）、飞星（格局、山向星、水和山配星、零神正神）、梅花；找房页不算八字（出生资料只在风水页）
+      const P = S.parts, landPts = P.form + P.terrain, starPts = P.chart + P.xk + P.lz;
+      const sg = x => (x >= 0 ? "+" : "−") + Math.round(Math.abs(x) * 10) / 10;
+      const scoreLine = T(`分数（不对调）：60 起，峦头 ${sg(landPts)}、飞星 ${sg(starPts)}、梅花 ${sg(P.meihua)}，共 ${S.score} 分${S.cap && S.cap.applied ? `（本来 ${S.cap.before} 分，有重煞，最多 ${S.cap.max} 分）` : ""}。`,
+                          `Score (standard): 60 to start, landforms ${sg(landPts)}, flying stars ${sg(starPts)}, Meihua ${sg(P.meihua)} = ${S.score}${S.cap && S.cap.applied ? ` (would be ${S.cap.before}; capped at ${S.cap.max} for a severe harm)` : ""}.`);
+      const capLine = S.cap && T(`重煞：${S.cap.items.map(i => i.title + where(i)).join("；")}。先看峦头、后看理气：有这样的煞，飞星再好总分也最多 ${S.cap.max} 分。`,
+                                 `Severe harm: ${S.cap.items.map(i => i.title + where(i)).join("; ")}. Landforms come first: with a harm like this the score is capped at ${S.cap.max}, however good the flying stars are.`);
       const deg = Math.round(norm(facing));
       const road = est && est.road ? est.road : T("门前的路", "the street");
       const facingLine = how === "manual" ? T(`朝向：用你在风水页设定的 ${deg}°。`, `Facing: the ${deg}° you set on the Feng shui page.`)
@@ -1361,11 +1435,15 @@
       const fsy = ms => { const p = S.chart.palaces[ms ? S.chart.sitPalace : S.chart.facePalace][ms ? "mtn" : "fac"]; return starName(p) + T(`（${stateText(starState(p, ev.period))}）`, ` (${stateText(starState(p, ev.period))})`); };
       const lines = [
         facingLine,
-        T(`飞星：按${periodName(ev.period)}起盘${hasYear ? `（建成 ${yr} 年）` : "（没填建成年份，按现在的元运；可在风水页填）"}，${kindShort}；向首向星${fsy(false)}，坐山山星${fsy(true)}。`,
-          `Flying stars: ${periodName(ev.period)} chart${hasYear ? ` (built ${yr})` : " (no build year — current period used; set it on the Feng shui page)"}, ${kindShort}; facing star at the front ${fsy(false)}, mountain star at the back ${fsy(true)}.`)
+        T(`飞星：按${periodName(ev.period)}起盘${hasYear ? `（建成 ${yr} 年）` : "（没填建成年份，按现在的元运，所以飞星的分只算一半；可在风水页填）"}，${kindShort}；向首向星${fsy(false)}，坐山山星${fsy(true)}。`,
+          `Flying stars: ${periodName(ev.period)} chart${hasYear ? ` (built ${yr})` : " (no build year — current period used, so flying-star points count half; set it on the Feng shui page)"}, ${kindShort}; facing star at the front ${fsy(false)}, mountain star at the back ${fsy(true)}.`),
+        scoreLine
       ];
+      if (capLine) lines.push(capLine);
       if (bad.length) lines.push(T("要注意：", "Watch: ") + bad.slice(0, 3).map(i => i.title + where(i)).join(T("；", "; ")) + T("。", "."));
       if (good.length) lines.push(T("好的地方：", "Good: ") + good.slice(0, 2).map(i => i.title + where(i)).join(T("；", "; ")) + T("。", "."));
+      lines.push(T("这个分数只看得到地图上的东西（路、水、地形、周边设施、朝向），看不到邻居、房子本身的状况和室内格局。",
+                   "The score only sees what's on the map (streets, water, terrain, nearby places, facing) — not the neighbours, the condition of the house or its layout."));
       lines.push(T("全家八字、紫微、梅花和各方位用法，点「风水详情」看。", "For family BaZi, Zi Wei, Meihua and room-by-room advice, open 'Feng shui details'."));
       // 地图图层用：房子点、朝向、磁偏角、周边要注意 / 好的东西的位置
       const mapItems = [...bad.slice(0, 10), ...good.slice(0, 4)].filter(i => i.geo && i.geo[0] && i.geo[0].length).map(i => {
@@ -1373,11 +1451,14 @@
         return { level: i.level, title: i.title, where: where(i).trim(), at: g[g.length > 1 ? 1 : 0].map(v => +v.toFixed(6)), line: g.length > 1 ? g.map(p => p.map(v => +v.toFixed(6))) : null };
       });
       return {
+        v: SCORE_VERSION,
         level,
-        text: T(`${cp.label} · 不对调 ${S.score} / 对调 ${F.score} 分`, `${cp.label} · standard ${S.score} / flipped ${F.score}`) + (bad.length ? T(`；${bad[0].title}`, `; ${bad[0].title}`) : ""),
+        text: T(`${cp.label} · 不对调 ${S.score} / 对调 ${F.score} 分`, `${cp.label} · standard ${S.score} / flipped ${F.score}`) +
+              (S.cap ? T(`；${S.cap.items[0].title}（重煞，最多 ${S.cap.max} 分）`, `; ${S.cap.items[0].title} (severe — capped at ${S.cap.max})`)
+                     : bad.length ? T(`；${bad[0].title}`, `; ${bad[0].title}`) : ""),
         detail: lines.join("\n"),
         fs: { lat, lng, facing: Math.round(norm(facing) * 10) / 10, how, decl: Math.round(cp.declination * 10) / 10, year: hasYear ? yr : null,
-              std: S.score, flip: F.score, items: mapItems }
+              std: S.score, flip: F.score, cap: S.cap ? S.cap.max : null, items: mapItems }
       };
     });
   }
@@ -1415,7 +1496,8 @@
   }
 
   window.FengShui = {
-    version: "0.3",
+    version: "0.4",
+    scoreVersion: SCORE_VERSION, SEVERE_CAP, waterWeight,   // 分数规则的版本（找房页存着的结果不一样就重查）、重煞封顶、水按距离打折
     ready: true,   // 找房页面会显示「风水」一行和地图图层
     TRIGRAMS, TRIGRAM_ORDER, MOUNTAINS, DIR8, DIR8_EN, ELEMENTS, ELEMENTS_EN,
     norm, dir8, dirIndex, dirName, mountainAt, mName, tName, elName, lineInfo, geomag, declination, compass, bearing, luopanSvg, mapLuopanSvg, LUO_COLOR,

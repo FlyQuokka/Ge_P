@@ -769,7 +769,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <!-- 风水：每个候选房源的「风水」一行和地图上的「风水」图层（计算都在 assets/fengshui.js，和风水页共用） -->
 <script src="assets/calendar.js?v=2"></script>
-<script src="assets/fengshui.js?v=11"></script>
+<script src="assets/fengshui.js?v=12"></script>
 <script>
 // ============================================================
 //  设置
@@ -972,10 +972,10 @@ const fsBusy = new Set();   // 正在查风水的候选房源 id
 function fengshuiResult(c) {
   return c.fengshui || { level: "pending", text: T("查询中…（风水要查周边路网和地形，会慢一点）", "Checking… (feng shui looks up nearby streets and terrain, so it takes a little longer)") };
 }
-// 风水页调过朝向 / 建成年份，或者语言换了、上次查失败：要重新查
+// 风水页调过朝向 / 建成年份，或者语言换了、上次查失败、评分规则改过（r.v 是当时的规则版本）：要重新查
 function fsNeedsRefresh(c) {
   const r = c.fengshui;
-  if (!r || r.level === "err" || (r.lang || "zh") !== GEP.lang) return true;
+  if (!r || r.level === "err" || (r.lang || "zh") !== GEP.lang || (r.v || 1) !== (FS.scoreVersion || 1)) return true;
   const ov = FS.hhOverride(c.id) || {}, d = r.fs || {};
   const ovFacing = ov.facing != null ? Math.round(ov.facing * 10) / 10 : null, usedFacing = d.how === "manual" ? d.facing : null;
   const ovYear = parseInt(ov.year, 10) > 1800 ? parseInt(ov.year, 10) : null;
@@ -1234,8 +1234,23 @@ function loadState() {
       if (REGIONS[saved.region]) state.region = saved.region;
     }
   } catch (e) {}
-  for (const code of Object.keys(REGIONS)) for (const c of state.regions[code].candidates) c.region = code;
+  let renumbered = false;
+  for (const code of Object.keys(REGIONS)) {
+    for (const c of state.regions[code].candidates) c.region = code;
+    if (renumber(state.regions[code])) renumbered = true;
+  }
   bindRegion();
+  if (renumbered) saveState();   // 以前删过候选房源、编号有空号的：重新编好马上存回去（风水页读到的编号也就一样了）
+}
+// 候选房源的编号：每个州从 1 开始连续编。删掉一间以后，后面的往前补上（删了 1、2，原来的 3、4 变成 1、2），新加的接在最后。
+// 按原来的编号排（编号一样时保持原来的先后）；地图上的数字、风水页显示的编号都跟着变，换的只是编号，候选房源的 id 不变
+function renumber(rs) {
+  const key = c => Number.isFinite(c.no) ? c.no : Infinity, pos = new Map(rs.candidates.map((c, i) => [c, i]));
+  const before = rs.candidates.map(c => c.no).join() + "|" + rs.nextNo;
+  rs.candidates.sort((a, b) => (key(a) - key(b)) || pos.get(a) - pos.get(b));
+  rs.candidates.forEach((c, i) => { c.no = i + 1; });
+  rs.nextNo = rs.candidates.length + 1;
+  return rs.candidates.map(c => c.no).join() + "|" + rs.nextNo !== before;
 }
 function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
 const R = () => REGIONS[state.region];   // 当前州的设置
@@ -4118,11 +4133,12 @@ async function addCandidate(row, unit) {
   const dup = state.candidates.find(c => c.landId === row.land_id && (c.unit || null) === unit);
   if (dup) { focusCard(dup.id); return; }
   const site = siteFromRow(row);
-  const c = { id: Date.now().toString(36), no: state.nextNo++, region: state.region, address: formatAddress(row, unit), suburb: titleCase(row.locality),
+  const c = { id: Date.now().toString(36), no: state.candidates.length + 1, region: state.region, address: formatAddress(row, unit), suburb: titleCase(row.locality),
               postcode: row.postcode || postcodeFor(row.locality, site.pt), unit: unit || row.unit || null, landId: row.land_id, strataLots: row.strataLots || null,
               pt: site.pt, ring: site.ring, area: site.area, addedAt: today(), price: null, type: null, beds: null, baths: null, cars: null,
               land: null, strataFee: null, url: "", note: "", checks: null, checkedAt: null };
   state.candidates.push(c);
+  renumber(state.regions[state.region]);   // 接在最后（编号 = 现在一共几间）
   saveState(); renderCandidates(); drawCandidates();
   showCandidateOnMap(c.id, true);
   focusCard(c.id);
@@ -4324,6 +4340,7 @@ function wireCandidates() {
       const c = state.candidates.find(x => x.id === id);
       if (c && confirm(T(`从候选清单删除「${c.address}」？`, `Remove "${c.address}" from your shortlist?`))) {
         state.candidates = state.candidates.filter(x => x.id !== id);
+        renumber(state.regions[state.region]);   // 后面的往前补上编号（接力，不留空号）
         if (FS_READY) FS.setHhOverride(id, null);   // 风水页给这间房调过的朝向也一起删掉
         saveState(); renderCandidates(); drawCandidates(); lotLayer.clearLayers(); map.closePopup();
       }
@@ -4373,8 +4390,9 @@ function wireCandidates() {
         if (!src) continue;
         for (const c of src.candidates || []) {
           if (dst.candidates.some(x => x.landId === c.landId && (x.unit || null) === (c.unit || null))) continue;
-          dst.candidates.push({ ...c, region: code, no: dst.nextNo++ }); added++;
+          dst.candidates.push({ ...c, region: code, no: dst.candidates.length + 1 }); added++;
         }
+        renumber(dst);   // 导入的接在已有的后面，连续编号
         if (!dst.criteria.suburbs.length && src.criteria) dst.criteria = { ...dst.criteria, ...src.criteria };
       }
       saveState(); renderCriteria(); renderLinks(); renderCompare(); renderCandidates(); drawCandidates(); drawSuburbs(true);

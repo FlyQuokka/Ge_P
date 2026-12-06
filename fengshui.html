@@ -106,6 +106,7 @@
   .same { color: var(--good); font-weight: 600; white-space: nowrap; } .diff { color: var(--warn); font-weight: 600; white-space: nowrap; }
   .tablewrap { overflow-x: auto; }
   .pts { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  td.agree div.pts { white-space: normal; }   /* 对比表最右一栏的说明（如重煞封顶）要能换行，手机上才不会被截断 */
   /* minmax(0, 1fr)：里面的宽表格（如南半球三种算法对照）在自己的格子里左右滑，不把整页撑宽 */
   .lists2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   .items { display: grid; }
@@ -528,7 +529,7 @@
 <script src="assets/cn_districts.js?v=1"></script>
 <script src="assets/birth.js?v=3"></script>
 <script src="assets/ziwei.js?v=3"></script>
-<script src="assets/fengshui.js?v=11"></script>
+<script src="assets/fengshui.js?v=12"></script>
 <script src="assets/au_address.js?v=4"></script>
 <script src="assets/reverse_hunt.js?v=4"></script>
 <script>
@@ -1011,7 +1012,11 @@ function huntCandidates() {
     const s = JSON.parse(localStorage.getItem(HUNT_STORE) || "null");
     if (!s || !s.regions) return [];
     const out = [];
-    for (const [code, r] of Object.entries(s.regions)) for (const c of (r.candidates || [])) if (c.pt) out.push({ ...c, region: code });
+    // 编号和找房页一样：每个州从 1 开始连续编（找房页删过候选房源、之后还没打开过找房页时，存着的编号可能有空号）
+    const key = c => Number.isFinite(c.no) ? c.no : Infinity;
+    for (const [code, r] of Object.entries(s.regions))
+      (r.candidates || []).map((c, i) => ({ c, i })).sort((a, b) => (key(a.c) - key(b.c)) || a.i - b.i)
+        .forEach(({ c }, k) => { if (c.pt) out.push({ ...c, no: k + 1, region: code }); });
     return out;
   } catch (e) { return []; }
 }
@@ -1088,7 +1093,7 @@ function updateFacingUI() {
   $("yearIn").value = st.year || "";
   const yy = isFinite(y) && y > 1800 ? y : new Date().getFullYear(), p = FS.period(yy), s = FS.periodStart(yy);
   $("periodNote").textContent = isFinite(y) && y > 1800 ? T(`${FS.periodName(p)}（${s}–${s + 19} 年）`, `${FS.periodName(p)} (${s}–${s + 19})`)
-    : T(`不知道就留空：按现在的${FS.periodName(p)}起盘（相当于刚大修过）`, `Leave blank if unknown: the chart uses the current ${FS.periodName(p)} (as if just renovated)`);
+    : T(`不知道就留空：按现在的${FS.periodName(p)}起盘（相当于刚大修过），飞星的分只算一半`, `Leave blank if unknown: the chart uses the current ${FS.periodName(p)} (as if just renovated), and flying-star points count half`);
   drawFacing();
 }
 
@@ -1549,7 +1554,7 @@ async function run(scroll) {
   const year = parseInt(st.year, 10);
   const family = computeFamily();
   const mh = computeMeihua();
-  const ev = FS.evaluate({ lat: st.lat, lng: st.lng, facing: trueFacing(), year: isFinite(year) && year > 1800 ? year : new Date().getFullYear(),
+  const ev = FS.evaluate({ lat: st.lat, lng: st.lng, facing: trueFacing(), year: isFinite(year) && year > 1800 ? year : null,
                            ring: st.ring, osm: osmData ? osmData.elements : null, elev: elevData, people: family.peopleForEval });
   lastRun = { ev, family, mh, year: isFinite(year) && year > 1800 ? year : null };
   const warn = [];
@@ -1604,6 +1609,14 @@ function buildPlainTakeaways(ev, family) {
     `<b>Overall rating: ${verdictOf(avg)} (combined ${avg}/100)</b> — the main ${methodName(mainKey()).toLowerCase()} reading scores ${S.score} (${kindsShort(S)}) and the ${methodName(otherKey()).toLowerCase()} reading scores ${F.score} (${kindsShort(F)}). ${sameBand ? "Both schools broadly agree." : "The two schools differ noticeably, so prioritise directions that look good under both."}`
   ));
 
+  const cap = S.cap || F.cap;
+  if (cap) {
+    const what = cap.items.map(i => `${i.title}${i.dist != null ? par(`${FS.dirName(i.dir)} ${FS.fmtDist(i.dist)}`) : ""}`).join(T("、", ", "));
+    bullets.push(T(
+      `<b>有重煞，分数最多 ${cap.max} 分</b>：<b>${esc(what)}</b>。看风水先看峦头（房子外面的形势），后看理气（飞星）：门口有这样的煞，飞星再好也压不住，所以总分封顶。这类问题只能遮挡缓冲、很难完全化解，买之前要想清楚。`,
+      `<b>Severe harm — score capped at ${cap.max}</b>: <b>${esc(what)}</b>. Landforms (what is around the house) come before the flying stars: a harm this close outweighs any good chart, so the score is capped. It can be screened but rarely fully fixed, so think hard before buying.`
+    ));
+  }
   const items = ev.form.items;
   const badForm = items.filter(i => i.level === "bad" || i.level === "warn").sort((a, b) => a.pts - b.pts);
   const goodForm = items.filter(i => i.level === "good").sort((a, b) => b.pts - a.pts);
@@ -1683,6 +1696,11 @@ function renderSummary(ev, family) {
                              `Southern-born members' BaZi uses "${window.GEPBirth.southName(southers[0].sh)}" in both columns (change it in step 3)`) : "");
   }
   row(T("峦头（两种一样）", "Landforms (same for both)"), `<span class="pts">${signed(S.parts.form)}</span>`, `<span class="pts">${signed(F.parts.form)}</span>`, true);
+  if (S.cap || F.cap) {
+    const capCell = m => !m.cap ? "—" : m.cap.applied ? T(`最多 ${m.cap.max} 分（本来 ${m.cap.before}）`, `capped at ${m.cap.max} (was ${m.cap.before})`) : T(`最多 ${m.cap.max} 分（没超过）`, `cap ${m.cap.max} (not reached)`);
+    row(T("重煞封顶", "Severe-harm cap"), capCell(S), capCell(F), null,
+        T("有重煞（很近的路冲、反弓路、反弓水或嫌恶设施），先看峦头：总分最多 44", "With a severe harm (a very close T-junction, curving road, curving water or bad facility) landforms come first: the score is capped at 44"));
+  }
   // 最需要注意、好的地方（不分南北的峦头 + 两种都有的盘面结论）
   const items = ev.form.items;
   const worst = items.filter(i => i.level === "bad" || i.level === "warn").sort((a, b) => a.pts - b.pts).slice(0, 4);
@@ -1693,7 +1711,7 @@ function renderSummary(ev, family) {
   const agreeGood = both("good"), agreeBad = both("bad").concat(both("warn"));
   const plainBullets = buildPlainTakeaways(ev, family);
   $("rSummary").innerHTML = `<div class="card-head"><div><h2>${T("结果总览", "Overview")}</h2>
-      <p class="hint">${esc(houseName())} · ${T(`按${FS.periodName(ev.period)}起盘`, `${FS.periodName(ev.period)} chart`)} · ${T(`流年 ${ev.fsYear}`, `year ${ev.fsYear}`)}</p></div></div>
+      <p class="hint">${esc(houseName())} · ${T(`按${FS.periodName(ev.period)}起盘`, `${FS.periodName(ev.period)} chart`)} · ${T(`流年 ${ev.fsYear}`, `year ${ev.fsYear}`)}${ev.yearKnown ? "" : T(" · 没填建成年份，飞星分只算一半", " · no build year, so flying-star points count half")}</p></div></div>
     <div class="tiles">
       ${tile(T("不对调", "Standard") + roleTag("std"), S.score, mainKey() === "std" ? "main" : "", T("罗盘方位照用", "compass directions as they are"))}
       ${tile(T("南北对调", "Flipped") + roleTag("flip"), F.score, mainKey() === "flip" ? "main" : "", T("坐向、九宫、青龙白虎南北对调", "orientation, palaces and sides flipped"))}
@@ -1716,7 +1734,8 @@ function renderSummary(ev, family) {
       <div><h3>${T("两种都认为不好的", "Both readings say unhelpful")}</h3><div class="items">${agreeBad.length ? agreeBad.map(ni).join("") : `<div class="none">${T("没有", "None")}</div>`}</div>
         <h3>${T("峦头要注意的", "Landforms to watch")}</h3><div class="items">${worst.length ? worst.map(li).join("") : `<div class="none">${T("附近没有明显的煞", "No obvious problems nearby")}</div>`}</div></div>
     </div>
-    <p class="hint" style="margin-top:12px">${T("分数是本页按常见规则加减得出的参考分（60 分起），细节在下面各部分。", "Scores are this page's reference scores from common rules (starting at 60); the details are below.")}</p>`;
+    <p class="hint" style="margin-top:12px">${T("分数是本页按常见规则加减得出的参考分（60 分起），细节在下面各部分。先看峦头、后看理气：路冲按离门口多远扣分，很近的路冲、反弓路、反弓水和嫌恶设施算重煞，有重煞总分最多 44 分；水按离多远打折（100 米内算足、300 米内一半、600 米内四分之一，再远不计分），同一边的水只算一次；没填建成年份时飞星分只算一半。分数只看得到地图上的东西，看不到邻居、房子本身的状况和室内格局，也不能拿房价来对。",
+      "Scores are this page's reference scores from common rules (starting at 60); the details are below. Landforms come before the flying stars: a T-junction loses more the closer it is to the door, and a very close T-junction, curving road, curving water or bad facility is a severe harm that caps the score at 44. Water counts less with distance (full within 100 m, half within 300 m, a quarter within 600 m, nothing beyond), and water on one side counts once. Without a build year the flying-star points count half. The score only sees what's on the map — not the neighbours, the condition of the house or its layout — and it can't be checked against sale prices.")}</p>`;
 }
 
 // 飞星盘：北在上（和地图一样）
