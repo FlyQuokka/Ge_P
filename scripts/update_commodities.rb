@@ -128,12 +128,19 @@ step("EIA 每日原油价格") do
 end
 
 # ---------- 3. 每日金价（gold-api.com 最新现货价，每次运行记一笔） ----------
+# 只记周一到周五（2026-12-06 改）：周末黄金市场休市，gold-api 周末给的还是周五的价（偶尔还会飘一点），
+# 以前周六、周日也各记一笔，图上就多出几天"不变"的价；首页的日期也会显示成周日
 step("每日金价") do
   json = download("https://api.gold-api.com/price/XAU") or raise "下载金价失败"
   j = JSON.parse(json)
   price = j["price"].to_f
   raise "金价不合理：#{price}" unless price.between?(500, 20_000)
-  date = (j["updatedAt"] ? Time.parse(j["updatedAt"]).utc.to_date : Date.today).to_s
+  day  = j["updatedAt"] ? Time.parse(j["updatedAt"]).utc.to_date : Date.today
+  date = day.to_s
+  if day.saturday? || day.sunday?
+    puts "每日金价：#{date} 是周末，市场休市，不记（保留周五以前的）"
+    next
+  end
   rows = old_rows("#{DIR}/gold_daily.csv").reject { |l| l.start_with?(date + ",") }
   rows << [date, price.round(2)].join(",")
   write_csv("#{DIR}/gold_daily.csv", "date,gold_usd_oz", rows.sort)

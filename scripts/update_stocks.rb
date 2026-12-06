@@ -401,7 +401,8 @@ LIST.each_with_index do |s, idx|
 end
 puts "请求 #{$tries} 次，其中 #{$drops} 次失败后重试"
 puts "拆股、送转（这次下载完整历史的那些）：#{splits.join('；')}" unless splits.empty?
-puts "按新的拆股、送转换算了以前的价格：#{notes.join('；')}" unless notes.empty?
+# 合并时的说明：可能是按新的拆股、送转换算了以前的价格，也可能是来源缺了几天、保留了已存的（2026-12-06 改了标题，以前只写前一种）
+puts "和已存的数据合并时（新的拆股、送转换算，或来源缺的日子保留已存的）：#{notes.join('；')}" unless notes.empty?
 warn "调整后单日涨跌超过 40%（请检查）：#{jumps.uniq.join('；')}" unless jumps.empty?
 
 # summary.json：每只的最新价、前一天收盘价、去年最后一个收盘价（算年初至今）和最近 KEEP 个收盘价（读不到的那几只用原来的文件）

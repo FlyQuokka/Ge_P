@@ -31,17 +31,20 @@ def sample_points(rings, bbox, n = 7)
   pts.empty? ? [interior_point(rings)] : pts
 end
 
-# 一组点大多落在哪个多边形（list 里每项有 rings、bbox）
-def majority(pts, list, key)
+# 一组点大多落在哪个多边形（list 里每项有 rings、bbox）。
+# keep：上次用的值；只要还有点落在里面就继续用它，不因为边界数据小改、票数此消彼长就换来换去（2026-12-06 加）
+def majority(pts, list, key, keep = [])
   votes = Hash.new(0)
   pts.each { |p| hit = locate(p, list); votes[hit[key]] += 1 if hit }
-  votes.max_by { |_, n| n }&.first
+  keep.select { |k| votes[k] > 0 }.max_by { |k| votes[k] } || votes.max_by { |_, n| n }&.first
 end
 
 # ---------- 1. 昆州所有区（locality）：名称、邮编、范围 ----------
 # 昆州的地址库没有邮编，所以用澳洲统计局的邮编区（POA）：区里面取一些点，看大多数落在哪个邮编
 QLD_SUBURBS = []
 step("昆州区域名单") do
+  prev_pc = Hash.new { |h, k| h[k] = [] }   # 区名 → 上次的邮编（见 majority 的说明）
+  (JSON.parse(File.read("#{QLD_DIR}/suburbs.json")) rescue []).each { |s| prev_pc[s["n"]] << s["p"].to_s }
   poas = arc_all(QLD_POA, where: "poa_code_2021 LIKE '4%'", outFields: "poa_code_2021", returnGeometry: true, outSR: 4326,
                  maxAllowableOffset: 0.001, orderByFields: "objectid")
            .select { |f| f["geometry"] }.map { |f| with_bbox({ "p" => f["attributes"]["poa_code_2021"].to_s }, f["geometry"]["rings"]) }
@@ -52,7 +55,7 @@ step("昆州区域名单") do
     rings = (f["geometry"] || {})["rings"] or next
     s = with_bbox({ "n" => f["attributes"]["locality"].to_s.strip, "lga" => f["attributes"]["lga"].to_s }, rings)
     s["samples"] = sample_points(rings, s["bbox"])
-    s["p"] = majority(s["samples"], poas, "p").to_s
+    s["p"] = majority(s["samples"], poas, "p", prev_pc.fetch(s["n"], [])).to_s
     QLD_SUBURBS << s
   end
   list = QLD_SUBURBS.uniq { |s| [s["n"], s["p"]] }.sort_by { |s| [s["n"], s["p"]] }

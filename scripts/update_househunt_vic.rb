@@ -43,9 +43,13 @@ end
 
 # ---------- 1. 维州所有区（locality）：名称、邮编、范围，以及区里面的一个点 ----------
 # 一个区可能跨好几个邮编（例如 Melbourne 有 3000 和 3004）：数一数每个邮编有多少门牌地址，用最多的那个；
-# 全部邮编也记下来，犯罪统计（按"区名 + 邮编"）要用
+# 全部邮编也记下来，犯罪统计（按"区名 + 邮编"）要用。
+# 上次用的邮编，只要这个区还有门牌地址在里面，就继续用（2026-12-06 加）：地址库重新发布后各邮编的地址数会变，
+# 不能因此换来换去（2026-12-05 那次 Melbourne 的 3004 地址变得比 3000 多，链接和区域房价就都变成了只看 3004）
 VIC_SUBURBS = []
 step("维州区域名单") do
+  prev_pc = Hash.new { |h, k| h[k] = [] }   # 区的完整名字 → 上次的邮编
+  (JSON.parse(File.read("#{VIC_DIR}/suburbs.json")) rescue []).each { |s| prev_pc[s["q"] || key_name(s["n"])] << s["p"].to_s }
   addr_pc = Hash.new { |h, k| h[k] = Hash.new(0) }
   arc_all("#{VICMAP}/Vicmap_Address/FeatureServer/0", where: "1=1", groupByFieldsForStatistics: "locality_name,postcode",
           outStatistics: [{ statisticType: "count", onStatisticField: "OBJECTID", outStatisticFieldName: "n" }].to_json,
@@ -65,7 +69,11 @@ step("维州区域名单") do
     full = key_name(f["attributes"]["locality_name"])
     pt = interior_point(rings)
     counted = addr_pc[full]
-    pc = counted.empty? ? (locate(pt, pcs) || {})["p"].to_s : counted.max_by { |_, n| n }.first
+    keep = prev_pc.fetch(full, []).select { |p| counted[p] > 0 }.max_by { |p| counted[p] }
+    pc = if counted.empty? then (locate(pt, pcs) || {})["p"].to_s
+         elsif keep then keep
+         else counted.max_by { |_, n| n }.first
+         end
     pts = rings.flatten(1)
     xs = pts.map(&:first)
     ys = pts.map(&:last)
