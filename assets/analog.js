@@ -11,7 +11,8 @@
 //      再和“平时”（同一批历史里随便哪一天之后的涨跌）比。上涨比例给 90% 的可信范围（Wilson 区间）。
 //   7. 随机对照：把历史换成同样长度、同样涨跌幅度的随机走势，看最像的能有多像——说明“很像”本身有多少是巧合。
 //   8. 检验：在这只自己的历史里每隔一段时间假装站在那一天，只用那天以前的数据找相似时期、判断之后的涨跌，再和真实结果对比。
-// 只用历史价格，不考虑任何基本面。不是预测，更不是投资建议。
+//      页面给了 opt.cycleOf（利率周期：降息 / 加息 / 不变）时，同时检验“只用利率周期相同的相似时期”判断得准不准。
+// 相似度只用历史价格；利率只在页面上作背景对照和检验，不算进相似度。不是预测，更不是投资建议。
 
 (function () {
   "use strict";
@@ -310,11 +311,19 @@
             const col = collector();
             scan(T, pool, Object.assign({}, o, { a, b, before: true, endMax: a }), col.add);
             const picked = pickDistinct(col.sorted(), T.L, o.K || 10);
-            const fr = picked.map(c => { const ser = pool[c.si], f = future(ser, c.e, H * c.sc, b); return f[NF - 1]; }).filter(v => !isNaN(v));
+            const fp = picked.map(c => { const ser = pool[c.si], f = future(ser, c.e, H * c.sc, b); return { id: ser.id, e: c.e, r: f[NF - 1] }; }).filter(x => !isNaN(x.r));
+            const fr = fp.map(x => x.r);
             if (fr.length >= 5) {
               const upShare = fr.filter(r => r > 0).length / fr.length, med = quant(fr, 0.5);
               const actual = Math.exp(at(tSer, b + H) - at(tSer, b)) - 1;
-              rows.push({ b, upShare, med, actual, sim: picked[0].score });
+              const row = { b, upShare, med, actual, sim: picked[0].score };
+              // 利率周期（页面给了 cycleOf 才算）：只看和这一天利率周期相同的相似时期，至少 3 段才判断
+              const g = opt.cycleOf ? opt.cycleOf(tSer.id, b) : null;
+              if (g) {
+                const same = fp.filter(x => opt.cycleOf(x.id, x.e) === g);
+                if (same.length >= 3) row.sameUp = same.filter(x => x.r > 0).length / same.length;
+              }
+              rows.push(row);
             }
           }
         }
@@ -339,12 +348,23 @@
     const mx = avg(rows.map(r => r.med)), my = avg(rows.map(r => r.actual));
     let sxy = 0, sxx = 0, syy = 0;
     for (const r of rows) { sxy += (r.med - mx) * (r.actual - my); sxx += (r.med - mx) ** 2; syy += (r.actual - my) ** 2; }
+    // 只用利率周期相同的相似时期判断：和“用全部相似时期”“一直猜同一个方向”比，用同样那几次
+    const rr = rows.filter(r => r.sameUp != null && r.sameUp !== 0.5 && r.upShare !== 0.5);
+    let rate = null;
+    if (rr.length) {
+      const up = rr.filter(r => r.actual > 0).length / rr.length;
+      rate = {
+        n: rr.length, hit: rr.filter(r => (r.sameUp > 0.5) === (r.actual > 0)).length / rr.length,
+        shapeHit: rr.filter(r => (r.upShare > 0.5) === (r.actual > 0)).length / rr.length,
+        always: Math.max(up, 1 - up), alwaysUp: up >= 0.5
+      };
+    }
     return {
       n, rows, decided, hit: decided ? hits / decided : null, actualUp,
       always: Math.max(actualUp, 1 - actualUp), alwaysUp: actualUp >= 0.5,
       upAvg: avg(callUp.map(r => r.actual)), dnAvg: avg(callDn.map(r => r.actual)), nUp: callUp.length, nDn: callDn.length,
       corr: sxx && syy ? sxy / Math.sqrt(sxx * syy) : null,
-      from: rows[0].b, to: rows[rows.length - 1].b
+      from: rows[0].b, to: rows[rows.length - 1].b, rate
     };
   }
 

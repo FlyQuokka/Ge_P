@@ -20,6 +20,8 @@
 #     data/stocks/weekly.json        全部股票每周最后一个收盘价，从有数据开始（走势对比页 compare.html 在全部历史里找相似走势用）
 #     data/stocks/shiller.csv        标普 500 从 1871 年起的月度数据（Robert Shiller 整理，开放数据集 datasets/s-and-p-500，
 #                                    ODC-PDDL 公共领域许可；从 GitHub 下载）。读不到就保留原来的文件
+#     data/stocks/rates.json         美、中、港、日、韩、欧元区（1999 年以前是德国、法国）央行的政策利率，每月一个数
+#                                    （国际清算银行 BIS 的公开数据 WS_CBPOL；走势对比页的“背景因素”用）。读不到就保留原来的文件
 #
 # 已经有文件的：下载最近约 130 天，和已存的收盘价比（重叠的日子要对得上）；如果中间有新的拆股、送转，已存的价格整体按比例换算；
 #   个股对不上就重新下载完整历史，指数对不上就保留原来的（新浪、腾讯的指数历史比已存的短，不能整个换掉）。
@@ -441,6 +443,38 @@ begin
   File.write(SHILLER, text) unless File.exist?(SHILLER) && File.read(SHILLER) == text
 rescue StandardError => e
   warn "标普 1871 年起的月度数据读不到：#{e.message}（保留原来的）"
+end
+
+# 各市场央行的政策利率（每月一个数；走势对比页把选的这段和相似时期的利率周期放在一起比）：国际清算银行 BIS 的公开数据，一次请求
+# 地区：US 美联储、CN 中国人民银行、HK 香港金管局、JP 日本银行、KR 韩国银行、XM 欧洲央行（1999 年起）、DE 德国央行和 FR 法国央行（1998 年以前）
+RATES = "#{DIR}/rates.json"
+RATE_AREAS = %w[US CN HK JP KR XM DE FR]
+begin
+  body = http_get("https://stats.bis.org/api/v1/data/WS_CBPOL/M.#{RATE_AREAS.join('+')}?format=csv&detail=dataonly&startPeriod=1960-01")
+  lines = body.lines.map(&:strip).reject(&:empty?)
+  head = lines.shift.to_s.split(",")
+  ia, it, iv = %w[REF_AREA TIME_PERIOD OBS_VALUE].map { |c| head.index(c) }
+  raise "格式变了（#{head.first(6).join(',')}）" unless ia && it && iv
+  by = Hash.new { |h, k| h[k] = {} }
+  lines.each do |l|
+    c = l.split(",")
+    next if c[iv].to_s.empty? || c[iv] == "NaN" || c[it].to_s !~ /\A\d{4}-\d{2}\z/
+    by[c[ia]][c[it]] = c[iv].to_f.round(4)
+  end
+  areas = RATE_AREAS.map do |a|
+    ms = by[a].keys.sort
+    raise "#{a} 只有 #{ms.size} 个月" if ms.size < 100
+    y0, m0 = ms.first.split("-").map(&:to_i)
+    y1, m1 = ms.last.split("-").map(&:to_i)
+    r = (0..((y1 - y0) * 12 + m1 - m0)).map { |k| t = y0 * 12 + m0 - 1 + k; by[a][format("%04d-%02d", t / 12, t % 12 + 1)] }
+    [a, { "m0" => ms.first, "r" => r }]
+  end
+  # 不写日期：数字没变就不改文件（git 里没有每天的改动）
+  text = "{\"src\":\"BIS WS_CBPOL, monthly\",\"areas\":{\n" + areas.map { |a, v| "#{a.to_json}:#{JSON.generate(v)}" }.join(",\n") + "\n}}\n"
+  File.write(RATES, text) unless File.exist?(RATES) && File.read(RATES) == text
+  puts "政策利率（BIS）：" + areas.map { |a, v| k = v["r"].rindex { |x| !x.nil? }; t = v["m0"].split("-").map(&:to_i); t = t[0] * 12 + t[1] - 1 + k; "#{a} #{v['r'][k]}%（#{format('%04d-%02d', t / 12, t % 12 + 1)}）" }.join("，")
+rescue StandardError => e
+  warn "政策利率（BIS）读不到：#{e.message}（保留原来的）"
 end
 
 # 五位有效数字就够比形状了（文件小一些）
