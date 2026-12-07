@@ -764,9 +764,9 @@
       <a href="https://www.apps09.revenue.nsw.gov.au/erevenue/calculators/fhba.php" target="_blank" rel="noopener">Revenue NSW 计算器</a>。</p>
     <p data-region="NSW" data-l="en"><b>Stamp duty</b> uses <a href="https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty" target="_blank" rel="noopener">Revenue NSW</a> 2026/27 rates (indexed to inflation every 1 July); the first home buyer concession between $800,000 and $1 million is an estimate, so use the <a href="https://www.apps09.revenue.nsw.gov.au/erevenue/calculators/fhba.php" target="_blank" rel="noopener">Revenue NSW calculator</a> for an exact figure.</p>
     <p data-region="VIC" data-l="zh"><b>印花税</b>按 <a href="https://www.sro.vic.gov.au/rates-taxes-duties-and-levies/general-land-transfer-duty-property-current-rates" target="_blank" rel="noopener">SRO Victoria</a>
-      现行税率计算（维州税率不按年调整）：自住且 $55 万以下有优惠税率；首次置业 $60 万以下免、$60–75 万减免（空地 2026 年 5 月 7 日起 $45 万以下免、$45–55 万减免）。
+      现行税率计算（维州税率不按年调整）：自住且 $55 万以下有优惠税率；首次置业 $60 万以下免、$60–75 万减免（买空地自己盖房也一样）。
       准确数字用 <a href="https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/land-transfer-stamp-duty-calculator" target="_blank" rel="noopener">SRO 计算器</a>。</p>
-    <p data-region="VIC" data-l="en"><b>Stamp duty</b> uses current <a href="https://www.sro.vic.gov.au/rates-taxes-duties-and-levies/general-land-transfer-duty-property-current-rates" target="_blank" rel="noopener">SRO Victoria</a> rates (Victoria does not index its rates): a home you will live in gets a concessional rate up to $550,000; first home buyers pay no duty up to $600,000 and a reduced amount up to $750,000 (vacant land from 7 May 2026: none up to $450,000, reduced up to $550,000). For an exact figure, use the <a href="https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/land-transfer-stamp-duty-calculator" target="_blank" rel="noopener">SRO calculator</a>.</p>
+    <p data-region="VIC" data-l="en"><b>Stamp duty</b> uses current <a href="https://www.sro.vic.gov.au/rates-taxes-duties-and-levies/general-land-transfer-duty-property-current-rates" target="_blank" rel="noopener">SRO Victoria</a> rates (Victoria does not index its rates): a home you will live in gets a concessional rate up to $550,000; first home buyers pay no duty up to $600,000 and a reduced amount up to $750,000 (the same applies to vacant land you will build a home on). For an exact figure, use the <a href="https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/land-transfer-stamp-duty-calculator" target="_blank" rel="noopener">SRO calculator</a>.</p>
 <p data-region="QLD" data-l="zh"><b>隐藏信息</b>：查地址时，网页直接查询昆州政府的公开地图服务 <a href="https://qldspatial.information.qld.gov.au/" target="_blank" rel="noopener">QSpatial</a>：
   地址和地块（地块是 lot 0 的 = community titles scheme，有 body corporate）、州遗产名录（Queensland Heritage Register）、
   洪泛区评估图（Floodplain Assessment Overlay，比较粗）、海岸侵蚀区和风暴潮区、酸性硫酸盐土调查范围、东南昆州区域规划；
@@ -3840,7 +3840,7 @@ function renderBudget() {
 function setBudget(v) {
   const k = state.criteria;
   k.maxPrice = v;
-  if (k.minPrice && k.minPrice > v) k.minPrice = 0;
+  if (v && k.minPrice > v) k.minPrice = 0;   // 清空预算（v = 0）时不动 ① 的最低价
   resetBudgetShown();
   criteriaChanged();
 }

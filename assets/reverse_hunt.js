@@ -494,6 +494,9 @@
     if (!addrs.length) return { street: streetObj, numbers: [], oddSummary: null, evenSummary: null, empty: true };
 
     const P = FS.projector(suburbScan.centerLat, suburbScan.centerLng);
+    // 门牌梅花用“数 + 时”起卦，时辰用现在的（和风水页 ④ 选“门牌号”时一样）；换个时辰卦可能不同，这是梅花本来的做法，不是错误
+    const now = new Date();
+    const hb = Math.floor((now.getHours() + 1) / 2) % 12;
 
     // 对街上每个真实门牌算：房屋点→最近道路中心线的真实朝向、正向飞星与全家八字紫微配合、门牌梅花 + 河图尾数、以及丁字路冲/反弓排查
     const evaluated = addrs.slice(0, 140).map(item => {
@@ -521,11 +524,11 @@
       const poiSha = form.items.filter(x => x.cat === "poi" && (x.level === "bad" || x.level === "warn"));
       const formPts = Math.max(-20, Math.min(12, form.items.reduce((s, x) => s + (x.pts || 0), 0)));
 
-      // 门牌数理：河图尾数五行 + 梅花门牌起卦体用（按门牌自身固定起卦，不随当前时钟每两小时飘移）
+      // 门牌数理：河图尾数五行 + 梅花门牌起卦体用（门牌数 + 现在的时辰，见上面的 hb）
       const lastDigit = item.numInt % 10;
       const digEl = DIGIT_EL[lastDigit];
       const digitBonus = prof.hasPeople ? (prof.elScores[digEl] > 1 ? 3 : prof.elScores[digEl] < -1 ? -2 : 0) : 0;
-      const mh = FS.castByNumber(item.numInt, null, item.numInt % 12);
+      const mh = FS.castByNumber(item.numInt, null, hb);
       const mhBonus = mh.verdict === "good" ? 3 : mh.verdict === "bad" ? -3 : mh.verdict === "mixed" ? -1 : 1;
 
       const totalScore = Math.max(15, Math.min(99, Math.round(ori.score + formPts * 0.65 + digitBonus + mhBonus)));
