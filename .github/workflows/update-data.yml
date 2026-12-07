@@ -126,6 +126,13 @@ jobs:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
         run: ruby scripts/update_fundamentals.rb
 
+      # ⑮ 房价页的「租」：西澳、新州、塔州每一笔押金登记，维州、昆州、南澳的季度租金中位数，ABS 租金指数（写到 data/rent/）
+      #    平时只查一下各来源有没有新文件，有才下载。要排在 ⑪ 之后（用 data/househunt/*/prices.json 的区域名单判断哪些区属于大珀斯等）
+      - name: Update rent data (state bond data, ABS rent index)
+        id: rent
+        continue-on-error: true
+        run: ruby scripts/update_rent.rb
+
       # 记录每个数据源连续失败了几天（写到 data/run_status.json）。
       # 网站偶尔临时出故障时会保留旧数据，不影响网页；连续 3 天都失败才算真的出问题。
       - name: Track failures
@@ -145,6 +152,7 @@ jobs:
           OUTCOME_FX: ${{ steps.fx.outcome }}
           OUTCOME_STOCKS: ${{ steps.stocks.outcome }}
           OUTCOME_FUNDAMENTALS: ${{ steps.fundamentals.outcome }}
+          OUTCOME_RENT: ${{ steps.rent.outcome }}
         run: ruby scripts/track_failures.rb
 
       - name: Save changes
@@ -165,5 +173,5 @@ jobs:
         if: steps.track.outputs.alert == 'true'
         run: |
           echo "有数据源连续失败，详情见上面 Track failures 这一步和 data/run_status.json"
-          echo "这次的结果：月度数据: ${{ steps.monthly.outcome }}，季度数据: ${{ steps.quarterly.outcome }}，长期数据: ${{ steps.longrun.outcome }}，黄金石油: ${{ steps.commodities.outcome }}，找房（西澳）: ${{ steps.househunt.outcome }}，找房（新州）: ${{ steps.househunt_nsw.outcome }}，找房（维州）: ${{ steps.househunt_vic.outcome }}，找房（昆州）: ${{ steps.househunt_qld.outcome }}，找房（南澳）: ${{ steps.househunt_sa.outcome }}，找房（塔州）: ${{ steps.househunt_tas.outcome }}，区域房价: ${{ steps.suburb_prices.outcome }}，汇率页: ${{ steps.fx.outcome }}，股票页: ${{ steps.stocks.outcome }}，基本面: ${{ steps.fundamentals.outcome }}"
+          echo "这次的结果：月度数据: ${{ steps.monthly.outcome }}，季度数据: ${{ steps.quarterly.outcome }}，长期数据: ${{ steps.longrun.outcome }}，黄金石油: ${{ steps.commodities.outcome }}，找房（西澳）: ${{ steps.househunt.outcome }}，找房（新州）: ${{ steps.househunt_nsw.outcome }}，找房（维州）: ${{ steps.househunt_vic.outcome }}，找房（昆州）: ${{ steps.househunt_qld.outcome }}，找房（南澳）: ${{ steps.househunt_sa.outcome }}，找房（塔州）: ${{ steps.househunt_tas.outcome }}，区域房价: ${{ steps.suburb_prices.outcome }}，汇率页: ${{ steps.fx.outcome }}，股票页: ${{ steps.stocks.outcome }}，基本面: ${{ steps.fundamentals.outcome }}，租金: ${{ steps.rent.outcome }}"
           exit 1

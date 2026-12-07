@@ -31,9 +31,9 @@ window.GEP_GROUPS = { property: ["房产", "Property"], personal: ["个人", "Pe
 window.GEP_TOOLS = [
   { id: "houseprices", group: "property", status: "live", icon: "house-chart", color: "blue", href: "houseprices.html",
     name: "房价监控", name_en: "House prices",
-    desc: "澳洲八大首府城市每月的房价中位数、1970 年以来的长期走势，以及和世界各国的对比。",
-    desc_en: "Monthly median prices for Australia's eight capital cities, long-run trends since 1970, and comparisons with other countries.",
-    sources: ["monthly", "quarterly", "longrun"] },
+    desc: "澳洲八大首府城市每月的房价中位数、1970 年以来的长期走势，以及和世界各国的对比；切换到「租房」看各城市的租金。",
+    desc_en: "Monthly median prices for Australia's eight capital cities, long-run trends since 1970, and comparisons with other countries; switch to Rent for each city's rents.",
+    sources: ["monthly", "quarterly", "longrun", "rent"] },
   { id: "househunt", group: "property", status: "live", icon: "search-house", color: "green", href: "househunt.html",
     name: "找房助手", name_en: "Home finder",
     desc: "设好条件去看房源，对比各区房价走势；把看中的地址放进来，自动查洪水、山火、strata、学区、犯罪率，再算贷款和印花税。",

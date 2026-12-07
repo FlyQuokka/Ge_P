@@ -5,6 +5,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="assets/i18n.js?v=1"></script>
+<script>
+// 买 / 租（2026-12-07 加入）：页面显示出来之前先定好看哪一种，免得先闪一下另一种。
+// 记在浏览器里（ge_p_houseprices，只存 { mode }）；网址后面加 #rent 或 #buy 时以网址为准
+(function () {
+  let m = "buy";
+  try { const s = JSON.parse(localStorage.getItem("ge_p_houseprices") || "null"); if (s && s.mode === "rent") m = "rent"; } catch (e) {}
+  if (location.hash === "#rent" || location.hash === "#buy") m = location.hash.slice(1);
+  document.documentElement.dataset.hpMode = m;
+})();
+</script>
 <title data-en="Perth house prices">Perth 房价监控</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css?v=4">
@@ -107,18 +117,63 @@
 
   .error { color: #d03b3b; }
 
+  /* 买 / 租 切换：只显示当前那一种（html 上的 data-hp-mode 由 <head> 里的小脚本先设好） */
+  html[data-hp-mode="rent"] .buy-only, html:not([data-hp-mode="rent"]) .rent-only { display: none !important; }
+  .page-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 6px; }
+  .page-head h1 { margin: 0; }
+  .mode-seg button { font-size: 15px; font-weight: 600; padding: 7px 18px; }
+  .tile .unit { font-size: 16px; font-weight: 500; color: var(--ink-2); margin-left: 4px; letter-spacing: 0; }
+  .rent-note { margin-top: 12px; }
+
   @media (max-width: 520px) {
     .tile .value { font-size: 30px; }
     .chart-box { height: 250px; }
+    .mode-seg button { padding: 6px 14px; }
   }
 </style>
 </head>
 <body>
 <header class="site-header" id="siteHeader" data-page="houseprices"></header>
-<script src="assets/tools.js?v=11"></script>
+<script src="assets/tools.js?v=12"></script>
 <script src="assets/site.js?v=5"></script>
 <main>
-  <h1 data-en="Perth house prices">Perth 房价监控</h1>
+  <div class="page-head">
+    <h1><span class="buy-only" data-en="Perth house prices">Perth 房价监控</span><span class="rent-only" data-en="Perth rents">Perth 租金监控</span></h1>
+    <div class="seg mode-seg" id="modeSeg" role="group" aria-label="买房 / 租房" data-en-aria-label="Buy / Rent">
+      <button type="button" data-v="buy" data-en="Buy">买房</button>
+      <button type="button" data-v="rent" data-en="Rent">租房</button>
+    </div>
+  </div>
+  <script>
+  // 买 / 租 两个按钮：切换显示、记住选择；页面下面的程序听 hp:mode 事件再去画图
+  (function () {
+    const root = document.documentElement, btns = document.querySelectorAll("#modeSeg button");
+    window.hpShowMode = m => {
+      root.dataset.hpMode = m;
+      btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.v === m));
+      document.title = m === "rent" ? T("Perth 租金监控", "Perth rents") : T("Perth 房价监控", "Perth house prices");
+    };
+    hpShowMode(root.dataset.hpMode === "rent" ? "rent" : "buy");
+    // 切到 m，再通知下面的程序画图。点按钮才记住选择；网址带 #rent / #buy 只是这一次这样看
+    const switchTo = (m, save) => {
+      if (m === root.dataset.hpMode) return;
+      hpShowMode(m);
+      if (save) {
+        try { localStorage.setItem("ge_p_houseprices", JSON.stringify({ mode: m })); } catch (e) {}
+        if (location.hash === "#rent" || location.hash === "#buy") history.replaceState(null, "", location.pathname + location.search);
+      }
+      window.dispatchEvent(new CustomEvent("hp:mode", { detail: m }));
+    };
+    btns.forEach(b => b.addEventListener("click", () => switchTo(b.dataset.v, true)));
+    // 已经在这页时，网址后面改成 #rent 或 #buy（例如在地址栏里改）也照着切换
+    window.addEventListener("hashchange", () => {
+      if (location.hash === "#rent" || location.hash === "#buy") switchTo(location.hash.slice(1), false);
+    });
+  })();
+  </script>
+
+  <!-- ==================== 买房（原来的房价页，内容不变） ==================== -->
+  <div id="buyView" class="buy-only">
   <p class="sub"><span id="latest" data-en="Loading…">加载中…</span></p>
 
   <!-- ========== 月度数据（realestate.com.au / PropTrack） ========== -->
@@ -310,8 +365,131 @@
     <div class="chart-box tall"><canvas id="cmpChart"></canvas></div>
     <p class="hint strip-hint" id="cmpNote"></p>
   </section>
+  </div><!-- /buyView -->
+
+  <!-- ==================== 租房（2026-12-07 加入；数据在 data/rent/，由 scripts/update_rent.rb 每天更新） ==================== -->
+  <div id="rentView" class="rent-only">
+  <p class="sub"><span id="rentLatest" data-en="Loading…">加载中…</span></p>
+  <div class="tiles" id="rentTiles"></div>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 data-en="Perth rent on new leases, each month">Perth 新租约周租中位数（每月）</h2>
+        <p class="hint" data-en="Leases signed that month (the bond lodged with the state): list their weekly rents from low to high and take the one in the middle. Greater Perth, houses and units together (WA's open data does not record the type of home)">当月新签的租约（租客交押金、在州政府登记的）周租从低到高排，取正中间那个。大珀斯范围，独立屋和公寓一起算（西澳的公开数据不记录房型）</p>
+      </div>
+    </div>
+    <div class="chart-box"><canvas id="rentMonthlyChart"></canvas></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 data-en="Rents by city">各城市租金</h2>
+        <p class="hint" data-en="Median weekly rent on new leases in each city's latest quarter, highest to lowest">各城市最新一季新租约的周租中位数，按「全部」从高到低排列</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-en="City">城市</th>
+            <th data-en="Quarter">季度</th>
+            <th data-en="All homes">全部</th>
+            <th data-en="Annual change">年度变化</th>
+            <th data-en="3-bed houses">三房独立屋</th>
+            <th data-en="2-bed units">两房公寓</th>
+            <th><span data-en="Rent index, annual change">租金指数年度变化</span><span id="rentCpiMonth"></span></th>
+          </tr>
+        </thead>
+        <tbody id="rentTable"></tbody>
+      </table>
+    </div>
+    <p class="hint rent-note" data-l="zh">* 布里斯班只有布里斯班市政府（Brisbane City Council）范围的数字，不含 Logan、Ipswich、Moreton Bay 等周边地区，所以比整个大布里斯班高一些。
+      珀斯、悉尼、霍巴特是 ABS 划的大城市区（Greater Perth 等），墨尔本、阿德莱德是州政府报告里的都市区（Metro）。
+      珀斯的公开数据没有房型，所以没有三房独立屋、两房公寓的数字；达尔文、堪培拉没有公开的押金数据，只有租金指数。各州公布得有早有晚，所以最新的季度不一样。</p>
+    <p class="hint rent-note" data-l="en">* Brisbane covers the Brisbane City Council area only, without Logan, Ipswich, Moreton Bay and other surrounding areas, so it runs a little higher than Greater Brisbane as a whole.
+      Perth, Sydney and Hobart are the ABS greater capital city areas (Greater Perth and so on); Melbourne and Adelaide are the metropolitan areas used in the state reports.
+      Perth's open data does not record the type of home, so there are no 3-bed house or 2-bed unit figures; Darwin and Canberra have no open bond data, only the rent index. Each state publishes at a different time, so the latest quarter differs.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 data-en="Rent on new leases by city, each quarter">各城市新租约周租中位数（每季）</h2>
+        <p class="hint" id="rentCityHint"></p>
+      </div>
+      <div class="controls">
+        <div class="seg" id="rentType">
+          <button type="button" data-v="all" aria-pressed="true" data-en="All homes">全部</button>
+          <button type="button" data-v="house3" data-en="3-bed houses">三房独立屋</button>
+          <button type="button" data-v="unit2" data-en="2-bed units">两房公寓</button>
+        </div>
+      </div>
+    </div>
+    <div class="legend" id="rentLegend"></div>
+    <div class="chart-box tall"><canvas id="rentCityChart"></canvas></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 data-en="Annual rent growth · long run (ABS rent index)">租金年度涨幅 · 长期（ABS 租金指数）</h2>
+        <p class="hint" data-en="How much the rent on all current leases (including tenants who have been there for years) rose compared with a year earlier. One figure a quarter from 1973, one a month from July 2023">所有在租的租约（包括已经住了好几年的老租客）的租金比一年前涨了多少。1973 年起每季度一个数，2023 年 7 月起每月一个数</p>
+      </div>
+      <div class="controls">
+        <label><span data-en="Compare:">对比：</span><select id="rentCpiCity"></select></label>
+        <div class="seg" id="rentCpiRange">
+          <button type="button" data-v="10" data-en="10 yrs">10 年</button>
+          <button type="button" data-v="20" aria-pressed="true" data-en="20 yrs">20 年</button>
+          <button type="button" data-v="0" data-en="All">全部</button>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--series-1)"></i><span data-en="Perth">珀斯</span></span>
+      <span><i style="background:var(--series-2)"></i><span id="rentCpiName"></span></span>
+    </div>
+    <div class="chart-box"><canvas id="rentCpiChart"></canvas></div>
+  </section>
+  </div><!-- /rentView -->
 
   <footer>
+    <div class="rent-only">
+    <p data-l="zh"><b>新租约周租中位数</b>：把一段时间里新签的租约（租客交押金、在州政府登记的）按周租从低到高排，取正中间的那个。
+    已经在租的老租约不算，所以它反映的是「现在去租要多少钱」，比所有租户实际付的租金高，变化也更快；每个月新租出去的房子不一样，数字会上下跳动，看趋势比看单个月更可靠。
+    周租低于 $50 的当成录入错误不算；按季度的数字是把三个月的租约合在一起算的。</p>
+    <p data-l="en"><b>Median rent on new leases</b>: take the leases signed in a period (the bond lodged with the state government), list their weekly rents from low to high and pick the one in the middle.
+    Existing leases are not included, so it shows what it costs to rent now; it is higher than what all tenants pay on average and moves faster. The homes let each month differ,
+    so the figure jumps around — the trend is more reliable than any single month. Weekly rents under $50 are treated as typing errors; quarterly figures pool all three months' leases.</p>
+    <p data-l="zh"><b>来源</b>（都是政府开放数据，按各自的许可注明出处）：
+    珀斯 — 西澳政府押金登记数据（Rental bond lodgements，© Government of Western Australia，CC BY 4.0，经
+    <a href="https://housing-data-exchange.ahdap.org/dataset/west-australia-rental-bonds-data-2023-current" target="_blank" rel="noopener">National Housing Data Exchange</a> 发布），按区名和邮编算进大珀斯；
+    悉尼 — <a href="https://www.nsw.gov.au/housing-and-construction/rental-forms-surveys-and-data/rental-bond-data" target="_blank" rel="noopener">NSW Fair Trading 押金登记数据</a>（CC BY）；
+    墨尔本 — <a href="https://discover.data.vic.gov.au/dataset/rental-report-quarterly-quarterly-median-rents-by-lga" target="_blank" rel="noopener">Homes Victoria Rental Report</a>（© State of Victoria，CC BY 4.0）；
+    布里斯班 — <a href="https://www.rta.qld.gov.au/forms-resources/rta-data-releases/median-rents-quarterly-data" target="_blank" rel="noopener">Residential Tenancies Authority 季度租金中位数</a>（© The State of Queensland Residential Tenancies Authority，CC BY 3.0 AU）；
+    阿德莱德 — <a href="https://data.sa.gov.au/data/dataset/private-rent-report" target="_blank" rel="noopener">Consumer and Business Services Private Rent Report</a>（© Government of South Australia，CC BY 4.0）；
+    霍巴特 — <a href="https://data.gov.au/data/organization/department-of-justice-tasmania" target="_blank" rel="noopener">塔州司法部押金登记数据</a>（Rental Bond and Rental Data，© State of Tasmania，CC BY 4.0；不含社区住房）。
+    按区名和邮编判断大珀斯、大悉尼、大霍巴特范围时用的是 ABS 的统计区（ASGS）。各州的口径不完全一样，城市之间比较时看大概。</p>
+    <p data-l="en"><b>Sources</b> (all government open data, credited under their licences):
+    Perth — Western Australian rental bond lodgements (© Government of Western Australia, CC BY 4.0, published through the
+    <a href="https://housing-data-exchange.ahdap.org/dataset/west-australia-rental-bonds-data-2023-current" target="_blank" rel="noopener">National Housing Data Exchange</a>), placed in Greater Perth by suburb and postcode;
+    Sydney — <a href="https://www.nsw.gov.au/housing-and-construction/rental-forms-surveys-and-data/rental-bond-data" target="_blank" rel="noopener">NSW Fair Trading rental bond data</a> (CC BY);
+    Melbourne — <a href="https://discover.data.vic.gov.au/dataset/rental-report-quarterly-quarterly-median-rents-by-lga" target="_blank" rel="noopener">Homes Victoria Rental Report</a> (© State of Victoria, CC BY 4.0);
+    Brisbane — <a href="https://www.rta.qld.gov.au/forms-resources/rta-data-releases/median-rents-quarterly-data" target="_blank" rel="noopener">Residential Tenancies Authority median rents</a> (© The State of Queensland Residential Tenancies Authority, CC BY 3.0 AU);
+    Adelaide — <a href="https://data.sa.gov.au/data/dataset/private-rent-report" target="_blank" rel="noopener">Consumer and Business Services Private Rent Report</a> (© Government of South Australia, CC BY 4.0);
+    Hobart — <a href="https://data.gov.au/data/organization/department-of-justice-tasmania" target="_blank" rel="noopener">Tasmanian Department of Justice rental bond data</a> (© State of Tasmania, CC BY 4.0; community housing excluded).
+    Greater Perth, Greater Sydney and Greater Hobart are worked out from suburbs and postcodes using the ABS statistical areas (ASGS). The states measure things slightly differently, so treat comparisons between cities as a guide.</p>
+    <p data-l="zh"><b>租金指数</b>来自澳大利亚统计局 (ABS)
+    <a href="https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia" target="_blank" rel="noopener">消费者物价指数（CPI）</a>里的租金（Rents），
+    调查的是所有在租的私人租约（包括住了好几年的老租约），所以涨跌比新租约平缓，常常晚几个月才跟上。2023 年 6 月以前用旧版每季度的 CPI（1972 年起，2025 年 9 月季度后停止更新），
+    之后用新版每月的 CPI。这里只看它比一年前涨了多少（© Commonwealth of Australia，CC BY 4.0）。</p>
+    <p data-l="en">The <b>rent index</b> is the Rents component of the Australian Bureau of Statistics (ABS)
+    <a href="https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia" target="_blank" rel="noopener">Consumer Price Index</a>.
+    It surveys all current private leases (including ones that have run for years), so it moves more gently than new-lease rents and often catches up months later. Until June 2023 the chart uses the old quarterly CPI
+    (from 1972; it stopped after the September quarter 2025), and the new monthly CPI after that. Only the change on a year earlier is shown (© Commonwealth of Australia, CC BY 4.0).</p>
+    </div>
+    <div class="buy-only">
     <p data-l="zh"><b>月度数据</b>来自 realestate.com.au 旗下 PropTrack 每月初发布的
     <a href="https://www.proptrack.com.au/home-price-index/" target="_blank" rel="noopener">Home Price Index</a>。
     中位价、月度变化、年度变化都是当月报告公布的数值。PropTrack 每个月会重新修订历史数据，
@@ -354,10 +532,11 @@
     Every country and city is measured differently (Paris is existing apartments, Brussels existing houses, Beijing existing homes from 2011 only;
     China's national index is the 70-city index, which starts in 2005 and which many studies think understates actual growth), so use them to compare trends and cycles, not price levels.
     Converting to one currency uses each period's average exchange rate, so the lines include the currency's own movements; "inflation-adjusted" then uses consumer prices in that currency's country.</p>
+    </div>
     <p><span data-en="Data is checked and updated daily by GitHub Actions · last checked: ">数据由 GitHub Actions 每天自动检查更新 · 上次检查：</span><span id="lastChecked">—</span></p>
   </footer>
 </main>
-<script>GEP.applyLang();</script>
+<script>GEP.applyLang(); hpShowMode(document.documentElement.dataset.hpMode);   // 英文时 applyLang 会把标题换回房价页的，再按当前模式设一次</script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
@@ -374,7 +553,9 @@ const M_TOTALS = GEP.en ? { "Capital cities": "Capital cities", "National": "Nat
 const TYPE_CN = GEP.en ? { house: "Houses", unit: "Units" } : { house: "独立屋", unit: "公寓" };
 const SOURCE_CN = {
   abelson2004: T("Abelson & Chung (2004) 论文整理", "Abelson & Chung (2004) paper"),
-  abs: T("ABS 季度成交中位价", "ABS quarterly median sale prices")
+  abs: T("ABS 季度成交中位价", "ABS quarterly median sale prices"),
+  cpi_q: T("ABS 旧版 CPI（每季度）", "ABS CPI, old quarterly series"),   // 租房：长期租金涨幅图
+  cpi_m: T("ABS 新版 CPI（每月）", "ABS monthly CPI")
 };
 const SERIES_COLORS = ["--series-1", "--series-2", "--series-3", "--series-4"];
 
@@ -1126,6 +1307,188 @@ function renderAllCharts() {
 }
 
 // ============================================================
+//  租房（2026-12-07 加入）：data/rent/ 里的 CSV，由 scripts/update_rent.rb 每天更新
+//    monthly.csv / quarterly.csv：新租约周租中位数（各州政府的押金 / 租金数据）
+//    cpi_monthly.csv / cpi_quarterly.csv：ABS CPI 里的租金指数（这里只用"比一年前 %"）
+//  第一次切到「租房」时才读这些文件
+// ============================================================
+const RENT_CITIES = ["Perth", "Sydney", "Melbourne", "Brisbane", "Adelaide", "Hobart"];   // 有新租约中位数的城市
+const CAPITALS = ["Sydney", "Melbourne", "Brisbane", "Adelaide", "Perth", "Hobart", "Darwin", "Canberra"];
+const RENT_COLORS = { Perth: "--series-1", Sydney: "--series-2", Melbourne: "--series-3", Brisbane: "--series-4", Adelaide: "--c-violet", Hobart: "--c-slate" };
+let rent = null;          // rent.monthly[城市][房型] = [{ p: "2026-09", v: 中位数, n: 笔数 }]，quarterly 一样；rent.cpiM[城市]._ = [{ p, yoy }]，cpiQ 一样
+let rentLoading = null;
+let rentType = "all", rentCpiYears = 20;
+let buyReady = false;     // 「买房」的数据读好、画过图了
+
+// 新租约的城市名：布里斯班的数字只有布里斯班市，写明
+const rentCityName = c => c === "Brisbane" ? T("布里斯班市", "Brisbane City") : (GEP.en ? c : M_CITIES[c] || c);
+// 租金指数的城市名（ABS 的布里斯班是整个大布里斯班）
+const cpiCityName = c => c === "Australia" ? T("全澳（八大首府）", "Australia (8 capitals)") : (GEP.en ? c : M_CITIES[c] || c);
+const rs = (table, city, type = "_") => (rent[table][city] && rent[table][city][type]) || [];
+const perWeek = v => money(v) + T(" / 周", " a week");
+const signedPct = v => v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(1) + "%";
+const quarterShort = q => T(q.slice(0, 4) + " 年第 " + q[6] + " 季", "Q" + q[6] + " " + q.slice(0, 4));
+const ordinal = n => n + ([, "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || "th");
+// "2026-09" 往前 / 往后 n 个月；"2026-Q3" 往前 / 往后 n 个季度
+function shiftPeriod(p, n) {
+  const y = Number(p.slice(0, 4));
+  if (p[5] === "Q") { const t = y * 4 + Number(p[6]) - 1 + n; return Math.floor(t / 4) + "-Q" + (t % 4 + 1); }
+  const t = y * 12 + Number(p.slice(5)) - 1 + n;
+  return Math.floor(t / 12) + "-" + String(t % 12 + 1).padStart(2, "0");
+}
+
+async function loadRent() {
+  const num = s => (s == null || s === "") ? null : Number(s);
+  const table = async name => {
+    const { head, rows } = await readCsv(`data/rent/${name}.csv`);
+    const out = {};
+    for (const r of rows) {
+      const o = {};
+      head.forEach((h, i) => { o[h] = r[i]; });
+      ((out[o.city] ??= {})[o.type || "_"] ??= []).push({ p: o.month || o.quarter, v: num(o.median), n: num(o.count), yoy: num(o.yoy) });
+    }
+    for (const c in out) for (const t in out[c]) out[c][t].sort((a, b) => a.p.localeCompare(b.p));
+    return out;
+  };
+  const [m, q, cm, cq] = await Promise.all(["monthly", "quarterly", "cpi_monthly", "cpi_quarterly"].map(table));
+  rent = { monthly: m, quarterly: q, cpiM: cm, cpiQ: cq };
+}
+
+// 最新一个月 ABS 租金指数比一年前涨了多少
+function cpiLatest() {
+  const month = last(rs("cpiM", "Perth").filter(p => p.yoy != null)).p;
+  return { month, of: c => { const p = rs("cpiM", c).find(x => x.p === month); return p ? p.yoy : null; } };
+}
+
+function renderRentTiles() {
+  const pm = rs("monthly", "Perth", "all").filter(p => p.v != null);
+  if (!pm.length || !rs("cpiM", "Perth").length) throw new Error(T("租金数据不完整", "the rent data is incomplete"));
+  const now = last(pm), prev = pm.find(p => p.p === shiftPeriod(now.p, -1)), ago = pm.find(p => p.p === shiftPeriod(now.p, -12));
+  const change = (a, b) => b ? (a.v - b.v) / b.v * 100 : null;
+  const cpi = cpiLatest();
+  const ranked = CAPITALS.filter(c => cpi.of(c) != null).sort((a, b) => cpi.of(b) - cpi.of(a));
+  const rank = ranked.indexOf("Perth") + 1;
+  document.getElementById("rentLatest").textContent =
+    T(`最新数据：珀斯新租约 ${monthLabel(now.p)} · ABS 租金指数 ${monthLabel(cpi.month)} · 来源：各州政府押金 / 租金数据、ABS`,
+      `Latest data: Perth new leases ${monthLabel(now.p)} · ABS rent index ${monthLabel(cpi.month)} · sources: state government bond and rent data, ABS`);
+  const diff = ago ? now.v - ago.v : null;
+  const diffText = diff == null ? "" : diff >= 0
+    ? T(` · 比一年前每周多 <b>${money(diff)}</b>（一年约多付 ${money(diff * 52)}）`, ` · <b>${money(diff)}</b> a week more than a year ago (about ${money(diff * 52)} a year)`)
+    : T(` · 比一年前每周少 <b>${money(-diff)}</b>`, ` · <b>${money(-diff)}</b> a week less than a year ago`);
+  document.getElementById("rentTiles").innerHTML = `
+    <div class="card tile">
+      <div class="label">${T("Perth 新租约周租中位数 · ", "Perth median rent on new leases · ")}${monthLabel(now.p)}</div>
+      <div class="value">${money(now.v)}<span class="unit">${T("/ 周", "a week")}</span></div>
+      <div class="deltas">
+        <span>${T("月度", "Month")} <b>${pct(change(now, prev))}</b></span>
+        <span>${T("年度", "Year")} <b>${pct(change(now, ago))}</b></span>
+      </div>
+      <p class="peak">${T(`约合每月 <b>${money(now.v * 52 / 12)}</b>（周租 × 52 ÷ 12）`, `About <b>${money(now.v * 52 / 12)}</b> a month (weekly × 52 ÷ 12)`)}${diffText}</p>
+    </div>
+    <div class="card tile">
+      <div class="label">${T("Perth 所有租约的租金 · 比一年前", "Perth rent on all leases · vs a year earlier")}</div>
+      <div class="value">${signedPct(cpi.of("Perth"))}</div>
+      <div class="deltas">
+        <span>${T("全澳", "Australia")} <b>${signedPct(cpi.of("Australia"))}</b></span>
+        ${rank ? `<span>${T(`八大首府里第 <b>${rank}</b> 高`, `<b>${ordinal(rank)}</b> highest of the ${ranked.length} capitals`)}</span>` : ""}
+      </div>
+      <p class="peak">${T(`ABS 租金指数，${monthLabel(cpi.month)}。它包括已经在租的老租约，所以比新租约涨得慢、也更平稳`,
+        `ABS rent index, ${monthLabel(cpi.month)}. It includes existing leases, so it rises more slowly and smoothly than rent on new leases`)}</p>
+    </div>`;
+}
+
+function renderRentTable() {
+  const cpi = cpiLatest();
+  document.getElementById("rentCpiMonth").textContent = T(`（${monthLabel(cpi.month)}）`, ` (${monthLabel(cpi.month)})`);
+  const rows = CAPITALS.map(c => {
+    const all = rs("quarterly", c, "all").filter(p => p.v != null);
+    const q = all.length ? last(all) : null;
+    const ago = q && all.find(p => p.p === shiftPeriod(q.p, -4));
+    const typ = t => { const p = q && rs("quarterly", c, t).find(x => x.p === q.p); return p && p.v != null ? p.v : null; };
+    return { c, q, yoy: ago ? (q.v - ago.v) / ago.v * 100 : null, h3: typ("house3"), u2: typ("unit2"), cpi: cpi.of(c) };
+  }).sort((a, b) => (b.q ? b.q.v : -1) - (a.q ? a.q.v : -1));
+  const name = c => (GEP.en ? rentCityName(c) : c + `<span class="city-cn">${rentCityName(c)}</span>`) + (c === "Brisbane" ? " *" : "");
+  const cell = v => v == null ? "—" : money(v);
+  document.getElementById("rentTable").innerHTML = rows.map(r => `<tr class="${r.c === "Perth" ? "perth" : ""}">
+      <td>${name(r.c)}</td>
+      <td>${r.q ? quarterShort(r.q.p) : "—"}</td>
+      <td>${r.q ? money(r.q.v) : "—"}</td>
+      <td>${pct(r.yoy)}</td>
+      <td>${cell(r.h3)}</td>
+      <td>${cell(r.u2)}</td>
+      <td>${pct(r.cpi)}</td>
+    </tr>`).join("") +
+    `<tr class="total first-total"><td>${cpiCityName("Australia")}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>${pct(cpi.of("Australia"))}</td></tr>`;
+}
+
+function renderRentMonthly() {
+  const pm = rs("monthly", "Perth", "all").filter(p => p.v != null);
+  const count = {};
+  pm.forEach(p => { count[p.p] = p.n; });
+  lineChart("rentMonthlyChart", pm.map(p => p.p),
+    [{ label: T("周租中位数", "Median weekly rent"), color: "--series-1", values: pm.map(p => p.v) }],
+    { points: true, autoSkip: true, value: perWeek, axis: v => "$" + v,
+      title: m => monthLabel(m) + (count[m] ? T(`（${count[m].toLocaleString("en-AU")} 笔新租约）`, ` (${count[m].toLocaleString("en-AU")} new leases)`) : ""),
+      tick: m => T(m.slice(2, 4) + "年" + Number(m.slice(5)) + "月", GEP.fmt.monthName(Number(m.slice(5))) + " " + m.slice(2, 4)) });
+}
+
+function renderRentCities() {
+  const sets = RENT_CITIES.map(c => ({ c, list: rs("quarterly", c, rentType).filter(p => p.v != null) })).filter(s => s.list.length);
+  const quarters = [...new Set(sets.flatMap(s => s.list.map(p => p.p)))].sort();
+  document.getElementById("rentLegend").innerHTML = sets.map(s =>
+    `<span><i style="background:var(${RENT_COLORS[s.c]})"></i>${rentCityName(s.c)}</span>`).join("");
+  const typeName = T({ all: "全部住宅", house3: "三房独立屋", unit2: "两房公寓" }[rentType], { all: "All homes", house3: "3-bedroom houses", unit2: "2-bedroom units" }[rentType]);
+  document.getElementById("rentCityHint").textContent = typeName + T("，每季度新签租约的周租中位数", ": median weekly rent on leases signed each quarter") +
+    (rentType === "all" ? "" : T("。珀斯的公开数据没有房型，所以这里没有珀斯", ". Perth's open data has no home types, so Perth is not shown"));
+  lineChart("rentCityChart", quarters, sets.map(s => {
+    const by = new Map(s.list.map(p => [p.p, p.v]));
+    return { label: rentCityName(s.c), color: RENT_COLORS[s.c], values: quarters.map(q => by.has(q) ? by.get(q) : null) };
+  }), { title: quarterLabel, value: perWeek, axis: v => "$" + v, tick: q => q.endsWith("Q1") ? q.slice(0, 4) : "" });
+}
+
+function renderRentCpi() {
+  const other = document.getElementById("rentCpiCity").value;
+  // 2023 年 6 月以前用旧版每季度的 CPI，之后用新版每月的
+  const pts = c => rs("cpiQ", c).filter(p => p.yoy != null && p.p < "2023-Q3").map(p => ({ p: p.p, x: periodX(p.p), y: p.yoy, src: "cpi_q" }))
+    .concat(rs("cpiM", c).filter(p => p.yoy != null && p.p >= "2023-07").map(p => ({ p: p.p, x: periodX(p.p), y: p.yoy, src: "cpi_m" })));
+  const perth = pts("Perth");
+  const end = Math.floor(last(perth).x);
+  document.getElementById("rentCpiName").textContent = cpiCityName(other);
+  xyChart("rentCpiChart", [
+    { label: cpiCityName("Perth"), color: "--series-1", points: perth },
+    { label: cpiCityName(other), color: "--series-2", points: pts(other) }
+  ], { start: rentCpiYears ? end - rentCpiYears + 1 : Math.floor(perth[0].x), zeroLine: true, showSource: true,
+       value: v => (v > 0 ? "+" : "") + v.toFixed(1) + "%", axis: v => v + "%" });
+}
+
+function renderRentCharts() {
+  renderRentMonthly();
+  renderRentCities();
+  renderRentCpi();
+}
+
+// 切到「租房」：第一次先读数据、放好按钮，之后每次重画图（隐藏时画的图大小不对）
+async function showRent() {
+  if (!rentLoading) {
+    rentLoading = loadRent().then(() => {
+      const sel = document.getElementById("rentCpiCity");
+      sel.innerHTML = ["Australia", ...CAPITALS.filter(c => c !== "Perth")]
+        .map(c => `<option value="${c}">${c === "Australia" || GEP.en ? cpiCityName(c) : c + " " + cpiCityName(c)}</option>`).join("");
+      sel.addEventListener("change", renderRentCpi);
+      segButtons("rentType", btn => { rentType = btn.dataset.v; renderRentCities(); });
+      segButtons("rentCpiRange", btn => { rentCpiYears = Number(btn.dataset.v); renderRentCpi(); });
+      renderRentTiles();
+      renderRentTable();
+    }).catch(e => {
+      rent = null;
+      document.getElementById("rentLatest").innerHTML = `<span class="error">${T("租金数据加载失败：", "Could not load the rent data: ")}${e.message}</span>`;
+    });
+  }
+  await rentLoading;
+  if (rent) renderRentCharts();
+}
+
+// ============================================================
 //  启动
 // ============================================================
 function segButtons(id, onPick) {
@@ -1214,10 +1577,19 @@ function segButtons(id, onPick) {
   renderTiles();
   renderTable();
   renderAllCharts();
+  buyReady = true;
 
   // 系统切换深色/浅色模式时重新画图
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderAllCharts);
 })();
+
+// 买 / 租 切换（按钮在页面顶部）：切到哪一种就重画那一种的图
+window.addEventListener("hp:mode", e => {
+  if (e.detail === "rent") showRent();
+  else if (buyReady) renderAllCharts();
+});
+if (document.documentElement.dataset.hpMode === "rent") showRent();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (rent) renderRentCharts(); });
 </script>
 </body>
 </html>

@@ -1,0 +1,231 @@
+quarter,city,area,type,median,count
+2023-Q1,Sydney,Greater Sydney,all,630,61025
+2023-Q1,Sydney,Greater Sydney,house3,600,7039
+2023-Q1,Sydney,Greater Sydney,unit2,650,18625
+2023-Q1,Melbourne,Metro Melbourne,all,485,45797
+2023-Q1,Melbourne,Metro Melbourne,house3,465,9151
+2023-Q1,Melbourne,Metro Melbourne,unit2,520,14996
+2023-Q1,Brisbane,Brisbane City (LGA),all,500,22003
+2023-Q1,Brisbane,Brisbane City (LGA),house3,595,2443
+2023-Q1,Brisbane,Brisbane City (LGA),unit2,550,4892
+2023-Q1,Adelaide,Metro Adelaide,all,430,12885
+2023-Q1,Adelaide,Metro Adelaide,house3,500,3928
+2023-Q1,Adelaide,Metro Adelaide,unit2,400,2419
+2023-Q1,Hobart,Greater Hobart,all,500,2194
+2023-Q1,Hobart,Greater Hobart,house3,550,653
+2023-Q1,Hobart,Greater Hobart,unit2,450,448
+2023-Q2,Perth,Greater Perth,all,540,14971
+2023-Q2,Sydney,Greater Sydney,all,650,56605
+2023-Q2,Sydney,Greater Sydney,house3,620,6415
+2023-Q2,Sydney,Greater Sydney,unit2,700,17139
+2023-Q2,Melbourne,Metro Melbourne,all,500,38397
+2023-Q2,Melbourne,Metro Melbourne,house3,480,8378
+2023-Q2,Melbourne,Metro Melbourne,unit2,525,11837
+2023-Q2,Brisbane,Brisbane City (LGA),all,540,18632
+2023-Q2,Brisbane,Brisbane City (LGA),house3,600,2195
+2023-Q2,Brisbane,Brisbane City (LGA),unit2,580,4330
+2023-Q2,Adelaide,Metro Adelaide,all,460,10215
+2023-Q2,Adelaide,Metro Adelaide,house3,505,3705
+2023-Q2,Adelaide,Metro Adelaide,unit2,410,2009
+2023-Q2,Hobart,Greater Hobart,all,490,1972
+2023-Q2,Hobart,Greater Hobart,house3,520,644
+2023-Q2,Hobart,Greater Hobart,unit2,447.5,426
+2023-Q3,Perth,Greater Perth,all,550,15126
+2023-Q3,Sydney,Greater Sydney,all,680,62310
+2023-Q3,Sydney,Greater Sydney,house3,650,6753
+2023-Q3,Sydney,Greater Sydney,unit2,705,19749
+2023-Q3,Melbourne,Metro Melbourne,all,520,41099
+2023-Q3,Melbourne,Metro Melbourne,house3,500,8563
+2023-Q3,Melbourne,Metro Melbourne,unit2,550,12757
+2023-Q3,Brisbane,Brisbane City (LGA),all,550,20624
+2023-Q3,Brisbane,Brisbane City (LGA),house3,600,2160
+2023-Q3,Brisbane,Brisbane City (LGA),unit2,600,4688
+2023-Q3,Adelaide,Metro Adelaide,all,470,10795
+2023-Q3,Adelaide,Metro Adelaide,house3,525,3714
+2023-Q3,Adelaide,Metro Adelaide,unit2,430,1910
+2023-Q3,Hobart,Greater Hobart,all,480,2018
+2023-Q3,Hobart,Greater Hobart,house3,520,702
+2023-Q3,Hobart,Greater Hobart,unit2,440,445
+2023-Q4,Perth,Greater Perth,all,580,14695
+2023-Q4,Sydney,Greater Sydney,all,680,52780
+2023-Q4,Sydney,Greater Sydney,house3,650,6043
+2023-Q4,Sydney,Greater Sydney,unit2,700,16357
+2023-Q4,Melbourne,Metro Melbourne,all,530,37196
+2023-Q4,Melbourne,Metro Melbourne,house3,515,7779
+2023-Q4,Melbourne,Metro Melbourne,unit2,550,11557
+2023-Q4,Brisbane,Brisbane City (LGA),all,600,15917
+2023-Q4,Brisbane,Brisbane City (LGA),house3,630,2239
+2023-Q4,Brisbane,Brisbane City (LGA),unit2,600,4016
+2023-Q4,Adelaide,Metro Adelaide,all,500,9970
+2023-Q4,Adelaide,Metro Adelaide,house3,540,3919
+2023-Q4,Adelaide,Metro Adelaide,unit2,430,1830
+2023-Q4,Hobart,Greater Hobart,all,485,1970
+2023-Q4,Hobart,Greater Hobart,house3,525,646
+2023-Q4,Hobart,Greater Hobart,unit2,450,412
+2024-Q1,Perth,Greater Perth,all,600,15380
+2024-Q1,Sydney,Greater Sydney,all,700,59786
+2024-Q1,Sydney,Greater Sydney,house3,680,6247
+2024-Q1,Sydney,Greater Sydney,unit2,750,18910
+2024-Q1,Melbourne,Metro Melbourne,all,550,42334
+2024-Q1,Melbourne,Metro Melbourne,house3,530,7595
+2024-Q1,Melbourne,Metro Melbourne,unit2,600,14377
+2024-Q1,Brisbane,Brisbane City (LGA),all,570,23816
+2024-Q1,Brisbane,Brisbane City (LGA),house3,650,2390
+2024-Q1,Brisbane,Brisbane City (LGA),unit2,640,5426
+2024-Q1,Adelaide,Metro Adelaide,all,490,12750
+2024-Q1,Adelaide,Metro Adelaide,house3,550,4072
+2024-Q1,Adelaide,Metro Adelaide,unit2,450,2116
+2024-Q1,Hobart,Greater Hobart,all,490,2334
+2024-Q1,Hobart,Greater Hobart,house3,540,714
+2024-Q1,Hobart,Greater Hobart,unit2,450,513
+2024-Q2,Perth,Greater Perth,all,629,15950
+2024-Q2,Sydney,Greater Sydney,all,710,55323
+2024-Q2,Sydney,Greater Sydney,house3,680,6188
+2024-Q2,Sydney,Greater Sydney,unit2,750,17013
+2024-Q2,Melbourne,Metro Melbourne,all,550,38001
+2024-Q2,Melbourne,Metro Melbourne,house3,550,8109
+2024-Q2,Melbourne,Metro Melbourne,unit2,580,11170
+2024-Q2,Brisbane,Brisbane City (LGA),all,610,17048
+2024-Q2,Brisbane,Brisbane City (LGA),house3,650,2170
+2024-Q2,Brisbane,Brisbane City (LGA),unit2,630,4482
+2024-Q2,Adelaide,Metro Adelaide,all,525,10075
+2024-Q2,Adelaide,Metro Adelaide,house3,560,3848
+2024-Q2,Adelaide,Metro Adelaide,unit2,460,1926
+2024-Q2,Hobart,Greater Hobart,all,490,1873
+2024-Q2,Hobart,Greater Hobart,house3,525,578
+2024-Q2,Hobart,Greater Hobart,unit2,450,412
+2024-Q3,Perth,Greater Perth,all,635,16770
+2024-Q3,Sydney,Greater Sydney,all,725,64947
+2024-Q3,Sydney,Greater Sydney,house3,700,6927
+2024-Q3,Sydney,Greater Sydney,unit2,750,20622
+2024-Q3,Melbourne,Metro Melbourne,all,560,41656
+2024-Q3,Melbourne,Metro Melbourne,house3,550,8134
+2024-Q3,Melbourne,Metro Melbourne,unit2,580,12984
+2024-Q3,Brisbane,Brisbane City (LGA),all,580,20810
+2024-Q3,Brisbane,Brisbane City (LGA),house3,650,2191
+2024-Q3,Brisbane,Brisbane City (LGA),unit2,630,4561
+2024-Q3,Adelaide,Metro Adelaide,all,520,11810
+2024-Q3,Adelaide,Metro Adelaide,house3,575,4391
+2024-Q3,Adelaide,Metro Adelaide,unit2,470,2020
+2024-Q3,Hobart,Greater Hobart,all,500,1875
+2024-Q3,Hobart,Greater Hobart,house3,545,596
+2024-Q3,Hobart,Greater Hobart,unit2,455,420
+2024-Q4,Perth,Greater Perth,all,650,15796
+2024-Q4,Sydney,Greater Sydney,all,715,56699
+2024-Q4,Sydney,Greater Sydney,house3,700,6288
+2024-Q4,Sydney,Greater Sydney,unit2,750,16993
+2024-Q4,Melbourne,Metro Melbourne,all,550,39854
+2024-Q4,Melbourne,Metro Melbourne,house3,550,8608
+2024-Q4,Melbourne,Metro Melbourne,unit2,575,11661
+2024-Q4,Brisbane,Brisbane City (LGA),all,610,18200
+2024-Q4,Brisbane,Brisbane City (LGA),house3,650,2161
+2024-Q4,Brisbane,Brisbane City (LGA),unit2,650,4365
+2024-Q4,Adelaide,Metro Adelaide,all,550,10160
+2024-Q4,Adelaide,Metro Adelaide,house3,580,4025
+2024-Q4,Adelaide,Metro Adelaide,unit2,480,2001
+2024-Q4,Hobart,Greater Hobart,all,500,1911
+2024-Q4,Hobart,Greater Hobart,house3,550,589
+2024-Q4,Hobart,Greater Hobart,unit2,460,414
+2025-Q1,Perth,Greater Perth,all,650,16939
+2025-Q1,Sydney,Greater Sydney,all,750,65862
+2025-Q1,Sydney,Greater Sydney,house3,700,6557
+2025-Q1,Sydney,Greater Sydney,unit2,775,20613
+2025-Q1,Melbourne,Metro Melbourne,all,580,47057
+2025-Q1,Melbourne,Metro Melbourne,house3,550,8991
+2025-Q1,Melbourne,Metro Melbourne,unit2,625,15307
+2025-Q1,Brisbane,Brisbane City (LGA),all,590,24727
+2025-Q1,Brisbane,Brisbane City (LGA),house3,670,2378
+2025-Q1,Brisbane,Brisbane City (LGA),unit2,675,5414
+2025-Q1,Adelaide,Metro Adelaide,all,530,12690
+2025-Q1,Adelaide,Metro Adelaide,house3,590,4184
+2025-Q1,Adelaide,Metro Adelaide,unit2,495,2139
+2025-Q1,Hobart,Greater Hobart,all,520,2026
+2025-Q1,Hobart,Greater Hobart,house3,560,652
+2025-Q1,Hobart,Greater Hobart,unit2,475,423
+2025-Q2,Perth,Greater Perth,all,660,15988
+2025-Q2,Sydney,Greater Sydney,all,739,53001
+2025-Q2,Sydney,Greater Sydney,house3,700,6225
+2025-Q2,Sydney,Greater Sydney,unit2,750,16047
+2025-Q2,Melbourne,Metro Melbourne,all,560,39215
+2025-Q2,Melbourne,Metro Melbourne,house3,550,8705
+2025-Q2,Melbourne,Metro Melbourne,unit2,600,10897
+2025-Q2,Brisbane,Brisbane City (LGA),all,650,17120
+2025-Q2,Brisbane,Brisbane City (LGA),house3,675,2233
+2025-Q2,Brisbane,Brisbane City (LGA),unit2,670,4290
+2025-Q2,Adelaide,Metro Adelaide,all,560,10555
+2025-Q2,Adelaide,Metro Adelaide,house3,600,4154
+2025-Q2,Adelaide,Metro Adelaide,unit2,500,2026
+2025-Q2,Hobart,Greater Hobart,all,520,1746
+2025-Q2,Hobart,Greater Hobart,house3,550,545
+2025-Q2,Hobart,Greater Hobart,unit2,480,371
+2025-Q3,Perth,Greater Perth,all,660,17254
+2025-Q3,Sydney,Greater Sydney,all,750,62114
+2025-Q3,Sydney,Greater Sydney,house3,700,6692
+2025-Q3,Sydney,Greater Sydney,unit2,790,18874
+2025-Q3,Melbourne,Metro Melbourne,all,575,43236
+2025-Q3,Melbourne,Metro Melbourne,house3,550,9224
+2025-Q3,Melbourne,Metro Melbourne,unit2,600,12564
+2025-Q3,Brisbane,Brisbane City (LGA),all,620,20968
+2025-Q3,Brisbane,Brisbane City (LGA),house3,680,2285
+2025-Q3,Brisbane,Brisbane City (LGA),unit2,680,4389
+2025-Q3,Adelaide,Metro Adelaide,all,550,12020
+2025-Q3,Adelaide,Metro Adelaide,house3,600,4295
+2025-Q3,Adelaide,Metro Adelaide,unit2,500,2185
+2025-Q3,Hobart,Greater Hobart,all,525,1768
+2025-Q3,Hobart,Greater Hobart,house3,570,563
+2025-Q3,Hobart,Greater Hobart,unit2,480,381
+2025-Q4,Perth,Greater Perth,all,680,16004
+2025-Q4,Sydney,Greater Sydney,all,750,52803
+2025-Q4,Sydney,Greater Sydney,house3,720,6041
+2025-Q4,Sydney,Greater Sydney,unit2,780,16276
+2025-Q4,Melbourne,Metro Melbourne,all,575,39575
+2025-Q4,Melbourne,Metro Melbourne,house3,560,8548
+2025-Q4,Melbourne,Metro Melbourne,unit2,600,11293
+2025-Q4,Brisbane,Brisbane City (LGA),all,650,18440
+2025-Q4,Brisbane,Brisbane City (LGA),house3,700,2332
+2025-Q4,Brisbane,Brisbane City (LGA),unit2,690,4476
+2025-Q4,Adelaide,Metro Adelaide,all,580,10440
+2025-Q4,Adelaide,Metro Adelaide,house3,600,4435
+2025-Q4,Adelaide,Metro Adelaide,unit2,510,1940
+2025-Q4,Hobart,Greater Hobart,all,545,1751
+2025-Q4,Hobart,Greater Hobart,house3,580,594
+2025-Q4,Hobart,Greater Hobart,unit2,485,353
+2026-Q1,Perth,Greater Perth,all,700,16791
+2026-Q1,Sydney,Greater Sydney,all,780,62879
+2026-Q1,Sydney,Greater Sydney,house3,730,6147
+2026-Q1,Sydney,Greater Sydney,unit2,820,18918
+2026-Q1,Melbourne,Metro Melbourne,all,600,44695
+2026-Q1,Melbourne,Metro Melbourne,house3,560,8161
+2026-Q1,Melbourne,Metro Melbourne,unit2,650,14707
+2026-Q1,Brisbane,Brisbane City (LGA),all,630,24263
+2026-Q1,Brisbane,Brisbane City (LGA),house3,700,2219
+2026-Q1,Brisbane,Brisbane City (LGA),unit2,715,5292
+2026-Q1,Adelaide,Metro Adelaide,all,570,12295
+2026-Q1,Adelaide,Metro Adelaide,house3,610,4550
+2026-Q1,Adelaide,Metro Adelaide,unit2,520,2010
+2026-Q1,Hobart,Greater Hobart,all,550,2042
+2026-Q1,Hobart,Greater Hobart,house3,600,690
+2026-Q1,Hobart,Greater Hobart,unit2,500,424
+2026-Q2,Perth,Greater Perth,all,700,15414
+2026-Q2,Sydney,Greater Sydney,all,775,51311
+2026-Q2,Sydney,Greater Sydney,house3,750,5997
+2026-Q2,Sydney,Greater Sydney,unit2,800,15645
+2026-Q2,Melbourne,Metro Melbourne,all,585,35649
+2026-Q2,Melbourne,Metro Melbourne,house3,560,7487
+2026-Q2,Melbourne,Metro Melbourne,unit2,620,10107
+2026-Q2,Brisbane,Brisbane City (LGA),all,675,16496
+2026-Q2,Brisbane,Brisbane City (LGA),house3,720,1979
+2026-Q2,Brisbane,Brisbane City (LGA),unit2,700,4144
+2026-Q2,Adelaide,Metro Adelaide,all,580,11025
+2026-Q2,Adelaide,Metro Adelaide,house3,620,4505
+2026-Q2,Adelaide,Metro Adelaide,unit2,522.5,1945
+2026-Q2,Hobart,Greater Hobart,all,580,1872
+2026-Q2,Hobart,Greater Hobart,house3,610,705
+2026-Q2,Hobart,Greater Hobart,unit2,510,345
+2026-Q3,Perth,Greater Perth,all,700,16936
+2026-Q3,Sydney,Greater Sydney,all,780,59958
+2026-Q3,Sydney,Greater Sydney,house3,750,6193
+2026-Q3,Sydney,Greater Sydney,unit2,830,17772
+2026-Q3,Brisbane,Brisbane City (LGA),all,650,20140
+2026-Q3,Brisbane,Brisbane City (LGA),house3,730,2049
+2026-Q3,Brisbane,Brisbane City (LGA),unit2,720,4424
