@@ -463,6 +463,19 @@
     const lichun = C ? C.termMs(y, 315) : Date.UTC(y, 1, 3, 20);
     return ms < lichun ? y - 1 : y;
   }
+  // 现在的元运（2024 年立春起是九运）。玄空的主流做法：盘按房子建成（或大修）那一运起，
+  // 星的旺衰、零神正神按现在的元运看（2026-12-07 起；以前也按建成那一运看，八运的旧房子被看得太好）
+  const nowPeriod = (ms = Date.now()) => period(fsYear(ms));
+  // 只看当运旺星落在哪里的四种格局：过了运就不再算分（伏吟反吟、合十、三般卦是盘本身的结构，照算）
+  const PERIOD_KINDS = ["wsw", "ssxs", "sxdx", "sxdz"];
+  // 格局的简称；旧盘（建成那一运不是现在的元运）写成「八运的旺山旺向（已过运）」
+  function kindShort(ch, nowPer) {
+    const k = ch.kinds.find(x => PERIOD_KINDS.includes(x)), old = nowPer != null && ch.period !== nowPer;
+    if (!k) return old ? T(`${periodName(ch.period)}的旺星不到山向`, `${periodName(ch.period)} star at neither front nor back`)
+                       : T("旺星不到山向", "period star at neither front nor back");
+    const name = kindText(k).split(/[：:]/)[0];
+    return old ? T(`${periodName(ch.period)}的${name}（已过运）`, `${periodName(ch.period)} ${name.charAt(0).toLowerCase() + name.slice(1)} (period passed)`) : name;
+  }
 
   // 南半球"南北对调"：罗盘读数按南北镜像（东西不变）
   const flipDeg = deg => norm(180 - deg);
@@ -798,8 +811,8 @@
     ? T("离得远，只提一句、不计分。", " It is far away, so it is noted but not scored.")
     : T(`离得比较远，按${w === 0.5 ? "一半" : "四分之一"}算分（100 米内算足、300 米内一半、600 米内四分之一；海的范围大 4 倍，小溪、池塘小一半）。`,
         ` It is some way off, so it counts ${w === 0.5 ? "half" : "a quarter"} (full within 100 m, half within 300 m, a quarter within 600 m; four times further for the sea, half as far for creeks and ponds).`);
-  // 分数规则的版本：找房页存着的结果版本不一样就重查（1 = 2026-12-06 以前）
-  const SCORE_VERSION = 2;
+  // 分数规则的版本：找房页存着的结果版本不一样就重查（1 = 2026-12-06 以前；2 = 峦头优先；3 = 2026-12-07 起星的旺衰按现在的元运看）
+  const SCORE_VERSION = 3;
   const relPos = (b, facing) => { const r = norm(b - facing); return r <= 45 || r >= 315 ? "front" : r >= 135 && r <= 225 ? "back" : r < 180 ? "right" : "left"; };
   const REL_TEXT = { front: ["前方", "in front"], back: ["后方", "behind"], left: ["左边（青龙方）", "on the left (Green Dragon side)"],
                      right: ["右边（白虎方）", "on the right (White Tiger side)"] };
@@ -1150,7 +1163,10 @@
     const cp = compass(ctx.facing, ctx.lat, ctx.lng, date);
     const yr = fsYear(date.getTime()), ann = annualCenter(yr);
     const yNum = parseInt(ctx.year, 10), yearKnown = isFinite(yNum) && yNum > 1800;
-    const per = period(yearKnown ? yNum : yr);
+    const per = period(yearKnown ? yNum : yr);   // 盘：按建成（或大修）那一运起
+    // 星的旺衰、零神正神、当运旺星：按现在的元运看（2026-12-07 起）。旧盘（例如八运建的）在九运里，八白是退气，
+    // 八运的旺山旺向、上山下水等格局已经过运，不再算分
+    const nowPer = period(yr), oldChart = per !== nowPer;
     // 没填建成（或大修）年份：按现在的元运起盘，但盘不一定对，飞星这部分（格局、山向星、水和山配星、零神正神）只算一半（2026-12-06 起）
     const kStar = yearKnown ? 1 : 0.5;
     const r2 = x => Math.round(x * 100) / 100 || 0;
@@ -1172,22 +1188,38 @@
       const note = (key, group, level, pts, text) => notes.push({ key, group, level, pts: r2(pts), text });
       if (!yearKnown) note("half", "chart", "info", 0, T(`没填建成（或大修）年份：按现在的${periodName(per)}起盘，盘不一定对，所以飞星这部分（格局、山向星、水和山配星、零神正神）只算一半分；填了年份就算足`,
         `No build (or renovation) year: the chart uses the current ${periodName(per)}, which may be wrong, so the flying-star points (pattern, facing and mountain stars, water and hills meeting the stars, zero/main spirit) count half; enter the year for full weight`));
-      // 1. 格局
+      if (oldChart) {
+        const st = STATE[starState(per, nowPer)];
+        note("old", "chart", "info", 0, T(`盘按建成（或大修）的 ${yNum} 年起（${periodName(per)}）；现在是${periodName(nowPer)}（${periodStart(yr)} 年起），所以星的好坏按${periodName(nowPer)}看：${starName(nowPer)}当旺，${starName(per)}现在是${st.long}。${periodName(per)}的格局（旺山旺向、上山下水等）已经过运，不再算分`,
+          `The chart is cast for ${yNum} (${periodName(per)}); it is now ${periodName(nowPer)} (since ${periodStart(yr)}), so the stars are judged by ${periodName(nowPer)}: ${starName(nowPer)} is prosperous and ${starName(per)} is now ${st.long_en}. ${periodName(per)} patterns (prosperous mountain and facing, reversed stars and so on) have passed and no longer score`));
+      }
+      // 1. 格局（旧盘：只跟当运旺星有关的四种格局已过运，不算分；伏吟反吟、合十、三般卦照算）
       for (const k of ch.kinds) {
+        if (oldChart && PERIOD_KINDS.includes(k)) {
+          const s = starName(per);
+          const where = { wsw: [`${s}在坐山（山星）和向首（向星）`, `${s} was at the back (mountain star) and the front (facing star)`],
+                          ssxs: [`${s}的山星在向首、向星在坐山（前后颠倒）`, `${s} was swapped (mountain star at the front, facing star at the back)`],
+                          sxdx: [`两颗${s}都在向首`, `both ${s} stars were at the front`],
+                          sxdz: [`两颗${s}都在坐山`, `both ${s} stars were at the back`] }[k];
+          note("kind:" + k, "chart", "info", 0, T(`${kindShort(ch, nowPer)}：${periodName(per)}时${where[0]}；现在是${periodName(nowPer)}，不再算分`,
+            `${kindShort(ch, nowPer)}: in ${periodName(per)}, ${where[1]}; it is now ${periodName(nowPer)}, so this no longer scores`));
+          continue;
+        }
         let pts = KIND_INFO[k][0];
-        if (k.startsWith("f") && ch.kinds.includes("wsw")) pts = Math.round(pts / 2);
+        if (k.startsWith("f") && ch.kinds.includes("wsw") && !oldChart) pts = Math.round(pts / 2);   // 当运的旺山旺向，伏吟反吟的害处减半
         note("kind:" + k, "chart", pts > 0 ? "good" : "bad", pts * kStar, kindText(k));
       }
-      if (!ch.kinds.some(k => ["wsw", "ssxs", "sxdx", "sxdz"].includes(k)))
+      if (!oldChart && !ch.kinds.some(k => PERIOD_KINDS.includes(k)))
         note("kind:none", "chart", "info", 0, T("旺星没有到坐、到向（不算旺山旺向，也不是上山下水）：吉凶主要看各宫的星和峦头配合",
                                                "The period star is at neither the front nor the back palace — judge by the palaces and the surroundings"));
-      // 2. 向首的向星（财）、坐山的山星（人丁）
+      // 2. 向首的向星（财）、坐山的山星（人丁）：按现在的元运看旺衰
       const fs = ch.palaces[ch.facePalace].fac, ms = ch.palaces[ch.sitPalace].mtn;
-      const fst = starState(fs, per), mst = starState(ms, per);
+      const fst = starState(fs, nowPer), mst = starState(ms, nowPer);
+      const nowTag = oldChart ? T(`，按${periodName(nowPer)}看`, `, judged by ${periodName(nowPer)}`) : "";
       note("face-star", "chart", goodState(fst) ? "good" : badState(fst) ? "bad" : "info", (STATE[fst].pts + 1) * kStar,
-           T(`向首的向星是${starName(fs)}（${STATE[fst].long}）：管财运、外面的机会`, `The facing star at the front is ${starName(fs)} (${STATE[fst].long_en}) — money and opportunities`));
+           T(`向首的向星是${starName(fs)}（${STATE[fst].long}${nowTag}）：管财运、外面的机会`, `The facing star at the front is ${starName(fs)} (${STATE[fst].long_en}${nowTag}) — money and opportunities`));
       note("sit-star", "chart", goodState(mst) ? "good" : badState(mst) ? "bad" : "info", (STATE[mst].pts + 1) * kStar,
-           T(`坐山的山星是${starName(ms)}（${STATE[mst].long}）：管人丁、健康`, `The mountain star at the back is ${starName(ms)} (${STATE[mst].long_en}) — health and family`));
+           T(`坐山的山星是${starName(ms)}（${STATE[mst].long}${nowTag}）：管人丁、健康`, `The mountain star at the back is ${starName(ms)} (${STATE[mst].long_en}${nowTag}) — health and family`));
       if (ch.line.kind !== "正向" && ch.line.kind !== "兼向")
         note("void", "chart", "bad", -6, T(`房子朝向在空亡线上（${ch.line.text}）：气不纯，飞星盘也不准，最好重新量准朝向`,
                                            `The facing is on a void line (${ch.line.text}): the chart is unreliable — measure the direction again`));
@@ -1195,7 +1227,7 @@
       let xk = 0;
       const xkNote = (key, level, pts, text) => { const p = r2(Math.max(-12 - xk, Math.min(12 - xk, pts))); xk += p; note(key, "xk", level, p, text); };
       for (const it of dirWaters) {
-        const dv = v.dirs[it.dir], fst2 = starState(dv.fac, per), mst2 = starState(dv.mtn, per), k = kStar * it.w;
+        const dv = v.dirs[it.dir], fst2 = starState(dv.fac, nowPer), mst2 = starState(dv.mtn, nowPer), k = kStar * it.w;
         if (goodState(fst2)) xkNote("xkw:" + it.id, "good", 3 * k, T(`${dirName(it.dir)}的水（${it.name || it.kindName}）遇到向星${starName(dv.fac)}（${stateText(fst2)}）：旺星见水，利财${farNote(it)}`,
           `Water to the ${dirName(it.dir)} meets facing star ${starName(dv.fac)} (${stateText(fst2)}): prosperous star sees water — good for money${farNote(it)}`));
         else if (badState(fst2)) xkNote("xkw:" + it.id, "warn", -2 * k, T(`${dirName(it.dir)}的水遇到向星${starName(dv.fac)}（${stateText(fst2)}）：衰星见水，不利${farNote(it)}`,
@@ -1205,20 +1237,20 @@
       }
       if (form.terrain) form.terrain.sectorRise.forEach((rise, i) => {
         if (rise < 10) return;
-        const dv = v.dirs[i], mst2 = starState(dv.mtn, per), fst2 = starState(dv.fac, per);
+        const dv = v.dirs[i], mst2 = starState(dv.mtn, nowPer), fst2 = starState(dv.fac, nowPer);
         if (goodState(mst2)) xkNote("xkh:" + i, "good", 2 * kStar, T(`${dirName(i)}地势高（约 ${Math.round(rise)} 米），山星${starName(dv.mtn)}（${stateText(mst2)}）：旺山见山，利人丁`,
           `Higher ground to the ${dirName(i)} (about ${Math.round(rise)} m) with mountain star ${starName(dv.mtn)} (${stateText(mst2)}): good for health and family`));
         if (fst2 === "wang") xkNote("xkf:" + i, "warn", -2 * kStar, T(`${dirName(i)}地势高，但那里的向星是当运旺星${starName(dv.fac)}：“旺向星被山挡”，财气受阻`,
           `Higher ground to the ${dirName(i)} blocks the prosperous facing star ${starName(dv.fac)} — money is held back`));
       });
-      // 4. 零神、正神：当运的宫位（正神）宜山不宜水，对面（零神）宜水不宜山
-      if (per !== 5) {
-        const zheng = v.dirs.findIndex(x => x.palace === per), ling = v.dirs.findIndex(x => x.palace === 10 - per);
+      // 4. 零神、正神：现在这一运的宫位（正神）宜山不宜水，对面（零神）宜水不宜山（看现在的元运，不看建成那一运）
+      if (nowPer !== 5) {
+        const zheng = v.dirs.findIndex(x => x.palace === nowPer), ling = v.dirs.findIndex(x => x.palace === 10 - nowPer);
         let lz = 0;
         const lzNote = (key, level, pts, text) => { const p = r2(Math.max(-6 - lz, Math.min(6 - lz, pts))); lz += p; note(key, "lz", level, p, text); };
         for (const it of dirWaters) {
-          if (it.dir === ling) lzNote("lzw:" + it.id, "good", 2 * kStar * it.w, T(`水在${dirName(it.dir)}，是${periodName(per)}的零神方：零神见水，吉${farNote(it)}`, `Water to the ${dirName(it.dir)}, the 'zero spirit' direction of ${periodName(per)} — good${farNote(it)}`));
-          if (it.dir === zheng) lzNote("lzw:" + it.id, "warn", -2 * kStar * it.w, T(`水在${dirName(it.dir)}，是${periodName(per)}的正神方：正神下水，不吉${farNote(it)}`, `Water to the ${dirName(it.dir)}, the 'main spirit' direction of ${periodName(per)} — unlucky${farNote(it)}`));
+          if (it.dir === ling) lzNote("lzw:" + it.id, "good", 2 * kStar * it.w, T(`水在${dirName(it.dir)}，是${periodName(nowPer)}的零神方：零神见水，吉${farNote(it)}`, `Water to the ${dirName(it.dir)}, the 'zero spirit' direction of ${periodName(nowPer)} — good${farNote(it)}`));
+          if (it.dir === zheng) lzNote("lzw:" + it.id, "warn", -2 * kStar * it.w, T(`水在${dirName(it.dir)}，是${periodName(nowPer)}的正神方：正神下水，不吉${farNote(it)}`, `Water to the ${dirName(it.dir)}, the 'main spirit' direction of ${periodName(nowPer)} — unlucky${farNote(it)}`));
         }
         if (form.terrain) {
           if (form.terrain.sectorRise[zheng] >= 10) lzNote("lzh:z", "good", 1 * kStar, T(`正神方（${dirName(zheng)}）地势高：正神见山，吉`, `High ground in the main-spirit direction (${dirName(zheng)}) — good`));
@@ -1252,7 +1284,7 @@
       if (peopleList && peopleList.length) {
         personNotes = [];
         familyResults = [];
-        const zEl = TRIGRAMS[zhai].el, fEl = TRIGRAMS[PALACE_TRIGRAM[ch.facePalace]].el, pEl = starEl(per);
+        const zEl = TRIGRAMS[zhai].el, fEl = TRIGRAMS[PALACE_TRIGRAM[ch.facePalace]].el, pEl = starEl(nowPer);
         const actualFaceDir = dirIndex(cp.magnetic), actualSitDir = dirIndex(cp.magnetic + 180);
         const ZW = window.GEPZiwei;
         peopleList.forEach((member, idx) => {
@@ -1278,7 +1310,7 @@
           };
           pn("p-sit", zEl, 5, 4, `宅卦（坐${tName(zhai)}）`, `Home trigram (sitting ${tName(zhai)})`);
           pn("p-face", fEl, 3, 2, `向首（${tName(PALACE_TRIGRAM[ch.facePalace])}）`, `Facing trigram (${tName(PALACE_TRIGRAM[ch.facePalace])})`);
-          pn("p-period", pEl, 2, 2, `当运旺星${starName(per)}`, `Period star ${starName(per)}`);
+          pn("p-period", pEl, 2, 2, `当运旺星${starName(nowPer)}`, `Period star ${starName(nowPer)}`);
 
           let ziweiPts = 0;
           const zwChart = flip ? (member.zwFlip || member.zwStd) : member.zwStd;
@@ -1322,7 +1354,8 @@
       if (cap && cap.applied) score = SEVERE_CAP;
       methods[flip ? "flip" : "std"] = { flip, mag, chart: ch, view: v, notes, mhItems, zhai, score, parts, cap, personNotes, familyResults };
     }
-    return { compass: cp, period: per, fsYear: yr, annual: ann, form, methods, date, yearKnown };
+    // period = 起盘用的元运（建成那一运），nowPeriod = 现在的元运（看星的旺衰、零神正神、房间用法时用它）
+    return { compass: cp, period: per, nowPeriod: nowPer, fsYear: yr, annual: ann, form, methods, date, yearKnown };
   }
 
   // 各方位适合做什么 & 适合哪位家人（按某一套方法的盘）：卧室、书房看山星；大门、客厅看向星；凶星的方位放厕所、储物
@@ -1411,8 +1444,7 @@
       const yr = parseInt(ov.year, 10), hasYear = isFinite(yr) && yr > 1800;
       const ev = evaluate({ lat, lng, facing, year: hasYear ? yr : null, ring: cand.ring, osm, elev });
       const S = ev.methods.std, F = ev.methods.flip, cp = ev.compass;
-      const kind = S.chart.kinds.find(k => ["wsw", "ssxs", "sxdx", "sxdz"].includes(k));
-      const kindShort = kind ? kindText(kind).split(/[：:]/)[0] : T("旺星不到山向", "period star at neither front nor back");
+      const kindTxt = kindShort(S.chart, ev.nowPeriod), oldChart = ev.period !== ev.nowPeriod;
       const items = ev.form.items;
       const bad = items.filter(i => i.level === "bad" || i.level === "warn").sort((a, b) => a.pts - b.pts);
       const good = items.filter(i => i.level === "good").sort((a, b) => b.pts - a.pts);
@@ -1432,11 +1464,11 @@
       const facingLine = how === "manual" ? T(`朝向：用你在风水页设定的 ${deg}°。`, `Facing: the ${deg}° you set on the Feng shui page.`)
         : how === "lot" ? T(`朝向：按地块对着 ${road} 的那条边自动估计（${deg}°），不对的话点「风水详情」调整。`, `Facing: estimated from the lot boundary facing ${road} (${deg}°); use 'Feng shui details' if that's wrong.`)
         : T(`朝向：按门前的 ${road} 自动估计（${deg}°），不对的话点「风水详情」调整。`, `Facing: estimated from ${road} in front (${deg}°); use 'Feng shui details' if that's wrong.`);
-      const fsy = ms => { const p = S.chart.palaces[ms ? S.chart.sitPalace : S.chart.facePalace][ms ? "mtn" : "fac"]; return starName(p) + T(`（${stateText(starState(p, ev.period))}）`, ` (${stateText(starState(p, ev.period))})`); };
+      const fsy = ms => { const p = S.chart.palaces[ms ? S.chart.sitPalace : S.chart.facePalace][ms ? "mtn" : "fac"]; return starName(p) + T(`（${stateText(starState(p, ev.nowPeriod))}）`, ` (${stateText(starState(p, ev.nowPeriod))})`); };
       const lines = [
         facingLine,
-        T(`飞星：按${periodName(ev.period)}起盘${hasYear ? `（建成 ${yr} 年）` : "（没填建成年份，按现在的元运，所以飞星的分只算一半；可在风水页填）"}，${kindShort}；向首向星${fsy(false)}，坐山山星${fsy(true)}。`,
-          `Flying stars: ${periodName(ev.period)} chart${hasYear ? ` (built ${yr})` : " (no build year — current period used, so flying-star points count half; set it on the Feng shui page)"}, ${kindShort}; facing star at the front ${fsy(false)}, mountain star at the back ${fsy(true)}.`),
+        T(`飞星：按${periodName(ev.period)}起盘${hasYear ? `（建成 ${yr} 年）` : "（没填建成年份，按现在的元运，所以飞星的分只算一半；可在风水页填）"}${oldChart ? `，星的好坏按现在的${periodName(ev.nowPeriod)}看` : ""}，${kindTxt}；向首向星${fsy(false)}，坐山山星${fsy(true)}。`,
+          `Flying stars: ${periodName(ev.period)} chart${hasYear ? ` (built ${yr})` : " (no build year — current period used, so flying-star points count half; set it on the Feng shui page)"}${oldChart ? `, stars judged by the current ${periodName(ev.nowPeriod)}` : ""}, ${kindTxt}; facing star at the front ${fsy(false)}, mountain star at the back ${fsy(true)}.`),
         scoreLine
       ];
       if (capLine) lines.push(capLine);
@@ -1496,7 +1528,7 @@
   }
 
   window.FengShui = {
-    version: "0.4",
+    version: "0.5",
     scoreVersion: SCORE_VERSION, SEVERE_CAP, waterWeight,   // 分数规则的版本（找房页存着的结果不一样就重查）、重煞封顶、水按距离打折
     ready: true,   // 找房页面会显示「风水」一行和地图图层
     TRIGRAMS, TRIGRAM_ORDER, MOUNTAINS, DIR8, DIR8_EN, ELEMENTS, ELEMENTS_EN,
@@ -1504,6 +1536,7 @@
     // 玄空飞星
     DIR_PALACE, PALACE_DIR, PALACE_TRIGRAM, STARS, STATE, KIND_INFO, period, periodStart, periodName, flyStars, chart, kindText,
     starName, starEl, starState, stateText, goodState, badState, combo, annualCenter, fsYear, flipDeg, mirrorDir, view, roomAdvice,
+    nowPeriod, PERIOD_KINDS, kindShort,   // 现在的元运；只跟元运有关的四种格局；格局简称（旧盘写「已过运」）
     // 梅花易数
     cast, castByTime, castByNumber, hexagram, tiyong, HEX,
     // 峦头

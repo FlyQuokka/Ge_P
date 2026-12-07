@@ -41,6 +41,8 @@
   // main：以哪一种为主（"std" 不对调 / "flip" 南北对调），主看的占 2/3，和页面上的结果总览一样
   function buildFamilyProfile(people, period, main = "std") {
     const FS = window.FengShui, ZW = window.GEPZiwei;
+    // period = 房子的盘（选「八运、七运」= 没大修的旧房子）；星的好坏、零神正神按现在的元运看（2026-12-07 起，和 fengshui.js 的 evaluate 一样）
+    const nowP = FS.nowPeriod ? FS.nowPeriod() : period, oldChart = period !== nowP;
     const hasPeople = Array.isArray(people) && people.length > 0;
     const weights = hasPeople ? people.map(p => ROLE_WEIGHT[p.role] || 0.75) : [1];
     const wSum = weights.reduce((a, b) => a + b, 0);
@@ -86,8 +88,8 @@
       }
 
       // 元运大局微调：正神当旺与零神催财催生气
-      if (palaceNum === period) pts += 3;
-      else if (palaceNum === 10 - period) pts += 2;
+      if (palaceNum === nowP) pts += 3;
+      else if (palaceNum === 10 - nowP) pts += 2;
 
       // 平滑封顶（不再硬截在 98）：分数大的方位仍然分得出高低，不会一大片区都是 99 分
       const score = Math.round(66 + 32 * Math.tanh(pts / 32));
@@ -123,7 +125,15 @@
         const ch = FS.chart(m, period, { replace: false });
         let p = 0;
         const tags = [];
-        if (ch.kinds.includes("wsw")) { p += 18; tags.push(T("旺山旺向", "prosperous front & back")); }
+        if (oldChart) {
+          // 旧盘：建成那一运的格局（旺山旺向等）已过运，不算分；改看现在的元运下，向首的向星、坐山的山星好不好（和 evaluate 一样的分）
+          const fs = ch.palaces[ch.facePalace].fac, ms = ch.palaces[ch.sitPalace].mtn;
+          const fst = FS.starState(fs, nowP), mst = FS.starState(ms, nowP);
+          p += (FS.STATE[fst].pts + 1) + (FS.STATE[mst].pts + 1);
+          if (fst === "wang") tags.push(T(`向首向星${FS.starName(fs)}当运`, `prosperous ${FS.starName(fs)} facing star in front`));
+          if (mst === "wang") tags.push(T(`坐山山星${FS.starName(ms)}当运`, `prosperous ${FS.starName(ms)} mountain star behind`));
+        }
+        else if (ch.kinds.includes("wsw")) { p += 18; tags.push(T("旺山旺向", "prosperous front & back")); }
         else if (ch.kinds.includes("sxdx")) { p += 7; tags.push(T("双星到向", "double stars in front")); }
         else if (ch.kinds.includes("sxdz")) { p += 5; tags.push(T("双星到坐", "double stars at back")); }
         else if (ch.kinds.includes("ssxs")) { p -= 18; tags.push(T("上山下水", "reversed stars")); }
@@ -165,7 +175,7 @@
         stdScore: std.score,
         flipScore: flp.score,
         score: mix(std.score, flp.score),
-        isWsw: (flipMain ? flp : std).ch.kinds.includes("wsw"),
+        isWsw: !oldChart && (flipMain ? flp : std).ch.kinds.includes("wsw"),   // 旧盘的旺山旺向已过运，不标
         tags: (flipMain ? flp : std).tags
       });
     }
@@ -189,6 +199,7 @@
     return {
       hasPeople,
       period,
+      nowPeriod: nowP,
       main: flipMain ? "flip" : "std",
       sectors,
       rankedSectors,
@@ -430,7 +441,7 @@
       if (bestWater && bestWater.d >= 35 && bestWater.d <= 500) {
         const wBrg = FS.norm(Math.atan2(bestWater.x - cx, bestWater.y - cy) * 180 / Math.PI - decl);
         const wDir = FS.dirIndex(wBrg);
-        const lingPal = 10 - period;
+        const lingPal = 10 - (prof.nowPeriod || period);   // 零神按现在的元运
         const isLing = FS.DIR_PALACE[wDir] === lingPal;
         formDelta += isLing ? 6 : 3;
         pros.push(T(`${FS.dirName(wDir)}约 ${Math.round(bestWater.d)} 米见水（${bestWater.name}${isLing ? " · 合零神催财水" : ""}）`,

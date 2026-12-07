@@ -289,14 +289,14 @@
   <details class="card" id="aboutCard">
     <summary><b data-en="What these methods are (tap to open)">这几种方法是什么？（点开看）</b></summary>
     <div data-l="zh" style="margin-top:10px;font-size:14px;color:var(--ink-2);line-height:1.7">
-      <p><b>玄空飞星</b>：按房子建成（或大修）的元运和坐向排出九宫飞星。山星管人丁、健康，向星管财运；当运的旺星落在哪里、配不配合周边的山和水，是吉凶的关键。</p>
+      <p><b>玄空飞星</b>：按房子建成（或大修）的元运和坐向排出九宫飞星，星的好坏按现在的元运看（2024–2043 年是九运；旧房子当年的旺星，现在可能已经退气）。山星管人丁、健康，向星管财运；当运的旺星落在哪里、配不配合周边的山和水，是吉凶的关键。</p>
       <p><b>八字 + 紫微斗数（支持全家多人）</b>：八字排年月日时四柱看五行强弱与喜用神；紫微斗数排出十二宫（命宫、田宅宫、财帛宫、官禄宫等）与十四主星、生年四化，看个人置业气场、财禄位、文昌读书位与化忌避忌位。把全家人（例如本人、配偶、孩子）都填上，可以一起看房子合不合全家，以及哪间房适合谁住、哪里适合放孩子书桌。</p>
       <p><b>梅花易数</b>：用时间或门牌号起卦，看体用生克。这里还用“宅卦（坐山的卦）为体、周边东西所在方位的卦为用”，看周边环境对房子是生还是克（这是本页把梅花和峦头结合的做法）。</p>
       <p><b>峦头</b>：看实际的形势——路冲、反弓、环抱、河湖海、前后高低、青龙白虎、靠山朝山，以及医院、墓地、殡仪馆、宗教场所、变电站、高压线等。地图数据来自 OpenStreetMap，地形高程来自 Copernicus 卫星高程。</p>
       <p><b>南半球要不要对调</b>：一派认为南半球太阳在北边、季节相反，坐向九宫、青龙白虎、八字月令都要南北对调；另一派认为罗盘跟着地球磁场走，方位不变，不用对调。两派争论最多，所以这里两种都算、并排对比，结果里可以选以哪一种为主。南半球出生的人，八字还有第三种说法：四柱不变，只按出生地真实的季节看冷暖（调候）；在第 3 步“南半球出生”里选不对调、月柱对调或只按当地季节看冷暖。</p>
     </div>
     <div data-l="en" style="margin-top:10px;font-size:14px;color:var(--ink-2);line-height:1.7">
-      <p><b>Flying stars (Xuan Kong)</b>: the home's construction period and orientation give a nine-palace chart. Mountain stars govern health and family, facing stars govern money; what matters is where the period's prosperous stars land and whether the hills and water around the home support them.</p>
+      <p><b>Flying stars (Xuan Kong)</b>: the home's construction period and orientation give a nine-palace chart, and its stars are judged by the current period (Period 9, 2024–2043 — an older home's once-prosperous stars may now be retreating). Mountain stars govern health and family, facing stars govern money; what matters is where the period's prosperous stars land and whether the hills and water around the home support them.</p>
       <p><b>BaZi + Zi Wei Dou Shu (whole family)</b>: BaZi works out each person's five-element balance and favourable elements; Zi Wei Dou Shu (Purple Star Astrology) maps the 12 palaces (including Self, Property/Home, Wealth and Career), 14 major stars and four transformations to cross-check property affinity, wealth/study sectors and sectors to keep quiet. Add your partner and children to see how the home suits everyone and who suits which bedroom or study.</p>
       <p><b>Meihua (Plum Blossom numerology)</b>: a hexagram cast from the time or the house number, read by how the 'self' and 'other' trigrams support or control each other. This page also treats the home's sitting trigram as the self and the direction of each nearby feature as the other — this page's way of combining Meihua with the landforms.</p>
       <p><b>Landforms (Luan Tou)</b>: the physical setting — roads pointing at the home, curving roads, water, the lie of the land, backing and facing hills, and nearby hospitals, cemeteries, funeral homes, places of worship, substations and power lines. Map data from OpenStreetMap; elevation from the Copernicus satellite model.</p>
@@ -529,9 +529,9 @@
 <script src="assets/cn_districts.js?v=1"></script>
 <script src="assets/birth.js?v=3"></script>
 <script src="assets/ziwei.js?v=3"></script>
-<script src="assets/fengshui.js?v=12"></script>
+<script src="assets/fengshui.js?v=13"></script>
 <script src="assets/au_address.js?v=4"></script>
-<script src="assets/reverse_hunt.js?v=4"></script>
+<script src="assets/reverse_hunt.js?v=5"></script>
 <script>
 "use strict";
 // ============================================================
@@ -1091,8 +1091,10 @@ function updateFacingUI() {
   $("readout").innerHTML = html;
   const y = parseInt(st.year, 10);
   $("yearIn").value = st.year || "";
-  const yy = isFinite(y) && y > 1800 ? y : new Date().getFullYear(), p = FS.period(yy), s = FS.periodStart(yy);
-  $("periodNote").textContent = isFinite(y) && y > 1800 ? T(`${FS.periodName(p)}（${s}–${s + 19} 年）`, `${FS.periodName(p)} (${s}–${s + 19})`)
+  const now = FS.nowPeriod(), yy = isFinite(y) && y > 1800 ? y : null, p = yy ? FS.period(yy) : now, s = yy ? FS.periodStart(yy) : 0;
+  // 盘按建成（或大修）那一运起，星的好坏按现在的元运看（2026-12-07 起）
+  $("periodNote").textContent = yy ? T(`${FS.periodName(p)}（${s}–${s + 19} 年）${p !== now ? `：盘按${FS.periodName(p)}起，星的好坏按现在的${FS.periodName(now)}看` : ""}`,
+                                        `${FS.periodName(p)} (${s}–${s + 19})${p !== now ? `: chart for ${FS.periodName(p)}, stars judged by the current ${FS.periodName(now)}` : ""}`)
     : T(`不知道就留空：按现在的${FS.periodName(p)}起盘（相当于刚大修过），飞星的分只算一半`, `Leave blank if unknown: the chart uses the current ${FS.periodName(p)} (as if just renovated), and flying-star points count half`);
   drawFacing();
 }
@@ -1587,10 +1589,8 @@ const otherKey = () => mainKey() === "flip" ? "std" : "flip";
 const methodName = k => k === "flip" ? T("南北对调", "Flipped") : T("不对调", "Standard");
 const roleTag = k => k === mainKey() ? T("（主看）", " (main)") : T("（参考）", " (reference)");
 const combinedScore = ev => Math.round((ev.methods[mainKey()].score * 2 + ev.methods[otherKey()].score) / 3);
-const kindsShort = m => {
-  const k = m.chart.kinds.find(x => ["wsw", "ssxs", "sxdx", "sxdz"].includes(x));
-  return k ? FS.kindText(k).split("：")[0].split(":")[0] : T("旺星不到山向", "period star at neither front nor back");
-};
+// 格局简称；旧盘（建成那一运不是现在的元运）写成「八运的旺山旺向（已过运）」
+const kindsShort = (m, ev) => FS.kindShort(m.chart, ev.nowPeriod);
 function partLine(m, group) {
   const ns = m.notes.filter(n => n.group === group);
   if (!ns.length) return { text: "—", pts: 0 };
@@ -1605,8 +1605,8 @@ function buildPlainTakeaways(ev, family) {
   const bullets = [];
   const sameBand = Math.abs(S.score - F.score) <= 10;
   bullets.push(T(
-    `<b>整体底子${verdictOf(avg)}（综合 ${avg} 分）</b>：主看的“${methodName(mainKey())}”得 ${S.score} 分（${kindsShort(S)}），参考的“${methodName(otherKey())}”得 ${F.score} 分（${kindsShort(F)}）——${sameBand ? "两派结论大体一致，不用纠结门派差异" : "两派分差较大，建议重点把下面两派都一致看好的方位用做主卧和客厅"}。`,
-    `<b>Overall rating: ${verdictOf(avg)} (combined ${avg}/100)</b> — the main ${methodName(mainKey()).toLowerCase()} reading scores ${S.score} (${kindsShort(S)}) and the ${methodName(otherKey()).toLowerCase()} reading scores ${F.score} (${kindsShort(F)}). ${sameBand ? "Both schools broadly agree." : "The two schools differ noticeably, so prioritise directions that look good under both."}`
+    `<b>整体底子${verdictOf(avg)}（综合 ${avg} 分）</b>：主看的“${methodName(mainKey())}”得 ${S.score} 分（${kindsShort(S, ev)}），参考的“${methodName(otherKey())}”得 ${F.score} 分（${kindsShort(F, ev)}）——${sameBand ? "两派结论大体一致，不用纠结门派差异" : "两派分差较大，建议重点把下面两派都一致看好的方位用做主卧和客厅"}。`,
+    `<b>Overall rating: ${verdictOf(avg)} (combined ${avg}/100)</b> — the main ${methodName(mainKey()).toLowerCase()} reading scores ${S.score} (${kindsShort(S, ev)}) and the ${methodName(otherKey()).toLowerCase()} reading scores ${F.score} (${kindsShort(F, ev)}). ${sameBand ? "Both schools broadly agree." : "The two schools differ noticeably, so prioritise directions that look good under both."}`
   ));
 
   const cap = S.cap || F.cap;
@@ -1640,7 +1640,7 @@ function buildPlainTakeaways(ev, family) {
       // 找最适合此人睡的方位（按主看的那一种盘）
       const bestSleep = [];
       for (let d = 0; d < 8; d++) {
-        const adv = FS.roomAdvice(S.view.dirs[d], ev.period, null, [family.peopleForEval[idx]], d, mainKey() === "flip");
+        const adv = FS.roomAdvice(S.view.dirs[d], ev.nowPeriod, null, [family.peopleForEval[idx]], d, mainKey() === "flip");
         if (adv.forWho.sleep.length) bestSleep.push(FS.dirName(d));
       }
       const roomBit = bestSleep.length ? T(`（宜住${bestSleep.slice(0, 3).join("/")}侧房间）`, ` (best in ${bestSleep.slice(0, 3).join("/")} rooms)`) : "";
@@ -1674,9 +1674,9 @@ function renderSummary(ev, family) {
   const row = (label, a, b, same, note) => rows.push(`<tr><th>${label}</th><td data-k="${T("不对调", "Standard")}">${a}</td><td data-k="${T("南北对调", "Flipped")}">${b}</td><td class="agree">${same == null ? "" : same ? `<span class="same">✓ ${T("一致", "agree")}</span>` : `<span class="diff">≠ ${T("不同", "differ")}</span>`}${note ? `<div class="pts">${note}</div>` : ""}</td></tr>`);
   const lbl = m => `${T("坐", "sit ")}${esc(FS.mName(m.chart.sit))}${T("向", ", face ")}${esc(FS.mName(m.chart.face))}`;
   row(T("盘上的坐向", "Chart orientation"), lbl(S), lbl(F), null);
-  row(T("飞星格局", "Chart pattern"), esc(kindsShort(S)), esc(kindsShort(F)), kindsShort(S) === kindsShort(F));
-  const fs = m => { const p = m.chart.palaces[m.chart.facePalace].fac, s = FS.starState(p, ev.period); return FS.starName(p) + par(FS.stateText(s)); };
-  const ms = m => { const p = m.chart.palaces[m.chart.sitPalace].mtn, s = FS.starState(p, ev.period); return FS.starName(p) + par(FS.stateText(s)); };
+  row(T("飞星格局", "Chart pattern"), esc(kindsShort(S, ev)), esc(kindsShort(F, ev)), kindsShort(S, ev) === kindsShort(F, ev));
+  const fs = m => { const p = m.chart.palaces[m.chart.facePalace].fac, s = FS.starState(p, ev.nowPeriod); return FS.starName(p) + par(FS.stateText(s)); };
+  const ms = m => { const p = m.chart.palaces[m.chart.sitPalace].mtn, s = FS.starState(p, ev.nowPeriod); return FS.starName(p) + par(FS.stateText(s)); };
   row(T("向首向星（财）", "Facing star at the front (money)"), fs(S), fs(F), fs(S) === fs(F));
   row(T("坐山山星（人丁）", "Mountain star at the back (health)"), ms(S), ms(F), ms(S) === ms(F));
   for (const [g, label] of [["xk", T("水和山落在哪颗星", "Which stars the water and hills meet")], ["lz", T("零神正神（水、山）", "Zero / main spirit (water, hills)")],
@@ -1711,7 +1711,7 @@ function renderSummary(ev, family) {
   const agreeGood = both("good"), agreeBad = both("bad").concat(both("warn"));
   const plainBullets = buildPlainTakeaways(ev, family);
   $("rSummary").innerHTML = `<div class="card-head"><div><h2>${T("结果总览", "Overview")}</h2>
-      <p class="hint">${esc(houseName())} · ${T(`按${FS.periodName(ev.period)}起盘`, `${FS.periodName(ev.period)} chart`)} · ${T(`流年 ${ev.fsYear}`, `year ${ev.fsYear}`)}${ev.yearKnown ? "" : T(" · 没填建成年份，飞星分只算一半", " · no build year, so flying-star points count half")}</p></div></div>
+      <p class="hint">${esc(houseName())} · ${T(`按${FS.periodName(ev.period)}起盘`, `${FS.periodName(ev.period)} chart`)}${ev.period !== ev.nowPeriod ? T(`，星的好坏按现在的${FS.periodName(ev.nowPeriod)}看`, `, stars judged by the current ${FS.periodName(ev.nowPeriod)}`) : ""} · ${T(`流年 ${ev.fsYear}`, `year ${ev.fsYear}`)}${ev.yearKnown ? "" : T(" · 没填建成年份，飞星分只算一半", " · no build year, so flying-star points count half")}</p></div></div>
     <div class="tiles">
       ${tile(T("不对调", "Standard") + roleTag("std"), S.score, mainKey() === "std" ? "main" : "", T("罗盘方位照用", "compass directions as they are"))}
       ${tile(T("南北对调", "Flipped") + roleTag("flip"), F.score, mainKey() === "flip" ? "main" : "", T("坐向、九宫、青龙白虎南北对调", "orientation, palaces and sides flipped"))}
@@ -1734,13 +1734,13 @@ function renderSummary(ev, family) {
       <div><h3>${T("两种都认为不好的", "Both readings say unhelpful")}</h3><div class="items">${agreeBad.length ? agreeBad.map(ni).join("") : `<div class="none">${T("没有", "None")}</div>`}</div>
         <h3>${T("峦头要注意的", "Landforms to watch")}</h3><div class="items">${worst.length ? worst.map(li).join("") : `<div class="none">${T("附近没有明显的煞", "No obvious problems nearby")}</div>`}</div></div>
     </div>
-    <p class="hint" style="margin-top:12px">${T("分数是本页按常见规则加减得出的参考分（60 分起），细节在下面各部分。先看峦头、后看理气：路冲按离门口多远扣分，很近的路冲、反弓路、反弓水和嫌恶设施算重煞，有重煞总分最多 44 分；水按离多远打折（100 米内算足、300 米内一半、600 米内四分之一，再远不计分），同一边的水只算一次；没填建成年份时飞星分只算一半。分数只看得到地图上的东西，看不到邻居、房子本身的状况和室内格局，也不能拿房价来对。",
-      "Scores are this page's reference scores from common rules (starting at 60); the details are below. Landforms come before the flying stars: a T-junction loses more the closer it is to the door, and a very close T-junction, curving road, curving water or bad facility is a severe harm that caps the score at 44. Water counts less with distance (full within 100 m, half within 300 m, a quarter within 600 m, nothing beyond), and water on one side counts once. Without a build year the flying-star points count half. The score only sees what's on the map — not the neighbours, the condition of the house or its layout — and it can't be checked against sale prices.")}</p>`;
+    <p class="hint" style="margin-top:12px">${T("分数是本页按常见规则加减得出的参考分（60 分起），细节在下面各部分。先看峦头、后看理气：路冲按离门口多远扣分，很近的路冲、反弓路、反弓水和嫌恶设施算重煞，有重煞总分最多 44 分；水按离多远打折（100 米内算足、300 米内一半、600 米内四分之一，再远不计分），同一边的水只算一次；没填建成年份时飞星分只算一半。盘按建成（或大修）那一运起，星的好坏按现在的元运（2024–2043 年是九运）看，旧房子当年的旺山旺向等格局过了运就不再算分。分数只看得到地图上的东西，看不到邻居、房子本身的状况和室内格局，也不能拿房价来对。",
+      "Scores are this page's reference scores from common rules (starting at 60); the details are below. Landforms come before the flying stars: a T-junction loses more the closer it is to the door, and a very close T-junction, curving road, curving water or bad facility is a severe harm that caps the score at 44. Water counts less with distance (full within 100 m, half within 300 m, a quarter within 600 m, nothing beyond), and water on one side counts once. Without a build year the flying-star points count half. The chart is cast for the build (or renovation) period but its stars are judged by the current one (Period 9, 2024–2043), so an older home's patterns, such as prosperous mountain and facing, stop scoring once their period has passed. The score only sees what's on the map — not the neighbours, the condition of the house or its layout — and it can't be checked against sale prices.")}</p>`;
 }
 
 // 飞星盘：北在上（和地图一样）
 function chartGrid(ev, key) {
-  const m = ev.methods[key], v = m.view, per = ev.period;
+  const m = ev.methods[key], v = m.view, per = ev.nowPeriod;   // 星的颜色（旺 / 生 / 退 / 衰）按现在的元运
   const order = [7, 0, 1, 6, -1, 2, 5, 4, 3];   // 西北 北 东北 / 西 中 东 / 西南 南 东南
   const cell = i => {
     const d = i < 0 ? { ...v.center, center: true } : v.dirs[i];
@@ -1757,7 +1757,7 @@ function chartGrid(ev, key) {
   const ch = m.chart;
   const how = ch.replaced ? T("替卦", "replacement stars") : T("下卦", "standard stars");
   return `<div><div class="chart-h">${(key === "std" ? T("不对调", "Standard") : T("南北对调", "Flipped north–south")) + roleTag(key)}
-      <small>${T(`坐${ch.sit.name}向${ch.face.name}`, `sitting ${FS.mName(ch.sit)}, facing ${FS.mName(ch.face)}`)} · ${FS.periodName(ev.period)} · ${how}</small></div>
+      <small>${T(`坐${ch.sit.name}向${ch.face.name}`, `sitting ${FS.mName(ch.sit)}, facing ${FS.mName(ch.face)}`)} · ${FS.periodName(ev.period)}${ev.period !== ev.nowPeriod ? T(`（星按${FS.periodName(ev.nowPeriod)}看）`, ` (stars by ${FS.periodName(ev.nowPeriod)})`) : ""} · ${how}</small></div>
     <div class="fsgrid" role="img" aria-label="${esc(T("九宫飞星盘", "Nine-palace flying star chart"))}">${order.map(cell).join("")}</div></div>`;
 }
 function renderCharts(ev) {
@@ -2071,7 +2071,7 @@ function renderMeihua(ev, mh) {
 }
 
 function renderRooms(ev, family) {
-  const S = ev.methods.std, F = ev.methods.flip, per = ev.period;
+  const S = ev.methods.std, F = ev.methods.flip, per = ev.nowPeriod;   // 星的好坏按现在的元运看
   const people = family && family.peopleForEval && family.peopleForEval.length ? family.peopleForEval : null;
   // 每个方位一张小卡片：上一行不对调、下一行南北对调（手机上也不挤），加全家分房与书桌标签
   const line = (m, i, k) => {
@@ -2235,7 +2235,8 @@ function renderReverseProfile() {
     <ul class="plain-list">
       <li>${whoNote}${T("。", ".")}</li>
       <li><b>${T(`相对「${esc(s1.orig.label)}」最旺你们的大方位`, `Best city sectors from ${esc(s1.orig.label)}`)}</b>${T("：", ": ")}${topSecs}${T("。", ".")}</li>
-      <li><b>${T(`选房优先看的房屋朝向（${FS.periodName(s1.period)}）`, `Best house orientations (${FS.periodName(s1.period)})`)}</b>${T("：", ": ")}${topOris}${T("。", ".")}</li>
+      <li><b>${s1.period === FS.nowPeriod() ? T(`选房优先看的房屋朝向（${FS.periodName(s1.period)}）`, `Best house orientations (${FS.periodName(s1.period)})`)
+        : T(`选房优先看的房屋朝向（${FS.periodName(s1.period)}的旧房子，星的好坏按现在的${FS.periodName(FS.nowPeriod())}看）`, `Best house orientations (${FS.periodName(s1.period)} homes, stars judged by the current ${FS.periodName(FS.nowPeriod())})`)}</b>${T("：", ": ")}${topOris}${T("。", ".")}</li>
       <li>${(() => { const pm = p.main === "flip" ? "flip" : "std", po = pm === "flip" ? "std" : "flip";
         return T(`分数两种都算：${methodName(pm)}占 2/3、${methodName(po)}占 1/3${pm === "flip" ? "；方位和卦名仍按实际罗盘写" : ""}（点「开始分析」后，可以在结果总览里换以哪一种为主）。`,
                  `Both readings are scored: ${methodName(pm).toLowerCase()} 2/3, ${methodName(po).toLowerCase()} 1/3${pm === "flip" ? "; directions and trigrams are still named by the real compass" : ""} (after Analyse you can switch which leads in the summary).`); })()}</li>
@@ -2257,7 +2258,7 @@ function renderReverseStage1() {
   const cards = top.map((it, idx) => {
     const why = it.reasons.length
       ? (s1.profile.main === "flip" && !it.isCenter ? esc(T("按南北对调看：", "Flipped reading:")) + "<br>" : "") + it.reasons.map(r => esc(r.text)).join("<br>")
-      : esc(T(`合${FS.periodName(s1.period)}吉方气场`, `Aligns with ${FS.periodName(s1.period)} sector`));
+      : esc(T(`合${FS.periodName(FS.nowPeriod())}吉方气场`, `Aligns with ${FS.periodName(FS.nowPeriod())} sector`));
     return `<div class="rev-card${revState.activeSubIdx === idx ? " active" : ""}">
       <div class="rev-top"><b>${idx + 1}. ${esc(it.name)} <small style="font-weight:500;color:var(--muted)">${esc(it.postcode)}</small></b>
         <span class="rev-score">${it.score}<small style="font-size:11.5px;font-weight:500;color:var(--muted)"> / 100</small></span></div>
