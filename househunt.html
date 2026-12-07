@@ -7,7 +7,7 @@
 <script src="assets/i18n.js?v=1"></script>
 <title data-en="Australian home finder">澳洲找房助手</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
   :root {
@@ -1056,10 +1056,11 @@ function fsNeedsRefresh(c) {
   const ovYear = parseInt(ov.year, 10) > 1800 ? parseInt(ov.year, 10) : null;
   return ovFacing !== usedFacing || ovYear !== (d.year ?? null);
 }
-async function refreshFengshui(id) {
+async function refreshFengshui(id, regionHint) {
   if (!FS_READY || fsBusy.has(id)) return;
-  const c0 = state.candidates.find(x => x.id === id); if (!c0) return;
-  const region = c0.region || state.region;
+  const reg0 = regionHint || state.region;
+  const c0 = ((state.regions[reg0] || {}).candidates || []).find(x => x.id === id); if (!c0) return;
+  const region = c0.region || reg0;
   fsBusy.add(id);
   let r;
   try { r = await FS.check(c0); }
@@ -2356,7 +2357,7 @@ const CHECKS = [
   { id: "fengshui", name: T("风水", "Feng shui"), main: true, later: !FS_READY, live: c => fengshuiResult(c) },
 ];
 // 当前州要做的检查
-const activeChecks = () => CHECKS.filter(c => !c.later && (!c.region || c.region === state.region));
+const activeChecks = (region = state.region) => CHECKS.filter(c => !c.later && (!c.region || c.region === region));
 const checkDef = id => activeChecks().find(c => c.id === id);
 const LEVEL = GEP.en ? { ok: ["✓", "OK"], info: ["i", "Info"], warn: ["!", "Note"], bad: ["✗", "Risk"], err: ["?", "Unavailable"], pending: ["…", "Checking"] } : { ok: ["✓", "正常"], info: ["i", "信息"], warn: ["!", "注意"], bad: ["✗", "风险"], err: ["?", "查不到"], pending: ["…", "查询中"] };
 // 某个候选房源某一项检查的结果
@@ -3141,10 +3142,10 @@ function dataArrived() {
 }
 
 // onEach(id, 结果)：每查完一项就调用一次（候选房源卡片用它一项一项地先显示出来）
-async function runChecks(site, ids, cand, onEach) {
+async function runChecks(site, ids, cand, onEach, region = state.region) {
   const out = {};
   // 规划要用到 strata 的结果，所以先查 strata
-  const list = activeChecks().filter(c => !c.live && (!ids || ids.includes(c.id)));
+  const list = activeChecks(region).filter(c => !c.live && (!ids || ids.includes(c.id)));
   const first = list.filter(c => c.id === "strata"), rest = list.filter(c => c.id !== "strata");
   for (const group of [first, rest]) {
     await Promise.all(group.map(async c => {
@@ -3163,7 +3164,7 @@ function evaluate(c) {
   const k = state.criteria, why = [];
   const sub = (c.suburb || String(c.address).split(",").pop()).trim().toUpperCase();
   if (k.suburbs.length && !k.nearby && !k.suburbs.some(s => s.n.toUpperCase() === sub)) why.push(T("不在所选区域", "not in your suburbs"));
-  if (c.price != null) {
+  if (c.price > 0) {
     if (k.maxPrice && c.price > k.maxPrice) why.push(T("价格高于 ", "price above ") + wan(k.maxPrice));
     if (k.minPrice && c.price < k.minPrice) why.push(T("价格低于 ", "price below ") + wan(k.minPrice));
   }
@@ -3849,7 +3850,7 @@ function wireBudget() {
   $("budgetInput").addEventListener("change", e => {
     const t = e.target, v = parseMoney(t.value);
     t.setCustomValidity("");
-    if (!t.value.trim()) return;
+    if (!t.value.trim()) { if (state.criteria.maxPrice) setBudget(0); return; }
     const bad = v == null ? T("看不懂这个金额，例如 75万、750k 或 750000", "Couldn't read that amount; try 750k or 750000")
       : v < 50000 || v > 50000000 ? T("预算要在 5 万到 5000 万之间", "The budget needs to be between $50k and $50M") : "";
     if (bad) { t.setCustomValidity(bad); t.reportValidity(); return; }
@@ -3912,7 +3913,7 @@ function candScore(c) {
     const cs = PRICES.city[ca.a.g] && areaStat(PRICES.city[ca.a.g], ca.kind);
     if (cs && cs.change != null) parts.push({ id: "growth", s: SUB.growth(ca.an.change, cs.change), w: 1 });
   }
-  return { score: weighted(parts), parts, over: c.price != null && k.maxPrice ? c.price / k.maxPrice - 1 : null };
+  return { score: weighted(parts), parts, over: c.price > 0 && k.maxPrice ? c.price / k.maxPrice - 1 : null };
 }
 // 卡片上的一行：综合分 72 · 超预算 6% · 风险检查 80（洪水 −20）· 治安 63（算一半）· …
 function scoreLine(sc) {
@@ -3994,7 +3995,7 @@ function wireCriteria() {
     criteriaChanged();
   });
   for (const id of ["minPrice", "maxPrice", "minLand", "maxLand"])
-    $(id).addEventListener("change", e => { k()[id] = Number(e.target.value); criteriaChanged(); });
+    $(id).addEventListener("change", e => { k()[id] = Number(e.target.value); if (id === "maxPrice") resetBudgetShown(); criteriaChanged(); });
   onSeg($("beds"), v => { k().beds = +v; criteriaChanged(); });
   onSeg($("baths"), v => { k().baths = +v; criteriaChanged(); });
   onSeg($("cars"), v => { k().cars = +v; criteriaChanged(); });
@@ -4205,32 +4206,37 @@ function renderLegend() {
 }
 
 const boundaryCache = {};
+let suburbDrawSeq = 0;
 async function drawSuburbs(fit) {
+  const seq = ++suburbDrawSeq, reg = state.region, subs = state.criteria.suburbs.slice();
   suburbLayer.clearLayers();
   const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#333";
-  for (const s of state.criteria.suburbs) {
-    const key = state.region + s.n + s.p;
+  for (const s of subs) {
+    if (seq !== suburbDrawSeq || state.region !== reg) return;
+    const key = reg + s.n + s.p;
     try {
       if (!boundaryCache[key]) {
         const info = SUBURBS.find(x => x.n === s.n && x.p === s.p);
-        const rows = state.region === "SA"
+        const rows = reg === "SA"
           ? await arcQuery(`${LYS.base}/1`, { where: `UPPER(suburb)='${sq(s.n.toUpperCase())}'`, outFields: "suburb,postcode", returnGeometry: true, outSR: 4326 })
               .then(rs => rs.filter(r => !r.postcode || String(r.postcode) === String(s.p)))
-          : state.region === "TAS"
+          : reg === "TAS"
           ? await arcQuery(LYT.locality, { where: `UPPER(NAME)='${sq(s.n.toUpperCase())}'`, outFields: "NAME", returnGeometry: true, outSR: 4326 })
-          : state.region === "QLD"
+          : reg === "QLD"
           ? (await arcQuery(LYQ.locality, { where: `UPPER(locality)='${sq(s.n.toUpperCase())}'`, outFields: "locality", returnGeometry: true, outSR: 4326 }))
               .filter(r => !info || r._geom.rings.some(ring => ring.some(([x, y]) => x >= info.bbox[0] - 0.01 && x <= info.bbox[2] + 0.01 && y >= info.bbox[1] - 0.01 && y <= info.bbox[3] + 0.01)))
-          : state.region === "VIC"
+          : reg === "VIC"
           ? await arcQuery(LYV.locality, { where: `locality_name='${sq((info && info.q) || s.n.toUpperCase())}'`, outFields: "locality_name", returnGeometry: true, outSR: 4326 })
-          : state.region === "NSW"
+          : reg === "NSW"
           ? await arcQuery(LYN.suburb, { where: `suburbname='${sq(s.n.toUpperCase())}' AND postcode=${parseInt(s.p, 10) || 0}`, outFields: "suburbname", returnGeometry: true, outSR: 4326 })
           : await slip(LY.locality, { where: `name='${sq(s.n.toUpperCase())}' AND postcode='${sq(s.p)}'`, outFields: "name", returnGeometry: true, outSR: 4326 });
         boundaryCache[key] = rows.flatMap(r => r._geom.rings.map(ring => ring.map(([x, y]) => [y, x])));
       }
+      if (seq !== suburbDrawSeq || state.region !== reg) return;
       L.polygon(boundaryCache[key], { color: ink, weight: 2, dashArray: "6 5", fill: false, interactive: false }).addTo(suburbLayer);
     } catch (e) {}
   }
+  if (seq !== suburbDrawSeq || state.region !== reg) return;
   if (fit) fitMap();
 }
 function fitMap() {
@@ -4600,6 +4606,7 @@ async function addCandidate(row, unit) {
 }
 async function recheck(id) {
   const c = state.candidates.find(x => x.id === id); if (!c) return;
+  const region = c.region || state.region;
   c.checks = null; c.fengshui = null; renderCandidates(); drawCandidates();
   ensureSa2(c);
   // 查完一项就先显示一项（某个政府图层卡住时，只有那一行等着，其他的照常出来；"符合 / 不符合"等全部查完才判断）
@@ -4608,30 +4615,36 @@ async function recheck(id) {
   const res = await runChecks({ pt: c.pt, ring: c.ring, area: c.area, units: c.strataLots || 0, unit: c.unit }, null, c, (cid, r) => {
     const p = partialChecks.get(id); if (!p) return;
     p[cid] = r;
-    clearTimeout(paint); paint = setTimeout(renderCandidates, 120);
-  });
+    if (state.region === region) { clearTimeout(paint); paint = setTimeout(renderCandidates, 120); }
+  }, region);
   clearTimeout(paint);
   partialChecks.delete(id);
-  const live = state.candidates.find(x => x.id === id); if (!live) return;
+  // 查的时候可能已经换了州：直接在原州的候选房源里写回，避免结果丢失、卡片永久停在“查询中…”
+  const live = ((state.regions[region] || {}).candidates || []).find(x => x.id === id); if (!live) return;
   live.checks = res; live.checkedAt = today(); live.checkedLang = GEP.lang;   // 检查结果的文字是哪种语言
-  saveState(); renderCandidates(); drawCandidates();
-  if (popupCandId === id && candPopup && candPopup.isOpen()) showCandidateOnMap(id, false);
-  refreshFengshui(id);   // 其他检查都显示出来以后，再在后台查风水
+  saveState();
+  if (state.region === region) {
+    renderCandidates(); drawCandidates();
+    if (popupCandId === id && candPopup && candPopup.isOpen()) showCandidateOnMap(id, false);
+  }
+  refreshFengshui(id, region);   // 其他检查都显示出来以后，再在后台查风水
 }
 // 只补查还没有结果的那几项（其他的结果不动）
 async function fillMissingChecks(id) {
   const c = state.candidates.find(x => x.id === id); if (!c || !c.checks) return;
-  const ids = activeChecks().filter(d => !d.live && !c.checks[d.id]).map(d => d.id);
+  const region = c.region || state.region;
+  const ids = activeChecks(region).filter(d => !d.live && !c.checks[d.id]).map(d => d.id);
   if (!ids.length) return;
   partialChecks.set(id, {});
   const res = await runChecks({ pt: c.pt, ring: c.ring, area: c.area, units: c.strataLots || 0, unit: c.unit }, ids, c, (cid, r) => {
     const p = partialChecks.get(id); if (p) p[cid] = r;
-    renderCandidates();
-  });
+    if (state.region === region) renderCandidates();
+  }, region);
   partialChecks.delete(id);
-  const live = state.candidates.find(x => x.id === id); if (!live || !live.checks) return;
+  const live = ((state.regions[region] || {}).candidates || []).find(x => x.id === id); if (!live || !live.checks) return;
   Object.assign(live.checks, res);
-  saveState(); renderCandidates();
+  saveState();
+  if (state.region === region) renderCandidates();
 }
 let focusedId = null;   // 最近加入或点选的候选房源，卡片加个框
 function focusCard(id) {
@@ -4755,7 +4768,7 @@ function candCard(c, sc) {
 }
 
 const editOpen = new Set();
-let renderPending = false;
+let renderPending = false, lastArSig = "";
 function renderCandidates() {
   // 正在某个输入框里打字时先不重画（否则打到一半的字会丢），离开输入框后再画
   const ae = document.activeElement;
@@ -4767,14 +4780,15 @@ function renderCandidates() {
   let shown = state.ui.onlyMatch ? list.filter(x => x.ev.ok) : list;
   const s = state.ui.sort;
   // 按综合分：预算内（或没设预算）的在前，没填价格的其次，超预算的最后；同一组里分数高的在前
-  const grp = x => x.sc.over > 0 ? 2 : x.c.price == null && state.criteria.maxPrice ? 1 : 0;
+  const grp = x => x.sc.over > 0 ? 2 : !(x.c.price > 0) && state.criteria.maxPrice ? 1 : 0;
   shown = shown.slice().sort((a, b) =>
     s === "score" ? (grp(a) - grp(b)) || ((b.sc.score ?? -1) - (a.sc.score ?? -1)) || a.c.no - b.c.no :
-    s === "price" ? (a.c.price ?? Infinity) - (b.c.price ?? Infinity) :
+    s === "price" ? (a.c.price > 0 ? a.c.price : Infinity) - (b.c.price > 0 ? b.c.price : Infinity) :
     s === "match" ? (b.ev.ok - a.ev.ok) || a.c.no - b.c.no :
     s === "fengshui" ? ((b.c.fengshui && b.c.fengshui.fs ? b.c.fengshui.fs.std : -1) - (a.c.fengshui && a.c.fengshui.fs ? a.c.fengshui.fs.std : -1)) || a.c.no - b.c.no :
     a.c.no - b.c.no);
-  if ($("arFrom").options.length !== state.candidates.length + 1) renderAreaCalc();   // 候选房源增删后，⑤ 的「从候选带入」跟着变
+  const arSig = state.region + "|" + state.candidates.map(c => `${c.id}:${c.no}:${c.address}:${c.land ?? ""}:${c.area ?? ""}:${c.floor ?? ""}:${c.internal ?? ""}`).join(";");
+  if (arSig !== lastArSig) { lastArSig = arSig; renderAreaCalc(); }   // 候选房源增删、重排或改面积后，⑤ 的「从候选带入」跟着变
   $("candList").innerHTML = shown.length ? shown.map(x => candCard(x.c, x.sc)).join("")
     : `<div class="empty">${state.candidates.length ? T("没有符合条件的房源。", "No homes match.") : T("还没有候选房源。在上面输入地址，或在地图上点一个房子。", "No shortlisted homes yet. Enter an address above, or click a house on the map.")}</div>`;
 }
@@ -4820,7 +4834,8 @@ function wireCandidates() {
     const f = e.target.dataset.f; if (!f) return;
     const c = state.candidates.find(x => x.id === e.target.closest(".cand").dataset.id); if (!c) return;
     const v = e.target.value;
-    if (f === "price" || f === "strataFee") c[f] = parseMoney(v);
+    if (f === "price") { const pm = parseMoney(v); c[f] = pm > 0 ? pm : null; }
+    else if (f === "strataFee") c[f] = parseMoney(v);
     else if (["beds", "baths", "cars"].includes(f)) c[f] = numOrNull(v);
     else if (["land", "floor", "internal"].includes(f)) c[f] = parseArea(v);   // 可以写 30 squares、2000 sqft、60坪 等，存成平方米
     else if (f === "type") c[f] = v || null;
@@ -4855,7 +4870,7 @@ function wireCandidates() {
         renumber(dst);   // 导入的接在已有的后面，连续编号
         if (!dst.criteria.suburbs.length && src.criteria) dst.criteria = { ...dst.criteria, ...src.criteria };
       }
-      saveState(); renderCriteria(); renderLinks(); renderCompare(); renderCandidates(); drawCandidates(); drawSuburbs(true);
+      saveState(); resetBudgetShown(); renderCriteria(); renderLinks(); renderCompare(); renderCandidates(); drawCandidates(); drawSuburbs(true); renderBudget(); renderLoan(); renderAreaCalc();
       alert(T(`已导入 ${added} 个候选房源（所有州合计）。`, `Imported ${added} shortlisted home${added === 1 ? "" : "s"} (all states).`));
     } catch (err) { alert(T("导入失败：", "Import failed: ") + err.message); }
     e.target.value = "";
@@ -4910,8 +4925,8 @@ function transferDutyVIC(v, o) {
   const usePpr = (o.ppr || o.firstHome) && !o.land && v <= 550000;
   const base = usePpr ? ppr(v) : general(v);
   if (o.firstHome) {
-    // 首次置业：$60 万以下免，$60–75 万按比例减免（空地 2026 年 5 月 7 日起是 $45 万 / $55 万）
-    const [free, upto] = o.land ? [450000, 550000] : [600000, 750000];
+    // 维州首次置业：住宅和空地都是 $60 万以下免、$60–75 万按比例减免（SRO Victoria）
+    const free = 600000, upto = 750000;
     if (v <= free) return { amount: 0, rule: T(`首次置业：$${free / 10000} 万以下免印花税`, `First home buyer: no duty up to $${free / 1000}k`) };
     if (v <= upto) return { amount: Math.round(base * (v - free) / (upto - free)), rule: T(`首次置业：$${free / 10000}–${upto / 10000} 万有减免`, `First home buyer: reduced duty $${free / 1000}k–$${upto / 1000}k`) };
   }

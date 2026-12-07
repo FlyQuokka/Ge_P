@@ -9,7 +9,7 @@
 <meta name="description" content="看房子的坐向、玄空飞星、周边峦头（路冲、反弓、河湖海、山和坡度、医院、墓地等），结合八字和梅花易数；南半球同时算不对调和南北对调。"
       data-en-content="A home's orientation, flying stars and surroundings (roads, water, hills, hospitals, cemeteries and more), combined with BaZi and Meihua; in the southern hemisphere both the standard and the north–south flipped readings.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
   :root {
@@ -531,7 +531,7 @@
 <script src="assets/ziwei.js?v=3"></script>
 <script src="assets/fengshui.js?v=13"></script>
 <script src="assets/au_address.js?v=4"></script>
-<script src="assets/reverse_hunt.js?v=5"></script>
+<script src="assets/reverse_hunt.js?v=6"></script>
 <script>
 "use strict";
 // ============================================================
@@ -901,8 +901,9 @@ function setHouse({ lat, lng, label, address, ring = null, region = null, keepAd
   // 在同一块地皮里面微调屋顶中心位置：继续保留这块地的红框边界和门牌地址
   const stayInLot = keepAddress && !ring && st.ring && inRing(lng, lat, st.ring);
   if (stayInLot) { ring = st.ring; region = st.region; }
-  // 换到别的房子了：不再是找房页的那个候选房源，不再同步朝向
-  if (far) { st.hhId = null; st.hhNo = null; }
+  // 换到别的房子了（地址搜索、点隔壁地块或反向选房）：不再是找房页的那个候选房源，不再同步朝向；同一地块内微调屋顶中心时才保留
+  const sameHome = st.ring ? stayInLot : (keepAddress && !far);
+  if (!sameHome) { st.hhId = null; st.hhNo = null; }
   if (label == null) label = stayInLot ? st.label : (keepAddress && !far ? st.label : "");
   const prevAddr = st.address;
   Object.assign(st, { lat, lng, label, ring, region });
@@ -1657,10 +1658,10 @@ function buildPlainTakeaways(ev, family) {
     ));
   }
 
-  const ann = FS.flyStars(ev.annual, true);
+  const ann = FS.flyStars(ev.annual, true), annFlip = mainKey() === "flip";
   bullets.push(T(
-    `<b>今年（${ev.fsYear} 年）居家提醒</b>：流年五黄在<b>${dirOfStar(ann, 5)}</b>、二黑病符在<b>${dirOfStar(ann, 2)}</b>，这两个角落今年宜保持安静整洁，尽量少敲墙动土。`,
-    `<b>This year (${ev.fsYear}) tip</b>: the annual 5 Yellow sits in the <b>${dirOfStar(ann, 5)}</b> and 2 Black in the <b>${dirOfStar(ann, 2)}</b> — keep those areas calm and tidy, and avoid heavy drilling/renovation there this year.`
+    `<b>今年（${ev.fsYear} 年）居家提醒</b>：流年五黄在<b>${dirOfStar(ann, 5, annFlip)}</b>、二黑病符在<b>${dirOfStar(ann, 2, annFlip)}</b>，这两个角落今年宜保持安静整洁，尽量少敲墙动土。`,
+    `<b>This year (${ev.fsYear}) tip</b>: the annual 5 Yellow sits in the <b>${dirOfStar(ann, 5, annFlip)}</b> and 2 Black in the <b>${dirOfStar(ann, 2, annFlip)}</b> — keep those areas calm and tidy, and avoid heavy drilling/renovation there this year.`
   ));
   return bullets;
 }
@@ -2240,7 +2241,7 @@ function renderReverseProfile() {
       <li>${(() => { const pm = p.main === "flip" ? "flip" : "std", po = pm === "flip" ? "std" : "flip";
         return T(`分数两种都算：${methodName(pm)}占 2/3、${methodName(po)}占 1/3${pm === "flip" ? "；方位和卦名仍按实际罗盘写" : ""}（点「开始分析」后，可以在结果总览里换以哪一种为主）。`,
                  `Both readings are scored: ${methodName(pm).toLowerCase()} 2/3, ${methodName(po).toLowerCase()} 1/3${pm === "flip" ? "; directions and trigrams are still named by the real compass" : ""} (after Analyse you can switch which leads in the summary).`); })()}</li>
-      <li><b>${T("契合喜用神的门牌尾数（河图五行）", "Auspicious house-number last digits (Hetu)")}</b>${T("：", ": ")}<b>${esc(digits)}</b>${esc(par(T(`主旺${FS.elName(p.topEl)}气`, `supports ${FS.elName(p.topEl)}`)))}${T("。", ".")}</li>
+      ${p.hasPeople && p.goodDigits.length ? `<li><b>${T("契合喜用神的门牌尾数（河图五行）", "Auspicious house-number last digits (Hetu)")}</b>${T("：", ": ")}<b>${esc(digits)}</b>${esc(par(T(`主旺${FS.elName(p.topEl)}气`, `supports ${FS.elName(p.topEl)}`)))}${T("。", ".")}</li>` : ""}
     </ul>
   </div>`;
 }

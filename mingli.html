@@ -9,7 +9,7 @@
 <meta name="description" content="按出生日期、时间和地点排八字、紫微斗数、七政四余和西洋星盘（上升星座等），看今年、本月、今天的运势，四种方法互相对照；再接到风水和找房。全部在浏览器里算。"
       data-en-content="BaZi, Zi Wei Dou Shu, the Seven Governors and a Western birth chart (rising sign and more) from your birth date, time and place; this year's, month's and today's outlook with the four methods side by side, linked to feng shui and the home finder. Everything is calculated in your browser.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <style>
   :root {
     /* 全站共用的颜色在 assets/site.css；这里只放这一页专用的（和风水页一样） */
@@ -353,7 +353,7 @@
 <script src="assets/fengshui.js?v=13"></script>
 <script src="assets/astro.js?v=1"></script>
 <script src="assets/fortune.js?v=5"></script>
-<script src="assets/ask.js?v=3"></script>
+<script src="assets/ask.js?v=4"></script>
 <script src="assets/remedy.js?v=2"></script>
 <script>
 "use strict";
@@ -507,7 +507,14 @@ function setupForm() {
   });
   $("fRemove").addEventListener("click", () => {
     if (data.members.length <= 1) return;
-    data.members.splice(st.active, 1); st.active = 0; saveSt(); persist(); fillForm(); schedule(true);
+    const removed = st.active;
+    data.members.splice(removed, 1);
+    if (st.askPartner != null && st.askPartner !== "" && st.askPartner !== "auto" && st.askPartner !== "none") {
+      const pi = Number(st.askPartner);
+      if (pi === removed) st.askPartner = "auto";
+      else if (pi > removed) st.askPartner = String(pi - 1);
+    }
+    st.active = 0; askMsg = null; saveSt(); persist(); fillForm(); schedule(true);
   });
   const geo = async () => {
     const m = cur(), p = B.placeById(m.place);

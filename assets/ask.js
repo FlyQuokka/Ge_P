@@ -676,7 +676,7 @@
     ["health", /生病|病了|住院|手术|开刀|受伤|骨折|车祸|意外|确诊|大病|\bill\b|illness|\bsick\b|surgery|operation|hospital|injur|accident|diagnos/i],
     ["loss", /破财|亏了|亏钱|亏损|被骗|损失|赔了|赔钱|投资失败|套牢|lost money|\bloss\b|scam/i],
     ["gain", /发财|中奖|赚了|赚钱|赚到|投资(赚|成功)|奖金|进账|一笔钱|windfall|profit|bonus|\bwon\b|lottery/i],
-    ["job", /入职|换了?(工作|公司)|跳了?槽|找到了?工作|找了?(份)?工作|新工作|上班|就业|工作变动|调岗|开始工作|第一份工作|创业|开了?公司|new job|started (a |my )?(job|work|business|company)|changed jobs|got (a |the )?job|\bhired\b|\bjoined\b/i],
+    ["job", /入职|换了?(工作|公司)|跳了?槽|找到了?工作|找了?(份)?工作|新工作|上班|就业|工作变动|调岗|开始工作|第一份工作|创业|开了?公司|new job|started (a |my )?(job|work|business|company)|changed jobs?|got (a |the )?job|\bhired\b|\bjoined\b/i],
     ["move", /搬家|搬了?家|租房|租了?房|换了?房子|入住|搬进|搬到|搬去|搬来|moved (house|home|in|to|into|from|out|back)|\bmoving (house|home|to)|\brent(ed)?\b|\blease\b|new place/i]
   ];
   // 问题里只提到话题、没有具体动作时（“什么时候结婚”“财运”）

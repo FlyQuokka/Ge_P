@@ -66,8 +66,8 @@ def series(docs, key, cur = nil)
         vals.each do |v|
           next unless FORMS.include?(v["form"])
           k = [v["start"], v["end"]]
-          cur = units[unit][k]
-          units[unit][k] = [v["val"].to_f, v["form"], v["filed"], v["accn"], cik] if cur.nil? || v["filed"] > cur[2]
+          prev = units[unit][k]
+          units[unit][k] = [v["val"].to_f, v["form"], v["filed"], v["accn"], cik] if prev.nil? || v["filed"] > prev[2]
         end
       end
     end

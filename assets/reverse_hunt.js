@@ -181,20 +181,21 @@
     }
     const rankedOrientations = [...orientations].sort((a, b) => b.score - a.score);
 
-    // 推荐门牌尾数（河图五行合全家喜用神）
+    // 推荐门牌尾数（河图五行合全家喜用神；未填出生资料时不虚构五行尾数）
     const elScores = [0, 0, 0, 0, 0];
     if (hasPeople) {
       people.forEach((m, idx) => {
         const w = weights[idx] / wSum;
-        if (!m.std) return;
-        for (const e of m.std.fav) elScores[e] += 3 * w;
-        for (const e of (m.std.fav2 || [])) elScores[e] += 1.2 * w;
-        for (const e of m.std.avoid) elScores[e] -= 2.5 * w;
+        const pv = flipMain ? (m.flip || m.std) : m.std;
+        if (!pv) return;
+        for (const e of pv.fav) elScores[e] += 3 * w;
+        for (const e of (pv.fav2 || [])) elScores[e] += 1.2 * w;
+        for (const e of pv.avoid) elScores[e] -= 2.5 * w;
       });
     }
     const rankedEls = [0, 1, 2, 3, 4].sort((a, b) => elScores[b] - elScores[a]);
-    const topEl = rankedEls[0], secondEl = rankedEls[1];
-    const goodDigits = [...EL_DIGITS[topEl], ...(elScores[secondEl] > 0 ? EL_DIGITS[secondEl] : [])];
+    const topEl = hasPeople ? rankedEls[0] : null, secondEl = rankedEls[1];
+    const goodDigits = hasPeople ? [...EL_DIGITS[topEl], ...(elScores[secondEl] > 0 ? EL_DIGITS[secondEl] : [])] : [];
 
     return {
       hasPeople,
@@ -442,7 +443,7 @@
         const wBrg = FS.norm(Math.atan2(bestWater.x - cx, bestWater.y - cy) * 180 / Math.PI - decl);
         const wDir = FS.dirIndex(wBrg);
         const lingPal = 10 - (prof.nowPeriod || period);   // 零神按现在的元运
-        const isLing = FS.DIR_PALACE[wDir] === lingPal;
+        const isLing = FS.DIR_PALACE[prof.main === "flip" ? FS.mirrorDir(wDir) : wDir] === lingPal;
         formDelta += isLing ? 6 : 3;
         pros.push(T(`${FS.dirName(wDir)}约 ${Math.round(bestWater.d)} 米见水（${bestWater.name}${isLing ? " · 合零神催财水" : ""}）`,
                     `Water (${bestWater.name}) ~${Math.round(bestWater.d)} m to the ${FS.dirName(wDir)}${isLing ? " — zero-spirit wealth sector" : ""}`));
@@ -493,8 +494,6 @@
     if (!addrs.length) return { street: streetObj, numbers: [], oddSummary: null, evenSummary: null, empty: true };
 
     const P = FS.projector(suburbScan.centerLat, suburbScan.centerLng);
-    const now = new Date();
-    const hb = Math.floor((now.getHours() + 1) / 2) % 12;
 
     // 对街上每个真实门牌算：房屋点→最近道路中心线的真实朝向、正向飞星与全家八字紫微配合、门牌梅花 + 河图尾数、以及丁字路冲/反弓排查
     const evaluated = addrs.slice(0, 140).map(item => {
@@ -522,11 +521,11 @@
       const poiSha = form.items.filter(x => x.cat === "poi" && (x.level === "bad" || x.level === "warn"));
       const formPts = Math.max(-20, Math.min(12, form.items.reduce((s, x) => s + (x.pts || 0), 0)));
 
-      // 门牌数理：河图尾数五行 + 梅花门牌起卦体用
+      // 门牌数理：河图尾数五行 + 梅花门牌起卦体用（按门牌自身固定起卦，不随当前时钟每两小时飘移）
       const lastDigit = item.numInt % 10;
       const digEl = DIGIT_EL[lastDigit];
       const digitBonus = prof.hasPeople ? (prof.elScores[digEl] > 1 ? 3 : prof.elScores[digEl] < -1 ? -2 : 0) : 0;
-      const mh = FS.castByNumber(item.numInt, null, hb);
+      const mh = FS.castByNumber(item.numInt, null, item.numInt % 12);
       const mhBonus = mh.verdict === "good" ? 3 : mh.verdict === "bad" ? -3 : mh.verdict === "mixed" ? -1 : 1;
 
       const totalScore = Math.max(15, Math.min(99, Math.round(ori.score + formPts * 0.65 + digitBonus + mhBonus)));
