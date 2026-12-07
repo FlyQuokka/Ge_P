@@ -707,9 +707,10 @@ function updateHhBanner() {
   const c = st.hhId ? huntCandidates().find(x => x.id === st.hhId) : null;
   el.hidden = !c;
   if (!c) return;
-  el.innerHTML = T(`这是<b>找房页候选清单里的 #${esc(c.no)} ${esc(c.address)}</b>。在这里调整的朝向（拖红箭头或填度数）和建成年份，会自动同步回找房页，那边的「风水」一行会按新的重算。`,
-                   `This is <b>#${esc(c.no)} ${esc(c.address)} from your Home finder shortlist</b>. Any facing (drag the red arrow or type the degrees) or build year you set here syncs back, and its feng shui row there is recalculated.`) +
-    ` <a href="househunt.html" class="btn small" style="margin-left:6px">${T("← 回到找房页", "← Back to Home finder")}</a>`;
+  el.innerHTML = T(`这是<b>找房页${c.rent ? "租房" : ""}候选清单里的 #${esc(c.no)} ${esc(c.address)}</b>。在这里调整的朝向（拖红箭头或填度数）和建成年份，会自动同步回找房页，那边的「风水」一行会按新的重算。`,
+                   `This is <b>#${esc(c.no)} ${esc(c.address)} from your Home finder ${c.rent ? "rental " : ""}shortlist</b>. Any facing (drag the red arrow or type the degrees) or build year you set here syncs back, and its feng shui row there is recalculated.`) +
+    // 回到找房页那间房的卡片（买房还是租房的清单、哪个州，找房页按 id 自己找）
+    ` <a href="househunt.html#cand-${encodeURIComponent(c.id)}" class="btn small" style="margin-left:6px">${T("← 回到找房页", "← Back to Home finder")}</a>`;
 }
 
 // ---------- 第 1 步地图上的「大太极二十四山透明罗盘」叠图（可隐藏、可拖圆心、支持市政厅立极） ----------
@@ -1007,17 +1008,19 @@ async function searchAddress() {
     box.innerHTML = `<p class="hint error">${T("查找失败：", "Search failed: ")}${esc(err.message)}</p>`;
   }
 }
-// 找房页面的候选房源（同一个网站存在这台设备的浏览器里）
+// 找房页面的候选房源（同一个网站存在这台设备的浏览器里）。每个州有买房的一份（regions[州].candidates）
+// 和租房的一份（regions[州].rent.candidates，2026-12-07 加入）；租房的标 rent: true
 function huntCandidates() {
   try {
     const s = JSON.parse(localStorage.getItem(HUNT_STORE) || "null");
     if (!s || !s.regions) return [];
     const out = [];
-    // 编号和找房页一样：每个州从 1 开始连续编（找房页删过候选房源、之后还没打开过找房页时，存着的编号可能有空号）
+    // 编号和找房页一样：每个州、买房和租房各自从 1 开始连续编（找房页删过候选房源、之后还没打开过找房页时，存着的编号可能有空号）
     const key = c => Number.isFinite(c.no) ? c.no : Infinity;
     for (const [code, r] of Object.entries(s.regions))
-      (r.candidates || []).map((c, i) => ({ c, i })).sort((a, b) => (key(a.c) - key(b.c)) || a.i - b.i)
-        .forEach(({ c }, k) => { if (c.pt) out.push({ ...c, no: k + 1, region: code }); });
+      for (const [list, rent] of [[r.candidates, false], [r.rent && r.rent.candidates, true]])
+        (list || []).map((c, i) => ({ c, i })).sort((a, b) => (key(a.c) - key(b.c)) || a.i - b.i)
+          .forEach(({ c }, k) => { if (c.pt) out.push({ ...c, no: k + 1, region: code, rent }); });
     return out;
   } catch (e) { return []; }
 }
@@ -1026,7 +1029,7 @@ function setupImport() {
   $("importRow").hidden = !list.length;
   if (!list.length) return;
   $("importSel").innerHTML = `<option value="">${T(`从找房页的候选房源里选（${list.length} 个）`, `Choose from your Home finder list (${list.length})`)}</option>` +
-    list.map((c, i) => `<option value="${i}">#${c.no} ${esc(c.address)} (${c.region})</option>`).join("");
+    list.map((c, i) => `<option value="${i}">#${c.no} ${esc(c.address)} (${c.region}${c.rent ? T(" · 租", " · rental") : ""})</option>`).join("");
   $("importSel").onchange = () => {
     const c = list[+$("importSel").value]; if (!c) return;
     setHouse({ lat: c.pt[1], lng: c.pt[0], label: c.address, address: c.address, ring: c.ring || null, region: c.region });

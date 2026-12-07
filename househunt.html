@@ -5,6 +5,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="assets/i18n.js?v=1"></script>
+<script>
+// 买房 / 租房（2026-12-07 加入）：页面显示出来之前先定好看哪一种，免得先闪一下另一种。
+// 记在 ge_p_househunt 的 tenure 里；网址后面加 #rent 或 #buy 时以网址为准（例如房价页「租房」的链接）
+(function () {
+  let m = "buy";
+  try { const s = JSON.parse(localStorage.getItem("ge_p_househunt") || "null"); if (s && s.tenure === "rent") m = "rent"; } catch (e) {}
+  if (location.hash === "#rent" || location.hash === "#buy") m = location.hash.slice(1);
+  document.documentElement.dataset.tenure = m;
+})();
+</script>
 <title data-en="Australian home finder">澳洲找房助手</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css?v=4">
@@ -108,6 +118,10 @@
   /* 选择州；只属于另一个州的内容隐藏 */
   .title-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-bottom: 4px; }
   .title-row h1 { margin: 0; }
+  .title-l { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  .tenure-seg button { font-size: 15px; font-weight: 600; padding: 6px 16px; }
+  /* 买房 / 租房：只显示当前那一种（html 上的 data-tenure 由 <head> 里的小脚本先设好） */
+  html[data-tenure="rent"] .buy-only, html:not([data-tenure="rent"]) .rent-only { display: none !important; }
   .region-seg button { font-size: 14px; padding: 6px 14px; }
   /* 手机：中文按钮只显示"西澳"（不显示 WA），六个州一行放得下 */
   @media (max-width: 520px) { .region-seg .rc { display: none; } .region-seg button { padding: 6px 11px; } }
@@ -284,7 +298,13 @@
 <script src="assets/site.js?v=5"></script>
 <main>
   <div class="title-row">
-    <h1 id="pageTitle" data-en="Home finder">找房助手</h1>
+    <div class="title-l">
+      <h1 id="pageTitle" data-en="Home finder">找房助手</h1>
+      <div class="seg tenure-seg" id="tenureSeg" role="group" aria-label="买房 / 租房" data-en-aria-label="Buy / Rent">
+        <button type="button" data-v="buy" data-en="Buy">买房</button>
+        <button type="button" data-v="rent" data-en="Rent">租房</button>
+      </div>
+    </div>
     <div class="seg region-seg" id="regionSeg" role="group" aria-label="选择州" data-en-aria-label="Choose a state">
       <button type="button" data-v="WA" data-en="WA">西澳<span class="rc"> WA</span></button>
       <button type="button" data-v="NSW" data-en="NSW">新州<span class="rc"> NSW</span></button>
@@ -294,8 +314,9 @@
       <button type="button" data-v="TAS" data-en="TAS">塔州<span class="rc"> TAS</span></button>
     </div>
   </div>
-  <p class="sub"><span data-l="zh">① 设好条件，一键去 Domain / realestate.com.au 看房源，并对比所选区域的犯罪率、学校和房价走势（不知道去哪些区：用下面的「按预算找区」）→ ② 在地图上看洪水区、山火区 → ③ 把看中的地址加进候选清单，自动查 strata、面积、洪水、山火、规划、区域房价、犯罪率、学校等隐藏信息，可以按综合分排出最好的 → ④ 算贷款和买房成本 → ⑤ 面积换算、算每平米价格。
-    每个州的条件和候选房源分开保存，切换不会互相影响。</span><span data-l="en">① Set your criteria, open the matching listings on Domain or realestate.com.au, and compare crime, schools and price trends in your suburbs (not sure where to look? use "Find suburbs by budget" below) → ② check flood and bushfire areas on the map → ③ add the addresses you like to your shortlist to check strata, land and building area, flood, bushfire, planning, area prices, crime, schools and other hidden information, and rank them by an overall score → ④ work out the loan and buying costs → ⑤ convert areas and compare prices per m². Each state keeps its own criteria and shortlist.</span><span class="error" id="regionError"></span></p>
+  <p class="sub"><span class="rent-only"><span data-l="zh">租房：① 设好条件（每周租金），一键去 Domain / realestate.com.au 看出租的房子，并对比所选区域的租金、犯罪率和学校（不知道去哪些区：用下面的「按周租找区」，看各区最近一年新签租约的租金）→ ② 在地图上看洪水区、山火区 → ③ 把看中的地址加进候选清单，自动查洪水、山火、噪音、犯罪率、学校、区域租金等 → ④ 算押金、预付租金、每月房租和占收入多少。
+    按区的租金目前只有西澳（西澳政府的押金登记）。租房和买房的条件、候选清单分开保存，每个州也分开。</span><span data-l="en">Renting: ① set your criteria (rent per week), open the matching rentals on Domain or realestate.com.au, and compare rents, crime and schools in your suburbs (not sure where to look? use "Find suburbs by weekly rent" below to see what new leases cost in each suburb over the past year) → ② check flood and bushfire areas on the map → ③ add the addresses you like to your shortlist to check flood, bushfire, noise, crime, schools, area rents and more → ④ work out the bond, rent in advance, monthly rent and how much of your income it takes. Rents by suburb are WA only for now (WA Government bond lodgements). Renting and buying keep separate criteria and shortlists, and so does each state.</span></span><span class="buy-only"><span data-l="zh">① 设好条件，一键去 Domain / realestate.com.au 看房源，并对比所选区域的犯罪率、学校和房价走势（不知道去哪些区：用下面的「按预算找区」）→ ② 在地图上看洪水区、山火区 → ③ 把看中的地址加进候选清单，自动查 strata、面积、洪水、山火、规划、区域房价、犯罪率、学校等隐藏信息，可以按综合分排出最好的 → ④ 算贷款和买房成本 → ⑤ 面积换算、算每平米价格。
+    每个州的条件和候选房源分开保存，切换不会互相影响。</span><span data-l="en">① Set your criteria, open the matching listings on Domain or realestate.com.au, and compare crime, schools and price trends in your suburbs (not sure where to look? use "Find suburbs by budget" below) → ② check flood and bushfire areas on the map → ③ add the addresses you like to your shortlist to check strata, land and building area, flood, bushfire, planning, area prices, crime, schools and other hidden information, and rank them by an overall score → ④ work out the loan and buying costs → ⑤ convert areas and compare prices per m². Each state keeps its own criteria and shortlist.</span></span><span class="error" id="regionError"></span></p>
 
   <!-- ① 找房条件 -->
   <section class="card">
@@ -316,7 +337,7 @@
           <label class="check"><input type="checkbox" id="nearby"> <span data-en="Include surrounding suburbs">包括附近区域</span></label>
         </div>
       </div>
-      <div class="row">
+      <div class="row buy-only">
         <span class="lbl" data-en="Buy or sold">在售 / 成交</span>
         <div class="seg" id="mode">
           <button type="button" data-v="buy" data-en="For sale">在售</button>
@@ -330,12 +351,12 @@
           <button type="button" data-v="unit" data-en="Apartment / unit">公寓 / 单元</button>
           <button type="button" data-v="townhouse" data-en="Townhouse">联排</button>
           <button type="button" data-v="villa">Villa</button>
-          <button type="button" data-v="land" data-en="Land">土地</button>
+          <button type="button" data-v="land" data-en="Land" class="buy-only">土地</button>
         </div>
       </div>
       <div class="row">
-        <span class="lbl" data-en="Price">价格</span>
-        <div class="ctl"><select id="minPrice"></select><span class="hint" data-en="to">到</span><select id="maxPrice"></select><a class="lnk-small" href="#budgetCard" data-en="Which suburbs fit this budget? ↓">这个预算去哪些区找 ↓</a></div>
+        <span class="lbl"><span class="buy-only" data-en="Price">价格</span><span class="rent-only" data-en="Rent per week">每周租金</span></span>
+        <div class="ctl"><select id="minPrice"></select><span class="hint" data-en="to">到</span><select id="maxPrice"></select><a class="lnk-small buy-only" href="#budgetCard" data-en="Which suburbs fit this budget? ↓">这个预算去哪些区找 ↓</a><a class="lnk-small rent-only" href="#budgetCard" data-en="Which suburbs fit this rent? ↓">这个租金去哪些区找 ↓</a></div>
       </div>
       <div class="row">
         <span class="lbl" data-en="Bedrooms">卧室</span>
@@ -349,11 +370,11 @@
         <span class="lbl" data-en="Car spaces">车位</span>
         <div class="seg" id="cars"></div>
       </div>
-      <div class="row">
+      <div class="row buy-only">
         <span class="lbl" data-en="Land size">土地面积</span>
         <div class="ctl"><select id="minLand"></select><span class="hint" data-en="to">到</span><select id="maxLand"></select></div>
       </div>
-      <div class="row">
+      <div class="row buy-only">
         <span class="lbl" data-en="New or established">新房 / 二手</span>
         <div class="seg" id="build">
           <button type="button" data-v="all" data-en="All">全部</button>
@@ -365,16 +386,23 @@
         <span class="lbl" data-en="Keywords">关键词</span>
         <div class="ctl"><input id="keywords" placeholder="例如 pool, garage" data-en-placeholder="e.g. pool, garage" style="width: 240px"></div>
       </div>
+      <div class="row rent-only">
+        <span class="lbl" data-en="Must have">要求</span>
+        <div class="ctl">
+          <label class="check"><input type="checkbox" id="pets"> <span data-en="Pets allowed">可以养宠物</span></label>
+          <label class="check"><input type="checkbox" id="furnished"> <span data-en="Furnished">带家具</span></label>
+        </div>
+      </div>
       <div class="row">
         <span class="lbl"></span>
-        <label class="check"><input type="checkbox" id="excludeOffer"> <span data-en="Exclude homes under offer or under contract">排除已有买家的房子（under offer / under contract）</span></label>
+        <label class="check"><input type="checkbox" id="excludeOffer"> <span class="buy-only" data-en="Exclude homes under offer or under contract">排除已有买家的房子（under offer / under contract）</span><span class="rent-only" data-en="Exclude homes with a deposit taken">排除已经有人交了订金的房子（deposit taken）</span></label>
       </div>
     </div>
 
     <hr class="divider">
     <h3><span data-en="Hidden criteria">隐藏条件</span> <span class="hint" data-en="(Domain and realestate don't have these filters; they only apply to your shortlist below)">（Domain 和 realestate 上没有这些筛选，只用于下面的候选清单）</span></h3>
     <div class="form">
-      <div class="row">
+      <div class="row buy-only">
         <span class="lbl">Strata</span>
         <div class="seg" id="strataRule">
           <button type="button" data-v="any" data-en="Either">都可以</button>
@@ -443,19 +471,20 @@
   <section class="card" id="budgetCard">
     <div class="card-head">
       <div>
-        <h2 data-en="Find suburbs by budget">按预算找区</h2>
-        <p class="hint" data-en="Not sure where to look? Pick a budget to list the suburbs whose median price fits it, ranked by an overall score. Add the ones you like to your suburbs above, or open the homes at that price on Domain or realestate.com.au. This page can't list homes for sale itself.">不知道去哪些区找？选好预算，列出中位价在预算内的区，按综合分排好；看中的区可以加进上面的「区域」，或者直接去 Domain / realestate 看这个价位的房子（本页自己列不出在售的房子）。</p>
+        <h2><span class="buy-only" data-en="Find suburbs by budget">按预算找区</span><span class="rent-only" data-en="Find suburbs by weekly rent">按周租找区</span></h2>
+        <p class="hint buy-only" data-en="Not sure where to look? Pick a budget to list the suburbs whose median price fits it, ranked by an overall score. Add the ones you like to your suburbs above, or open the homes at that price on Domain or realestate.com.au. This page can't list homes for sale itself.">不知道去哪些区找？选好预算，列出中位价在预算内的区，按综合分排好；看中的区可以加进上面的「区域」，或者直接去 Domain / realestate 看这个价位的房子（本页自己列不出在售的房子）。</p>
+        <p class="hint rent-only" data-en="Not sure where to look? Pick how much you can pay a week to see what new leases have cost in each suburb over the past year, and list the suburbs whose median rent fits, ranked by an overall score. Add the ones you like to your suburbs above, or open the rentals at that price on Domain or realestate.com.au. This page can't list rentals itself.">不知道去哪些区找？选好每周能付多少租金，看各区最近一年新签租约的租金，列出中位数在预算内的区，按综合分排好；看中的区可以加进上面的「区域」，或者直接去 Domain / realestate 看这个价位的出租房（本页自己列不出出租的房子）。</p>
       </div>
     </div>
     <div class="form">
       <div class="row">
-        <span class="lbl" data-en="Budget">预算</span>
+        <span class="lbl"><span class="buy-only" data-en="Budget">预算</span><span class="rent-only" data-en="Per week">每周租金</span></span>
         <div class="ctl">
           <div class="toggle" id="budgetQuick"></div>
           <input id="budgetInput" class="money" inputmode="decimal" placeholder="其他金额，如 75万" data-en-placeholder="Other, e.g. 750k" aria-label="预算" data-en-aria-label="Budget">
         </div>
       </div>
-      <div class="row">
+      <div class="row buy-only">
         <span class="lbl" data-en="Median of">按哪种房子</span>
         <div class="seg" id="budgetKind">
           <button type="button" data-v="h" data-en="Houses">独立屋</button>
@@ -530,8 +559,34 @@
     <p class="hint" style="margin-top: 12px" data-en="Your shortlist is only saved in this browser on this device and is never uploaded. To move to another phone or computer, use 'Export backup' to save a file, then 'Import backup' on the other device.">候选清单只保存在你这台设备的浏览器里，不会上传到网上。换手机或电脑时，用「导出备份」存成文件，再到另一台设备「导入备份」。</p>
   </section>
 
+  <!-- ④ 租房成本（2026-12-07 加入，租房时显示）：每月房租、押金、预付租金、占收入多少（见 renderRentCost） -->
+  <section class="card rent-only" id="rentCard">
+    <div class="card-head">
+      <div>
+        <h2 data-en="④ Renting costs">④ 租房成本</h2>
+        <p class="hint" id="rentHint"></p>
+      </div>
+    </div>
+    <div class="form">
+      <div class="row">
+        <span class="lbl" data-en="Rent per week">每周租金</span>
+        <div class="ctl"><input id="rcRent" class="money" inputmode="decimal" placeholder="例如 650" data-en-placeholder="e.g. 650"><span class="hint" id="rcRentHint"></span></div>
+      </div>
+      <div class="row">
+        <span class="lbl" data-en="Household income">家庭收入</span>
+        <div class="ctl"><input id="rcIncome" class="money" inputmode="decimal" placeholder="例如 12万" data-en-placeholder="e.g. 120k" aria-label="家庭税前年收入" data-en-aria-label="Household income before tax, per year"><span class="hint" data-en="Before tax, per year, everyone on the lease together (optional; only kept in this browser)">税前、每年、一起住的人合计（可以不填；只存在这台设备的浏览器里）</span></div>
+      </div>
+      <div class="row" data-region="WA">
+        <span class="lbl" data-en="Pets">宠物</span>
+        <label class="check"><input type="checkbox" id="rcPet"> <span data-en="I have a pet (pet bond)">有宠物（要交宠物押金）</span></label>
+      </div>
+    </div>
+    <div class="tiles" id="rcTiles"></div>
+    <ul class="notes" id="rcNotes"></ul>
+  </section>
+
   <!-- ④ 贷款和买房成本 -->
-  <section class="card" id="loanCard">
+  <section class="card buy-only" id="loanCard">
     <div class="card-head">
       <div>
         <h2 data-en="④ Loan and buying costs">④ 贷款和买房成本</h2>
@@ -590,8 +645,9 @@
   <section class="card" id="areaCard">
     <div class="card-head">
       <div>
-        <h2 data-en="⑤ Area and price per m²">⑤ 面积换算和每平米价格</h2>
-        <p class="hint" data-en="Enter the figures from a listing: convert units, work out the price per m² and how much is living space. Just arithmetic, not a valuation or advice">把房源写的面积填进来：换算单位、算每平米多少钱、看室内占多少。只是计算，不是估价或买房建议</p>
+        <h2><span class="buy-only" data-en="⑤ Area and price per m²">⑤ 面积换算和每平米价格</span><span class="rent-only" data-en="⑤ Area">⑤ 面积换算</span></h2>
+        <p class="hint buy-only" data-en="Enter the figures from a listing: convert units, work out the price per m² and how much is living space. Just arithmetic, not a valuation or advice">把房源写的面积填进来：换算单位、算每平米多少钱、看室内占多少。只是计算，不是估价或买房建议</p>
+        <p class="hint rent-only" data-en="Enter the figures from a listing: convert units and see how much is living space. Just arithmetic">把房源写的面积填进来：换算单位、看室内占多少。只是计算</p>
       </div>
     </div>
     <div class="form">
@@ -599,7 +655,7 @@
         <span class="lbl" data-en="From shortlist">从候选带入</span>
         <div class="ctl"><select id="arFrom" aria-label="从候选房源带入" data-en-aria-label="Fill in from a shortlisted home"></select></div>
       </div>
-      <div class="row">
+      <div class="row buy-only">
         <span class="lbl" data-en="Price">房价</span>
         <div class="ctl"><input id="arPrice" class="money" inputmode="decimal" placeholder="例如 75万" data-en-placeholder="e.g. 750k"><span class="hint" id="arPriceHint"></span></div>
       </div>
@@ -1059,18 +1115,18 @@ function fsNeedsRefresh(c) {
 async function refreshFengshui(id, regionHint) {
   if (!FS_READY || fsBusy.has(id)) return;
   const reg0 = regionHint || state.region;
-  const c0 = ((state.regions[reg0] || {}).candidates || []).find(x => x.id === id); if (!c0) return;
+  const c0 = findCand(reg0, id); if (!c0) return;
   const region = c0.region || reg0;
   fsBusy.add(id);
   let r;
   try { r = await FS.check(c0); }
   catch (e) { r = { level: "err", text: T("风水数据暂时查不到（地图服务器忙），稍后点「重新检查」", "Feng shui data is unavailable right now (map servers busy); try 'Check again' later"), detail: String(e.message || e) }; }
   fsBusy.delete(id);
-  // 查的时候可能已经换了州：直接在那个州的候选房源里找
-  const live = ((state.regions[region] || {}).candidates || []).find(x => x.id === id); if (!live) return;
+  // 查的时候可能已经换了州或买 / 租：直接在那个州的候选房源里找；正在显示的才重画
+  const live = findCand(region, id); if (!live) return;
   live.fengshui = { ...r, lang: GEP.lang, at: today() };
   saveState();
-  if (state.region === region) {
+  if (state.candidates.includes(live)) {
     renderCandidates(); refreshFsLayer();
     if (popupCandId === id && candPopup && candPopup.isOpen()) showCandidateOnMap(id, false);
   }
@@ -1221,6 +1277,11 @@ const REA_TYPE = { house: "house", unit: "unit+apartment", townhouse: "townhouse
 const PRICE_STEPS = [300000, 350000, 400000, 450000, 500000, 550000, 600000, 650000, 700000, 750000, 800000, 850000,
   900000, 950000, 1000000, 1100000, 1200000, 1300000, 1500000, 1750000, 2000000, 2500000, 3000000];
 const LAND_STEPS = [200, 300, 400, 500, 600, 700, 800, 1000, 1500, 2000, 4000];
+// 租房（2026-12-07 加入）：价格是每周租金
+const RENT_STEPS = [200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1100, 1200, 1400, 1600, 1800, 2000, 2500, 3000];
+const rentLabel = v => "$" + Math.round(v).toLocaleString("en-US") + T("/周", "/wk");
+// "650"、"$650 pw"、"650/周"、"每周650" → 650
+const parseRent = s => parseMoney(String(s == null ? "" : s).toLowerCase().replace(/每周|一周|per\s*week|a\s*week|\/\s*周|\/\s*w(ee)?k|p\/?w|周$/g, ""));
 
 // R-Codes：每户平均占地面积（平方米），用来粗算一块地能不能再分
 const R_AVG = { "R10": 1000, "R12.5": 800, "R15": 666, "R17.5": 571, "R20": 450, "R25": 350, "R30": 300,
@@ -1268,53 +1329,65 @@ const STREET_FULL = {};
 for (const [word, abbr] of Object.entries(STREET_TYPES)) if (word !== abbr && word.length > (STREET_FULL[abbr] || "").length) STREET_FULL[abbr] = word;
 
 const STORE_KEY = "ge_p_househunt";
-// 每个州各自一份：找房条件、候选房源
-const newRegionState = () => ({
-  criteria: { suburbs: [], nearby: false, mode: "buy", types: [], minPrice: 0, maxPrice: 0, beds: 0, baths: 0, cars: 0,
+// 每个州各自一份：找房条件、候选房源。租房（2026-12-07 加入）在每个州里另有一份 regions[州].rent，和买房的互不影响
+// （风水页、命理页读 regions[州].candidates 和 regions[州].rent.candidates）
+const newCriteria = () => ({ suburbs: [], nearby: false, mode: "buy", types: [], minPrice: 0, maxPrice: 0, beds: 0, baths: 0, cars: 0,
               minLand: 0, maxLand: 0, build: "all", keywords: "", excludeOffer: false, strata: "any", flood: "any", fire: "any",
               crime: "any", primaryKm: 0, secondaryKm: 0, targets: [],
-              budgetKind: "" },   // 「按预算找区」看独立屋（h）还是联排 / 单元房（u）的中位价；空 = 按上面选的房型
-  candidates: [],
-  nextNo: 1
-});
-// 各州共用：贷款设置、界面设置
+              budgetKind: "" });   // 「按预算找区」看独立屋（h）还是联排 / 单元房（u）的中位价；空 = 按上面选的房型
+// 租房的条件：minPrice / maxPrice 是每周租金，mode 固定是 "rent"；pets、furnished = 只看可以养宠物、带家具的（只放进 Domain 链接）
+const newBucket = rent => ({ criteria: rent ? { ...newCriteria(), mode: "rent", pets: false, furnished: false } : newCriteria(), candidates: [], nextNo: 1 });
+const newRegionState = () => ({ ...newBucket(false), rent: newBucket(true) });
+// 各州共用：买房还是租房、贷款设置、租房成本设置、界面设置
 const DEFAULT_STATE = {
   region: "WA",
+  tenure: "buy",
   regions: { WA: newRegionState(), NSW: newRegionState(), VIC: newRegionState(), QLD: newRegionState(), SA: newRegionState(), TAS: newRegionState() },
   loan: { price: 0, depositPct: 20, rate: null, years: 30, firstHome: false, ppr: true, land: false, other: 3000 },
+  rentCost: { rent: 0, income: 0, pet: false },   // ④ 租房成本：每周租金（0 = 用 ① 的最高租金）、家庭税前年收入、有没有宠物
   ui: { overlays: { flood: true, fire: true }, basemap: "street", onlyMatch: false, sort: "no",
         // ⑤ 面积换算：数字按所选单位存（landU 等是 AREA_UNITS 的 id），from = 从哪个候选房源带入的
         area: { from: "", price: null, land: null, landU: "m2", floor: null, floorU: "m2", inner: null, innerU: "m2" } }
 };
 let state;
-// state.criteria / state.candidates / state.nextNo 指向当前州的那一份（不单独保存）
+const isRent = () => !!state && state.tenure === "rent";
+// 某个州买房或租房的那一份：{ criteria, candidates, nextNo }
+const bucket = (region = state.region, tenure = state.tenure) => tenure === "rent" ? state.regions[region].rent : state.regions[region];
+// 在某个州的候选房源里找（买房、租房的都找）：查询期间可能已经换了州或买 / 租
+const findCand = (region, id) => { const r = state.regions[region]; return r ? [...r.candidates, ...r.rent.candidates].find(x => x.id === id) || null : null; };
+// state.criteria / state.candidates / state.nextNo 指向当前州、当前（买房 / 租房）的那一份（不单独保存）
 function bindRegion() {
   for (const k of ["criteria", "candidates", "nextNo"])
     Object.defineProperty(state, k, { configurable: true, enumerable: false,
-      get: () => state.regions[state.region][k], set: v => { state.regions[state.region][k] = v; } });
+      get: () => bucket()[k], set: v => { bucket()[k] = v; } });
 }
-function mergeRegion(saved) {
-  const def = newRegionState();
+function mergeBucket(saved, rent) {
+  const def = newBucket(rent);
   if (!saved) return def;
-  return { criteria: { ...def.criteria, ...(saved.criteria || {}) }, candidates: Array.isArray(saved.candidates) ? saved.candidates : [],
-           nextNo: saved.nextNo || 1 };
+  const criteria = { ...def.criteria, ...(saved.criteria || {}) };
+  criteria.mode = rent ? "rent" : criteria.mode === "sold" ? "sold" : "buy";
+  return { criteria, candidates: Array.isArray(saved.candidates) ? saved.candidates : [], nextNo: saved.nextNo || 1 };
 }
+function mergeRegion(saved) { return { ...mergeBucket(saved, false), rent: mergeBucket(saved && saved.rent, true) }; }
 function loadState() {
   state = structuredClone(DEFAULT_STATE);
   try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
     if (saved) {
       state.loan = { ...state.loan, ...(saved.loan || {}) };
+      state.rentCost = { ...state.rentCost, ...(saved.rentCost || {}) };
       state.ui = { ...state.ui, ...(saved.ui || {}) };
       if (saved.regions) for (const code of Object.keys(REGIONS)) state.regions[code] = mergeRegion(saved.regions[code]);
       else state.regions.WA = mergeRegion(saved);   // 以前（只有西澳时）的保存格式
       if (REGIONS[saved.region]) state.region = saved.region;
     }
   } catch (e) {}
+  // 买房还是租房：<head> 里的小脚本已经按保存的选择和网址（#rent / #buy）定好
+  state.tenure = document.documentElement.dataset.tenure === "rent" ? "rent" : "buy";
   let renumbered = false;
-  for (const code of Object.keys(REGIONS)) {
-    for (const c of state.regions[code].candidates) c.region = code;
-    if (renumber(state.regions[code])) renumbered = true;
+  for (const code of Object.keys(REGIONS)) for (const rs of [state.regions[code], state.regions[code].rent]) {
+    for (const c of rs.candidates) c.region = code;
+    if (renumber(rs)) renumbered = true;
   }
   bindRegion();
   if (renumbered) saveState();   // 以前删过候选房源、编号有空号的：重新编好马上存回去（风水页读到的编号也就一样了）
@@ -2349,8 +2422,8 @@ const CHECKS = [
   // ---------- 面积（六个州共用一项，按州查不同的图层，见下面 areaCheck）：土地面积、房屋占地、strata 单位面积 ----------
   { id: "area", name: T("面积", "Area"), main: true, run: (site, cand) => areaCheck(site, cand) },
   // ---------- 犯罪率和学校：不用去政府服务器查，直接用 data/househunt/ 里的数据现算（live），所以总是最新的 ----------
-  // 区域房价：用 prices.json 现算（ABS 每年更新，数字总是最新的）
-  { id: "price", name: T("区域房价", "Area prices"), main: true, live: c => priceCheck(c) },
+  // 区域房价：用 prices.json 现算（ABS 每年更新，数字总是最新的）；租房时换成「区域租金」（西澳的押金登记，见 rentCheck）
+  { id: "price", get name() { return isRent() ? T("区域租金", "Area rents") : T("区域房价", "Area prices"); }, main: true, live: c => isRent() ? rentCheck(c) : priceCheck(c) },
   { id: "crime", name: T("犯罪率", "Crime"), main: true, live: c => crimeCheck(c) },
   { id: "school", name: T("学校", "Schools"), main: true, live: c => schoolCheck(c) },
   // ---------- 风水（assets/fengshui.js；结果在 c.fengshui，后台查，见上面 refreshFengshui） ----------
@@ -2424,8 +2497,11 @@ async function tasUnitAreas(site, unit) {
 }
 async function areaCheck(site, cand) {
   const region = (cand && cand.region) || state.region;
-  const noInternal = T("实际使用面积（室内居住面积）哪个州都没有公开数据：看房源的平面图或卖房合同，在下面「填写 / 修改房源信息」里填上，卡片上就会算每平米价格。",
-                       "No state publishes internal living area: check the listing's floor plan or the contract, then enter it under 'Add or edit property details' to see the price per m².");
+  const noInternal = isRent()   // 租房的候选：不算每平米价格（见 perM2Line）
+    ? T("实际使用面积（室内居住面积）哪个州都没有公开数据：看房源的平面图，可以在下面「填写 / 修改房源信息」里填上。",
+        "No state publishes internal living area: check the listing's floor plan, and you can enter it under 'Add or edit property details'.")
+    : T("实际使用面积（室内居住面积）哪个州都没有公开数据：看房源的平面图或卖房合同，在下面「填写 / 修改房源信息」里填上，卡片上就会算每平米价格。",
+        "No state publishes internal living area: check the listing's floor plan or the contract, then enter it under 'Add or edit property details' to see the price per m².");
   if (!site.ring) return { level: "info", text: T("查不到（南澳没有公开的地块资料）", "Not available (SA has no public lot data)"), links: [AREA_LINK],
     detail: T("南澳没有公开的地块边界，所以看不到土地面积，也没有公开的房屋轮廓。土地面积以地契（Certificate of Title）为准，房源上一般也会写。", "SA has no public lot boundaries, so land size can't be shown, and there is no public building outline data either. The Certificate of Title has the land size, and listings usually show it too.") + "\n" + noInternal };
   const strata = !!(cand && cand.checks && cand.checks.strata && cand.checks.strata.flag);
@@ -3165,8 +3241,8 @@ function evaluate(c) {
   const sub = (c.suburb || String(c.address).split(",").pop()).trim().toUpperCase();
   if (k.suburbs.length && !k.nearby && !k.suburbs.some(s => s.n.toUpperCase() === sub)) why.push(T("不在所选区域", "not in your suburbs"));
   if (c.price > 0) {
-    if (k.maxPrice && c.price > k.maxPrice) why.push(T("价格高于 ", "price above ") + wan(k.maxPrice));
-    if (k.minPrice && c.price < k.minPrice) why.push(T("价格低于 ", "price below ") + wan(k.minPrice));
+    if (k.maxPrice && c.price > k.maxPrice) why.push(isRent() ? T("租金高于 ", "rent above ") + rentLabel(k.maxPrice) : T("价格高于 ", "price above ") + wan(k.maxPrice));
+    if (k.minPrice && c.price < k.minPrice) why.push(isRent() ? T("租金低于 ", "rent below ") + rentLabel(k.minPrice) : T("价格低于 ", "price below ") + wan(k.minPrice));
   }
   if (k.types.length && c.type && !k.types.includes(c.type)) why.push(T("房型不符", "wrong property type"));
   if (k.beds && c.beds != null && c.beds < k.beds) why.push(T(`卧室少于 ${k.beds}`, `fewer than ${k.beds} bedrooms`));
@@ -3209,7 +3285,11 @@ function buildSelect(sel, steps, label, anyText) {
 // 「按预算找区」可以填任何金额（例如 68 万）：价格下拉选单里没有这个数时按大小插进去一项
 function ensurePriceOption(sel, v) {
   if (!v || [...sel.options].some(o => Number(o.value) === v)) return;
-  sel.insertBefore(new Option(priceLabel(v), String(v)), [...sel.options].find(o => Number(o.value) > v) || null);
+  sel.insertBefore(new Option((isRent() ? rentLabel : priceLabel)(v), String(v)), [...sel.options].find(o => Number(o.value) > v) || null);
+}
+// ① 的价格下拉选单：买房是房价，租房是每周租金（换买 / 租时重建）
+function buildPriceSelects() {
+  for (const id of ["minPrice", "maxPrice"]) buildSelect($(id), isRent() ? RENT_STEPS : PRICE_STEPS, isRent() ? rentLabel : priceLabel, T("不限", "Any"));
 }
 function buildSeg(el, values) {
   el.innerHTML = values.map(([v, t]) => `<button type="button" data-v="${v}">${t}</button>`).join("");
@@ -3231,6 +3311,8 @@ function renderRegionUI() {
   $("schoolHint").textContent = r.schoolHint;
   $("mapHint").textContent = r.mapHint;
   $("loanHint").textContent = T(`估算用，不是贷款或理财建议；以银行和 ${r.revenue} 为准`, `An estimate only, not loan or financial advice; your bank and ${r.revenue} have the final say`);
+  $("rentHint").textContent = r.code === "WA" ? T("估算用；押金等规定以西澳政府 Consumer Protection 为准", "An estimate only; WA Consumer Protection's rules have the final say")
+    : T("估算用；押金、预付租金的上限各州不同，目前只算了西澳的", "An estimate only; bond and rent-in-advance limits differ by state, and only WA's are included so far");
   $("crimeRule").querySelector('[data-v="avg"]').textContent = T("不高于" + r.avgName, "No higher than the " + r.avgName);
   $("suburbList").innerHTML = SUBURBS.map(s => `<option value="${esc(s.n)} ${esc(s.p)}"></option>`).join("");
   $("schoolList").innerHTML = SCHOOLS ? SCHOOLS.schools.filter(s => isPubP(s) || isPubS(s)).map(s => `<option value="${esc(s.n)}"></option>`).join("") : "";
@@ -3251,6 +3333,7 @@ function renderCriteria() {
   setSeg($("build"), k.build);
   $("keywords").value = k.keywords;
   $("excludeOffer").checked = k.excludeOffer;
+  $("pets").checked = !!k.pets; $("furnished").checked = !!k.furnished;
   setSeg($("strataRule"), k.strata); setSeg($("floodRule"), k.flood); setSeg($("fireRule"), k.fire);
   setSeg($("crimeRule"), k.crime); setSeg($("primaryKm"), k.primaryKm); setSeg($("secondaryKm"), k.secondaryKm);
   $("schoolChips").innerHTML = k.targets.map((t, i) =>
@@ -3350,7 +3433,7 @@ async function ensureSa2(c) {
 
 // 「所选区域对比」下面的区域房价：表格 + 走势图
 let priceResizeTimer = null;
-addEventListener("resize", () => { clearTimeout(priceResizeTimer); priceResizeTimer = setTimeout(() => { if ($("suburbPrices").innerHTML) renderPrices(); }, 200); });
+addEventListener("resize", () => { clearTimeout(priceResizeTimer); priceResizeTimer = setTimeout(() => { if ($("suburbPrices").innerHTML && !isRent()) renderPrices(); }, 200); });
 function renderPrices() {
   const box = $("suburbPrices"), subs = state.criteria.suburbs;
   if (!subs.length || !PRICES) { box.innerHTML = ""; return; }
@@ -3441,7 +3524,108 @@ function drawPriceChart(el, series, ref, ys, kind) {
   sv.addEventListener("pointerdown", show);
   sv.addEventListener("pointerleave", () => { tip.hidden = true; xh.setAttribute("visibility", "hidden"); lines.forEach((s, k) => sv.querySelector("#pdot" + k).setAttribute("visibility", "hidden")); });
 }
-function renderCompare() { renderCompareTable(); renderPrices(); }
+// ============================================================
+//  区域租金（2026-12-07 加入，租房时用）：西澳政府的押金登记（每签一份新租约都要把押金交给政府登记）
+//  数据：data/rent/wa_suburbs.json（scripts/update_rent.rb 每天检查，有新的一个月才重算）
+//    sub：「区名|邮编」→ [近 12 个月新租约笔数, 周租 10%、20% … 90% 分位数（9 个，中间那个是中位数）, 前 12 个月笔数, 前 12 个月中位数]
+//    city：大珀斯（5GPER）等整体的笔数、分位数、前 12 个月，recent = 最近 3 个月每月的中位数
+//  押金登记没有房型和卧室数：一个区的数字是公寓、联排、独立屋合在一起的。其他州目前没有按区的租金
+// ============================================================
+let RENTS = null, rentsState = "loading", rentsLoading = null;
+function loadRents() {
+  return rentsLoading || (rentsLoading = fetch("data/rent/wa_suburbs.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
+    .then(j => { RENTS = j && j.sub && j.city ? j : null; rentsState = RENTS ? "ok" : "fail"; return RENTS; }));
+}
+const RENT_FEW = 20;      // 近一年新租约少于 20 份：只写中位数，标「笔数少，只能参考」
+const RENT_CHANGE = 30;   // 两年都有 30 份以上才写「比前一年」
+// 一个区的租金（当前州是西澳才有）：{ n, q（10%…90% 九个分位数）, med, np, mp }；没有时 null。exact：只按「区名|邮编」找
+function suburbRent(name, pc, exact) {
+  if (state.region !== "WA" || !RENTS || !name) return null;
+  const n = String(name).toUpperCase().replace(/\s+/g, " ").trim();
+  let key = pc && RENTS.sub[n + "|" + pc] ? n + "|" + pc : null;
+  if (!key && !exact) key = Object.keys(RENTS.sub).find(x => x.slice(0, x.lastIndexOf("|")) === n) || null;   // 邮编对不上时只按名字
+  const v = key && RENTS.sub[key];
+  return v ? { n: v[0], q: v.slice(1, 10), med: v[5], np: v[10], mp: v[11] } : null;
+}
+// 第 p 个百分位（p = 10–90，相邻两个分位数之间按直线插）
+const rentQ = (q, p) => { const i = Math.min(8, Math.max(0, p / 10 - 1)), lo = Math.floor(i), hi = Math.min(8, lo + 1); return q[lo] + (q[hi] - q[lo]) * (i - lo); };
+const r10 = v => Math.round(v / 10) * 10;
+const midHalf = q => `${money(r10(rentQ(q, 25)))}–${money(r10(rentQ(q, 75)))}`;   // 中间一半的新租约在这个范围
+// 周租不超过 v 的新租约大约占多少：{ s（0–1）, lt（不到 10%）, gt（90% 以上）}
+function shareUnder(q, v) {
+  if (v < q[0]) return { s: 0.05, lt: true };
+  if (v >= q[8]) return { s: 0.95, gt: true };
+  let i = 0;
+  while (i < 7 && v >= q[i + 1]) i++;
+  const span = q[i + 1] - q[i];
+  return { s: (i + 1 + (span > 0 ? (v - q[i]) / span : 0)) / 10 };
+}
+const shareText = sh => sh.lt ? T("不到 10%", "under 10%") : sh.gt ? T("90% 以上", "over 90%") : T(`约 ${Math.round(sh.s * 20) * 5}%`, `about ${Math.round(sh.s * 20) * 5}%`);
+// 两个月份之间：「2025 年 10 月到 2026 年 9 月」/「Oct 2025 – Sep 2026」
+function monthSpan(m0, m1) {
+  const [y0, n0] = m0.split("-").map(Number), [y1, n1] = m1.split("-").map(Number);
+  if (GEP.en) return y0 === y1 ? `${MONTHS_EN[n0 - 1]}–${MONTHS_EN[n1 - 1]} ${y1}` : `${MONTHS_EN[n0 - 1]} ${y0} – ${MONTHS_EN[n1 - 1]} ${y1}`;
+  return y0 === y1 ? `${y1} 年 ${n0}–${n1} 月` : `${y0} 年 ${n0} 月到 ${y1} 年 ${n1} 月`;
+}
+// x 比 y：「高 8%」/「低 8%」/「一样」（英文 "8% higher" 等）
+const cmpPct = (x, y) => { const p = Math.round(Math.abs(x / y - 1) * 100); return p === 0 ? T("差不多", "about the same") : x > y ? T(`高 ${p}%`, `${p}% higher`) : T(`低 ${p}%`, `${p}% lower`); };
+
+// 候选房源（或地图上点的位置）的「区域租金」
+function rentCheck(c) {
+  if ((c.region || state.region) !== "WA") return { level: "info", text: T("按区的租金目前只有西澳", "Rents by suburb are WA only for now"),
+    detail: T("西澳政府公开了每一笔新租约的押金登记（有区名），其他州以后再加。全市的租金走势可以看房价页的「租房」。", "The WA Government publishes every new bond lodgement with its suburb; other states will come later. For city-wide rent trends, see the Rent view on the House prices page."),
+    links: [{ t: T("房价页「租房」", "House prices · Rent"), u: "houseprices.html#rent" }] };
+  if (!RENTS) return rentsState === "fail" ? { level: "err", text: T("区域租金资料没有加载到", "Couldn't load area rents") } : { level: "pending", text: T("查询中…", "Checking…") };
+  const r = suburbRent(c.suburb, c.postcode);
+  if (!r) return { level: "info", text: T("这个区近一年新租约不到 5 份，没有租金数字", "Fewer than 5 new leases here in the past year, so no rent figure") };
+  const span = monthSpan(RENTS.from, RENTS.latest), city = RENTS.city["5GPER"], few = r.n < RENT_FEW;
+  const lines = [T(`西澳政府的押金登记：${titleCase(c.suburb)} ${span}新签的租约 ${r.n} 份，周租中位数 ${money(r.med)}。`, `WA Government bond lodgements: ${r.n} new leases in ${titleCase(c.suburb)} in ${span}, median ${money(r.med)} a week.`)];
+  lines.push(few ? T("笔数少，只能参考。", "Few leases, so treat it as rough.")
+    : T(`中间一半在 ${midHalf(r.q)}；最便宜的一成不到 ${money(r.q[0])}，最贵的一成超过 ${money(r.q[8])}。`, `The middle half were ${midHalf(r.q)}; the cheapest tenth under ${money(r.q[0])}, the dearest tenth over ${money(r.q[8])}.`));
+  if (r.mp && r.n >= RENT_CHANGE && r.np >= RENT_CHANGE) lines.push(T(`前 12 个月的中位数 ${money(r.mp)}（${r.np} 份），现在 ${pctText(r.med / r.mp - 1)}。`, `A year earlier the median was ${money(r.mp)} (${r.np} leases): ${pctText(r.med / r.mp - 1)}.`));
+  if (city) lines.push(T(`大珀斯整体 ${money(city.q[4])}，这个区${cmpPct(r.med, city.q[4]) === "差不多" ? "和整体差不多" : cmpPct(r.med, city.q[4])}。`, `Greater Perth overall: ${money(city.q[4])}; this suburb is ${cmpPct(r.med, city.q[4])}.`));
+  if (c.price) {
+    const sh = few ? null : shareUnder(r.q, c.price);
+    const cp = cmpPct(c.price, r.med), st = sh ? shareText(sh) : "";
+    lines.push(T(`你填的周租 ${money(c.price)}，${cp === "差不多" ? "和这个区的中位数差不多" : "比这个区的中位数" + cp}${sh ? `；这个区${/^\d/.test(st) ? " " : ""}${st}${/%$/.test(st) ? " " : ""}的新租约不超过这个租金` : ""}。`,
+                 `Your rent of ${money(c.price)} a week is ${cmpPct(c.price, r.med)} than this suburb's median${sh ? `; ${shareText(sh)} of new leases here were at or below it` : ""}.`.replace("about the same than", "about the same as")));
+  }
+  lines.push(T("押金登记不分房型和卧室数：公寓、联排、独立屋合在一起算，独立屋和大房子一般比中位数贵。数据比现在晚两三个月。", "Bond data doesn't record the type of home or bedrooms: apartments, townhouses and houses are counted together, so houses and bigger homes usually cost more than the median. The data runs two or three months behind."));
+  return { level: "info", text: T(`周租中位数 ${money(r.med)}（近一年 ${r.n} 份新租约${few ? "，笔数少" : ""}）`, `Median ${money(r.med)} a week (${r.n} new leases in the past year${few ? ", few" : ""})`), detail: lines.join("\n") };
+}
+
+// 「所选区域对比」下面的区域租金表（租房时代替区域房价）
+function renderRents() {
+  const box = $("suburbPrices"), subs = state.criteria.suburbs;
+  if (!subs.length) { box.innerHTML = ""; return; }
+  const title = `<hr class="divider"><h3>${T("所选区域租金", "Rents in your suburbs")}</h3>`;
+  if (state.region !== "WA") {
+    box.innerHTML = title + `<p class="hint">${T("按区的租金目前只有西澳（西澳政府的押金登记），其他州以后再加。全市的租金走势可以看房价页的「租房」：", "Rents by suburb are WA only for now (WA Government bond lodgements); other states will come later. For city-wide rent trends, see the Rent view on the House prices page: ")}<a href="houseprices.html#rent">${T("去看 →", "open →")}</a></p>`;
+    return;
+  }
+  if (!RENTS) { box.innerHTML = rentsState === "fail" ? title + `<p class="hint">${T("区域租金资料没有加载到。", "Couldn't load area rents.")}</p>` : ""; return; }
+  const change = r => r.mp && r.n >= RENT_CHANGE && r.np >= RENT_CHANGE ? pctText(r.med / r.mp - 1) : "—";
+  const body = subs.map(s => {
+    const r = suburbRent(s.n, s.p);
+    return `<tr><td><b>${esc(s.n)}</b></td>` + (!r ? `<td colspan="4">${T("近一年新租约不到 5 份", "Fewer than 5 new leases in the past year")}</td>`
+      : `<td class="num">${r.n}${r.n < RENT_FEW ? `<small class="sub">${T("笔数少，只能参考", "few, rough")}</small>` : ""}</td><td class="num"><b>${money(r.med)}</b></td>` +
+        `<td class="num">${r.n < RENT_FEW ? "—" : midHalf(r.q)}</td><td class="num">${change(r)}</td>`) + `</tr>`;
+  }).join("");
+  const city = RENTS.city["5GPER"];
+  const cityRow = city ? `<tr class="avg"><td>${T("大珀斯整体", "Greater Perth")}</td><td class="num">${city.n.toLocaleString("en-US")}</td><td class="num">${money(city.q[4])}</td><td class="num">${midHalf(city.q)}</td><td class="num">${city.mp ? pctText(city.q[4] / city.mp - 1) : "—"}</td></tr>` : "";
+  const rec = city && (city.recent || []).filter(m => m[1]);
+  const head = GEP.en ? `<tr><th>Suburb</th><th>New leases</th><th>Median rent<br>a week</th><th>Middle half</th><th>vs a year<br>earlier</th></tr>`
+                      : `<tr><th>区域</th><th>新租约<br>（份）</th><th>周租中位数</th><th>中间一半</th><th>比前一年</th></tr>`;
+  box.innerHTML = title + `<div class="tablewrap"><table class="cmp"><thead>${head}</thead><tbody>${body}${cityRow}</tbody></table></div>
+    <p class="hint" style="margin-top: 8px">${T(
+      `租金来自<b>西澳政府的押金登记</b>（每签一份新租约，押金都要交给政府登记）：${monthSpan(RENTS.from, RENTS.latest)}新签的租约，不含续租。中间一半 = 一半的新租约在这个范围里。
+       押金登记<b>不分房型和卧室数</b>：公寓、联排、独立屋合在一起算，所以公寓多的区（例如市中心）中位数偏低；想租独立屋或大房子的，实际价格一般比中位数高。
+       数据比现在晚两三个月${rec && rec.length ? `；大珀斯整体最近几个月每月的中位数是 ${rec.map(m => money(m[1])).join("、")}` : ""}。数据：WA Government rental bond lodgements（National Housing Data Exchange，CC BY 4.0）。`,
+      `Rents come from <b>WA Government bond lodgements</b> (every new lease's bond is lodged with the government): leases signed in ${monthSpan(RENTS.from, RENTS.latest)}, not renewals. Middle half = half of the new leases fell in this range.
+       Bond data <b>doesn't record the type of home or bedrooms</b>: apartments, townhouses and houses are counted together, so suburbs with many apartments (such as the city centre) show lower medians, and houses or bigger homes usually cost more than the median.
+       The data runs two or three months behind${rec && rec.length ? `; Greater Perth's monthly medians for the latest months were ${rec.map(m => money(m[1])).join(", ")}` : ""}. Data: WA Government rental bond lodgements (National Housing Data Exchange, CC BY 4.0).`)}</p>`;
+}
+function renderCompare() { renderCompareTable(); if (isRent()) renderRents(); else renderPrices(); }
 function renderCompareTable() {
   const box = $("suburbCompare"), subs = state.criteria.suburbs, nsw = R().crimeBy === "suburb";   // nsw：按区的犯罪统计（新州、维州）
   if (!subs.length || (!CRIME && !SCHOOLS)) { box.innerHTML = ""; return; }
@@ -3522,21 +3706,26 @@ function addTarget(text) {
 }
 
 const domainSlug = s => s.n.toLowerCase().replace(/'/g, "").replace(/\s+/g, "-") + `-${R().slug}-` + s.p;
+// 租房（mode = "rent"）：Domain 的 /rent/，价格是每周租金；可以养宠物、带家具 = features=petsallowed,furnished，
+// 排除已交订金 = excludedeposittaken=1（2026-12-07 在 Domain 网站上核对过，筛选面板里这几项都显示已选）
 function domainUrl(k) {
-  const p = [];
+  const p = [], rent = k.mode === "rent";
   p.push("suburb=" + k.suburbs.map(domainSlug).join(","));
   if (k.types.length) p.push("ptype=" + k.types.map(t => DOMAIN_TYPE[t]).join(","));
   if (k.beds) p.push(`bedrooms=${k.beds}-any`);
   if (k.baths) p.push(`bathrooms=${k.baths}-any`);
   if (k.cars) p.push(`carspaces=${k.cars}-any`);
   if (k.minPrice || k.maxPrice) p.push(`price=${k.minPrice || 0}-${k.maxPrice || "any"}`);
-  if (k.minLand || k.maxLand) p.push(`landsize=${k.minLand || 0}-${k.maxLand || "any"}`);
-  if (k.build !== "all") p.push("establishedtype=" + k.build);
+  if (!rent && (k.minLand || k.maxLand)) p.push(`landsize=${k.minLand || 0}-${k.maxLand || "any"}`);
+  if (!rent && k.build !== "all") p.push("establishedtype=" + k.build);
   if (k.keywords.trim()) p.push("keywords=" + encodeURIComponent(k.keywords.trim()));
+  if (rent) { const f = [k.pets && "petsallowed", k.furnished && "furnished"].filter(Boolean); if (f.length) p.push("features=" + f.join(",")); }
   if (k.excludeOffer && k.mode === "buy") p.push("excludeunderoffer=1");
+  if (k.excludeOffer && rent) p.push("excludedeposittaken=1");
   if (!k.nearby) p.push("ssubs=0");
-  return (k.mode === "sold" ? "https://www.domain.com.au/sold-listings/?" : "https://www.domain.com.au/sale/?") + p.join("&");
+  return (rent ? "https://www.domain.com.au/rent/?" : k.mode === "sold" ? "https://www.domain.com.au/sold-listings/?" : "https://www.domain.com.au/sale/?") + p.join("&");
 }
+// realestate.com.au 在 Claude 的浏览器里打不开，租房的格式（/rent/、misc=ex-deposit-taken）和买房的一样是按公开资料写的，没能实际测试
 function reaUrl(k, s) {
   const parts = [];
   if (k.types.length) parts.push("property-" + k.types.map(t => REA_TYPE[t]).join("-"));
@@ -3547,9 +3736,10 @@ function reaUrl(k, s) {
   if (k.baths) q.push("numBaths=" + k.baths);
   if (k.cars) q.push("numParkingSpaces=" + k.cars);
   if (k.excludeOffer && k.mode === "buy") q.push("misc=ex-under-contract");
+  if (k.excludeOffer && k.mode === "rent") q.push("misc=ex-deposit-taken");
   q.push("includeSurrounding=" + (k.nearby ? "true" : "false"));
   if (k.keywords.trim()) q.push("keywords=" + encodeURIComponent(k.keywords.trim()));
-  return `https://www.realestate.com.au/${k.mode === "sold" ? "sold" : "buy"}/${parts.join("-")}/list-1?${q.join("&")}`;
+  return `https://www.realestate.com.au/${k.mode === "rent" ? "rent" : k.mode === "sold" ? "sold" : "buy"}/${parts.join("-")}/list-1?${q.join("&")}`;
 }
 function renderLinks() {
   const k = state.criteria, box = $("searchLinks");
@@ -3562,18 +3752,24 @@ function renderLinks() {
     `<a class="btn primary" href="${esc(domainUrl(k))}" target="_blank" rel="noopener">${T("在 Domain 查看", "View on Domain")}${k.suburbs.length > 1 ? T(`（${k.suburbs.length} 个区域）`, ` (${k.suburbs.length} suburbs)`) : ""} ↗</a>` +
     k.suburbs.map(s => `<a class="btn" href="${esc(reaUrl(k, s))}" target="_blank" rel="noopener">realestate.com.au · ${esc(s.n)} ↗</a>`).join("") +
     k.suburbs.map(s => `<a class="btn small" href="https://www.domain.com.au/suburb-profile/${domainSlug(s)}" target="_blank" rel="noopener">${esc(s.n)} ${T("区域资料", "suburb profile")} ↗</a>`).join("");
-  const bits = [k.mode === "sold" ? T("已成交", "Sold") : T("在售", "For sale"), k.suburbs.map(s => s.n).join(T("、", ", ")) + (k.nearby ? T("（含附近）", " (and surrounding)") : "")];
+  const rent = k.mode === "rent", pt = v => rent ? rentLabel(v) : wan(v);
+  const bits = [rent ? T("出租", "For rent") : k.mode === "sold" ? T("已成交", "Sold") : T("在售", "For sale"), k.suburbs.map(s => s.n).join(T("、", ", ")) + (k.nearby ? T("（含附近）", " (and surrounding)") : "")];
   if (k.types.length) bits.push(k.types.map(t => TYPES[t]).join("/"));
-  if (k.minPrice && k.maxPrice) bits.push(`${wan(k.minPrice)}–${wan(k.maxPrice)}`);
-  else if (k.maxPrice) bits.push(T(wan(k.maxPrice) + "以内", "up to " + wan(k.maxPrice)));
-  else if (k.minPrice) bits.push(T(wan(k.minPrice) + "以上", "from " + wan(k.minPrice)));
+  if (k.minPrice && k.maxPrice) bits.push(`${pt(k.minPrice)}–${pt(k.maxPrice)}`);
+  else if (k.maxPrice) bits.push(T(pt(k.maxPrice) + "以内", "up to " + pt(k.maxPrice)));
+  else if (k.minPrice) bits.push(T(pt(k.minPrice) + "以上", "from " + pt(k.minPrice)));
   if (k.beds) bits.push(T(`${k.beds} 卧以上`, `${k.beds}+ bed`));
   if (k.baths) bits.push(T(`${k.baths} 浴以上`, `${k.baths}+ bath`));
   if (k.cars) bits.push(T(`${k.cars} 车位以上`, `${k.cars}+ car`));
-  if (k.minLand || k.maxLand) bits.push(T(`土地 ${k.minLand || 0}–${k.maxLand || "不限"} m²`, `land ${k.minLand || 0}–${k.maxLand || "any"} m²`));
-  if (k.build !== "all") bits.push(k.build === "new" ? T("新房", "new") : T("二手", "established"));
+  if (!rent && (k.minLand || k.maxLand)) bits.push(T(`土地 ${k.minLand || 0}–${k.maxLand || "不限"} m²`, `land ${k.minLand || 0}–${k.maxLand || "any"} m²`));
+  if (!rent && k.build !== "all") bits.push(k.build === "new" ? T("新房", "new") : T("二手", "established"));
+  if (rent && k.pets) bits.push(T("可以养宠物", "pets allowed"));
+  if (rent && k.furnished) bits.push(T("带家具", "furnished"));
   if (k.excludeOffer && k.mode === "buy") bits.push(T("排除已有买家", "excluding under offer"));
-  $("searchHint").textContent = T("条件：", "Criteria: ") + bits.join(" · ") + T("。realestate.com.au 的链接每个区域一个，不含土地面积和新旧条件，需要在网站上再选。", ". realestate.com.au links are one per suburb and don't include land size or new/established, so set those on the site.");
+  if (k.excludeOffer && rent) bits.push(T("排除已交订金", "excluding deposit taken"));
+  $("searchHint").textContent = T("条件：", "Criteria: ") + bits.join(" · ") + (rent
+    ? T("。realestate.com.au 的链接每个区域一个，不含「可以养宠物」「带家具」，需要在网站上再选。", ". realestate.com.au links are one per suburb and don't include pets allowed or furnished, so set those on the site.")
+    : T("。realestate.com.au 的链接每个区域一个，不含土地面积和新旧条件，需要在网站上再选。", ". realestate.com.au links are one per suburb and don't include land size or new/established, so set those on the site."));
 }
 
 // ============================================================
@@ -3731,8 +3927,11 @@ const budgetShown = { in: 10, near: 5 };   // 各显示几个（「再显示」�
 const resetBudgetShown = () => { budgetShown.in = 10; budgetShown.near = 5; };
 let budgetHowOpen = false;   // 「价格和综合分怎么算」打开着（重画时保持）
 function renderBudget() {
+  if (isRent()) return renderRentBudget();
+  budgetRows(true);
   const k = state.criteria, budget = k.maxPrice || 0, kind = budgetKind(), other = kind === "h" ? "u" : "h", on = factorsOn(FACTORS_A, "scoreA");
   $("budgetQuick").innerHTML = BUDGET_QUICK.map(v => `<button type="button" data-v="${v}" aria-pressed="${v === budget}">${GEP.en ? kShort(v) : wan(v)}</button>`).join("");
+  $("budgetInput").placeholder = T("其他金额，如 75万", "Other, e.g. 750k");
   if (document.activeElement !== $("budgetInput")) $("budgetInput").value = budget && !BUDGET_QUICK.includes(budget) ? (GEP.en ? kShort(budget) : wan(budget).replace(/\s/g, "")) : "";
   setSeg($("budgetKind"), kind);
   $("budgetFactors").innerHTML = factorBoxes(FACTORS_A, on);
@@ -3837,6 +4036,127 @@ function renderBudget() {
   html += `<details class="explain"${budgetHowOpen ? " open" : ""}><summary>${T("价格和综合分怎么算", "How prices and scores are worked out")}</summary><ul class="notes">${how.map(t => `<li>${esc(t)}</li>`).join("")}</ul></details>`;
   box.innerHTML = html;
 }
+// ---------- 按周租找区（2026-12-07 加入，租房时代替「按预算找区」）----------
+// 每个区用最近 12 个月新租约的周租（西澳政府的押金登记，见「区域租金」）：中位数不超过预算 = 预算内，贵不到 10% = 差一点
+const BUDGET_QUICK_RENT = [500, 600, 700, 750, 800, 850, 900, 1000];
+const FACTORS_R = [
+  { id: "room", name: T("预算内的房子多", "More homes within budget"), on: true },
+  { id: "dist", name: T("离市中心近", "Close to the city"), on: true },
+  { id: "crime", name: T("治安", "Low crime"), on: true },
+  { id: "school", name: T("公立中小学近", "Near government schools"), on: true },
+  { id: "leases", name: T("新租约多（选择多）", "More new leases (more choice)"), on: false },
+];
+const leaseScore = n => clamp100(100 * Math.log(Math.max(n || 0, 20) / 20) / Math.log(25));   // 一年新租约 20 份以下 0 分，500 份以上 100 分
+// 「综合分看」「范围」两行：租房时只有西澳有按区的租金，其他州没有列表，这两行藏起来
+const budgetRows = show => { for (const id of ["budgetFactors", "budgetAll"]) $(id).closest(".row").style.display = show ? "" : "none"; };
+function renderRentBudget() {
+  budgetRows(state.region === "WA");
+  const k = state.criteria, budget = k.maxPrice || 0, on = factorsOn(FACTORS_R, "scoreR");
+  $("budgetQuick").innerHTML = BUDGET_QUICK_RENT.map(v => `<button type="button" data-v="${v}" aria-pressed="${v === budget}">$${v.toLocaleString("en-US")}</button>`).join("");
+  $("budgetInput").placeholder = T("其他金额，如 650", "Other, e.g. 650");
+  if (document.activeElement !== $("budgetInput")) $("budgetInput").value = budget && !BUDGET_QUICK_RENT.includes(budget) ? String(budget) : "";
+  $("budgetFactors").innerHTML = factorBoxes(FACTORS_R, on);
+  const box = $("budgetList"), all = !!state.ui.budgetAll;
+  // 范围和「按预算找区」一样：默认只看首府（大珀斯），勾选后也看州内其他地区（区域名单里属于西澳其他地区的乡镇）
+  const cityCodes = PRICES && PRICES.city ? Object.keys(PRICES.city) : [];
+  const capG = cityCodes.find(g => g.charAt(1) === "G"), restG = cityCodes.find(g => g.charAt(1) === "R");
+  const capName = capG ? cityName(PRICES.city[capG]) : T("首府", "the capital"), restName = restG ? cityName(PRICES.city[restG]) : T("州内其他地区", "the rest of the state");
+  $("budgetAllText").textContent = capG ? T(`也看${restName}（默认只看${capName}）`, `Include ${restName} (normally only ${capName})`) : T("也看州内其他地区", "Include the rest of the state");
+  $("budgetAll").checked = all;
+  if (state.region !== "WA") {
+    box.innerHTML = `<p class="bsum">${T(`按区的租金目前只有西澳（来自西澳政府的押金登记），其他州以后再加。现在可以先用上面的按钮设好每周租金，① 的 Domain / realestate 链接会按这个租金搜；${capName}整体的租金走势在房价页的「租房」：`,
+      `Rents by suburb are WA only for now (from WA Government bond lodgements); other states will come later. You can still set a weekly rent with the buttons above, and the Domain and realestate links in ① will search at that rent. ${capName}'s overall rent trend is in the Rent view on the House prices page: `)}<a href="houseprices.html#rent">${T("去看 →", "open →")}</a></p>`;
+    return;
+  }
+  if (!RENTS) { box.innerHTML = `<p class="bsum">${rentsState === "fail" ? T("区域租金资料没有加载到，暂时不能按周租找区。", "Area rents didn't load, so suburbs can't be listed by rent right now.") : T("正在加载区域租金…", "Loading area rents…")}</p>`; return; }
+  if (!budget) { box.innerHTML = `<p class="bsum">${T("先选每周能付多少租金（上面的按钮，或者在 ① 的「每周租金」里选最高）。", "Pick how much you can pay a week first (the buttons above, or the maximum rent in ①).")}</p>`; return; }
+
+  const rows = [];
+  for (const s of SUBURBS) {
+    const r = suburbRent(s.n, s.p, true); if (!r) continue;
+    const w = PRICES && PRICES.sub && PRICES.sub[s.n.toUpperCase().replace(/\s+/g, " ").trim() + "|" + s.p], a = w && PRICES.sa2[w[0][0]];
+    if (!all && capG && a && a.g !== capG) continue;
+    rows.push({ s, r });
+  }
+  const inB = rows.filter(x => x.r.med <= budget), near = rows.filter(x => x.r.med > budget && x.r.med <= budget * 1.1);
+  const cheapest = !inB.length && !near.length ? rows.slice().sort((a, b) => a.r.med - b.r.med).slice(0, 10) : [];
+  const score = x => {
+    const f = suburbFacts(x.s), sh = shareUnder(x.r.q, budget), parts = [];
+    if (on.has("room")) parts.push({ id: "room", s: sh.lt ? 0 : sh.gt ? 100 : clamp100(sh.s * 100), w: 1 });
+    if (on.has("dist")) parts.push({ id: "dist", s: SUB.dist(f.km, state.region), w: 1 });
+    if (on.has("crime") && f.crime) parts.push({ id: "crime", s: SUB.crime(f.crime.idx), w: crimeWeight(state.region) });
+    if (on.has("school") && f.p && f.s) parts.push({ id: "school", s: SUB.school(f.p.d, f.s.d), w: 1 });
+    if (on.has("leases")) parts.push({ id: "leases", s: leaseScore(x.r.n), w: 1 });
+    Object.assign(x, { f, sh, parts, score: weighted(parts) });
+  };
+  [...inB, ...near, ...cheapest].forEach(score);
+  const byScore = (a, b) => ((b.score ?? -1) - (a.score ?? -1)) || a.r.med - b.r.med || a.s.n.localeCompare(b.s.n);
+  inB.sort(byScore); near.sort(byScore);
+
+  const names = Object.fromEntries(FACTORS_R.map(f => [f.id, f.name]));
+  const item = (x, i, inBudget) => {
+    const s = x.s, f = x.f, r = x.r, one = { ...k, suburbs: [{ n: s.n, p: s.p }], maxPrice: budget };
+    const added = k.suburbs.some(y => y.n === s.n && y.p === s.p), over = Math.max(1, Math.round((r.med / budget - 1) * 100)), few = r.n < RENT_FEW;
+    const tag = inBudget ? `<span class="tag ok">${T("预算内", "Within budget")}</span>` : r.med > budget ? `<span class="tag near">${T(`贵 ${over}%`, `${over}% over`)}</span>` : "";
+    const facts = [T(`离市中心 ${kmText(f.km)}`, `${kmText(f.km)} from the city centre`)];
+    if (f.crime) { const cls = crimeClass(f.crime.idx); facts.push(T(`犯罪率${cls.short}${f.crime.where ? `（${f.crime.where}）` : ""}`, `crime ${cls.short.toLowerCase()}${f.crime.where ? ` (${f.crime.where})` : ""}`)); }
+    if (f.p && f.s) facts.push(T(`公立小学 ${shortSchool(f.p.s.n)} ${kmText(f.p.d)}、中学 ${shortSchool(f.s.s.n)} ${kmText(f.s.d)}`, `government primary ${shortSchool(f.p.s.n)} ${kmText(f.p.d)}, secondary ${shortSchool(f.s.s.n)} ${kmText(f.s.d)}`));
+    facts.push(T(`一年新租约 ${r.n} 份`, `${r.n} new leases a year`));
+    if (r.mp && r.n >= RENT_CHANGE && r.np >= RENT_CHANGE) facts.push(T(`比前一年 ${pctText(r.med / r.mp - 1)}`, `${pctText(r.med / r.mp - 1)} on a year earlier`));
+    const price = T(`周租中位数 <b>${money(r.med)}</b>`, `Median rent <b>${money(r.med)}</b> a week`) +
+      (few ? T("（新租约少，只能参考）", " (few leases, so rough)")
+           : T(` · 中间一半 ${midHalf(r.q)} · <b>${shareText(x.sh)}</b>${/%$/.test(shareText(x.sh)) ? " " : ""}在预算内`, ` · middle half ${midHalf(r.q)} · <b>${shareText(x.sh)}</b> within budget`));
+    return `<li class="bsub"><div class="bs-head"><span class="no">${i + 1}</span><b>${esc(s.n)}</b><span class="pc">${esc(s.p)}</span>${tag}` +
+      `<span class="bs-score">${x.score != null ? `${x.score}<small>${T(" 分", " / 100")}</small>` : ""}</span></div>` +
+      `<div class="bs-price">${price}</div><div class="bs-facts">${esc(facts.join(" · "))}</div>` +
+      (x.parts.length ? `<div class="bs-parts">${T("分项：", "Breakdown: ")}${esc(x.parts.map(p => `${names[p.id]} ${p.s}${p.w < 1 ? T("（算一半）", " (half weight)") : ""}`).join(" · "))}</div>` : "") +
+      `<div class="bs-act"><button class="btn small" type="button" data-add-n="${esc(s.n)}" data-add-p="${esc(s.p)}"${added ? " disabled" : ""}>${added ? T("✓ 已在所选区域", "✓ In your suburbs") : T("＋ 加入所选区域", "+ Add to your suburbs")}</button>` +
+      `<a class="btn small" href="${esc(domainUrl(one))}" target="_blank" rel="noopener">Domain ↗</a>` +
+      `<a class="btn small" href="${esc(reaUrl(one, one.suburbs[0]))}" target="_blank" rel="noopener">realestate ↗</a></div></li>`;
+  };
+  const list = (arr, key, inBudget) => !arr.length ? "" : `<ol class="blist">${arr.slice(0, budgetShown[key]).map((x, i) => item(x, i, inBudget)).join("")}</ol>` +
+    (arr.length > budgetShown[key] ? `<button class="btn small bmore" type="button" data-more="${key}">${T(`再显示 ${Math.min(10, arr.length - budgetShown[key])} 个（还有 ${arr.length - budgetShown[key]} 个）`, `Show ${Math.min(10, arr.length - budgetShown[key])} more (${arr.length - budgetShown[key]} left)`)}</button>` : "");
+  const place = all ? T(`${capName}和${restName}`, `${capName} and ${restName}`) : capName;
+  const head = T(`每周 <b>${money(budget)}</b>：`, `<b>${money(budget)}</b> a week: `);
+  const typeNote = T("（租金不分房型：独立屋一般比中位数贵）", " (rents mix all types of home: houses usually cost more than the median)");
+  let html;
+  if (!rows.length) html = `<p class="bsum">${head}${T("这里没有区域租金资料。", "no area rents here.")}</p>`;
+  else if (inB.length) html = `<p class="bsum">${head}${T(`${place}有 <b>${inB.length}</b> 个区最近一年新租约的周租中位数在预算内${near.length ? `，另外 ${near.length} 个区差一点（贵不到 10%）` : ""}${typeNote}。按综合分从高到低：`,
+      `<b>${inB.length}</b> suburb${inB.length === 1 ? "" : "s"} in ${place} had a median rent on new leases within budget over the past year${near.length ? `, and ${near.length} more ${near.length === 1 ? "was" : "were"} close (less than 10% over)` : ""}${typeNote}. Highest overall score first:`)}</p>` +
+      list(inB, "in", true) +
+      (near.length ? `<h3>${T("差一点的区（中位数比预算贵不到 10%）", "Close to budget (median less than 10% over)")}</h3><p class="hint">${T("中位数是一半新租约比它便宜：这些区里比较小、比较旧的房子可能在预算内。", "Half of the new leases were below the median, so smaller or older homes in these suburbs may still fit your budget.")}</p>` + list(near, "near", false) : "");
+  else if (near.length) html = `<p class="bsum">${head}${T(`${place}没有区的周租中位数在预算内；${near.length} 个区差一点（贵不到 10%），这些区里比较小、比较旧的房子可能租得到${typeNote}：`,
+      `no suburb in ${place} had a median rent within budget, but ${near.length} ${near.length === 1 ? "was" : "were"} close (less than 10% over), where smaller or older homes may fit${typeNote}:`)}</p>` + list(near, "near", false);
+  else html = `<p class="bsum">${head}${T(`${place}没有区的周租中位数在 ${money(budget)} 以内，最便宜的也要约 ${money(cheapest[0].r.med)}。中位数是一半新租约比它便宜，所以这些区里比较小、比较旧的房子还可能租得到。最便宜的 ${cheapest.length} 个区：`,
+      `no suburb in ${place} had a median rent within ${money(budget)}; the cheapest was about ${money(cheapest[0].r.med)}. Half of the new leases were below the median, so smaller or older homes there may still fit. The ${cheapest.length} cheapest suburbs:`)}</p>` +
+      `<ol class="blist">${cheapest.map((x, i) => item(x, i, false)).join("")}</ol>`;
+
+  // 说明：租金从哪来、每项怎么给分、区一级看不到什么
+  const city = RENTS.city["5GPER"], rec = city ? (city.recent || []).filter(m => m[1]) : [], far = CBD[state.region].far, span = monthSpan(RENTS.from, RENTS.latest);
+  const how = GEP.en ? [
+    `Rents: the WA Government's bond lodgements (every new lease's bond is lodged with the government), by suburb, for leases signed in ${span}, not renewals. The data runs two or three months behind` +
+      (rec.length && city ? `; Greater Perth's monthly medians for the latest months were ${rec.map(m => money(m[1])).join(", ")} against ${money(city.q[4])} for the whole 12 months, so today's rents may be a little higher than shown.` : "."),
+    "Bond data doesn't record the type of home or bedrooms: each suburb's figures mix apartments, townhouses and houses, so suburbs with many apartments (such as the city centre) show lower medians. If you want a house or a bigger home, expect to pay more than the median; the Domain and realestate buttons search with the type and bedrooms you chose in ①.",
+    `Within budget = the median is no more than your budget (at least half the new leases cost that or less); close = the median is less than 10% over. Suburbs with fewer than ${RENT_FEW} new leases in the year only show the median, which is rough; suburbs with fewer than 5 aren't listed.`,
+    `The overall score (0–100) averages the boxes you tick, each scored 0–100; items without data are left out. More homes within budget: the share of new leases at or below your budget (70% scores 70). Close to the city: straight-line distance from the middle of the suburb to the city centre, 5 km or less 100, ${far} km or more 0. ` +
+      `Low crime: the same as the ${R().avgName} scores 50, half the rate 100, 1.5 times the rate 0; WA Police only publish figures for 8 Perth districts, so suburbs in a district share one figure and this item counts half. ` +
+      "Near government schools: the nearest ordinary government primary (0.5 km or less 100, 2.5 km or more 0) and secondary (1 km or less 100, 5 km or more 0); this says nothing about how good a school is. More new leases: 20 or fewer a year 0, 500 or more 100 (bigger suburbs and ones with many apartments have more).",
+    "Not visible at suburb level: flood, bushfire, noise and feng shui need an exact address (add a home to the ③ shortlist and they're checked automatically), and nothing here sees the homes themselves. The middle of a suburb is the middle of its bounding box, so oddly shaped suburbs are off a little.",
+    "Data: WA Government rental bond lodgements (National Housing Data Exchange, CC BY 4.0)."
+  ] : [
+    `租金：西澳政府的押金登记（每签一份新租约，押金都要交给政府登记），按区算 ${span}新签的租约，不含续租。数据比现在晚两三个月` +
+      (rec.length && city ? `；大珀斯整体最近几个月每月的中位数是 ${rec.map(m => money(m[1])).join("、")}，12 个月合起来是 ${money(city.q[4])}，所以现在的租金可能比这里写的高一点。` : "。"),
+    "押金登记不分房型和卧室数：一个区的数字是公寓、联排、独立屋合在一起的，所以公寓多的区（例如市中心）中位数偏低；想租独立屋或大房子的，实际价格一般比中位数高。每个区的 Domain / realestate 按钮会按你在 ① 选的房型、卧室数去搜。",
+    `预算内 = 中位数不超过预算（至少一半的新租约不超过这个租金）；差一点 = 中位数比预算贵不到 10%。一年新租约少于 ${RENT_FEW} 份的区只写中位数，只能参考；少于 5 份的区不列。`,
+    `综合分（0–100）是勾选的几项的平均，每项 0–100 分，没有数据的项不算。预算内的房子多：新租约里周租不超过预算的比例（70% 就是 70 分）。离市中心近：区中心到市中心的直线距离，5 公里内 100 分，${far} 公里以外 0 分。` +
+      `治安：犯罪率跟${R().avgName}一样 50 分，低一半 100 分，高一半 0 分；西澳警方只公布到警区（珀斯 8 个），同一警区的区数字一样，所以这一项只算一半。` +
+      "公立中小学近：区中心到最近的普通公立小学（0.5 公里内 100 分，2.5 公里以外 0 分）和中学（1 公里内 100 分，5 公里以外 0 分），只看远近，看不出学校好坏。新租约多：一年 20 份以下 0 分，500 份以上 100 分（大的区、公寓多的区新租约多）。",
+    "区一级看不到的：洪水、山火、噪音、风水要有具体地址才查得到（把房子加进 ③ 候选清单会自动查），也看不到房子本身。区中心按区范围的中点算，形状不规则的区会有点偏差。",
+    "数据：WA Government rental bond lodgements（National Housing Data Exchange，CC BY 4.0）。"
+  ];
+  html += `<details class="explain"${budgetHowOpen ? " open" : ""}><summary>${T("租金和综合分怎么算", "How rents and scores are worked out")}</summary><ul class="notes">${how.map(t => `<li>${esc(t)}</li>`).join("")}</ul></details>`;
+  box.innerHTML = html;
+}
 function setBudget(v) {
   const k = state.criteria;
   k.maxPrice = v;
@@ -3848,17 +4168,23 @@ function wireBudget() {
   $("budgetQuick").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b) setBudget(Number(b.dataset.v)); });
   $("budgetInput").addEventListener("input", e => e.target.setCustomValidity(""));
   $("budgetInput").addEventListener("change", e => {
-    const t = e.target, v = parseMoney(t.value);
+    const t = e.target, rent = isRent(), v = rent ? parseRent(t.value) : parseMoney(t.value);
     t.setCustomValidity("");
     if (!t.value.trim()) { if (state.criteria.maxPrice) setBudget(0); return; }
-    const bad = v == null ? T("看不懂这个金额，例如 75万、750k 或 750000", "Couldn't read that amount; try 750k or 750000")
+    const bad = rent ? (v == null ? T("看不懂这个金额，例如 650", "Couldn't read that amount; try 650")
+                                  : v < 100 || v > 5000 ? T("每周租金要在 $100 到 $5,000 之间", "The weekly rent needs to be between $100 and $5,000") : "")
+      : v == null ? T("看不懂这个金额，例如 75万、750k 或 750000", "Couldn't read that amount; try 750k or 750000")
       : v < 50000 || v > 50000000 ? T("预算要在 5 万到 5000 万之间", "The budget needs to be between $50k and $50M") : "";
     if (bad) { t.setCustomValidity(bad); t.reportValidity(); return; }
     setBudget(v);
   });
   $("budgetInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });   // 离开输入框时触发 change
   onSeg($("budgetKind"), v => { state.criteria.budgetKind = v; resetBudgetShown(); saveState(); renderBudget(); });
-  $("budgetFactors").addEventListener("change", () => { state.ui.scoreA = saveFactors(FACTORS_A, "scoreA", $("budgetFactors")); saveState(); renderBudget(); });
+  $("budgetFactors").addEventListener("change", () => {
+    if (isRent()) state.ui.scoreR = saveFactors(FACTORS_R, "scoreR", $("budgetFactors"));
+    else state.ui.scoreA = saveFactors(FACTORS_A, "scoreA", $("budgetFactors"));
+    saveState(); renderBudget();
+  });
   $("budgetAll").addEventListener("change", e => { state.ui.budgetAll = e.target.checked; resetBudgetShown(); saveState(); renderBudget(); });
   $("budgetList").addEventListener("click", e => {
     const add = e.target.closest("button[data-add-n]");
@@ -3886,8 +4212,18 @@ function candArea(c) {
   return null;
 }
 // { score（0–100，没有任何一项有数据时是 null）, parts, over（比预算贵多少，0.05 = 5%；没填价格或没设预算时是 null）}
+// 租房的候选房源（2026-12-07 加入）：没有「要价比区中位价」「区域 5 年涨幅」，换成「周租比区中位数」（只有西澳有按区的租金）
+const FACTORS_BR = [
+  { id: "risk", name: T("风险检查", "Risk checks"), on: true },
+  { id: "crime", name: T("治安", "Low crime"), on: true },
+  { id: "school", name: T("学校近", "Near schools"), on: true },
+  { id: "dist", name: T("离市中心近", "Close to the city"), on: true },
+  { id: "fs", name: T("风水", "Feng shui"), on: true },
+  { id: "value", name: T("周租比区中位数", "Rent vs area median"), on: true },
+];
+const candFactors = () => isRent() ? [FACTORS_BR, "scoreBR"] : [FACTORS_B, "scoreB"];
 function candScore(c) {
-  const on = factorsOn(FACTORS_B, "scoreB"), region = c.region || state.region, parts = [], k = state.criteria;
+  const [list, key] = candFactors(), on = factorsOn(list, key), region = c.region || state.region, parts = [], k = state.criteria;
   if (on.has("risk") && c.checks) {
     let minus = 0;
     const hits = [];
@@ -3904,6 +4240,14 @@ function candScore(c) {
   if (on.has("school")) { const f = schoolCheck(c).flag; if (f && f.p != null && f.s != null) parts.push({ id: "school", s: SUB.school(f.p, f.s), w: 1 }); }
   if (on.has("dist") && c.pt) parts.push({ id: "dist", s: SUB.dist(distKm(c.pt, CBD[region].pt), region), w: 1 });
   if (on.has("fs") && FS_READY && c.fengshui && c.fengshui.fs && isFinite(c.fengshui.fs.std)) parts.push({ id: "fs", s: clamp100(c.fengshui.fs.std), w: 1 });
+  if (isRent()) {
+    const rr = on.has("value") && c.price ? suburbRent(c.suburb, c.postcode) : null;
+    if (rr) {
+      const r = c.price / rr.med, pct = Math.abs(Math.round((r - 1) * 100));
+      parts.push({ id: "value", s: SUB.value(r), w: 1, note: pct === 0 ? T("差不多", "about the same") : T(`${r < 1 ? "低" : "高"} ${pct}%`, `${pct}% ${r < 1 ? "below" : "above"}`) });
+    }
+    return { score: weighted(parts), parts, over: c.price > 0 && k.maxPrice ? c.price / k.maxPrice - 1 : null };
+  }
   const ca = on.has("value") || on.has("growth") ? candArea(c) : null;
   if (on.has("value") && ca && c.price) {
     const r = c.price / ca.an.now, pct = Math.abs(Math.round((r - 1) * 100));
@@ -3919,7 +4263,7 @@ function candScore(c) {
 function scoreLine(sc) {
   const over = sc.over != null && sc.over > 0;
   if (sc.score == null && !over) return "";
-  const names = Object.fromEntries(FACTORS_B.map(f => [f.id, f.name]));
+  const names = Object.fromEntries(candFactors()[0].map(f => [f.id, f.name]));
   const bits = sc.parts.map(p => `${names[p.id]} ${p.s}` + [p.w < 1 ? T("算一半", "half weight") : "", p.note || ""].filter(Boolean).map(t => T(`（${t}）`, ` (${t})`)).join(""));
   return `<div class="scoreline">${sc.score != null ? `<b>${T("综合分", "Overall score")} ${sc.score}</b>` : ""}` +
     (over ? ` · <span class="over">${T(`超预算 ${Math.max(1, Math.round(sc.over * 100))}%`, `${Math.max(1, Math.round(sc.over * 100))}% over budget`)}</span>` : "") +
@@ -3927,19 +4271,22 @@ function scoreLine(sc) {
 }
 // ③ 上方「综合分算哪几项、怎么算」：勾选框和说明（换州时重画：塔州没有犯罪数据）
 function renderScoreHow() {
-  $("scoreFactors").innerHTML = factorBoxes(FACTORS_B, factorsOn(FACTORS_B, "scoreB"));
+  const [list, key] = candFactors(), rent = isRent();
+  $("scoreFactors").innerHTML = factorBoxes(list, factorsOn(list, key));
   const wa = R().crimeBy === "district", tas = R().crimeBy === "none", far = CBD[state.region].far;
   $("scoreHowText").textContent = T(
-    `综合分（0–100）是勾选的几项的平均，每项 0–100 分，没有数据的项不算（例如还没填价格、风水还在查）。风险检查从 100 分往下扣：洪水、山火「风险」扣 40、「注意」扣 20，其他检查「风险」扣 20、「注意」扣 8（strata、面积是喜好，不算）。` +
+    `综合分（0–100）是勾选的几项的平均，每项 0–100 分，没有数据的项不算（例如还没填${rent ? "租金" : "价格"}、风水还在查）。风险检查从 100 分往下扣：洪水、山火「风险」扣 40、「注意」扣 20，其他检查「风险」扣 20、「注意」扣 8（strata、面积是喜好，不算）。` +
       (tas ? "治安：塔州没有按区的犯罪数据，不算。" : `治安：犯罪率跟${R().avgName}一样 50 分，低一半 100 分，高一半 0 分${wa ? "（西澳只公布到警区，只算一半）" : ""}。`) +
       `学校近：最近的${R().zones ? "学区" : "普通"}公立小学 0.5 公里内 100 分、2.5 公里以外 0 分，中学 1 公里内 100 分、5 公里以外 0 分。离市中心近：5 公里内 100 分，${far} 公里以外 0 分。风水：「不对调」的风水分（和「按风水分」排序一样）。` +
-      "要价比区中位价：跟所在统计区的估计中位价（见「区域房价」）一样 50 分，低三分之一 100 分，高三分之一 0 分；便宜可能是更划算，也可能是房子更小、更旧。区域 5 年涨幅：跟首府整体比（首府以外的房子跟州内其他地区整体比）。" +
-      "按综合分排序时，超预算的排在最后，没填价格的排在它们前面。综合分只是帮你排个先后，看不到房子本身、装修、室内和邻居。",
-    `The overall score (0–100) averages the boxes you tick, each scored 0–100; items without data are left out (for example no price yet, or feng shui still checking). Risk checks start at 100: flood or bushfire "Risk" takes off 40 and "Note" 20; other checks take off 20 for "Risk" and 8 for "Note" (strata and area are preferences, not risks). ` +
+      (rent ? "周租比区中位数：跟这个区近一年新租约的周租中位数（见「区域租金」，目前只有西澳）一样 50 分，低三分之一 100 分，高三分之一 0 分；便宜可能是更划算，也可能是房子更小、更旧（区的中位数不分房型）。"
+            : "要价比区中位价：跟所在统计区的估计中位价（见「区域房价」）一样 50 分，低三分之一 100 分，高三分之一 0 分；便宜可能是更划算，也可能是房子更小、更旧。区域 5 年涨幅：跟首府整体比（首府以外的房子跟州内其他地区整体比）。") +
+      `按综合分排序时，超预算的排在最后，没填${rent ? "租金" : "价格"}的排在它们前面。综合分只是帮你排个先后，看不到房子本身、装修、室内和邻居。`,
+    `The overall score (0–100) averages the boxes you tick, each scored 0–100; items without data are left out (for example no ${rent ? "rent" : "price"} yet, or feng shui still checking). Risk checks start at 100: flood or bushfire "Risk" takes off 40 and "Note" 20; other checks take off 20 for "Risk" and 8 for "Note" (strata and area are preferences, not risks). ` +
       (tas ? "Low crime: Tasmania has no crime figures by suburb, so it isn't counted. " : `Low crime: the same as the ${R().avgName} scores 50, half the rate 100, 1.5 times the rate 0${wa ? " (WA Police only publish district figures, so it counts half)" : ""}. `) +
       `Near schools: the nearest ${R().zones ? "zoned" : "ordinary"} government primary scores 100 within 0.5 km and 0 beyond 2.5 km; secondary 100 within 1 km and 0 beyond 5 km. Close to the city: 100 within 5 km, 0 beyond ${far} km. Feng shui: the standard (not flipped) feng shui score, as in the feng shui sort. ` +
-      "Price vs area median: the same as the area's estimated median (see Area prices) scores 50, a third below 100, a third above 0; cheaper can mean better value, or a smaller or older home. Area 5-year growth: compared with the capital as a whole (homes outside it with the rest of the state). " +
-      "Sorted by overall score, homes over budget come last, with homes without a price just before them. The score only helps you rank your list: it can't see the home itself, its condition, the interior or the neighbours.");
+      (rent ? "Rent vs area median: the same as the median rent on new leases in the suburb over the past year (see Area rents; WA only for now) scores 50, a third below 100, a third above 0; cheaper can mean better value, or a smaller or older home (suburb medians mix all types of home). "
+            : "Price vs area median: the same as the area's estimated median (see Area prices) scores 50, a third below 100, a third above 0; cheaper can mean better value, or a smaller or older home. Area 5-year growth: compared with the capital as a whole (homes outside it with the rest of the state). ") +
+      `Sorted by overall score, homes over budget come last, with homes without a ${rent ? "rent" : "price"} just before them. The score only helps you rank your list: it can't see the home itself, its condition, the interior or the neighbours.`);
 }
 
 function addSuburb(text) {
@@ -3964,11 +4311,11 @@ function criteriaChanged(opts = {}) {
   if (opts.suburbs) { drawSuburbs(true); renderCompare(); }
   renderBudget();   // 预算、房型、所选区域变了：「按预算找区」跟着变
   if (!state.loan.price) renderLoan();
+  if (!state.rentCost.rent) renderRentCost();   // ④ 租房成本没填租金时用 ① 的最高租金
 }
 
 function wireCriteria() {
-  buildSelect($("minPrice"), PRICE_STEPS, priceLabel, T("不限", "Any"));
-  buildSelect($("maxPrice"), PRICE_STEPS, priceLabel, T("不限", "Any"));
+  buildPriceSelects();
   buildSelect($("minLand"), LAND_STEPS, v => v + " m²", T("不限", "Any"));
   buildSelect($("maxLand"), LAND_STEPS, v => v + " m²", T("不限", "Any"));
   buildSeg($("beds"), [[0, T("不限", "Any")], [1, "1+"], [2, "2+"], [3, "3+"], [4, "4+"], [5, "5+"]]);
@@ -4002,6 +4349,8 @@ function wireCriteria() {
   onSeg($("build"), v => { k().build = v; criteriaChanged(); });
   $("keywords").addEventListener("change", e => { k().keywords = e.target.value; criteriaChanged(); });
   $("excludeOffer").addEventListener("change", e => { k().excludeOffer = e.target.checked; criteriaChanged(); });
+  $("pets").addEventListener("change", e => { k().pets = e.target.checked; criteriaChanged(); });
+  $("furnished").addEventListener("change", e => { k().furnished = e.target.checked; criteriaChanged(); });
   onSeg($("strataRule"), v => { k().strata = v; criteriaChanged(); });
   onSeg($("floodRule"), v => { k().flood = v; criteriaChanged(); });
   onSeg($("fireRule"), v => { k().fire = v; criteriaChanged(); });
@@ -4272,7 +4621,7 @@ function showCandidateOnMap(id, pan) {
     `<div class="pop-addr">#${c.no} ${esc(c.address)}</div>` +
     `<div>${esc(factsLine(c))}</div>` +
     `<div class="pop-checks">${["strata", "area", "flood", "fire", "price", "crime", "school", "fengshui"].filter(id => checkDef(id)).map(id => miniCheck(id, resultOf(checkDef(id), c))).join("")}</div>` +
-    `<div>${c.checks ? (ev.ok ? "✓ " + (c.price == null ? T("符合已知条件（价格还没填）", "Matches what we know (no price yet)") : T("符合条件", "Matches")) : T("✗ 不符合：", "✗ Doesn't match: ") + esc(ev.why.join(T("、", ", ")))) : T("查询中…", "Checking…")}</div>` +
+    `<div>${c.checks ? (ev.ok ? "✓ " + (c.price == null ? (isRent() ? T("符合已知条件（租金还没填）", "Matches what we know (no rent yet)") : T("符合已知条件（价格还没填）", "Matches what we know (no price yet)")) : T("符合条件", "Matches")) : T("✗ 不符合：", "✗ Doesn't match: ") + esc(ev.why.join(T("、", ", ")))) : T("查询中…", "Checking…")}</div>` +
     `<a href="#cand-${c.id}" data-jump="${c.id}">${T("看详细 ↓", "Details ↓")}</a>`).openOn(map);
   popupCandId = id;   // 要在 openOn 之后设：打开新弹出框时会先关掉旧的（关掉时会清空这个记录）
 }
@@ -4598,7 +4947,7 @@ async function addCandidate(row, unit) {
               pt: site.pt, ring: site.ring, area: site.area, addedAt: today(), price: null, type: null, beds: null, baths: null, cars: null,
               land: null, strataFee: null, url: "", note: "", checks: null, checkedAt: null };
   state.candidates.push(c);
-  renumber(state.regions[state.region]);   // 接在最后（编号 = 现在一共几间）
+  renumber(bucket());   // 接在最后（编号 = 现在一共几间）
   saveState(); renderCandidates(); drawCandidates();
   showCandidateOnMap(c.id, true);
   focusCard(c.id);
@@ -4619,11 +4968,11 @@ async function recheck(id) {
   }, region);
   clearTimeout(paint);
   partialChecks.delete(id);
-  // 查的时候可能已经换了州：直接在原州的候选房源里写回，避免结果丢失、卡片永久停在“查询中…”
-  const live = ((state.regions[region] || {}).candidates || []).find(x => x.id === id); if (!live) return;
+  // 查的时候可能已经换了州或买 / 租：直接在原州的候选房源里写回，避免结果丢失、卡片永久停在“查询中…”；正在显示的才重画
+  const live = findCand(region, id); if (!live) return;
   live.checks = res; live.checkedAt = today(); live.checkedLang = GEP.lang;   // 检查结果的文字是哪种语言
   saveState();
-  if (state.region === region) {
+  if (state.candidates.includes(live)) {
     renderCandidates(); drawCandidates();
     if (popupCandId === id && candPopup && candPopup.isOpen()) showCandidateOnMap(id, false);
   }
@@ -4641,10 +4990,10 @@ async function fillMissingChecks(id) {
     if (state.region === region) renderCandidates();
   }, region);
   partialChecks.delete(id);
-  const live = ((state.regions[region] || {}).candidates || []).find(x => x.id === id); if (!live || !live.checks) return;
+  const live = findCand(region, id); if (!live || !live.checks) return;
   Object.assign(live.checks, res);
   saveState();
-  if (state.region === region) renderCandidates();
+  if (state.candidates.includes(live)) renderCandidates();
 }
 let focusedId = null;   // 最近加入或点选的候选房源，卡片加个框
 function focusCard(id) {
@@ -4659,7 +5008,7 @@ function focusCard(id) {
 
 function factsLine(c) {
   const bits = [];
-  if (c.price != null) bits.push(money(c.price) + (GEP.en ? "" : "（" + wan(c.price) + "）"));
+  if (c.price != null) bits.push(isRent() ? rentLabel(c.price) : money(c.price) + (GEP.en ? "" : "（" + wan(c.price) + "）"));
   if (c.type) bits.push(TYPES[c.type]);
   const rooms = [c.beds != null ? c.beds + T(" 卧", " bed") : "", c.baths != null ? c.baths + T(" 浴", " bath") : "", c.cars != null ? c.cars + T(" 车位", " car") : ""].filter(Boolean).join(" ");
   if (rooms) bits.push(rooms);
@@ -4684,7 +5033,7 @@ function landFor(c) {
 // 每平米价格一行：按土地、建筑总面积、室内面积，和室内占建筑总面积的比例（只是计算，不是估价）
 function perM2Line(c) {
   const land = landFor(c), bits = [];
-  if (c.price) {
+  if (c.price && !isRent()) {   // 租房的周租不算每平米
     if (land) bits.push(T(`土地每平米 <b>${money(c.price / land)}</b>`, `<b>${money(c.price / land)}</b> per m² of land`));
     if (c.floor) bits.push(T(`建筑每平米 <b>${money(c.price / c.floor)}</b>`, `<b>${money(c.price / c.floor)}</b> per m² of floor area`));
     if (c.internal) bits.push(T(`室内每平米 <b>${money(c.price / c.internal)}</b>`, `<b>${money(c.price / c.internal)}</b> per m² inside`));
@@ -4714,7 +5063,7 @@ function checkLine(def, r) {
 function candCard(c, sc) {
   const ev = evaluate(c);
   const verdict = !c.checks ? `<span class="verdict">… ${T("查询中", "checking")}</span>`
-    : ev.ok ? `<span class="verdict pass"><span class="ic">✓</span>${c.price == null ? T("符合已知条件（价格还没填）", "Matches what we know (no price yet)") : T("符合条件", "Matches")}</span>`
+    : ev.ok ? `<span class="verdict pass"><span class="ic">✓</span>${c.price == null ? (isRent() ? T("符合已知条件（租金还没填）", "Matches what we know (no rent yet)") : T("符合已知条件（价格还没填）", "Matches what we know (no price yet)")) : T("符合条件", "Matches")}</span>`
             : `<span class="verdict fail"><span class="ic">✗</span>${T("不符合：", "Doesn't match: ")}${esc(ev.why.join(T("、", ", ")))}</span>`;
   const get = def => resultOf(def, c);
   const mains = activeChecks().filter(d => d.main && d.id !== "area"), areaDef = checkDef("area");
@@ -4723,8 +5072,8 @@ function candCard(c, sc) {
                  `<div class="checks2">${activeChecks().filter(d => !d.main).map(d => checkLine(d, get(d))).join("")}</div>`;
   const allDetails = c.checks ? activeChecks().map(d => [d, get(d)]).filter(([, r]) => r && r.detail)
     .map(([d, r]) => `<li><b>${d.name}</b>${T("：", ": ")}${esc(r.detail + (r.more ? "\n" + r.more : ""))}</li>`).join("") : "";
-  const ln = loanFor(c.price);
-  const loanLine = ln ? `<div class="loanline">${T(`贷款（首付 ${state.loan.depositPct}%、利率 ${ln.rate}%、${state.loan.years} 年）：每月约 <b>${money(ln.monthly)}</b> · 印花税 <b>${money(ln.duty)}</b> · 前期现金约 <b>${money(ln.cash)}</b>`,
+  const ln = isRent() ? null : loanFor(c.price);
+  const loanLine = isRent() ? rentLine(c) : ln ? `<div class="loanline">${T(`贷款（首付 ${state.loan.depositPct}%、利率 ${ln.rate}%、${state.loan.years} 年）：每月约 <b>${money(ln.monthly)}</b> · 印花税 <b>${money(ln.duty)}</b> · 前期现金约 <b>${money(ln.cash)}</b>`,
       `Loan (${state.loan.depositPct}% deposit, ${ln.rate}% interest, ${state.loan.years} years): about <b>${money(ln.monthly)}</b> a month · stamp duty <b>${money(ln.duty)}</b> · upfront cash about <b>${money(ln.cash)}</b>`)}
       <button class="btn small" type="button" data-act="loan">${T("详细计算 ↓", "Full calculation ↓")}</button></div>` : "";
   const typeOpts = `<option value="">—</option>` + Object.entries(TYPES).map(([v, t]) => `<option value="${v}"${c.type === v ? " selected" : ""}>${t}</option>`).join("");
@@ -4742,7 +5091,7 @@ function candCard(c, sc) {
     <details${editOpen.has(c.id) ? " open" : ""} data-edit>
       <summary>${T("填写 / 修改房源信息", "Add or edit property details")}</summary>
       <div class="edit-grid">
-        <label>${T("价格（可写 72万）", "Price (e.g. 720000 or 720k)")}<input data-f="price" value="${c.price != null ? c.price : ""}" inputmode="decimal"></label>
+        <label>${isRent() ? T("每周租金（例如 650）", "Rent per week (e.g. 650)") : T("价格（可写 72万）", "Price (e.g. 720000 or 720k)")}<input data-f="price" value="${c.price != null ? c.price : ""}" inputmode="decimal"></label>
         <label>${T("房型", "Type")}<select data-f="type">${typeOpts}</select></label>
         <label>${T("卧室", "Bedrooms")}<input data-f="beds" type="number" min="0" value="${val(c.beds)}"></label>
         <label>${T("浴室", "Bathrooms")}<input data-f="baths" type="number" min="0" value="${val(c.baths)}"></label>
@@ -4750,7 +5099,7 @@ function candCard(c, sc) {
         <label>${T("土地面积 m²", "Land size m²")}<input data-f="land" inputmode="decimal" value="${val(c.land)}"></label>
         <label>${T("建筑总面积 m²（含车库等）", "Total floor area m² (incl. garage)")}<input data-f="floor" inputmode="decimal" value="${val(c.floor)}" placeholder="${T("可写 30 squares", "or e.g. 30 squares")}"></label>
         <label>${T("室内居住面积 m²", "Internal living area m²")}<input data-f="internal" inputmode="decimal" value="${val(c.internal)}"></label>
-        <label>${T("Strata 费（每季度）", "Strata levy (per quarter)")}<input data-f="strataFee" inputmode="decimal" value="${val(c.strataFee)}"></label>
+        ${isRent() ? "" : `<label>${T("Strata 费（每季度）", "Strata levy (per quarter)")}<input data-f="strataFee" inputmode="decimal" value="${val(c.strataFee)}"></label>`}
         <label class="wide">${T("房源链接", "Listing link")}<input data-f="url" value="${esc(c.url)}" placeholder="https://www.domain.com.au/…"></label>
         <label class="wide">${T("备注", "Notes")}<textarea data-f="note" rows="2">${esc(c.note)}</textarea></label>
       </div>
@@ -4787,7 +5136,7 @@ function renderCandidates() {
     s === "match" ? (b.ev.ok - a.ev.ok) || a.c.no - b.c.no :
     s === "fengshui" ? ((b.c.fengshui && b.c.fengshui.fs ? b.c.fengshui.fs.std : -1) - (a.c.fengshui && a.c.fengshui.fs ? a.c.fengshui.fs.std : -1)) || a.c.no - b.c.no :
     a.c.no - b.c.no);
-  const arSig = state.region + "|" + state.candidates.map(c => `${c.id}:${c.no}:${c.address}:${c.land ?? ""}:${c.area ?? ""}:${c.floor ?? ""}:${c.internal ?? ""}`).join(";");
+  const arSig = state.region + "|" + state.tenure + "|" + state.candidates.map(c => `${c.id}:${c.no}:${c.address}:${c.land ?? ""}:${c.area ?? ""}:${c.floor ?? ""}:${c.internal ?? ""}`).join(";");
   if (arSig !== lastArSig) { lastArSig = arSig; renderAreaCalc(); }   // 候选房源增删、重排或改面积后，⑤ 的「从候选带入」跟着变
   $("candList").innerHTML = shown.length ? shown.map(x => candCard(x.c, x.sc)).join("")
     : `<div class="empty">${state.candidates.length ? T("没有符合条件的房源。", "No homes match.") : T("还没有候选房源。在上面输入地址，或在地图上点一个房子。", "No shortlisted homes yet. Enter an address above, or click a house on the map.")}</div>`;
@@ -4801,7 +5150,7 @@ function wireCandidates() {
   $("onlyMatch").addEventListener("change", e => { state.ui.onlyMatch = e.target.checked; saveState(); renderCandidates(); });
   $("sortBy").addEventListener("change", e => { state.ui.sort = e.target.value; saveState(); renderCandidates(); });
   // 综合分算哪几项（勾选框在「综合分算哪几项、怎么算」里）
-  $("scoreFactors").addEventListener("change", () => { state.ui.scoreB = saveFactors(FACTORS_B, "scoreB", $("scoreFactors")); saveState(); renderCandidates(); });
+  $("scoreFactors").addEventListener("change", () => { const [fl, key] = candFactors(); state.ui[key] = saveFactors(fl, key, $("scoreFactors")); saveState(); renderCandidates(); });   // 买房存 scoreB，租房存 scoreBR
 
   const list = $("candList");
   list.addEventListener("focusout", () => setTimeout(() => { if (renderPending) renderCandidates(); }, 0));
@@ -4814,13 +5163,18 @@ function wireCandidates() {
       const c = state.candidates.find(x => x.id === id);
       if (c && confirm(T(`从候选清单删除「${c.address}」？`, `Remove "${c.address}" from your shortlist?`))) {
         state.candidates = state.candidates.filter(x => x.id !== id);
-        renumber(state.regions[state.region]);   // 后面的往前补上编号（接力，不留空号）
+        renumber(bucket());   // 后面的往前补上编号（接力，不留空号）
         if (FS_READY) FS.setHhOverride(id, null);   // 风水页给这间房调过的朝向也一起删掉
         saveState(); renderCandidates(); drawCandidates(); lotLayer.clearLayers(); map.closePopup();
       }
     }
     if (act === "loan") {
       const c = state.candidates.find(x => x.id === id);
+      if (isRent()) {   // 租房：④ 租房成本按这间的周租算
+        if (c && c.price) { state.rentCost.rent = c.price; saveState(); renderRentCost(); }
+        $("rentCard").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
       if (c && c.price) { state.loan.price = c.price; state.loan.land = c.type === "land"; saveState(); renderLoan(); }
       $("loanCard").scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -4834,7 +5188,7 @@ function wireCandidates() {
     const f = e.target.dataset.f; if (!f) return;
     const c = state.candidates.find(x => x.id === e.target.closest(".cand").dataset.id); if (!c) return;
     const v = e.target.value;
-    if (f === "price") { const pm = parseMoney(v); c[f] = pm > 0 ? pm : null; }
+    if (f === "price") { const pm = isRent() ? parseRent(v) : parseMoney(v); c[f] = pm > 0 ? pm : null; }
     else if (f === "strataFee") c[f] = parseMoney(v);
     else if (["beds", "baths", "cars"].includes(f)) c[f] = numOrNull(v);
     else if (["land", "floor", "internal"].includes(f)) c[f] = parseArea(v);   // 可以写 30 squares、2000 sqft、60坪 等，存成平方米
@@ -4861,17 +5215,21 @@ function wireCandidates() {
       if (!incoming) throw new Error(T("备份文件里没有候选房源", "There are no shortlisted homes in the backup file"));
       let added = 0;
       for (const code of Object.keys(REGIONS)) {
-        const src = incoming[code], dst = state.regions[code];
+        const src = incoming[code];
         if (!src) continue;
-        for (const c of src.candidates || []) {
-          if (dst.candidates.some(x => x.landId === c.landId && (x.unit || null) === (c.unit || null))) continue;
-          dst.candidates.push({ ...c, region: code, no: dst.candidates.length + 1 }); added++;
+        // 买房的一份，和租房的一份（2026-12-07 以后的备份才有 rent）
+        for (const [from, dst, rent] of [[src, state.regions[code], false], [src.rent, state.regions[code].rent, true]]) {
+          if (!from) continue;
+          for (const c of from.candidates || []) {
+            if (dst.candidates.some(x => x.landId === c.landId && (x.unit || null) === (c.unit || null))) continue;
+            dst.candidates.push({ ...c, region: code, no: dst.candidates.length + 1 }); added++;
+          }
+          renumber(dst);   // 导入的接在已有的后面，连续编号
+          if (!dst.criteria.suburbs.length && from.criteria) dst.criteria = mergeBucket({ criteria: { ...dst.criteria, ...from.criteria } }, rent).criteria;
         }
-        renumber(dst);   // 导入的接在已有的后面，连续编号
-        if (!dst.criteria.suburbs.length && src.criteria) dst.criteria = { ...dst.criteria, ...src.criteria };
       }
-      saveState(); resetBudgetShown(); renderCriteria(); renderLinks(); renderCompare(); renderCandidates(); drawCandidates(); drawSuburbs(true); renderBudget(); renderLoan(); renderAreaCalc();
-      alert(T(`已导入 ${added} 个候选房源（所有州合计）。`, `Imported ${added} shortlisted home${added === 1 ? "" : "s"} (all states).`));
+      saveState(); resetBudgetShown(); renderCriteria(); renderLinks(); renderCompare(); renderCandidates(); drawCandidates(); drawSuburbs(true); renderBudget(); renderLoan(); renderRentCost(); renderAreaCalc();
+      alert(T(`已导入 ${added} 个候选房源（所有州、买房和租房合计）。`, `Imported ${added} shortlisted home${added === 1 ? "" : "s"} (all states, buying and renting).`));
     } catch (err) { alert(T("导入失败：", "Import failed: ") + err.message); }
     e.target.value = "";
   });
@@ -4982,6 +5340,7 @@ function loanFor(price, override = {}) {
            duty: d.amount, dutyRule: d.rule, cash: dep + d.amount + (o.other || 0) };
 }
 function renderLoan() {
+  if (isRent()) return;   // 租房时这一块藏起来（换回买房时会重画）
   const o = state.loan;
   const price = o.price || state.criteria.maxPrice || 0;
   if (document.activeElement !== $("loanPrice")) $("loanPrice").value = o.price ? o.price.toLocaleString("en-US") : "";
@@ -5086,6 +5445,73 @@ function wireLoan() {
 }
 
 // ============================================================
+//  ④ 租房成本（2026-12-07 加入，租房时代替「贷款和买房成本」；设置存在 state.rentCost，各州共用）
+//  西澳的规定（Consumer Protection WA，2026-12-07 查过）：押金最多 4 周租金（周租 $1,200 以下；以上没有上限），
+//  预付租金最多 2 周，宠物押金最多 $350；同一处房子 12 个月内最多加一次租（2024-07-29 起），要提前 60 天书面通知；
+//  禁止抬价竞租（rent bidding，2024-05-16 起）。其他州的规定还没加，只算每月、每年的房租
+// ============================================================
+const WA_RENT = { bondWeeks: 4, bondCap: 1200, advanceWeeks: 2, petBond: 350 };
+function rentCostFor(weekly, o = state.rentCost) {
+  if (!(weekly > 0)) return null;
+  const wa = state.region === "WA", pet = wa && o.pet ? WA_RENT.petBond : 0;
+  const bond = wa ? weekly * WA_RENT.bondWeeks : null, adv = wa ? weekly * WA_RENT.advanceWeeks : null;
+  return { weekly, month: weekly * 52 / 12, fortnight: weekly * 2, year: weekly * 52, bond, adv, pet, upfront: wa ? bond + adv + pet : null,
+           pct: o.income > 0 ? Math.round(weekly * 52 / o.income * 100) : null };
+}
+// 候选房源卡片上的一行：每月约 $2,817 · 押金 $2,600 · 入住前约 $3,900 · 占收入 28%
+function rentLine(c) {
+  const rc = rentCostFor(c.price); if (!rc) return "";
+  return `<div class="loanline">${T(`每月约 <b>${money(rc.month)}</b>${rc.bond ? ` · 押金 <b>${money(rc.bond)}</b> · 入住前约 <b>${money(rc.upfront)}</b>` : ""}${rc.pct != null ? ` · 占收入 <b>${rc.pct}%</b>` : ""}`,
+      `About <b>${money(rc.month)}</b> a month${rc.bond ? ` · bond <b>${money(rc.bond)}</b> · about <b>${money(rc.upfront)}</b> before moving in` : ""}${rc.pct != null ? ` · <b>${rc.pct}%</b> of income` : ""}`)}
+      <button class="btn small" type="button" data-act="loan">${T("详细计算 ↓", "Full calculation ↓")}</button></div>`;
+}
+function renderRentCost() {
+  if (!isRent()) return;   // 买房时这一块藏起来（换到租房时会重画）
+  const o = state.rentCost, k = state.criteria, wa = state.region === "WA", weekly = o.rent || k.maxPrice || 0;
+  if (document.activeElement !== $("rcRent")) $("rcRent").value = o.rent ? String(o.rent) : "";
+  $("rcRent").placeholder = k.maxPrice ? T("默认用 ① 的最高租金 ", "default: your maximum rent ") + money(k.maxPrice) : T("例如 650", "e.g. 650");
+  $("rcRentHint").textContent = weekly ? T(`= 每周 ${money(weekly)}`, `= ${money(weekly)} a week`) : "";
+  if (document.activeElement !== $("rcIncome")) $("rcIncome").value = o.income ? o.income.toLocaleString("en-US") : "";
+  $("rcPet").checked = !!o.pet;
+  const rc = rentCostFor(weekly);
+  if (!rc) {
+    $("rcTiles").innerHTML = `<div class="empty">${T("填上每周租金，或在候选房源里点「详细计算」。", "Enter the weekly rent, or click \"Full calculation\" on a shortlisted home.")}</div>`;
+    $("rcNotes").innerHTML = "";
+    return;
+  }
+  const tile = (label, value, note) => `<div class="tile"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note}</div></div>`;
+  let html = tile(T("每月房租", "Rent a month"), money(rc.month), T(`每周 × 52 ÷ 12；每两周 ${money(rc.fortnight)}，每年 ${money(rc.year)}`, `weekly × 52 ÷ 12; ${money(rc.fortnight)} a fortnight, ${money(rc.year)} a year`));
+  if (wa) {
+    html += tile(T("押金（bond）", "Bond"), money(rc.bond), weekly <= WA_RENT.bondCap ? T("最多 4 周租金", "4 weeks' rent at most") : T("周租超过 $1,200 时没有上限，这里按 4 周算", "No cap when rent is over $1,200 a week; 4 weeks shown"));
+    html += tile(T("预付租金", "Rent in advance"), money(rc.adv), T("最多 2 周", "2 weeks at most"));
+    if (o.pet) html += tile(T("宠物押金", "Pet bond"), money(rc.pet), T("最多 $350", "$350 at most"));
+    html += tile(T("入住前要准备", "Needed before moving in"), money(rc.upfront), T(`押金 + 2 周预付租金${o.pet ? " + 宠物押金" : ""}`, `bond + 2 weeks' rent in advance${o.pet ? " + pet bond" : ""}`));
+  }
+  if (rc.pct != null) html += tile(T("租金占收入", "Rent ÷ income"), rc.pct + "%",
+    rc.pct >= 30 ? T("30% 以上：一般认为有租房压力（rental stress）", "30% or more is usually called rental stress") : T("30% 以下", "under 30%"));
+  $("rcTiles").innerHTML = html;
+  const cp = `<a href="https://www.consumerprotection.wa.gov.au/rental-bonds" target="_blank" rel="noopener">Consumer Protection WA</a>`;
+  const notes = wa ? [
+    T("押金交给政府的 Bond Administrator 保管，不是给房东或中介；退租时按入住和退租的检查报告退还。入住时仔细核对入住检查报告（property condition report），有出入的写上去、拍照留底。",
+      "The bond is held by the government's Bond Administrator, not the landlord or agent, and is refunded at the end based on the move-in and move-out condition reports. Check the property condition report carefully when you move in, note anything that's wrong and take photos."),
+    T("加租：同一处房子 12 个月内最多加一次（2024 年 7 月 29 日起），而且要提前 60 天书面通知。", "Rent increases: at most once every 12 months (from 29 July 2024), with 60 days' written notice."),
+    T("房东和中介不能叫你出比广告价更高的租金来抢房（rent bidding，2024 年 5 月 16 日起禁止）。", "Landlords and agents can't ask or encourage you to offer more than the advertised rent (rent bidding, banned from 16 May 2024)."),
+    T(`以上按西澳政府 ${cp} 的规定估算，以官方为准。`, `Worked out with the rules of ${cp}; the official rules have the final say.`)
+  ] : [
+    T("押金、预付租金的上限各州规定不同，这里只算了西澳的；其他州请看州政府的租房网站。", "Bond and rent-in-advance limits differ by state and only WA's are included so far; for other states, check the state government's renting website.")
+  ];
+  notes.push(T("租金占家庭税前收入 30% 是常用的参考线：超过这个比例，一般认为有租房压力。", "30% of gross household income is the usual guide: above that is generally called rental stress."));
+  $("rcNotes").innerHTML = notes.map(n => `<li>${n}</li>`).join("");
+}
+function wireRentCost() {
+  const changed = () => { saveState(); renderRentCost(); renderCandidates(); };
+  $("rcRent").addEventListener("change", e => { const v = parseRent(e.target.value); state.rentCost.rent = v > 0 ? v : 0; changed(); });
+  $("rcIncome").addEventListener("change", e => { const v = parseMoney(e.target.value); state.rentCost.income = v > 0 ? v : 0; changed(); });
+  $("rcPet").addEventListener("change", e => { state.rentCost.pet = e.target.checked; changed(); });
+  for (const id of ["rcRent", "rcIncome"]) $(id).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
+}
+
+// ============================================================
 //  ⑤ 面积换算和每平米价格（数字只记在这台设备的浏览器里：state.ui.area）
 // ============================================================
 const AREA_FIELDS = [["land", "arLand", "arLandU"], ["floor", "arFloor", "arFloorU"], ["inner", "arInt", "arIntU"]];
@@ -5107,9 +5533,11 @@ function renderAreaCalc() {
   if (document.activeElement !== $("arPrice")) $("arPrice").value = a.price ? a.price.toLocaleString("en-US") : "";
   $("arPriceHint").textContent = a.price ? "= " + money(a.price) + (GEP.en ? "" : "（" + wan(a.price) + "）") : "";
 
-  const price = a.price, land = calcM2("land"), floor = calcM2("floor"), inner = calcM2("inner");
+  // 租房时价格那一行藏起来、不算每平米价格（每周租金除以面积没什么用），只换算面积
+  const price = isRent() ? null : a.price, land = calcM2("land"), floor = calcM2("floor"), inner = calcM2("inner");
   if (!land && !floor && !inner) {
-    $("arTiles").innerHTML = `<div class="empty">${T("填上房源写的面积（和价格），这里会换算单位、算每平米价格。也可以从上面选一个候选房源带入。", "Enter the areas from a listing (and the price) to convert units and see the price per m². You can also pick a shortlisted home above.")}</div>`;
+    $("arTiles").innerHTML = `<div class="empty">${isRent() ? T("填上房源写的面积，这里会换算单位。也可以从上面选一个候选房源带入。", "Enter the areas from a listing to convert the units. You can also pick a shortlisted home above.")
+      : T("填上房源写的面积（和价格），这里会换算单位、算每平米价格。也可以从上面选一个候选房源带入。", "Enter the areas from a listing (and the price) to convert units and see the price per m². You can also pick a shortlisted home above.")}</div>`;
     $("arNotes").innerHTML = "";
     return;
   }
@@ -5133,7 +5561,8 @@ function renderAreaCalc() {
   $("arTiles").innerHTML = html;
   const notes = [];
   if (price) notes.push(T("同一个区、同一种房子比较每平米价格才有意义：独立屋的价钱很大一部分在土地上，公寓主要看室内面积。", "Price per m² only compares well within the same suburb and type of home: much of a house's price is the land, while for apartments the internal area matters most."));
-  notes.push(T("只是计算，不是估价，也不是买房建议。面积以平面图、合同和地契为准。", "Just arithmetic, not a valuation or buying advice. The floor plan, contract and title are what count."));
+  notes.push(isRent() ? T("只是计算。面积以平面图和租约为准。", "Just arithmetic. The floor plan and the lease are what count.")
+    : T("只是计算，不是估价，也不是买房建议。面积以平面图、合同和地契为准。", "Just arithmetic, not a valuation or buying advice. The floor plan, contract and title are what count."));
   $("arNotes").innerHTML = notes.map(n => `<li>${n}</li>`).join("");
 }
 function wireAreaCalc() {
@@ -5157,7 +5586,8 @@ function wireAreaCalc() {
   $("arFrom").addEventListener("change", e => {
     const c = state.candidates.find(x => x.id === e.target.value);
     if (!c) { a().from = ""; return changed(); }
-    Object.assign(a(), { from: c.id, price: c.price || null, land: landFor(c) || null, landU: "m2", floor: c.floor ?? null, floorU: "m2", inner: c.internal ?? null, innerU: "m2" });
+    Object.assign(a(), { from: c.id, land: landFor(c) || null, landU: "m2", floor: c.floor ?? null, floorU: "m2", inner: c.internal ?? null, innerU: "m2" },
+      isRent() ? {} : { price: c.price || null });   // 租房的候选：价格是周租，不带入（这里的价格是买房算每平米用的）
     changed();
   });
 }
@@ -5194,11 +5624,26 @@ async function useRegion(code) {
     $("regionError").textContent = T("这个州的区域名单加载失败：", "Couldn't load this state's suburb list: ") + e.message;
   }
   SUBURB_NAMES = new Set(SUBURBS.map(s => s.n.toUpperCase()));
+  showBucket(true);
+}
+// 换买房 / 租房（2026-12-07 加入）：同一个州，换成另一份条件和候选房源；预算、区域对比、成本那几块跟着换
+function useTenure(t) {
+  state.tenure = t === "rent" ? "rent" : "buy";
+  document.documentElement.dataset.tenure = state.tenure;
+  setSeg($("tenureSeg"), state.tenure);
+  // 网址里的 #rent / #buy 只管打开时用哪一种：用户自己换过以后去掉，免得刷新又换回去
+  if (/^#(rent|buy)$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+  saveState();
+  buildPriceSelects();
+  showBucket(false);
+}
+// 把当前州、当前（买房 / 租房）的那一份画出来。overlays：换了州，地图图层要重新建
+function showBucket(overlays) {
   renderRegionUI(); renderCriteria(); renderLinks(); renderCompare();
   resetBudgetShown(); renderBudget(); renderScoreHow();
   map.closePopup(); lotLayer.clearLayers();
-  setupOverlays();
-  renderCandidates(); drawCandidates(); renderLoan(); renderAreaCalc();
+  if (overlays) setupOverlays(); else refreshFsLayer();
+  renderCandidates(); drawCandidates(); renderLoan(); renderRentCost(); renderAreaCalc();
   fitMap(); drawSuburbs(false);
   // 以前查询失败、还没查，或者是用另一种语言查的候选房源，自动再查一次（以前没有记录语言的都是中文）
   for (const c of state.candidates) {
@@ -5213,7 +5658,16 @@ async function useRegion(code) {
 
 (async function () {
   loadState();
+  // 命理页、风水页链接过来（househunt.html#cand-<id>）：先找到那间房在哪个州、是买房还是租房的清单里
+  const jumpId = decodeURIComponent((location.hash.match(/^#cand-(.+)$/) || [])[1] || "");
+  let jump = null;
+  if (jumpId) for (const code of Object.keys(REGIONS)) for (const t of ["buy", "rent"])
+    if (!jump && bucket(code, t).candidates.some(c => c.id === jumpId)) jump = { code, t };
+  if (jump) { state.region = jump.code; state.tenure = jump.t; document.documentElement.dataset.tenure = jump.t; }
+  if (jump || /^#(rent|buy)$/.test(location.hash)) saveState();   // 从链接打开的买 / 租也记住
+  setSeg($("tenureSeg"), state.tenure);
   document.body.dataset.region = state.region;
+  const rents = loadRents();   // 西澳各区租金（租房用），不用等它
   const absq = loadAbsQuarterly();   // 首府每季成交中位价（把区域房价推到现在用），不用等它
   RATES = await fetch("data/househunt/rates.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
   wireCriteria();
@@ -5221,20 +5675,21 @@ async function useRegion(code) {
   initMap();
   wireCandidates();
   wireLoan();
+  wireRentCost();
   wireAreaCalc();
   onSeg($("regionSeg"), v => { if (v !== state.region) useRegion(v); });
+  onSeg($("tenureSeg"), v => { if (v !== state.tenure) useTenure(v); });
+  // 网页里点了 #rent / #buy 的链接（或在网址栏改）：换过去
+  window.addEventListener("hashchange", () => { const m = location.hash.match(/^#(rent|buy)$/); if (m && m[1] !== state.tenure) useTenure(m[1]); });
   // 弹出框里的"看详细"链接
   document.addEventListener("click", e => {
     const a = e.target.closest("a[data-jump]"); if (!a) return;
     e.preventDefault(); focusCard(a.dataset.jump);
   });
-  // 命理页等链接过来（househunt.html#cand-<id>）：切到那间房所在的州，再跳到它的卡片
-  const jumpId = decodeURIComponent((location.hash.match(/^#cand-(.+)$/) || [])[1] || "");
-  const jumpReg = jumpId && Object.keys(REGIONS).find(code => state.regions[code].candidates.some(c => c.id === jumpId));
-  if (jumpReg) state.region = jumpReg;
   await useRegion(state.region);
-  if (jumpReg) focusCard(jumpId);
-  absq.then(() => { if (ABSQ) { renderBudget(); renderCandidates(); } });   // 季度数字到了：估计现在的中位价、综合分重画
+  if (jump) focusCard(jumpId);
+  absq.then(() => { if (ABSQ && !isRent()) { renderBudget(); renderCandidates(); } });   // 季度数字到了：估计现在的中位价、综合分重画
+  rents.then(() => { if (isRent()) { renderBudget(); renderCompare(); renderCandidates(); } });   // 区域租金到了：租房的预算、对比、候选重画
   // 在风水页调了朝向 / 建成年份以后回到这一页（同一个分页返回，或另一个分页里改的）：只重查有变化的那几间的风水
   window.addEventListener("storage", e => { if (FS_READY && e.key === FS.HH_KEY) syncFengshui(); });
   window.addEventListener("pageshow", e => { if (e.persisted) syncFengshui(); });

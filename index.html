@@ -364,8 +364,8 @@ const METRICS = {
   async househunt() {
     const states = GEP.en ? ["WA", "NSW", "VIC", "QLD", "SA", "TAS"] : ["西澳", "新州", "维州", "昆州", "南澳", "塔州"];
     return { label: T("已经可以用的州", "States covered"), value: states.length + T(" 个州", " states"), chips: states,
-             sub: T("自动查洪水、山火、strata、遗产、规划、学区、犯罪率等，再算贷款和印花税",
-                    "Checks flood, bushfire, strata, heritage, zoning, school zones and crime, then works out the loan and stamp duty") };
+             sub: T("买房、租房都能用：自动查洪水、山火、strata、学区、犯罪率等；买房算贷款和印花税，租房按周租找区（西澳）",
+                    "For buying or renting: checks flood, bushfire, strata, school zones and crime; works out the loan and stamp duty, or finds suburbs by weekly rent (WA)") };
   },
   async gold() {
     return commodityMetric(await loadCommodities(), "gold", T("国际金价 · 现货", "Gold · spot price"), T("每盎司", "oz"));

@@ -922,7 +922,10 @@ function huntCandidates() {
     const s = JSON.parse(localStorage.getItem(HUNT_STORE) || "null");
     if (!s || !s.regions) return [];
     const out = [];
-    for (const [code, r] of Object.entries(s.regions)) for (const c of (r.candidates || [])) if (c.pt) out.push({ ...c, region: code });
+    // 买房的候选（regions[州].candidates）和租房的候选（regions[州].rent.candidates，2026-12-07 加入，标 rent: true）
+    for (const [code, r] of Object.entries(s.regions))
+      for (const [list, rent] of [[r.candidates, false], [r.rent && r.rent.candidates, true]])
+        for (const c of (list || [])) if (c.pt) out.push({ ...c, region: code, rent });
     return out;
   } catch (e) { return []; }
 }
@@ -966,7 +969,7 @@ function renderHome() {
   const hhHtml = !cands.length
     ? `<p class="hint">${T("找房页还没有候选房源。在找房页加入看中的房子、等“风水”那一行查完，这里就会按这个人的命盘排出最合适的。", "No candidate homes yet. Add homes on the Home finder page; once their feng shui check finishes, they'll be ranked here for this person.")} <a href="househunt.html">${T("去找房页 →", "Home finder →")}</a></p>`
     : !fits.length ? `<p class="hint">${T(`找房页有 ${cands.length} 个候选房源，但风水（朝向）还没查完。打开找房页等一会儿，再回来看。`, `${cands.length} candidate homes, but their feng shui (facing) isn't checked yet. Open the Home finder and wait a moment, then come back.`)} <a href="househunt.html">${T("去找房页 →", "Home finder →")}</a></p>`
-    : `<div class="hh">${fits.map(({ c, std: s, flp: f }) => `<div class="hh-card"><div class="top"><b>${esc(c.address || "")}</b>
+    : `<div class="hh">${fits.map(({ c, std: s, flp: f }) => `<div class="hh-card"><div class="top"><span><b>${esc(c.address || "")}</b>${c.rent ? ` <span class="hint">${T("（租房）", "(rental)")}</span>` : ""}</span>
         <span>${T("人宅配合", "Personal fit")} ${chip(s.total / 2, null, tipHtml(T(`人宅配合 · ${c.address || ""}`, `Personal fit · ${c.address || ""}`), { v: s.total, why: s.notes }, 2))} <span class="hint">${T("对调", "flipped")} ${F.sgn(f ? f.total : 0)}</span> · ${T("房子风水", "House feng shui")} ${s.houseScore != null ? s.houseScore : "—"}${T(" 分", "")}</span></div>
         <div class="hint">${T(`坐${F.dirName(s.sitDir)}朝${F.dirName(s.faceDir)}`, `sits ${F.dirName(s.sitDir)}, faces ${F.dirName(s.faceDir)}`)}${s.conflict ? ` · <span class="agree conflict">${T("⚠ 几种方法说法不一", "⚠ methods disagree")}</span>` : ""}</div>
         <ul>${s.notes.map(n => `<li>${esc(n.text)} <span class="hint">${F.sgn(n.v)}</span></li>`).join("")}</ul>

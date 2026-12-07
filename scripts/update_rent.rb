@@ -6,6 +6,7 @@
 #   quarterly.csv      新租约周租中位数，按季：上面三个城市 + 墨尔本、布里斯班市、阿德莱德
 #   cpi_monthly.csv    澳洲统计局（ABS）CPI 里的租金指数，8 个首府 + 全澳，按月（2022-07 起）
 #   cpi_quarterly.csv  ABS 旧版 CPI 的租金指数，按季（1972 → 2025-Q3，ABS 已停止更新，文件不在时才下载）
+#   wa_suburbs.json    西澳每个区（找房页的区域名单）最近 12 个月新租约的周租分位数和笔数，找房页「租房」用（2026-12-07 加入）
 #   state.json         脚本自己的记录（昆州文件的修改时间），网页不用
 #
 # 来源（网页上注明出处）：
@@ -640,6 +641,97 @@ end
 # ---------- 西澳：每一笔新押金（一个 zip 里是全部月份） ----------
 WA_PACKAGE = "https://housing-data-exchange.ahdap.org/api/3/action/package_show?id=west-australia-rental-bonds-data-2023-current"
 
+# 找房页「租房」用的每个区的租金（2026-12-07 加入）：data/rent/wa_suburbs.json
+#   区 = 找房页的区域名单 data/househunt/suburbs.json（珀斯和 Peel，465 个区），按「区名|邮编」对上押金登记的区名和邮编
+#   每个区：最近 12 个月新租约的笔数和周租的 10%、20% … 90% 分位数（中间那个 = 中位数），再加前 12 个月的笔数和中位数（看涨了多少）
+#   笔数少于 SUB_MIN 的区不写；网页上少于 20 笔的标「笔数少，只能参考」
+#   西澳的押金数据没有房型和卧室数：一个区的数字是公寓、联排、独立屋放在一起算的
+WA_SUBURBS_FILE = "#{DIR}/wa_suburbs.json"
+WA_SUBURB_LIST = "data/househunt/suburbs.json"
+SUB_MIN = 5
+DECILES = [10, 20, 30, 40, 50, 60, 70, 80, 90]
+
+# 押金登记里的区名写法不一（"PERTH WA"、"MT LAWLEY"、"SAINT JAMES"）→ 区域名单的写法（大写）
+def wa_locality(s)
+  n = s.to_s.upcase.tr(".,", "  ").gsub(/\s+/, " ").strip
+  n.sub(/ WA\z/, "").sub(/\AMT /, "MOUNT ").sub(/\ASAINT /, "ST ")
+end
+
+# "2026-09" 往前 / 往后 n 个月
+def month_add(month, n)
+  y, m = month.split("-").map(&:to_i)
+  t = y * 12 + (m - 1) + n
+  ym(t / 12, t % 12 + 1)
+end
+
+# 分位数（p = 0–100，排好序的数组，按相邻两个数插值；p = 50 就是中位数）
+def quantile(sorted, p)
+  pos = (sorted.size - 1) * p / 100.0
+  lo = pos.floor
+  hi = [lo + 1, sorted.size - 1].min
+  sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo)
+end
+
+# 一组周租 → { n, q（10%…90% 分位数，整数）}；少于 min 笔返回 nil
+def rent_stats(list, min = SUB_MIN)
+  return nil if list.size < min
+  s = list.sort
+  { "n" => s.size, "q" => DECILES.map { |p| quantile(s, p).round } }
+end
+
+def write_wa_suburbs(rents, latest, gccsa)
+  from = month_add(latest, -11)
+  pfrom = month_add(latest, -23)
+  pto = month_add(latest, -12)
+  cur = Hash.new { |h, k| h[k] = [] }
+  prev = Hash.new { |h, k| h[k] = [] }
+  city = Hash.new { |h, k| h[k] = { cur: [], prev: [], months: Hash.new { |hh, kk| hh[kk] = [] } } }
+  rents.each do |key, list|
+    g = gccsa[key]
+    list.each do |m, rent|
+      if m >= from && m <= latest
+        cur[key] << rent
+        if g
+          city[g][:cur] << rent
+          city[g][:months][m] << rent
+        end
+      elsif m >= pfrom && m <= pto
+        prev[key] << rent
+        city[g][:prev] << rent if g
+      end
+    end
+  end
+  subs = {}
+  cur.keys.sort.each do |key|
+    st = rent_stats(cur[key]) or next
+    pm = prev[key].size >= SUB_MIN ? quantile(prev[key].sort, 50).round : nil
+    subs[key] = [st["n"], *st["q"], prev[key].size, pm]
+  end
+  raise "西澳押金：只有 #{subs.size} 个区有租金（区域名单或格式可能变了）" if subs.size < 200
+  cities = {}
+  city.keys.sort.each do |g|
+    c = city[g]
+    st = rent_stats(c[:cur], MIN_COUNT) or next
+    recent = (0..2).map { |i| month_add(latest, -i) }.reverse.map do |m|
+      med = median_of(c[:months][m])
+      [m, med && med.round, c[:months][m].size]
+    end
+    cities[g] = { "n" => st["n"], "q" => st["q"], "np" => c[:prev].size,
+                  "mp" => c[:prev].size >= MIN_COUNT ? quantile(c[:prev].sort, 50).round : nil, "recent" => recent }
+  end
+  out = {
+    "source" => "WA Government rental bond lodgements (National Housing Data Exchange, AHDAP), CC BY 4.0",
+    "latest" => latest, "from" => from, "prev" => [pfrom, pto],
+    "cols" => %w[n p10 p20 p30 p40 p50 p60 p70 p80 p90 n_prev median_prev],
+    "city" => cities,
+    "sub" => subs
+  }
+  text = JSON.generate(out) + "\n"
+  return if File.exist?(WA_SUBURBS_FILE) && File.read(WA_SUBURBS_FILE) == text
+  File.write(WA_SUBURBS_FILE, text)
+  puts "  写入 #{WA_SUBURBS_FILE}（#{subs.size} 个区，#{from} → #{latest}）"
+end
+
 def wa_step
   zips = ckan(WA_PACKAGE)["resources"].map do |r|
     u = r["url"].to_s
@@ -648,11 +740,19 @@ def wa_step
   end.compact
   latest, url = zips.max_by(&:first)
   raise "西澳押金：资料目录里找不到数据文件（zip）" unless url
-  if periods_of(:monthly, "Perth").include?(latest)
+  subs_latest = (JSON.parse(File.read(WA_SUBURBS_FILE))["latest"] rescue nil)
+  if periods_of(:monthly, "Perth").include?(latest) && subs_latest == latest
     puts "  没有新数据（最新 #{latest}）"
     return check_fresh("西澳押金", latest, STALE_MONTHS[:monthly])
   end
   areas = AreaMap.new("data/househunt/prices.json")
+  raise "找不到区域名单 #{WA_SUBURB_LIST}" unless File.exist?(WA_SUBURB_LIST)
+  gccsa = {}   # 区域名单里的区 → 它属于大珀斯（5GPER）还是西澳其他地区（5RWAU）
+  JSON.parse(File.read(WA_SUBURB_LIST, encoding: "UTF-8")).each do |s|
+    gccsa["#{s["n"].upcase.gsub(/\s+/, " ").strip}|#{s["p"]}"] = areas.gccsa(s["n"], s["p"])
+  end
+  sub_rents = Hash.new { |h, k| h[k] = [] }   # 「区名|邮编」→ [[月份, 周租], …]（只留最近 24 个月）
+  keep_from = month_add(latest, -23)
   months = Hash.new { |h, k| h[k] = new_bucket }
   files = 0
   with_download(url, "wa.zip") do |path|
@@ -665,6 +765,10 @@ def wa_step
         m = month_of_date(r["LODGEMENT DATE"]) or next
         rent = r["WEEKLY RENT AMOUNT"].to_s.delete(",$").to_f
         next if rent < MIN_RENT
+        if m >= keep_from
+          key = "#{wa_locality(r["LOCALITY NAME"])}|#{r["POSTCODE"].to_s.strip.sub(/\.0\z/, "")}"
+          sub_rents[key] << [m, rent] if gccsa.key?(key)
+        end
         next unless areas.gccsa(r["LOCALITY NAME"], r["POSTCODE"]) == "5GPER"
         add_rent(months[m], rent, false, false)
       end
@@ -681,6 +785,7 @@ def wa_step
   put_rows(:monthly, m_rows)
   put_rows(:quarterly, q_rows)
   puts "  #{months.size} 个月（#{months.keys.min} → #{latest}），#{full_q.size} 个完整季度，最新一个月 #{months[latest]["all"].size} 笔"
+  write_wa_suburbs(sub_rents, latest, gccsa)
   check_fresh("西澳押金", latest, STALE_MONTHS[:monthly])
 end
 
