@@ -233,6 +233,28 @@
   .side-box { border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px; background: var(--page); font-size: 13px; }
   .side-box.better { border-color: var(--good); background: var(--surface); }
 
+  /* 平面公寓 / Unit 精准定向与户型图罗盘工作台 */
+  .apt-panel { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--page); display: grid; gap: 10px; min-width: 0; max-width: 100%; }
+  .apt-panel .seg, .fp-bar .seg { flex-wrap: wrap; max-width: 100%; }
+  .bldg-axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 8px; min-width: 0; }
+  .axis-btn { text-align: left; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; font-size: 12.5px; line-height: 1.45; }
+  .axis-btn:hover { border-color: var(--ink-2); }
+  .axis-btn.active { border-color: var(--luo); box-shadow: 0 0 0 1px var(--luo); }
+  .axis-btn b { display: block; font-size: 13px; }
+  .axis-btn span { color: var(--muted); font-size: 12px; }
+  .fp-box { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: var(--page); min-width: 0; max-width: 100%; overflow: hidden; }
+  .fp-box > summary { cursor: pointer; font-weight: 650; font-size: 14px; list-style: none; display: flex; align-items: center; gap: 8px; }
+  .fp-box > summary::-webkit-details-marker { display: none; }
+  .fp-body { margin-top: 10px; display: grid; gap: 10px; min-width: 0; max-width: 100%; }
+  .fp-bar { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; min-width: 0; max-width: 100%; }
+  .fp-drop { border: 1.5px dashed var(--axis); border-radius: 10px; padding: 6px; background: var(--surface); min-width: 0; max-width: 100%; overflow: hidden; }
+  .fp-drop.over { border-color: var(--luo); background: var(--luo-bg); }
+  .fp-canvas { width: 100%; max-width: 100%; display: block; border-radius: 8px; touch-action: none; cursor: crosshair; background: #f4f3ee; }
+  .fp-readout { font-size: 13px; line-height: 1.65; color: var(--ink-2); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; min-width: 0; word-break: break-word; }
+  .dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 10px; margin-top: 8px; }
+  .dual-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; background: var(--page); font-size: 13.5px; line-height: 1.6; }
+  .dual-card.lead { border-color: var(--luo); background: var(--surface); }
+
   /* 梅花 */
   .hexes { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end; margin: 8px 0 4px; }
   .hex { text-align: center; font-size: 13px; }
@@ -325,9 +347,11 @@
         <button type="button" data-v="aerial" aria-pressed="false" data-en="Aerial">航拍图</button>
       </div>
       <button class="btn small" id="luoToggleBtn" type="button" aria-pressed="false" data-en="🧭 Show 24-mountain compass">🧭 显示罗盘</button>
+      <a class="btn small" id="gmapsBtn" href="#" target="_blank" rel="noopener" hidden data-en="Google Maps ↗">Google 地图核对门牌 ↗</a>
       <span id="houseLabel"></span>
     </div>
     <div class="note-box" id="hhBanner" style="margin-top:10px" hidden></div>
+    <div class="note-box" id="unitBanner" style="margin-top:10px" hidden></div>
     <div class="luo-panel" id="luoPanel" hidden>
       <div class="luo-presets">
         <span style="color:var(--muted);font-weight:600" data-en="Taiji centre:">立极中心：</span>
@@ -368,7 +392,60 @@
   <!-- ② 朝向 -->
   <section class="card" id="cardFacing">
     <h2><span class="step">2</span><span data-en="Which way does it face?">房子朝哪边（坐向）</span></h2>
-    <p class="hint" data-en="The facing direction is the way you look when standing at the front door (or main living-room window) looking out. It is estimated from the street in front; for a rear/battle-axe unit or side-facing door, drag the red arrow tip on the map above or adjust the degrees below.">“向”是站在入户大门（或客厅主采光落地窗）往外看的方向。默认按门前的路估计；如果是后屋（车道进出）或侧开门，可以直接<b>在上面地图拖动红色箭头尖端</b>对准朝向，或在下面调度数。</p>
+    <p class="hint" data-en="The facing direction is the way you look when standing at the front door (or main living-room window) looking out. It is estimated from the street in front; for a rear/battle-axe unit, townhouse or multi-storey apartment, switch the property type below or overlay your floorplan.">“向”是站在入户大门（或客厅主采光落地窗）往外看的方向。默认按门前的路估计；如果是<b>联排 Unit / 后屋</b>或<b>高层平面公寓</b>，可在下方切换房型，或直接上传广告户型图叠罗盘精准定门向。</p>
+    <div class="form" style="margin-top:10px">
+      <div class="row"><span class="lbl" data-en="Property type">房型</span>
+        <div class="ctl">
+          <div class="seg" id="propTypeSeg" role="group" aria-label="房型" data-en-aria-label="Property type">
+            <button type="button" data-v="house" aria-pressed="true" data-en="Standalone house">独栋屋</button>
+            <button type="button" data-v="villa" aria-pressed="false" data-en="Townhouse / Villa">联排 / 地面 Unit</button>
+            <button type="button" data-v="apt" aria-pressed="false" data-en="Apartment / Flat">高层 / 平面公寓</button>
+          </div>
+          <span class="hint" id="propTypeHint"></span>
+        </div></div>
+    </div>
+    <div class="apt-panel" id="aptPanel" hidden>
+      <div class="form">
+        <div class="row"><span class="lbl" data-en="Facing basis">公寓立向基准</span>
+          <div class="ctl">
+            <div class="seg" id="aptBasisSeg" role="group">
+              <button type="button" data-v="balcony" aria-pressed="true" data-en="Balcony / main windows (standard)">以阳台 / 主采光面立向（推荐）</button>
+              <button type="button" data-v="door" aria-pressed="false" data-en="Front door (traditional)">以入户门开向立向</button>
+              <button type="button" data-v="building" aria-pressed="false" data-en="Whole building entrance">以整栋大楼正门立向</button>
+            </div>
+          </div></div>
+        <div class="row"><span class="lbl" data-en="Building faces">大楼四面速选</span>
+          <div class="ctl" style="display:grid;gap:6px;width:100%">
+            <div class="bldg-axes" id="bldgAxes"></div>
+            <div class="hint" id="bldgAxisHint" data-en="Click whichever face of the building your apartment's balcony (or door) faces — exact to 0.5° along the building axis, no guessing required.">高层公寓各户朝向多与楼体平行或垂直：直接点这套房面向大楼的哪一面，立刻套用精确到 0.5° 的楼体轴线角度（也可先在地图对齐大楼正面再点“设为大楼正面”）。</div>
+          </div></div>
+        <div class="row"><span class="lbl" data-en="Front door &amp; floor">入户门与楼层</span>
+          <div class="ctl" style="gap:8px 12px">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2)">
+              <span data-en="Door palace">门在全屋哪一宫</span>
+              <select id="aptDoorDir">
+                <option value="" data-en="Not set">未指定</option>
+                <option value="0" data-en="North (Kan)">正北（坎宫）</option>
+                <option value="1" data-en="Northeast (Gen)">东北（艮宫）</option>
+                <option value="2" data-en="East (Zhen)">正东（震宫）</option>
+                <option value="3" data-en="Southeast (Xun)">东南（巽宫）</option>
+                <option value="4" data-en="South (Li)">正南（离宫）</option>
+                <option value="5" data-en="Southwest (Kun)">西南（坤宫）</option>
+                <option value="6" data-en="West (Dui)">正西（兑宫）</option>
+                <option value="7" data-en="Northwest (Qian)">西北（乾宫）</option>
+              </select>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2)">
+              <span data-en="Door faces (° true N)">门开向（户内朝外°）</span>
+              <input id="aptDoorDeg" type="number" min="0" max="359.9" step="0.5" style="width:82px" placeholder="如 180" data-en-placeholder="e.g. 180">
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2)">
+              <span data-en="Floor">楼层</span>
+              <input id="aptFloor" type="number" min="1" max="120" step="1" style="width:68px" placeholder="如 4" data-en-placeholder="e.g. 4">
+            </label>
+          </div></div>
+      </div>
+    </div>
     <div class="facing-box" style="margin-top:12px">
       <div class="luo" id="luopan"></div>
       <div>
@@ -391,6 +468,48 @@
         <div class="readout" id="readout"></div>
       </div>
     </div>
+    <details class="fp-box" id="fpDetails">
+      <summary><span data-en="📐 Floorplan compass &amp; door-facing workbench (upload or paste floorplan — stays local)">📐 户型图叠加罗盘 &amp; 精准定门向（上传或 Ctrl+V 粘贴房源平面图，纯本地不上传）</span></summary>
+      <div class="fp-body">
+        <p class="hint" data-l="zh">高层公寓从卫星图看不到第几层和入户门开向，但澳洲房源广告（Domain / realestate.com.au）几乎都自带<b>2D 平面户型图 + 指北针 N</b>。把户型图传进来：① 旋转对齐正北；② 拖动<b>屋心</b>、<b>阳台/主采光</b>、<b>入户门</b>与<b>门开向</b>箭头；③ 一键同步到分析，分析后九宫飞星会直接叠画在户型图各个房间上。</p>
+        <p class="hint" data-l="en">Satellite photos can't see inside a multi-storey apartment, but Australian listings almost always include a <b>2D floorplan with a North arrow</b>. Load or paste it here: (1) rotate so N points up, (2) drag the Centre, Balcony, Front Door and Door-facing handles, and (3) sync straight into the analysis to overlay the 9-palace flying stars onto every room.</p>
+        <div class="fp-bar">
+          <label class="btn small primary" for="fpFile" data-en="Upload floorplan">上传户型图</label>
+          <input id="fpFile" type="file" accept="image/*" hidden>
+          <button class="btn small" id="fpSampleBtn" type="button" data-en="Load sample apartment floorplan">加载示例公寓户型图</button>
+          <button class="btn small" id="fpSyncBtn" type="button" disabled data-en="Sync balcony &amp; door to analysis">同步朝向与门向到第 2 步</button>
+          <button class="btn small" id="fpExportBtn" type="button" disabled data-en="Download PNG">导出标注图 PNG</button>
+          <button class="btn small" id="fpClearBtn" type="button" disabled data-en="Clear">清除</button>
+        </div>
+        <div class="fp-bar">
+          <span style="color:var(--muted);font-weight:600" data-en="Tool:">操作：</span>
+          <div class="seg" id="fpModeSeg" role="group">
+            <button type="button" data-v="drag" aria-pressed="true" data-en="Drag handles">拖动各标记</button>
+            <button type="button" data-v="north" aria-pressed="false" data-en="Draw N arrow to align">沿图上指北针划一线归北</button>
+            <button type="button" data-v="center" aria-pressed="false" data-en="Place centre">点屋心</button>
+            <button type="button" data-v="balcony" aria-pressed="false" data-en="Place balcony">点阳台向</button>
+            <button type="button" data-v="door" aria-pressed="false" data-en="Place door">点入户门</button>
+          </div>
+        </div>
+        <div class="fp-bar">
+          <span style="color:var(--muted);font-weight:600" data-en="Rotate map to True N:">旋转归北：</span>
+          <button class="btn small" type="button" data-fp-rot="-90">−90°</button>
+          <button class="btn small" type="button" data-fp-rot="-5">−5°</button>
+          <button class="btn small" type="button" data-fp-rot="-1">−1°</button>
+          <input id="fpRotRange" type="range" min="0" max="359.5" step="0.5" value="0" style="width:140px">
+          <button class="btn small" type="button" data-fp-rot="1">+1°</button>
+          <button class="btn small" type="button" data-fp-rot="5">+5°</button>
+          <button class="btn small" type="button" data-fp-rot="90">+90°</button>
+          <span id="fpRotVal" style="font-variant-numeric:tabular-nums;min-width:46px">0°</span>
+          <label class="check" style="margin-left:6px"><input id="fpShowCompass" type="checkbox" checked><span data-en="Compass">罗盘</span></label>
+          <label class="check"><input id="fpShowStars" type="checkbox" checked><span data-en="Flying stars">叠加飞星</span></label>
+        </div>
+        <div class="fp-drop" id="fpDrop">
+          <canvas id="fpCanvas" class="fp-canvas" aria-label="户型图罗盘画布" data-en-aria-label="Floorplan compass canvas"></canvas>
+        </div>
+        <div class="fp-readout" id="fpReadout" hidden></div>
+      </div>
+    </details>
     <p class="hint" style="margin-top:12px" data-en="Phone compasses usually show true north (the iPhone default); a luopan or a plain compass points to magnetic north. The page converts between them using the World Magnetic Model. If the home was renovated in a major way (new roof, new front door), enter that year instead — the chart follows the period of the last major works.">手机指南针一般显示真北（iPhone 默认）；罗盘、普通指南针指磁北。页面按世界地磁模型换算。房子大修过（换屋顶、换大门）的话，填大修的年份——飞星盘按最后一次大修的元运起。</p>
   </section>
 
@@ -452,6 +571,7 @@
 
   <div id="results" hidden>
     <section class="card" id="rSummary"></section>
+    <section class="card" id="rApt" hidden></section>
     <section class="card" id="rChart"></section>
     <section class="card" id="rForm"></section>
     <section class="card" id="rBazi"></section>
@@ -530,14 +650,15 @@
 <script src="assets/birth.js?v=3"></script>
 <script src="assets/ziwei.js?v=3"></script>
 <script src="assets/fengshui.js?v=13"></script>
-<script src="assets/au_address.js?v=4"></script>
+<script src="assets/au_address.js?v=6"></script>
 <script src="assets/reverse_hunt.js?v=7"></script>
+<script src="assets/floorplan.js?v=4"></script>
 <script>
 "use strict";
 // ============================================================
 //  设置、小工具
 // ============================================================
-const FS = window.FengShui, CAL = window.GEPCal, ZW = window.GEPZiwei, REV = window.GEPReverse, en = !!GEP.en;
+const FS = window.FengShui, CAL = window.GEPCal, ZW = window.GEPZiwei, REV = window.GEPReverse, FP = window.GEPFloorplan, en = !!GEP.en;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 const STORE = "ge_p_fengshui";              // 房子的位置、朝向、年份、起卦方法（不是个人资料）
@@ -573,7 +694,8 @@ const placeById = id => { const [g, i] = String(id).split(":").map(Number); retu
 const st = { lat: null, lng: null, label: "", address: "", ring: null, region: null, facing: null, facingAuto: false, degMode: "true",
              year: "", mhHow: "time", mhNum: "", mhAt: "", basemap: "street",
              luoOn: false, luoLat: null, luoLng: null, luoCityId: "", luoLabel: "", luoNorth: "mag", luoLines: "mountain", luoSize: 320, luoAlpha: 0.88, hhId: null, hhNo: null,
-             main: "std" };   // main：房子以哪一种为主（std 不对调 / flip 南北对调）
+             main: "std",
+             propType: "house", aptBasis: "balcony", aptBldgDeg: null, aptBldgRoad: "", aptBalconyDeg: null, aptDoorDir: "", aptDoorDeg: null, aptFloor: "" };   // main：房子以哪一种为主（std 不对调 / flip 南北对调）；propType：house / villa / apt
 let langSwap = null;
 function load() {
   try {
@@ -904,7 +1026,20 @@ function setHouse({ lat, lng, label, address, ring = null, region = null, keepAd
   if (stayInLot) { ring = st.ring; region = st.region; }
   // 换到别的房子了（地址搜索、点隔壁地块或反向选房）：不再是找房页的那个候选房源，不再同步朝向；同一地块内微调屋顶中心时才保留
   const sameHome = st.ring ? stayInLot : (keepAddress && !far);
-  if (!sameHome) { st.hhId = null; st.hhNo = null; }
+  if (!sameHome) {
+    st.hhId = null; st.hhNo = null;
+    st.aptBldgDeg = (FP && ring) ? FP.ringPrimaryAxis(ring, lat, lng) : null;
+    st.aptBldgApprox = st.aptBldgDeg != null;
+    st.aptBldgRoad = ""; st.aptBalconyDeg = null; st.aptDoorDir = ""; st.aptDoorDeg = null; st.aptFloor = "";
+    const uinfo = FP ? FP.detectUnitInfo(address || label || "") : { isUnit: false };
+    st.propType = uinfo.isUnit ? (uinfo.kindGuess || "villa") : "house";
+    if (uinfo.floorGuess) st.aptFloor = String(uinfo.floorGuess);
+    if (fpWb && fpWb.state.img) fpWb.clear();
+    if ($("fpDetails")) {
+      $("fpDetails").open = st.propType === "apt";
+      if (st.propType === "apt" && fpWb) setTimeout(() => { fpWb.resize(); fpWb.render(); }, 30);
+    }
+  }
   if (label == null) label = stayInLot ? st.label : (keepAddress && !far ? st.label : "");
   const prevAddr = st.address;
   Object.assign(st, { lat, lng, label, ring, region });
@@ -919,17 +1054,25 @@ function setHouse({ lat, lng, label, address, ring = null, region = null, keepAd
   showBasemap();
   if (moved) prefetch(true);
   updateFacingUI();
+  if (typeof updateAptUI === "function") updateAptUI();
   if (lastRun) scheduleRun();
   // 在地图上直接点选新房子（不在已有地块红框内）时：自动向州政府地籍服务反查这块地的边界红框和门牌号（不移动用户点的屋顶坐标）
   if (lookupLot && !stayInLot && window.GEPAddr) {
     const mySeq = ++lotSeq, s = stateOf(lat, lng);
     GEPAddr.lookupAt(lat, lng, s).then(found => {
       if (mySeq !== lotSeq || !found) return;
-      if (found.ring) st.ring = found.ring;
+      if (found.ring) {
+        st.ring = found.ring;
+        if (st.aptBldgDeg == null && FP) {
+          st.aptBldgDeg = FP.ringPrimaryAxis(st.ring, lat, lng);
+          st.aptBldgApprox = st.aptBldgDeg != null;
+        }
+      }
       if (found.region) st.region = found.region;
       if (found.address) { st.label = found.address; st.address = found.address; }
       save();
       drawHouse();
+      if (typeof renderBldgAxes === "function") renderBldgAxes();
       if (osmData && (st.facing == null || st.facingAuto)) autoFacing();
     });
   }
@@ -1065,7 +1208,9 @@ function autoFacing() {
   }
   const est = FS.estimateFacing({ lat: st.lat, lng: st.lng, ring: st.ring, osm: osmData.elements, address: st.address });
   if (!est) { $("autoNote").textContent = T("附近 200 米内没有找到路，请自己填朝向", "No street within 200 m — enter the facing yourself"); return; }
+  st.aptBldgDeg = est.deg; st.aptBldgRoad = est.road || ""; st.aptBldgApprox = false;
   setFacingTrue(est.deg, true);
+  if (typeof renderBldgAxes === "function") renderBldgAxes();
   const road = est.road || T("无名路", "an unnamed road");
   $("autoNote").textContent = est.onRoad
     ? T(`标记好像就在路上（${road}），请把它移到房子上再估计一次`, `The marker seems to be on the road (${road}); move it onto the house and estimate again`)
@@ -1101,6 +1246,206 @@ function updateFacingUI() {
                                         `${FS.periodName(p)} (${s}–${s + 19})${p !== now ? `: chart for ${FS.periodName(p)}, stars judged by the current ${FS.periodName(now)}` : ""}`)
     : T(`不知道就留空：按现在的${FS.periodName(p)}起盘（相当于刚大修过），飞星的分只算一半`, `Leave blank if unknown: the chart uses the current ${FS.periodName(p)} (as if just renovated), and flying-star points count half`);
   drawFacing();
+  if (typeof renderBldgAxes === "function") renderBldgAxes();
+}
+
+// ============================================================
+//  ②-B 平面公寓 / Unit 精准定位与户型图罗盘工作台
+// ============================================================
+let fpWb = null, fpLastMetrics = null;
+function renderBldgAxes() {
+  const box = $("bldgAxes");
+  if (!box || !FP) return;
+  if (st.aptBldgDeg == null && st.ring && st.lat != null && st.lng != null) {
+    st.aptBldgDeg = FP.ringPrimaryAxis(st.ring, st.lat, st.lng);
+    if (st.aptBldgDeg != null) st.aptBldgApprox = true;
+  }
+  const baseDeg = st.aptBldgDeg != null ? st.aptBldgDeg : trueFacing();
+  if (baseDeg == null) {
+    box.innerHTML = `<span class="hint">${T("请先设定位置并点击“按门前的路自动估计”，或拖动地图上的红箭头对齐大楼正面，系统会自动推算整栋楼的 4 个正交面度数。", "Set the address and click 'Estimate from the street' (or drag the red map arrow to align with the building front) to compute its 4 orthogonal faces.")}</span>`;
+    return;
+  }
+  const faces = FP.buildingFaces(baseDeg, st.aptBldgRoad, st.lat, st.lng, !!st.aptBldgApprox);
+  const curT = trueFacing();
+  box.innerHTML = faces.map(f => {
+    const active = curT != null && Math.abs(((curT - f.trueDeg + 540) % 360) - 180) < 2;
+    return `<button type="button" class="axis-btn${active ? " active" : ""}" data-axis-deg="${f.trueDeg}">
+      <b>${esc(f.label)}</b>
+      <span>${esc(f.dirName)} · ${f.trueDeg}° · ${esc(f.mountainLabel)}</span>
+    </button>`;
+  }).join("") + `<button type="button" class="axis-btn" id="setBldgFrontBtn">
+    <b>${T("↺ 设当前箭头为大楼正面", "↺ Use current arrow as front")}</b>
+    <span>${T("若地图估偏，可先拖红箭头对准主街正面再点此重算四面", "Drag the red arrow to match the building front, then click to recalc 4 faces")}</span>
+  </button>`;
+}
+
+function updateAptUI() {
+  const gbtn = $("gmapsBtn");
+  if (gbtn) {
+    if (st.lat != null && st.lng != null) {
+      gbtn.href = `https://www.google.com/maps/search/?api=1&query=${st.lat.toFixed(6)},${st.lng.toFixed(6)}`;
+      gbtn.hidden = false;
+    } else gbtn.hidden = true;
+  }
+  const ub = $("unitBanner");
+  const uinfo = FP ? FP.detectUnitInfo(st.address || st.label || "") : { isUnit: false };
+  if (ub) {
+    if (st.lat != null && uinfo.isUnit) {
+      ub.hidden = false;
+      ub.innerHTML = T(
+        `<b>检测到单元号（Unit ${esc(uinfo.unit)}）</b>：澳洲 Built Strata 政府地图只提供整块母地块外框，无法自动识别具体哪一户或入户门开向。` +
+        `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">` +
+        `<button type="button" class="btn small${st.propType === "villa" ? " primary" : ""}" data-set-pt="villa">联排 / 地面 Unit（航拍点自家屋顶）</button>` +
+        `<button type="button" class="btn small${st.propType === "apt" ? " primary" : ""}" data-set-pt="apt">高层 / 平面公寓（用大楼四面 + 户型图定门向）</button></div>`,
+        `<b>Unit ${esc(uinfo.unit)} detected</b>: Australian public Built Strata maps only outline the parent lot and cannot see individual unit roofs or interior doors.` +
+        `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">` +
+        `<button type="button" class="btn small${st.propType === "villa" ? " primary" : ""}" data-set-pt="villa">Townhouse / Villa (click your roof on aerial)</button>` +
+        `<button type="button" class="btn small${st.propType === "apt" ? " primary" : ""}" data-set-pt="apt">Multi-storey Apartment (4 building faces + floorplan)</button></div>`
+      );
+    } else ub.hidden = true;
+  }
+  const pt = st.propType || "house";
+  seg($("propTypeSeg"), pt);
+  $("aptPanel").hidden = pt !== "apt";
+  const hints = {
+    house: T("按屋顶正中心 + 大门朝向分析。", "Analysed from the roof centre and front door facing."),
+    villa: T("请先点上方「Google 地图核对门牌」确认哪一栋是您的 Unit，再在航拍图点该栋屋顶中心、拖红箭头对准入户门/客厅主采光；也可在下方传户型图叠加罗盘。",
+             "Check which building is your unit (use Google Maps above if needed), click its roof centre on the aerial view, and drag the red arrow — or overlay a floorplan below."),
+    apt:   T("高层公寓卫星图只用于测外峦头与大楼轴线；单户朝向请直接点下方「大楼四面速选」或上传广告户型图校准指北针，同时测出阳台向与入户门开向。",
+             "For multi-storey flats, the map gives surroundings and the building's axis; use the 4 building faces or the floorplan workbench below to get exact balcony & front-door bearings.")
+  };
+  $("propTypeHint").textContent = hints[pt] || "";
+  seg($("aptBasisSeg"), st.aptBasis || "balcony");
+  $("aptDoorDir").value = st.aptDoorDir == null ? "" : String(st.aptDoorDir);
+  $("aptDoorDeg").value = st.aptDoorDeg != null && isFinite(st.aptDoorDeg) ? r1(st.aptDoorDeg) : "";
+  $("aptFloor").value = st.aptFloor || "";
+  renderBldgAxes();
+  if (fpWb && st.lat != null && st.lng != null) fpWb.setDecl(FS.declination(st.lat, st.lng));
+}
+
+function updateFpReadout(m) {
+  fpLastMetrics = m;
+  const has = !!m;
+  $("fpSyncBtn").disabled = !has;
+  $("fpExportBtn").disabled = !has;
+  $("fpClearBtn").disabled = !has;
+  const box = $("fpReadout");
+  if (!has) { box.hidden = true; $("fpRotRange").value = 0; $("fpRotVal").textContent = "0°"; return; }
+  $("fpRotRange").value = m.rot;
+  $("fpRotVal").textContent = m.rot + "°";
+  const bSit = FS.mountainAt(m.balconyMag + 180), bFac = FS.mountainAt(m.balconyMag);
+  const dSit = FS.mountainAt(m.doorFacingMag + 180), dFac = FS.mountainAt(m.doorFacingMag);
+  box.hidden = false;
+  box.innerHTML =
+    `<div>☀️ <b>${T("主采光 / 阳台朝向", "Balcony / main window facing")}</b>：${FS.dir8(m.balconyTrue)} · ${T(`坐${bSit.name}向${bFac.name}`, `sit ${bSit.py} / face ${bFac.py}`)}（${T("真北", "true")} ${m.balconyTrue}° / ${T("磁北", "mag")} ${m.balconyMag}°）</div>` +
+    `<div>🚪 <b>${T("入户门位置（落宫）", "Front door sector")}</b>：${T(`全屋<b>${FS.dirName(m.doorDirIdx)}宫</b>（罗盘 ${m.doorPosMag}°）`, `<b>${FS.dirName(m.doorDirIdx)} palace</b> (mag ${m.doorPosMag}°)`)}</div>` +
+    `<div>🧭 <b>${T("入户门开向（户内朝门外）", "Front door facing (looking out)")}</b>：${FS.dir8(m.doorFacingTrue)} · ${T(`坐${dSit.name}向${dFac.name}`, `sit ${dSit.py} / face ${dFac.py}`)}（${T("真北", "true")} ${m.doorFacingTrue}° / ${T("磁北", "mag")} ${m.doorFacingMag}°）</div>`;
+}
+
+function setupApartmentUI() {
+  if (!FP) return;
+  fpWb = FP.createWorkbench({ canvas: $("fpCanvas"), onUpdate: updateFpReadout });
+  if (st.lat != null && st.lng != null) fpWb.setDecl(FS.declination(st.lat, st.lng));
+
+  onSeg($("propTypeSeg"), v => {
+    st.propType = v;
+    if (v === "apt") $("fpDetails").open = true;
+    save(); updateAptUI();
+    if (v === "apt" && fpWb) setTimeout(() => { fpWb.resize(); fpWb.render(); }, 30);
+    if (lastRun) render();
+  });
+  $("unitBanner").addEventListener("click", e => {
+    const b = e.target.closest("[data-set-pt]"); if (!b) return;
+    st.propType = b.dataset.setPt;
+    if (st.propType === "apt") $("fpDetails").open = true;
+    save(); updateAptUI();
+    if (st.propType === "apt" && fpWb) setTimeout(() => { fpWb.resize(); fpWb.render(); }, 30);
+    $("cardFacing").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  onSeg($("aptBasisSeg"), v => {
+    st.aptBasis = v;
+    if (v === "balcony" && st.aptBalconyDeg != null) setFacingTrue(st.aptBalconyDeg, false);
+    else if (v === "door" && st.aptDoorDeg != null) setFacingTrue(st.aptDoorDeg, false);
+    else if (v === "building" && st.aptBldgDeg != null) setFacingTrue(st.aptBldgDeg, false);
+    save(); updateAptUI();
+    if (lastRun) scheduleRun();
+  });
+  $("bldgAxes").addEventListener("click", e => {
+    if (e.target.closest("#setBldgFrontBtn")) {
+      const t = trueFacing();
+      if (t != null) { st.aptBldgDeg = t; st.aptBldgApprox = false; st.aptBldgRoad = ""; save(); renderBldgAxes(); }
+      return;
+    }
+    const b = e.target.closest("[data-axis-deg]"); if (!b) return;
+    const deg = Number(b.dataset.axisDeg);
+    if (st.aptBasis === "balcony") st.aptBalconyDeg = deg;
+    else if (st.aptBasis === "door") st.aptDoorDeg = deg;
+    setFacingTrue(deg, false);
+    updateAptUI();
+  });
+  $("aptDoorDir").addEventListener("change", e => { st.aptDoorDir = e.target.value; save(); if (lastRun) render(); });
+  $("aptDoorDeg").addEventListener("change", e => {
+    const v = parseFloat(e.target.value);
+    st.aptDoorDeg = isFinite(v) ? FS.norm(v) : null;
+    if (st.aptBasis === "door" && st.aptDoorDeg != null) setFacingTrue(st.aptDoorDeg, false);
+    save(); if (lastRun) render();
+  });
+  $("aptFloor").addEventListener("change", e => { st.aptFloor = e.target.value.trim(); save(); if (lastRun) render(); });
+
+  $("fpDetails").addEventListener("toggle", () => {
+    if ($("fpDetails").open && fpWb) setTimeout(() => { fpWb.resize(); fpWb.render(); }, 30);
+  });
+  $("fpFile").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0];
+    if (f) fpWb.loadFile(f).catch(err => alert(err.message));
+    e.target.value = "";
+  });
+  $("fpSampleBtn").addEventListener("click", () => { fpWb.loadSample(); });
+  $("fpClearBtn").addEventListener("click", () => { fpWb.clear(); });
+  $("fpExportBtn").addEventListener("click", () => {
+    const nm = (st.address || "apartment").replace(/[^a-zA-Z0-9\u4e00-\u9fa5_-]+/g, "_").slice(0, 32);
+    fpWb.exportPng(`floorplan-luopan-${nm}.png`);
+  });
+  $("fpSyncBtn").addEventListener("click", () => {
+    if (!fpLastMetrics) return;
+    st.aptBalconyDeg = fpLastMetrics.balconyTrue;
+    st.aptDoorDir = String(fpLastMetrics.doorDirIdx);
+    st.aptDoorDeg = fpLastMetrics.doorFacingTrue;
+    if (st.propType === "house") st.propType = "apt";
+    const targetDeg = st.aptBasis === "door" ? fpLastMetrics.doorFacingTrue : fpLastMetrics.balconyTrue;
+    setFacingTrue(targetDeg, false);
+    save(); updateAptUI();
+    $("autoNote").textContent = T("已从户型图同步阳台朝向、入户门落宫与门开向！", "Synced balcony facing, door palace and door facing from floorplan!");
+    if (lastRun) scheduleRun();
+  });
+  onSeg($("fpModeSeg"), v => fpWb.setMode(v));
+  $("fpRotRange").addEventListener("input", e => fpWb.setRot(Number(e.target.value)));
+  $("fpDetails").addEventListener("click", e => {
+    const b = e.target.closest("[data-fp-rot]"); if (!b) return;
+    fpWb.setRot(fpWb.state.rot + Number(b.dataset.fpRot));
+  });
+  $("fpShowCompass").addEventListener("change", e => fpWb.setOverlays({ compass: e.target.checked }));
+  $("fpShowStars").addEventListener("change", e => fpWb.setOverlays({ stars: e.target.checked }));
+
+  // 拖拽上传 + Ctrl+V 粘贴截图到户型图画布
+  const drop = $("fpDrop");
+  drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", e => {
+    e.preventDefault(); drop.classList.remove("over");
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f && f.type.startsWith("image/")) { $("fpDetails").open = true; fpWb.loadFile(f).catch(err => alert(err.message)); }
+  });
+  document.addEventListener("paste", e => {
+    const items = e.clipboardData && e.clipboardData.items; if (!items) return;
+    for (const it of items) {
+      if (it.type && it.type.startsWith("image/")) {
+        const f = it.getAsFile();
+        if (f) { $("fpDetails").open = true; setTimeout(() => fpWb.loadFile(f).catch(err => alert(err.message)), 40); break; }
+      }
+    }
+  });
+  updateAptUI();
 }
 
 // ============================================================
@@ -1560,9 +1905,10 @@ async function run(scroll) {
   const year = parseInt(st.year, 10);
   const family = computeFamily();
   const mh = computeMeihua();
-  const ev = FS.evaluate({ lat: st.lat, lng: st.lng, facing: trueFacing(), year: isFinite(year) && year > 1800 ? year : null,
-                           ring: st.ring, osm: osmData ? osmData.elements : null, elev: elevData, people: family.peopleForEval });
-  lastRun = { ev, family, mh, year: isFinite(year) && year > 1800 ? year : null };
+  const evalCtx = { lat: st.lat, lng: st.lng, facing: trueFacing(), year: isFinite(year) && year > 1800 ? year : null,
+                    ring: st.ring, osm: osmData ? osmData.elements : null, elev: elevData, people: family.peopleForEval };
+  const ev = FS.evaluate(evalCtx);
+  lastRun = { ev, family, mh, year: isFinite(year) && year > 1800 ? year : null, evalCtx };
   const warn = [];
   if (!osmData) warn.push(osmErr ? osmErr.message : T("周边数据没查到", "No surroundings data"));
   if (!elevData) warn.push(T("地形高程没查到", "No elevation data") + (elevErr ? par(elevErr.message) : ""));
@@ -1578,12 +1924,14 @@ function render() {
   const { ev, family, mh } = lastRun;
   $("results").hidden = false;
   renderSummary(ev, family);
+  renderApartment(ev, family);
   renderCharts(ev);
   renderForm(ev);
   renderBazi(ev, family);
   renderMeihua(ev, mh);
   renderRooms(ev, family);
   drawFeatures(ev);
+  if (fpWb) fpWb.setAnalysis(ev, mainKey());
 }
 const verdictOf = s => s >= 75 ? T("较好", "good") : s >= 62 ? T("中等偏好", "fairly good") : s >= 48 ? T("一般", "average") : T("较差", "poor");
 // 房子的方位要不要南北对调，各派说法不同：用户可以选以哪一种为主（st.main：std 不对调，默认；flip 南北对调）。
@@ -1662,6 +2010,18 @@ function buildPlainTakeaways(ev, family) {
   }
 
   const ann = FS.flyStars(ev.annual, true), annFlip = mainKey() === "flip";
+  if (FP && (st.propType === "apt" || st.aptDoorDir !== "")) {
+    const diag = FP.diagnoseApartment({ ev, mainKey: mainKey(), apt: {
+      doorDir: st.aptDoorDir, balconyDeg: st.aptBalconyDeg, doorFacingDeg: st.aptDoorDeg, floor: st.aptFloor
+    }, family, evalCtx: null });
+    if (diag && diag.doorPalace) {
+      const dp = diag.doorPalace;
+      bullets.push(T(
+        `<b>平面公寓入户门诊断 · ${dp.palaceLabel}</b>：门位山星 ${dp.mtn}、向星 ${dp.fac}（${FS.stateText(dp.facState)}）、今年流年 ${dp.annual}。${dp.verdict}`,
+        `<b>Apartment front door · ${dp.palaceLabel}</b>: mountain ${dp.mtn}, facing ${dp.fac} (${FS.stateText(dp.facState)}), annual ${dp.annual}. ${dp.verdict}`
+      ));
+    }
+  }
   bullets.push(T(
     `<b>今年（${ev.fsYear} 年）居家提醒</b>：流年五黄在<b>${dirOfStar(ann, 5, annFlip)}</b>、二黑病符在<b>${dirOfStar(ann, 2, annFlip)}</b>，这两个角落今年宜保持安静整洁，尽量少敲墙动土。`,
     `<b>This year (${ev.fsYear}) tip</b>: the annual 5 Yellow sits in the <b>${dirOfStar(ann, 5, annFlip)}</b> and 2 Black in the <b>${dirOfStar(ann, 2, annFlip)}</b> — keep those areas calm and tidy, and avoid heavy drilling/renovation there this year.`
@@ -1740,6 +2100,77 @@ function renderSummary(ev, family) {
     </div>
     <p class="hint" style="margin-top:12px">${T("分数是本页按常见规则加减得出的参考分（60 分起），细节在下面各部分。先看峦头、后看理气：路冲按离门口多远扣分，很近的路冲、反弓路、反弓水和嫌恶设施算重煞，有重煞总分最多 44 分；水按离多远打折（100 米内算足、300 米内一半、600 米内四分之一，再远不计分），同一边的水只算一次；没填建成年份时飞星分只算一半。盘按建成（或大修）那一运起，星的好坏按现在的元运（2024–2043 年是九运）看，旧房子当年的旺山旺向等格局过了运就不再算分。分数只看得到地图上的东西，看不到邻居、房子本身的状况和室内格局，也不能拿房价来对。",
       "Scores are this page's reference scores from common rules (starting at 60); the details are below. Landforms come before the flying stars: a T-junction loses more the closer it is to the door, and a very close T-junction, curving road, curving water or bad facility is a severe harm that caps the score at 44. Water counts less with distance (full within 100 m, half within 300 m, a quarter within 600 m, nothing beyond), and water on one side counts once. Without a build year the flying-star points count half. The chart is cast for the build (or renovation) period but its stars are judged by the current one (Period 9, 2024–2043), so an older home's patterns, such as prosperous mountain and facing, stop scoring once their period has passed. The score only sees what's on the map — not the neighbours, the condition of the house or its layout — and it can't be checked against sale prices.")}</p>`;
+}
+
+// ---------- 高层/平面公寓专项诊断卡片 ----------
+function renderApartment(ev, family) {
+  const box = $("rApt");
+  if (!box || !FP) return;
+  const hasAptData = st.propType === "apt" || st.aptDoorDir !== "" || st.aptDoorDeg != null || !!st.aptFloor;
+  if (!hasAptData) { box.hidden = true; return; }
+  const bDeg = st.aptBalconyDeg != null ? st.aptBalconyDeg : (st.aptBasis === "balcony" ? trueFacing() : null);
+  const diag = FP.diagnoseApartment({
+    ev, mainKey: mainKey(),
+    apt: { doorDir: st.aptDoorDir, balconyDeg: bDeg, doorFacingDeg: st.aptDoorDeg, floor: st.aptFloor },
+    family,
+    evalCtx: lastRun ? lastRun.evalCtx : null
+  });
+  if (!diag) { box.hidden = true; return; }
+  box.hidden = false;
+  const basisLabel = {
+    balcony: T("以阳台 / 主采光面立向（现代高层玄空主流“以阳为向”）", "Balcony / main window facing (modern high-rise standard)"),
+    door:    T("以入户门开向立向（传统“以门为向”派）", "Front-door facing (traditional door-facing school)"),
+    building:T("以整栋大楼正门立向（大太极整栋楼盘）", "Whole-building entrance (macro building chart)")
+  }[st.aptBasis || "balcony"];
+
+  let html = `<h2>${T("平面公寓 / Unit 专项诊断", "Apartment &amp; Unit Specialist Diagnosis")}</h2>
+    <p class="hint">${T(`当前主盘立向基准：<b>${basisLabel}</b>（主看“${methodName(mainKey())}”）。`, `Current main-chart basis: <b>${basisLabel}</b> (${methodName(mainKey()).toLowerCase()} leading).`)}</p>`;
+
+  const items = [];
+  if (diag.doorPalace) {
+    const dp = diag.doorPalace;
+    items.push(`<div class="it">${lvIcon(dp.level)}<div><b>${T(`入户门落宫：全屋${dp.palaceLabel}`, `Front door palace: ${dp.palaceLabel}`)}</b>
+      <div class="d">${T(`山星 ${FS.starName(dp.mtn)}（${FS.stateText(dp.mtnState)}） · 向星 ${FS.starName(dp.fac)}（${FS.stateText(dp.facState)}） · 运星 ${dp.base} · 今年流年 ${FS.starName(dp.annual)}`,
+                         `Mountain ${FS.starName(dp.mtn)} (${FS.stateText(dp.mtnState)}) · Facing ${FS.starName(dp.fac)} (${FS.stateText(dp.facState)}) · Base ${dp.base} · Annual ${FS.starName(dp.annual)}`)}${dp.combo ? ` · ${esc(dp.combo.text)}` : ""}</div>
+      <div class="d" style="margin-top:3px;color:var(--ink)">${esc(dp.verdict)}</div></div></div>`);
+  } else {
+    items.push(`<div class="it">${lvIcon("info")}<div><b>${T("尚未指定入户门所在宫位", "Front-door palace not set yet")}</b>
+      <div class="d">${T("在第 2 步选择「门在全屋哪一宫」，或在户型图罗盘工作台点一下入户门并点「同步」，即可查看入户门纳气吉凶。", "Select the door's palace in step 2 or place the Door handle on the floorplan workbench and sync to check front-door qi.")}</div></div></div>`);
+  }
+  if (diag.doorHeading) {
+    items.push(`<div class="it">${lvIcon("info")}<div><b>${T("入户门开向（站在户内面向门外）", "Front door facing (looking outward)")}</b>
+      <div class="d">${esc(diag.doorHeading.label)}</div></div></div>`);
+  }
+  if (diag.floorFit) {
+    const fl = diag.floorFit;
+    const mTxt = fl.members.length ? fl.members.map(m => `${esc(m.name)}${T("：", ": ")}${esc(m.text)}`).join(T("；", "; ")) : T("填好第 3 步八字后自动比对全家人喜忌", "Add birth details in step 3 to match against family BaZi");
+    items.push(`<div class="it">${lvIcon(fl.members.some(m => m.level === "good") ? "good" : "info")}<div><b>${T(`楼层五行参考：第 ${fl.floor} 层属「${fl.elName}」`, `Floor element reference: Level ${fl.floor} = ${fl.elName}`)}</b>
+      <div class="d">${esc(fl.rule)}${T("。", ". ")}${mTxt}${T("（属传统河图参考，不影响上方总分）。", " (Traditional Hetu reference; does not alter the score above).")}</div></div></div>`);
+  }
+  html += `<div class="items" style="margin-top:10px">${items.join("")}</div>`;
+
+  if (diag.dual) {
+    const b = diag.dual.balcony, d = diag.dual.door;
+    html += `<h3 style="margin-top:14px">${T(`双立向对照：阳台采光向 vs 入户门开向（相差 ${diag.dual.diff}°）`, `Dual-basis check: Balcony facing vs Front-door facing (${diag.dual.diff}° apart)`)}</h3>
+      <div class="dual-grid">
+        <div class="dual-card${st.aptBasis === "balcony" ? " lead" : ""}">
+          <b>☀️ ${T("以阳台 / 主采光立向", "By balcony / main windows")}</b>${st.aptBasis === "balcony" ? ` <span class="pts">${T("当前主盘", "active")}</span>` : ""}
+          <div>${esc(b.label)}${par(b.trueDeg + "°")}</div>
+          <div>${T("格局：", "Pattern: ")}<b>${esc(b.kind)}</b></div>
+          <div>${T("综合 ", "Combined ")}<b>${b.combined}</b>${T(" 分", "/100")}${par(`${T("不对调", "std")} ${b.stdScore} / ${T("对调", "flip")} ${b.flipScore}`)}</div>
+        </div>
+        <div class="dual-card${st.aptBasis === "door" ? " lead" : ""}">
+          <b>🚪 ${T("以入户门开向立向", "By front-door facing")}</b>${st.aptBasis === "door" ? ` <span class="pts">${T("当前主盘", "active")}</span>` : ""}
+          <div>${esc(d.label)}${par(d.trueDeg + "°")}</div>
+          <div>${T("格局：", "Pattern: ")}<b>${esc(d.kind)}</b></div>
+          <div>${T("综合 ", "Combined ")}<b>${d.combined}</b>${T(" 分", "/100")}${par(`${T("不对调", "std")} ${d.stdScore} / ${T("对调", "flip")} ${d.flipScore}`)}</div>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:6px">${diag.dual.agree
+        ? T("两套立向总分接近：不管按阳台还是按入户门论，这套公寓的整体底子比较一致。", "Both orientations score similarly — the apartment's overall quality is consistent under either school.")
+        : T("两套立向分差较大：现代高层公寓若门开在密闭无窗走廊、阳台采光视野极佳，通常以「阳台立向」为主盘，同时看上面「入户门落宫」是否避开五黄二黑与衰星。", "The two orientations differ noticeably: when a high-rise door opens into a closed corridor while the balcony brings in light and views, modern Xuan Kong usually leads with the balcony chart while checking the door's palace above.")}</p>`;
+  }
+  box.innerHTML = html;
 }
 
 // 飞星盘：北在上（和地图一样）
@@ -2519,6 +2950,7 @@ function setupReverse() {
 load();
 initMap();
 setupLuopanUI();
+setupApartmentUI();
 setupImport();
 setupBirth();
 setupMeihua();

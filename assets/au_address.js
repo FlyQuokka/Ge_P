@@ -215,12 +215,12 @@
       }
     }
     let rest = tokens.join(" ")
-      .replace(/^(UNIT|APARTMENT|APT|VILLA|TOWNHOUSE|FLAT|SUITE|U)\s*(\d+[A-Z]?)\s*(?:\/\s*|\s+)/, "$2/")
+      .replace(/^(UNIT|APARTMENT|APT|VILLA|TOWNHOUSE|FLAT|SUITE|PENTHOUSE|U)\s*([A-Z]{0,3}\d+[A-Z]?)\s*(?:\/\s*|\s+)/, "$2/")
       .replace(/\s*\/\s*/g, "/");
     tokens = rest.split(" ").filter(Boolean);
     let unit = null, num = null, lot = null;
-    if (tokens.length && /^\d/.test(tokens[0])) {
-      const m = tokens[0].match(/^(?:(\d+[A-Z]?)\/)?(\d+[A-Z]?)(?:-\d+[A-Z]?)?$/);
+    if (tokens.length && (/^\d/.test(tokens[0]) || /^[A-Z]{1,3}\d+[A-Z]?\/\d/.test(tokens[0]))) {
+      const m = tokens[0].match(/^(?:([A-Z]{0,3}\d+[A-Z]?)\/)?(\d+[A-Z]?)(?:-\d+[A-Z]?)?$/);
       if (m) { unit = m[1] || null; num = m[2]; tokens.shift(); }
     } else if (tokens[0] === "LOT" && /^\d+[A-Z]?$/.test(tokens[1] || "")) {
       lot = tokens[1]; tokens = tokens.slice(2);
@@ -241,7 +241,7 @@
     else if (p.num && a && a === n) s += 24;
     else if (n != null && b && n >= a && n <= b) s += 20;
     if (p.lot && String(r.lot_number) === p.lot) s += 30;
-    if (p.unit && r.unit && String(r.unit).toUpperCase() === p.unit) s += 12;
+    if (p.unit && r.unit && String(r.unit).toUpperCase() === p.unit) s += 8;
     return s;
   }
 
@@ -254,10 +254,12 @@
       if (!pt) pt = interiorPoint(mr).map(v => +v.toFixed(7));
     }
     if (!pt) return null;
-    // 如果用户写了单元号（如 2/4），而这个州的地籍只到整块地（如西澳 4 号整块地含两户），标记 sharedLot 提醒点选自己那栋屋顶
-    const sharedLot = !!(p && p.unit && !opts.unitPoint);
+    const exact = !p || (!p.num && !p.lot) || scoreRow(r, p) >= 20;
+    const matchedUnit = exact ? (p && p.unit) : null;
+    // 如果用户写了单元号（如 2/4）且匹配到了对应门牌，而这个州的地籍只到整块地（如西澳 4 号整块地含两户），标记 sharedLot 提醒点选自己那栋屋顶
+    const sharedLot = !!(matchedUnit && !opts.unitPoint);
     const postcode = r.postcode || (subEntry && subEntry.p) || (p && p.postcode) || "";
-    const addr = formatAddr(r, state, postcode, p && p.unit);
+    const addr = formatAddr(r, state, postcode, matchedUnit);
     return {
       address: addr,
       lat: pt[1],
@@ -265,9 +267,9 @@
       ring,
       area,
       region: state,
-      unit: (p && p.unit) || r.unit || null,
+      unit: matchedUnit || r.unit || null,
       sharedLot,
-      exact: !p || (!p.num && !p.lot) || scoreRow(r, p) >= 20,
+      exact,
       _score: p ? scoreRow(r, p) : 10,
       _dist: p && p.num ? Math.abs((parseInt(r.road_number_1, 10) || 9999) - (parseInt(p.num, 10) || 0)) : 0
     };
@@ -276,7 +278,9 @@
   async function searchWA(subEntry, p) {
     const base = `locality='${sq(subEntry.upper)}'`;
     const q = where => arcQuery(EP.WA_ADDR, { where, outFields: WA_FIELDS, returnGeometry: true, outSR: 4326, resultRecordCount: 1000 });
-    let rows = await q(`${base} AND road_name='${sq(p.street)}'`);
+    let rows = [];
+    if (p.num) rows = await q(`${base} AND road_name='${sq(p.street)}' AND road_number_1='${sq(p.num)}'`).catch(() => []);
+    if (!rows.length) rows = await q(`${base} AND road_name='${sq(p.street)}'`);
     if (!rows.length && p.street.length >= 4) rows = await q(`${base} AND road_name LIKE '${sq(p.street.slice(0, p.street.length - 1))}%'`);
     return rows.filter(r => r._geom && r._geom.rings).map(r => toCandidate(r, "WA", subEntry, p)).filter(Boolean);
   }
@@ -317,7 +321,17 @@
     }
     if (!rows.length) {
       const n = p.num ? parseInt(p.num, 10) : 0;
-      const addrs = await arcQuery(EP.NSW_ADDR, { where: `suburbname='${sq(subEntry.upper)}' AND roadname='${sq(p.street)}'`, outFields: "propid,housenumberfirst", resultRecordCount: 500 });
+      const baseWhere = `suburbname='${sq(subEntry.upper)}' AND roadname='${sq(p.street)}'`;
+      let addrs = [];
+      if (isFinite(n) && n > 0) {
+        addrs = await arcQuery(EP.NSW_ADDR, {
+          where: `${baseWhere} AND (housenumberfirst=${n} OR (housenumberfirst<=${n} AND housenumbersecond>=${n}))`,
+          outFields: "propid,housenumberfirst", resultRecordCount: 500
+        }).catch(() => []);
+      }
+      if (!addrs.length) {
+        addrs = await arcQuery(EP.NSW_ADDR, { where: baseWhere, outFields: "propid,housenumberfirst", resultRecordCount: 500 });
+      }
       addrs.sort((a, b) => Math.abs((a.housenumberfirst || 0) - n) - Math.abs((b.housenumberfirst || 0) - n));
       const ids = [...new Set(addrs.map(a => a.propid).filter(Boolean))].slice(0, 8);
       if (ids.length) rows = await q(`propid IN (${ids.join(",")})`);
@@ -329,10 +343,19 @@
     const locs = [...new Set(subEntries.map(s => s.q || s.upper))];
     const inLoc = `locality_name IN (${locs.map(x => `'${sq(x)}'`).join(",")})`;
     const q = where => arcQuery(EP.VIC_ADDR, { where, outFields: VIC_FIELDS, returnGeometry: true, outSR: 4326, resultRecordCount: 1000 });
-    let addrs = await q(`${inLoc} AND road_name='${sq(p.street)}'`);
+    const n = p.num ? parseInt(p.num, 10) : null;
+    const un = p.unit && /^\d+$/.test(p.unit) ? parseInt(p.unit, 10) : null;
+    let addrs = [];
+    if (isFinite(n) && n > 0) {
+      const numClause = `(house_number_1=${n} OR (house_number_1<=${n} AND house_number_2>=${n}))`;
+      if (isFinite(un) && un > 0) {
+        addrs = await q(`${inLoc} AND road_name='${sq(p.street)}' AND ${numClause} AND blg_unit_id_1=${un}`).catch(() => []);
+      }
+      if (!addrs.length) addrs = await q(`${inLoc} AND road_name='${sq(p.street)}' AND ${numClause}`).catch(() => []);
+    }
+    if (!addrs.length) addrs = await q(`${inLoc} AND road_name='${sq(p.street)}'`);
     if (!addrs.length && p.street.length >= 4) addrs = await q(`${inLoc} AND road_name LIKE '${sq(p.street.slice(0, p.street.length - 1))}%'`);
     const part = (pr, n, x) => n == null || n === "" ? null : `${pr || ""}${n}${x || ""}`;
-    const n = p.num ? parseInt(p.num, 10) : null;
     const groups = new Map();
     for (const a of addrs) {
       if (!a._geom || a.house_number_1 == null) continue;
@@ -362,7 +385,14 @@
   async function searchQLD(subEntry, p) {
     const q = where => arcQuery(EP.QLD_ADDR, { where, outFields: QLD_FIELDS, resultRecordCount: 1000 });
     const base = `UPPER(locality)='${sq(subEntry.upper)}'`;
-    let addrs = await q(`${base} AND UPPER(street_name)='${sq(p.street)}'`);
+    let addrs = [];
+    if (p.num) {
+      if (p.unit) {
+        addrs = await q(`${base} AND UPPER(street_name)='${sq(p.street)}' AND street_no_1='${sq(p.num)}' AND UPPER(unit_number)='${sq(p.unit)}'`).catch(() => []);
+      }
+      if (!addrs.length) addrs = await q(`${base} AND UPPER(street_name)='${sq(p.street)}' AND street_no_1='${sq(p.num)}'`).catch(() => []);
+    }
+    if (!addrs.length) addrs = await q(`${base} AND UPPER(street_name)='${sq(p.street)}'`);
     if (!addrs.length && p.street.length >= 4) addrs = await q(`${base} AND UPPER(street_name) LIKE '${sq(p.street.slice(0, p.street.length - 1))}%'`);
     const part = (num, x) => num == null || num === "" ? null : `${num}${x || ""}`;
     const n = p.num ? parseInt(p.num, 10) : null;
@@ -413,9 +443,13 @@
   async function searchTAS(subEntry, p) {
     const q = where => arcQuery(EP.TAS_ADDR, { where, outFields: TAS_FIELDS, returnGeometry: true, outSR: 4326, resultRecordCount: 1000 });
     const base = `LOCALITY='${sq(subEntry.upper)}'`;
-    let addrs = await q(`${base} AND STREET='${sq(p.street)}'`);
-    if (!addrs.length && p.street.length >= 4) addrs = await q(`${base} AND STREET LIKE '${sq(p.street.slice(0, p.street.length - 1))}%'`);
     const n = p.num ? parseInt(p.num, 10) : null;
+    let addrs = [];
+    if (isFinite(n) && n > 0) {
+      addrs = await q(`${base} AND STREET='${sq(p.street)}' AND (ST_NO_FROM=${n} OR (ST_NO_FROM<=${n} AND ST_NO_TO>=${n}))`).catch(() => []);
+    }
+    if (!addrs.length) addrs = await q(`${base} AND STREET='${sq(p.street)}'`);
+    if (!addrs.length && p.street.length >= 4) addrs = await q(`${base} AND STREET LIKE '${sq(p.street.slice(0, p.street.length - 1))}%'`);
     const groups = new Map();
     for (const a of addrs) {
       if (!a.ST_NO_FROM || !a._geom) continue;
