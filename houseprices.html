@@ -69,8 +69,18 @@
 
   .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); margin-bottom: 8px; }
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .legend i { width: 14px; height: 2px; display: inline-block; border-radius: 1px; }
+  .legend i { width: 16px; height: 2px; display: inline-block; border-radius: 1px; }
+  .legend i.dashed { width: 20px; background: repeating-linear-gradient(90deg, var(--series-1) 0 4px, transparent 4px 7px) !important; }
+  .legend i.dashed-2 { width: 20px; background: repeating-linear-gradient(90deg, var(--series-2) 0 4px, transparent 4px 7px) !important; }
   .chart-box { position: relative; height: 300px; }
+  .card-sub-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin: 10px 0 12px; }
+  .card-sub-bar .seg { flex-wrap: wrap; max-width: 100%; }
+  .card-sub-bar .seg button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .price-gap { font-size: 13px; color: var(--ink-2); }
+  .price-gap b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .table-foot { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 13px; color: var(--ink-2); }
+  .table-foot a { color: var(--series-1); text-decoration: none; font-weight: 500; }
+  .table-foot a:hover { text-decoration: underline; }
 
   /* 历史事件 */
   :root { --event-line: rgba(11,11,11,0.28); --event-badge: #fcfcfb; --event-band: rgba(208,59,59,0.07); }
@@ -176,47 +186,42 @@
   <div id="buyView" class="buy-only">
   <p class="sub"><span id="latest" data-en="Loading…">加载中…</span></p>
 
-  <!-- ========== 月度数据（realestate.com.au / PropTrack） ========== -->
+  <!-- ========== 实际买房价格与近期月度数据 ========== -->
   <div class="tiles" id="tiles"></div>
 
   <section class="card">
     <div class="card-head">
       <div>
-        <h2><span id="monthlyCityName">Perth</span> <span data-en="monthly median">月度中位价</span></h2>
-        <p class="hint" data-en="All dwellings (houses + units), as published in each monthly report">全部住宅（独立屋 + 公寓），每月报告公布的数值</p>
+        <h2><span id="monthlyCityName">Perth</span> <span id="monthlyTitleSuffix" data-en="median price">实际中位价走势</span></h2>
+        <p class="hint" id="monthlyHint" data-en="All dwellings (houses + units): solid line from monthly reports, dashed line back-derived from PropTrack annual growth">全部住宅（独立屋 + 公寓）：实线为每月报告公布值，虚线按 PropTrack 历年年度涨幅反推</p>
       </div>
       <label class="controls"><span data-en="City:">城市：</span><select id="monthlyCity"></select></label>
     </div>
+    <div class="card-sub-bar">
+      <div class="seg" id="monthlyType" role="group" aria-label="房型" data-en-aria-label="Home type">
+        <button type="button" data-v="dwelling" aria-pressed="true" data-en="All dwellings (monthly)">全部住宅（月度）</button>
+        <button type="button" data-v="split" data-en="Houses vs Units">独立屋 vs 公寓</button>
+        <button type="button" data-v="house" data-en="Houses">仅独立屋</button>
+        <button type="button" data-v="unit" data-en="Units">仅公寓</button>
+      </div>
+      <div class="seg" id="monthlyRange" role="group" aria-label="时间范围" data-en-aria-label="Time range">
+        <button type="button" data-n="12" data-en="1 yr">1 年</button>
+        <button type="button" data-n="36" data-en="3 yrs">3 年</button>
+        <button type="button" data-n="60" aria-pressed="true" data-en="5 yrs">5 年</button>
+        <button type="button" data-n="120" data-en="10 yrs">10 年</button>
+        <button type="button" data-n="0" data-en="All">全部</button>
+      </div>
+    </div>
+    <div class="legend" id="monthlyLegend"></div>
     <div class="chart-box"><canvas id="monthlyChart"></canvas></div>
+    <p class="price-gap strip-hint" id="monthlySummary"></p>
   </section>
 
   <section class="card">
     <div class="card-head">
       <div>
-        <h2 data-en="Annual growth">年度涨幅走势</h2>
-        <p class="hint" data-en="Change in each month compared with a year earlier, all dwellings. A falling line = growth slowing; below 0% = cheaper than a year ago">每个月与一年前相比的涨跌幅，全部住宅。线往下走 = 涨势减弱；低于 0% = 比一年前便宜</p>
-      </div>
-      <div class="controls">
-        <label><span data-en="Compare:">对比：</span><select id="growthCity"></select></label>
-        <div class="seg" id="growthRange">
-          <button data-n="36" data-en="3 yrs">3 年</button>
-          <button data-n="60" aria-pressed="true" data-en="5 yrs">5 年</button>
-          <button data-n="0" data-en="All">全部</button>
-        </div>
-      </div>
-    </div>
-    <div class="legend">
-      <span><i style="background:var(--series-1)"></i>Perth</span>
-      <span><i style="background:var(--series-2)"></i><span id="growthName"></span></span>
-    </div>
-    <div class="chart-box"><canvas id="growthChart"></canvas></div>
-  </section>
-
-  <section class="card">
-    <div class="card-head">
-      <div>
-        <h2 data-en="This month by city">各城市本月数据</h2>
-        <p class="hint" id="tableHint" data-en="Median, all dwellings, highest to lowest">全部住宅中位价，按价格从高到低排列</p>
+        <h2 data-en="Actual buying prices by city">各城市本月实际房价</h2>
+        <p class="hint" id="tableHint" data-en="Median buying prices for houses, units and all dwellings, sorted by house price">同时列出独立屋、公寓与全部住宅的实际买房中位价，按独立屋价格从高到低排列</p>
       </div>
     </div>
     <div class="table-wrap">
@@ -224,16 +229,56 @@
         <thead>
           <tr>
             <th data-en="City">城市</th>
-            <th data-en="Median">中位价</th>
-            <th data-en="Monthly change">月度变化</th>
-            <th data-en="Annual change">年度变化</th>
+            <th data-en="Houses">独立屋 House</th>
+            <th data-en="Units">公寓 Unit</th>
+            <th data-en="All dwellings">全部住宅</th>
+            <th data-en="Monthly">月度变化</th>
+            <th data-en="Annual">年度变化</th>
             <th data-en="vs recent peak">较近期高点</th>
-            <th data-en="Peak month">高点月份</th>
           </tr>
         </thead>
         <tbody id="cityTable"></tbody>
       </table>
     </div>
+    <div class="table-foot">
+      <span id="tablePeakNote"></span>
+      <a href="househunt.html" data-en="Check suburbs within your budget in Home finder →">按买房预算查具体哪些区买得起 → 去找房助手</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 id="growthCardTitle" data-en="Perth vs other cities: actual prices">Perth 与其他城市对比</h2>
+        <p class="hint" id="growthHint" data-en="Compare actual median buying prices or annual % growth against another capital city">默认看实际买房价格（澳元），也可一键切到年度涨幅走势</p>
+      </div>
+      <div class="controls">
+        <div class="seg" id="growthMetric" role="group" aria-label="显示指标" data-en-aria-label="Metric">
+          <button type="button" data-v="price" aria-pressed="true" data-en="Actual price">实际价格</button>
+          <button type="button" data-v="growth" data-en="Annual growth %">年度涨幅</button>
+        </div>
+        <label><span data-en="Compare:">对比：</span><select id="growthCity"></select></label>
+      </div>
+    </div>
+    <div class="card-sub-bar">
+      <div class="seg" id="growthType" role="group" aria-label="对比房型" data-en-aria-label="Compare type">
+        <button type="button" data-v="house" aria-pressed="true" data-en="Houses">独立屋</button>
+        <button type="button" data-v="unit" data-en="Units">公寓</button>
+        <button type="button" data-v="dwelling" data-en="All dwellings">全部住宅</button>
+      </div>
+      <div class="seg" id="growthRange" role="group" aria-label="对比时间" data-en-aria-label="Compare range">
+        <button type="button" data-n="36" data-en="3 yrs">3 年</button>
+        <button type="button" data-n="60" aria-pressed="true" data-en="5 yrs">5 年</button>
+        <button type="button" data-n="120" data-en="10 yrs">10 年</button>
+        <button type="button" data-n="0" data-en="All">全部</button>
+      </div>
+    </div>
+    <div class="legend" id="growthLegend">
+      <span><i style="background:var(--series-1)"></i>Perth</span>
+      <span><i style="background:var(--series-2)"></i><span id="growthName"></span></span>
+    </div>
+    <div class="chart-box"><canvas id="growthChart"></canvas></div>
+    <p class="price-gap strip-hint" id="growthSummary"></p>
   </section>
 
   <!-- ========== 长期数据（1970 年至今） ========== -->
@@ -490,18 +535,20 @@
     (from 1972; it stopped after the September quarter 2025), and the new monthly CPI after that. Only the change on a year earlier is shown (© Commonwealth of Australia, CC BY 4.0).</p>
     </div>
     <div class="buy-only">
-    <p data-l="zh"><b>月度数据</b>来自 realestate.com.au 旗下 PropTrack 每月初发布的
+    <p data-l="zh"><b>月度数据与历史反推</b>来自 realestate.com.au 旗下 PropTrack 每月初发布的
     <a href="https://www.proptrack.com.au/home-price-index/" target="_blank" rel="noopener">Home Price Index</a>。
-    中位价、月度变化、年度变化都是当月报告公布的数值。PropTrack 每个月会重新修订历史数据，
-    所以相邻两个月中位价的差距，可能和公布的"月度变化"对不上；"较近期高点"是用各月公布的中位价直接计算的，仅供参考。
+    2025 年 9 月起为每月报告实际公布的数值（实线）；2014 年 2 月至 2025 年 8 月的月度走势（虚线）由最新 12 个月公布中位价结合 PropTrack 官方历年同比涨幅逐年反推，仅用于看更长周期的价格趋势。PropTrack 每个月会重新修订历史数据，
+    所以相邻两个月中位价的差距、以及虚线与实线的衔接处，可能和公布的月度变化略有落差；"较近期高点"是用各月公布的中位价直接计算的，仅供参考。
     2026 年 11 月起，PropTrack 网页上的图表不再更新，这些数字改从 realestate.com.au 每月的
-    <a href="https://www.realestate.com.au/insights/" target="_blank" rel="noopener">Home Price Report</a> 文章里的表格读取。</p>
-    <p data-l="en"><b>Monthly data</b> comes from PropTrack's
+    <a href="https://www.realestate.com.au/insights/" target="_blank" rel="noopener">Home Price Report</a> 文章里的表格读取。
+    顶部卡片的「20% 首付 / 估算月供」按澳洲储备银行 (RBA) 最新自住浮动房贷平均利率、30 年等额本息估算，不含印花税和其他购房杂费。</p>
+    <p data-l="en"><b>Monthly data &amp; back-derived history</b> come from PropTrack's
     <a href="https://www.proptrack.com.au/home-price-index/" target="_blank" rel="noopener">Home Price Index</a>, published early each month by realestate.com.au.
-    The median, monthly change and annual change are the figures in each month's report. PropTrack revises its history every month,
-    so the gap between two months' medians may not match the published "monthly change"; "vs recent peak" is calculated directly from each month's published median and is a guide only.
+    From September 2025 the solid line shows the published monthly median; the dashed line (February 2014 – August 2025) is back-derived year by year from the latest 12 published medians using PropTrack's official annual growth series, as a guide to the longer price trend. PropTrack revises its history every month,
+    so month-to-month gaps and the join between dashed and solid lines may differ slightly from published monthly changes; "vs recent peak" is calculated directly from each month's published median and is a guide only.
     From November 2026, PropTrack's charts stopped updating, so the figures are read from the tables in realestate.com.au's monthly
-    <a href="https://www.realestate.com.au/insights/" target="_blank" rel="noopener">Home Price Report</a> articles.</p>
+    <a href="https://www.realestate.com.au/insights/" target="_blank" rel="noopener">Home Price Report</a> articles.
+    The "20% deposit / est. monthly repayment" figures on the top cards assume a 30-year principal-and-interest loan at the RBA's latest average owner-occupier variable mortgage rate, excluding stamp duty and buying costs.</p>
     <p data-l="zh"><b>2002 年起的季度数据</b>来自澳大利亚统计局 (ABS)
     <a href="https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings" target="_blank" rel="noopener">Total Value of Dwellings</a>，
     是各首府大都市区实际成交的中位价，最近一个季度为初步数据（公寓从 2003 年第 3 季度起）。</p>
@@ -554,6 +601,8 @@ const TYPE_CN = GEP.en ? { house: "Houses", unit: "Units" } : { house: "独立�
 const SOURCE_CN = {
   abelson2004: T("Abelson & Chung (2004) 论文整理", "Abelson & Chung (2004) paper"),
   abs: T("ABS 季度成交中位价", "ABS quarterly median sale prices"),
+  proptrack: T("PropTrack 月度报告中位价", "PropTrack monthly report median"),
+  proptrack_est: T("按 PropTrack 年度涨幅反推", "Back-derived from PropTrack annual growth"),
   cpi_q: T("ABS 旧版 CPI（每季度）", "ABS CPI, old quarterly series"),   // 租房：长期租金涨幅图
   cpi_m: T("ABS 新版 CPI（每月）", "ABS monthly CPI")
 };
@@ -564,11 +613,13 @@ const SERIES_COLORS = ["--series-1", "--series-2", "--series-3", "--series-4"];
 // ============================================================
 let monthly = {};   // monthly[城市][类型] = [{ m: "2026-10", v: 949000, mo: -0.3, an: 2.4 }, ...]
 let growth = { months: [], cities: {} };   // growth.cities[城市] = [年度涨幅, ...]
+let mortgageRate = null;   // data/househunt/rates.json 里的 RBA 平均浮动房贷利率
 let countries = [];   // data/longrun/countries.json：[{ code: "AU", name: "澳大利亚" }, ...]
 let nat = {};         // 全国指数：nat[国家] = [{ p: "1970-Q1", x: 1970.125, n: 名义, r: 实际 }, ...]
 let cityData = {};    // 城市长期数据：cityData[国家][城市][类型] = { annual: [...], sub: [...] }，每项 { p, x, v, src }
 let charts = {};
-let growthMonths = 60;
+let monthlyView = { type: "dwelling", months: 60 };
+let growthView = { metric: "price", type: "house", months: 60 };
 let lr = { price: "nominal", start: 1970, log: false, type: "house" };   // 长期图表当前的选项
 let fx = {};          // 汇率：fx[货币][季度] = 1 美元兑多少该货币
 let cpiIdx = {};      // 物价指数：cpiIdx[国家][季度]
@@ -597,6 +648,17 @@ async function loadGrowth() {
   const { head, rows } = await readCsv("data/annual_growth.csv");
   growth.months = rows.map(r => r[0]);
   head.slice(1).forEach((city, i) => growth.cities[city] = rows.map(r => Number(r[i + 1])));
+}
+
+async function loadRates() {
+  try {
+    const res = await fetch("data/househunt/rates.json", { cache: "no-store" });
+    if (!res.ok) return;
+    const j = await res.json();
+    if (j && j.mortgage_variable_new && isFinite(j.mortgage_variable_new.value)) {
+      mortgageRate = Number(j.mortgage_variable_new.value);
+    }
+  } catch (e) {}
 }
 
 // 把 "1975"、"2002-Q1"、"2015-03" 这样的时间变成一个数（1975.5、2002.125…），方便画在同一条时间轴上
@@ -696,20 +758,90 @@ function peakOf(arr) {
   return { month: peak.m, value: peak.v, drop: (now.v - peak.v) / peak.v * 100, atPeak: peak.v === now.v };
 }
 
+// 80% 贷款、30 年等额本息的估算月供（用于顶部「实际买房价格」卡片）
+function estMonthlyPayment(price, ratePct) {
+  if (!price || !ratePct) return null;
+  const principal = price * 0.8;
+  const r = ratePct / 100 / 12, n = 360;
+  return principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+}
+
+// 延展后的月度「全部住宅」中位价序列：
+//   2025-09 起为每月报告实际公布值（est: false）；
+//   更早月份以最新 12 个月为基准，结合 PropTrack 官方历年同比涨幅逐年反推至 2014-02（est: true）。
+function extendedMonthly(city) {
+  const pub = mSeries(city, "dwelling");
+  if (!pub.length) return [];
+  const gArr = growth.cities[city];
+  if (!gArr || !growth.months.length) return pub.map(p => ({ m: p.m, v: p.v, est: false }));
+  const gMap = {};
+  growth.months.forEach((m, i) => { if (isFinite(gArr[i])) gMap[m] = gArr[i]; });
+  const estMap = {};
+  pub.slice(-12).forEach(p => { estMap[p.m] = p.v; });
+  for (let i = growth.months.length - 1; i >= 0; i--) {
+    const m = growth.months[i], g = gMap[m];
+    const prev = shiftPeriod(m, -12);
+    if (estMap[m] != null && estMap[prev] == null && g != null && (1 + g / 100) > 0) {
+      estMap[prev] = Math.round(estMap[m] / (1 + g / 100));
+    }
+  }
+  const firstPub = pub[0].m;
+  const hist = Object.keys(estMap).filter(m => m < firstPub).sort()
+    .map(m => ({ m, v: estMap[m], est: true }));
+  return hist.concat(pub.map(p => ({ m: p.m, v: p.v, est: false })));
+}
+
+// 独立屋 / 公寓的真实成交价序列：ABS 季度成交中位价（2002 起）+ 晚于最新 ABS 季度的 PropTrack 月度公布值
+function actualTypePoints(city, type) {
+  const absSub = cityEntry("AU", city, type).sub || [];
+  const pts = absSub.map(o => ({ p: o.p, x: o.x, y: o.v, src: o.src }));
+  let lastAbsEnd = -Infinity;
+  if (absSub.length) {
+    const lp = last(absSub).p;
+    lastAbsEnd = Number(lp.slice(0, 4)) + Number(lp[6]) / 4;
+  }
+  const mp = mSeries(city, type);
+  for (const o of mp) {
+    const x = periodX(o.m);
+    if (x > lastAbsEnd) pts.push({ p: o.m, x, y: o.v, src: "proptrack" });
+  }
+  return pts;
+}
+
 // ============================================================
 //  顶部数字（月度）
 // ============================================================
 function renderTiles() {
   const dw = mSeries("Perth", "dwelling");
   const now = last(dw);
+  const houseArr = mSeries("Perth", "house").filter(p => p.m === now.m);
+  const unitArr = mSeries("Perth", "unit").filter(p => p.m === now.m);
+  const houseNow = houseArr.length ? last(houseArr) : null;
+  const unitNow = unitArr.length ? last(unitArr) : null;
+
   document.getElementById("latest").textContent =
-    T("最新数据：", "Latest data: ") + monthLabel(now.m) + T(" · 来源 realestate.com.au (PropTrack)", " · source: realestate.com.au (PropTrack)");
+    T("最新数据：", "Latest data: ") + monthLabel(now.m) + T(" · 来源 realestate.com.au (PropTrack)、ABS", " · sources: realestate.com.au (PropTrack), ABS");
 
   const peak = peakOf(dw);
   const peakLine = peak.atPeak
     ? `<p class="peak">${T(`目前处于 ${monthLabel(dw[0].m)}以来的最高点`, `At the highest level since ${monthLabel(dw[0].m)}`)}</p>`
     : `<p class="peak">${T(`比 ${monthLabel(peak.month)}的高点 ${money(peak.value)} 低 <b>${Math.abs(peak.drop).toFixed(1)}%</b>（少 ${money(peak.value - now.v)}）`,
         `<b>${Math.abs(peak.drop).toFixed(1)}%</b> below the ${monthLabel(peak.month)} peak of ${money(peak.value)} (${money(peak.value - now.v)} less)`)}</p>`;
+
+  const buyCostLine = (price, extra) => {
+    const dep = money(price * 0.2);
+    const pmt = estMonthlyPayment(price, mortgageRate);
+    const pmtTxt = pmt
+      ? T(` · 月供约 <b>${money(pmt)}</b>（${mortgageRate.toFixed(1)}%）`, ` · ~<b>${money(pmt)}</b>/mo (${mortgageRate.toFixed(1)}%)`)
+      : "";
+    return `<p class="peak">${T(`20% 首付约 <b>${dep}</b>`, `20% deposit ~<b>${dep}</b>`)}${pmtTxt}${extra || ""}</p>`;
+  };
+
+  const houseExtra = houseNow ? buyCostLine(houseNow.v, "") : "";
+  const gapTxt = (houseNow && unitNow)
+    ? T(` · 比独立屋少 ${money(houseNow.v - unitNow.v)}`, ` · ${money(houseNow.v - unitNow.v)} less than houses`)
+    : "";
+  const unitExtra = unitNow ? buyCostLine(unitNow.v, gapTxt) : "";
 
   const tile = (title, arr, extra) => {
     if (!arr.length) return "";
@@ -724,9 +856,9 @@ function renderTiles() {
     </div>`;
   };
   document.getElementById("tiles").innerHTML =
-    tile(T("Perth 全部住宅中位价", "Perth median, all dwellings"), dw, peakLine) +
-    tile(T("Perth 独立屋 House", "Perth houses"), mSeries("Perth", "house").filter(p => p.m === now.m)) +
-    tile(T("Perth 公寓 Unit", "Perth units"), mSeries("Perth", "unit").filter(p => p.m === now.m));
+    tile(T("Perth 独立屋 House", "Perth houses"), houseArr, houseExtra) +
+    tile(T("Perth 公寓 Unit", "Perth units"), unitArr, unitExtra) +
+    tile(T("Perth 全部住宅中位价", "Perth all dwellings"), dw, peakLine);
 }
 
 // ============================================================
@@ -738,21 +870,25 @@ function lineChart(canvasId, labels, datasets, opt) {
     type: "line",
     data: {
       labels,
-      datasets: datasets.map(d => ({
-        label: d.label,
-        data: d.values,
-        borderColor: css(d.color),
-        backgroundColor: css(d.color),
-        borderWidth: 2,
-        pointRadius: opt.points ? 4 : 0,
-        pointBorderWidth: opt.points ? 2 : 0,
-        pointBorderColor: css("--surface"),
-        pointHoverRadius: 6,
-        pointHoverBorderWidth: 2,
-        pointHoverBorderColor: css("--surface"),
-        tension: 0.25,
-        spanGaps: true
-      }))
+      datasets: datasets.map(d => {
+        const showPts = d.points != null ? d.points : opt.points;
+        return {
+          label: d.label,
+          data: d.values,
+          borderColor: css(d.color),
+          backgroundColor: css(d.color),
+          borderWidth: d.width || 2,
+          borderDash: d.dash || [],
+          pointRadius: showPts ? 3.5 : 0,
+          pointBorderWidth: showPts ? 2 : 0,
+          pointBorderColor: css("--surface"),
+          pointHoverRadius: 6,
+          pointHoverBorderWidth: 2,
+          pointHoverBorderColor: css("--surface"),
+          tension: 0.2,
+          spanGaps: d.spanGaps != null ? d.spanGaps : true
+        };
+      })
     },
     options: {
       maintainAspectRatio: false,
@@ -769,8 +905,9 @@ function lineChart(canvasId, labels, datasets, opt) {
           padding: 10,
           boxPadding: 4,
           usePointStyle: true,
+          filter: item => item.raw != null,
           callbacks: {
-            title: items => opt.title(items[0].label),
+            title: items => items.length ? opt.title(items[0].label) : "",
             label: item => " " + item.dataset.label + T("：", ": ") + (item.raw == null ? "—" : opt.value(item.raw))
           }
         }
@@ -797,54 +934,278 @@ function lineChart(canvasId, labels, datasets, opt) {
 }
 
 // ============================================================
-//  月度图表
+//  主图 ①：Perth / 各城市 实际中位价走势（拉长月度 + 独立屋/公寓成交价）
 // ============================================================
 function renderMonthlyChart() {
   const city = document.getElementById("monthlyCity").value;
-  const arr = mSeries(city, "dwelling");
-  document.getElementById("monthlyCityName").textContent = city === "Perth" ? "Perth" : (M_CITIES[city] ? city : M_TOTALS[city]);
-  lineChart("monthlyChart", arr.map(p => p.m),
-    [{ label: T("中位价", "Median"), color: "--series-1", values: arr.map(p => p.v) }],
-    { points: true, autoSkip: true,
-      title: monthLabel, value: money, axis: moneyShort,
-      tick: m => T(m.slice(2, 4) + "年" + Number(m.slice(5)) + "月", GEP.fmt.monthName(Number(m.slice(5))) + " " + m.slice(2, 4)) });
+  const displayCity = city === "Perth" ? "Perth" : (M_CITIES[city] ? city : M_TOTALS[city]);
+  document.getElementById("monthlyCityName").textContent = displayCity;
+
+  const isTotal = !M_CITIES[city];
+  const type = isTotal ? "dwelling" : monthlyView.type;
+  document.querySelectorAll("#monthlyType button").forEach(b => {
+    const dis = isTotal && b.dataset.v !== "dwelling";
+    b.disabled = dis;
+    b.setAttribute("aria-pressed", b.dataset.v === type);
+  });
+
+  const leg = document.getElementById("monthlyLegend");
+  const hint = document.getElementById("monthlyHint");
+  const sum = document.getElementById("monthlySummary");
+
+  if (type === "dwelling") {
+    const full = extendedMonthly(city);
+    const n = monthlyView.months ? Math.min(monthlyView.months, full.length) : full.length;
+    const arr = full.slice(-n);
+    const hasEst = arr.some(p => p.est);
+    const hasPub = arr.some(p => !p.est);
+    const firstPub = mSeries(city, "dwelling")[0];
+
+    document.getElementById("monthlyTitleSuffix").textContent = T("月度实际中位价", "monthly median price");
+    hint.textContent = hasEst
+      ? T(`全部住宅（独立屋 + 公寓）：实线为每月报告公布值（${monthLabel(firstPub.m)}起），虚线按 PropTrack 历年年度涨幅反推（最早至 ${monthLabel(full[0].m)}）`,
+          `All dwellings (houses + units): solid line from monthly reports (since ${monthLabel(firstPub.m)}), dashed line back-derived from PropTrack annual growth (back to ${monthLabel(full[0].m)})`)
+      : T(`全部住宅（独立屋 + 公寓），每月报告公布的数值（该地区无 2015 起年度涨幅历史，仅显示已公布的月度数据）`,
+          `All dwellings (houses + units), as published in monthly reports (longer annual-growth history is not published for this region)`);
+
+    leg.innerHTML = hasEst
+      ? `<span><i style="background:var(--series-1)"></i>${T("每月报告公布", "Published monthly")}</span>` +
+        `<span><i class="dashed"></i>${T("按年度涨幅反推", "Back-derived from annual growth")}</span>`
+      : `<span><i style="background:var(--series-1)"></i>${T("每月报告公布", "Published monthly")}</span>`;
+
+    const datasets = [];
+    if (hasEst) {
+      datasets.push({
+        label: T("中位价（反推）", "Median (est.)"),
+        color: "--series-1",
+        dash: [5, 4],
+        points: false,
+        spanGaps: false,
+        values: arr.map(p => p.est ? p.v : null)
+      });
+    }
+    if (hasPub) {
+      datasets.push({
+        label: T("中位价（公布）", "Median (published)"),
+        color: "--series-1",
+        points: arr.length <= 24,
+        spanGaps: false,
+        values: arr.map(p => !p.est ? p.v : null)
+      });
+    }
+
+    const shortTick = m => T(m.slice(2, 4) + "年" + Number(m.slice(5)) + "月", GEP.fmt.monthName(Number(m.slice(5))) + " " + m.slice(2, 4));
+    lineChart("monthlyChart", arr.map(p => p.m), datasets, {
+      autoSkip: arr.length <= 24,
+      title: monthLabel,
+      value: money,
+      axis: moneyShort,
+      tick: (m, len) => len <= 24 ? shortTick(m) : yearTick(m, len / 12)
+    });
+
+    if (arr.length >= 2) {
+      const a = arr[0], b = last(arr), diff = b.v - a.v, chg = (diff / a.v) * 100;
+      const sign = diff >= 0 ? "+" : "-";
+      sum.innerHTML = T(
+        `所选区间（${monthLabel(a.m)} → ${monthLabel(b.m)}）：从 <b>${money(a.v)}</b> 到 <b>${money(b.v)}</b>（<b>${sign}${money(Math.abs(diff))}</b>，${pct(chg)}）`,
+        `Selected span (${monthLabel(a.m)} → ${monthLabel(b.m)}): <b>${money(a.v)}</b> to <b>${money(b.v)}</b> (<b>${sign}${money(Math.abs(diff))}</b>, ${pct(chg)})`
+      );
+    } else sum.textContent = "";
+    return;
+  }
+
+  // 独立屋 / 公寓 / 独立屋 vs 公寓：使用 ABS 季度真实成交价 + 最新 PropTrack 月度价
+  const hPts = actualTypePoints(city, "house");
+  const uPts = actualTypePoints(city, "unit");
+  const sets = [];
+  if (type === "split" || type === "house") sets.push({ label: T("独立屋 House", "Houses"), color: "--series-1", points: hPts });
+  if (type === "split" || type === "unit") sets.push({ label: T("公寓 Unit", "Units"), color: type === "split" ? "--series-2" : "--series-1", points: uPts });
+
+  const allX = sets.flatMap(s => s.points.map(o => o.x));
+  const maxX = allX.length ? Math.max(...allX) : 2027;
+  const minX = allX.length ? Math.min(...allX) : 2002;
+  const years = monthlyView.months ? monthlyView.months / 12 : 0;
+  const start = years ? Math.max(minX, maxX - years) : Math.floor(minX);
+
+  document.getElementById("monthlyTitleSuffix").textContent =
+    type === "split" ? T("独立屋 vs 公寓实际成交价", "houses vs units median price")
+    : type === "house" ? T("独立屋实际成交价", "house median price")
+    : T("公寓实际成交价", "unit median price");
+  hint.textContent = T("ABS 季度真实成交中位价（2002 年起）衔接 PropTrack 最新月度报告价格，直接看买房实价",
+                       "ABS quarterly actual median sale prices (from 2002) joined with latest PropTrack monthly medians");
+  leg.innerHTML = sets.map(s => `<span><i style="background:var(${s.color})"></i>${s.label}</span>`).join("");
+
+  xyChart("monthlyChart", sets, { start, value: money, axis: moneyShort, showSource: true, events: false });
+
+  if (type === "split" && hPts.length && uPts.length) {
+    const lh = last(hPts), lu = last(uPts), gap = lh.y - lu.y, pctGap = (gap / lu.y) * 100;
+    sum.innerHTML = T(
+      `最新（${periodLabel(lh.p)}）：独立屋 <b>${money(lh.y)}</b> vs 公寓 <b>${money(lu.y)}</b>，买独立屋比买公寓多花 <b>${money(gap)}</b>（高 ${pctGap.toFixed(0)}%）`,
+      `Latest (${periodLabel(lh.p)}): houses <b>${money(lh.y)}</b> vs units <b>${money(lu.y)}</b> — houses cost <b>${money(gap)}</b> (${pctGap.toFixed(0)}%) more`
+    );
+  } else {
+    const pts = sets[0].points.filter(o => o.x >= start);
+    if (pts.length >= 2) {
+      const a = pts[0], b = last(pts), diff = b.y - a.y, chg = (diff / a.y) * 100;
+      const sign = diff >= 0 ? "+" : "-";
+      sum.innerHTML = T(
+        `所选区间（${periodLabel(a.p)} → ${periodLabel(b.p)}）：从 <b>${money(a.y)}</b> 到 <b>${money(b.y)}</b>（<b>${sign}${money(Math.abs(diff))}</b>，${pct(chg)}）`,
+        `Selected span (${periodLabel(a.p)} → ${periodLabel(b.p)}): <b>${money(a.y)}</b> to <b>${money(b.y)}</b> (<b>${sign}${money(Math.abs(diff))}</b>, ${pct(chg)})`
+      );
+    } else sum.textContent = "";
+  }
 }
 
+// ============================================================
+//  主图 ③：Perth 与其他城市对比（默认实际买房价格，可一键切年度涨幅）
+// ============================================================
 function renderGrowthChart() {
   const other = document.getElementById("growthCity").value;
-  document.getElementById("growthName").textContent = other;
-  const n = growthMonths || growth.months.length;
-  const cut = arr => arr.slice(-n);
-  lineChart("growthChart", cut(growth.months), [
-    { label: "Perth", color: "--series-1", values: cut(growth.cities["Perth"]) },
-    { label: other, color: "--series-2", values: cut(growth.cities[other]) }
-  ], { zeroLine: true,
-       title: monthLabel, value: v => (v > 0 ? "+" : "") + v.toFixed(1) + "%", axis: v => v + "%",
-       tick: (m, n) => yearTick(m, n / 12) });
+  const metric = growthView.metric;
+  const type = growthView.type;
+  const typeWrap = document.getElementById("growthType");
+  const titleEl = document.getElementById("growthCardTitle");
+  const hintEl = document.getElementById("growthHint");
+  const legEl = document.getElementById("growthLegend");
+  const sumEl = document.getElementById("growthSummary");
+
+  typeWrap.style.display = metric === "price" ? "" : "none";
+
+  if (metric === "growth") {
+    titleEl.textContent = T("年度涨幅走势", "Annual growth");
+    hintEl.textContent = T("每个月与一年前相比的涨跌幅，全部住宅。线往下走 = 涨势减弱；低于 0% = 比一年前便宜",
+                           "Change in each month compared with a year earlier, all dwellings. A falling line = growth slowing; below 0% = cheaper than a year ago");
+    legEl.innerHTML = `<span><i style="background:var(--series-1)"></i>Perth</span><span><i style="background:var(--series-2)"></i>${other}</span>`;
+    const n = growthView.months || growth.months.length;
+    const cut = arr => arr.slice(-n);
+    const pCut = cut(growth.cities["Perth"]), oCut = cut(growth.cities[other]), mCut = cut(growth.months);
+    lineChart("growthChart", mCut, [
+      { label: "Perth", color: "--series-1", values: pCut },
+      { label: other, color: "--series-2", values: oCut }
+    ], { zeroLine: true,
+         title: monthLabel, value: v => (v > 0 ? "+" : "") + v.toFixed(1) + "%", axis: v => v + "%",
+         tick: (m, len) => yearTick(m, len / 12) });
+    if (mCut.length) {
+      const lm = last(mCut), pv = last(pCut), ov = last(oCut);
+      sumEl.innerHTML = T(
+        `最新（${monthLabel(lm)}）：Perth <b>${pct(pv)}</b> · ${other} <b>${pct(ov)}</b>`,
+        `Latest (${monthLabel(lm)}): Perth <b>${pct(pv)}</b> · ${other} <b>${pct(ov)}</b>`
+      );
+    } else sumEl.textContent = "";
+    return;
+  }
+
+  // 实际购买价格对比（澳元）
+  const typeLabel = type === "house" ? T("独立屋", "houses") : type === "unit" ? T("公寓", "units") : T("全部住宅", "all dwellings");
+  titleEl.textContent = T(`Perth vs ${other}：${typeLabel}实际买房价格`, `Perth vs ${other}: actual ${typeLabel} prices`);
+
+  if (type === "dwelling") {
+    const pFull = extendedMonthly("Perth"), oFull = extendedMonthly(other);
+    const pMap = Object.fromEntries(pFull.map(x => [x.m, x]));
+    const oMap = Object.fromEntries(oFull.map(x => [x.m, x]));
+    const allM = [...new Set(pFull.map(x => x.m).concat(oFull.map(x => x.m)))].sort();
+    const n = growthView.months ? Math.min(growthView.months, allM.length) : allM.length;
+    const months = allM.slice(-n);
+    const hasEst = months.some(m => (pMap[m] && pMap[m].est) || (oMap[m] && oMap[m].est));
+
+    hintEl.textContent = hasEst
+      ? T("全部住宅月度中位价（澳元）：实线为每月报告公布值，虚线按 PropTrack 历年年度涨幅反推",
+          "Monthly median for all dwellings (AUD): solid = published monthly reports, dashed = back-derived from PropTrack annual growth")
+      : T("全部住宅月度中位价（澳元），每月报告公布值", "Monthly median for all dwellings (AUD), published monthly");
+    legEl.innerHTML = `<span><i style="background:var(--series-1)"></i>Perth</span>` +
+      `<span><i style="background:var(--series-2)"></i>${other}</span>` +
+      (hasEst ? `<span><i class="dashed"></i>${T("虚线 = 按年度涨幅反推", "dashed = back-derived")}</span>` : "");
+
+    const datasets = [];
+    if (hasEst) {
+      datasets.push({ label: T("Perth（反推）", "Perth (est.)"), color: "--series-1", dash: [5, 4], spanGaps: false, values: months.map(m => pMap[m] && pMap[m].est ? pMap[m].v : null) });
+      datasets.push({ label: T(`${other}（反推）`, `${other} (est.)`), color: "--series-2", dash: [5, 4], spanGaps: false, values: months.map(m => oMap[m] && oMap[m].est ? oMap[m].v : null) });
+    }
+    datasets.push({ label: "Perth", color: "--series-1", spanGaps: false, values: months.map(m => pMap[m] && !pMap[m].est ? pMap[m].v : null) });
+    datasets.push({ label: other, color: "--series-2", spanGaps: false, values: months.map(m => oMap[m] && !oMap[m].est ? oMap[m].v : null) });
+
+    lineChart("growthChart", months, datasets, {
+      title: monthLabel, value: money, axis: moneyShort,
+      tick: (m, len) => yearTick(m, len / 12)
+    });
+
+    const lp = last(pFull), lo = last(oFull);
+    if (lp && lo) {
+      const diff = lp.v - lo.v;
+      const cmpTxt = diff === 0 ? T("两者相同", "the same")
+        : diff > 0 ? T(`Perth 贵 <b>${money(diff)}</b>`, `Perth is <b>${money(diff)}</b> more`)
+        : T(`Perth 便宜 <b>${money(-diff)}</b>`, `Perth is <b>${money(-diff)}</b> cheaper`);
+      sumEl.innerHTML = T(
+        `最新（${monthLabel(lp.m)}）：Perth <b>${money(lp.v)}</b> vs ${other} <b>${money(lo.v)}</b>（${cmpTxt}）`,
+        `Latest (${monthLabel(lp.m)}): Perth <b>${money(lp.v)}</b> vs ${other} <b>${money(lo.v)}</b> (${cmpTxt})`
+      );
+    } else sumEl.textContent = "";
+    return;
+  }
+
+  // 独立屋 / 公寓实际成交价对比
+  const pPts = actualTypePoints("Perth", type);
+  const oPts = actualTypePoints(other, type);
+  const allX = pPts.concat(oPts).map(o => o.x);
+  const maxX = allX.length ? Math.max(...allX) : 2027;
+  const minX = allX.length ? Math.min(...allX) : 2002;
+  const years = growthView.months ? growthView.months / 12 : 0;
+  const start = years ? Math.max(minX, maxX - years) : Math.floor(minX);
+
+  hintEl.textContent = T("ABS 季度实际成交中位价（2002 年起）衔接 PropTrack 最新月度报告，直观对比两城实际买价",
+                         "ABS quarterly actual median sale prices (from 2002) joined with latest PropTrack monthly medians");
+  legEl.innerHTML = `<span><i style="background:var(--series-1)"></i>Perth</span><span><i style="background:var(--series-2)"></i>${other}</span>`;
+  xyChart("growthChart", [
+    { label: "Perth", color: "--series-1", points: pPts },
+    { label: other, color: "--series-2", points: oPts }
+  ], { start, value: money, axis: moneyShort, showSource: true, events: false });
+
+  if (pPts.length && oPts.length) {
+    const lp = last(pPts), lo = last(oPts), diff = lp.y - lo.y;
+    const cmpTxt = diff === 0 ? T("两者相同", "the same")
+      : diff > 0 ? T(`Perth 贵 <b>${money(diff)}</b>`, `Perth is <b>${money(diff)}</b> more`)
+      : T(`Perth 便宜 <b>${money(-diff)}</b>`, `Perth is <b>${money(-diff)}</b> cheaper`);
+    sumEl.innerHTML = T(
+      `最新（${periodLabel(lp.p)}）：Perth ${typeLabel} <b>${money(lp.y)}</b> vs ${other} <b>${money(lo.y)}</b>（${cmpTxt}）`,
+      `Latest (${periodLabel(lp.p)}): Perth ${typeLabel} <b>${money(lp.y)}</b> vs ${other} <b>${money(lo.y)}</b> (${cmpTxt})`
+    );
+  } else sumEl.textContent = "";
 }
 
 function renderTable() {
   const month = last(mSeries("Perth", "dwelling")).m;
   const first = mSeries("Perth", "dwelling")[0].m;
   document.getElementById("tableHint").textContent =
-    T(monthLabel(month) + " · 全部住宅中位价 ·「近期高点」指 " + monthLabel(first) + "以来",
-      monthLabel(month) + " · median, all dwellings · 'recent peak' means the highest since " + monthLabel(first));
+    T(`${monthLabel(month)} · 独立屋、公寓与全部住宅实际买房中位价，按独立屋价格从高到低排列`,
+      `${monthLabel(month)} · actual median prices for houses, units and all dwellings, sorted by house price`);
+  document.getElementById("tablePeakNote").textContent =
+    T(`月度 / 年度变化及「较近期高点」（${monthLabel(first)}以来）按全部住宅统计`,
+      `Monthly / annual changes and 'vs recent peak' (since ${monthLabel(first)}) are for all dwellings`);
 
+  const latestVal = (region, type) => {
+    const arr = mSeries(region, type).filter(p => p.m === month);
+    return arr.length ? last(arr).v : null;
+  };
   const row = (region, cn, cls) => {
     const arr = mSeries(region, "dwelling");
     if (!arr.length) return "";
     const p = last(arr), peak = peakOf(arr);
+    const hv = latestVal(region, "house"), uv = latestVal(region, "unit");
+    const peakCell = peak.atPeak ? T("处于高点", "At peak")
+      : `${pct(peak.drop)}<span class="city-cn">(${T(peak.month.slice(2, 4) + "年" + Number(peak.month.slice(5)) + "月", GEP.fmt.monthName(Number(peak.month.slice(5))) + " " + peak.month.slice(2, 4))})</span>`;
     return `<tr class="${cls}">
       <td>${M_TOTALS[region] || GEP.en ? cn : region + `<span class="city-cn">${cn}</span>`}</td>
+      <td>${money(hv)}</td>
+      <td>${money(uv)}</td>
       <td>${money(p.v)}</td>
       <td>${pct(p.mo)}</td>
       <td>${pct(p.an)}</td>
-      <td>${peak.atPeak ? T("处于高点", "At peak") : pct(peak.drop)}</td>
-      <td>${peak.atPeak ? "—" : monthLabel(peak.month)}</td>
+      <td>${peakCell}</td>
     </tr>`;
   };
+  const sortVal = c => latestVal(c, "house") ?? last(mSeries(c, "dwelling")).v;
   const cities = Object.keys(M_CITIES).filter(c => mSeries(c, "dwelling").length)
-    .sort((a, b) => last(mSeries(b, "dwelling")).v - last(mSeries(a, "dwelling")).v);
+    .sort((a, b) => sortVal(b) - sortVal(a));
 
   document.getElementById("cityTable").innerHTML =
     cities.map(c => row(c, GEP.en ? c : M_CITIES[c], c === "Perth" ? "perth" : "")).join("") +
@@ -1129,8 +1490,15 @@ function xyChart(canvasId, sets, opt) {
           grid: { display: false },
           border: { color: css("--axis") },
           ticks: {
-            color: css("--muted"), maxRotation: 0, stepSize: yearStep, includeBounds: false,
-            callback: v => Number.isInteger(v) ? String(v) : ""
+            color: css("--muted"), maxRotation: 0, stepSize: span <= 2.5 ? 0.25 : yearStep, includeBounds: false,
+            callback: v => {
+              if (span <= 2.5) {
+                const yr = Math.floor(v + 1e-6), q = Math.round((v - yr) * 4) + 1;
+                if (q < 1 || q > 4) return "";
+                return q === 1 ? String(yr) : (span <= 1.6 ? "Q" + q : "");
+              }
+              return Number.isInteger(v) ? String(v) : "";
+            }
           }
         },
         y: {
@@ -1502,7 +1870,7 @@ function segButtons(id, onPick) {
 
 (async function () {
   try {
-    await Promise.all([loadMonthly(), loadGrowth(), loadLongrun(), loadCompareData(), loadEvents()]);
+    await Promise.all([loadMonthly(), loadGrowth(), loadLongrun(), loadCompareData(), loadEvents(), loadRates()]);
   } catch (e) {
     document.getElementById("latest").innerHTML = `<span class="error">${T("数据加载失败：", "Could not load the data: ")}${e.message}</span>`;
     return;
@@ -1571,8 +1939,12 @@ function segButtons(id, onPick) {
   evRegion.addEventListener("change", onEventChange);
   renderEventList();
 
-  // 时间范围按钮
-  segButtons("growthRange", btn => { growthMonths = Number(btn.dataset.n); renderGrowthChart(); });
+  // 主图 ① 和对比图 ③ 的切换按钮
+  segButtons("monthlyType", btn => { monthlyView.type = btn.dataset.v; renderMonthlyChart(); });
+  segButtons("monthlyRange", btn => { monthlyView.months = Number(btn.dataset.n); renderMonthlyChart(); });
+  segButtons("growthMetric", btn => { growthView.metric = btn.dataset.v; renderGrowthChart(); });
+  segButtons("growthType", btn => { growthView.type = btn.dataset.v; renderGrowthChart(); });
+  segButtons("growthRange", btn => { growthView.months = Number(btn.dataset.n); renderGrowthChart(); });
 
   renderTiles();
   renderTable();
