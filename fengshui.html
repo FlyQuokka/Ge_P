@@ -437,7 +437,7 @@
             </label>
             <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2)">
               <span data-en="Door faces (° true N)">门开向（户内朝外°）</span>
-              <input id="aptDoorDeg" type="number" min="0" max="359.9" step="0.5" style="width:82px" placeholder="如 180" data-en-placeholder="e.g. 180">
+              <input id="aptDoorDeg" type="text" inputmode="decimal" style="width:82px" placeholder="如 180" data-en-placeholder="e.g. 180">
             </label>
             <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2)">
               <span data-en="Floor">楼层</span>
@@ -451,7 +451,7 @@
       <div>
         <div class="form">
           <div class="row"><span class="lbl" data-en="Facing">朝向</span>
-            <div class="ctl"><input id="degIn" class="deg-in" type="number" min="0" max="359.9" step="0.5" inputmode="decimal" aria-label="朝向度数" data-en-aria-label="Facing in degrees"><span>°</span>
+            <div class="ctl"><input id="degIn" class="deg-in" type="text" inputmode="decimal" aria-label="朝向度数" data-en-aria-label="Facing in degrees"><span>°</span>
               <input id="degRange" class="deg" type="range" min="0" max="359.5" step="0.5" value="0" aria-label="朝向" data-en-aria-label="Facing"></div></div>
           <div class="row"><span class="lbl" data-en="Measured as">这个度数是</span>
             <div class="ctl"><div class="seg" id="degMode" role="group">
@@ -1219,7 +1219,7 @@ function autoFacing() {
 }
 function updateFacingUI() {
   const has = st.facing != null;
-  $("degIn").value = has ? r1(st.facing) : "";
+  if (document.activeElement !== $("degIn")) $("degIn").value = has ? r1(st.facing) : "";
   $("degRange").value = has ? st.facing : 0;
   seg($("degMode"), st.degMode);
   const t = trueFacing();
@@ -1317,7 +1317,7 @@ function updateAptUI() {
   $("propTypeHint").textContent = hints[pt] || "";
   seg($("aptBasisSeg"), st.aptBasis || "balcony");
   $("aptDoorDir").value = st.aptDoorDir == null ? "" : String(st.aptDoorDir);
-  $("aptDoorDeg").value = st.aptDoorDeg != null && isFinite(st.aptDoorDeg) ? r1(st.aptDoorDeg) : "";
+  if (document.activeElement !== $("aptDoorDeg")) $("aptDoorDeg").value = st.aptDoorDeg != null && isFinite(st.aptDoorDeg) ? r1(st.aptDoorDeg) : "";
   $("aptFloor").value = st.aptFloor || "";
   renderBldgAxes();
   if (fpWb && st.lat != null && st.lng != null) fpWb.setDecl(FS.declination(st.lat, st.lng));
@@ -1384,12 +1384,15 @@ function setupApartmentUI() {
     updateAptUI();
   });
   $("aptDoorDir").addEventListener("change", e => { st.aptDoorDir = e.target.value; save(); if (lastRun) render(); });
+  const cleanDec = v => String(v ?? "").trim().replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[。．]/g, ".").replace(/[＋]/g, "+").replace(/[－—]/g, "-").replace(/[,，\s°]+/g, "");
   $("aptDoorDeg").addEventListener("change", e => {
-    const v = parseFloat(e.target.value);
+    const v = parseFloat(cleanDec(e.target.value));
     st.aptDoorDeg = isFinite(v) ? FS.norm(v) : null;
+    e.target.value = st.aptDoorDeg != null ? r1(st.aptDoorDeg) : "";
     if (st.aptBasis === "door" && st.aptDoorDeg != null) setFacingTrue(st.aptDoorDeg, false);
     save(); if (lastRun) render();
   });
+  $("aptDoorDeg").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
   $("aptFloor").addEventListener("change", e => { st.aptFloor = e.target.value.trim(); save(); if (lastRun) render(); });
 
   $("fpDetails").addEventListener("toggle", () => {
@@ -1577,14 +1580,14 @@ function renderMemberList() {
               <input type="text" data-m-geo-q style="width:210px" value="${esc(m.plabel || "")}" placeholder="${esc(T("如：萧山区瓜沥镇 / 某某县人民医院", "e.g. a town, county or hospital"))}" aria-label="${esc(T("出生地地名", "Birthplace name"))}">
               <button type="button" class="btn small" data-m-geo-btn>${T("按地名查经度", "Look up longitude")}</button>
               <span>${T("或直接填经度", "or longitude")}</span>
-              <input type="number" data-m-field="plng" step="0.01" min="-180" max="180" style="width:96px" placeholder="${esc(T("如 120.26", "e.g. 120.26"))}" value="${esc(m.plng ?? "")}" aria-label="${esc(T("精确经度", "Exact longitude"))}">
+              <input type="text" inputmode="decimal" data-m-field="plng" style="width:96px" placeholder="${esc(T("如 120.26", "e.g. 120.26"))}" value="${esc(m.plng ?? "")}" aria-label="${esc(T("精确经度", "Exact longitude"))}">
             </div>
             <div data-m-geo-res style="justify-self:stretch;max-width:640px"></div>
             <span class="hint" data-m-lng-readout>${esc(lngReadout(m))}</span>
           </div></div>
         <div class="row" data-m-custom${m.place === "custom" ? "" : " hidden"}><span class="lbl">${T("时区和经度", "Time zone & lng")}</span>
-          <div class="ctl"><span>UTC</span><input type="number" data-m-field="off" step="0.5" min="-12" max="14" style="width:86px" placeholder="+8" value="${esc(m.off ?? "")}">
-            <span>${T("经度", "Lng")}</span><input type="number" data-m-field="lng" step="0.1" min="-180" max="180" style="width:96px" placeholder="116.4" value="${esc(m.lng ?? "")}">
+          <div class="ctl"><span>UTC</span><input type="text" inputmode="decimal" data-m-field="off" style="width:86px" placeholder="+8" value="${esc(m.off ?? "")}">
+            <span>${T("经度", "Lng")}</span><input type="text" inputmode="decimal" data-m-field="lng" style="width:96px" placeholder="116.4" value="${esc(m.lng ?? "")}">
             <label class="check"><input type="checkbox" data-m-field="south"${m.south ? " checked" : ""}><span>${T("在南半球", "Southern hemisphere")}</span></label></div></div>
       </div>
     </div>`;
@@ -1645,7 +1648,11 @@ function setupBirth() {
     const f = el.dataset.mField;
     if (!f) return;
     if (el.type === "checkbox") m[f] = el.checked;
-    else m[f] = el.value;
+    else if (f === "plng" || f === "off" || f === "lng") {
+      const cleaned = String(el.value ?? "").trim().replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[。．]/g, ".").replace(/[＋]/g, "+").replace(/[－—]/g, "-").replace(/[,，\s]+/g, "");
+      m[f] = cleaned;
+      if (document.activeElement !== el) el.value = cleaned;
+    } else m[f] = el.value;
     if (f === "role") {
       const nameIn = card.querySelector('[data-m-field="name"]');
       if (nameIn && (!nameIn.value.trim() || AUTO_NAMES.has(nameIn.value.trim()))) {
@@ -2983,8 +2990,9 @@ $("flip180Btn").addEventListener("click", () => {
   save(); updateFacingUI();
   if (lastRun) scheduleRun();
 });
-const onDeg = v => { const x = parseFloat(v); if (!isFinite(x)) return; st.facing = FS.norm(x); st.facingAuto = false; save(); updateFacingUI(); $("autoNote").textContent = ""; if (lastRun) scheduleRun(); };
-$("degIn").addEventListener("change", e => onDeg(e.target.value));
+const onDeg = v => { const s = String(v ?? "").trim().replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[。．]/g, ".").replace(/[,，\s°]+/g, ""); const x = parseFloat(s); if (!isFinite(x)) return; st.facing = FS.norm(x); st.facingAuto = false; save(); updateFacingUI(); $("autoNote").textContent = ""; if (lastRun) scheduleRun(); };
+$("degIn").addEventListener("change", e => { onDeg(e.target.value); if (st.facing != null) e.target.value = r1(st.facing); });
+$("degIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
 $("degRange").addEventListener("input", e => onDeg(e.target.value));
 onSeg($("degMode"), v => {
   // 换"真北 / 磁北"时，度数跟着换算，房子的朝向不变

@@ -607,12 +607,12 @@
             <button type="button" data-v="20">20%</button>
             <button type="button" data-v="30">30%</button>
           </div>
-          <input id="depositPct" class="narrow" type="number" min="0" max="100" step="1" aria-label="首付比例 %" data-en-aria-label="Deposit %"><span class="hint">%</span>
+          <input id="depositPct" class="narrow" type="text" inputmode="decimal" aria-label="首付比例 %" data-en-aria-label="Deposit %"><span class="hint">%</span>
         </div>
       </div>
       <div class="row">
         <span class="lbl" data-en="Interest rate">利率</span>
-        <div class="ctl"><input id="loanRate" class="narrow" type="number" min="0" max="20" step="0.05" aria-label="年利率 %" data-en-aria-label="Interest rate % a year"><span class="hint" data-en="% a year">% / 年</span><span class="hint" id="rateHint"></span></div>
+        <div class="ctl"><input id="loanRate" class="narrow" type="text" inputmode="decimal" aria-label="年利率 %" data-en-aria-label="Interest rate % a year"><span class="hint" data-en="% a year">% / 年</span><span class="hint" id="rateHint"></span></div>
       </div>
       <div class="row">
         <span class="lbl" data-en="Loan term">年限</span>
@@ -1433,7 +1433,12 @@ function parseMoney(s) {
   const mult = { "万": 10000, "w": 10000, "k": 1000, "m": 1000000 }[m[2]] || 1;
   return Math.round(Number(m[1]) * mult);
 }
-const numOrNull = v => (v === "" || v == null || !isFinite(Number(v))) ? null : Number(v);
+// 兼容中文输入法全角句号/数字、逗号、百分号，避免 type="number" 删小数点被吞或卡步长
+const cleanNumStr = v => String(v ?? "").trim()
+  .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+  .replace(/[。．]/g, ".").replace(/[＋]/g, "+").replace(/[－—]/g, "-")
+  .replace(/[,，\s%]+/g, "");
+const numOrNull = v => { const s = cleanNumStr(v); return (!s || !isFinite(Number(s))) ? null : Number(s); };
 // 面积单位：每个单位是多少平方米。1 square = 100 平方英尺（澳洲建筑商常用）；1 坪 = 400/121 m²（台湾）；1 亩 = 10000/15 m²
 const AREA_UNITS = [
   { id: "m2", m2: 1, re: /^(m2|m²|㎡|sqm|sq\.?m|平米|平方米|平|平方)$/, zh: "m²（平米）", en: "m²" },
@@ -5346,8 +5351,9 @@ function renderLoan() {
   if (document.activeElement !== $("loanPrice")) $("loanPrice").value = o.price ? o.price.toLocaleString("en-US") : "";
   $("loanPrice").placeholder = state.criteria.maxPrice ? T("默认用最高价 ", "default: your maximum price ") + wan(state.criteria.maxPrice) : T("例如 75万", "e.g. 750k");
   $("loanPriceHint").textContent = price ? "= " + money(price) + (GEP.en ? "" : "（" + wan(price) + "）") : "";
-  setSeg($("depositSeg"), o.depositPct); $("depositPct").value = o.depositPct;
-  $("loanRate").value = o.rate != null ? o.rate : defaultRate();
+  setSeg($("depositSeg"), o.depositPct);
+  if (document.activeElement !== $("depositPct")) $("depositPct").value = o.depositPct;
+  if (document.activeElement !== $("loanRate")) $("loanRate").value = o.rate != null ? o.rate : defaultRate();
   const r = RATES && RATES.mortgage_variable_new;
   $("rateHint").textContent = o.rate != null ? T("（你填的利率）", " (your rate)") :
     r ? T(`（默认：澳洲储备银行公布的 ${r.date.slice(0, 7)} 新贷款自住浮动利率平均值，请改成银行给你的利率）`, ` (default: the RBA's average variable rate on new owner-occupier loans for ${GEP.fmt.month(r.date.slice(0, 7))}; change it to the rate your bank offers you)`) : "";
@@ -5434,9 +5440,15 @@ function wireLoan() {
   const changed = () => { saveState(); renderLoan(); renderCandidates(); };
   $("loanPrice").addEventListener("change", e => { state.loan.price = parseMoney(e.target.value) || 0; changed(); });
   onSeg($("depositSeg"), v => { state.loan.depositPct = +v; changed(); });
+  $("depositPct").addEventListener("input", e => { const v = numOrNull(e.target.value); if (v != null) { state.loan.depositPct = Math.min(100, Math.max(0, v)); changed(); } });
   $("depositPct").addEventListener("change", e => { const v = numOrNull(e.target.value); if (v != null) state.loan.depositPct = Math.min(100, Math.max(0, v)); changed(); });
-  // 利率只收 0–30%：负数或特别大的数当成填错（以前填负数时月供按 0% 算，"利率高 3%"那行却显示 0.00%）
-  $("loanRate").addEventListener("change", e => { const v = numOrNull(e.target.value); state.loan.rate = (v == null || v === defaultRate()) ? null : Math.min(20, Math.max(0, v)); changed(); });   // 上限和输入框的 max="20" 一致
+  // 利率只收 0–20%：负数或特别大的数当成填错；用 text+decimal 并在 input 时实时算、失焦时格式化，彻底避开 type="number" 吞小数点
+  $("loanRate").addEventListener("input", e => { const v = numOrNull(e.target.value); if (v != null) { state.loan.rate = v === defaultRate() ? null : Math.min(20, Math.max(0, v)); changed(); } });
+  $("loanRate").addEventListener("change", e => { const v = numOrNull(e.target.value); state.loan.rate = (v == null || v === defaultRate()) ? null : Math.min(20, Math.max(0, v)); changed(); });
+  for (const id of ["loanPrice", "depositPct", "loanRate", "otherCost"]) {
+    $(id).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
+    $(id).addEventListener("blur", () => renderLoan());
+  }
   onSeg($("yearsSeg"), v => { state.loan.years = +v; changed(); });
   $("firstHome").addEventListener("change", e => { state.loan.firstHome = e.target.checked; changed(); });
   $("ppr").addEventListener("change", e => { state.loan.ppr = e.target.checked; changed(); });

@@ -261,9 +261,9 @@
           <button type="button" class="btn small" id="fGeoBtn" data-en="Look up">按地名查经纬度</button>
           <div class="geo-list" id="fGeoRes"></div></div></div>
       <div class="row" id="rowCustom" hidden><span class="lbl" data-en="Time zone & position">时区和经纬度</span>
-        <div class="ctl"><span>UTC</span><input type="number" id="fOff" step="0.5" min="-12" max="14" style="width:80px" placeholder="+8" aria-label="UTC">
-          <span data-en="Lng">经度</span><input type="number" id="fLng" step="0.01" min="-180" max="180" style="width:96px" placeholder="116.40">
-          <span data-en="Lat">纬度</span><input type="number" id="fLat" step="0.01" min="-90" max="90" style="width:90px" placeholder="39.90"></div></div>
+        <div class="ctl"><span>UTC</span><input type="text" inputmode="decimal" id="fOff" style="width:80px" placeholder="+8" aria-label="UTC">
+          <span data-en="Lng">经度</span><input type="text" inputmode="decimal" id="fLng" style="width:96px" placeholder="116.40">
+          <span data-en="Lat">纬度</span><input type="text" inputmode="decimal" id="fLat" style="width:90px" placeholder="39.90"></div></div>
       <div class="row"><span class="lbl" data-en="Options">选项</span>
         <div class="ctl"><label class="check"><input type="checkbox" id="fSolar" checked><span data-en="True solar time (BaZi, Zi Wei)">真太阳时（八字、紫微用）</span></label>
           <select id="fZi" data-en-aria-label="Day change" aria-label="换日">
@@ -307,9 +307,9 @@
           <div class="ctl"><select id="rPlace" data-en-aria-label="Where you live" aria-label="居住地"></select>
             <span class="hint" data-en="(shared by everyone on this page)">（这一页所有人共用）</span></div></div>
         <div class="row" id="rowRCustom" hidden><span class="lbl" data-en="Time zone & position">时区和经纬度</span>
-          <div class="ctl"><span>UTC</span><input type="number" id="rOff" step="0.5" min="-12" max="14" style="width:80px" placeholder="+8" aria-label="UTC">
-            <span data-en="Lng">经度</span><input type="number" id="rLng" step="0.01" min="-180" max="180" style="width:96px" placeholder="115.86">
-            <span data-en="Lat">纬度</span><input type="number" id="rLat" step="0.01" min="-90" max="90" style="width:90px" placeholder="-31.95"></div></div>
+          <div class="ctl"><span>UTC</span><input type="text" inputmode="decimal" id="rOff" style="width:80px" placeholder="+8" aria-label="UTC">
+            <span data-en="Lng">经度</span><input type="text" inputmode="decimal" id="rLng" style="width:96px" placeholder="115.86">
+            <span data-en="Lat">纬度</span><input type="text" inputmode="decimal" id="rLat" style="width:90px" placeholder="-31.95"></div></div>
       </div>
       <div id="resBody"></div>
     </section>
@@ -493,9 +493,10 @@ function setupForm() {
   on("fNoTime", "change", () => { cur().noTime = $("fNoTime").checked; $("fTime").disabled = cur().noTime; });
   on("fPlace", "change", () => { const m = cur(); m.place = $("fPlace").value; m.dist = ""; m.plng = ""; m.plat = ""; m.plabel = ""; fillForm(); });
   on("fDist", "change", () => { cur().dist = $("fDist").value; });
-  on("fOff", "change", () => { cur().off = $("fOff").value; });
-  on("fLng", "change", () => { cur().lng = $("fLng").value; });
-  on("fLat", "change", () => { cur().clat = $("fLat").value; const v = parseFloat(cur().clat); if (isFinite(v)) cur().south = v < 0; });
+  const cleanDec = v => String(v ?? "").trim().replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[。．]/g, ".").replace(/[＋]/g, "+").replace(/[－—]/g, "-").replace(/[,，\s]+/g, "");
+  on("fOff", "change", () => { const s = cleanDec($("fOff").value); cur().off = s; $("fOff").value = s; });
+  on("fLng", "change", () => { const s = cleanDec($("fLng").value); cur().lng = s; $("fLng").value = s; });
+  on("fLat", "change", () => { const s = cleanDec($("fLat").value); cur().clat = s; $("fLat").value = s; const v = parseFloat(s); if (isFinite(v)) cur().south = v < 0; });
   on("fSolar", "change", () => { data.solar = $("fSolar").checked; });
   on("fZi", "change", () => { data.zi = $("fZi").value; });
   on("fSh", "change", () => { data.sh = $("fSh").value; });
@@ -1033,7 +1034,8 @@ function setupRes() {
   $("rOff").value = r.off ?? ""; $("rLng").value = r.lng ?? ""; $("rLat").value = r.lat ?? "";
   const upd = () => { saveSt(); if (chart) { renderRes(); renderSky(); } };
   $("rPlace").addEventListener("change", () => { st.res.place = $("rPlace").value; $("rowRCustom").hidden = st.res.place !== "custom"; upd(); });
-  for (const [id, k] of [["rOff", "off"], ["rLng", "lng"], ["rLat", "lat"]]) $(id).addEventListener("change", () => { st.res[k] = $(id).value; upd(); });
+  const cleanRDec = v => String(v ?? "").trim().replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[。．]/g, ".").replace(/[＋]/g, "+").replace(/[－—]/g, "-").replace(/[,，\s]+/g, "");
+  for (const [id, k] of [["rOff", "off"], ["rLng", "lng"], ["rLat", "lat"]]) $(id).addEventListener("change", () => { const s = cleanRDec($(id).value); st.res[k] = s; $(id).value = s; upd(); });
 }
 // 本命盘、搬迁盘、太阳回归盘的上升各管什么：看“上升X座”运势时到底用哪一个
 function whichAscHtml(ch, rp, w, sr, birthAsc, relocAsc) {

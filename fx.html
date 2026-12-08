@@ -40,11 +40,11 @@
   h3 { font-size: 15px; margin: 18px 0 8px; }
   .muted { color: var(--muted); }
   .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; font-size: 14px; color: var(--ink-2); }
-  select, input[type="number"] {
+  select, input.num-in, input[type="number"] {
     font: inherit; font-size: 15px; padding: 6px 8px; border-radius: 8px;
     border: 1px solid var(--border); background: var(--surface); color: var(--ink);
   }
-  input[type="number"] { width: 9em; }
+  input.num-in, input[type="number"] { width: 9em; }
 
   /* 选货币 */
   .pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; font-size: 15px; }
@@ -186,7 +186,7 @@
       <label><span data-en="and want">想换成</span>
         <select id="to" aria-label="想换成的货币" data-en-aria-label="Currency you want"></select></label>
       <label><span data-en="Amount">金额</span>
-        <input type="number" id="amt" min="0" step="any" inputmode="decimal" aria-label="金额" data-en-aria-label="Amount"></label>
+        <input type="text" class="num-in" id="amt" inputmode="decimal" aria-label="金额" data-en-aria-label="Amount"></label>
     </div>
     <div class="conv" id="conv"></div>
     <p class="hint" data-en="Converted at the mid-market reference rate. Banks and money-transfer services usually give you 0.3%–3% less, so compare their quotes before a large transfer.">按中间价（参考汇率）换算。银行和换汇机构实际给的价格一般要差 0.3%–3%，大额换汇前先比一比几家的报价。</p>
@@ -428,7 +428,8 @@ function renderTop() {
   document.getElementById("latest").textContent = T(
     `最新：${day(d)}（欧洲央行参考汇率，每个工作日更新）· 数据从 ${GEP.fmt.year(P.s.d[0].slice(0, 4))}开始`,
     `Latest: ${day(d)} (ECB reference rate, updated each working day) · daily data since ${P.s.d[0].slice(0, 4)}`);
-  const amt = Number(state.amt) || 0;
+  const cleanAmt = s => String(s ?? "").trim().replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[。．]/g, ".").replace(/[,，\s]+/g, "");
+  const amt = Math.max(0, Number(cleanAmt(state.amt)) || 0);
   document.getElementById("conv").innerHTML = amt > 0
     ? `<span>${SYM[P.A]}${amt.toLocaleString("en-US", { maximumFractionDigits: 2 })} ${esc(nm(P.A))} ≈</span><b>${SYM[P.B]}${(amt * v).toLocaleString("en-US", { maximumFractionDigits: 2 })}</b><span>${esc(nm(P.B))}</span>`
     : "";
@@ -960,6 +961,11 @@ function segButtons(id, onPick) {
   });
   document.getElementById("swap").addEventListener("click", () => { [state.from, state.to] = [state.to, state.from]; fillSelects(); save(); renderAll(); });
   amt.addEventListener("input", () => { state.amt = amt.value; save(); renderTop(); });
+  amt.addEventListener("blur", () => {
+    const cleaned = String(amt.value || "").trim().replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[。．]/g, ".").replace(/[,，\s]+/g, "");
+    if (cleaned && isFinite(Number(cleaned)) && Number(cleaned) >= 0) { amt.value = cleaned; state.amt = cleaned; save(); renderTop(); }
+  });
+  amt.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); amt.blur(); } });
   document.querySelectorAll("#range button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.v) === Number(state.years)));
   segButtons("range", v => { state.years = Number(v); save(); renderChart(); renderRates(); });
   for (const [id, k] of [["maShow", "ma"], ["bbShow", "bb"], ["lvShow", "lv"], ["evShow", "ev"]]) {
