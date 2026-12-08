@@ -617,6 +617,9 @@
       `nwr(around:200,${a})[man_made~"^(mast|communications_tower)$"];` +
       `nwr(around:1500,${a})[man_made=wastewater_plant];` +
       `nwr(around:1000,${a})[amenity=waste_transfer_station];` +
+      `nwr(around:250,${a})[landuse=industrial];` +
+      `nwr(around:300,${a})[man_made~"^(works|chimney)$"];` +
+      `way(around:45,${a})[building];` +
       `)->.o;` +
       `.r out body geom(${bb});(node.o;way.o;)->.nw;.nw out tags geom(${bb});rel.o;out body geom(${bb});`;
   }
@@ -741,7 +744,7 @@
   // 把 OpenStreetMap 的结果整理成：路、铁路、水、周边设施（坐标都换成以房子为原点的米）
   function parseOsm(elements, P) {
     const geo = g => (g || []).map(p => (p ? P(p.lat, p.lon) : null));
-    const out = { roads: [], rails: [], waters: [], pois: [] };
+    const out = { roads: [], rails: [], waters: [], pois: [], buildings: [] };
     for (const e of elements) {
       const t = e.tags || {};
       let parts = [];
@@ -752,11 +755,16 @@
       if (!parts.length) continue;
       const rawGeo = e.type === "node" ? [[[e.lat, e.lon]]] : e.type === "way" ? [(e.geometry || []).filter(Boolean).map(p => [p.lat, p.lon])]
         : (e.members || []).filter(m => m.type === "way" && m.geometry && m.role !== "inner").map(m => m.geometry.filter(Boolean).map(p => [p.lat, p.lon]));
-      const closed = e.type === "relation" || (e.type === "way" && e.nodes && e.nodes.length > 3 && e.nodes[0] === e.nodes[e.nodes.length - 1]);
+      const g0 = parts[0];
+      const closed = e.type === "relation" || (e.type === "way" && (
+        (e.nodes && e.nodes.length > 3 && e.nodes[0] === e.nodes[e.nodes.length - 1]) ||
+        (g0 && g0.length > 3 && g0[0] && g0[g0.length - 1] && Math.hypot(g0[0][0] - g0[g0.length - 1][0], g0[0][1] - g0[g0.length - 1][1]) < 0.2)
+      ));
       const base = { id: e.type[0] + e.id, osm: e.type + "/" + e.id, tags: t, name: t["name:" + (en ? "en" : "zh")] || t.name || "", parts, closed, raw: rawGeo, nodes: e.nodes || [] };
       if (t.highway && ROAD_CLASS[t.highway]) out.roads.push({ ...base, cls: ROAD_CLASS[t.highway], name: t.name || t.ref || "", pts: parts[0] });
       else if (t.railway) out.rails.push(base);
       else if (t.natural === "coastline" || t.waterway || t.natural === "water") out.waters.push(base);
+      else if (t.building && e.type === "way" && closed && parts[0].length >= 4 && !t.amenity && !t.healthcare && !t.power && !t.man_made && !t.shop) out.buildings.push(base);
       else out.pois.push(base);
     }
     return out;
@@ -784,8 +792,9 @@
       why: ["阴气重", "heavy yin energy"] },
     { id: "funeral", match: t => ["funeral_hall", "crematorium", "mortuary"].includes(t.amenity) || t.shop === "funeral_directors",
       zh: "殡仪馆 / 火葬场", en: "Funeral home / crematorium", r: [150, 400, 800], why: ["阴气、晦气重", "yin energy and mourning"] },
-    { id: "worship", match: t => t.amenity === "place_of_worship", zh: "教堂 / 寺庙", en: "Church / temple", r: [60, 200, 500],
-      why: ["神前庙后不宜居：宗教场所气场强，正对或紧贴更忌", "traditionally you avoid living right in front of or behind a place of worship"] },
+    { id: "worship", match: t => t.amenity === "place_of_worship", zh: "教堂 / 寺庙", en: "Church / temple", r: [-1, 60, 200],
+      why: ["传统有“神前庙后”之忌，但澳洲社区教堂平日多清幽、与传统庙宇不同（不作重煞封顶）；主要留意尖顶是否正对窗门、周日停车与钟声",
+            "traditionally avoided right in front or behind, though quiet Australian community churches differ from temples (not hard-capped); mainly check spire sightlines, Sunday parking and bells"] },
     { id: "substation", match: t => t.power === "substation" || t.power === "plant", zh: "变电站", en: "Substation", r: [50, 150, 400],
       why: ["电磁场和嗡嗡声，属火煞", "electromagnetic field and hum (a 'fire' harm)"] },
     { id: "powerline", match: t => t.power === "line", zh: "高压线", en: "High-voltage line", r: [50, 150, 400],
@@ -797,7 +806,11 @@
     { id: "waste", match: t => t.landuse === "landfill" || t.man_made === "wastewater_plant" || t.amenity === "waste_transfer_station",
       zh: "垃圾场 / 污水厂", en: "Tip / sewage plant", r: [300, 800, 1500], why: ["秽气、异味", "foul air and smells"] },
     { id: "mast", match: t => t.man_made === "mast" || t.man_made === "communications_tower", zh: "电信塔", en: "Telecom tower", r: [0, 60, 200],
-      why: ["尖角煞", "a 'sharp point' harm"] }
+      why: ["尖角煞", "a 'sharp point' harm"] },
+    { id: "industrial", match: t => t.landuse === "industrial" || t.man_made === "works" || t.man_made === "chimney",
+      zh: "工业区 / 厂房", en: "Industrial site / plant", r: [40, 120, 300],
+      why: ["工业火象燥气较重，亦可能有噪音、货车或废气（化解：视觉遮挡、水/土色系与绿植缓冲）",
+            "industrial activity brings concentrated fire imagery plus potential noise, trucks or fumes (buffer with planting and screening)"] }
   ];
   const LEVEL_PTS = { bad: -6, warn: -3, info: -1 };
   // 峦头优先（2026-12-06 起，用户说 10 米的丁字路口比豪宅分还高“逻辑不对”）：有“重煞”时总分最多 SEVERE_CAP（找房页显示红色）。
@@ -811,8 +824,8 @@
     ? T("离得远，只提一句、不计分。", " It is far away, so it is noted but not scored.")
     : T(`离得比较远，按${w === 0.5 ? "一半" : "四分之一"}算分（100 米内算足、300 米内一半、600 米内四分之一；海的范围大 4 倍，小溪、池塘小一半）。`,
         ` It is some way off, so it counts ${w === 0.5 ? "half" : "a quarter"} (full within 100 m, half within 300 m, a quarter within 600 m; four times further for the sea, half as far for creeks and ponds).`);
-  // 分数规则的版本：找房页存着的结果版本不一样就重查（1 = 2026-12-06 以前；2 = 峦头优先；3 = 2026-12-07 起星的旺衰按现在的元运看）
-  const SCORE_VERSION = 3;
+  // 分数规则的版本：找房页存着的结果版本不一样就重查（1 = 2026-12-06 以前；2 = 峦头优先；3 = 2026-12-07 起星按现运；4 = 2026-12-08 剪刀煞/邻屋角煞/工业区/卷帘水/教堂中性校准）
+  const SCORE_VERSION = 4;
   const relPos = (b, facing) => { const r = norm(b - facing); return r <= 45 || r >= 315 ? "front" : r >= 135 && r <= 225 ? "back" : r < 180 ? "right" : "left"; };
   const REL_TEXT = { front: ["前方", "in front"], back: ["后方", "behind"], left: ["左边（青龙方）", "on the left (Green Dragon side)"],
                      right: ["右边（白虎方）", "on the right (White Tiger side)"] };
@@ -921,34 +934,155 @@
         const nm = r.name || T("一条路", "a road");
         add({ id: "hit:" + r.id + ":" + end, cat: "road", kind: "luchong", level, pts: pts2, sha: true, severe, bearing: bearingXY(E[0], E[1]), dist: hitAlong,
               title: T(`路冲：${nm} 正对着房子`, `Road pointing at the home: ${nm}`),
-              detail: T(`${nm}${deadEnd ? "（尽头路）" : ""}有一段约 ${Math.round(run)} 米的直路，路的尽头正对房子，相距约 ${Math.round(hitAlong)} 米。路冲是峦头里最忌的一种：车灯、车流直冲大门，气急不聚。` +
-                        (severe ? `离得这么近是重煞：飞星再好，总分也最多 ${SEVERE_CAP} 分。` : "") + `常见的化解：门口种树或建围墙挡住、改开侧门。`,
-                        `${nm}${deadEnd ? " (a dead end)" : ""} runs straight for about ${Math.round(run)} m and ends pointing at the home, about ${Math.round(hitAlong)} m away. ` +
-                        `This is one of the most-avoided forms: headlights and traffic rush straight at the door. ` +
-                        (severe ? `This close it is a severe harm: however good the flying stars are, the score is capped at ${SEVERE_CAP}. ` : "") + `Common fixes: a hedge, trees or a wall in front, or a side entrance.`),
+              detail: T(`${nm}${deadEnd ? "（直尽头路，按中轴几何判定）" : ""}有一段约 ${Math.round(run)} 米的直路，路的尽头正对房子，相距约 ${Math.round(hitAlong)} 米。路冲是峦头里最忌的一种：车灯、车流直冲大门，气急不聚。实勘三问：车速快慢？离门多远？正冲大门/卧室还是车库？` +
+                        (severe ? `离得这么近是重煞：飞星再好，总分也最多 ${SEVERE_CAP} 分（亦容易影响未来转手流动性）。` : "") + `常见化解：土/木元素缓冲（门口种树、密绿篱、低屏或围墙）。`,
+                        `${nm}${deadEnd ? " (straight cul-de-sac, judged by actual geometry)" : ""} runs straight for about ${Math.round(run)} m and ends pointing at the home, about ${Math.round(hitAlong)} m away. ` +
+                        `Check traffic speed, distance, and whether it aims at the front door/bedroom or garage. ` +
+                        (severe ? `This close it is a severe harm: score is capped at ${SEVERE_CAP} (and may hurt future resale liquidity). ` : "") + `Common fixes: dense hedge, trees, low screen or wall in front.`),
               geo: [[toLL(E[0] - dir0[0] * run, E[1] - dir0[1] * run), toLL(E[0], E[1]), toLL(E[0] + dir0[0] * hitAlong, E[1] + dir0[1] * hitAlong)]] });
       }
     }
-    // 反弓 / 环抱（离房子 60 米以内的弯路）
+    // 反弓 / 环抱 / 有情路（离房子 60 米以内的弯路）
+    let gentleAdded = false;
     for (const r of d.roads) {
       const c = curveAt(r.pts, 60, 35);
-      if (!c) continue;
+      if (!c) {
+        // 有情路（EF-13）：安静住宅小路 40 米内温和内抱弯（10°–20°），气缓而聚
+        if (!gentleAdded && r.cls === 1) {
+          const n = nearestOnLine(r.pts);
+          if (n && n.d <= 40 && n.i + 1 < r.pts.length && r.pts[n.i + 1]) {
+            const A = walk(r.pts, n.i, n.t, -35), B = walk(r.pts, n.i, n.t, 35);
+            if (A && B) {
+              const P = [n.x, n.y], d1 = unit(P[0] - A[0], P[1] - A[1]), d2 = unit(B[0] - P[0], B[1] - P[1]);
+              const turn = signedAngle(d1, d2);
+              const absT = Math.abs(turn);
+              if (absT >= 10 && absT < 20) {
+                const avg = unit(d1[0] + d2[0], d1[1] + d2[1]);
+                const side = avg[0] * (0 - P[1]) - avg[1] * (0 - P[0]);
+                if ((side > 0) === (turn > 0)) {
+                  gentleAdded = true;
+                  const nm = r.name || T("门前的路", "the street");
+                  add({ id: "gentle:" + r.id, cat: "road", kind: "youqing", level: "good", pts: 2, good: true, bearing: bearingXY(n.x, n.y), dist: n.d,
+                    title: T(`有情路：${nm} 温和弯向房子`, `Gentle winding street: ${nm}`),
+                    detail: T(`安静住宅小路在门前柔和弯曲（约 ${Math.round(absT)}°，离房子约 ${Math.round(n.d)} 米），车速自然放缓、来气不急，宜保持临街面通透。`,
+                              `The quiet residential street curves gently inward (about ${Math.round(absT)}°, ${Math.round(n.d)} m away), softening traffic and allowing qi to arrive smoothly.`),
+                    geo: [[toLL(n.x, n.y)]] });
+                }
+              }
+            }
+          }
+        }
+        continue;
+      }
       const nm = r.name || T("门前的路", "the road");
       const b = bearingXY(c.x, c.y), rel = relPos(b, facing);
       if (c.inside) add({ id: "hug:" + r.id, cat: "road", kind: "huanbao", level: "good", pts: rel === "front" ? 5 : 3, good: true, bearing: b, dist: c.d,
         title: T(`环抱：${nm} 弯向房子这边`, `Embraced: ${nm} curves around the home`),
-        detail: T(`房子在弯路的内侧（转弯约 ${Math.round(c.turn)}°，离房子约 ${Math.round(c.d)} 米），叫“玉带环腰”，气聚，吉。`,
+        detail: T(`房子在弯路的内侧（转弯约 ${Math.round(c.turn)}°，离房子约 ${Math.round(c.d)} 米），叫“玉带环腰”，气聚，吉；宜保持内弯临街面开阔。`,
                   `The home sits on the inside of the bend (about ${Math.round(c.turn)}°, ${Math.round(c.d)} m away) — the 'jade belt' form: energy gathers here, which is good.`),
         geo: [[toLL(c.x, c.y)]] });
       else {
         const severe = c.d < 35;   // 35 米内的反弓路 = 重煞
         add({ id: "bow:" + r.id, cat: "road", kind: "fangong", level: severe || r.cls >= 2 ? "bad" : "warn", pts: rel === "front" ? -8 : -5, sha: true, severe, bearing: b, dist: c.d,
           title: T(`反弓：${nm} 弯背向房子`, `Reverse bow: ${nm} curves away from the home`),
-          detail: T(`房子在弯路的外侧（转弯约 ${Math.round(c.turn)}°，离房子约 ${Math.round(c.d)} 米），像弓背对着房子，叫“反弓煞”，主是非、破财，车也容易冲出来。` +
-                    (severe ? `离得这么近是重煞：总分最多 ${SEVERE_CAP} 分。` : "") + `化解：围墙、绿篱。`,
-                    `The home sits on the outside of the bend (about ${Math.round(c.turn)}°, ${Math.round(c.d)} m away), like the back of a bow aimed at it. Said to bring disputes and losses, and cars can run wide here. ` +
-                    (severe ? `This close it is a severe harm: the score is capped at ${SEVERE_CAP}. ` : "") + `Fixes: a wall or hedge.`),
+          detail: T(`房子在弯路的外侧（转弯约 ${Math.round(c.turn)}°，离房子约 ${Math.round(c.d)} 米），像弓背对着房子，叫“反弓煞”，主是非、破财，夜间车灯与失控车辆也易扫向屋前。` +
+                    (severe ? `离得这么近是重煞：总分最多 ${SEVERE_CAP} 分（亦可能影响转手流动性）。` : "") + `化解：围墙、密绿篱、遮光帘（木/水柔和围合）。`,
+                    `The home sits on the outside of the bend (about ${Math.round(c.turn)}°, ${Math.round(c.d)} m away), like the back of a bow aimed at it. ` +
+                    (severe ? `This close it is a severe harm: the score is capped at ${SEVERE_CAP} (and may affect resale liquidity). ` : "") + `Fixes: wall, dense hedge and blackout curtains.`),
           geo: [[toLL(c.x, c.y)]] });
+      }
+    }
+    // 剪刀煞（EF-08）：两条路以锐角（< 75°，经典共识 < 90°、< 60° 最重）交汇成 Y/X 型尖口，房子夹在锐角楔形内
+    let bestScissor = null;
+    for (const [nid, list] of nodeWays.entries()) {
+      if (list.length < 2) continue;
+      const sample = list[0], V = sample.r.pts[sample.i];
+      if (!V) continue;
+      const dv = Math.hypot(V[0], V[1]);
+      if (dv < 8 || dv > 55) continue;
+      const rays = [];
+      for (const { r, i } of list) {
+        for (const step of [-1, 1]) {
+          let Q = null;
+          if (step === 1 && i + 1 < r.pts.length && r.pts[i + 1]) Q = walk(r.pts, i, 0, 28);
+          else if (step === -1 && i > 0 && r.pts[i - 1]) Q = walk(r.pts, i - 1, 1, -28);
+          const Q2 = Q || r.pts[i + step];
+          if (!Q2) continue;
+          const l = Math.hypot(Q2[0] - V[0], Q2[1] - V[1]);
+          if (l < 8) continue;
+          rays.push({ r, u: unit(Q2[0] - V[0], Q2[1] - V[1]) });
+        }
+      }
+      const toHome = unit(-V[0], -V[1]);
+      for (let a = 0; a < rays.length; a++) {
+        for (let b = a + 1; b < rays.length; b++) {
+          const ra = rays[a], rb = rays[b];
+          if (ra.r.id === rb.r.id) continue;
+          if (ra.r.name && rb.r.name && ra.r.name === rb.r.name && ra.r.cls === rb.r.cls) continue;
+          const ang = angleBetween(ra.u, rb.u);
+          if (ang < 15 || ang >= 75) continue;
+          const bis = unit(ra.u[0] + rb.u[0], ra.u[1] + rb.u[1]);
+          if (angleBetween(bis, toHome) > ang * 0.48) continue;
+          const score = ang + dv * 0.6;
+          if (!bestScissor || score < bestScissor.score) bestScissor = { score, ang, dv, V, ra, rb };
+        }
+      }
+    }
+    if (bestScissor) {
+      const { ang, dv, V, ra, rb } = bestScissor;
+      const n1 = ra.r.name || T("一条路", "a road"), n2 = rb.r.name || T("另一条路", "another road");
+      const sev = ang < 55 && dv <= 35;
+      add({ id: "scissor:" + Math.round(V[0]) + "," + Math.round(V[1]), cat: "road", kind: "jiandao",
+        level: sev ? "bad" : "warn", pts: sev ? -10 : -5, sha: true, severe: sev,
+        bearing: bearingXY(V[0], V[1]), dist: dv,
+        title: T(`剪刀煞：${n1} 与 ${n2} 锐角夹屋`, `Scissors junction: ${n1} & ${n2}`),
+        detail: T(`两条路在距离约 ${Math.round(dv)} 米处呈约 ${Math.round(ang)}° 锐角交汇，房子落在尖角楔形内侧（传统称“剪刀煞”，经典以小于 90° 为锐角、60° 以内更重）。注意两面车流噪音与夜间车灯，卧室宜避开尖角侧。` +
+                  (sev ? `夹角尖且离得近属重煞：总分最多 ${SEVERE_CAP} 分（亦影响转手流动性）。` : "") + `化解：尖端种密绿篱做圆弧围合（木）。`,
+                  `Two roads meet at a sharp ~${Math.round(ang)}° wedge about ${Math.round(dv)} m away, with the home inside the acute fork ('scissors sha'; sharpest under 60°). ` +
+                  (sev ? `This sharp and close it is a severe harm: score is capped at ${SEVERE_CAP}. ` : "") + `Fixes: rounded dense hedging at the apex and placing bedrooms away from the fork.`),
+        geo: [[toLL(V[0], V[1])]] });
+    }
+    // 邻屋角煞（EF-03）：OSM 45 米内邻栋建筑的凸出外墙尖角（45°–115°）正指自家
+    if (d.buildings && d.buildings.length) {
+      let bestCorner = null;
+      for (const bld of d.buildings) {
+        const ring = (bld.parts[0] || []).filter(Boolean);
+        if (ring.length < 4) continue;
+        const pts = (Math.hypot(ring[0][0] - ring[ring.length - 1][0], ring[0][1] - ring[ring.length - 1][1]) < 0.2) ? ring.slice(0, -1) : ring;
+        if (pts.length < 3 || ringArea(pts) < 20) continue;
+        if (inPolygon(0, 0, pts)) continue;
+        const bcx = pts.reduce((s, q) => s + q[0], 0) / pts.length, bcy = pts.reduce((s, q) => s + q[1], 0) / pts.length;
+        if (house && inPolygon(bcx, bcy, house)) continue;
+        let sArea = 0;
+        for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) sArea += (pts[j][0] * pts[i][1] - pts[i][0] * pts[j][1]);
+        const ccw = sArea > 0;
+        for (let i = 0; i < pts.length; i++) {
+          const prev = pts[(i - 1 + pts.length) % pts.length], cur = pts[i], nxt = pts[(i + 1) % pts.length];
+          const e1 = [cur[0] - prev[0], cur[1] - prev[1]], e2 = [nxt[0] - cur[0], nxt[1] - cur[1]];
+          if (Math.hypot(e1[0], e1[1]) < 2.5 || Math.hypot(e2[0], e2[1]) < 2.5) continue;
+          const cross = e1[0] * e2[1] - e1[1] * e2[0];
+          if ((ccw && cross <= 0) || (!ccw && cross >= 0)) continue;
+          const u1 = unit(prev[0] - cur[0], prev[1] - cur[1]), u2 = unit(nxt[0] - cur[0], nxt[1] - cur[1]);
+          const interior = angleBetween(u1, u2);
+          if (interior < 45 || interior > 115) continue;
+          const outBis = unit(-(u1[0] + u2[0]), -(u1[1] + u2[1]));
+          const dv = Math.hypot(cur[0], cur[1]);
+          if (dv < 4 || dv > 28) continue;
+          const toHome = unit(-cur[0], -cur[1]);
+          if (angleBetween(outBis, toHome) > 16) continue;
+          if (!bestCorner || dv < bestCorner.dv) bestCorner = { dv, cur };
+        }
+      }
+      if (bestCorner) {
+        const { dv, cur } = bestCorner;
+        const closeC = dv <= 14;
+        add({ id: "bcorner:" + Math.round(cur[0]) + "," + Math.round(cur[1]), cat: "poi", kind: "corner_sha",
+          level: closeC ? "warn" : "info", pts: closeC ? -3 : -1, sha: true, severe: false,
+          bearing: bearingXY(cur[0], cur[1]), dist: dv,
+          title: T("邻屋角煞：附近建筑外凸墙角指向屋体", "Corner sha: neighbouring building corner points at the home"),
+          detail: T(`OpenStreetMap 建筑轮廓显示约 ${Math.round(dv)} 米处有邻栋建筑的外凸墙角朝向自家（不作重煞封顶，请结合航拍与现场三问核对：离窗多近？正对卧室还是过道？中间能否种树？）。化解：绿篱、圆润植栽或百叶/窗帘柔和视线。`,
+                    `OSM building outlines show a protruding corner about ${Math.round(dv)} m away aimed toward the home (not hard-capped — verify on site whether it faces a bedroom or hallway). Fixes: hedge/plants or blinds to soften the sightline.`),
+          geo: [[toLL(cur[0], cur[1])]] });
       }
     }
     // 角位、临大路
@@ -1126,10 +1260,19 @@
       }
       terrain = { e0, front, back, left, right, fb: back - front, lr: left - right, backFar, frontFar, frontClose, grade, hilltop, hollow, sectorRise };
       const m1 = v => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + T(" 米", " m");
-      if (terrain.fb >= 3) add({ id: "t:fb", cat: "terrain", kind: "qiandihougao", level: "good", pts: 4, good: true,
+      const steepDropFront = terrain.front <= -12;   // 100–200 米前方急降 ≥ 12 米：区分「前低后高」与「门前急下泄 / 卷帘水」
+      if (terrain.fb >= 3 && !steepDropFront) add({ id: "t:fb", cat: "terrain", kind: "qiandihougao", level: "good", pts: 4, good: true,
         title: T("前低后高：后面有靠", "Lower in front, higher behind"),
-        detail: T(`房子后面 100–200 米比房子高 ${m1(back)}，前面 ${m1(front)}。前低后高，坐实朝空，吉。`,
-                  `100–200 m behind the home the ground is ${m1(back)} relative to it, and ${m1(front)} in front: solid backing with an open front — good.`) });
+        detail: T(`房子后面 100–200 米比房子高 ${m1(back)}，前面 ${m1(front)}。前低后高且坡势平缓，坐实朝空，吉。`,
+                  `100–200 m behind the home the ground is ${m1(back)} relative to it, and ${m1(front)} in front: solid backing with a gentle open front — good.`) });
+      else if (steepDropFront && terrain.back >= 3) add({ id: "t:fb", cat: "terrain", kind: "xieshui", level: "info", pts: 0,
+        title: T("前低后高，但门前下泄较急（留意卷帘水）", "Backing behind, but steep drop in front"),
+        detail: T(`后面高 ${m1(back)} 有靠山，但前面 100–200 米急降 ${m1(front)}。经典区分平缓“前低后高”（吉）与门前急跌“前倾下泄 / 卷帘水”（易泄气）。现场看大门前是否有平缓院子/平台缓冲，否则宜设门槛、缓步台阶或入户玄关收气。`,
+                  `Ground rises ${m1(back)} behind (good backing) but drops steeply ${m1(front)} in front within 100–200 m. Check whether there is a flat front yard/landing to hold qi; otherwise use stepped terraces or an entry screen.`) });
+      else if (steepDropFront) add({ id: "t:fb", cat: "terrain", kind: "xieshui", level: "warn", pts: -3, sha: true,
+        title: T("门前急下泄（注意卷帘水 / 退财坡）", "Steep forward drop-off (qi draining away)"),
+        detail: T(`前面 100–200 米急降 ${m1(front)}，而后面 ${m1(back)} 支撑偏弱。坡地若门口直对陡下坡，气随水泄、基础感偏虚。建议核查挡土墙与排水，门前以平缓台阶/围墙/绿篱及室内玄关收气。`,
+                  `Ground plunges ${m1(front)} in front while behind is ${m1(back)}. Steep forward drop-offs drain qi downhill — verify retaining walls and drainage, and buffer with a flat landing, fence/hedge or foyer screen.`) });
       else if (terrain.fb <= -3) add({ id: "t:fb", cat: "terrain", kind: "qiangaohoudi", level: "bad", pts: -5, sha: true,
         title: T("前高后低：背后空", "Higher in front, lower behind"),
         detail: T(`前面 100–200 米 ${m1(front)}，后面 ${m1(back)}。前高后低，背后无靠、前面受压，主不稳、难守财。`,

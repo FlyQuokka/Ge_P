@@ -489,7 +489,11 @@
             <button type="button" data-v="center" aria-pressed="false" data-en="Place centre">点屋心</button>
             <button type="button" data-v="balcony" aria-pressed="false" data-en="Place balcony">点阳台向</button>
             <button type="button" data-v="door" aria-pressed="false" data-en="Place door">点入户门</button>
+            <button type="button" data-v="stove" aria-pressed="false" data-en="Stove">🔥 灶台</button>
+            <button type="button" data-v="toilet" aria-pressed="false" data-en="Bath">🚽 卫浴</button>
+            <button type="button" data-v="stairs" aria-pressed="false" data-en="Stairs">🪜 楼梯</button>
           </div>
+          <button class="btn small" id="fpClearInBtn" type="button" disabled data-en="Clear room pins">清室内标点</button>
         </div>
         <div class="fp-bar">
           <span style="color:var(--muted);font-weight:600" data-en="Rotate map to True N:">旋转归北：</span>
@@ -510,7 +514,7 @@
         <div class="fp-readout" id="fpReadout" hidden></div>
       </div>
     </details>
-    <p class="hint" style="margin-top:12px" data-en="Phone compasses usually show true north (the iPhone default); a luopan or a plain compass points to magnetic north. The page converts between them using the World Magnetic Model. If the home was renovated in a major way (new roof, new front door), enter that year instead — the chart follows the period of the last major works.">手机指南针一般显示真北（iPhone 默认）；罗盘、普通指南针指磁北。页面按世界地磁模型换算。房子大修过（换屋顶、换大门）的话，填大修的年份——飞星盘按最后一次大修的元运起。</p>
+    <p class="hint" style="margin-top:12px" data-en="Phone compasses usually show true north (the iPhone default); a luopan or a plain compass points to magnetic north. The page converts between them using the World Magnetic Model. Note: Australian agents use 'north-facing' for rear sunlight (the front door often faces south) — enter your actual front door or main open-vista bearing (or garage entry if used daily). If major renovations were done (new roof, new front door), enter that year.">手机指南针一般显示真北（iPhone 默认）；罗盘、普通指南针指磁北。页面按世界地磁模型换算。<b>澳洲买房提醒</b>：中介常说的 “North-facing（朝北）” 多指后院/客厅朝北晒太阳，大门反而可能朝南，这里请按实际大门或主采光气口填；若全家天天从车库内门进出，也可核对车库入口方向。房子大修过（换屋顶、换大门）请填大修年份。</p>
   </section>
 
   <!-- ③ 八字与紫微（全家多人） -->
@@ -649,10 +653,10 @@
 <script src="assets/cn_districts.js?v=1"></script>
 <script src="assets/birth.js?v=3"></script>
 <script src="assets/ziwei.js?v=3"></script>
-<script src="assets/fengshui.js?v=13"></script>
+<script src="assets/fengshui.js?v=14"></script>
 <script src="assets/au_address.js?v=6"></script>
 <script src="assets/reverse_hunt.js?v=7"></script>
-<script src="assets/floorplan.js?v=4"></script>
+<script src="assets/floorplan.js?v=5"></script>
 <script>
 "use strict";
 // ============================================================
@@ -1030,7 +1034,7 @@ function setHouse({ lat, lng, label, address, ring = null, region = null, keepAd
     st.hhId = null; st.hhNo = null;
     st.aptBldgDeg = (FP && ring) ? FP.ringPrimaryAxis(ring, lat, lng) : null;
     st.aptBldgApprox = st.aptBldgDeg != null;
-    st.aptBldgRoad = ""; st.aptBalconyDeg = null; st.aptDoorDir = ""; st.aptDoorDeg = null; st.aptFloor = "";
+    st.aptBldgRoad = ""; st.aptBalconyDeg = null; st.aptDoorDir = ""; st.aptDoorDeg = null; st.aptFloor = ""; st.fpInterior = null;
     const uinfo = FP ? FP.detectUnitInfo(address || label || "") : { isUnit: false };
     st.propType = uinfo.isUnit ? (uinfo.kindGuess || "villa") : "house";
     if (uinfo.floorGuess) st.aptFloor = String(uinfo.floorGuess);
@@ -1329,17 +1333,26 @@ function updateFpReadout(m) {
   $("fpSyncBtn").disabled = !has;
   $("fpExportBtn").disabled = !has;
   $("fpClearBtn").disabled = !has;
+  const inn = m && m.interior;
+  const hasPins = !!(inn && (inn.stove || inn.toilet || inn.stairs));
+  if ($("fpClearInBtn")) $("fpClearInBtn").disabled = !hasPins;
   const box = $("fpReadout");
   if (!has) { box.hidden = true; $("fpRotRange").value = 0; $("fpRotVal").textContent = "0°"; return; }
   $("fpRotRange").value = m.rot;
   $("fpRotVal").textContent = m.rot + "°";
   const bSit = FS.mountainAt(m.balconyMag + 180), bFac = FS.mountainAt(m.balconyMag);
   const dSit = FS.mountainAt(m.doorFacingMag + 180), dFac = FS.mountainAt(m.doorFacingMag);
+  const pinLine = [];
+  if (inn && inn.stove)  pinLine.push(`🔥 ${T("灶台", "Stove")}：${inn.stove.inCenter ? T("中宫", "centre") : FS.dirName(inn.stove.dirIdx) + T("宫", "")}`);
+  if (inn && inn.toilet) pinLine.push(`🚽 ${T("卫浴", "Bath")}：${inn.toilet.inCenter ? T("中宫", "centre") : FS.dirName(inn.toilet.dirIdx) + T("宫", "")}`);
+  if (inn && inn.stairs) pinLine.push(`🪜 ${T("楼梯", "Stairs")}：${inn.stairs.inCenter ? T("中宫", "centre") : FS.dirName(inn.stairs.dirIdx) + T("宫", "")}`);
   box.hidden = false;
   box.innerHTML =
     `<div>☀️ <b>${T("主采光 / 阳台朝向", "Balcony / main window facing")}</b>：${FS.dir8(m.balconyTrue)} · ${T(`坐${bSit.name}向${bFac.name}`, `sit ${bSit.py} / face ${bFac.py}`)}（${T("真北", "true")} ${m.balconyTrue}° / ${T("磁北", "mag")} ${m.balconyMag}°）</div>` +
     `<div>🚪 <b>${T("入户门位置（落宫）", "Front door sector")}</b>：${T(`全屋<b>${FS.dirName(m.doorDirIdx)}宫</b>（罗盘 ${m.doorPosMag}°）`, `<b>${FS.dirName(m.doorDirIdx)} palace</b> (mag ${m.doorPosMag}°)`)}</div>` +
-    `<div>🧭 <b>${T("入户门开向（户内朝门外）", "Front door facing (looking out)")}</b>：${FS.dir8(m.doorFacingTrue)} · ${T(`坐${dSit.name}向${dFac.name}`, `sit ${dSit.py} / face ${dFac.py}`)}（${T("真北", "true")} ${m.doorFacingTrue}° / ${T("磁北", "mag")} ${m.doorFacingMag}°）</div>`;
+    `<div>🧭 <b>${T("入户门开向（户内朝门外）", "Front door facing (looking out)")}</b>：${FS.dir8(m.doorFacingTrue)} · ${T(`坐${dSit.name}向${dFac.name}`, `sit ${dSit.py} / face ${dFac.py}`)}（${T("真北", "true")} ${m.doorFacingTrue}° / ${T("磁北", "mag")} ${m.doorFacingMag}°）</div>` +
+    (pinLine.length ? `<div>🏠 <b>${T("室内形煞体检标点", "Interior check pins")}</b>：${pinLine.join(" · ")} <span class="hint">${T("（点“同步”并分析后出体检结论）", "(sync & analyse to run interior check)")}</span></div>`
+                    : `<div class="hint">${T("可选：点上方 🔥 灶台 / 🚽 卫浴 / 🪜 楼梯 并在图上点击，分析时会自动体检穿堂煞、火烧天门、厨卫紧邻与中宫煞。", "Optional: place Stove / Bath / Stairs pins above to auto-check through-hall, Qian-palace stove, adjacent kitchen-bath and central core sha.")}</div>`);
 }
 
 function setupApartmentUI() {
@@ -1404,7 +1417,8 @@ function setupApartmentUI() {
     e.target.value = "";
   });
   $("fpSampleBtn").addEventListener("click", () => { fpWb.loadSample(); });
-  $("fpClearBtn").addEventListener("click", () => { fpWb.clear(); });
+  $("fpClearBtn").addEventListener("click", () => { fpWb.clear(); st.fpInterior = null; save(); if (lastRun) render(); });
+  if ($("fpClearInBtn")) $("fpClearInBtn").addEventListener("click", () => { fpWb.clearInterior(); st.fpInterior = null; save(); if (lastRun) render(); });
   $("fpExportBtn").addEventListener("click", () => {
     const nm = (st.address || "apartment").replace(/[^a-zA-Z0-9\u4e00-\u9fa5_-]+/g, "_").slice(0, 32);
     fpWb.exportPng(`floorplan-luopan-${nm}.png`);
@@ -1414,11 +1428,12 @@ function setupApartmentUI() {
     st.aptBalconyDeg = fpLastMetrics.balconyTrue;
     st.aptDoorDir = String(fpLastMetrics.doorDirIdx);
     st.aptDoorDeg = fpLastMetrics.doorFacingTrue;
+    st.fpInterior = fpLastMetrics.interior || null;
     if (st.propType === "house") st.propType = "apt";
     const targetDeg = st.aptBasis === "door" ? fpLastMetrics.doorFacingTrue : fpLastMetrics.balconyTrue;
     setFacingTrue(targetDeg, false);
     save(); updateAptUI();
-    $("autoNote").textContent = T("已从户型图同步阳台朝向、入户门落宫与门开向！", "Synced balcony facing, door palace and door facing from floorplan!");
+    $("autoNote").textContent = T("已从户型图同步阳台朝向、入户门与室内标点！", "Synced balcony facing, front door and interior pins from floorplan!");
     if (lastRun) scheduleRun();
   });
   onSeg($("fpModeSeg"), v => fpWb.setMode(v));
@@ -2105,15 +2120,15 @@ function renderSummary(ev, family) {
       <div><h3>${T("两种都认为不好的", "Both readings say unhelpful")}</h3><div class="items">${agreeBad.length ? agreeBad.map(ni).join("") : `<div class="none">${T("没有", "None")}</div>`}</div>
         <h3>${T("峦头要注意的", "Landforms to watch")}</h3><div class="items">${worst.length ? worst.map(li).join("") : `<div class="none">${T("附近没有明显的煞", "No obvious problems nearby")}</div>`}</div></div>
     </div>
-    <p class="hint" style="margin-top:12px">${T("分数是本页按常见规则加减得出的参考分（60 分起），细节在下面各部分。先看峦头、后看理气：路冲按离门口多远扣分，很近的路冲、反弓路、反弓水和嫌恶设施算重煞，有重煞总分最多 44 分；水按离多远打折（100 米内算足、300 米内一半、600 米内四分之一，再远不计分），同一边的水只算一次；没填建成年份时飞星分只算一半。盘按建成（或大修）那一运起，星的好坏按现在的元运（2024–2043 年是九运）看，旧房子当年的旺山旺向等格局过了运就不再算分。分数只看得到地图上的东西，看不到邻居、房子本身的状况和室内格局，也不能拿房价来对。",
-      "Scores are this page's reference scores from common rules (starting at 60); the details are below. Landforms come before the flying stars: a T-junction loses more the closer it is to the door, and a very close T-junction, curving road, curving water or bad facility is a severe harm that caps the score at 44. Water counts less with distance (full within 100 m, half within 300 m, a quarter within 600 m, nothing beyond), and water on one side counts once. Without a build year the flying-star points count half. The chart is cast for the build (or renovation) period but its stars are judged by the current one (Period 9, 2024–2043), so an older home's patterns, such as prosperous mountain and facing, stop scoring once their period has passed. The score only sees what's on the map — not the neighbours, the condition of the house or its layout — and it can't be checked against sale prices.")}</p>`;
+    <p class="hint" style="margin-top:12px">${T("分数是本页按常见规则加减得出的参考分（60 分起），细节在下面各部分。先看峦头、后看理气：路冲按离门口多远扣分，很近的路冲、反弓路、锐角剪刀煞、反弓水和紧贴重嫌恶设施（不含普通社区教堂）算重煞，有重煞总分最多 44 分（外局重煞买后难改，亦影响转手流动性）；水按离多远打折（100 米内算足、300 米内一半、600 米内四分之一，再远不计分），同一边的水只算一次；没填建成年份时飞星分只算一半。盘按建成（或大修）那一运起，星的好坏按现在的元运（2024–2043 年是九运）看，旧房子当年的旺山旺向等格局过了运就不再算分。分数只看得到地图上的东西，看不到邻居、房子本身的状况和室内格局，也不能拿房价来对。",
+      "Scores are this page's reference scores from common rules (starting at 60); the details are below. Landforms come before the flying stars: a T-junction loses more the closer it is to the door, and a very close T-junction, reverse-bow road, acute scissors fork, curving water or adjacent heavy negative facility (excluding regular community churches) is a severe harm that caps the score at 44 (and may affect resale liquidity). Water counts less with distance (full within 100 m, half within 300 m, a quarter within 600 m, nothing beyond), and water on one side counts once. Without a build year the flying-star points count half. The chart is cast for the build (or renovation) period but its stars are judged by the current one (Period 9, 2024–2043), so an older home's patterns stop scoring once their period has passed. The score only sees what's on the map — not the neighbours, the condition of the house or its layout — and it can't be checked against sale prices.")}</p>`;
 }
 
 // ---------- 高层/平面公寓专项诊断卡片 ----------
 function renderApartment(ev, family) {
   const box = $("rApt");
   if (!box || !FP) return;
-  const hasAptData = st.propType === "apt" || st.aptDoorDir !== "" || st.aptDoorDeg != null || !!st.aptFloor;
+  const hasAptData = st.propType === "apt" || st.aptDoorDir !== "" || st.aptDoorDeg != null || !!st.aptFloor || !!st.fpInterior;
   if (!hasAptData) { box.hidden = true; return; }
   const bDeg = st.aptBalconyDeg != null ? st.aptBalconyDeg : (st.aptBasis === "balcony" ? trueFacing() : null);
   const diag = FP.diagnoseApartment({
@@ -2176,6 +2191,13 @@ function renderApartment(ev, family) {
       <p class="hint" style="margin-top:6px">${diag.dual.agree
         ? T("两套立向总分接近：不管按阳台还是按入户门论，这套公寓的整体底子比较一致。", "Both orientations score similarly — the apartment's overall quality is consistent under either school.")
         : T("两套立向分差较大：现代高层公寓若门开在密闭无窗走廊、阳台采光视野极佳，通常以「阳台立向」为主盘，同时看上面「入户门落宫」是否避开五黄二黑与衰星。", "The two orientations differ noticeably: when a high-rise door opens into a closed corridor while the balcony brings in light and views, modern Xuan Kong usually leads with the balcony chart while checking the door's palace above.")}</p>`;
+  }
+  const interiorFindings = (st.fpInterior && FP.diagnoseInterior) ? FP.diagnoseInterior({ interior: st.fpInterior, ev, mainKey: mainKey() }) : [];
+  if (interiorFindings.length) {
+    html += `<h3 style="margin-top:14px">${T("户型室内形煞体检（按户型图标点 · 不影响上方总分）", "Floorplan interior sha check (from your pins · reference only)")}</h3>
+      <div class="items" style="margin-top:6px">${interiorFindings.map(it =>
+        `<div class="it">${lvIcon(it.level)}<div><b>${esc(it.title)}</b><div class="d" style="margin-top:2px">${esc(it.detail)}</div></div></div>`
+      ).join("")}</div>`;
   }
   box.innerHTML = html;
 }
@@ -2256,7 +2278,18 @@ function renderForm(ev) {
     <p class="hint" style="margin-top:6px">${T("查过、附近没有的：", "Checked and not found nearby: ")}${esc(missing.join(en ? ", " : "、")) || "—"}</p>
     <h3>${T("峦头配合飞星（这一部分两种算法不同）", "Landforms with the flying stars (this part differs between the readings)")}</h3>
     <div class="lists2"><div><div class="group-h">${T("不对调", "Standard")}</div><div class="items">${xk(S)}</div></div>
-      <div><div class="group-h">${T("南北对调", "Flipped")}</div><div class="items">${xk(F)}</div></div></div>`;
+      <div><div class="group-h">${T("南北对调", "Flipped")}</div><div class="items">${xk(F)}</div></div></div>
+    <details style="margin-top:14px;font-size:13px;color:var(--ink-2)">
+      <summary style="cursor:pointer;font-weight:600">${T("📋 澳洲实地看房「硬风控」自查清单（卫星图看不到的 6 项）", "📋 On-site Australian inspection checklist (6 things maps can't see)")}</summary>
+      <ul style="margin:8px 0 0;padding-left:20px;line-height:1.7">
+        <li>${T("<b>独杆冲门（枪煞）</b>：站大门内往外看，门口近处是否有孤立电线杆、路灯或指示牌正对门中轴？（化解：门口双盆高植或矮屏偏开中轴）", "<b>Solitary pole (Pole sha)</b>: looking out the front door, is a streetlamp, power pole or sign pole right on the door centreline?")}</li>
+        <li>${T("<b>日常主气口与斧头柄车道</b>：全家若天天从车库内门进出，需留意车库朝向；Battle-axe（斧头柄后屋）留意长直私家车道是否直冲入户门。", "<b>Everyday entry &amp; battle-axe driveway</b>: note if the family enters daily via the garage internal door, and whether a long straight private driveway aims directly at a rear-lot entry.")}</li>
+        <li>${T("<b>穿堂直视</b>：站在大门能否一眼直穿后门或大阳台玻璃（阿德莱德 Character Home、墨尔本排屋、公寓高发）？（化解：玄关屏风/矮柜/绿植）", "<b>Through-hall sightline</b>: can you see straight from the front door out a back door or balcony glass? If so, break the line with a foyer screen or console.")}</li>
+        <li>${T("<b>楼梯压门 / 压卧</b>：澳洲两层 Project Home / Townhouse 常见楼梯直冲大门或压在床上方；睡床宜直接移出楼梯投影区。", "<b>Stairs facing door / above bed</b>: common in two-storey project homes &amp; townhouses; keep beds clear of the stair footprint.")}</li>
+        <li>${T("<b>跨层叠压（二楼卫浴）</b>：检查二楼马桶是否正压在一楼大门上方（秽气压门）或一楼灶台上方（跨层灶马同宫）。", "<b>Two-storey vertical stacking</b>: check whether an upstairs toilet sits directly above the ground-floor front door or stove.")}</li>
+        <li>${T("<b>缺角、架空与流动性提醒</b>：L 型户型留意缺角，昆士兰高架木屋/陡坡屋留意“头重脚轻”；明显外局硬伤（路冲、反弓、高压线）往往折价出售，但也直接影响未来转手流动性，<b>便宜莫贪</b>。", "<b>Missing corners, elevated frames &amp; liquidity</b>: note pronounced L-shape cutouts or top-heavy elevated homes; major external defects often come with a price discount but can hurt future resale liquidity.")}</li>
+      </ul>
+    </details>`;
   $("rForm").onclick = e => { const a = e.target.closest("a[data-focus]"); if (a) focusFeature(a.dataset.focus); };
 }
 

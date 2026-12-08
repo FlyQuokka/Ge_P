@@ -240,6 +240,144 @@
     return { doorPalace, doorHeading, dual, floorFit };
   }
 
+  // ---------- 室内形煞自动体检（基于户型图工作台标点：穿堂煞 / 中宫煞 / 灶位煞 / 厨卫水火 / 秽气压门 / 楼梯压门） ----------
+  function diagnoseInterior({ interior, ev, mainKey }) {
+    const FS = window.FengShui;
+    if (!FS || !interior) return [];
+    const M = ev && ev.methods ? ev.methods[mainKey] : null;
+    const flp = mainKey === "flip";
+    const out = [];
+    const triOf = dirIdx => {
+      if (dirIdx == null || !M || !M.view || !M.view.dirs[dirIdx]) return null;
+      return M.view.dirs[dirIdx].trigram;
+    };
+    const palaceTxt = dirIdx => {
+      const dn = FS.dirName(dirIdx);
+      const tri = triOf(dirIdx);
+      const stdTri = ev && ev.methods && ev.methods.std && ev.methods.std.view.dirs[dirIdx] ? ev.methods.std.view.dirs[dirIdx].trigram : tri;
+      if (!tri) return T(`${dn}宫`, `${dn} sector`);
+      const tn = FS.tName(tri);
+      return (flp && tri !== stdTri)
+        ? T(`${dn}宫（南北对调按${tn}宫算）`, `${dn} (${tn} under N–S flip)`)
+        : T(`${dn}宫（${tn}）`, `${dn} (${tn})`);
+    };
+
+    // 1. 穿堂煞（IF-02）：入户门与主阳台/大窗相对屋心近乎 180° 直通
+    if (interior.doorBalconyAngle != null && interior.doorBalconyAngle >= 155) {
+      out.push({
+        id: "IF-02", level: "warn",
+        title: T(`疑似穿堂煞（门与主阳台夹角 ${Math.round(interior.doorBalconyAngle)}°）`,
+                 `Possible through-hall alignment (${Math.round(interior.doorBalconyAngle)}° door-to-balcony)`),
+        detail: T("入户门与主阳台/后窗近乎成一直线。现场核对：站在门口能否一眼直望阳台玻璃？若中间无实墙、转角或柜体阻隔，易气直进直出。化解（木）：玄关设屏风、矮柜或高绿植破直视。",
+                  "Front door and main balcony/rear window sit nearly opposite. Check if you have an unobstructed straight sightline — if so, break it with a foyer screen, low cabinet or tall plant.")
+      });
+    }
+
+    const stv = interior.stove, toi = interior.toilet, str = interior.stairs;
+    // 2. 中宫煞（IF-01 楼梯穿心 / IF-04 卫浴居中 / IF-12 厨房居中）
+    if (str && str.inCenter) {
+      out.push({
+        id: "IF-01", level: "warn",
+        title: T("楼梯穿心煞（楼梯落全屋中宫）", "Central stairs (stairs in the home's centre)"),
+        detail: T("楼梯位于全屋中心太极位（澳洲两层新房/联排常见），上下走动频繁，传统认为中宫宜静不宜动。化解（土）：选用稳重踏实的地面与扶手材质、保持中庭明亮整洁。",
+                  "Stairs occupy the central sector (common in Australian two-storey project homes & townhouses). Anchor the centre visually with grounded, steady Earth materials and calm lighting.")
+      });
+    }
+    if (toi && toi.inCenter) {
+      out.push({
+        id: "IF-04", level: "warn",
+        title: T("卫浴居中煞（厕占中宫）", "Central bathroom (toilet in the home's centre)"),
+        detail: T("卫生间/马桶落在全屋正中核心区，水汽与秽气易向四周扩散。化解（土）：强力排风除湿、随手关门盖马桶盖、保持极度干爽明亮。",
+                  "Bathroom sits at the core of the plan. Keep it dry, bright, spotless and well-ventilated, with lid down and door closed.")
+      });
+    }
+    if (stv && stv.inCenter) {
+      out.push({
+        id: "IF-12", level: "warn",
+        title: T("厨房居中煞（火烧心）", "Central kitchen / stove in the centre"),
+        detail: T("灶台落在全屋正中（现代开放式岛台户型常见），火气集中于核心。化解（土、水）：强化抽油烟机排烟、台面与背墙多用温和米白/浅土色系、减少明火燥气。",
+                  "Stove sits in the central zone (common in open-plan designs). Keep ventilation strong and favour calm neutral/Earth tones around the cooking area.")
+      });
+    }
+
+    // 3. 灶位煞（IF-14）：经经典核查，严格区分「乾宫火烧天门（各派共识忌）」与「艮宫（火生土 vs 火烧子孙山，流派有争议）」
+    if (stv && !stv.inCenter && stv.dirIdx != null) {
+      const tri = triOf(stv.dirIdx);
+      if (tri === "qian") {
+        out.push({
+          id: "IF-14-QIAN", level: "warn",
+          title: T(`灶位煞 · 火烧天门 · 灶落${palaceTxt(stv.dirIdx)}`,
+                   `Inauspicious stove: 'Fire at Heaven's Gate' · ${palaceTxt(stv.dirIdx)}`),
+          detail: T("传统各派共识忌讳：乾宫属金（天门，象征男主人/长辈），灶台属火，火克金易显燥耗。化解：装修可优先移灶；不便改动时可用土色系（米黄/浅棕/石材）背墙与台面通关（火生土、土生金），加强排烟、避大红电器装饰。",
+                    "Widely noted across classical schools: Qian (Metal) meets strong stove Fire. Where relocation isn't feasible, buffer with Earth-tone stone/tile splashbacks (Fire → Earth → Metal), strong extraction and avoid bright red accents.")
+        });
+      } else if (tri === "gen") {
+        out.push({
+          id: "IF-14-GEN", level: "info",
+          title: T(`灶落艮宫 · 两派看法不同 · ${palaceTxt(stv.dirIdx)}`,
+                   `Stove in Gen sector — split classical views · ${palaceTxt(stv.dirIdx)}`),
+          detail: T("此位在传统风水中存在明显分歧：① 一派按五行「火生土」论平稳/中吉；② 另一派称「火烧子孙山 / 表鬼门」，担心烈火焦土、扰动静位。不必过度恐慌，但忌逢流年五黄/二黑叠临；可用土色系瓷砖、保持干净通风及明灶避对水槽来兼顾调和。",
+                    "Classical schools differ here: one reads Fire-nourishing-Earth as steady/benign, while another flags 'Fire on the Mountain' for excess dry heat. No need to panic — just keep it clean, airy, avoid stove-facing-sink, and use calm Earth tones.")
+        });
+      }
+    }
+
+    // 4. 厨卫紧邻（IF-09-A）& 灶马同宫（CL-01）
+    if (stv && toi) {
+      if (interior.stoveToiletDist != null && interior.stoveToiletDist < 0.18) {
+        out.push({
+          id: "IF-09-A", level: "warn",
+          title: T("厨卫紧邻（水火相射）", "Kitchen & bathroom adjacent (Fire next to Water)"),
+          detail: T("灶台与卫生间距离很近或共墙紧贴（澳洲排屋、公寓、联排高频格局），水火直接相邻。化解（木通关）：利用「水生木、木生火」，在动线旁点缀绿植或木质元素，卫浴常关门。",
+                    "Stove and bathroom sit very close or share a wall (common in terraces & flats). Bridge Fire and Water with Wood elements (plants/timber) and keep the bathroom door shut.")
+        });
+      } else if (!stv.inCenter && !toi.inCenter && stv.dirIdx === toi.dirIdx) {
+        out.push({
+          id: "CL-01", level: "warn",
+          title: T(`灶马同宫 · 同层 · 均落${palaceTxt(stv.dirIdx)}`,
+                   `Stove & toilet in same sector · ${palaceTxt(stv.dirIdx)}`),
+          detail: T("灶台与马桶落在同一八卦宫位，同宫水火混杂。化解（木）：卫浴保持干爽关门，适度以木质/绿植元素缓冲。（若是两层屋，也请实地核对二楼卫生间是否正压一楼灶台。）",
+                    "Stove and toilet occupy the same compass palace. Keep the bathroom dry/closed and bridge with Wood touches; in two-storey homes also check vertical stacking.")
+        });
+      }
+    }
+
+    // 5. 秽气压门（IF-13）：卫浴与入户门同宫或紧贴
+    if (toi && interior.doorDirIdx != null) {
+      const closeDoor = interior.toiletDoorDist != null && interior.toiletDoorDist < 0.18;
+      if (closeDoor || (!toi.inCenter && toi.dirIdx === interior.doorDirIdx)) {
+        out.push({
+          id: "IF-13", level: "warn",
+          title: T(`秽气压门 · 卫浴与入户门${closeDoor ? "紧邻" : "同落" + palaceTxt(toi.dirIdx)}`,
+                   `Toilet near / in same sector as front door · ${palaceTxt(toi.dirIdx)}`),
+          detail: T("卫生间靠近大门或与纳气口同宫（若是两层屋且二楼马桶正压一楼大门上方则更重）。化解：卫浴随手关门盖盖、保持干燥通风，玄关保持长明暖光。",
+                    "Bathroom sits adjacent to or in the same palace as the front door (stronger if an upstairs toilet sits directly above the entry). Keep it dry/closed and keep the foyer bright and warm.")
+        });
+      }
+    }
+
+    // 6. 楼梯近/压入户门（IF-7）
+    if (str && interior.stairsDoorDist != null && interior.stairsDoorDist < 0.22) {
+      out.push({
+        id: "IF-7", level: "warn",
+        title: T("楼梯近/压入户门", "Stairs close to / facing the front door"),
+        detail: T("楼梯口紧邻入户门（澳洲两层 Project Home / Townhouse 常见）。现场核对是否正冲大门或从门顶压过；化解（木）：设玄关矮柜/屏风缓冲、梯脚铺地毯、门口加强照明抬气。",
+                  "Stairs sit right beside or above the entry (common in Australian two-storey homes). Check if they descend straight at the door; buffer with a rug, screen/console and bright entry light.")
+      });
+    }
+
+    const anyPin = !!(stv || toi || str);
+    if (!out.length && anyPin) {
+      out.push({
+        id: "INTERIOR-OK", level: "good",
+        title: T("已标室内功能区未见明显形煞", "No major interior sha detected for marked spots"),
+        detail: T("按当前户型图标点，未见穿堂直冲、中宫煞、火烧天门、厨卫紧邻、灶马同宫或秽气压门。",
+                  "Based on your marked pins, no through-hall, central core sha, Qian-palace stove, adjacent kitchen-bath, or toilet-at-entry conflicts were triggered.")
+      });
+    }
+    return out;
+  }
+
   // ---------- 内置示例澳洲公寓户型图（纯本地 SVG，零网络请求） ----------
   function sampleFloorplanDataUrl() {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" width="760" height="540">
@@ -321,6 +459,10 @@
       balcony: { x: 0.85, y: 0.40 },
       doorPos: { x: 0.41, y: 0.84 },
       doorOut: { x: 0.41, y: 0.96 },
+      // 可选室内功能区标点（不点不显示，点后自动做室内形煞体检）
+      stove:   null,
+      toilet:  null,
+      stairs:  null,
       northA:  null,        // 校准指北针起点（屏幕坐标）
       northB:  null,        // 校准指北针终点（屏幕坐标）
       dragging: null,
@@ -386,6 +528,26 @@
       const doorFacingTrue = bearingCanvas(dp, dout);
       const doorPosMag = norm(doorPosTrue - W.decl);
       const doorDirIdx = FS ? FS.dirIndex(doorPosMag) : Math.floor(norm(doorPosMag + 22.5) / 45) % 8;
+      const pinInfo = pt => {
+        if (!pt) return null;
+        const cp = imgToCanvas(pt);
+        const trueB = bearingCanvas(c, cp);
+        const magB = norm(trueB - W.decl);
+        const dirIdx = FS ? FS.dirIndex(magB) : Math.floor(norm(magB + 22.5) / 45) % 8;
+        const distNorm = Math.hypot(pt.x - W.center.x, pt.y - W.center.y);
+        return { trueDeg: r1(trueB), magDeg: r1(magB), dirIdx, inCenter: distNorm <= 0.14 };
+      };
+      const angDiff = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
+      const interior = {
+        doorDirIdx,
+        doorBalconyAngle: r1(angDiff(balconyTrue, doorPosTrue)),
+        stove: pinInfo(W.stove),
+        toilet: pinInfo(W.toilet),
+        stairs: pinInfo(W.stairs),
+        stoveToiletDist: W.stove && W.toilet ? r1(Math.hypot(W.stove.x - W.toilet.x, W.stove.y - W.toilet.y) * 100) / 100 : null,
+        toiletDoorDist: W.toilet ? r1(Math.hypot(W.toilet.x - W.doorPos.x, W.toilet.y - W.doorPos.y) * 100) / 100 : null,
+        stairsDoorDist: W.stairs ? r1(Math.hypot(W.stairs.x - W.doorPos.x, W.stairs.y - W.doorPos.y) * 100) / 100 : null
+      };
       return {
         rot: r1(norm(W.rot)),
         balconyTrue: r1(balconyTrue),
@@ -394,7 +556,8 @@
         doorPosMag: r1(doorPosMag),
         doorDirIdx,
         doorFacingTrue: r1(doorFacingTrue),
-        doorFacingMag: r1(norm(doorFacingTrue - W.decl))
+        doorFacingMag: r1(norm(doorFacingTrue - W.decl)),
+        interior
       };
     }
 
@@ -575,11 +738,14 @@
       ctx.restore();
       drawArrow(dp, dout, "#0f766e", 3.5);
 
-      // 5. 四个可拖动控制柄
+      // 5. 四个基础控制柄 + 可选室内功能区标点（灶台 / 卫生间 / 楼梯）
       drawHandle(c, "#c8402a", "#fff", T("屋心", "Centre"), 8.5, false);
       drawHandle(b, "#f59e0b", "#fff", T("阳台/采光向", "Balcony"), 7.5, false);
       drawHandle(dp, "#2563eb", "#fff", T("入户门", "Door"), 7.5, false);
       drawHandle(dout, "#0f766e", "#fff", T("门开向", "Door faces"), 7, true);
+      if (W.stove)  drawHandle(imgToCanvas(W.stove),  "#e11d48", "#fff", T("灶台", "Stove"), 7, false);
+      if (W.toilet) drawHandle(imgToCanvas(W.toilet), "#7c3aed", "#fff", T("卫生间", "Bath"), 7, true);
+      if (W.stairs) drawHandle(imgToCanvas(W.stairs), "#475569", "#fff", T("楼梯", "Stairs"), 7, false);
 
       // 指北针校准辅助线
       if (W.mode === "north" && W.northA && W.northB) {
@@ -598,6 +764,9 @@
         ["doorPos", imgToCanvas(W.doorPos)],
         ["doorOut", imgToCanvas(W.doorOut)]
       ];
+      if (W.stove)  pts.push(["stove",  imgToCanvas(W.stove)]);
+      if (W.toilet) pts.push(["toilet", imgToCanvas(W.toilet)]);
+      if (W.stairs) pts.push(["stairs", imgToCanvas(W.stairs)]);
       let best = null, minD = 22;
       for (const [k, q] of pts) {
         const d = Math.hypot(p.x - q.x, p.y - q.y);
@@ -624,6 +793,9 @@
       }
       if (W.mode === "center") { W.center = canvasToImg(p.x, p.y); W.dragging = "center"; notify(); return; }
       if (W.mode === "balcony") { W.balcony = canvasToImg(p.x, p.y); W.dragging = "balcony"; notify(); return; }
+      if (W.mode === "stove") { W.stove = canvasToImg(p.x, p.y); W.dragging = "stove"; notify(); return; }
+      if (W.mode === "toilet") { W.toilet = canvasToImg(p.x, p.y); W.dragging = "toilet"; notify(); return; }
+      if (W.mode === "stairs") { W.stairs = canvasToImg(p.x, p.y); W.dragging = "stairs"; notify(); return; }
       if (W.mode === "door") {
         // 点入户门位置时，同时保持原门开向向量平移，方便只拖一次门开向箭头
         const oldP = imgToCanvas(W.doorPos), oldO = imgToCanvas(W.doorOut);
@@ -683,6 +855,9 @@
           W.balcony = preset && preset.balcony ? { ...preset.balcony } : { x: 0.82, y: 0.50 };
           W.doorPos = preset && preset.doorPos ? { ...preset.doorPos } : { x: 0.38, y: 0.80 };
           W.doorOut = preset && preset.doorOut ? { ...preset.doorOut } : { x: 0.38, y: 0.94 };
+          W.stove   = preset && preset.stove   ? { ...preset.stove }   : null;
+          W.toilet  = preset && preset.toilet  ? { ...preset.toilet }  : null;
+          W.stairs  = preset && preset.stairs  ? { ...preset.stairs }  : null;
           resize();
           notify();
           resolve(getMetrics());
@@ -710,14 +885,22 @@
         center:  { x: 0.48, y: 0.50 },
         balcony: { x: 0.88, y: 0.39 },
         doorPos: { x: 0.41, y: 0.84 },
-        doorOut: { x: 0.41, y: 0.95 }
+        doorOut: { x: 0.41, y: 0.95 },
+        stove:   { x: 0.55, y: 0.73 },
+        toilet:  { x: 0.70, y: 0.73 },
+        stairs:  null
       });
     }
 
     function clear() {
       W.img = null; W.rot = 0; W.northA = null; W.northB = null;
+      W.stove = null; W.toilet = null; W.stairs = null;
       resize();
       if (onUpdate) onUpdate(null);
+    }
+    function clearInterior() {
+      W.stove = null; W.toilet = null; W.stairs = null;
+      notify();
     }
 
     function exportPng(filename) {
@@ -741,6 +924,7 @@
       loadFile,
       loadSample,
       clear,
+      clearInterior,
       exportPng,
       setRot(deg) { W.rot = norm(deg); notify(); },
       setMode(m) { W.mode = m; W.northA = null; W.northB = null; render(); },
@@ -766,6 +950,7 @@
     buildingFaces,
     floorElement,
     diagnoseApartment,
+    diagnoseInterior,
     createWorkbench
   };
 })();
