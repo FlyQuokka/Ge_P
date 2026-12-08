@@ -514,7 +514,7 @@
         <div class="fp-readout" id="fpReadout" hidden></div>
       </div>
     </details>
-    <p class="hint" style="margin-top:12px" data-en="Phone compasses usually show true north (the iPhone default); a luopan or a plain compass points to magnetic north. The page converts between them using the World Magnetic Model. Note: Australian agents use 'north-facing' for rear sunlight (the front door often faces south) — enter your actual front door or main open-vista bearing (or garage entry if used daily). If major renovations were done (new roof, new front door), enter that year.">手机指南针一般显示真北（iPhone 默认）；罗盘、普通指南针指磁北。页面按世界地磁模型换算。<b>澳洲买房提醒</b>：中介常说的 “North-facing（朝北）” 多指后院/客厅朝北晒太阳，大门反而可能朝南，这里请按实际大门或主采光气口填；若全家天天从车库内门进出，也可核对车库入口方向。房子大修过（换屋顶、换大门）请填大修年份。</p>
+    <p class="hint" style="margin-top:12px" data-en="Phone compasses usually show true north (the iPhone default); a luopan or a plain compass points to magnetic north. The page converts between them using the World Magnetic Model. Note: in Australian listings 'north-facing' usually means the backyard or living areas get the northern sun, while the front door often faces south. For a house, enter the direction looking out from the front (usually the front door, on the street side); the sunny back is usually not the 'facing' (some practitioners do take the brightest, most open side — schools differ). A garage the family uses every day is the everyday door, but it does not change the home's orientation. If major renovations were done (new roof, new front door), enter that year.">手机指南针一般显示真北（iPhone 默认）；罗盘、普通指南针指磁北。页面按世界地磁模型换算。<b>澳洲买房提醒</b>：中介常说的 “North-facing（朝北）” 多指后院 / 客厅朝北晒太阳，大门反而常朝南。独栋屋一般按房子正面（大门、对着街那一面）往外看来填；后院晒太阳那一面一般不当“向”（也有一派主张以最亮、最开阔的一面立向，流派不同）。全家天天从车库进出的话，车库门算常用的门，但不改变房子的坐向。房子大修过（换屋顶、换大门）请填大修年份。</p>
   </section>
 
   <!-- ③ 八字与紫微（全家多人） -->
@@ -653,10 +653,10 @@
 <script src="assets/cn_districts.js?v=1"></script>
 <script src="assets/birth.js?v=3"></script>
 <script src="assets/ziwei.js?v=3"></script>
-<script src="assets/fengshui.js?v=14"></script>
+<script src="assets/fengshui.js?v=15"></script>
 <script src="assets/au_address.js?v=6"></script>
 <script src="assets/reverse_hunt.js?v=7"></script>
-<script src="assets/floorplan.js?v=5"></script>
+<script src="assets/floorplan.js?v=6"></script>
 <script>
 "use strict";
 // ============================================================
@@ -2282,13 +2282,14 @@ function renderForm(ev) {
     <details style="margin-top:14px;font-size:13px;color:var(--ink-2)">
       <summary style="cursor:pointer;font-weight:600">${T("📋 澳洲实地看房「硬风控」自查清单（卫星图看不到的 6 项）", "📋 On-site Australian inspection checklist (6 things maps can't see)")}</summary>
       <ul style="margin:8px 0 0;padding-left:20px;line-height:1.7">
-        <li>${T("<b>独杆冲门（枪煞）</b>：站大门内往外看，门口近处是否有孤立电线杆、路灯或指示牌正对门中轴？（化解：门口双盆高植或矮屏偏开中轴）", "<b>Solitary pole (Pole sha)</b>: looking out the front door, is a streetlamp, power pole or sign pole right on the door centreline?")}</li>
+        <li>${T("<b>独杆冲门（枪煞）</b>：站大门内往外看，门口近处是否有孤立电线杆、路灯或指示牌正对门中轴？（化解：门口双盆高植或矮屏偏开中轴）", "<b>Solitary pole (Pole sha)</b>: looking out the front door, is a streetlamp, power pole or sign pole right on the door centreline? (Fix: a pair of tall pot plants at the door, or a low screen set off the centreline.)")}</li>
         <li>${T("<b>日常主气口与斧头柄车道</b>：全家若天天从车库内门进出，需留意车库朝向；Battle-axe（斧头柄后屋）留意长直私家车道是否直冲入户门。", "<b>Everyday entry &amp; battle-axe driveway</b>: note if the family enters daily via the garage internal door, and whether a long straight private driveway aims directly at a rear-lot entry.")}</li>
         <li>${T("<b>穿堂直视</b>：站在大门能否一眼直穿后门或大阳台玻璃（阿德莱德 Character Home、墨尔本排屋、公寓高发）？（化解：玄关屏风/矮柜/绿植）", "<b>Through-hall sightline</b>: can you see straight from the front door out a back door or balcony glass? If so, break the line with a foyer screen or console.")}</li>
         <li>${T("<b>楼梯压门 / 压卧</b>：澳洲两层 Project Home / Townhouse 常见楼梯直冲大门或压在床上方；睡床宜直接移出楼梯投影区。", "<b>Stairs facing door / above bed</b>: common in two-storey project homes &amp; townhouses; keep beds clear of the stair footprint.")}</li>
         <li>${T("<b>跨层叠压（二楼卫浴）</b>：检查二楼马桶是否正压在一楼大门上方（秽气压门）或一楼灶台上方（跨层灶马同宫）。", "<b>Two-storey vertical stacking</b>: check whether an upstairs toilet sits directly above the ground-floor front door or stove.")}</li>
-        <li>${T("<b>缺角、架空与流动性提醒</b>：L 型户型留意缺角，昆士兰高架木屋/陡坡屋留意“头重脚轻”；明显外局硬伤（路冲、反弓、高压线）往往折价出售，但也直接影响未来转手流动性，<b>便宜莫贪</b>。", "<b>Missing corners, elevated frames &amp; liquidity</b>: note pronounced L-shape cutouts or top-heavy elevated homes; major external defects often come with a price discount but can hurt future resale liquidity.")}</li>
+        <li>${T("<b>缺角、架空与流动性提醒</b>：L 型户型留意缺角，昆士兰高架木屋/陡坡屋留意“头重脚轻”；明显外局硬伤（路冲、反弓、高压线）往往折价出售，但也直接影响未来转手流动性，<b>便宜莫贪</b>。", "<b>Missing corners, elevated frames &amp; liquidity</b>: note pronounced L-shape cutouts or top-heavy elevated homes; major external defects (T-junction, reverse bow, high-voltage lines) often come with a price discount but can hurt future resale liquidity — <b>cheap is not always a bargain</b>.")}</li>
       </ul>
+      <p class="hint" style="margin:6px 0 0">${T("这 6 项是现代风水和澳洲看房经验的做法——古书写不到现代的车库、斧头柄地块和两层新房，所以按现代的做法看；现场看到了再结合距离、是否正对来判断，不必一见到就慌。", "These six follow modern feng shui and Australian inspection practice — the old texts never met garages, battle-axe blocks or two-storey project homes, so modern practice leads here. Judge what you see by distance and whether it truly lines up — no need to panic at first sight.")}</p>
     </details>`;
   $("rForm").onclick = e => { const a = e.target.closest("a[data-focus]"); if (a) focusFeature(a.dataset.focus); };
 }

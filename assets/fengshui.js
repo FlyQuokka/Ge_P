@@ -792,9 +792,14 @@
       why: ["阴气重", "heavy yin energy"] },
     { id: "funeral", match: t => ["funeral_hall", "crematorium", "mortuary"].includes(t.amenity) || t.shop === "funeral_directors",
       zh: "殡仪馆 / 火葬场", en: "Funeral home / crematorium", r: [150, 400, 800], why: ["阴气、晦气重", "yin energy and mourning"] },
-    { id: "worship", match: t => t.amenity === "place_of_worship", zh: "教堂 / 寺庙", en: "Church / temple", r: [-1, 60, 200],
-      why: ["传统有“神前庙后”之忌，但澳洲社区教堂平日多清幽、与传统庙宇不同（不作重煞封顶）；主要留意尖顶是否正对窗门、周日停车与钟声",
-            "traditionally avoided right in front or behind, though quiet Australian community churches differ from temples (not hard-capped); mainly check spire sightlines, Sunday parking and bells"] },
+    // 宗教场所分两类（2026-12-08 核对 Gemini 时补上：它的说明说“区分传统寺庙与社区教堂”，程序却没分）：
+    // 佛寺、道观、民间庙宇、印度教 / 神道寺庙按传统“神前庙后”算（紧贴算重煞）；教堂、清真寺等其他宗教场所从轻（不算重煞；用户 2026-12-09：好的教堂对能量有提升，理论会进化）
+    { id: "temple", match: t => t.amenity === "place_of_worship" && /^(buddhist|taoist|chinese_folk|confucian|hindu|shinto)$/.test(t.religion || ""),
+      zh: "寺庙 / 宫观", en: "Temple", r: [60, 200, 500],
+      why: ["神前庙后不宜居：寺庙、宫观香火旺、气场强，正对或紧贴更忌", "traditionally you avoid living right in front of or behind a temple"] },
+    { id: "worship", match: t => t.amenity === "place_of_worship", zh: "教堂等宗教场所", en: "Church / other place of worship", r: [-1, 60, 200],
+      why: ["古书有“神前庙后”之忌；按现代的看法，平日清静、维护得好的教堂不一定是坏事，有人认为反而能让周边气场更好，所以本页从轻算（不算重煞），主要留意尖顶是否正对门窗、周日停车和钟声",
+            "older texts warn against living right in front of or behind a place of worship; the modern view is that a quiet, well-kept church is not necessarily a bad neighbour, and some feel it lifts the area's energy, so this page treats it lightly (never a severe harm). Mainly check whether a spire faces your door or windows, Sunday parking and bells"] },
     { id: "substation", match: t => t.power === "substation" || t.power === "plant", zh: "变电站", en: "Substation", r: [50, 150, 400],
       why: ["电磁场和嗡嗡声，属火煞", "electromagnetic field and hum (a 'fire' harm)"] },
     { id: "powerline", match: t => t.power === "line", zh: "高压线", en: "High-voltage line", r: [50, 150, 400],
@@ -824,8 +829,9 @@
     ? T("离得远，只提一句、不计分。", " It is far away, so it is noted but not scored.")
     : T(`离得比较远，按${w === 0.5 ? "一半" : "四分之一"}算分（100 米内算足、300 米内一半、600 米内四分之一；海的范围大 4 倍，小溪、池塘小一半）。`,
         ` It is some way off, so it counts ${w === 0.5 ? "half" : "a quarter"} (full within 100 m, half within 300 m, a quarter within 600 m; four times further for the sea, half as far for creeks and ponds).`);
-  // 分数规则的版本：找房页存着的结果版本不一样就重查（1 = 2026-12-06 以前；2 = 峦头优先；3 = 2026-12-07 起星按现运；4 = 2026-12-08 剪刀煞/邻屋角煞/工业区/卷帘水/教堂中性校准）
-  const SCORE_VERSION = 4;
+  // 分数规则的版本：找房页存着的结果版本不一样就重查（1 = 2026-12-06 以前；2 = 峦头优先；3 = 2026-12-07 起星按现运；4 = 2026-12-08 剪刀煞/邻屋角煞/工业区/卷帘水/教堂中性校准；
+  // 5 = 2026-12-08 核对后：寺庙和教堂分开算；环岛、匝道照旧算剪刀煞，用户 2026-12-09 定的）
+  const SCORE_VERSION = 5;
   const relPos = (b, facing) => { const r = norm(b - facing); return r <= 45 || r >= 315 ? "front" : r >= 135 && r <= 225 ? "back" : r < 180 ? "right" : "left"; };
   const REL_TEXT = { front: ["前方", "in front"], back: ["后方", "behind"], left: ["左边（青龙方）", "on the left (Green Dragon side)"],
                      right: ["右边（白虎方）", "on the right (White Tiger side)"] };
@@ -937,7 +943,8 @@
               detail: T(`${nm}${deadEnd ? "（直尽头路，按中轴几何判定）" : ""}有一段约 ${Math.round(run)} 米的直路，路的尽头正对房子，相距约 ${Math.round(hitAlong)} 米。路冲是峦头里最忌的一种：车灯、车流直冲大门，气急不聚。实勘三问：车速快慢？离门多远？正冲大门/卧室还是车库？` +
                         (severe ? `离得这么近是重煞：飞星再好，总分也最多 ${SEVERE_CAP} 分（亦容易影响未来转手流动性）。` : "") + `常见化解：土/木元素缓冲（门口种树、密绿篱、低屏或围墙）。`,
                         `${nm}${deadEnd ? " (straight cul-de-sac, judged by actual geometry)" : ""} runs straight for about ${Math.round(run)} m and ends pointing at the home, about ${Math.round(hitAlong)} m away. ` +
-                        `Check traffic speed, distance, and whether it aims at the front door/bedroom or garage. ` +
+                        `This is one of the most-avoided forms: headlights and traffic rush straight at the door, and energy rushes in without settling. ` +
+                        `On site, check three things: how fast the traffic is, how far it is, and whether it aims at the front door, a bedroom or the garage. ` +
                         (severe ? `This close it is a severe harm: score is capped at ${SEVERE_CAP} (and may hurt future resale liquidity). ` : "") + `Common fixes: dense hedge, trees, low screen or wall in front.`),
               geo: [[toLL(E[0] - dir0[0] * run, E[1] - dir0[1] * run), toLL(E[0], E[1]), toLL(E[0] + dir0[0] * hitAlong, E[1] + dir0[1] * hitAlong)]] });
       }
@@ -988,6 +995,7 @@
           detail: T(`房子在弯路的外侧（转弯约 ${Math.round(c.turn)}°，离房子约 ${Math.round(c.d)} 米），像弓背对着房子，叫“反弓煞”，主是非、破财，夜间车灯与失控车辆也易扫向屋前。` +
                     (severe ? `离得这么近是重煞：总分最多 ${SEVERE_CAP} 分（亦可能影响转手流动性）。` : "") + `化解：围墙、密绿篱、遮光帘（木/水柔和围合）。`,
                     `The home sits on the outside of the bend (about ${Math.round(c.turn)}°, ${Math.round(c.d)} m away), like the back of a bow aimed at it. ` +
+                    `Said to bring disputes and losses; at night headlights, and any car that runs wide, sweep towards the front of the home. ` +
                     (severe ? `This close it is a severe harm: the score is capped at ${SEVERE_CAP} (and may affect resale liquidity). ` : "") + `Fixes: wall, dense hedge and blackout curtains.`),
           geo: [[toLL(c.x, c.y)]] });
       }
@@ -1036,10 +1044,10 @@
         level: sev ? "bad" : "warn", pts: sev ? -10 : -5, sha: true, severe: sev,
         bearing: bearingXY(V[0], V[1]), dist: dv,
         title: T(`剪刀煞：${n1} 与 ${n2} 锐角夹屋`, `Scissors junction: ${n1} & ${n2}`),
-        detail: T(`两条路在距离约 ${Math.round(dv)} 米处呈约 ${Math.round(ang)}° 锐角交汇，房子落在尖角楔形内侧（传统称“剪刀煞”，经典以小于 90° 为锐角、60° 以内更重）。注意两面车流噪音与夜间车灯，卧室宜避开尖角侧。` +
+        detail: T(`两条路在距离约 ${Math.round(dv)} 米处呈约 ${Math.round(ang)}° 锐角交汇，房子落在尖角楔形内侧（现代风水书常说的“剪刀煞”；夹角越尖、离得越近越重。本页把小于 75° 算剪刀煞、小于 55° 且 35 米以内算重煞，这两个门槛是本页定的）。注意两面车流噪音与夜间车灯，卧室宜避开尖角侧。` +
                   (sev ? `夹角尖且离得近属重煞：总分最多 ${SEVERE_CAP} 分（亦影响转手流动性）。` : "") + `化解：尖端种密绿篱做圆弧围合（木）。`,
-                  `Two roads meet at a sharp ~${Math.round(ang)}° wedge about ${Math.round(dv)} m away, with the home inside the acute fork ('scissors sha'; sharpest under 60°). ` +
-                  (sev ? `This sharp and close it is a severe harm: score is capped at ${SEVERE_CAP}. ` : "") + `Fixes: rounded dense hedging at the apex and placing bedrooms away from the fork.`),
+                  `Two roads meet at a sharp ~${Math.round(ang)}° wedge about ${Math.round(dv)} m away, with the home inside the acute fork (what modern feng shui books call 'scissors sha'. The sharper and closer, the stronger: this page counts under 75°, and treats under 55° within 35 m as severe — thresholds set by this page). Watch for traffic noise on two sides and headlights at night, and keep bedrooms away from the point. ` +
+                  (sev ? `This sharp and close it is a severe harm: score is capped at ${SEVERE_CAP} (and may affect resale liquidity). ` : "") + `Fixes: rounded dense hedging at the apex.`),
         geo: [[toLL(V[0], V[1])]] });
     }
     // 邻屋角煞（EF-03）：OSM 45 米内邻栋建筑的凸出外墙尖角（45°–115°）正指自家
@@ -1222,7 +1230,7 @@
       const facingIt = Math.abs(((norm(b - facing) + 180) % 360) - 180) <= 30;
       const behind = Math.abs(((norm(b - facing - 180) + 180) % 360) - 180) <= 30;
       let extra = "";
-      if (level !== "bad" && (facingIt || (type.id === "worship" && behind && dist <= type.r[1]))) {
+      if (level !== "bad" && (facingIt || ((type.id === "worship" || type.id === "temple") && behind && dist <= type.r[1]))) {
         level = level === "info" ? "warn" : "bad";
         extra = facingIt ? T("正对房子的前方，影响更大。", "It is straight in front of the home, which makes it stronger.") : T("在房子正后方（庙后），也忌。", "It is right behind the home, which is also avoided.");
       }

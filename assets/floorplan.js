@@ -300,7 +300,7 @@
       });
     }
 
-    // 3. 灶位煞（IF-14）：经经典核查，严格区分「乾宫火烧天门（各派共识忌）」与「艮宫（火生土 vs 火烧子孙山，流派有争议）」
+    // 3. 灶位煞（IF-14）：「乾宫火烧天门」是流传最广的忌讳，但八宅派按「灶坐凶方」看另有结论（2026-12-08 核对后改掉“各派共识”的说法）；艮宫两派看法不同
     if (stv && !stv.inCenter && stv.dirIdx != null) {
       const tri = triOf(stv.dirIdx);
       if (tri === "qian") {
@@ -308,16 +308,16 @@
           id: "IF-14-QIAN", level: "warn",
           title: T(`灶位煞 · 火烧天门 · 灶落${palaceTxt(stv.dirIdx)}`,
                    `Inauspicious stove: 'Fire at Heaven's Gate' · ${palaceTxt(stv.dirIdx)}`),
-          detail: T("传统各派共识忌讳：乾宫属金（天门，象征男主人/长辈），灶台属火，火克金易显燥耗。化解：装修可优先移灶；不便改动时可用土色系（米黄/浅棕/石材）背墙与台面通关（火生土、土生金），加强排烟、避大红电器装饰。",
-                    "Widely noted across classical schools: Qian (Metal) meets strong stove Fire. Where relocation isn't feasible, buffer with Earth-tone stone/tile splashbacks (Fire → Earth → Metal), strong extraction and avoid bright red accents.")
+          detail: T("流传最广的灶位忌讳之一：乾宫属金（天门，象征男主人/长辈），灶台属火，火克金易显燥耗。但这不是各派共识：八宅派讲「灶坐凶方、向吉方」，东四宅（坐坎、离、震、巽四卦）的乾位本是凶方，灶压在这里反而合规——请结合本屋坐向看。介意的话：装修时可考虑移灶；不便改动时可用土色系（米黄/浅棕/石材）背墙与台面通关（火生土、土生金），加强排烟、避大红电器装饰。",
+                    "One of the most widely repeated stove taboos: Qian (Heaven's Gate, Metal, linked to the head of the family) meets stove Fire. It is not universal, though: the Eight Mansions school places the stove on an unlucky sector facing a lucky one, and for East-group homes (sitting in Kan, Li, Zhen or Xun) Qian is an unlucky sector, so a stove there is actually correct by that school — read it with this home's orientation. If it bothers you: move the stove when renovating, or buffer with Earth-tone stone/tile splashbacks (Fire → Earth → Metal), strong extraction and no bright red accents.")
         });
       } else if (tri === "gen") {
         out.push({
           id: "IF-14-GEN", level: "info",
           title: T(`灶落艮宫 · 两派看法不同 · ${palaceTxt(stv.dirIdx)}`,
                    `Stove in Gen sector — split classical views · ${palaceTxt(stv.dirIdx)}`),
-          detail: T("此位在传统风水中存在明显分歧：① 一派按五行「火生土」论平稳/中吉；② 另一派称「火烧子孙山 / 表鬼门」，担心烈火焦土、扰动静位。不必过度恐慌，但忌逢流年五黄/二黑叠临；可用土色系瓷砖、保持干净通风及明灶避对水槽来兼顾调和。",
-                    "Classical schools differ here: one reads Fire-nourishing-Earth as steady/benign, while another flags 'Fire on the Mountain' for excess dry heat. No need to panic — just keep it clean, airy, avoid stove-facing-sink, and use calm Earth tones.")
+          detail: T("此位在传统风水中存在明显分歧：① 一派按五行「火生土」论平稳/中吉；② 另一派说艮为少男、子孙位（称「火烧子孙山」），担心烈火焦土、扰动静位（日本家相另把东北叫「鬼门」，那是日本的说法）。不必过度恐慌，但忌逢流年五黄/二黑叠临；可用土色系瓷砖、保持干净通风及明灶避对水槽来兼顾调和。",
+                    "Classical schools differ here: one reads Fire-nourishing-Earth as steady/benign, while another sees Gen as the youngest son / descendants and flags 'Fire on the Mountain' for excess dry heat (Japanese kasō also calls the north-east the 'demon gate' — a Japanese idea). No need to panic — just keep it clean, airy, avoid stove-facing-sink, and use calm Earth tones.")
         });
       }
     }
@@ -334,9 +334,9 @@
       } else if (!stv.inCenter && !toi.inCenter && stv.dirIdx === toi.dirIdx) {
         out.push({
           id: "CL-01", level: "warn",
-          title: T(`灶马同宫 · 同层 · 均落${palaceTxt(stv.dirIdx)}`,
+          title: T(`灶厕同宫 · 同层 · 均落${palaceTxt(stv.dirIdx)}`,
                    `Stove & toilet in same sector · ${palaceTxt(stv.dirIdx)}`),
-          detail: T("灶台与马桶落在同一八卦宫位，同宫水火混杂。化解（木）：卫浴保持干爽关门，适度以木质/绿植元素缓冲。（若是两层屋，也请实地核对二楼卫生间是否正压一楼灶台。）",
+          detail: T("灶台与马桶落在同一八卦宫位（俗称「灶马同宫」），同宫水火混杂。化解（木）：卫浴保持干爽关门，适度以木质/绿植元素缓冲。（若是两层屋，也请实地核对二楼卫生间是否正压一楼灶台。）",
                     "Stove and toilet occupy the same compass palace. Keep the bathroom dry/closed and bridge with Wood touches; in two-storey homes also check vertical stacking.")
         });
       }
@@ -371,7 +371,7 @@
       out.push({
         id: "INTERIOR-OK", level: "good",
         title: T("已标室内功能区未见明显形煞", "No major interior sha detected for marked spots"),
-        detail: T("按当前户型图标点，未见穿堂直冲、中宫煞、火烧天门、厨卫紧邻、灶马同宫或秽气压门。",
+        detail: T("按当前户型图标点，未见穿堂直冲、中宫煞、火烧天门、厨卫紧邻、灶厕同宫或秽气压门。",
                   "Based on your marked pins, no through-hall, central core sha, Qian-palace stove, adjacent kitchen-bath, or toilet-at-entry conflicts were triggered.")
       });
     }
