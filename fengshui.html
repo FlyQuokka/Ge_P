@@ -314,14 +314,14 @@
       <p><b>玄空飞星</b>：按房子建成（或大修）的元运和坐向排出九宫飞星，星的好坏按现在的元运看（2024–2043 年是九运；旧房子当年的旺星，现在可能已经退气）。山星管人丁、健康，向星管财运；当运的旺星落在哪里、配不配合周边的山和水，是吉凶的关键。</p>
       <p><b>八字 + 紫微斗数（支持全家多人）</b>：八字排年月日时四柱看五行强弱与喜用神；紫微斗数排出十二宫（命宫、田宅宫、财帛宫、官禄宫等）与十四主星、生年四化，看个人置业气场、财禄位、文昌读书位与化忌避忌位。把全家人（例如本人、配偶、孩子）都填上，可以一起看房子合不合全家，以及哪间房适合谁住、哪里适合放孩子书桌。</p>
       <p><b>梅花易数</b>：用时间或门牌号起卦，看体用生克。这里还用“宅卦（坐山的卦）为体、周边东西所在方位的卦为用”，看周边环境对房子是生还是克（这是本页把梅花和峦头结合的做法）。</p>
-      <p><b>峦头</b>：看实际的形势——路冲、反弓、环抱、河湖海、前后高低、青龙白虎、靠山朝山，以及医院、墓地、殡仪馆、宗教场所、变电站、高压线等。地图数据来自 OpenStreetMap，地形高程来自 Copernicus 卫星高程。</p>
+      <p><b>峦头</b>：看实际的形势——路冲、反弓、环抱、河湖海、前后高低、青龙白虎、靠山朝山，以及医院、墓地、殡仪馆、宗教场所、变电站、高压线等；也按现代城市风水看天斩煞、高架（镰刀煞）、隧道（穿心煞）、以楼为山、高楼逼压和门前公园（明堂）。地图数据来自 OpenStreetMap，地形高程来自 Copernicus 卫星高程。</p>
       <p><b>南半球要不要对调</b>：一派认为南半球太阳在北边、季节相反，坐向九宫、青龙白虎、八字月令都要南北对调；另一派认为罗盘跟着地球磁场走，方位不变，不用对调。两派争论最多，所以这里两种都算、并排对比，结果里可以选以哪一种为主。南半球出生的人，八字还有第三种说法：四柱不变，只按出生地真实的季节看冷暖（调候）；在第 3 步“南半球出生”里选不对调、月柱对调或只按当地季节看冷暖。</p>
     </div>
     <div data-l="en" style="margin-top:10px;font-size:14px;color:var(--ink-2);line-height:1.7">
       <p><b>Flying stars (Xuan Kong)</b>: the home's construction period and orientation give a nine-palace chart, and its stars are judged by the current period (Period 9, 2024–2043 — an older home's once-prosperous stars may now be retreating). Mountain stars govern health and family, facing stars govern money; what matters is where the period's prosperous stars land and whether the hills and water around the home support them.</p>
       <p><b>BaZi + Zi Wei Dou Shu (whole family)</b>: BaZi works out each person's five-element balance and favourable elements; Zi Wei Dou Shu (Purple Star Astrology) maps the 12 palaces (including Self, Property/Home, Wealth and Career), 14 major stars and four transformations to cross-check property affinity, wealth/study sectors and sectors to keep quiet. Add your partner and children to see how the home suits everyone and who suits which bedroom or study.</p>
       <p><b>Meihua (Plum Blossom numerology)</b>: a hexagram cast from the time or the house number, read by how the 'self' and 'other' trigrams support or control each other. This page also treats the home's sitting trigram as the self and the direction of each nearby feature as the other — this page's way of combining Meihua with the landforms.</p>
-      <p><b>Landforms (Luan Tou)</b>: the physical setting — roads pointing at the home, curving roads, water, the lie of the land, backing and facing hills, and nearby hospitals, cemeteries, funeral homes, places of worship, substations and power lines. Map data from OpenStreetMap; elevation from the Copernicus satellite model.</p>
+      <p><b>Landforms (Luan Tou)</b>: the physical setting — roads pointing at the home, curving roads, water, the lie of the land, backing and facing hills, and nearby hospitals, cemeteries, funeral homes, places of worship, substations and power lines; plus modern urban forms — gaps between towers (heaven-cut sha), elevated roads (sickle sha), tunnels underneath, buildings as backing hills or pressing in front, and a park in front as the bright hall. Map data from OpenStreetMap; elevation from the Copernicus satellite model.</p>
       <p><b>Flip or not in the southern hemisphere</b>: one school says that because the sun is in the north and the seasons are reversed, the orientation, the nine palaces, the Dragon/Tiger sides and the BaZi month should all be flipped north–south; the other says the compass follows the Earth's magnetic field, so nothing changes. This is the most debated point, so this page works out both, shows them side by side and lets you choose which one leads. For people born in the south there is a third view on BaZi: keep the pillars but judge warmth and cold (climate balance) by the real local season — choose no change, a flipped month pillar or the local season under 'Born in the south' in step 3.</p>
     </div>
   </details>
@@ -653,10 +653,10 @@
 <script src="assets/cn_districts.js?v=1"></script>
 <script src="assets/birth.js?v=3"></script>
 <script src="assets/ziwei.js?v=3"></script>
-<script src="assets/fengshui.js?v=15"></script>
+<script src="assets/fengshui.js?v=16"></script>
 <script src="assets/au_address.js?v=6"></script>
 <script src="assets/reverse_hunt.js?v=7"></script>
-<script src="assets/floorplan.js?v=6"></script>
+<script src="assets/floorplan.js?v=7"></script>
 <script>
 "use strict";
 // ============================================================
@@ -1352,7 +1352,7 @@ function updateFpReadout(m) {
     `<div>🚪 <b>${T("入户门位置（落宫）", "Front door sector")}</b>：${T(`全屋<b>${FS.dirName(m.doorDirIdx)}宫</b>（罗盘 ${m.doorPosMag}°）`, `<b>${FS.dirName(m.doorDirIdx)} palace</b> (mag ${m.doorPosMag}°)`)}</div>` +
     `<div>🧭 <b>${T("入户门开向（户内朝门外）", "Front door facing (looking out)")}</b>：${FS.dir8(m.doorFacingTrue)} · ${T(`坐${dSit.name}向${dFac.name}`, `sit ${dSit.py} / face ${dFac.py}`)}（${T("真北", "true")} ${m.doorFacingTrue}° / ${T("磁北", "mag")} ${m.doorFacingMag}°）</div>` +
     (pinLine.length ? `<div>🏠 <b>${T("室内形煞体检标点", "Interior check pins")}</b>：${pinLine.join(" · ")} <span class="hint">${T("（点“同步”并分析后出体检结论）", "(sync & analyse to run interior check)")}</span></div>`
-                    : `<div class="hint">${T("可选：点上方 🔥 灶台 / 🚽 卫浴 / 🪜 楼梯 并在图上点击，分析时会自动体检穿堂煞、火烧天门、厨卫紧邻与中宫煞。", "Optional: place Stove / Bath / Stairs pins above to auto-check through-hall, Qian-palace stove, adjacent kitchen-bath and central core sha.")}</div>`);
+                    : `<div class="hint">${T("可选：点上方 🔥 灶台 / 🚽 卫浴 / 🪜 楼梯 并在图上点击，分析时会自动体检穿堂煞、开门见灶 / 见厕、火烧天门、厨卫紧邻与中宫煞。", "Optional: place Stove / Bath / Stairs pins above to auto-check through-hall, stove or toilet in view from the door, Qian-palace stove, adjacent kitchen-bath and central core sha.")}</div>`);
 }
 
 function setupApartmentUI() {
@@ -2120,8 +2120,8 @@ function renderSummary(ev, family) {
       <div><h3>${T("两种都认为不好的", "Both readings say unhelpful")}</h3><div class="items">${agreeBad.length ? agreeBad.map(ni).join("") : `<div class="none">${T("没有", "None")}</div>`}</div>
         <h3>${T("峦头要注意的", "Landforms to watch")}</h3><div class="items">${worst.length ? worst.map(li).join("") : `<div class="none">${T("附近没有明显的煞", "No obvious problems nearby")}</div>`}</div></div>
     </div>
-    <p class="hint" style="margin-top:12px">${T("分数是本页按常见规则加减得出的参考分（60 分起），细节在下面各部分。先看峦头、后看理气：路冲按离门口多远扣分，很近的路冲、反弓路、锐角剪刀煞、反弓水和紧贴重嫌恶设施（不含普通社区教堂）算重煞，有重煞总分最多 44 分（外局重煞买后难改，亦影响转手流动性）；水按离多远打折（100 米内算足、300 米内一半、600 米内四分之一，再远不计分），同一边的水只算一次；没填建成年份时飞星分只算一半。盘按建成（或大修）那一运起，星的好坏按现在的元运（2024–2043 年是九运）看，旧房子当年的旺山旺向等格局过了运就不再算分。分数只看得到地图上的东西，看不到邻居、房子本身的状况和室内格局，也不能拿房价来对。",
-      "Scores are this page's reference scores from common rules (starting at 60); the details are below. Landforms come before the flying stars: a T-junction loses more the closer it is to the door, and a very close T-junction, reverse-bow road, acute scissors fork, curving water or adjacent heavy negative facility (excluding regular community churches) is a severe harm that caps the score at 44 (and may affect resale liquidity). Water counts less with distance (full within 100 m, half within 300 m, a quarter within 600 m, nothing beyond), and water on one side counts once. Without a build year the flying-star points count half. The chart is cast for the build (or renovation) period but its stars are judged by the current one (Period 9, 2024–2043), so an older home's patterns stop scoring once their period has passed. The score only sees what's on the map — not the neighbours, the condition of the house or its layout — and it can't be checked against sale prices.")}</p>`;
+    <p class="hint" style="margin-top:12px">${T("分数是本页按常见规则加减得出的参考分（60 分起），细节在下面各部分。先看峦头、后看理气：路冲按离门口多远扣分，很近的路冲、反弓路、锐角剪刀煞、高架镰刀煞、天斩煞、反弓水和紧贴重嫌恶设施（教堂从轻、不算）算重煞，有重煞总分最多 44 分（外局重煞买后难改，亦影响转手流动性）；水按离多远打折（100 米内算足、300 米内一半、600 米内四分之一，再远不计分），同一边的水只算一次；没填建成年份时飞星分只算一半。盘按建成（或大修）那一运起，星的好坏按现在的元运（2024–2043 年是九运）看，旧房子当年的旺山旺向等格局过了运就不再算分。分数只看得到地图上的东西，看不到邻居、房子本身的状况和室内格局，也不能拿房价来对。",
+      "Scores are this page's reference scores from common rules (starting at 60); the details are below. Landforms come before the flying stars: a T-junction loses more the closer it is to the door, and a very close T-junction, reverse-bow road, acute scissors fork, sickle-shaped elevated road, heaven-cut gap between towers, curving water or adjacent heavy negative facility (churches are treated lightly) is a severe harm that caps the score at 44 (and may affect resale liquidity). Water counts less with distance (full within 100 m, half within 300 m, a quarter within 600 m, nothing beyond), and water on one side counts once. Without a build year the flying-star points count half. The chart is cast for the build (or renovation) period but its stars are judged by the current one (Period 9, 2024–2043), so an older home's patterns stop scoring once their period has passed. The score only sees what's on the map — not the neighbours, the condition of the house or its layout — and it can't be checked against sale prices.")}</p>`;
 }
 
 // ---------- 高层/平面公寓专项诊断卡片 ----------
@@ -2280,16 +2280,29 @@ function renderForm(ev) {
     <div class="lists2"><div><div class="group-h">${T("不对调", "Standard")}</div><div class="items">${xk(S)}</div></div>
       <div><div class="group-h">${T("南北对调", "Flipped")}</div><div class="items">${xk(F)}</div></div></div>
     <details style="margin-top:14px;font-size:13px;color:var(--ink-2)">
-      <summary style="cursor:pointer;font-weight:600">${T("📋 澳洲实地看房「硬风控」自查清单（卫星图看不到的 6 项）", "📋 On-site Australian inspection checklist (6 things maps can't see)")}</summary>
-      <ul style="margin:8px 0 0;padding-left:20px;line-height:1.7">
-        <li>${T("<b>独杆冲门（枪煞）</b>：站大门内往外看，门口近处是否有孤立电线杆、路灯或指示牌正对门中轴？（化解：门口双盆高植或矮屏偏开中轴）", "<b>Solitary pole (Pole sha)</b>: looking out the front door, is a streetlamp, power pole or sign pole right on the door centreline? (Fix: a pair of tall pot plants at the door, or a low screen set off the centreline.)")}</li>
+      <summary style="cursor:pointer;font-weight:600">${T("📋 澳洲实地看房自查清单（地图看不到、要现场看的 15 项）", "📋 On-site Australian inspection checklist (15 things to check in person)")}</summary>
+      <div style="margin:8px 0 0;font-weight:600">${T("屋外", "Outside")}</div>
+      <ul style="margin:4px 0 0;padding-left:20px;line-height:1.7">
+        <li>${T("<b>独杆 / 树干冲门（枪煞）</b>：站大门内往外看，门口近处是否有孤立电线杆、路灯、指示牌或大树干正对门中轴？（化解：门口双盆高植或矮屏偏开中轴）", "<b>Pole or trunk at the door (pole sha)</b>: looking out the front door, is a streetlamp, power pole, sign pole or big tree trunk right on the door centreline? (Fix: a pair of tall pot plants at the door, or a low screen set off the centreline.)")}</li>
         <li>${T("<b>日常主气口与斧头柄车道</b>：全家若天天从车库内门进出，需留意车库朝向；Battle-axe（斧头柄后屋）留意长直私家车道是否直冲入户门。", "<b>Everyday entry &amp; battle-axe driveway</b>: note if the family enters daily via the garage internal door, and whether a long straight private driveway aims directly at a rear-lot entry.")}</li>
+        <li>${T("<b>光煞（反光煞）</b>：对面玻璃幕墙、金属屋顶、太阳能板在下午反射阳光照进屋里？晚上路灯、广告灯、球场灯照进卧室？（化解：遮光帘、百叶、窗前绿植）", "<b>Glare sha</b>: does a glass facade, metal roof or solar panels across the way throw afternoon sun into the home? Do streetlights, signs or floodlit sports fields shine into bedrooms at night? (Fix: blockout curtains, blinds, plants at the window.)")}</li>
+        <li>${T("<b>壁刀煞 / 角煞</b>：邻屋墙的窄边（侧面那条棱）、围墙或屋角直线对着大门、卧室窗？离得越近越明显。（化解：绿篱、百叶挡住视线）", "<b>Wall-blade / corner sha</b>: does the thin edge of a neighbour's wall, a fence line or a building corner point straight at your front door or bedroom window? Closer is stronger. (Fix: hedge or blinds to break the line.)")}</li>
+        <li>${T("<b>天斩煞</b>：门窗正对两栋高楼之间的一道窄缝，像被刀从半空斩开？缝后面还有楼挡住、看不到天就不算。（地图上有楼高时本页会自动查，郊区多半没有楼高，要现场看）", "<b>Heaven-cut sha</b>: do your door or windows face a narrow gap between two tall buildings, like the sky cut by a blade? If another building fills the gap behind, it doesn't count. (This page checks it automatically where the map has building heights; suburbs usually don't, so look on site.)")}</li>
+        <li>${T("<b>高架、天桥</b>：和高架同高、正对着的楼层最受影响（拦腰煞）；高架弯的外侧对着家是镰刀煞。看房时到对着高架的窗前站一站，听听噪音。", "<b>Elevated roads &amp; overpasses</b>: floors level with and facing an elevated road feel it most (waist-cutting sha); the outside of its curve facing you is sickle sha. Stand at the window that faces it and listen to the noise.")}</li>
+      </ul>
+      <div style="margin:8px 0 0;font-weight:600">${T("屋内", "Inside")}</div>
+      <ul style="margin:4px 0 0;padding-left:20px;line-height:1.7">
         <li>${T("<b>穿堂直视</b>：站在大门能否一眼直穿后门或大阳台玻璃（阿德莱德 Character Home、墨尔本排屋、公寓高发）？（化解：玄关屏风/矮柜/绿植）", "<b>Through-hall sightline</b>: can you see straight from the front door out a back door or balcony glass? If so, break the line with a foyer screen or console.")}</li>
+        <li>${T("<b>开门见灶 / 开门见厕</b>：一进大门是否正对灶台或卫生间？（户型图上标了灶台、卫浴，本页会自动查；化解：屏风、半高墙、卫生间门常关）", "<b>Stove or toilet in view from the door</b>: do you face the stove or the bathroom as you walk in? (The page checks this automatically if you pin them on the floorplan. Fix: a screen or half-wall; keep the bathroom door shut.)")}</li>
         <li>${T("<b>楼梯压门 / 压卧</b>：澳洲两层 Project Home / Townhouse 常见楼梯直冲大门或压在床上方；睡床宜直接移出楼梯投影区。", "<b>Stairs facing door / above bed</b>: common in two-storey project homes &amp; townhouses; keep beds clear of the stair footprint.")}</li>
-        <li>${T("<b>跨层叠压（二楼卫浴）</b>：检查二楼马桶是否正压在一楼大门上方（秽气压门）或一楼灶台上方（跨层灶马同宫）。", "<b>Two-storey vertical stacking</b>: check whether an upstairs toilet sits directly above the ground-floor front door or stove.")}</li>
+        <li>${T("<b>跨层叠压（二楼卫浴）</b>：检查二楼马桶是否正压在一楼大门上方（秽气压门）或一楼灶台上方（跨层灶厕同宫）。", "<b>Two-storey vertical stacking</b>: check whether an upstairs toilet sits directly above the ground-floor front door or stove.")}</li>
+        <li>${T("<b>横梁压顶</b>：床、沙发、书桌、灶台正上方有没有露出来的横梁？现代钢筋混凝土梁不会掉，主要是压迫感、睡不安稳；挪开家具或用吊顶包起来就好。", "<b>Exposed beam overhead</b>: is there a beam right above the bed, sofa, desk or stove? Modern concrete beams won't fall — it's the feeling of pressure and poorer sleep; move the furniture or box the beam into the ceiling.")}</li>
+        <li>${T("<b>门对门</b>：公寓入户门正对邻居的门（对门煞）、卧室门正对卧室门或厕所门？（化解：门口放地垫、门帘，卫生间门常关）", "<b>Door facing door</b>: does your apartment door face a neighbour's door, or a bedroom door face another bedroom or the bathroom? (Fix: a doormat or door curtain; keep the bathroom door shut.)")}</li>
+        <li>${T("<b>镜子对床、对大门</b>：衣柜镜、梳妆镜是否正对床，或一进门就照到镜子？现代说法主要是夜里看到影子容易惊醒、睡不好；移开或用布遮住即可。", "<b>Mirror facing the bed or front door</b>: does a wardrobe or dressing-table mirror face the bed, or catch you as you walk in? The modern reason is being startled by reflections at night and poorer sleep — move or cover it.")}</li>
+        <li>${T("<b>公寓：电梯、长走廊直冲门</b>：电梯门正对入户门，或一条长走廊直通到你家门口？（化解：玄关屏风、门口绿植）", "<b>Apartments — lift or long corridor at the door</b>: does a lift open straight onto your door, or a long corridor run straight at it? (Fix: a foyer screen or plants at the door.)")}</li>
         <li>${T("<b>缺角、架空与流动性提醒</b>：L 型户型留意缺角，昆士兰高架木屋/陡坡屋留意“头重脚轻”；明显外局硬伤（路冲、反弓、高压线）往往折价出售，但也直接影响未来转手流动性，<b>便宜莫贪</b>。", "<b>Missing corners, elevated frames &amp; liquidity</b>: note pronounced L-shape cutouts or top-heavy elevated homes; major external defects (T-junction, reverse bow, high-voltage lines) often come with a price discount but can hurt future resale liquidity — <b>cheap is not always a bargain</b>.")}</li>
       </ul>
-      <p class="hint" style="margin:6px 0 0">${T("这 6 项是现代风水和澳洲看房经验的做法——古书写不到现代的车库、斧头柄地块和两层新房，所以按现代的做法看；现场看到了再结合距离、是否正对来判断，不必一见到就慌。", "These six follow modern feng shui and Australian inspection practice — the old texts never met garages, battle-axe blocks or two-storey project homes, so modern practice leads here. Judge what you see by distance and whether it truly lines up — no need to panic at first sight.")}</p>
+      <p class="hint" style="margin:6px 0 0">${T("这些是现代风水和澳洲看房经验的做法——古书写不到现代的车库、高架、玻璃幕墙、斧头柄地块和两层新房，所以按现代的做法看；现场看到了再结合距离、是否正对来判断，不必一见到就慌。", "These follow modern feng shui and Australian inspection practice — the old texts never met garages, elevated roads, glass towers, battle-axe blocks or two-storey project homes, so modern practice leads here. Judge what you see by distance and whether it truly lines up — no need to panic at first sight.")}</p>
     </details>`;
   $("rForm").onclick = e => { const a = e.target.closest("a[data-focus]"); if (a) focusFeature(a.dataset.focus); };
 }

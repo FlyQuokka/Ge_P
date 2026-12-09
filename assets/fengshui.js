@@ -620,6 +620,13 @@
       `nwr(around:250,${a})[landuse=industrial];` +
       `nwr(around:300,${a})[man_made~"^(works|chimney)$"];` +
       `way(around:45,${a})[building];` +
+      // 2026-12-09 现代城市风水：高楼（以楼为山、高楼逼压、天斩煞）、门前公园（明堂）、施工（动土）
+      `way(around:250,${a})[building]["building:levels"];` +
+      `way(around:250,${a})[building][height];` +
+      `nwr(around:200,${a})[leisure~"^(park|nature_reserve)$"];` +
+      `nwr(around:200,${a})[landuse~"^(recreation_ground|village_green)$"];` +
+      `nwr(around:150,${a})[landuse=construction];` +
+      `way(around:150,${a})[building=construction];` +
       `)->.o;` +
       `.r out body geom(${bb});(node.o;way.o;)->.nw;.nw out tags geom(${bb});rel.o;out body geom(${bb});`;
   }
@@ -741,10 +748,22 @@
     return m ? normStreet(m[1]) : "";
   }
 
+  // 楼高（米）：有 height 用 height，没有就按 building:levels × 3 米；都没有返回 null
+  function buildingHeight(t) {
+    const h = parseFloat(String(t.height || "").replace(",", "."));
+    if (isFinite(h) && h > 0) return h;
+    const lv = parseFloat(t["building:levels"]);
+    return isFinite(lv) && lv > 0 ? lv * 3 : null;
+  }
+  // 隧道里的路 / 铁路（building_passage 是穿过楼底的路，在地面上，不算；只有 layer=-1 的下沉路看得见，也不算隧道）；高架路 = 车多的路（cls ≥ 2）上 60 米以上的桥段
+  const isTunnel = r => !!(r.tags && r.tags.tunnel && r.tags.tunnel !== "no" && r.tags.tunnel !== "building_passage");
+  const lineLen = pts => { let L = 0; for (let i = 0; i + 1 < pts.length; i++) if (pts[i] && pts[i + 1]) L += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); return L; };
+  const isElevated = r => r.cls >= 2 && !!r.tags.bridge && r.tags.bridge !== "no" && !isTunnel(r) && lineLen(r.pts || []) >= 60;
+
   // 把 OpenStreetMap 的结果整理成：路、铁路、水、周边设施（坐标都换成以房子为原点的米）
   function parseOsm(elements, P) {
     const geo = g => (g || []).map(p => (p ? P(p.lat, p.lon) : null));
-    const out = { roads: [], rails: [], waters: [], pois: [], buildings: [] };
+    const out = { roads: [], rails: [], waters: [], pois: [], buildings: [], tall: [], parks: [] };
     for (const e of elements) {
       const t = e.tags || {};
       let parts = [];
@@ -761,10 +780,14 @@
         (g0 && g0.length > 3 && g0[0] && g0[g0.length - 1] && Math.hypot(g0[0][0] - g0[g0.length - 1][0], g0[0][1] - g0[g0.length - 1][1]) < 0.2)
       ));
       const base = { id: e.type[0] + e.id, osm: e.type + "/" + e.id, tags: t, name: t["name:" + (en ? "en" : "zh")] || t.name || "", parts, closed, raw: rawGeo, nodes: e.nodes || [] };
+      // 有楼高（height 或 building:levels）的楼另外记一份：天斩煞、高楼逼压、以楼为山都用（楼本身照下面的规则再分一次类）
+      const hgt = buildingHeight(t);
+      if (t.building && t.building !== "construction" && closed && hgt != null) out.tall.push({ ...base, h: hgt });
       if (t.highway && ROAD_CLASS[t.highway]) out.roads.push({ ...base, cls: ROAD_CLASS[t.highway], name: t.name || t.ref || "", pts: parts[0] });
       else if (t.railway) out.rails.push(base);
       else if (t.natural === "coastline" || t.waterway || t.natural === "water") out.waters.push(base);
-      else if (t.building && e.type === "way" && closed && parts[0].length >= 4 && !t.amenity && !t.healthcare && !t.power && !t.man_made && !t.shop) out.buildings.push(base);
+      else if (t.building && t.building !== "construction" && e.type === "way" && closed && parts[0].length >= 4 && !t.amenity && !t.healthcare && !t.power && !t.man_made && !t.shop) out.buildings.push(base);
+      else if (/^(park|nature_reserve)$/.test(t.leisure || "") || /^(recreation_ground|village_green)$/.test(t.landuse || "")) out.parks.push(base);
       else out.pois.push(base);
     }
     return out;
@@ -812,6 +835,9 @@
       zh: "垃圾场 / 污水厂", en: "Tip / sewage plant", r: [300, 800, 1500], why: ["秽气、异味", "foul air and smells"] },
     { id: "mast", match: t => t.man_made === "mast" || t.man_made === "communications_tower", zh: "电信塔", en: "Telecom tower", r: [0, 60, 200],
       why: ["尖角煞", "a 'sharp point' harm"] },
+    { id: "construction", match: t => t.landuse === "construction" || t.building === "construction", zh: "施工工地", en: "Construction site", r: [-1, 60, 150],
+      why: ["动土施工：噪音、灰尘、工程车；风水上右边（白虎方）动土更忌。施工完就没有了，买房时问清楚工期和以后要盖什么",
+            "building works: noise, dust and trucks, and feng shui dislikes digging on the right-hand (White Tiger) side. It ends when the works finish — ask how long it will take and what is being built"] },
     { id: "industrial", match: t => t.landuse === "industrial" || t.man_made === "works" || t.man_made === "chimney",
       zh: "工业区 / 厂房", en: "Industrial site / plant", r: [40, 120, 300],
       why: ["工业火象燥气较重，亦可能有噪音、货车或废气（化解：视觉遮挡、水/土色系与绿植缓冲）",
@@ -830,8 +856,9 @@
     : T(`离得比较远，按${w === 0.5 ? "一半" : "四分之一"}算分（100 米内算足、300 米内一半、600 米内四分之一；海的范围大 4 倍，小溪、池塘小一半）。`,
         ` It is some way off, so it counts ${w === 0.5 ? "half" : "a quarter"} (full within 100 m, half within 300 m, a quarter within 600 m; four times further for the sea, half as far for creeks and ponds).`);
   // 分数规则的版本：找房页存着的结果版本不一样就重查（1 = 2026-12-06 以前；2 = 峦头优先；3 = 2026-12-07 起星按现运；4 = 2026-12-08 剪刀煞/邻屋角煞/工业区/卷帘水/教堂中性校准；
-  // 5 = 2026-12-08 核对后：寺庙和教堂分开算；环岛、匝道照旧算剪刀煞，用户 2026-12-09 定的）
-  const SCORE_VERSION = 5;
+  // 5 = 2026-12-08 核对后：寺庙和教堂分开算；环岛、匝道照旧算剪刀煞，用户 2026-12-09 定的；
+  // 6 = 2026-12-09 现代城市风水：天斩煞、镰刀煞 / 高架、穿心煞（隧道）、以楼为山、高楼逼压、门前公园、施工动土；隧道里的路和铁路不再当地面的路算）
+  const SCORE_VERSION = 6;
   const relPos = (b, facing) => { const r = norm(b - facing); return r <= 45 || r >= 315 ? "front" : r >= 135 && r <= 225 ? "back" : r < 180 ? "right" : "left"; };
   const REL_TEXT = { front: ["前方", "in front"], back: ["后方", "behind"], left: ["左边（青龙方）", "on the left (Green Dragon side)"],
                      right: ["右边（白虎方）", "on the right (White Tiger side)"] };
@@ -879,7 +906,7 @@
   // 方位（dirIndex、mountain）按罗盘读数算：magBearing = 真方位 − 磁偏角
   function analyzeForm({ lat, lng, facing, ring, osm, elev, decl = 0 }) {
     const P = projector(lat, lng), items = [];
-    const d = osm ? parseOsm(osm, P) : { roads: [], rails: [], waters: [], pois: [] };
+    const d = osm ? parseOsm(osm, P) : { roads: [], rails: [], waters: [], pois: [], buildings: [], tall: [], parks: [] };
     const house = ring && ring.length > 3 ? ring.map(p => P(p[1], p[0])) : null;
     const add = (it) => {
       const b = it.bearing;
@@ -897,7 +924,7 @@
     const hitDone = new Set();
     for (const r of d.roads) {
       const pts = r.pts, n = pts.length;
-      if (n < 2) continue;
+      if (n < 2 || isTunnel(r)) continue;   // 隧道里的路看不见，不算路冲（隧道另算穿心煞）
       for (const end of [0, 1]) {
         const idx = end ? n - 1 : 0, step = end ? -1 : 1, E = pts[idx], F = pts[idx + step];
         if (!E || !F) continue;
@@ -952,6 +979,7 @@
     // 反弓 / 环抱 / 有情路（离房子 60 米以内的弯路）
     let gentleAdded = false;
     for (const r of d.roads) {
+      if (isTunnel(r) || isElevated(r)) continue;   // 隧道不算；高架的弯在下面按「镰刀煞」另算
       const c = curveAt(r.pts, 60, 35);
       if (!c) {
         // 有情路（EF-13）：安静住宅小路 40 米内温和内抱弯（10°–20°），气缓而聚
@@ -1010,6 +1038,7 @@
       if (dv < 8 || dv > 55) continue;
       const rays = [];
       for (const { r, i } of list) {
+        if (isTunnel(r)) continue;
         for (const step of [-1, 1]) {
           let Q = null;
           if (step === 1 && i + 1 < r.pts.length && r.pts[i + 1]) Q = walk(r.pts, i, 0, 28);
@@ -1096,6 +1125,7 @@
     // 角位、临大路
     const near = new Map();
     for (const r of d.roads) {
+      if (isTunnel(r)) continue;
       const n = nearestOnLine(r.pts);
       if (!n) continue;
       const key = r.name || r.id;
@@ -1116,11 +1146,55 @@
       bearing: bearingXY(medium.x, medium.y), dist: medium.d, title: T(`门前是较繁忙的路：${medium.r.name || ""}`, `Busier road out front: ${medium.r.name || ""}`),
       detail: T("车流比住宅小路多，注意噪音和安全。", "More traffic than a quiet street — mind the noise and safety."), geo: [[toLL(medium.x, medium.y)]] });
     // 铁路
-    const rail = d.rails.map(r => ({ r, n: nearestOf(r) })).filter(x => x.n).sort((a, b) => a.n.d - b.n.d)[0];
+    const rail = d.rails.filter(r => !isTunnel(r)).map(r => ({ r, n: nearestOf(r) })).filter(x => x.n).sort((a, b) => a.n.d - b.n.d)[0];
     if (rail && rail.n.d <= 200) add({ id: "rail", cat: "road", kind: "rail", level: rail.n.d <= 80 ? "warn" : "info", pts: rail.n.d <= 80 ? -4 : -1, sha: true,
       bearing: bearingXY(rail.n.x, rail.n.y), dist: rail.n.d, title: T("铁路 / 轻轨", "Railway / light rail"),
       detail: T(`离铁路约 ${Math.round(rail.n.d)} 米：震动、噪音，属“割脚”一类的动煞。`, `About ${Math.round(rail.n.d)} m from the line: vibration and noise.`),
       geo: [[toLL(rail.n.x, rail.n.y)]] });
+
+    // ----- 现代城市风水（2026-12-09 加入，用户：「结合现代理论」）：高架（镰刀煞 / 拦腰煞）、隧道（穿心煞） -----
+    // 镰刀煞：高架路的大弧形外侧对着房子（像镰刀的刀口）；现代说法里比地面的反弓路更重，和高架同高的楼层最受影响
+    const sickleRoads = new Set();
+    for (const r of d.roads) {
+      if (!isElevated(r)) continue;
+      const c = curveAt(r.pts, 120, 50);
+      if (!c || c.inside) continue;
+      const b = bearingXY(c.x, c.y), rel = relPos(b, facing), sev = c.d <= 60;
+      const nm = r.name || r.tags.ref || T("高架路", "the elevated road");
+      sickleRoads.add(r.name || r.id);
+      add({ id: "sickle:" + r.id, cat: "road", kind: "liandao", level: "bad", pts: rel === "front" ? -8 : -6, sha: true, severe: sev, bearing: b, dist: c.d,
+        title: T(`镰刀煞：高架 ${nm} 弯背向房子`, `Sickle sha: elevated ${nm} curves away from the home`),
+        detail: T(`高架路 / 桥在约 ${Math.round(c.d)} 米处转弯约 ${Math.round(c.turn)}°，弧形的外侧对着房子，像镰刀的刀口（现代城市风水叫“镰刀煞”，比地面的反弓路更重；和高架差不多高的楼层最受影响）。车声、灰尘和夜里的车灯也直接对着这边。` +
+                  (sev ? `离得这么近是重煞：总分最多 ${SEVERE_CAP} 分。` : "") + `化解：对着高架的一面少开窗或用厚窗帘、阳台种密植物；看房时站到窗前看一看是不是正对弧形外侧。`,
+                  `The elevated road or bridge turns about ${Math.round(c.turn)}° roughly ${Math.round(c.d)} m away, with the outside of the curve facing the home like a sickle blade (modern urban feng shui calls this 'sickle sha' and rates it above a ground-level reverse bow; floors level with the road feel it most). Traffic noise, dust and headlights also face this side. ` +
+                  (sev ? `This close it is a severe harm: the score is capped at ${SEVERE_CAP}. ` : "") + `Fixes: fewer or heavily curtained windows on that side and dense balcony planting; on site, check from the window whether you face the outside of the curve.`),
+        geo: [[toLL(c.x, c.y)]] });
+    }
+    // 高架路贴近（拦腰煞 / 声煞）：80 米内有高架路或长桥，已经算了镰刀煞的那条不再重复
+    const elevRd = d.roads.filter(r => isElevated(r) && !sickleRoads.has(r.name || r.id)).map(r => ({ r, n: nearestOnLine(r.pts) }))
+      .filter(x => x.n && x.n.d <= 80).sort((a, b) => a.n.d - b.n.d)[0];
+    if (elevRd) {
+      const nm = elevRd.r.name || elevRd.r.tags.ref || T("高架路", "an elevated road"), close2 = elevRd.n.d <= 40;
+      add({ id: "elev:" + elevRd.r.id, cat: "road", kind: "gaojia", level: close2 ? "warn" : "info", pts: close2 ? -3 : -1, sha: true,
+        bearing: bearingXY(elevRd.n.x, elevRd.n.y), dist: elevRd.n.d,
+        title: T(`高架路 / 桥：${nm}`, `Elevated road / bridge: ${nm}`),
+        detail: T(`离高架路或长桥约 ${Math.round(elevRd.n.d)} 米。现代城市风水认为高架比同样的地面路更冲：和高架同高、正对着的楼层叫“拦腰煞”，车声、灰尘、夜里的车灯也更直接。平房、低楼层主要是噪音和视线压迫。`,
+                  `About ${Math.round(elevRd.n.d)} m from an elevated road or long bridge. Modern urban feng shui rates elevated roads as harsher than the same road at ground level: floors level with it and facing it get the full force (the 'waist-cutting' sha), with more direct noise, dust and headlights. For single-storey or low floors it is mostly noise and a sense of pressure.`),
+        geo: [[toLL(elevRd.n.x, elevRd.n.y)]] });
+    }
+    // 穿心煞：地铁、铁路隧道或大路隧道从房子下面（或紧挨着）穿过——现代风水的说法，低楼层影响较大；实际上是震动和低频噪音
+    const tun = [...d.roads.filter(r => isTunnel(r) && r.cls >= 2), ...d.rails.filter(isTunnel)].map(r => ({ r, n: nearestOf(r) }))
+      .filter(x => x.n && x.n.d <= 25).sort((a, b) => a.n.d - b.n.d)[0];
+    if (tun) {
+      const under = tun.n.d <= 10, isRail = !!tun.r.tags.railway, nm = tun.r.name || "";
+      add({ id: "chuanxin:" + tun.r.id, cat: "road", kind: "chuanxin", level: under ? "bad" : "warn", pts: under ? -5 : -3, sha: true,
+        bearing: bearingXY(tun.n.x, tun.n.y), dist: tun.n.d,
+        title: T(`穿心煞：${isRail ? "地铁 / 铁路隧道" : "隧道"}${nm ? "（" + nm + "）" : ""}${under ? "从房子下面穿过" : "紧挨着房子"}`,
+                 `Piercing-heart sha: ${isRail ? "rail tunnel" : "road tunnel"}${nm ? " (" + nm + ")" : ""} ${under ? "runs under the home" : "runs right beside the home"}`),
+        detail: T(`${isRail ? "地铁 / 铁路" : "大路"}隧道离房子约 ${Math.round(tun.n.d)} 米（地图上的水平距离）。现代风水把建在隧道、地铁上面的房子叫“穿心煞”，车不停地从下面穿过，低楼层影响较大；实际上要留意的是震动和低频噪音，看房时可以在列车经过时站一会儿感受一下。`,
+                  `A ${isRail ? "rail" : "road"} tunnel is about ${Math.round(tun.n.d)} m away on the map. Modern feng shui calls a home built over a tunnel or subway 'piercing-heart sha' — traffic constantly passing underneath, felt most on low floors. In practice, check for vibration and low rumble: stand inside for a while when a train goes past.`),
+        geo: [[toLL(tun.n.x, tun.n.y)]] });
+    }
 
     // ----- 水：河湖海 -----
     const waterKind = w => {
@@ -1234,6 +1308,10 @@
         level = level === "info" ? "warn" : "bad";
         extra = facingIt ? T("正对房子的前方，影响更大。", "It is straight in front of the home, which makes it stronger.") : T("在房子正后方（庙后），也忌。", "It is right behind the home, which is also avoided.");
       }
+      if (type.id === "construction" && rel === "right" && level === "info") {
+        level = "warn";
+        extra = T("在右边（白虎方）动土，更忌。", "It is on the right-hand (White Tiger) side, which is avoided more.");
+      }
       const volt = type.id === "powerline" && p.tags.voltage ? ` ${Math.round(Math.max(...String(p.tags.voltage).split(";").map(Number).filter(isFinite)) / 1000)} kV` : "";
       const nm = p.name || "";
       const severe = dist <= type.r[0];   // 在“较重”那一档的距离以内（紧挨着）= 重煞
@@ -1242,6 +1320,97 @@
             detail: T(`${type.why[0]}。距离约 ${fmtDist(dist)}，在${relText(rel)}。`, `${type.why[1]}. About ${fmtDist(dist)} away, ${relText(rel)}.`) + (extra ? " " + extra : "") +
                     (severe ? T(`离得这么近是重煞：总分最多 ${SEVERE_CAP} 分。`, ` This close it is a severe harm: the score is capped at ${SEVERE_CAP}.`) : ""),
             raw: p.raw, geo: [[toLL(n.x, n.y)]] });
+    }
+
+    // ----- 现代城市风水：以楼为山（背后高楼作靠）、高楼逼压、天斩煞、门前公园（明堂）（2026-12-09 加入） -----
+    // OpenStreetMap 上要有楼高（height 或 building:levels）才算得出来：市中心、公寓区常有，郊区独立屋多半没有，看不出来时要现场看
+    const talls = [];
+    for (const tb of d.tall || []) {
+      const ring = (tb.parts[0] || []).filter(Boolean);
+      if (ring.length < 4 || inPolygon(0, 0, ring)) continue;   // 自己住的那栋不算
+      const cx = ring.reduce((sm, q) => sm + q[0], 0) / ring.length, cy = ring.reduce((sm, q) => sm + q[1], 0) / ring.length;
+      if (house && inPolygon(cx, cy, house)) continue;
+      const n = nearestOnLine(ring);
+      if (!n || n.d > 250) continue;
+      const rad = Math.max(...ring.map(q => Math.hypot(q[0] - cx, q[1] - cy)));
+      talls.push({ tb, ring, h: tb.h, n, cx, cy, rad, b: bearingXY(n.x, n.y) });
+    }
+    const offFacing = b => Math.abs(((norm(b - facing) + 180) % 360) - 180);
+    const segX = (p1, p2, q1, q2) => {
+      const c = (a, b2, o) => (a[0] - o[0]) * (b2[1] - o[1]) - (a[1] - o[1]) * (b2[0] - o[0]);
+      return c(q1, q2, p1) * c(q1, q2, p2) < 0 && c(p1, p2, q1) * c(p1, p2, q2) < 0;
+    };
+    const segHitsRing = (p1, p2, ring) => ring.some((q, i) => i + 1 < ring.length && segX(p1, p2, q, ring[i + 1]));
+    // 以楼为山：背后 15–150 米有 4 层（约 12 米）以上的楼作靠
+    const backT = talls.filter(x => x.h >= 12 && x.n.d >= 15 && x.n.d <= 150 && relPos(x.b, facing) === "back").sort((a, b) => a.n.d - b.n.d)[0];
+    if (backT) add({ id: "loukao:" + backT.tb.id, cat: "terrain", kind: "loukao", level: "good", pts: 2, good: true, bearing: backT.b, dist: backT.n.d,
+      title: T(`以楼为山：背后有高楼作靠（约 ${Math.round(backT.h)} 米）`, `A building as the backing hill (about ${Math.round(backT.h)} m tall)`),
+      detail: T(`房子后面约 ${Math.round(backT.n.d)} 米有一栋约 ${Math.round(backT.h)} 米高的楼。现代城市风水“以楼为山”：背后有稳固的高楼，等于有靠山，吉（背后的楼不要高得压过来、也不要是尖角对着房子）。`,
+                `About ${Math.round(backT.n.d)} m behind the home stands a building about ${Math.round(backT.h)} m tall. Modern urban feng shui treats buildings as hills: a solid building behind acts as backing, which is good (as long as it doesn't loom right over you or point a corner at you).`),
+      geo: [[toLL(backT.n.x, backT.n.y)]] });
+    // 高楼逼压：前面 40 米内有 6 层（约 18 米）以上的楼正对着，明堂被挡
+    const press = talls.filter(x => x.h >= 18 && x.n.d <= 40 && offFacing(x.b) <= 30).sort((a, b) => a.n.d - b.n.d)[0];
+    if (press) add({ id: "loupress:" + press.tb.id, cat: "terrain", kind: "loubiya", level: "warn", pts: -3, sha: true, bearing: press.b, dist: press.n.d,
+      title: T(`高楼逼压：前面紧挨着约 ${Math.round(press.h)} 米高的楼`, `A tall building presses on the front (about ${Math.round(press.h)} m)`),
+      detail: T(`正前方约 ${Math.round(press.n.d)} 米就是一栋约 ${Math.round(press.h)} 米高的楼，明堂被挡、采光和视野受压（古书说“前有高山逼压”，现代城市里高楼就是山）。住低楼层更明显。`,
+                `A building about ${Math.round(press.h)} m tall stands only ${Math.round(press.n.d)} m in front: the open space in front (the 'bright hall') is blocked and light and views are squeezed — the city version of a hill pressing on the front. Lower floors feel it most.`),
+      geo: [[toLL(press.n.x, press.n.y)]] });
+    // 天斩煞：前方两栋高楼（都 15 米以上）之间一道窄缝（1.5–15 米）正对着房子，像被刀从半空斩开；缝越窄越长、离得越近越凶
+    const gapOf = (A, B) => {
+      let best = null;
+      for (const p of A) { const n = nearestOnLine(B, p[0], p[1]); if (n && (!best || n.d < best.w)) best = { w: n.d, p, q: [n.x, n.y] }; }
+      for (const q of B) { const n = nearestOnLine(A, q[0], q[1]); if (n && (!best || n.d < best.w)) best = { w: n.d, p: [n.x, n.y], q }; }
+      return best;
+    };
+    const front2 = talls.filter(x => x.h >= 15 && offFacing(bearingXY(x.cx, x.cy)) <= 70);
+    let slit = null;
+    for (let i = 0; i < front2.length; i++) for (let j = i + 1; j < front2.length; j++) {
+      const A = front2[i], B = front2[j];
+      if (Math.hypot(A.cx - B.cx, A.cy - B.cy) > A.rad + B.rad + 15) continue;
+      const g = gapOf(A.ring, B.ring);
+      if (!g || g.w < 1.5 || g.w > 15) continue;
+      const M = [(g.p[0] + g.q[0]) / 2, (g.p[1] + g.q[1]) / 2], dm = Math.hypot(M[0], M[1]);
+      if (dm < 20 || dm > 250) continue;
+      const across = unit(g.q[0] - g.p[0], g.q[1] - g.p[1]), toHome = unit(-M[0], -M[1]);
+      if (Math.abs(across[0] * toHome[0] + across[1] * toHome[1]) > 0.34) continue;   // 缝要顺着对着房子
+      const sideA = toHome[0] * (A.cy - M[1]) - toHome[1] * (A.cx - M[0]), sideB = toHome[0] * (B.cy - M[1]) - toHome[1] * (B.cx - M[0]);
+      if (sideA * sideB >= 0) continue;   // 两栋楼要在缝的两边
+      const bm = bearingXY(M[0], M[1]);
+      if (relPos(bm, facing) !== "front") continue;
+      // 中间有 3 层（约 9 米）以上的楼挡住视线，从房子看不到这道缝，不算
+      if (talls.some(x => x !== A && x !== B && x.h >= 9 && segHitsRing([0, 0], M, x.ring))) continue;
+      if (!slit || dm < slit.dm) slit = { dm, w: g.w, M, bm, A, B };
+    }
+    if (slit) {
+      const sev = slit.dm <= 60 && offFacing(slit.bm) <= 25, lvl = slit.dm <= 120 ? "bad" : "warn";
+      add({ id: "tianzhan:" + slit.A.tb.id + "-" + slit.B.tb.id, cat: "terrain", kind: "tianzhan", level: lvl, pts: sev ? -8 : lvl === "bad" ? -6 : -3, sha: true, severe: sev,
+        bearing: slit.bm, dist: slit.dm,
+        title: T(`天斩煞：前方两栋高楼之间的窄缝对着房子`, `Heaven-cut sha: a narrow gap between two tall buildings faces the home`),
+        detail: T(`前方约 ${Math.round(slit.dm)} 米，两栋高楼（约 ${Math.round(slit.A.h)} 米、${Math.round(slit.B.h)} 米）之间只有约 ${Math.round(slit.w)} 米宽的缝，正对着房子，像被刀从半空斩开（现代城市风水的“天斩煞”；缝越窄越长、离得越近越凶，迎面的穿楼风也大）。现场核对：如果缝后面还有楼挡住、看不到天，就不算。` +
+                  (sev ? `离得这么近是重煞：总分最多 ${SEVERE_CAP} 分。` : "") + `化解：对着缝的窗口用窗帘、百叶或高植物挡住视线。`,
+                  `About ${Math.round(slit.dm)} m in front, two tall buildings (about ${Math.round(slit.A.h)} m and ${Math.round(slit.B.h)} m) leave a gap only about ${Math.round(slit.w)} m wide that lines up with the home, as if the sky were cut by a blade — modern urban feng shui's 'heaven-cut sha' (the narrower, deeper and closer, the worse; the wind funnelling through is stronger too). On site: if another building fills the gap behind so no sky shows, it doesn't count. ` +
+                  (sev ? `This close it is a severe harm: the score is capped at ${SEVERE_CAP}. ` : "") + `Fixes: block the view of the gap with curtains, blinds or tall plants.`),
+        geo: [[toLL(slit.M[0], slit.M[1])]] });
+    }
+    // 门前公园 / 绿地（明堂开阔）：现代把公园当明堂；正前方 150 米内最好，旁边 40 米内也加一点
+    let bestPark = null;
+    for (const pk of d.parks || []) {
+      const n = nearestOf(pk);
+      if (!n || n.inside) continue;
+      const ring0 = (pk.parts[0] || []).filter(Boolean);
+      if (pk.closed && ring0.length >= 3 && ringArea(ring0) < 1500) continue;   // 太小的街角绿地不算
+      const pb = bearingXY(n.x, n.y), front = relPos(pb, facing) === "front";
+      if (!(front && n.d <= 150) && n.d > 40) continue;
+      const rank = (front ? 0 : 1000) + n.d;
+      if (!bestPark || rank < bestPark.rank) bestPark = { rank, pk, n, pb, front };
+    }
+    if (bestPark) {
+      const { pk, n, pb, front } = bestPark, nm = pk.name || "";
+      add({ id: "park:" + pk.id, cat: "poi", kind: "park", level: "good", pts: front ? (n.d <= 80 ? 3 : 2) : 1, good: true, bearing: pb, dist: n.d, name: nm,
+        title: T(`${front ? "门前有公园（明堂开阔）" : "旁边有公园 / 绿地"}${nm ? "：" + nm : ""}`, `${front ? "A park in front (an open bright hall)" : "A park or green space beside the home"}${nm ? ": " + nm : ""}`),
+        detail: T(`${front ? "正前方" : "旁边"}约 ${Math.round(n.d)} 米有公园 / 绿地。门前开阔、有绿地是古今都认的好格局，现代把公园当成“明堂”：视线舒展、空气好、生气旺，吉。留意公园里夜间球场灯光、公厕和停车场的位置。`,
+                  `There is a park or green space about ${Math.round(n.d)} m ${front ? "straight in front" : "beside the home"}. An open, green front is a good form old and new, and modern practice treats a park as the 'bright hall': open views, fresh air and lively energy — good. Check for floodlit sports fields, public toilets and car parks at night.`),
+        geo: [[toLL(n.x, n.y)]] });
     }
 
     // ----- 地形：前后高低、青龙白虎、靠山、朝山、坡度 -----

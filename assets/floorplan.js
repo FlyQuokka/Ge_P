@@ -342,8 +342,28 @@
       }
     }
 
-    // 5. 秽气压门（IF-13）：卫浴与入户门同宫或紧贴
-    if (toi && interior.doorDirIdx != null) {
+    // 5a. 开门见灶 / 开门见厕（2026-12-09 加入，现代住宅最常说的两条）：站在大门往屋里看，灶台 / 厕所就在正前方（偏不到 25°）而且不远
+    const seeStove = stv && interior.stoveDoorAng != null && interior.stoveDoorAng <= 25 && interior.stoveDoorDist != null && interior.stoveDoorDist <= 0.4;
+    const seeToilet = toi && interior.toiletDoorAng != null && interior.toiletDoorAng <= 25 && interior.toiletDoorDist != null && interior.toiletDoorDist <= 0.45;
+    if (seeStove) {
+      out.push({
+        id: "IF-OPEN-STOVE", level: "warn",
+        title: T("开门见灶（大门一进来正对灶台）", "Stove in view from the front door"),
+        detail: T("站在大门往里看，灶台就在正前方。现代风水说厨房是家里的“财库”，一进门就看到灶、火气直冲门口，钱财难留；实际上油烟、气味也会往门口飘，客人一进门就看到厨房也不够私密。化解：灶台和门之间加屏风、半高墙或高柜挡住视线，开放式厨房可用岛台、吊柜遮一下。",
+                  "Looking in from the front door, the stove is straight ahead. Modern feng shui treats the kitchen as the household's treasury, so seeing the stove on entering is said to let money slip away; in practice cooking smells drift to the door and the kitchen loses privacy. Fixes: a screen, half-wall or tall cabinet between door and stove, or an island / overhead cupboards to break the view in an open-plan kitchen.")
+      });
+    }
+    if (seeToilet) {
+      out.push({
+        id: "IF-OPEN-TOILET", level: "warn",
+        title: T("开门见厕（大门一进来正对卫生间）", "Toilet in view from the front door"),
+        detail: T("站在大门往里看，卫生间就在正前方。这是现代住宅最常被提到的忌讳之一：秽气直冲大门、迎宾第一眼就是厕所。化解：卫生间门常关、门上挂门帘或做成和墙一样的隐形门，门口和卫生间之间放屏风或高植物，保持干爽通风。",
+                  "Looking in from the front door, the bathroom is straight ahead — one of the most-cited taboos in modern homes: stale air heads for the entry and guests see the toilet first. Fixes: keep the bathroom door shut (a curtain or a flush 'hidden' door helps), put a screen or tall plant between them, and keep it dry and well-ventilated.")
+      });
+    }
+
+    // 5. 秽气压门（IF-13）：卫浴与入户门同宫或紧贴（已经算了“开门见厕”就不重复）
+    if (toi && interior.doorDirIdx != null && !seeToilet) {
       const closeDoor = interior.toiletDoorDist != null && interior.toiletDoorDist < 0.18;
       if (closeDoor || (!toi.inCenter && toi.dirIdx === interior.doorDirIdx)) {
         out.push({
@@ -371,8 +391,8 @@
       out.push({
         id: "INTERIOR-OK", level: "good",
         title: T("已标室内功能区未见明显形煞", "No major interior sha detected for marked spots"),
-        detail: T("按当前户型图标点，未见穿堂直冲、中宫煞、火烧天门、厨卫紧邻、灶厕同宫或秽气压门。",
-                  "Based on your marked pins, no through-hall, central core sha, Qian-palace stove, adjacent kitchen-bath, or toilet-at-entry conflicts were triggered.")
+        detail: T("按当前户型图标点，未见穿堂直冲、开门见灶 / 见厕、中宫煞、火烧天门、厨卫紧邻、灶厕同宫或秽气压门。",
+                  "Based on your marked pins, no through-hall, stove or toilet in view from the door, central core sha, Qian-palace stove, adjacent kitchen-bath, or toilet-at-entry conflicts were triggered.")
       });
     }
     return out;
@@ -538,6 +558,9 @@
         return { trueDeg: r1(trueB), magDeg: r1(magB), dirIdx, inCenter: distNorm <= 0.14 };
       };
       const angDiff = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
+      // 从大门往屋里看的方向（门开向的反方向）；标点偏离这条视线多少度——开门见灶 / 开门见厕用
+      const inward = norm(doorFacingTrue + 180);
+      const lineAng = pt => pt ? r1(angDiff(bearingCanvas(dp, imgToCanvas(pt)), inward)) : null;
       const interior = {
         doorDirIdx,
         doorBalconyAngle: r1(angDiff(balconyTrue, doorPosTrue)),
@@ -546,7 +569,10 @@
         stairs: pinInfo(W.stairs),
         stoveToiletDist: W.stove && W.toilet ? r1(Math.hypot(W.stove.x - W.toilet.x, W.stove.y - W.toilet.y) * 100) / 100 : null,
         toiletDoorDist: W.toilet ? r1(Math.hypot(W.toilet.x - W.doorPos.x, W.toilet.y - W.doorPos.y) * 100) / 100 : null,
-        stairsDoorDist: W.stairs ? r1(Math.hypot(W.stairs.x - W.doorPos.x, W.stairs.y - W.doorPos.y) * 100) / 100 : null
+        stairsDoorDist: W.stairs ? r1(Math.hypot(W.stairs.x - W.doorPos.x, W.stairs.y - W.doorPos.y) * 100) / 100 : null,
+        stoveDoorDist: W.stove ? r1(Math.hypot(W.stove.x - W.doorPos.x, W.stove.y - W.doorPos.y) * 100) / 100 : null,
+        stoveDoorAng: lineAng(W.stove),
+        toiletDoorAng: lineAng(W.toilet)
       };
       return {
         rot: r1(norm(W.rot)),
