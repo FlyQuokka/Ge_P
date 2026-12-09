@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- 国债：九个国家的长期国债收益率、利差、收益率曲线、通胀、政府债务和美债持有人，以及对一位分析者观点的数据核对。放置位置：仓库根目录 bonds.html
-     数据由 scripts/update_bonds.rb 每天下载到 data/bonds/；这个文件只负责读数据、算核对结果和画图。 -->
+<!-- 国债：国债知识页——国债是什么、价格和收益率、收益率曲线、什么推动长期利率、风险和利差、各国利率、政府债务、谁持有国债、和普通人的关系、术语表。
+     放置位置：仓库根目录 bonds.html。数据由 scripts/update_bonds.rb 每天下载到 data/bonds/；这个文件只负责读数据、写“眼下的几个事实”和画图。 -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -15,30 +15,98 @@
        多条线的颜色和房价页“国际对比”一样（蓝、橙、绿、黄），第 4 条另外画成虚线、线尾写名字，色弱时也分得清 */
     --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a; --series-4: #eda100;
     --up: #b42318; --down: #006300; --neutral: #52514e;
-    --yes: #1a7f37; --part: #9a6700; --no: #b42318; --na: #6e6d68;
     --zero: rgba(11,11,11,0.45);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
       --up: #f97066; --down: #3fb950; --neutral: #c3c2b7;
-      --yes: #3fb950; --part: #d29922; --no: #f97066; --na: #a3a29c;
       --zero: rgba(255,255,255,0.5);
     }
   }
   :root[data-theme="dark"] {
     --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
     --up: #f97066; --down: #3fb950; --neutral: #c3c2b7;
-    --yes: #3fb950; --part: #d29922; --no: #f97066; --na: #a3a29c;
     --zero: rgba(255,255,255,0.5);
   }
 
   h3 { font-size: 15px; margin: 22px 0 6px; }
+  .card > h3:first-child, .card-head h3 { margin-top: 0; }
+  h3.t { font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; }
   .muted { color: var(--muted); }
-  .intro p { margin: 0 0 8px; line-height: 1.7; color: var(--ink-2); }
-  .intro p:last-child { margin: 0; }
   .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; font-size: 14px; color: var(--ink-2); }
-  .controls .lab { font-size: 13px; color: var(--muted); }
+
+  /* 目录 */
+  .toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; }
+  .toc a {
+    font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--ink-2); text-decoration: none; white-space: nowrap;
+  }
+  .toc a:hover { color: var(--ink); border-color: var(--ink-2); }
+  .toc a b { color: var(--muted); font-weight: 650; margin-right: 5px; font-variant-numeric: tabular-nums; }
+
+  /* 每一部分的大标题 */
+  .part { margin-top: 40px; }
+  .part-title { font-size: 22px; display: flex; align-items: center; gap: 10px; margin: 0 0 14px; letter-spacing: -0.015em; }
+  .part-title .num {
+    flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--surface);
+    font-size: 14px; font-weight: 650; display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  /* 文字 */
+  .prose p { margin: 0 0 10px; line-height: 1.75; color: var(--ink-2); max-width: 46em; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose b, .note-box b, .terms b { color: var(--ink); }
+  .prose ul { margin: 0 0 10px; padding-left: 1.2em; color: var(--ink-2); line-height: 1.7; max-width: 46em; }
+  .prose li { margin: 0 0 4px; }
+
+  /* 眼下的几个事实 */
+  .facts { list-style: none; margin: 10px 0 0; padding: 0; }
+  .facts li { position: relative; padding: 10px 0 10px 18px; border-top: 1px solid var(--grid); line-height: 1.65; color: var(--ink-2); }
+  .facts li::before { content: ""; position: absolute; left: 3px; top: 19px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-2); }
+  .facts li a { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .facts b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  /* 名词解释（要素、风险、术语） */
+  .terms { display: grid; grid-template-columns: minmax(8em, 11em) 1fr; margin: 8px 0 0; }
+  .terms dt, .terms dd { margin: 0; padding: 10px 0; border-top: 1px solid var(--grid); }
+  .terms dt { font-weight: 600; color: var(--ink); padding-right: 14px; }
+  .terms dt small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .terms dd { color: var(--ink-2); line-height: 1.7; }
+
+  /* 现金流示意图：上面是收到的钱，下面是付出的钱 */
+  .cf { position: relative; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); max-width: 640px; margin: 10px 0 0; }
+  .cf::before { content: ""; position: absolute; left: 4.55%; right: 4.55%; bottom: 46px; border-top: 1.5px solid var(--axis); }
+  .cf > div { display: flex; flex-direction: column; align-items: center; position: relative; }
+  .cf .up { height: 52px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; padding-bottom: 5px; box-sizing: content-box; }
+  .cf i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-2); position: relative; z-index: 1; }
+  .cf .dn { height: 24px; display: flex; align-items: flex-start; justify-content: center; padding-top: 5px; box-sizing: border-box; }
+  .cf small { height: 18px; line-height: 18px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .chip {
+    font-size: 12px; font-weight: 600; line-height: 1.5; padding: 0 5px; border-radius: 4px; white-space: nowrap;
+    font-variant-numeric: tabular-nums; color: var(--ink); background: rgba(127,127,120,0.10); border-left: 3px solid var(--muted);
+  }
+  .chip.c { border-left-color: var(--series-1); } .chip.p { border-left-color: var(--series-3); } .chip.o { border-left-color: var(--muted); }
+  .shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 4px; }
+  .shape { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; }
+  .shape svg { display: block; width: 100%; max-width: 180px; height: auto; }
+  .shape b { display: block; font-size: 14px; margin: 8px 0 3px; color: var(--ink); }
+  .shape p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+
+  /* 推动利率的因素 */
+  .drivers { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
+  .drivers > div { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; }
+  .drivers > div > b { display: block; margin-bottom: 4px; color: var(--ink); }
+  .drivers p b { color: var(--ink); }
+  .drivers p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.65; }
+  .drivers a { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+  /* 计算器 */
+  .calc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 14px 0 6px; }
+  .calc-row label { font-size: 14px; color: var(--ink-2); }
+  .calc-row input[type="range"] { flex: 1 1 220px; max-width: 420px; accent-color: var(--ink); }
+  .calc-row output { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; min-width: 4.4em; letter-spacing: -0.01em; }
+  #calcText { margin: 8px 0 4px; line-height: 1.7; color: var(--ink-2); }
 
   /* 九个国家的小卡片 */
   .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
@@ -61,25 +129,10 @@
   th { color: var(--muted); font-weight: 500; font-size: 13px; }
   td { font-variant-numeric: tabular-nums; }
   td.wrap, th.wrap { white-space: normal; text-align: left; min-width: 13em; }
+  td.txt { white-space: normal; text-align: left; font-variant-numeric: normal; line-height: 1.6; color: var(--ink-2); min-width: 14em; }
   td .sub { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; white-space: normal; }
   tr.total td { font-weight: 600; }
-
-  /* 核对卡片 */
-  .verdict-key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--ink-2); margin: 4px 0 6px; }
-  .v { display: inline-flex; align-items: center; gap: 5px; font-weight: 650; font-size: 12.5px; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
-  .v.yes { color: var(--yes); background: rgba(26,127,55,0.11); }
-  .v.part { color: var(--part); background: rgba(154,103,0,0.12); }
-  .v.no { color: var(--no); background: rgba(180,35,24,0.10); }
-  .v.na { color: var(--na); background: rgba(127,127,120,0.13); }
-  .claims h3 { margin: 18px 0 4px; font-size: 14px; color: var(--muted); font-weight: 600; letter-spacing: 0.02em; }
-  .claims ul { list-style: none; margin: 0; padding: 0; }
-  .claims li { display: grid; grid-template-columns: 7.6em 1fr; gap: 4px 12px; padding: 11px 0; border-top: 1px solid var(--grid); line-height: 1.6; }
-  html[data-lang="en"] .claims li { grid-template-columns: 8.8em 1fr; }
-  .claims li > div { min-width: 0; }
-  .claims .say { font-weight: 600; color: var(--ink); }
-  .claims .ev { color: var(--ink-2); font-size: 14px; margin-top: 2px; }
-  .claims .ev a { color: var(--ink-2); }
-  .tally { font-size: 14px; color: var(--ink-2); margin: 6px 0 0; line-height: 1.7; }
+  .tally { font-size: 14px; color: var(--ink-2); margin: 8px 0 0; line-height: 1.7; }
 
   /* 选国家 */
   .picks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
@@ -102,35 +155,47 @@
   .chart-box.short { height: 260px; }
   .seg-scroll { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .seg-scroll::-webkit-scrollbar { display: none; }
-  .note-box { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: rgba(127,127,120,0.07); font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+  .note-box { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: rgba(127,127,120,0.07); font-size: 14px; line-height: 1.7; color: var(--ink-2); }
   .note-box p { margin: 0 0 6px; } .note-box p:last-child { margin: 0; }
-  .note-box b { color: var(--ink); }
+  .note-box:empty { display: none; }
   .us-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 6px 0 4px; }
   .us-tiles > div { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; }
   .us-tiles .k { font-size: 13px; color: var(--ink-2); }
   .us-tiles .n { font-size: 22px; font-weight: 650; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; margin-top: 2px; }
   .us-tiles .s { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
-  .error { color: var(--no); }
+  .error { color: var(--up); }
   .disclaim { border-left: 3px solid var(--axis); padding: 2px 0 2px 12px; }
-  details { margin-top: 12px; }
-  summary { cursor: pointer; color: var(--ink-2); font-size: 14px; }
+  .reading a { color: var(--ink-2); }
 
   @media (max-width: 760px) {
     .two { grid-template-columns: 1fr; }
   }
   @media (max-width: 520px) {
+    .part { margin-top: 32px; }
+    .part-title { font-size: 19px; }
     .tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
     .tiles .card { padding: 12px; }
     .tile .value { font-size: 22px; }
     .tile .line { font-size: 12.5px; }
     .chart-box { height: 280px; }
     .chart-box.short { height: 220px; }
-    .claims li, html[data-lang="en"] .claims li { grid-template-columns: 1fr; gap: 4px; }
-    .claims li .v { justify-self: start; }
+    .chip { font-size: 11px; padding: 0 3px; border-left-width: 2px; }
+    .types thead { display: none; }
+    .types tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--grid); }
+    .types td { display: block; border: 0; padding: 2px 0; min-width: 0; }
+    .types td:first-child { font-weight: 600; color: var(--ink); }
+    .types td:last-child { color: var(--muted); font-size: 13px; }
+    .terms { grid-template-columns: 1fr; }
+    .terms dd { border-top: 0; padding-top: 0; }
+    .shapes { grid-template-columns: 1fr; gap: 8px; }
+    .shape { display: grid; grid-template-columns: 96px 1fr; gap: 0 12px; align-items: center; padding: 10px 12px; }
+    .shape svg { grid-row: span 2; }
+    .shape b { margin: 0 0 2px; }
     th, td { padding: 7px 6px; }
     .nw { display: none; }
     td.wrap, th.wrap { min-width: 7.5em; }
+    td.txt { min-width: 11em; }
     td .sub { font-size: 11.5px; }
     th { white-space: normal; }
     .us-tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -141,173 +206,439 @@
 </head>
 <body>
 <header class="site-header" id="siteHeader" data-page="bonds"></header>
-<script src="assets/tools.js?v=13"></script>
+<script src="assets/tools.js?v=14"></script>
 <script src="assets/site.js?v=6"></script>
 <main>
   <h1 data-en="Government bonds">国债</h1>
-  <p class="sub" id="latest" data-en="Loading…">加载中…</p>
+  <p class="sub" data-en="The basics of government bonds: what they are, how prices and yields work, what moves long-term rates, and the risks — with official data for nine countries, updated every day.">国债的基本知识：它是什么、价格和收益率怎么算、什么在推动长期利率、有哪些风险，配上九个国家每天更新的官方数据。</p>
 
-  <section class="card intro">
-    <p data-l="zh"><b>国债收益率</b>就是政府借钱要付的利率，也是房贷、企业贷款利率的基础。央行直接管的是<b>短期利率</b>（例如美联储的联邦基金利率、澳储行的现金利率）；
-    10 年、30 年这样的<b>长期利率</b>由国债市场的买卖决定，所以央行降息时长期利率也可能上升。</p>
-    <p data-l="en"><b>A bond yield</b> is the interest rate a government pays to borrow, and it underpins mortgage and business loan rates. Central banks set <b>short-term rates</b> directly (such as the US federal funds rate or the RBA cash rate);
-    <b>long-term rates</b> like the 10- and 30-year yields are set by buying and selling in the bond market, so they can rise even while a central bank is cutting.</p>
-    <p data-en="Below: the latest 10-year yields in nine countries, whether they are the highest in decades, the trend, the gaps between euro-area countries, short versus long rates, inflation, government debt and who holds US Treasuries — plus a claim-by-claim check of a video by a former JPMorgan researcher.">下面依次是：九个国家的 10 年期最新利率，是不是几十年来最高，走势，欧元区国家之间的利差，短期和长期利率，通胀，政府债务，谁持有美债，以及一位前摩根大通研究员视频里的看法逐条和数据对照。</p>
+  <nav class="toc" aria-label="本页目录" data-en-aria-label="On this page">
+    <a href="#basics"><b>1</b><span data-en="What a bond is">国债是什么</span></a>
+    <a href="#price"><b>2</b><span data-en="Price and yield">价格和收益率</span></a>
+    <a href="#curve"><b>3</b><span data-en="The yield curve">收益率曲线</span></a>
+    <a href="#drivers"><b>4</b><span data-en="What moves long rates">什么推动长期利率</span></a>
+    <a href="#risk"><b>5</b><span data-en="Risks and spreads">风险和利差</span></a>
+    <a href="#now"><b>6</b><span data-en="Yields now">各国利率现在</span></a>
+    <a href="#debt"><b>7</b><span data-en="Debt and interest">债务和利息</span></a>
+    <a href="#holders"><b>8</b><span data-en="Who holds them">谁持有国债</span></a>
+    <a href="#you"><b>9</b><span data-en="Bonds and you">国债和你</span></a>
+    <a href="#glossary"><span data-en="Glossary">术语表</span></a>
+  </nav>
+
+  <section class="card" id="facts-card">
+    <h3 class="t" data-en="Where things stand">眼下的几个事实</h3>
+    <p class="hint" id="latest" data-en="Loading…">加载中…</p>
+    <ul class="facts" id="facts"></ul>
   </section>
 
-  <div class="tiles" id="tiles"></div>
+  <!-- ① 国债是什么 -->
+  <section class="part" id="basics">
+    <h2 class="part-title"><span class="num">1</span><span data-en="What is a government bond?">国债是什么</span></h2>
+    <div class="card prose">
+      <p data-l="zh">国债就是政府向投资者借钱时开出的“借条”。买国债的人把钱借给政府，政府承诺按约定的利率定期付利息，到期时把本金还回来。政府借钱，一是因为收入（主要是税）不够支出，要补上缺口（<b>赤字</b>）；二是旧债到期，要借新债来还。</p>
+      <p data-l="en">A government bond is an IOU a government issues when it borrows from investors. Buyers lend the government money; in return it promises to pay interest at an agreed rate on a set schedule and to repay the money at the end. Governments borrow to cover the gap when revenue — mostly taxes — falls short of spending (a <b>deficit</b>), and to repay old bonds as they fall due.</p>
+      <p data-l="zh">国债由各国财政部或专门的债务管理机构发行，例如美国财政部、澳洲财政管理办公室（AOFM）、英国债务管理办公室、日本财务省。新债一般通过<b>拍卖</b>卖给银行和大型投资者（一级市场），之后可以在市场上随时买卖（二级市场），所以每天都有价格。</p>
+      <p data-l="en">Bonds are issued by a finance ministry or a dedicated debt office — the US Treasury, the Australian Office of Financial Management (AOFM), the UK Debt Management Office, Japan's Ministry of Finance. New bonds are usually sold at <b>auction</b> to banks and large investors (the primary market) and then traded freely (the secondary market), so they have a price every day.</p>
 
-  <section class="card" id="highs">
-    <div class="card-head"><div>
-      <h2 data-en="Are long-term rates the highest in decades?">长期利率是不是几十年来最高？</h2>
-      <p class="hint" data-en="For each country: the highest level in the past year, and when the yield was last at least that high before then.">每个国家：最近一年的最高点，以及在这之前上一次至少这么高是什么时候。</p>
+      <h3 data-en="The parts of a bond">一只国债的要素</h3>
+      <dl class="terms">
+        <dt><span data-en="Face value">面值</span><small data-en="principal, par">本金</small></dt>
+        <dd data-l="zh">到期时还给你的金额。价格通常按“每 100 元面值”报价；澳洲在交易所买卖的国债每份面值 100 澳元。</dd>
+        <dd data-l="en">The amount repaid at maturity. Prices are usually quoted per 100 of face value; Australian bonds traded on the stock exchange are A$100 a unit.</dd>
+        <dt><span data-en="Coupon">票面利率</span><small data-en="the fixed interest">固定的利息</small></dt>
+        <dd data-l="zh">按面值算的年利率，发行时定下，之后不变。面值 100、票面利率 4%，每年利息就是 4 元。美国、英国、日本、澳洲每半年付一次（每次付一半），德国、法国每年付一次。</dd>
+        <dd data-l="en">The annual interest rate on the face value, set at issue and fixed afterwards. A 4% coupon on 100 pays 4 a year — every six months in the US, UK, Japan and Australia (half each time), once a year in Germany and France.</dd>
+        <dt><span data-en="Maturity">期限、到期日</span><small data-en="term">借多久</small></dt>
+        <dd data-l="zh">从几个星期到 30 年不等；英国还发 50 年左右的国债，日本有 40 年期。新闻里常说的“10 年期”“30 年期”就是按期限分的。</dd>
+        <dd data-l="en">From a few weeks to 30 years; the UK also issues gilts of around 50 years and Japan a 40-year bond. "The 10-year" and "the 30-year" in the news refer to the term.</dd>
+        <dt><span data-en="Price">价格</span><small data-en="in the market">市场价</small></dt>
+        <dd data-l="zh">在市场上买卖的价格，每天都在变，可以高于也可以低于面值。</dd>
+        <dd data-l="en">What the bond trades for in the market. It changes every day and can be above or below face value.</dd>
+        <dt><span data-en="Yield">收益率</span><small data-en="yield to maturity">到期收益率</small></dt>
+        <dd data-l="zh">按现在的价格买入、持有到期，平均每年能得到的回报。新闻里说“10 年期国债利率升到 5%”，指的就是收益率。它综合了利息和买入价与面值之间的差。</dd>
+        <dd data-l="en">The average annual return if you buy at today's price and hold to maturity. When the news says "the 10-year yield rose to 5%", this is the number. It combines the interest with the gap between the price you pay and the face value.</dd>
+      </dl>
+
+      <h3 data-en="The cash flows of a 10-year bond">一只 10 年期国债的现金流</h3>
+      <div class="diagram" id="cashflow" role="img" aria-label="现金流示意图：第 0 年付出 100，第 1 到第 10 年每年收到 4，第 10 年再收回 100" data-en-aria-label="Cash flow diagram: pay 100 in year 0, receive 4 in each of years 1 to 10, plus 100 back in year 10"></div>
+      <p class="hint" style="margin-top:6px" data-en="Example: face value 100, 4% coupon, paid once a year. Buy at face value and hold to the end, and you get 140 back in total: 4 a year in interest, plus the 100 principal in the final year.">例子：面值 100、票面利率 4%、每年付一次利息。按面值买入并持有到期，一共拿回 140：每年 4 元利息，最后一年再加上 100 元本金。</p>
+
+      <h3 data-en="Common types">常见的种类</h3>
+      <div class="table-wrap"><table class="types">
+        <thead><tr><th data-en="Type">种类</th><th class="wrap" data-en="How it works">特点</th><th class="wrap" data-en="Examples">例子</th></tr></thead>
+        <tbody>
+          <tr><td data-en="Bills">短期国债</td>
+            <td class="txt" data-en="Up to a year. No coupon: sold below face value and repaid at face value; the difference is the interest.">一年以内。不付利息，以低于面值的价格卖出，到期按面值还，差价就是利息。</td>
+            <td class="txt" data-en="US Treasury bills (4 to 52 weeks); Australian Treasury Notes">美国 T-bills（4 周到 52 周）、澳洲 Treasury Notes</td></tr>
+          <tr><td data-en="Fixed-rate bonds">固定利率国债</td>
+            <td class="txt" data-en="The most common kind: a fixed coupon paid regularly, and the face value repaid at maturity.">最常见：票面利率固定，定期付息，到期还本。</td>
+            <td class="txt" data-en="US Treasury notes (2–10 years) and bonds (20 and 30 years); Australian Treasury Bonds; UK gilts; German Bunds; French OATs; Japanese JGBs; China's book-entry bonds">美国 T-notes（2–10 年）和 T-bonds（20、30 年）、澳洲 Treasury Bonds、英国 gilts、德国 Bunds、法国 OATs、日本 JGBs、中国记账式国债</td></tr>
+          <tr><td data-en="Inflation-linked">通胀挂钩国债</td>
+            <td class="txt" data-en="The principal is adjusted in line with the consumer price index (CPI), and the interest with it, so the buying power of the money is protected.">本金跟着消费物价指数（CPI）调整，利息也跟着变，保住购买力。</td>
+            <td class="txt" data-en="US TIPS; Australian Treasury Indexed Bonds (interest every quarter); UK index-linked gilts">美国 TIPS、澳洲 Treasury Indexed Bonds（每季付息）、英国通胀挂钩 gilts</td></tr>
+          <tr><td data-en="Floating-rate">浮动利率国债</td>
+            <td class="txt" data-en="The interest rate resets regularly in line with short-term rates.">利率定期按短期利率重新调整。</td>
+            <td class="txt" data-en="US 2-year floating rate notes">美国 2 年期浮动利率国债（FRN）</td></tr>
+          <tr><td data-en="Savings bonds">储蓄国债</td>
+            <td class="txt" data-en="Sold only to individuals and usually cannot be resold in the market; cashing in early can cost some interest.">只卖给个人，一般不能在市场上转卖；提前兑取可能少拿利息。</td>
+            <td class="txt" data-en="China's savings bonds; US I bonds and EE bonds">中国储蓄国债（凭证式、电子式）、美国 I bonds 和 EE bonds</td></tr>
+        </tbody>
+      </table></div>
     </div>
-    <div class="seg" id="hiTenor">
-      <button data-v="10" aria-pressed="true" data-en="10-year">10 年期</button>
-      <button data-v="30" data-en="30-year">30 年期</button>
-      <button data-v="2" data-en="2-year">2 年期</button>
-    </div></div>
-    <div class="table-wrap"><table>
-      <thead><tr><th data-en="Country">国家</th><th data-en="Latest">最新</th><th class="nw" data-en="vs a year ago">比一年前</th><th data-en="Past-year high">近一年最高</th><th class="wrap" data-en="Last time it was this high">上一次这么高</th></tr></thead>
-      <tbody id="hiTable"></tbody>
-    </table></div>
-    <p class="hint" id="hiNote" style="margin-top:8px"></p>
   </section>
 
-  <section class="card claims" id="claims">
-    <div class="card-head"><div>
-      <h2 data-en="The analyst's view vs the data">这位分析者的看法 vs 数据</h2>
-      <p class="hint" data-en="The points from a video by a former JPMorgan researcher (from a summary of the video), checked one by one against the data on this page. These are his views, not established facts; the numbers below update daily.">一位前摩根大通研究员视频里的要点（按视频摘要整理），逐条用这一页的数据核对。这些是他的看法，不是定论；下面的数字每天自动更新。</p>
-    </div></div>
-    <div class="verdict-key" id="verdictKey"></div>
-    <p class="tally" id="tally"></p>
-    <div id="claimList"></div>
+  <!-- ② 价格和收益率 -->
+  <section class="part" id="price">
+    <h2 class="part-title"><span class="num">2</span><span data-en="Prices and yields move in opposite directions">价格和收益率：一个升，另一个就降</span></h2>
+    <div class="card prose">
+      <p data-l="zh">国债的利息是固定的。假设你手里有一只票面利率 4% 的国债，后来市场利率升到 5%：新发的国债每年付 5 元，你这只只付 4 元，别人只有在更便宜时才愿意买，于是它的价格下跌，一直跌到买入的人也能得到大约 5% 的回报。反过来，市场利率降了，旧债的固定利息就更值钱，价格上涨。所以<b>收益率上升 = 价格下跌</b>。</p>
+      <p data-l="en">A bond's interest is fixed. Say you hold a bond with a 4% coupon and market rates rise to 5%. New bonds now pay 5 a year while yours pays 4, so buyers will only take yours at a lower price — it falls until a buyer would earn about 5%. When market rates fall, the fixed interest is worth more and the price rises. So <b>a higher yield means a lower price</b>.</p>
+
+      <h3 data-en="Try it: what is an old bond worth when rates change?">试一试：市场利率变了，旧债值多少？</h3>
+      <p class="hint" data-en="Three bonds, all issued at face value 100 when market rates were 4%, each with a 4% coupon. Move the slider to see what they are worth at a different market rate. For simplicity, interest is paid once a year.">三只国债都是在市场利率 4% 时按面值 100 发行的，票面利率都是 4%。拖动滑块，看市场利率变成多少时它们值多少钱。为了好算，假设每年付一次利息。</p>
+      <div class="calc-row">
+        <label for="calcR" data-en="Market rate now">现在的市场利率</label>
+        <input type="range" id="calcR" min="0" max="8" step="0.25" value="5">
+        <output id="calcY" for="calcR">5.00%</output>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th data-en="Bond">国债</th><th data-en="Price">价格</th><th data-en="vs face value">比面值</th><th data-en="Duration">久期</th></tr></thead>
+        <tbody id="calcTable"></tbody>
+      </table></div>
+      <p id="calcText"></p>
+      <div class="legend" id="calcLegend"></div>
+      <div class="chart-box short"><canvas id="calcChart" role="img" aria-label="三只国债的价格随市场利率变化的曲线" data-en-aria-label="How the prices of the three bonds change with the market rate"></canvas></div>
+
+      <h3 data-en="Duration: how far the price moves">久期：利率变一点，价格变多少</h3>
+      <p data-l="zh">期限越长，价格对利率越敏感，因为固定的利息要拿更多年。衡量这种敏感度的指标叫<b>久期</b>：久期是多少，利率每升 1 个百分点，价格就大约跌百分之多少。上面的表里，30 年期国债的久期是 2 年期的好几倍。</p>
+      <p data-l="en">The longer the term, the more sensitive the price is to rates, because the fixed interest runs for more years. The measure of this is <b>duration</b>: a duration of D means the price falls by roughly D% for each 1-point rise in rates. In the table above, the 30-year bond's duration is several times the 2-year's.</p>
+      <p data-l="zh"><b>持有到期就没事吗？</b>价格的涨跌只有在到期前卖出时才会变成真正的赚或亏。只要政府不违约，持有到期就能拿回全部面值和利息。但债券基金和养老金是每天按市价记账的，所以利率上升时，它们的账面会下跌。</p>
+      <p data-l="en"><b>What if you hold to maturity?</b> Price swings only become real gains or losses if you sell before maturity. As long as the government does not default, holding to the end returns the full face value plus interest. Bond funds and pension funds, however, value their holdings at market prices every day, so their balances fall when yields rise.</p>
+      <div class="note-box" id="trussText"></div>
+    </div>
   </section>
 
-  <section class="card" id="trend">
-    <div class="controls">
-      <div class="seg" id="tenor">
+  <!-- ③ 收益率曲线 -->
+  <section class="part" id="curve">
+    <h2 class="part-title"><span class="num">3</span><span data-en="Term and the yield curve">期限和收益率曲线</span></h2>
+    <div class="card prose">
+      <p data-l="zh">把同一个政府不同期限国债的收益率连成一条线，就是<b>收益率曲线</b>。看它有两个角度：<b>高低</b>（整体水平），主要跟着央行利率走；<b>斜率</b>（长期比短期高多少），反映市场对以后利率的预期，以及借得越久、投资者要的额外补偿（<b>期限溢价</b>）。</p>
+      <p data-l="en">Join up the yields on one government's bonds of different terms and you get the <b>yield curve</b>. Look at two things: its <b>level</b>, which largely follows the central bank's rate, and its <b>slope</b> — how much more long bonds pay than short ones — which reflects where the market expects rates to go and the extra return investors want for lending for longer (the <b>term premium</b>).</p>
+      <div class="shapes" id="shapes"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div>
+        <h3 class="t" data-en="The yield curve now">现在的收益率曲线</h3>
+        <p class="hint" data-en="Yields for each term, from 3 months to 30 or 40 years, compared with a year and five years ago. The dashed line is the central bank's policy rate.">各种期限的国债收益率，从 3 个月到 30、40 年，和 1 年前、5 年前比。虚线是央行的政策利率。</p>
+      </div></div>
+      <div class="seg-scroll"><div class="seg" id="curveCc"></div></div>
+      <p id="curveText" style="margin:12px 0 4px; line-height:1.7"></p>
+      <div class="legend" id="curveLegend"></div>
+      <div class="chart-box short"><canvas id="curveChart"></canvas></div>
+
+      <h3 data-en="Central banks set short rates; the market sets long ones">央行管短期，市场定长期</h3>
+      <div class="prose">
+        <p data-l="zh">央行（美联储、澳储行等）直接决定的是隔夜的<b>政策利率</b>。2 年期国债基本跟着市场对未来两年央行利率的预期走；10 年、30 年期还要看通胀、政府借多少、谁来买，所以<b>央行降息时，长期利率不一定跟着降</b>。</p>
+        <p data-l="en">A central bank (the Fed, the RBA and so on) directly sets only the overnight <b>policy rate</b>. The 2-year yield mostly tracks where the market expects that rate to be over the next two years; 10- and 30-year yields also depend on inflation, how much governments borrow and who is buying — so <b>long-term rates do not necessarily fall when a central bank cuts</b>.</p>
+      </div>
+      <div class="note-box" id="cutText"></div>
+      <h3 id="polTitle"></h3>
+      <p class="hint" id="polHint"></p>
+      <div class="legend" id="polLegend"></div>
+      <div class="chart-box short"><canvas id="polChart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ④ 什么推动长期利率 -->
+  <section class="part" id="drivers">
+    <h2 class="part-title"><span class="num">4</span><span data-en="What moves long-term rates">什么推动长期利率</span></h2>
+    <div class="card prose">
+      <p data-l="zh">长期国债收益率大致可以拆成两部分：<b>未来这些年央行利率的平均预期</b>，加上<b>期限溢价</b>（借得久要多给的补偿）。下面这些因素通过这两部分起作用：</p>
+      <p data-l="en">A long-term yield can be roughly split into two parts: <b>the average central bank rate expected over the years ahead</b>, plus the <b>term premium</b> (the extra return for lending for longer). These forces work through one or both:</p>
+      <div class="drivers">
+        <div><b data-en="Policy rates and expectations">央行利率和预期</b>
+          <p data-l="zh">市场预期加息，长期利率往往先涨；预期降息，往往先跌。<a href="#curve">看 ③ ↑</a></p>
+          <p data-l="en">When the market expects rate rises, long yields tend to rise first; when it expects cuts, they tend to fall first. <a href="#curve">See 3 ↑</a></p></div>
+        <div><b data-en="Inflation">通胀</b>
+          <p data-l="zh">通胀越高，固定的利息越不值钱，投资者就要更高的收益率。收益率减去通胀叫<b>实际利率</b>。<a href="#inflation">看下面 ↓</a></p>
+          <p data-l="en">Higher inflation erodes fixed interest, so investors want a higher yield. The yield minus inflation is the <b>real rate</b>. <a href="#inflation">See below ↓</a></p></div>
+        <div><b data-en="How much governments borrow">政府借多少</b>
+          <p data-l="zh">赤字大、债务多，要卖的国债就多，需要更高的利率才能吸引买家，投资者也可能要更多的风险补偿。<a href="#debt">看 ⑦ ↓</a></p>
+          <p data-l="en">Bigger deficits and debts mean more bonds to sell, which can take higher yields to attract buyers, and investors may want more compensation for risk. <a href="#debt">See 7 ↓</a></p></div>
+        <div><b data-en="Who is buying">谁在买</b>
+          <p data-l="zh">央行大量买国债（<b>量化宽松</b>，QE）会压低长期利率；停止买入、让持有的国债到期不再续（<b>缩表</b>，QT）作用相反。外国央行、养老金、银行的需求也有影响。<a href="#holders">看 ⑧ ↓</a></p>
+          <p data-l="en">Large central bank purchases (<b>quantitative easing</b>, QE) push long yields down; stopping and letting holdings run off (<b>quantitative tightening</b>, QT) does the opposite. Demand from foreign central banks, pension funds and banks matters too. <a href="#holders">See 8 ↓</a></p></div>
+        <div><b data-en="Growth and global rates">经济增长和全球利率</b>
+          <p data-l="zh">经济强的时候利率一般更高。资金在各国之间流动，所以各国的长期利率常常一起涨跌。<a href="#now">看 ⑥ ↓</a></p>
+          <p data-l="en">Rates are generally higher when the economy is strong. Money moves between countries, so long-term yields often rise and fall together. <a href="#now">See 6 ↓</a></p></div>
+        <div><b data-en="Risk">风险</b>
+          <p data-l="zh">担心政府财政或政策不稳时，投资者会多要利息。同样用欧元的国家之间的利差就是这样来的。<a href="#risk">看 ⑤ ↓</a></p>
+          <p data-l="en">When investors worry about a government's finances or policies, they ask for more interest. That is where the gaps between euro-area countries come from. <a href="#risk">See 5 ↓</a></p></div>
+      </div>
+    </div>
+
+    <div class="card" id="inflation">
+      <div class="card-head"><div>
+        <h3 class="t" data-en="Inflation matters, but it is not the only force">通胀很重要，但不是唯一的因素</h3>
+        <p class="hint" data-en="If inflation alone set long-term rates, yields would have peaked when inflation did in 2021–23. The table compares the month inflation peaked with today.">如果长期利率只看通胀，那么 2021–23 年通胀最高时长期利率也应该最高。下表比较通胀最高的那个月和现在。</p>
+      </div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th data-en="Country">国家</th><th data-en="Inflation peak">通胀最高</th><th data-en="10-yr then">那时 10 年期</th><th data-en="Inflation now">现在通胀</th><th data-en="10-yr now">现在 10 年期</th></tr></thead>
+        <tbody id="inflTable"></tbody>
+      </table></div>
+      <p class="tally" id="inflText"></p>
+      <div class="seg-scroll" style="margin-top:14px"><div class="seg" id="inflCc"></div></div>
+      <div class="legend" id="inflLegend"></div>
+      <div class="chart-box short"><canvas id="inflChart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ⑤ 风险和利差 -->
+  <section class="part" id="risk">
+    <h2 class="part-title"><span class="num">5</span><span data-en="Government bonds have risks too">国债也有风险</span></h2>
+    <div class="card prose">
+      <dl class="terms">
+        <dt data-en="Interest-rate risk">利率风险</dt>
+        <dd data-l="zh">利率上升，价格下跌；期限越长，跌得越多（见 ②）。</dd>
+        <dd data-l="en">When rates rise, prices fall — and the longer the term, the bigger the fall (see 2).</dd>
+        <dt data-en="Inflation risk">通胀风险</dt>
+        <dd data-l="zh">利息和本金是固定的金额，通胀高时它们能买到的东西变少。通胀挂钩国债可以减少这种风险。</dd>
+        <dd data-l="en">Interest and principal are fixed amounts, so high inflation cuts what they can buy. Inflation-linked bonds reduce this risk.</dd>
+        <dt data-en="Credit (default) risk">信用（违约）风险</dt>
+        <dd data-l="zh">用本国货币借钱的政府很少违约，因为可以加税，央行也可以发货币，但不是不可能（例如 1998 年俄罗斯的卢布国债）。欧元区国家不能自己发欧元，风险更高：希腊 2012 年让私人债权人手里的国债打折重组。</dd>
+        <dd data-l="en">Governments borrowing in their own currency rarely default, because they can raise taxes and their central bank can create money — but it is not impossible (Russia's rouble bonds in 1998). Euro-area countries cannot create euros, so the risk is higher: in 2012 Greece restructured the bonds held by private investors at a large loss to them.</dd>
+        <dt data-en="Currency risk">汇率风险</dt>
+        <dd data-l="zh">买外国国债，汇率的变动可能抵消、甚至超过拿到的利息。</dd>
+        <dd data-l="en">With foreign bonds, exchange-rate moves can cancel out — or exceed — the interest earned.</dd>
+        <dt data-en="Liquidity risk">流动性风险</dt>
+        <dd data-l="zh">大国的国债平时很容易买卖，但市场恐慌时（例如 2020 年 3 月）连美债也一度难以按合理价格卖出。</dd>
+        <dd data-l="en">Major government bonds are normally easy to trade, but in a panic (such as March 2020) even US Treasuries were briefly hard to sell at a fair price.</dd>
+      </dl>
+    </div>
+
+    <div class="card" id="spreads">
+      <div class="card-head"><div>
+        <h3 class="t" data-en="Spreads: same currency, different borrowing costs">利差：同样用欧元，借钱成本不一样</h3>
+        <p class="hint" data-en="The gap between two countries' 10-year yields — the “spread” — is how much more the market charges one of them, and is often used to gauge credit risk. Germany is the euro-area benchmark. Monthly averages on the same official euro-area definition, so the four countries are comparable; choose “Since 1997” to see the 2010–12 debt crisis.">两国 10 年期收益率之差叫“利差”，就是市场多向其中一国要的利息，常用来衡量信用风险，德国被当作欧元区的基准。用欧元区统一口径的月平均，四个国家可以直接比；选“1997 年起”可以看到 2010–12 年欧债危机。</p>
+      </div>
+      <div class="seg" id="spRange">
+        <button data-v="10" aria-pressed="true" data-en="10 yrs">10 年</button>
+        <button data-v="0" data-en="Since 1997">1997 年起</button>
+      </div></div>
+      <p id="spreadText" style="margin:0 0 4px; line-height:1.7"></p>
+      <div class="legend" id="spreadLegend"></div>
+      <div class="chart-box short"><canvas id="spreadChart"></canvas></div>
+      <div class="table-wrap" style="margin-top:12px"><table>
+        <thead><tr><th data-en="Country">国家</th><th id="spMonthHead"></th><th data-en="vs Germany">比德国高</th><th data-en="vs France">比法国</th></tr></thead>
+        <tbody id="spreadTable"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ⑥ 各国利率现在 -->
+  <section class="part" id="now">
+    <h2 class="part-title"><span class="num">6</span><span data-en="Where long-term rates are now">各国长期利率现在在哪</span></h2>
+    <div class="tiles" id="tiles"></div>
+
+    <section class="card" id="highs">
+      <div class="card-head"><div>
+        <h3 class="t" data-en="Highest in how many years?">是多少年来的最高？</h3>
+        <p class="hint" data-en="For each country: the highest level in the past year, and when the yield was last at least that high before then.">每个国家：最近一年的最高点，以及在这之前上一次至少这么高是什么时候。</p>
+      </div>
+      <div class="seg" id="hiTenor">
         <button data-v="10" aria-pressed="true" data-en="10-year">10 年期</button>
         <button data-v="30" data-en="30-year">30 年期</button>
         <button data-v="2" data-en="2-year">2 年期</button>
+      </div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th data-en="Country">国家</th><th data-en="Latest">最新</th><th class="nw" data-en="vs a year ago">比一年前</th><th data-en="Past-year high">近一年最高</th><th class="wrap" data-en="Last time it was this high">上一次这么高</th></tr></thead>
+        <tbody id="hiTable"></tbody>
+      </table></div>
+      <p class="hint" id="hiNote" style="margin-top:8px"></p>
+    </section>
+
+    <section class="card" id="trend">
+      <div class="controls">
+        <div class="seg" id="tenor">
+          <button data-v="10" aria-pressed="true" data-en="10-year">10 年期</button>
+          <button data-v="30" data-en="30-year">30 年期</button>
+          <button data-v="2" data-en="2-year">2 年期</button>
+        </div>
+        <div class="seg" id="range">
+          <button data-v="1" data-en="1 yr">1 年</button>
+          <button data-v="5" aria-pressed="true" data-en="5 yrs">5 年</button>
+          <button data-v="20" data-en="20 yrs">20 年</button>
+          <button data-v="0" data-en="All">全部</button>
+        </div>
       </div>
-      <div class="seg" id="range">
-        <button data-v="1" data-en="1 yr">1 年</button>
-        <button data-v="5" aria-pressed="true" data-en="5 yrs">5 年</button>
-        <button data-v="20" data-en="20 yrs">20 年</button>
-        <button data-v="0" data-en="All">全部</button>
+      <div class="picks" id="picks" role="group" aria-label="选国家（最多 4 个）" data-en-aria-label="Pick countries (up to 4)"></div>
+      <div class="card-head" style="margin:16px 0 0"><div>
+        <h3 class="t" id="trendTitle"></h3>
+        <p class="hint" id="trendHint"></p>
+      </div></div>
+      <div class="legend" id="trendLegend"></div>
+      <div class="chart-box"><canvas id="trendChart"></canvas></div>
+    </section>
+  </section>
+
+  <!-- ⑦ 债务和利息 -->
+  <section class="part" id="debt">
+    <h2 class="part-title"><span class="num">7</span><span data-en="Government debt and the interest bill">政府债务和利息负担</span></h2>
+    <div class="card">
+      <div class="prose">
+        <p data-l="zh">国债余额是政府过去所有赤字累积起来的。比较各国时一般看<b>债务占 GDP</b>（经济总量）的比例。更直接的压力是<b>利息</b>：利率上升后，到期的旧债要按更高的利率借新债来还，利息支出会一年年升上去，挤占其他开支。</p>
+        <p data-l="en">The stock of government debt is the sum of past deficits. Countries are usually compared by <b>debt as a share of GDP</b> (the size of the economy). The more direct pressure is <b>interest</b>: when rates rise, maturing bonds are refinanced at higher rates, so interest costs climb year by year and crowd out other spending.</p>
       </div>
+      <p class="tally" id="debtText"></p>
+      <h3 data-en="General government debt, deficits and interest">各国政府的债务、赤字和利息</h3>
+      <p class="hint" data-en="All levels of government (central, state and local), as a share of GDP; a negative budget balance is a deficit. Net interest (interest paid minus interest received) as a share of revenue is worked out from the IMF's overall and primary balances, so it is low for governments with large financial assets, such as Japan. Figures after the latest full year are IMF forecasts.">全部政府（中央 + 地方）的债务占 GDP 的比例；财政收支是负数表示赤字。净利息（付出的利息减去收到的利息）占政府收入的比例，用 IMF 的总收支和基本收支（不算利息的收支）相减算出，所以像日本这样政府手里金融资产很多的国家会很低。最近一个完整年份之后是 IMF 的预测。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th data-en="Country">国家</th><th id="dHead1"></th><th id="dHead2"></th><th id="dHead3"></th><th id="dHead4"></th><th class="nw" id="dHead5"></th></tr></thead>
+        <tbody id="debtTable"></tbody>
+      </table></div>
+      <h3 data-en="Debt as % of GDP since 1980 (countries picked in the chart in 6)">债务占 GDP，1980 年起（⑥ 走势图里选的国家）</h3>
+      <div class="legend" id="debtLegend"></div>
+      <div class="chart-box short"><canvas id="debtChart"></canvas></div>
     </div>
-    <div class="picks" id="picks" role="group" aria-label="选国家（最多 4 个）" data-en-aria-label="Pick countries (up to 4)"></div>
-    <div class="card-head" style="margin:16px 0 0"><div>
-      <h2 id="trendTitle"></h2>
-      <p class="hint" id="trendHint"></p>
-    </div></div>
-    <div class="legend" id="trendLegend"></div>
-    <div class="chart-box"><canvas id="trendChart"></canvas></div>
-  </section>
 
-  <section class="card" id="spreads">
-    <div class="card-head"><div>
-      <h2 data-en="France vs Germany, Italy and Greece">法国和德国、意大利、希腊的借钱成本</h2>
-      <p class="hint" data-en="The gap between two countries' 10-year yields shows how much more the market charges one of them. Monthly averages on the same official euro-area definition (10-year benchmark bonds), so the four countries are comparable.">两国 10 年期收益率之差，就是市场多向其中一国要的利息。用的是欧元区统一口径（10 年期基准国债）的月平均，四个国家可以直接比。</p>
+    <div class="card" id="us">
+      <div class="card-head"><div>
+        <h3 class="t" data-en="Example: the United States">例子：美国</h3>
+        <p class="hint" data-en="The US fiscal year runs from 1 October to 30 September.">美国的财年是 10 月 1 日到次年 9 月 30 日。</p>
+      </div></div>
+      <div class="us-tiles" id="usTiles"></div>
+      <h3 data-en="Interest as a share of federal revenue">利息占联邦政府收入的比例</h3>
+      <p class="hint" data-en="“All interest” includes interest paid to government trust funds such as Social Security; “net interest” is the budget figure after taking those out.">“全部利息”包括付给社保等政府信托基金的利息；“净利息”是预算里扣掉这些以后的数。</p>
+      <div class="legend" id="usIntLegend"></div>
+      <div class="chart-box short"><canvas id="usIntChart"></canvas></div>
     </div>
-    <div class="seg" id="spRange">
-      <button data-v="10" aria-pressed="true" data-en="10 yrs">10 年</button>
-      <button data-v="0" data-en="Since 1997">1997 年起</button>
-    </div></div>
-    <p id="spreadText" style="margin:0 0 4px; line-height:1.7"></p>
-    <div class="legend" id="spreadLegend"></div>
-    <div class="chart-box short"><canvas id="spreadChart"></canvas></div>
-    <div class="table-wrap" style="margin-top:12px"><table>
-      <thead><tr><th data-en="Country">国家</th><th id="spMonthHead"></th><th data-en="vs Germany">比德国高</th><th data-en="vs France">比法国</th></tr></thead>
-      <tbody id="spreadTable"></tbody>
-    </table></div>
   </section>
 
-  <section class="card" id="curve">
-    <div class="card-head"><div>
-      <h2 data-en="Short versus long rates (the yield curve)">短期和长期利率（收益率曲线）</h2>
-      <p class="hint" data-en="Yields for each length of loan, from 3 months to 30 or 40 years. Normally longer loans pay more; when short rates are higher than long rates (an “inverted” curve) the market expects rate cuts.">各种期限的国债利率，从 3 个月到 30、40 年。一般借得越久利息越高；短期比长期还高（“倒挂”）时，通常是市场预期以后会降息。</p>
-    </div></div>
-    <div class="seg-scroll"><div class="seg" id="curveCc"></div></div>
-    <p id="curveText" style="margin:12px 0 4px; line-height:1.7"></p>
-    <div class="legend" id="curveLegend"></div>
-    <div class="chart-box short"><canvas id="curveChart"></canvas></div>
-    <h3 id="polTitle"></h3>
-    <p class="hint" id="polHint"></p>
-    <div class="legend" id="polLegend"></div>
-    <div class="chart-box short"><canvas id="polChart"></canvas></div>
-  </section>
-
-  <section class="card" id="inflation">
-    <div class="card-head"><div>
-      <h2 data-en="Inflation and long-term rates">通胀和长期利率</h2>
-      <p class="hint" data-en="If inflation alone set long-term rates, yields would have peaked when inflation did in 2022. The table compares the 2021–23 inflation peak with today.">如果长期利率只看通胀，那么 2022 年通胀最高时长期利率也应该最高。下表比较 2021–23 年通胀最高的那个月和现在。</p>
-    </div></div>
-    <div class="table-wrap"><table>
-      <thead><tr><th data-en="Country">国家</th><th data-en="Inflation peak">通胀最高</th><th data-en="10-yr then">那时 10 年期</th><th data-en="Inflation now">现在通胀</th><th data-en="10-yr now">现在 10 年期</th></tr></thead>
-      <tbody id="inflTable"></tbody>
-    </table></div>
-    <p class="tally" id="inflText"></p>
-    <div class="seg-scroll" style="margin-top:14px"><div class="seg" id="inflCc"></div></div>
-    <div class="legend" id="inflLegend"></div>
-    <div class="chart-box short"><canvas id="inflChart"></canvas></div>
-  </section>
-
-  <section class="card" id="debt">
-    <div class="card-head"><div>
-      <h2 data-en="Government debt">政府债务</h2>
-      <p class="hint" data-en="General government (central plus state and local), as a share of the economy (GDP); a negative budget balance is a deficit. Net interest (interest paid minus interest received) as a share of revenue is worked out from the IMF's overall and primary balances, so it is low for governments with large financial assets, such as Japan. Figures from 2026 on are IMF forecasts.">全部政府（中央 + 地方）的债务占经济总量（GDP）的比例；财政收支是负数表示赤字。净利息（付出的利息减去收到的利息）占政府收入的比例，用 IMF 的总赤字和基本赤字（不算利息的赤字）相减算出，所以像日本这样政府手里金融资产很多的国家会很低。2026 年起是 IMF 的预测。</p>
-    </div></div>
-    <div class="table-wrap"><table>
-      <thead><tr><th data-en="Country">国家</th><th id="dHead1"></th><th id="dHead2"></th><th id="dHead3"></th><th id="dHead4"></th><th class="nw" id="dHead5"></th></tr></thead>
-      <tbody id="debtTable"></tbody>
-    </table></div>
-    <h3 data-en="Debt as % of GDP since 1980 (countries picked in the chart above)">债务占 GDP，1980 年起（上面走势图选的国家）</h3>
-    <div class="legend" id="debtLegend"></div>
-    <div class="chart-box short"><canvas id="debtChart"></canvas></div>
-  </section>
-
-  <section class="card" id="us">
-    <div class="card-head"><div>
-      <h2 data-en="United States: interest, total debt and who holds it">美国：利息、国债总额和谁在买</h2>
-      <p class="hint" data-en="The US fiscal year runs from 1 October to 30 September.">美国的财年是 10 月 1 日到次年 9 月 30 日。</p>
-    </div></div>
-    <div class="us-tiles" id="usTiles"></div>
-    <h3 data-en="Interest as a share of federal revenue">利息占联邦政府收入的比例</h3>
-    <p class="hint" data-en="“All interest” includes interest paid to government trust funds such as Social Security; “net interest” is the budget figure after taking those out.">“全部利息”包括付给社保等政府信托基金的利息；“净利息”是预算里扣掉这些以后的数。</p>
-    <div class="legend" id="usIntLegend"></div>
-    <div class="chart-box short"><canvas id="usIntChart"></canvas></div>
-    <h3 data-en="Who holds US Treasuries">谁持有美债</h3>
-    <p class="hint" id="holdHint"></p>
-    <div class="legend" id="holdLegend"></div>
-    <div class="chart-box short"><canvas id="holdChart"></canvas></div>
-    <div class="table-wrap" style="margin-top:10px"><table>
-      <thead><tr><th class="wrap" data-en="Holder">持有人</th><th id="hHead1"></th><th id="hHead2"></th><th data-en="Change">变化</th></tr></thead>
-      <tbody id="holdTable"></tbody>
-    </table></div>
-    <h3 data-en="Share of the debt held by the public">外国和美联储各占多少（公众持有的国债里）</h3>
-    <div class="legend" id="shareLegend"></div>
-    <div class="chart-box short"><canvas id="shareChart"></canvas></div>
-    <h3 data-en="Central bank balance sheets">央行的资产负债表</h3>
-    <div class="two">
-      <div>
-        <p class="hint" data-en="Federal Reserve, US$ trillion, weekly">美联储，万亿美元，每周</p>
-        <div class="legend" id="fedLegend"></div>
-        <div class="chart-box short"><canvas id="fedChart"></canvas></div>
+  <!-- ⑧ 谁持有国债 -->
+  <section class="part" id="holders">
+    <h2 class="part-title"><span class="num">8</span><span data-en="Who holds government bonds">谁持有国债</span></h2>
+    <div class="card">
+      <div class="prose">
+        <p data-l="zh">国债的买家主要有：本国的银行、养老金、保险公司、基金和个人，外国的政府、央行和投资者，以及本国的央行。央行买国债会压低长期利率；央行缩表时，这部分国债要由市场上的其他买家接手。下面以美债为例，它是全世界最大的国债市场。</p>
+        <p data-l="en">The main buyers are domestic banks, pension funds, insurers, funds and individuals; foreign governments, central banks and investors; and the country's own central bank. Central bank buying pushes long yields down; when a central bank shrinks its balance sheet, other buyers have to take those bonds on. The US — the world's largest government bond market — is the example below.</p>
       </div>
-      <div>
-        <p class="hint" data-en="Bank of Japan total assets, ¥ trillion, monthly">日本央行总资产，万亿日元，每月</p>
-        <div class="legend" id="bojLegend"></div>
-        <div class="chart-box short"><canvas id="bojChart"></canvas></div>
+      <p class="tally" id="holdText"></p>
+      <h3 data-en="Foreign holders of US Treasuries">外国持有的美债</h3>
+      <p class="hint" id="holdHint"></p>
+      <div class="legend" id="holdLegend"></div>
+      <div class="chart-box short"><canvas id="holdChart"></canvas></div>
+      <div class="table-wrap" style="margin-top:10px"><table>
+        <thead><tr><th class="wrap" data-en="Holder">持有人</th><th id="hHead1"></th><th id="hHead2"></th><th data-en="Change">变化</th></tr></thead>
+        <tbody id="holdTable"></tbody>
+      </table></div>
+      <h3 data-en="Share of the debt held by the public">外国和美联储各占多少（公众持有的国债里）</h3>
+      <div class="legend" id="shareLegend"></div>
+      <div class="chart-box short"><canvas id="shareChart"></canvas></div>
+      <h3 data-en="Central bank balance sheets (QE and QT)">央行的资产负债表（量化宽松和缩表）</h3>
+      <p class="tally" id="cbText" style="margin-top:0"></p>
+      <div class="two">
+        <div>
+          <p class="hint" data-en="Federal Reserve, US$ trillion, weekly">美联储，万亿美元，每周</p>
+          <div class="legend" id="fedLegend"></div>
+          <div class="chart-box short"><canvas id="fedChart"></canvas></div>
+        </div>
+        <div>
+          <p class="hint" data-en="Bank of Japan total assets, ¥ trillion, monthly">日本央行总资产，万亿日元，每月</p>
+          <div class="legend" id="bojLegend"></div>
+          <div class="chart-box short"><canvas id="bojChart"></canvas></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer>
-    <p class="disclaim" data-l="zh"><b>不是投资建议。</b>这一页把官方公开数据整理在一起，并核对一段视频里的说法；“几十年来最高”等判断都是按下面写明的数据和方法算出来的，换一种数据口径结果可能略有不同。</p>
-    <p class="disclaim" data-l="en"><b>Not financial advice.</b> This page brings official public data together and checks the claims in a video; findings such as "highest in decades" are worked out from the data and methods described below, and a different measure could give slightly different answers.</p>
+  <!-- ⑨ 国债和你 -->
+  <section class="part" id="you">
+    <h2 class="part-title"><span class="num">9</span><span data-en="Bonds and you">国债和你</span></h2>
+    <div class="card prose">
+      <h3 class="t" data-en="Mortgages">房贷</h3>
+      <p data-l="zh">美国最常见的是 30 年固定利率房贷，利率大致跟着 10 年期国债走，所以美国长期国债利率上升会直接推高新房贷的利率。澳洲的房贷大多是浮动利率，主要跟着澳储行的现金利率变；固定利率房贷（一般固定 1–5 年）跟同样期限的市场利率走。</p>
+      <p data-l="en">The most common US mortgage is a 30-year fixed-rate loan, whose rate broadly follows the 10-year Treasury yield — so higher long-term yields feed straight into new US mortgage rates. Most Australian mortgages are variable and move mainly with the RBA cash rate; fixed-rate loans (usually fixed for 1–5 years) follow market rates for the same term.</p>
+      <h3 data-en="Savings and super">存款和养老金</h3>
+      <p data-l="zh">定期存款的利率和短期国债利率走势相近。澳洲养老金（super）的“平衡型”等投资组合通常有一部分是债券：利率快速上升的年份（例如 2022 年），债券部分会出现账面亏损；之后买入的债券利息也更高。</p>
+      <p data-l="en">Term deposit rates move broadly with short-term government bond yields. Australian super options such as "balanced" usually hold some bonds: in years when rates rise fast (2022, for example) that part shows losses on paper, while bonds bought afterwards pay more interest.</p>
+      <h3 data-en="How to buy Australian government bonds">怎么买澳洲国债</h3>
+      <ul data-l="zh">
+        <li>在澳洲证券交易所（ASX）上市的国债有两种：固定利率的 <b>eTBs</b>，每半年付息；通胀挂钩的 <b>eTIBs</b>，每季付息，本金跟着 CPI 调整。每份面值 100 澳元。</li>
+        <li>和买股票一样，要通过持牌券商在交易时间下单，要付佣金。价格按“每 100 元面值多少钱”报，不是按收益率报。</li>
+        <li>持有到期拿回面值；中途卖出按当时的市价，可能赚也可能亏（见 ②）。</li>
+        <li>发行机构是 AOFM，官方网站 australiangovernmentbonds.gov.au 上有每只债券的清单和投资者说明书。也可以通过债券基金或 ETF 间接持有。</li>
+      </ul>
+      <ul data-l="en">
+        <li>Two kinds are listed on the ASX: fixed-rate <b>eTBs</b>, which pay interest every six months, and inflation-linked <b>eTIBs</b>, which pay every quarter and whose principal is adjusted for CPI. Each unit has a face value of A$100.</li>
+        <li>As with shares, you buy through a licensed broker during trading hours and pay brokerage. Prices are quoted in dollars per A$100 of face value, not as a yield.</li>
+        <li>Hold to maturity and you get the face value back; sell early and you get the market price at the time, which may be a gain or a loss (see 2).</li>
+        <li>The issuer is the AOFM; the official site australiangovernmentbonds.gov.au lists every bond and the investor information statements. Bond funds and ETFs are an indirect route.</li>
+      </ul>
+      <p data-l="zh">其他地方：美国居民可以通过 TreasuryDirect 直接向美国财政部买（需要美国社会安全号码等）；中国个人可以在银行买储蓄国债。</p>
+      <p data-l="en">Elsewhere: US residents can buy directly from the Treasury through TreasuryDirect (a US Social Security or tax number is needed); individuals in China can buy savings bonds at banks.</p>
+    </div>
+  </section>
+
+  <!-- 术语表 -->
+  <section class="part" id="glossary">
+    <h2 class="part-title"><span data-en="Glossary">术语表</span></h2>
+    <div class="card prose">
+      <dl class="terms">
+        <dt><span data-en="Basis point">基点</span><small>bp</small></dt>
+        <dd data-l="zh">0.01 个百分点。收益率从 4.00% 升到 4.25%，就是升了 25 个基点。</dd>
+        <dd data-l="en">0.01 percentage point. A yield moving from 4.00% to 4.25% has risen by 25 basis points.</dd>
+        <dt data-en="Percentage point">百分点</dt>
+        <dd data-l="zh">两个百分比之间的差。从 4% 到 5% 是升了 1 个百分点（不是 1%）。</dd>
+        <dd data-l="en">The difference between two percentages. Going from 4% to 5% is a rise of 1 percentage point (not 1%).</dd>
+        <dt data-en="Yield to maturity">到期收益率</dt>
+        <dd data-l="zh">按现在的价格买入、持有到期的年平均回报，平常说的“收益率”就是它。</dd>
+        <dd data-l="en">The average annual return from buying at today's price and holding to maturity — what "yield" usually means.</dd>
+        <dt data-en="Benchmark bond">基准国债</dt>
+        <dd data-l="zh">某个期限里交易最活跃的那只国债，新闻里的“10 年期收益率”通常指它。</dd>
+        <dd data-l="en">The most actively traded bond at a given term; "the 10-year yield" in the news usually refers to it.</dd>
+        <dt data-en="Duration">久期</dt>
+        <dd data-l="zh">价格对利率的敏感度：久期是多少，利率每变 1 个百分点，价格就大约反向变百分之多少。</dd>
+        <dd data-l="en">How sensitive the price is to rates: a duration of D means the price moves about D% the other way for each 1-point change in rates.</dd>
+        <dt data-en="Yield curve">收益率曲线</dt>
+        <dd data-l="zh">同一个政府不同期限国债的收益率连成的线。</dd>
+        <dd data-l="en">The line joining yields on one government's bonds of different terms.</dd>
+        <dt data-en="Inverted curve">倒挂</dt>
+        <dd data-l="zh">短期收益率比长期还高，通常表示市场预期以后会降息。</dd>
+        <dd data-l="en">Short-term yields above long-term ones, usually a sign the market expects rate cuts.</dd>
+        <dt data-en="Term premium">期限溢价</dt>
+        <dd data-l="zh">借得更久，投资者要求多给的那部分回报。不能直接看到，只能用模型估计。</dd>
+        <dd data-l="en">The extra return investors want for lending for longer. It cannot be observed directly, only estimated with models.</dd>
+        <dt data-en="Spread">利差</dt>
+        <dd data-l="zh">两种债券收益率之差，例如法国 10 年期减德国 10 年期。</dd>
+        <dd data-l="en">The gap between two yields, such as France's 10-year minus Germany's.</dd>
+        <dt data-en="Real rate">实际利率</dt>
+        <dd data-l="zh">收益率减去通胀（或通胀预期），表示扣掉物价上涨后真正得到的回报。</dd>
+        <dd data-l="en">The yield minus inflation (or expected inflation): the return after rising prices are taken out.</dd>
+        <dt data-en="QE and QT">量化宽松和缩表</dt>
+        <dd data-l="zh">量化宽松（QE）：央行大量买国债等资产，压低长期利率。缩表（QT）：央行减少持有，让国债到期后不再续买。</dd>
+        <dd data-l="en">Quantitative easing (QE): a central bank buys large amounts of bonds to push long rates down. Quantitative tightening (QT): it shrinks its holdings, letting bonds mature without replacing them.</dd>
+        <dt data-en="Primary balance">基本收支</dt>
+        <dd data-l="zh">政府收支里不算利息的那部分；总收支减去基本收支，大致就是净利息。</dd>
+        <dd data-l="en">The budget balance excluding interest; the gap between the overall and primary balances is roughly net interest.</dd>
+        <dt data-en="Default">违约</dt>
+        <dd data-l="zh">没有按约定付利息或还本金，包括把债务打折重组。</dd>
+        <dd data-l="en">Failing to pay interest or principal as promised, including restructuring the debt at a loss to lenders.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer style="margin-top:36px">
+    <p class="disclaim" data-l="zh"><b>不是投资建议。</b>这一页介绍国债的基本知识，并把官方公开数据整理在一起；“多少年来最高”等判断都是按下面写明的数据和方法算出来的，换一种数据口径结果可能略有不同。</p>
+    <p class="disclaim" data-l="en"><b>Not financial advice.</b> This page explains government bond basics and brings official public data together; findings such as "highest in decades" are worked out from the data and methods described below, and a different measure could give slightly different answers.</p>
+    <p class="reading" data-l="zh"><b>延伸阅读</b>（这一页的讲法参考了这些机构的说明）：澳洲储备银行<a href="https://www.rba.gov.au/education/resources/explainers/bonds-and-the-yield-curve.html" target="_blank" rel="noopener">《债券和收益率曲线》</a>；
+    <a href="https://www.australiangovernmentbonds.gov.au/how-invest" target="_blank" rel="noopener">澳洲政府债券官网（AOFM）</a>和<a href="https://www.asx.com.au/investors/learn-about-our-investment-solutions/bonds/types/government-bonds" target="_blank" rel="noopener">澳洲证券交易所的国债介绍</a>；
+    美国财政部 <a href="https://www.treasurydirect.gov/" target="_blank" rel="noopener">TreasuryDirect</a>；先锋领航（Vanguard）<a href="https://investor.vanguard.com/investor-resources-education/understanding-investment-types/what-is-a-bond" target="_blank" rel="noopener">《什么是债券》</a>；
+    太平洋投资管理公司（PIMCO）<a href="https://www.pimco.com/gb/en/resources/education/understanding-duration" target="_blank" rel="noopener">《理解久期》</a>。文字都是这一页自己写的。</p>
+    <p class="reading" data-l="en"><b>Further reading</b> (this page's explanations draw on these): the RBA's <a href="https://www.rba.gov.au/education/resources/explainers/bonds-and-the-yield-curve.html" target="_blank" rel="noopener">Bonds and the Yield Curve</a>;
+    the <a href="https://www.australiangovernmentbonds.gov.au/how-invest" target="_blank" rel="noopener">Australian Government Bonds site (AOFM)</a> and the <a href="https://www.asx.com.au/investors/learn-about-our-investment-solutions/bonds/types/government-bonds" target="_blank" rel="noopener">ASX guide to government bonds</a>;
+    the US Treasury's <a href="https://www.treasurydirect.gov/" target="_blank" rel="noopener">TreasuryDirect</a>; Vanguard's <a href="https://investor.vanguard.com/investor-resources-education/understanding-investment-types/what-is-a-bond" target="_blank" rel="noopener">What is a bond?</a>;
+    PIMCO's <a href="https://www.pimco.com/gb/en/resources/education/understanding-duration" target="_blank" rel="noopener">Understanding duration</a>. The wording on this page is its own.</p>
     <p data-l="zh"><b>每日收益率</b>：美国——<a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener">美国财政部每日收益率曲线</a>（更早的历史用 <a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener">FRED</a> 的同一组数，1962 年起）；
     德国——<a href="https://www.bundesbank.de/en/statistics/money-and-capital-markets/interest-rates-and-yields/term-structure-of-interest-rates" target="_blank" rel="noopener">德国央行</a>上市联邦证券的收益率曲线（1997 年起）；
     英国——<a href="https://www.bankofengland.co.uk/statistics/yield-curves" target="_blank" rel="noopener">英格兰银行</a>的零息收益率曲线（1979 年起；2016 年以前只到 25 年，有些年份只到 20 年，所以英国 30 年期更早的历史用 25 / 20 年期代替）；
@@ -330,10 +661,6 @@
     <p data-l="en"><b>Debt</b>: government debt, balances, revenue and spending come from the <a href="https://www.imf.org/external/datamapper/" target="_blank" rel="noopener">International Monetary Fund (IMF)</a> World Economic Outlook and Fiscal Monitor. US: total debt is the Treasury's <a href="https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/" target="_blank" rel="noopener">Debt to the Penny</a>;
     fiscal-year revenue and all interest come from the Office of Management and Budget / Treasury (via FRED), net interest from the <a href="https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/" target="_blank" rel="noopener">Monthly Treasury Statement</a>; holders come from the Treasury's <a href="https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.html" target="_blank" rel="noopener">TIC data</a> (monthly, about two and a half months behind) and FRED's quarterly ownership data;
     Federal Reserve and Bank of Japan assets come from FRED.</p>
-    <p data-l="zh"><b>观点核对</b>：视频内容按用户提供的摘要整理，不是原话。黄金储备的比例引用<a href="https://www.ecb.europa.eu/press/other-publications/ire/html/ecb.ire202606.en.html" target="_blank" rel="noopener">欧洲央行 2026 年 6 月的《欧元的国际地位》报告</a>；
-    开曼群岛的估计引用<a href="https://www.federalreserve.gov/econres/notes/feds-notes/the-cross-border-trail-of-the-treasury-basis-trade-20251015.html" target="_blank" rel="noopener">美联储研究人员 2025 年 10 月的 FEDS Notes</a>。这两项是引用的数字，不会每天更新；其他各项都按每天下载的数据重新计算。</p>
-    <p data-l="en"><b>Claim check</b>: the video's points are taken from a summary provided by the user, not quoted word for word. The gold reserve shares are from the <a href="https://www.ecb.europa.eu/press/other-publications/ire/html/ecb.ire202606.en.html" target="_blank" rel="noopener">ECB's June 2026 report on the international role of the euro</a>;
-    the Cayman Islands estimate is from a <a href="https://www.federalreserve.gov/econres/notes/feds-notes/the-cross-border-trail-of-the-treasury-basis-trade-20251015.html" target="_blank" rel="noopener">Federal Reserve FEDS Note of October 2025</a>. Those two are quoted figures and do not update; everything else is recalculated from the data downloaded each day.</p>
     <p><span data-en="Data is checked and updated daily by GitHub Actions · last checked: ">数据由 GitHub Actions 每天自动检查更新 · 上次检查：</span><span id="lastChecked">—</span></p>
   </footer>
 </main>
@@ -907,13 +1234,145 @@ function renderUS() {
 }
 
 // ============================================================
-//  观点核对
+//  知识部分：现金流示意图、收益率曲线的三种形状、价格计算器（不用下载的数据）
 // ============================================================
-const VERDICT = {
-  yes: ["✔", "对得上", "Matches the data"], part: ["◐", "部分对", "Partly right"],
-  no: ["✘", "对不上", "Does not match"], na: ["?", "查不到 / 不核对", "Can't check here"]
+function drawCashflow() {
+  const cols = [];
+  for (let k = 0; k <= 10; k++) {
+    const up = k === 0 ? "" : (k === 10 ? `<span class="chip p">+100</span>` : "") + `<span class="chip c">+4</span>`;
+    const dn = k === 0 ? `<span class="chip o">−100</span>` : "";
+    cols.push(`<div><div class="up">${up}</div><i></i><div class="dn">${dn}</div><small>${k}</small></div>`);
+  }
+  $("cashflow").innerHTML = `<div class="cf">${cols.join("")}</div>` +
+    `<div class="legend" style="margin-top:4px">${legendHtml([["--series-1", T("每年利息 4", "Interest, 4 a year"), "box"], ["--series-3", T("到期还本 100", "Principal back, 100"), "box"], ["--muted", T("买入时付出 100", "Paid to buy, 100"), "box"]])}<span>${esc(T("下面的数字是第几年", "Numbers below are years"))}</span></div>`;
+}
+function drawShapes() {
+  const shapes = [
+    ["M16 52 C 34 30, 60 22, 110 17", T("正常（向上）", "Normal (upward)"),
+      T("长期比短期高。最常见，经济在扩张时很典型。", "Long rates above short ones. The most common shape, typical when the economy is growing.")],
+    ["M16 36 C 40 34, 80 35, 110 34", T("平坦", "Flat"),
+      T("长短差不多。常出现在利率方向转变的过渡期。", "Long and short rates about the same, often during a turn in the rate cycle.")],
+    ["M16 18 C 34 38, 62 46, 110 50", T("倒挂（向下）", "Inverted (downward)"),
+      T("短期比长期高，通常是市场预期以后会降息。在美国，倒挂以前常出现在经济衰退之前，但不是每次都准，也说不出什么时候。", "Short rates above long ones, usually because the market expects cuts. In the US an inversion has often come before a recession — but not every time, and it says little about when.")]
+  ];
+  $("shapes").innerHTML = shapes.map(([d, name, desc]) => `<div class="shape">
+      <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M12 6 V62 H114" fill="none" style="stroke:var(--axis)" stroke-width="1.5"/>
+        <path d="${d}" fill="none" style="stroke:var(--ink)" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <b>${esc(name)}</b><p>${esc(desc)}</p></div>`).join("") +
+    `<p class="hint" style="grid-column:1/-1">${esc(T("小图：横轴是期限（从短到长），纵轴是收益率。", "In each sketch the horizontal axis is the term (short to long) and the vertical axis is the yield."))}</p>`;
+}
+
+// 国债价格（面值 100，每年付一次利息 c，n 年，市场利率 y%）和修正久期
+const bondPrice = (c, y, n) => { const r = y / 100; if (Math.abs(r) < 1e-9) return c * n + 100; const v = Math.pow(1 + r, -n); return c * (1 - v) / r + 100 * v; };
+function bondDur(c, y, n) {
+  const r = y / 100; let s = 0, p = 0;
+  for (let t = 1; t <= n; t++) { const pv = (c + (t === n ? 100 : 0)) / Math.pow(1 + r, t); s += t * pv; p += pv; }
+  return s / p / (1 + r);
+}
+const CALC = [[2, "--series-1"], [10, "--series-2"], [30, "--series-3"]];
+const calcName = n => T(`${n} 年期`, `${n}-year`);
+const signPct = v => (v > 0.005 ? "+" : v < -0.005 ? "−" : "±") + Math.abs(v).toFixed(1) + "%";
+// 计算器图上：当前利率的竖线和三个点；面值 100 的横线
+const calcMark = {
+  id: "calcMark",
+  beforeDatasetsDraw(chart) {
+    const { ctx, chartArea: a, scales: { y } } = chart, py = Math.round(y.getPixelForValue(100)) + 0.5;
+    if (py < a.top || py > a.bottom) return;
+    ctx.save(); ctx.strokeStyle = css("--zero"); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.left, py); ctx.lineTo(a.right, py); ctx.stroke();
+    ctx.font = "11.5px system-ui, -apple-system, sans-serif"; ctx.fillStyle = css("--muted"); ctx.textBaseline = "top"; ctx.textAlign = "left";
+    ctx.fillText(T("面值 100", "Face value 100"), a.left + 4, py + 3); ctx.restore();
+  },
+  afterDatasetsDraw(chart) {
+    const yv = chart.options.plugins.calcMark.y;
+    const { ctx, chartArea: a, scales: { x, y } } = chart, px = x.getPixelForValue(yv);
+    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = css("--muted"); ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.stroke(); ctx.setLineDash([]);
+    CALC.forEach(([n, col]) => {
+      const py = y.getPixelForValue(bondPrice(4, yv, n));
+      ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fillStyle = css(col); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = css("--surface"); ctx.stroke();
+    });
+    ctx.restore();
+  }
 };
-const vb = v => `<span class="v ${v}">${VERDICT[v][0]} ${esc(T(VERDICT[v][1], VERDICT[v][2]))}</span>`;
+function calcChartInit() {
+  const xs = []; for (let i = 0; i <= 80; i++) xs.push(i / 10);
+  const surface = css("--surface");
+  $("calcLegend").innerHTML = legendHtml(CALC.map(([n, col]) => [col, calcName(n)]).concat([["--muted", T("现在的市场利率", "Market rate now"), "dash"]]));
+  charts.calcChart = new Chart($("calcChart"), {
+    type: "line", plugins: [endLabels, calcMark],
+    data: { datasets: CALC.map(([n, col]) => ({ label: calcName(n), endLabel: calcName(n), data: xs.map(x => ({ x, y: bondPrice(4, x, n) })),
+      borderColor: css(col), backgroundColor: css(col), borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, pointHoverBorderColor: surface, pointHoverBorderWidth: 2, tension: 0 })) },
+    options: {
+      maintainAspectRatio: false, animation: false, parsing: false, layout: { padding: { right: 56 } },
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { display: false }, endLabels: { on: true }, calcMark: { y: 5 },
+        tooltip: { backgroundColor: surface, titleColor: css("--ink"), bodyColor: css("--ink-2"), borderColor: css("--axis"), borderWidth: 1, padding: 10, usePointStyle: true,
+          callbacks: { title: it => it.length ? T("市场利率 ", "Market rate ") + it[0].parsed.x.toFixed(1) + "%" : "", label: it => " " + it.dataset.label + T("：", ": ") + it.parsed.y.toFixed(2) } }
+      },
+      scales: {
+        x: { type: "linear", min: 0, max: 8, grid: { display: false }, border: { color: css("--axis") },
+             ticks: { color: css("--muted"), stepSize: 1, maxRotation: 0, callback: v => v + "%" },
+             title: { display: true, text: T("市场利率", "Market rate"), color: css("--muted"), font: { size: 12 } } },
+        y: { grid: { color: css("--grid") }, border: { display: false }, ticks: { color: css("--muted"), maxTicksLimit: 6 },
+             title: { display: true, text: T("价格", "Price"), color: css("--muted"), font: { size: 12 } } }
+      }
+    }
+  });
+}
+function renderCalc() {
+  const y = Number($("calcR").value);
+  $("calcY").textContent = y.toFixed(2) + "%";
+  const rows = CALC.map(([n]) => ({ n, p: bondPrice(4, y, n), d: bondDur(4, y, n) }));
+  $("calcTable").innerHTML = rows.map(r => `<tr><td>${esc(calcName(r.n))}</td><td>${r.p.toFixed(2)}</td><td>${signPct(r.p - 100)}</td><td>${r.d.toFixed(1)}</td></tr>`).join("");
+  const p = rows.map(r => T(`${calcName(r.n)} ${r.p.toFixed(2)}（${signPct(r.p - 100)}）`, `${calcName(r.n)} ${r.p.toFixed(2)} (${signPct(r.p - 100)})`)).join(T("，", ", "));
+  $("calcText").textContent = Math.abs(y - 4) < 1e-9
+    ? T("市场利率和发行时一样是 4%，三只国债的价格都是 100。", "The market rate is 4%, the same as at issue, so all three bonds are worth 100.")
+    : T(`市场利率从 4% ${y > 4 ? "升" : "降"}到 ${y.toFixed(2)}%：${p}。期限越长，价格变得越多。表里的“久期”是说：从这里利率再变 1 个百分点，价格大约再变百分之几。`,
+        `With the market rate ${y > 4 ? "up" : "down"} from 4% to ${y.toFixed(2)}%: ${p}. The longer the term, the bigger the move. "Duration" in the table is roughly how many % the price would move for a further 1-point change in rates from here.`);
+  if (charts.calcChart) { charts.calcChart.options.plugins.calcMark.y = y; charts.calcChart.update("none"); }
+}
+
+// ============================================================
+//  用数据写的几段文字
+// ============================================================
+// 英国 2022 年 9 月：30 年期几天里急升，按计算器的算法折成价格
+function renderTruss() {
+  const tr = (D.ep.truss || []).filter(r => r[1] != null);
+  const a = tr.find(r => r[0] === "2022-09-21");
+  const pk = tr.filter(r => r[0] <= "2022-09-30").reduce((b, r) => !b || r[1] > b[1] ? r : b, null);
+  if (!a || !pk || pk[1] <= a[1]) return;
+  const days = tr.indexOf(pk) - tr.indexOf(a), p = bondPrice(a[1], pk[1], 30);
+  $("trussText").innerHTML = T(
+    `<b>真实的例子：</b>2022 年 9 月下旬，英国政府宣布大规模减税计划前后，英国 30 年期国债收益率从 ${esc(when(a[0]))}的 ${pc(a[1])} 升到 ${esc(when(pk[0]))}的 ${pc(pk[1])}，只用了 ${days} 个交易日（英格兰银行每天收盘时的估计）。按上面同样的算法，一只票面利率 ${pc(a[1])}、按面值发行的 30 年期国债，价格会从 100 跌到约 ${p.toFixed(1)}，跌了约 ${(100 - p).toFixed(0)}%。一些用国债做抵押、加了杠杆的养老金投资策略被迫卖债，英格兰银行 9 月 28 日宣布临时买入长期国债，才稳住了市场。`,
+    `<b>A real example:</b> around the UK government's large tax-cut plan in late September 2022, the UK 30-year yield rose from ${pc(a[1])} on ${esc(when(a[0]))} to ${pc(pk[1])} on ${esc(when(pk[0]))} — in just ${days} trading days (Bank of England end-of-day estimates). By the same arithmetic as above, a 30-year bond issued at 100 with a ${pc(a[1])} coupon would have fallen to about ${p.toFixed(1)}, a drop of roughly ${(100 - p).toFixed(0)}%. Some leveraged pension investment strategies that used gilts as collateral were forced to sell, and on 28 September the Bank of England announced temporary purchases of long-dated gilts to steady the market.`);
+}
+// 2024 年美联储降息、10 年期反而上升
+function cutEx() {
+  const pv = m => mval("USpol", m), tv = m => ten("US", m);
+  const a = pv("2024-08"), b = pv("2024-12"), t0 = tv("2024-09"), t1 = tv("2025-01");
+  return [a, b, t0, t1].every(v => v != null) ? { a, b, t0, t1 } : null;
+}
+function renderCut() {
+  const e = cutEx();
+  if (!e) return;
+  $("cutText").innerHTML = T(
+    `<b>例子：</b>2024 年 9 月到 12 月，美联储把政策利率（目标区间的中间值）从 ${pc(e.a)} 降到 ${pc(e.b)}，一共降了 ${(e.a - e.b).toFixed(2)} 个百分点；同一段时间，美国 10 年期国债收益率反而从 ${pc(e.t0)} 升到 ${pc(e.t1)}（2024 年 9 月和 2025 年 1 月的月平均）。`,
+    `<b>Example:</b> from September to December 2024 the Fed cut its policy rate (midpoint of the target range) from ${pc(e.a)} to ${pc(e.b)}, ${(e.a - e.b).toFixed(2)} points in all; over the same period the US 10-year yield rose from ${pc(e.t0)} to ${pc(e.t1)} (monthly averages for September 2024 and January 2025).`);
+}
+// 债务：2007 年到现在涨了多少
+function debtRise() {
+  return ["US", "FR", "GB", "JP", "IT"].map(c => [c, fv(c, "debt", 2007), fv(c, "debt", Y0)]).filter(r => r[1] != null && r[2] != null);
+}
+function renderDebtText() {
+  const dd = debtRise();
+  const avg = (c, a, b) => { const s = tenMonthly(c).filter(o => o.p >= a && o.p <= b); return s.length ? s.reduce((t, o) => t + o.v, 0) / s.length : null; };
+  const lo = avg("US", "2009-01", "2021-12");
+  $("debtText").textContent = T(
+    `从 2007 年到 ${Y0} 年，政府债务占 GDP：${dd.map(([c, a, b]) => `${nm(c)} ${a.toFixed(0)}% → ${b.toFixed(0)}%`).join("、")}（IMF）。跳得最多的是 2008–09 年金融危机和 2020 年疫情期间。` +
+      (lo != null ? `那段时间利率很低：美国 10 年期在 2009–2021 年平均只有 ${pc(lo)}；利率回升以后，同样多的债务要付的利息就多了。` : ""),
+    `From 2007 to ${Y0}, government debt as a share of GDP went: ${dd.map(([c, a, b]) => `${nm(c)} ${a.toFixed(0)}% → ${b.toFixed(0)}%`).join(", ")} (IMF). The biggest jumps came in the 2008–09 financial crisis and the 2020 pandemic.` +
+      (lo != null ? ` Rates were low through much of that time — the US 10-year averaged just ${pc(lo)} over 2009–2021 — so as rates have risen, the same debt costs more in interest.` : ""));
+}
 function fedStats() {
   const fw = D.US.fed_w || [];
   const in22 = fw.filter(r => r[0] >= "2021-06-01" && r[0] <= "2023-01-01");
@@ -923,150 +1382,85 @@ function fedStats() {
   const loA = afterA.reduce((b, r) => !b || r[1] < b[1] ? r : b, null), loT = afterT.reduce((b, r) => !b || r[2] < b[2] ? r : b, null);
   return { pkA, pkT, loA, loT, now: last(fw) };
 }
-function claims() {
-  const S = D.S, U = D.US, H = U.holders || [], lf = last(U.fy || []);
-  const hi = (c, t) => S[c] && S[c][t];
-  const yrsOf = (c, t) => { const s = hi(c, t); return s ? sinceYears(s, "hiSince", s.hi1y.date) : null; };
-  const altNote = h => h && /^alt/.test(h.src || "") ? T(`（更早的年份用 ${h.src.slice(3)} 年期比）`, ` (the ${h.src.slice(3)}-year for earlier years)`) : "";
-  const hiTxt = (c, t, mon) => { const s = hi(c, t); if (!s) return "—";
-    const since = sinceShort(s, "hiSince", s.hi1y.date).replace(/[†‡]$/, "") + altNote(s.hiSince);
-    return T(`${nm(c)} ${t} 年期${mon ? "（月平均）" : " "}${pc(s.hi1y.value)}（${when(s.hi1y.date)}）：${since}`,
-             `${nm(c)} ${t}-year${mon ? " (monthly avg)" : ""} ${pc(s.hi1y.value)} (${when(s.hi1y.date)}): ${since}`); };
-  const out = [];
-  const add = (g, v, say, ev, link) => out.push({ g, v, say, ev, link });
-
-  // ---- 总体
-  const four = [["US", "10"], ["FR", "10"], ["JP", "10"], ["GB", "10"]].map(([c, t]) => yrsOf(c, t));
-  const allHigh = four.every(y => y != null && y >= 20);
-  const deY = yrsOf("DE", "10");
-  add("all", allHigh ? "yes" : four.filter(y => y >= 20).length >= 2 ? "part" : "no",
-    T("美、法、日、英等国的长期国债收益率最近同时升到二三十年来的高点。", "Long-term yields in the US, France, Japan, the UK and others have all recently hit 20–30-year highs."),
-    [hiTxt("US", "10"), hiTxt("US", "30"), hiTxt("FR", "10", true), hiTxt("JP", "10"), hiTxt("JP", "30"), hiTxt("GB", "10"), hiTxt("GB", "30")].join(T("；", "; ")) +
-    T(`。不是所有国家都这样：德国 10 年期近一年最高只是约 ${Math.floor(deY)} 年来最高，中国反而在历史低位（见下面中国一条）。`,
-      `. Not every country: Germany's past-year high is only the highest in about ${Math.floor(deY)} years, and China is at record lows (see China below).`), "#highs");
-  const up = pol => { const s = mser(pol); const l = last(s), a = s.find(o => o.p === (Number(l.p.slice(0, 4)) - 1) + l.p.slice(4)); return { l, a }; };
-  const fu = up("USpol"), us10 = S.US["10"];
-const pv = m => mval("USpol", m), tv = m => ten("US", m);
-const same = fu.a && Math.abs(fu.l.v - fu.a.v) < 0.13;
-add("all", "part", T("长期利率是房贷、企业借贷成本的基础；央行主要管短期利率，长期利率由国债市场决定。", "Long-term rates underpin mortgage and business borrowing costs; central banks mainly set short-term rates, while the bond market sets long-term ones."),
-  T(`大体对。例如 2024 年 9–12 月美联储降息 ${(pv("2024-08") - pv("2024-12")).toFixed(2)} 个百分点（${pc(pv("2024-08"))} → ${pc(pv("2024-12"))}），同一段时间美国 10 年期反而从 ${pc(tv("2024-09"))} 升到 ${pc(tv("2025-01"))}（月平均）。` +
-    (same ? `现在美联储利率和一年前一样（${pc(fu.l.v)}），10 年期却从 ${pc(us10.y1ago.value)} 变到 ${pc(us10.latest.value)}。` : `过去一年美联储利率从 ${pc(fu.a.v)} 变到 ${pc(fu.l.v)}，10 年期从 ${pc(us10.y1ago.value)} 变到 ${pc(us10.latest.value)}。`) +
-    "美国、欧洲的长期固定利率房贷跟长期国债走；澳洲的房贷大多是浮动利率，主要跟澳储行的现金利率走，和长期国债的关系没那么直接。",
-    `Broadly right. When the Fed cut by ${(pv("2024-08") - pv("2024-12")).toFixed(2)} pts in September–December 2024 (${pc(pv("2024-08"))} → ${pc(pv("2024-12"))}), the US 10-year rose from ${pc(tv("2024-09"))} to ${pc(tv("2025-01"))} (monthly averages). ` +
-    (same ? `The Fed's rate is the same as a year ago (${pc(fu.l.v)}), yet the 10-year has gone from ${pc(us10.y1ago.value)} to ${pc(us10.latest.value)}. ` : `Over the past year the Fed's rate went from ${pc(fu.a.v)} to ${pc(fu.l.v)} and the 10-year from ${pc(us10.y1ago.value)} to ${pc(us10.latest.value)}. `) +
-    "Long fixed-rate mortgages in the US and Europe follow long bond yields; most Australian mortgages are variable and follow the RBA cash rate more closely."), "#curve");
-
-  // ---- 美国
-  add("us", us10.latest.value >= 5 ? "yes" : us10.hi1y.value >= 5 ? "part" : "no", T("美国 10 年期国债收益率突破 5%。", "The US 10-year yield has broken above 5%."),
-    T(`最新 ${pc(us10.latest.value)}（${when(us10.latest.date)}）；近一年最高 ${pc(us10.hi1y.value)}（${when(us10.hi1y.date)}），是 ${yr(us10.hiSince.date)} 年以来最高。`,
-      `Latest ${pc(us10.latest.value)} (${when(us10.latest.date)}); the past-year high of ${pc(us10.hi1y.value)} (${when(us10.hi1y.date)}) was the highest since ${yr(us10.hiSince.date)}.`), "#highs");
-  const pen = U.penny;
-  add("us", pen && pen.total >= 40000 ? "yes" : "no", T("美国国债总额突破 40 万亿美元。", "Total US debt has passed $40 trillion."),
-    T(`财政部每日国债总额：${usdB(pen.total)}（${when(pen.date)}），其中公众持有 ${usdB(pen.public)}，政府账户（社保等信托基金）持有 ${usdB(pen.intragov)}。`,
-      `Treasury Debt to the Penny: ${usdB(pen.total)} (${when(pen.date)}), of which ${usdB(pen.public)} is held by the public and ${usdB(pen.intragov)} by government accounts such as the Social Security trust funds.`), "#us");
-  const fy24 = (U.fy || []).find(r => r.fy === 2024);
-  const gs = lf.gross_interest / lf.receipts * 100, ns = lf.net_interest / lf.receipts * 100;
-  add("us", Math.abs(lf.receipts - 5400) < 300 && gs > 20 ? "part" : "no", T("美国一年收入约 5.4 万亿美元，利息至少 1.14 万亿，超过收入的两成。", "US revenue is about $5.4 trillion a year and interest at least $1.14 trillion — over a fifth of revenue."),
-    T(`${lf.fy} 财年收入 ${usdB(lf.receipts)}，对得上。利息要看口径：全部利息 ${usdB(lf.gross_interest)}，占收入 ${pc(gs, 1)}；扣掉付给政府信托基金的以后，净利息 ${usdB(lf.net_interest)}，占 ${pc(ns, 1)}${ns < 20 ? "，略低于两成" : ""}。“1.14 万亿”和 2024 财年的全部利息（${usdB(fy24 && fy24.gross_interest)}）一样，现在已经更高。`,
-      `FY${lf.fy} revenue was ${usdB(lf.receipts)}, which matches. Interest depends on the measure: all interest was ${usdB(lf.gross_interest)}, ${pc(gs, 1)} of revenue; net of payments to government trust funds it was ${usdB(lf.net_interest)}, ${pc(ns, 1)}${ns < 20 ? ", just under a fifth" : ""}. "$1.14 trillion" equals FY2024 all interest (${usdB(fy24 && fy24.gross_interest)}); it is higher now.`), "#us");
+function bojStats() {
+  const bj = D.US.boj_m || [];
+  const pk = bj.reduce((b, r) => !b || r[1] > b[1] ? r : b, null);
+  return { pk, now: last(bj) };
+}
+const tn = v => (v / 1000).toFixed(2);
+function renderHoldText() {
+  const U = D.US, H = U.holders || [], lh = last(H);
   const off = H.filter(r => r.official != null), lo = last(off), recent = off.filter(r => r.m >= (Number(lo.m.slice(0, 4)) - 2) + lo.m.slice(4));
   const pkO = recent.reduce((b, r) => !b || r.official > b.official ? r : b, null);
   const pub = {}; (U.public_q || []).forEach(([p, v]) => pub[p] = v);
-  const fr = (U.foreign_q || []).filter(([p]) => pub[p]).map(([p, v]) => [p, v / pub[p] * 100]);
+  const fr = (U.foreign_q || []).filter(([p]) => pub[p]).map(([p, v]) => [p, v / pub[p] * 100, v]);
   const frPk = fr.reduce((b, r) => !b || r[1] > b[1] ? r : b, null), frL = last(fr);
-  add("us", lo.official < pkO.official * 0.97 ? "yes" : "part", T("外国央行在减持美债。", "Foreign central banks are cutting their holdings of Treasuries."),
-    T(`TIC 的“外国官方”（各国政府和央行）持有量：${when(pkO.m)} ${usdB(pkO.official)} → ${when(lo.m)} ${usdB(lo.official)}（${((lo.official / pkO.official - 1) * 100).toFixed(1)}%）。更长期看，外国投资者持有的比例从 ${qtr(frPk[0])}的 ${pc(frPk[1], 0)} 降到 ${qtr(frL[0])}的 ${pc(frL[1], 0)}（公众持有的国债里），主要是美债增加得快，外国买得没那么多。`,
-      `TIC "foreign official" holdings (governments and central banks): ${usdB(pkO.official)} in ${when(pkO.m)} → ${usdB(lo.official)} in ${when(lo.m)} (${((lo.official / pkO.official - 1) * 100).toFixed(1)}%). Longer term, the foreign share of debt held by the public fell from ${pc(frPk[1], 0)} (${qtr(frPk[0])}) to ${pc(frL[1], 0)} (${qtr(frL[0])}), mainly because the debt grew faster than foreign buying.`), "#us");
-  add("us", "part", T("黄金占各国外汇储备的比例在上升。", "Gold's share of foreign reserves is rising."),
-    T("欧洲央行 2026 年 6 月的报告：按市值算，2025 年底黄金占全球官方储备（外汇 + 黄金）的 27%，超过欧元（15%）和美国国债（22%）。但主要是金价上涨造成的：按 2023 年底的金价算，黄金只占 16%，美国国债仍有 26%。（引用的数字，不每天更新）",
-      "ECB report, June 2026: at market value, gold was 27% of global official reserves (FX plus gold) at the end of 2025, above the euro (15%) and US Treasuries (22%). But that is mostly the gold price: at end-2023 prices gold would be 16% and Treasuries still 26%. (Quoted figures; not updated daily.)"), "#us");
-  const yJ = (() => { for (let y = Number(last(H).m.slice(0, 4)); y > 2000; y--) { const a = H.find(r => r.m === y + "-02"), b = H.find(r => r.m === y + "-07"); if (a && b && a.JP != null && b.JP != null) return { y, a, b }; } return null; })();
-  const dj = yJ ? yJ.a.JP - yJ.b.JP : null;
-  add("us", dj >= 100 ? "yes" : dj > 0 ? "part" : "no", T("日本今年 2–7 月减持了一千多亿美元美债。", "Japan cut its Treasury holdings by over $100 billion between February and July this year."),
-    yJ ? T(`TIC：日本 ${yJ.y} 年 2 月底 ${usdB(yJ.a.JP)} → 7 月底 ${usdB(yJ.b.JP)}，减少 ${usdB(dj)}。日本仍是最大的外国持有者（${when(last(H).m)} ${usdB(last(H).JP)}）。`,
-           `TIC: Japan held ${usdB(yJ.a.JP)} at the end of February ${yJ.y} and ${usdB(yJ.b.JP)} at the end of July, down ${usdB(dj)}. Japan is still the largest foreign holder (${usdB(last(H).JP)} in ${when(last(H).m)}).`) : "—", "#us");
-  const fs = fedStats(), dT = (fs.pkT[2] - fs.loT[2]) / 1000, dA = (fs.pkA[1] - fs.loA[1]) / 1000;
-  add("us", Math.abs(dT - 1.5) <= 0.3 ? "yes" : "part", T("美联储从 2022 年开始缩表约 1.5 万亿美元。", "The Fed has shrunk its balance sheet by about $1.5 trillion since 2022."),
-    T(`美联储持有的美国国债从 ${when(fs.pkT[0])}的 ${(fs.pkT[2] / 1000).toFixed(2)} 万亿美元减到 ${when(fs.loT[0])}的 ${(fs.loT[2] / 1000).toFixed(2)} 万亿，少了约 ${dT.toFixed(1)} 万亿；总资产从 ${(fs.pkA[1] / 1000).toFixed(2)} 万亿减到 ${(fs.loA[1] / 1000).toFixed(2)} 万亿，少了约 ${dA.toFixed(1)} 万亿（还有房贷证券）。最新 ${when(fs.now[0])}：总资产 ${(fs.now[1] / 1000).toFixed(2)} 万亿，国债 ${(fs.now[2] / 1000).toFixed(2)} 万亿${fs.now[2] > fs.loT[2] * 1.02 ? "，已经回升" : ""}。`,
-      `Fed holdings of Treasuries fell from $${(fs.pkT[2] / 1000).toFixed(2)}tn (${when(fs.pkT[0])}) to $${(fs.loT[2] / 1000).toFixed(2)}tn (${when(fs.loT[0])}), about $${dT.toFixed(1)}tn less; total assets fell from $${(fs.pkA[1] / 1000).toFixed(2)}tn to $${(fs.loA[1] / 1000).toFixed(2)}tn, about $${dA.toFixed(1)}tn (including mortgage securities). Latest (${when(fs.now[0])}): total $${(fs.now[1] / 1000).toFixed(2)}tn, Treasuries $${(fs.now[2] / 1000).toFixed(2)}tn${fs.now[2] > fs.loT[2] * 1.02 ? ", rising again" : ""}.`), "#us");
-  const lh = last(H), rankList = ["JP", "GB", "CN", "BE", "KY", "CA", "LU"].filter(k => lh[k] != null).sort((a, b) => lh[b] - lh[a]), rk = rankList.indexOf("KY") + 1;
-  add("us", "part", T("美债最大的外国债主是开曼群岛（对冲基金）。", "The largest foreign holder of US debt is the Cayman Islands (hedge funds)."),
-    T(`官方 TIC 数字不是：${when(lh.m)}开曼群岛 ${usdB(lh.KY)}，排第 ${rk}，日本 ${usdB(lh.JP)}第一。但美联储研究人员 2025 年 10 月估计，开曼的对冲基金实际持有约 1.85 万亿美元（2024 年底），比 TIC 统计的多约 1.4 万亿（很多对冲基金做“基差交易”，TIC 没统计到）；按这个估计开曼就是最大的。所以这是一个有根据的估计，不是官方统计。（估计是引用的数字）`,
-      `Not in the official TIC figures: in ${when(lh.m)} the Cayman Islands held ${usdB(lh.KY)}, ranking ${rk}, with Japan first at ${usdB(lh.JP)}. But Federal Reserve researchers estimated in October 2025 that Cayman hedge funds actually held about $1.85 trillion (end-2024), roughly $1.4 trillion more than TIC records (much of it hedge-fund "basis trades" that TIC misses); on that estimate Cayman would be the largest. So it is a reasoned estimate, not an official statistic. (Quoted estimate.)`), "#us");
-  add("us", "na", T("AI 云服务巨头 2026 年发债约 5000 亿美元，分流了买国债的钱。", "AI cloud giants are issuing about $500 billion of bonds in 2026, drawing money away from government bonds."),
-    T("没有可以每天下载的官方统计（公司债发行量多是投行和数据商的统计），这一页没有核对。", "There is no official, downloadable statistic for this (corporate issuance totals mostly come from banks and data vendors), so this page does not check it."), "");
+  let zh = "", en = "";
+  if (pkO && lo.official < pkO.official * 0.98) {
+    zh += `各国政府和央行（外国官方）持有的美债从 ${when(pkO.m)}的 ${usdB(pkO.official)}降到 ${when(lo.m)}的 ${usdB(lo.official)}。`;
+    en += `Holdings by foreign governments and central banks ("foreign official") fell from ${usdB(pkO.official)} in ${when(pkO.m)} to ${usdB(lo.official)} in ${when(lo.m)}. `;
+  }
+  zh += `日本仍是最大的外国持有者（${when(lh.m)} ${usdB(lh.JP)}）。`;
+  en += `Japan is still the largest foreign holder (${usdB(lh.JP)} in ${when(lh.m)}). `;
+  if (frPk && frL && frL[1] < frPk[1] - 3) {
+    zh += `更长期看，外国投资者在公众持有的美债里所占的比例从 ${qtr(frPk[0])}的 ${pc(frPk[1], 0)} 降到 ${qtr(frL[0])}的 ${pc(frL[1], 0)}` + (frL[2] > frPk[2] ? `；外国持有的金额其实从 ${usdB(frPk[2])}增加到 ${usdB(frL[2])}，只是美债增加得更快。` : "。");
+    en += `Over the longer run, the foreign share of debt held by the public fell from ${pc(frPk[1], 0)} (${qtr(frPk[0])}) to ${pc(frL[1], 0)} (${qtr(frL[0])})` + (frL[2] > frPk[2] ? ` — foreign holdings actually grew from ${usdB(frPk[2])} to ${usdB(frL[2])}, but the debt grew faster.` : ".");
+  }
+  $("holdText").textContent = T(zh, en);
+  const f = fedStats(), b = bojStats();
+  const back = f.now && f.now[2] != null && f.now[2] > f.loT[2] * 1.02;
+  $("cbText").textContent = T(
+    `美联储持有的美债从 ${when(f.pkT[0].slice(0, 7))}的 ${tn(f.pkT[2])} 万亿美元减到 ${when(f.loT[0].slice(0, 7))}的 ${tn(f.loT[2])} 万亿，少了约 ${((f.pkT[2] - f.loT[2]) / 1000).toFixed(1)} 万亿` +
+      (back ? `，之后又回升，最新（${when(f.now[0])}）是 ${tn(f.now[2])} 万亿。` : "。") +
+      (b.pk && b.now ? `日本央行总资产从 ${when(b.pk[0])}的 ${Math.round(b.pk[1])} 万亿日元降到 ${when(b.now[0])}的 ${Math.round(b.now[1])} 万亿（${signPct((b.now[1] / b.pk[1] - 1) * 100).replace(/\.\d%/, "%")}）。` : ""),
+    `Federal Reserve holdings of Treasuries fell from $${tn(f.pkT[2])}tn in ${when(f.pkT[0].slice(0, 7))} to $${tn(f.loT[2])}tn in ${when(f.loT[0].slice(0, 7))}, about $${((f.pkT[2] - f.loT[2]) / 1000).toFixed(1)}tn less` +
+      (back ? `, and have risen since — $${tn(f.now[2])}tn in the latest week (${when(f.now[0])}).` : ".") +
+      (b.pk && b.now ? ` Bank of Japan total assets fell from ¥${Math.round(b.pk[1])}tn in ${when(b.pk[0])} to ¥${Math.round(b.now[1])}tn in ${when(b.now[0])} (${signPct((b.now[1] / b.pk[1] - 1) * 100).replace(/\.\d%/, "%")}).` : ""));
+}
 
-  // ---- 法国
-  const FRd = D.F.data.FR || {}, bal = Object.assign({}, FRd.balance_weo || {}, FRd.balance || {}), yrsB = Object.keys(bal).sort().filter(y => Number(y) <= Y0);
-  const surplus = yrsB.filter(y => bal[y] >= 0), firstDef = yrsB.find(y => bal[y] < 0 && !surplus.some(s => s > y));
-  add("fr", surplus.every(y => Number(y) <= 1980) ? "part" : "no", T("法国自 1974 年起年年赤字。", "France has run a deficit every year since 1974."),
-    T(`IMF 的数据从 ${yrsB[0]} 年开始：${surplus.length ? surplus.join("、") + " 年是盈余（" + surplus.map(y => "+" + bal[y].toFixed(1) + "%").join("、") + "），" : ""}${firstDef} 年起到 ${Y0} 年每年都是赤字（连续 ${Y0 - Number(firstDef) + 1} 年）。“1974 年”一般指中央政府预算；IMF 算的是全部政府（中央、地方和社保），${yrsB[0]} 年以前这里没有数据核对。`,
-      `IMF data starts in ${yrsB[0]}: ${surplus.length ? surplus.join(", ") + " showed a surplus (" + surplus.map(y => "+" + bal[y].toFixed(1) + "%").join(", ") + "); " : ""}every year from ${firstDef} to ${Y0} was a deficit (${Y0 - Number(firstDef) + 1} years in a row). "1974" usually refers to the central government budget; the IMF figure covers all government (central, local and social security), and there is no data here before ${yrsB[0]}.`), "#debt");
-  const fd = fv("FR", "debt", Y0), fd1 = fv("FR", "debt", Y0 + 1);
-  add("fr", fd1 >= 115 ? "yes" : "part", T("法国政府债务接近 GDP 的 120%。", "French government debt is close to 120% of GDP."),
-    T(`IMF：${Y0} 年 ${pc(fd, 1)}，${Y0 + 1} 年预测 ${pc(fd1, 1)}。`, `IMF: ${pc(fd, 1)} in ${Y0}, forecast ${pc(fd1, 1)} in ${Y0 + 1}.`), "#debt");
-  const sp24 = fv("FR", "spending", 2024);
-  add("fr", sp24 != null && Math.abs(sp24 - 57) < 0.6 ? "yes" : "part", T("法国 2024 年政府开支占 GDP 的 57%。", "French government spending was 57% of GDP in 2024."),
-    T(`IMF：${pc(sp24, 1)}，是这九个国家里最高的。`, `IMF: ${pc(sp24, 1)}, the highest of these nine countries.`), "#debt");
+// ============================================================
+//  最上面：眼下的几个事实（每天按数据重新算）
+// ============================================================
+const enList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+function renderFacts() {
+  const S = D.S, out = [];
+  const add = (html, href) => out.push(`<li>${html} <a href="${href}">${esc(T("详细", "More"))} ↓</a></li>`);
+  const us = S.US && S.US["10"];
+  const hiList = ["US", "GB", "JP", "FR", "AU", "DE", "IT", "GR"].map(c => {
+    const s = S[c] && S[c]["10"];
+    if (!s || !s.hiSince || s.hiSince.none) return null;
+    return sinceYears(s, "hiSince", s.hi1y.date) >= 20 ? { c, y: yr(s.hiSince.date) } : null;
+  }).filter(Boolean);
+  if (hiList.length && us) add(T(
+    `过去一年里，${hiList.map(o => `${esc(nm(o.c))}（${o.y} 年以来）`).join("、")}的 10 年期国债收益率都到过至少 20 年来的最高点。美国 10 年期最新 <b>${pc(us.latest.value)}</b>（${esc(when(us.latest.date))}）。`,
+    `In the past year, 10-year yields in ${enList(hiList.map(o => `${esc({ US: "the US", GB: "the UK" }[o.c] || nm(o.c))} (since ${o.y})`))} all reached their highest in at least 20 years. The US 10-year is now <b>${pc(us.latest.value)}</b> (${esc(when(us.latest.date))}).`), "#now");
+  const cn = S.CN && S.CN["10"];
+  if (cn && cn.min && cn.min.date === cn.latest.date) add(T(
+    `中国相反：10 年期 <b>${pc(cn.latest.value)}</b>，是 ${yr(cn.first)} 年有数据以来最低。`,
+    `China is the opposite: its 10-year yield of <b>${pc(cn.latest.value)}</b> is the lowest since data began in ${yr(cn.first)}.`), "#now");
+  else if (cn && cn.y1ago && cn.latest.value < cn.y1ago.value) add(T(
+    `中国相反：10 年期 <b>${pc(cn.latest.value)}</b>，比一年前低 ${(cn.y1ago.value - cn.latest.value).toFixed(2)} 个百分点。`,
+    `China is the opposite: its 10-year yield is <b>${pc(cn.latest.value)}</b>, ${(cn.y1ago.value - cn.latest.value).toFixed(2)} pts lower than a year ago.`), "#now");
+  const e = cutEx();
+  if (e) add(T(
+    `央行降息，长期利率不一定跟着降：2024 年 9–12 月美联储降息 ${(e.a - e.b).toFixed(2)} 个百分点，美国 10 年期反而从 ${pc(e.t0)} 升到 <b>${pc(e.t1)}</b>（月平均）。`,
+    `A central bank cut doesn't always pull long rates down: the Fed cut by ${(e.a - e.b).toFixed(2)} pts in September–December 2024, yet the US 10-year rose from ${pc(e.t0)} to <b>${pc(e.t1)}</b> (monthly averages).`), "#curve");
+  if (D.infl && D.infl.rows.length) add(T(
+    `通胀不是唯一的因素：${D.infl.rows.length} 个国家里有 <b>${D.infl.match.length}</b> 个，现在的通胀比 2021–23 年的高点低，10 年期收益率却比那时高。`,
+    `Inflation is not the only force: in <b>${D.infl.match.length}</b> of ${D.infl.rows.length} countries, inflation is below its 2021–23 peak while the 10-year yield is higher than it was then.`), "#inflation");
+  const pen = D.US.penny, lf = last(D.US.fy || []);
+  if (pen && lf) add(T(
+    `美国国债总额 <b>${usdB(pen.total)}</b>（${esc(when(pen.date))}）；${lf.fy} 财年净利息 ${usdB(lf.net_interest)}，占联邦政府收入的 <b>${pc(lf.net_interest / lf.receipts * 100, 1)}</b>。`,
+    `Total US debt is <b>${usdB(pen.total)}</b> (${esc(when(pen.date))}); net interest in FY${lf.fy} was ${usdB(lf.net_interest)}, <b>${pc(lf.net_interest / lf.receipts * 100, 1)}</b> of federal revenue.`), "#us");
   const sd = D.spread;
-  add("fr", sd.fr > sd.de && sd.fr > sd.it && sd.fr > sd.gr ? "yes" : sd.fr > sd.de ? "part" : "no", T("法国借钱的成本高于德国，甚至高于意大利、希腊。", "France pays more to borrow than Germany — even more than Italy and Greece."),
-    T(`${when(sd.lastM)}平均 10 年期：法国 ${pc(sd.fr)}，意大利 ${pc(sd.it)}，希腊 ${pc(sd.gr)}，德国 ${pc(sd.de)}。${sd.sGR ? `法国从 ${when(sd.sGR)}起每个月都比希腊高` : "法国现在不比希腊高"}，${sd.sIT ? `从 ${when(sd.sIT)}起比意大利高` : "不比意大利高"}。`,
-      `${when(sd.lastM)} average 10-year: France ${pc(sd.fr)}, Italy ${pc(sd.it)}, Greece ${pc(sd.gr)}, Germany ${pc(sd.de)}. ${sd.sGR ? `France has paid more than Greece every month since ${when(sd.sGR)}` : "France does not currently pay more than Greece"}, ${sd.sIT ? `and more than Italy since ${when(sd.sIT)}` : "nor more than Italy"}.`), "#spreads");
-  add("fr", "na", T("议会分裂，很难削减预算。", "A split parliament makes budget cuts hard."), T("这是政治判断，这一页没有数据核对。", "A political judgement; there is no data on this page to check it."), "");
-
-  // ---- 日本
-  const bj = U.boj_m || [], bjPk = bj.reduce((b, r) => !b || r[1] > b[1] ? r : b, null), bjL = last(bj);
-  const jp10 = S.JP["10"], jp30 = S.JP["30"];
-  const j2 = (() => { const col = D.R.cols.JP10, i = D.R.keys.findIndex(d => d >= (Number(jp10.latest.date.slice(0, 4)) - 2) + jp10.latest.date.slice(4)); return i >= 0 ? { d: D.R.keys[i], v: col[i] } : null; })();
-  add("jp", "yes", T("日本：首相高市早苗扩张财政，日本央行 2024 年起减少买国债，10 年、30 年期收益率快速上升。", "Japan: PM Sanae Takaichi is expanding spending, the Bank of Japan has been buying fewer bonds since 2024, and 10- and 30-year yields have risen fast."),
-    T(`日本央行总资产从 ${when(bjPk[0])}的 ${Math.round(bjPk[1])} 万亿日元降到 ${when(bjL[0])}的 ${Math.round(bjL[1])} 万亿（${((bjL[1] / bjPk[1] - 1) * 100).toFixed(0)}%）。10 年期从两年前的 ${pc(j2 && j2.v)} 升到 ${pc(jp10.latest.value)}，近一年最高 ${pc(jp10.hi1y.value)} 是 ${yr(jp10.hiSince.date)} 年以来最高；30 年期近一年最高 ${pc(jp30.hi1y.value)}，比 1999 年有 30 年期以来都高（用 20 年期往前比是 ${yr(jp30.hiSince.date)} 年以来）。财政政策的部分这一页没有核对。`,
-      `Bank of Japan total assets fell from ¥${Math.round(bjPk[1])}tn (${when(bjPk[0])}) to ¥${Math.round(bjL[1])}tn (${when(bjL[0])}), ${((bjL[1] / bjPk[1] - 1) * 100).toFixed(0)}%. The 10-year rose from ${pc(j2 && j2.v)} two years ago to ${pc(jp10.latest.value)}, and its past-year high of ${pc(jp10.hi1y.value)} was the highest since ${yr(jp10.hiSince.date)}; the 30-year's past-year high of ${pc(jp30.hi1y.value)} is the highest since the 30-year began in 1999 (since ${yr(jp30.hiSince.date)} using the 20-year before that). The fiscal policy part is not checked here.`), "#trend");
-
-  // ---- 英国
-  const tr = (D.ep.truss || []).filter(r => r[1] != null);
-  const t0 = tr.filter(r => r[0] <= "2022-09-22").reduce((b, r) => !b || r[0] > b[0] ? r : b, null) || tr[0];
-  const t0b = tr.find(r => r[0] === "2022-09-21") || t0;
-  const tPk = tr.filter(r => r[0] <= "2022-09-30").reduce((b, r) => !b || r[1] > b[1] ? r : b, null);
-  add("gb", "part", T("英国：特拉斯减税时，30 年期四天从 3.6% 涨到 5.1%。", "UK: under Truss's tax cuts the 30-year went from 3.6% to 5.1% in four days."),
-    tPk ? T(`英格兰银行每天收盘时的 30 年期估计：${when(t0b[0])} ${pc(t0b[1])} → ${when(tPk[0])} ${pc(tPk[1])}，4 个交易日涨了约 ${(tPk[1] - t0b[1]).toFixed(1)} 个百分点，方向和幅度都对；新闻里“5.1%”是 9 月 28 日盘中的最高价（英格兰银行当天出手买债），收盘数据里看不到。`,
-              `Bank of England end-of-day 30-year estimates: ${pc(t0b[1])} on ${when(t0b[0])} → ${pc(tPk[1])} on ${when(tPk[0])}, up about ${(tPk[1] - t0b[1]).toFixed(1)} pts in 4 trading days — the direction and size are right; the "5.1%" in news reports was an intraday high on 28 September (when the Bank stepped in to buy), which end-of-day data does not show.`) : "—", "#highs");
-  const gb30 = S.GB["30"];
-  add("gb", gb30.hi1y.value >= 6 ? "yes" : "no", T("英国 30 年期最近一度超过 6%。", "The UK 30-year recently went above 6%."),
-    T(`${when(gb30.hi1y.date)}到 ${pc(gb30.hi1y.value)}，按 25 / 20 年期往前比是 ${yr(gb30.hiSince.date)} 年以来最高；最新 ${pc(gb30.latest.value)}。`,
-      `It reached ${pc(gb30.hi1y.value)} on ${when(gb30.hi1y.date)}, the highest since ${yr(gb30.hiSince.date)} (comparing with the 25/20-year further back); latest ${pc(gb30.latest.value)}.`), "#highs");
-  add("gb", "na", T("英国养老金制度转型，长期国债的大买家撤离。", "UK pension reforms mean big buyers of long gilts are pulling back."),
-    T("这一页没有英国养老金持有国债的数据，没有核对。", "This page has no data on UK pension fund gilt holdings, so it is not checked."), "");
-
-  // ---- 中国
-  const cn = S.CN["10"];
-  add("cn", cn.latest.value < cn.y1ago.value ? "yes" : "part", T("中国相反：央行宽松、存款流向国债，长期利率走低。", "China is the opposite: easy policy and deposits flowing into bonds are pushing long rates down."),
-    T(`中国 10 年期 ${pc(cn.latest.value)}（${when(cn.latest.date)}），一年前 ${pc(cn.y1ago.value)}${cn.min.date === cn.latest.date ? `，是 ${yr(cn.first)} 年有数据以来最低` : `；最低是 ${when(cn.min.date)}的 ${pc(cn.min.value)}`}。“存款流向国债”这一部分没有数据核对。`,
-      `China's 10-year is ${pc(cn.latest.value)} (${when(cn.latest.date)}), from ${pc(cn.y1ago.value)} a year ago${cn.min.date === cn.latest.date ? ` — the lowest since data began in ${yr(cn.first)}` : `; the low was ${pc(cn.min.value)} on ${when(cn.min.date)}`}. The "deposits flowing into bonds" part is not checked.`), "#trend");
-
-  // ---- 原因
-  const dd = ["US", "FR", "GB", "JP", "IT"].map(c => [c, fv(c, "debt", 2007), fv(c, "debt", Y0)]).filter(r => r[1] != null && r[2] != null);
-  const avg = (c, a, b) => { const s = tenMonthly(c).filter(o => o.p >= a && o.p <= b); return s.reduce((t, o) => t + o.v, 0) / s.length; };
-  add("why", "part", T("2008 年后十几年的低利率，让政府习惯了大量借债。", "A decade-plus of low rates after 2008 got governments used to heavy borrowing."),
-    T(`债务确实大增（IMF，占 GDP）：${dd.map(([c, a, b]) => `${nm(c)} ${a.toFixed(0)}% → ${b.toFixed(0)}%`).join("、")}（2007 → ${Y0}）。美国 10 年期在 2009–2021 年平均只有 ${pc(avg("US", "2009-01", "2021-12"))}。“习惯了”是解读，数据只能看到债务涨得多。`,
-      `Debt did rise sharply (IMF, % of GDP): ${dd.map(([c, a, b]) => `${nm(c)} ${a.toFixed(0)}% → ${b.toFixed(0)}%`).join(", ")} (2007 → ${Y0}). The US 10-year averaged just ${pc(avg("US", "2009-01", "2021-12"))} over 2009–2021. "Got used to it" is an interpretation; the data only shows how much debt grew.`), "#debt");
-  const fy21 = (U.fy || []).find(r => r.fy === 2021), usCpi = D.infl.rows.find(r => r.c === "US"), polPk = mser("USpol").filter(o => o.p >= "2022-01").reduce((b, o) => !b || o.v > b.v ? o : b, null);
-  add("why", "yes", T("疫情后的供给冲击推高通胀，央行加息，政府借债成本飙升。", "Post-pandemic supply shocks pushed up inflation, central banks raised rates, and government borrowing costs soared."),
-    T(`美国通胀 ${when(usCpi.pk.p)}到 ${pc(usCpi.pk.v, 1)}，美联储利率最高到 ${pc(polPk.v, 2)}（${when(polPk.p)}）；美国全部利息从 2021 财年的 ${usdB(fy21.gross_interest)}涨到 ${lf.fy} 财年的 ${usdB(lf.gross_interest)}。`,
-      `US inflation hit ${pc(usCpi.pk.v, 1)} in ${when(usCpi.pk.p)}, the Fed's rate peaked at ${pc(polPk.v, 2)} (${when(polPk.p)}), and US interest costs rose from ${usdB(fy21.gross_interest)} in FY2021 to ${usdB(lf.gross_interest)} in FY${lf.fy}.`), "#inflation");
-  const m = D.infl.match, n = D.infl.rows.length, usR = usCpi;
-  add("why", m.length >= n / 2 ? "yes" : "part", T("单用通胀解释不了：2022 年通胀更高时，长期利率反而更低。", "Inflation alone doesn't explain it: in 2022, when inflation was higher, long-term rates were lower."),
-    T(`${n} 个国家里有 ${m.length} 个是这样（见“通胀和长期利率”）。例如美国：${when(usR.pk.p)}通胀 ${pc(usR.pk.v, 1)} 时 10 年期 ${pc(usR.tenThen)}；现在通胀 ${pc(usR.lc.v, 1)}，10 年期 ${pc(usR.tenNow)}。`,
-      `True in ${m.length} of ${n} countries (see "Inflation and long-term rates"). For example the US: with inflation at ${pc(usR.pk.v, 1)} in ${when(usR.pk.p)}, the 10-year was ${pc(usR.tenThen)}; now inflation is ${pc(usR.lc.v, 1)} and the 10-year ${pc(usR.tenNow)}.`), "#inflation");
-
-  const G = { all: ["总体", "Overall"], us: ["美国", "United States"], fr: ["法国", "France"], jp: ["日本", "Japan"], gb: ["英国", "United Kingdom"], cn: ["中国", "China"], why: ["原因", "The causes"] };
-  $("verdictKey").innerHTML = Object.keys(VERDICT).map(vb).join("");
-  const cnt = k => out.filter(o => o.v === k).length;
-  $("tally").textContent = T(`共 ${out.length} 条：对得上 ${cnt("yes")} 条，部分对 ${cnt("part")} 条，对不上 ${cnt("no")} 条，这一页查不到 / 不核对 ${cnt("na")} 条。`,
-    `${out.length} points: ${cnt("yes")} match the data, ${cnt("part")} are partly right, ${cnt("no")} do not match, and ${cnt("na")} can't be checked here.`);
-  $("claimList").innerHTML = Object.keys(G).map(g => {
-    const list = out.filter(o => o.g === g);
-    return `<h3>${esc(t2(G[g]))}</h3><ul>` + list.map(o => `<li>${vb(o.v)}<div><div class="say">${esc(o.say)}</div><div class="ev">${esc(o.ev)}${o.link ? ` <a href="${o.link}">${T("看数据", "See data")} ↓</a>` : ""}</div></div></li>`).join("") + "</ul>";
-  }).join("");
+  if (sd) add(T(
+    `欧元区里，法国 10 年期比德国高 <b>${(sd.fr - sd.de).toFixed(2)}</b> 个百分点（${esc(when(sd.lastM))}平均）` + (sd.sGR ? `；从 ${esc(when(sd.sGR))}起比希腊高` : "") + (sd.sIT ? `，从 ${esc(when(sd.sIT))}起比意大利高` : "") + "。",
+    `In the euro area, France's 10-year yield is <b>${(sd.fr - sd.de).toFixed(2)}</b> pts above Germany's (${esc(when(sd.lastM))} average)` + (sd.sGR ? `; it has been above Greece's since ${esc(when(sd.sGR))}` : "") + (sd.sIT ? ` and above Italy's since ${esc(when(sd.sIT))}` : "") + "."), "#spreads");
+  const f = fedStats(), b = bojStats();
+  if (f.pkT && f.loT && b.pk && b.now) add(T(
+    `央行不再大量买债：美联储持有的美债比 ${esc(when(f.pkT[0].slice(0, 7)))}的高峰最多少了约 <b>${((f.pkT[2] - f.loT[2]) / 1000).toFixed(1)} 万亿美元</b>；日本央行总资产比 ${esc(when(b.pk[0]))}的高峰少了 <b>${Math.round((1 - b.now[1] / b.pk[1]) * 100)}%</b>。`,
+    `Central banks have stepped back: Fed holdings of Treasuries fell by up to about <b>$${((f.pkT[2] - f.loT[2]) / 1000).toFixed(1)} trillion</b> from their ${esc(when(f.pkT[0].slice(0, 7)))} peak, and Bank of Japan assets are <b>${Math.round((1 - b.now[1] / b.pk[1]) * 100)}%</b> below their ${esc(when(b.pk[0]))} peak.`), "#holders");
+  $("facts").innerHTML = out.join("");
 }
 
 // ============================================================
@@ -1093,6 +1487,10 @@ function wire() {
   $("inflCc").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.inflCc = b.dataset.v; save(); renderInflation(); });
 }
 (async () => {
+  for (const f of [drawCashflow, drawShapes, calcChartInit, renderCalc]) {
+    try { f(); } catch (e) { console.error(f.name, e); }
+  }
+  $("calcR").addEventListener("input", renderCalc);
   try {
     await load();
   } catch (e) {
@@ -1100,7 +1498,8 @@ function wire() {
     return;
   }
   wire();
-  const steps = [renderTiles, renderHighs, renderTrend, renderSpreads, renderCurve, renderInflation, renderDebt, renderUS, claims];
+  const steps = [renderTiles, renderHighs, renderTrend, renderSpreads, renderCurve, renderInflation, renderDebt, renderUS,
+                 renderTruss, renderCut, renderDebtText, renderHoldText, renderFacts];
   for (const f of steps) {
     try { f(); } catch (e) { console.error(f.name, e); }
   }

@@ -75,7 +75,7 @@ window.GEP_TOOLS = [
     sources: ["commodities", "fx"] },
   { id: "bonds", group: "market", status: "live", icon: "bond", color: "green", href: "bonds.html",
     name: "国债", name_en: "Government bonds",
-    desc: "美、德、法、意、希、英、日、中、澳九国的 10 年、30 年期国债收益率：是不是几十年来最高、利差、收益率曲线、通胀，各国政府债务和谁在买美债；还逐条核对一位分析者对“全球长期利率上升”的看法。",
-    desc_en: "10- and 30-year government bond yields in the US, Germany, France, Italy, Greece, the UK, Japan, China and Australia: whether they are the highest in decades, spreads, yield curves, inflation, government debt and who buys US Treasuries — plus a point-by-point check of one analyst's view of rising long-term rates.",
+    desc: "国债知识：国债是什么、价格和收益率为什么反着走、收益率曲线、什么推动长期利率、风险和利差；配上美、德、法、意、希、英、日、中、澳九国每天更新的国债收益率、政府债务和谁在买美债。",
+    desc_en: "Government bond basics: what a bond is, why prices and yields move in opposite directions, the yield curve, what moves long-term rates, risks and spreads — with daily yields for the US, Germany, France, Italy, Greece, the UK, Japan, China and Australia, government debt and who buys US Treasuries.",
     sources: ["bonds"] }
 ];
