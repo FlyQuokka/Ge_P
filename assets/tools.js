@@ -15,6 +15,7 @@ window.GEP_PAGES = [
   { id: "houseprices", label: "房价",     label_en: "House prices", href: "houseprices.html" },
   { id: "commodities", label: "黄金石油", label_en: "Gold & oil",   href: "commodities.html" },
   { id: "fx",          label: "汇率",     label_en: "Currencies",   href: "fx.html" },
+  { id: "bonds",       label: "国债",     label_en: "Bonds",        href: "bonds.html" },
   { id: "stocks",      label: "股票",     label_en: "Stocks",       href: "stocks.html" },
   { id: "compare",     label: "走势对比", label_en: "Pattern match", href: "compare.html" },
   { id: "househunt",   label: "找房",     label_en: "Home finder",  href: "househunt.html" },
@@ -71,5 +72,10 @@ window.GEP_TOOLS = [
     name: "汇率助手", name_en: "Exchange rates",
     desc: "澳元、人民币、美元、欧元之间的汇率：短期、中期、长期趋势，支撑和阻力价位，利差和央行议息，大事件前后怎么走，还有这些判断过去准不准。",
     desc_en: "The Australian dollar, Chinese yuan, US dollar and euro: short, medium and long-term trends, support and resistance levels, interest rate gaps and central bank meetings, how rates moved around big events — and how reliable each reading has been.",
-    sources: ["commodities", "fx"] }
+    sources: ["commodities", "fx"] },
+  { id: "bonds", group: "market", status: "live", icon: "bond", color: "green", href: "bonds.html",
+    name: "国债", name_en: "Government bonds",
+    desc: "美、德、法、意、希、英、日、中、澳九国的 10 年、30 年期国债收益率：是不是几十年来最高、利差、收益率曲线、通胀，各国政府债务和谁在买美债；还逐条核对一位分析者对“全球长期利率上升”的看法。",
+    desc_en: "10- and 30-year government bond yields in the US, Germany, France, Italy, Greece, the UK, Japan, China and Australia: whether they are the highest in decades, spreads, yield curves, inflation, government debt and who buys US Treasuries — plus a point-by-point check of one analyst's view of rising long-term rates.",
+    sources: ["bonds"] }
 ];

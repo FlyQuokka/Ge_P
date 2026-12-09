@@ -154,8 +154,8 @@
 </head>
 <body class="home">
 <header class="site-header" id="siteHeader" data-page="home"></header>
-<script src="assets/tools.js?v=12"></script>
-<script src="assets/site.js?v=5"></script>
+<script src="assets/tools.js?v=13"></script>
+<script src="assets/site.js?v=6"></script>
 
 <section class="hero">
   <div class="hero-in">
@@ -182,8 +182,8 @@
 
   <footer class="home-foot">
     <p data-l="zh"><b>数据来源</b>：PropTrack（realestate.com.au）、澳大利亚统计局 ABS、国际清算银行 BIS、世界银行、美国能源信息署 EIA、
-    欧洲央行、澳洲储备银行、gold-api.com（每日金价）、新浪财经和腾讯财经（股票）、美国证监会 SEC（基本面），以及各州政府的公开数据。GitHub Actions 每天早上自动下载更新；每个工具页面的底部有详细说明。</p>
-    <p data-l="en"><b>Data sources</b>: PropTrack (realestate.com.au), the Australian Bureau of Statistics, the Bank for International Settlements, the World Bank, the US Energy Information Administration, the European Central Bank, the Reserve Bank of Australia, gold-api.com (daily gold), Sina Finance and Tencent Finance (stocks), the US SEC (company fundamentals) and open data from each state government. GitHub Actions downloads the updates automatically every morning; the bottom of each tool page explains its sources in detail.</p>
+    欧洲央行、澳洲储备银行、gold-api.com（每日金价）、新浪财经和腾讯财经（股票）、美国证监会 SEC（基本面）、各国财政部和央行（国债）、国际货币基金组织 IMF，以及各州政府的公开数据。GitHub Actions 每天早上自动下载更新；每个工具页面的底部有详细说明。</p>
+    <p data-l="en"><b>Data sources</b>: PropTrack (realestate.com.au), the Australian Bureau of Statistics, the Bank for International Settlements, the World Bank, the US Energy Information Administration, the European Central Bank, the Reserve Bank of Australia, gold-api.com (daily gold), Sina Finance and Tencent Finance (stocks), the US SEC (company fundamentals), finance ministries and central banks (government bonds), the International Monetary Fund and open data from each state government. GitHub Actions downloads the updates automatically every morning; the bottom of each tool page explains its sources in detail.</p>
     <p data-en="The numbers on this site are for reference only. They are not investment, financial or property advice.">本网站的数字只供参考，不是投资、理财或买房建议。</p>
     <p><span data-en="Last checked: ">上次检查：</span><span id="lastChecked">—</span></p>
   </footer>
@@ -419,6 +419,22 @@ const METRICS = {
       chips: hz.map(([h, label]) => { const t = F.trendAt(ctx, i, h); return label + " " + (t ? dirTxt(t.dir) : "—"); }),
       spark: pts.map(k => ({ v: s.v[k], t: periodLabel(s.d[k]) + " " + f(s.v[k]) })),
       from: periodLabel(s.d[pts[0]]), to: periodLabel(s.d[i]), asOf: periodLabel(s.d[i])
+    };
+  },
+  // 国债：美国 10 年期最新、比一年前、近一年高点是多少年来最高；其他国家的 10 年期放在小标签里
+  async bonds() {
+    const S = (await json("data/bonds/summary.json")).summary, us = S.US["10"];
+    const p2 = v => v.toFixed(2) + "%";
+    const d1 = us.latest.value - us.y1ago.value;
+    const hs = us.hiSince, yrs = hs && !hs.none ? Number(us.hi1y.date.slice(0, 4)) - Number(hs.date.slice(0, 4)) : null;
+    const nm = { DE: T("德国", "Germany"), FR: T("法国", "France"), GB: T("英国", "UK"), JP: T("日本", "Japan"), CN: T("中国", "China"), AU: T("澳洲", "Australia") };
+    return {
+      label: T("美国 10 年期国债收益率", "US 10-year Treasury yield"), value: p2(us.latest.value),
+      sub: T(`比一年前 ${d1 >= 0 ? "+" : "−"}${Math.abs(d1).toFixed(2)} 个百分点`, `${d1 >= 0 ? "+" : "−"}${Math.abs(d1).toFixed(2)} pts on a year ago`)
+        + (yrs >= 10 ? T(` · 近一年最高 ${p2(us.hi1y.value)}，${hs.date.slice(0, 4)} 年以来最高`, ` · past-year high ${p2(us.hi1y.value)}, the highest since ${hs.date.slice(0, 4)}`) : ""),
+      chips: ["JP", "GB", "FR", "DE", "CN", "AU"].filter(c => S[c] && S[c]["10"]).map(c => nm[c] + " " + p2(S[c]["10"].latest.value)),
+      spark: (us.spark || []).map(([d, v]) => ({ v, t: periodLabel(d) + " " + p2(v) })),
+      from: periodLabel(us.spark[0][0]), to: periodLabel(us.latest.date), asOf: periodLabel(us.latest.date)
     };
   }
 };

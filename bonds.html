@@ -1,0 +1,1110 @@
+<!doctype html>
+<!-- 国债：九个国家的长期国债收益率、利差、收益率曲线、通胀、政府债务和美债持有人，以及对一位分析者观点的数据核对。放置位置：仓库根目录 bonds.html
+     数据由 scripts/update_bonds.rb 每天下载到 data/bonds/；这个文件只负责读数据、算核对结果和画图。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/i18n.js?v=1"></script>
+<title data-en="Government bonds">国债</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=4">
+<style>
+  :root {
+    /* 全站共用的颜色在 assets/site.css；这里只放这一页专用的。
+       多条线的颜色和房价页“国际对比”一样（蓝、橙、绿、黄），第 4 条另外画成虚线、线尾写名字，色弱时也分得清 */
+    --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a; --series-4: #eda100;
+    --up: #b42318; --down: #006300; --neutral: #52514e;
+    --yes: #1a7f37; --part: #9a6700; --no: #b42318; --na: #6e6d68;
+    --zero: rgba(11,11,11,0.45);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+      --up: #f97066; --down: #3fb950; --neutral: #c3c2b7;
+      --yes: #3fb950; --part: #d29922; --no: #f97066; --na: #a3a29c;
+      --zero: rgba(255,255,255,0.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+    --up: #f97066; --down: #3fb950; --neutral: #c3c2b7;
+    --yes: #3fb950; --part: #d29922; --no: #f97066; --na: #a3a29c;
+    --zero: rgba(255,255,255,0.5);
+  }
+
+  h3 { font-size: 15px; margin: 22px 0 6px; }
+  .muted { color: var(--muted); }
+  .intro p { margin: 0 0 8px; line-height: 1.7; color: var(--ink-2); }
+  .intro p:last-child { margin: 0; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; font-size: 14px; color: var(--ink-2); }
+  .controls .lab { font-size: 13px; color: var(--muted); }
+
+  /* 九个国家的小卡片 */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .tiles .card { margin-bottom: 0; padding: 16px; }
+  .tile .label { color: var(--ink-2); font-size: 14px; display: flex; justify-content: space-between; gap: 6px; }
+  .tile .label small { color: var(--muted); font-size: 12px; }
+  .tile .value { font-size: 28px; font-weight: 650; margin: 4px 0 0; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .tile .when { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .tile .line { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+  .tile .line b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .chg { white-space: nowrap; } .chg.up { color: var(--up); } .chg.down { color: var(--down); }
+  .hot { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(180,35,24,0.10); color: var(--up); }
+  .cool { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(0,99,0,0.10); color: var(--down); }
+
+  /* 表格 */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; vertical-align: top; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  td { font-variant-numeric: tabular-nums; }
+  td.wrap, th.wrap { white-space: normal; text-align: left; min-width: 13em; }
+  td .sub { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; white-space: normal; }
+  tr.total td { font-weight: 600; }
+
+  /* 核对卡片 */
+  .verdict-key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--ink-2); margin: 4px 0 6px; }
+  .v { display: inline-flex; align-items: center; gap: 5px; font-weight: 650; font-size: 12.5px; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .v.yes { color: var(--yes); background: rgba(26,127,55,0.11); }
+  .v.part { color: var(--part); background: rgba(154,103,0,0.12); }
+  .v.no { color: var(--no); background: rgba(180,35,24,0.10); }
+  .v.na { color: var(--na); background: rgba(127,127,120,0.13); }
+  .claims h3 { margin: 18px 0 4px; font-size: 14px; color: var(--muted); font-weight: 600; letter-spacing: 0.02em; }
+  .claims ul { list-style: none; margin: 0; padding: 0; }
+  .claims li { display: grid; grid-template-columns: 7.6em 1fr; gap: 4px 12px; padding: 11px 0; border-top: 1px solid var(--grid); line-height: 1.6; }
+  html[data-lang="en"] .claims li { grid-template-columns: 8.8em 1fr; }
+  .claims li > div { min-width: 0; }
+  .claims .say { font-weight: 600; color: var(--ink); }
+  .claims .ev { color: var(--ink-2); font-size: 14px; margin-top: 2px; }
+  .claims .ev a { color: var(--ink-2); }
+  .tally { font-size: 14px; color: var(--ink-2); margin: 6px 0 0; line-height: 1.7; }
+
+  /* 选国家 */
+  .picks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .pick {
+    font: inherit; font-size: 13px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .pick:hover { color: var(--ink); border-color: var(--ink-2); }
+  .pick[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+  .pick i { width: 10px; height: 10px; border-radius: 50%; background: var(--grid); display: inline-block; }
+  .pick[disabled] { opacity: .45; cursor: default; }
+
+  /* 图表 */
+  .legend { display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); margin: 10px 0 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 16px; height: 2px; display: inline-block; border-radius: 1px; }
+  .legend i.dash { height: 0; border-top: 2px dashed; background: none !important; }
+  .legend i.box { width: 10px; height: 10px; border-radius: 2px; }
+  .chart-box { position: relative; height: 340px; }
+  .chart-box.short { height: 260px; }
+  .seg-scroll { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .seg-scroll::-webkit-scrollbar { display: none; }
+  .note-box { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: rgba(127,127,120,0.07); font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+  .note-box p { margin: 0 0 6px; } .note-box p:last-child { margin: 0; }
+  .note-box b { color: var(--ink); }
+  .us-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 6px 0 4px; }
+  .us-tiles > div { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; }
+  .us-tiles .k { font-size: 13px; color: var(--ink-2); }
+  .us-tiles .n { font-size: 22px; font-weight: 650; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .us-tiles .s { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+  .error { color: var(--no); }
+  .disclaim { border-left: 3px solid var(--axis); padding: 2px 0 2px 12px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--ink-2); font-size: 14px; }
+
+  @media (max-width: 760px) {
+    .two { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tiles .card { padding: 12px; }
+    .tile .value { font-size: 22px; }
+    .tile .line { font-size: 12.5px; }
+    .chart-box { height: 280px; }
+    .chart-box.short { height: 220px; }
+    .claims li, html[data-lang="en"] .claims li { grid-template-columns: 1fr; gap: 4px; }
+    .claims li .v { justify-self: start; }
+    th, td { padding: 7px 6px; }
+    .nw { display: none; }
+    td.wrap, th.wrap { min-width: 7.5em; }
+    td .sub { font-size: 11.5px; }
+    th { white-space: normal; }
+    .us-tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .us-tiles > div { padding: 10px 11px; }
+    .us-tiles .n { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header" id="siteHeader" data-page="bonds"></header>
+<script src="assets/tools.js?v=13"></script>
+<script src="assets/site.js?v=6"></script>
+<main>
+  <h1 data-en="Government bonds">国债</h1>
+  <p class="sub" id="latest" data-en="Loading…">加载中…</p>
+
+  <section class="card intro">
+    <p data-l="zh"><b>国债收益率</b>就是政府借钱要付的利率，也是房贷、企业贷款利率的基础。央行直接管的是<b>短期利率</b>（例如美联储的联邦基金利率、澳储行的现金利率）；
+    10 年、30 年这样的<b>长期利率</b>由国债市场的买卖决定，所以央行降息时长期利率也可能上升。</p>
+    <p data-l="en"><b>A bond yield</b> is the interest rate a government pays to borrow, and it underpins mortgage and business loan rates. Central banks set <b>short-term rates</b> directly (such as the US federal funds rate or the RBA cash rate);
+    <b>long-term rates</b> like the 10- and 30-year yields are set by buying and selling in the bond market, so they can rise even while a central bank is cutting.</p>
+    <p data-en="Below: the latest 10-year yields in nine countries, whether they are the highest in decades, the trend, the gaps between euro-area countries, short versus long rates, inflation, government debt and who holds US Treasuries — plus a claim-by-claim check of a video by a former JPMorgan researcher.">下面依次是：九个国家的 10 年期最新利率，是不是几十年来最高，走势，欧元区国家之间的利差，短期和长期利率，通胀，政府债务，谁持有美债，以及一位前摩根大通研究员视频里的看法逐条和数据对照。</p>
+  </section>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section class="card" id="highs">
+    <div class="card-head"><div>
+      <h2 data-en="Are long-term rates the highest in decades?">长期利率是不是几十年来最高？</h2>
+      <p class="hint" data-en="For each country: the highest level in the past year, and when the yield was last at least that high before then.">每个国家：最近一年的最高点，以及在这之前上一次至少这么高是什么时候。</p>
+    </div>
+    <div class="seg" id="hiTenor">
+      <button data-v="10" aria-pressed="true" data-en="10-year">10 年期</button>
+      <button data-v="30" data-en="30-year">30 年期</button>
+      <button data-v="2" data-en="2-year">2 年期</button>
+    </div></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th data-en="Country">国家</th><th data-en="Latest">最新</th><th class="nw" data-en="vs a year ago">比一年前</th><th data-en="Past-year high">近一年最高</th><th class="wrap" data-en="Last time it was this high">上一次这么高</th></tr></thead>
+      <tbody id="hiTable"></tbody>
+    </table></div>
+    <p class="hint" id="hiNote" style="margin-top:8px"></p>
+  </section>
+
+  <section class="card claims" id="claims">
+    <div class="card-head"><div>
+      <h2 data-en="The analyst's view vs the data">这位分析者的看法 vs 数据</h2>
+      <p class="hint" data-en="The points from a video by a former JPMorgan researcher (from a summary of the video), checked one by one against the data on this page. These are his views, not established facts; the numbers below update daily.">一位前摩根大通研究员视频里的要点（按视频摘要整理），逐条用这一页的数据核对。这些是他的看法，不是定论；下面的数字每天自动更新。</p>
+    </div></div>
+    <div class="verdict-key" id="verdictKey"></div>
+    <p class="tally" id="tally"></p>
+    <div id="claimList"></div>
+  </section>
+
+  <section class="card" id="trend">
+    <div class="controls">
+      <div class="seg" id="tenor">
+        <button data-v="10" aria-pressed="true" data-en="10-year">10 年期</button>
+        <button data-v="30" data-en="30-year">30 年期</button>
+        <button data-v="2" data-en="2-year">2 年期</button>
+      </div>
+      <div class="seg" id="range">
+        <button data-v="1" data-en="1 yr">1 年</button>
+        <button data-v="5" aria-pressed="true" data-en="5 yrs">5 年</button>
+        <button data-v="20" data-en="20 yrs">20 年</button>
+        <button data-v="0" data-en="All">全部</button>
+      </div>
+    </div>
+    <div class="picks" id="picks" role="group" aria-label="选国家（最多 4 个）" data-en-aria-label="Pick countries (up to 4)"></div>
+    <div class="card-head" style="margin:16px 0 0"><div>
+      <h2 id="trendTitle"></h2>
+      <p class="hint" id="trendHint"></p>
+    </div></div>
+    <div class="legend" id="trendLegend"></div>
+    <div class="chart-box"><canvas id="trendChart"></canvas></div>
+  </section>
+
+  <section class="card" id="spreads">
+    <div class="card-head"><div>
+      <h2 data-en="France vs Germany, Italy and Greece">法国和德国、意大利、希腊的借钱成本</h2>
+      <p class="hint" data-en="The gap between two countries' 10-year yields shows how much more the market charges one of them. Monthly averages on the same official euro-area definition (10-year benchmark bonds), so the four countries are comparable.">两国 10 年期收益率之差，就是市场多向其中一国要的利息。用的是欧元区统一口径（10 年期基准国债）的月平均，四个国家可以直接比。</p>
+    </div>
+    <div class="seg" id="spRange">
+      <button data-v="10" aria-pressed="true" data-en="10 yrs">10 年</button>
+      <button data-v="0" data-en="Since 1997">1997 年起</button>
+    </div></div>
+    <p id="spreadText" style="margin:0 0 4px; line-height:1.7"></p>
+    <div class="legend" id="spreadLegend"></div>
+    <div class="chart-box short"><canvas id="spreadChart"></canvas></div>
+    <div class="table-wrap" style="margin-top:12px"><table>
+      <thead><tr><th data-en="Country">国家</th><th id="spMonthHead"></th><th data-en="vs Germany">比德国高</th><th data-en="vs France">比法国</th></tr></thead>
+      <tbody id="spreadTable"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="curve">
+    <div class="card-head"><div>
+      <h2 data-en="Short versus long rates (the yield curve)">短期和长期利率（收益率曲线）</h2>
+      <p class="hint" data-en="Yields for each length of loan, from 3 months to 30 or 40 years. Normally longer loans pay more; when short rates are higher than long rates (an “inverted” curve) the market expects rate cuts.">各种期限的国债利率，从 3 个月到 30、40 年。一般借得越久利息越高；短期比长期还高（“倒挂”）时，通常是市场预期以后会降息。</p>
+    </div></div>
+    <div class="seg-scroll"><div class="seg" id="curveCc"></div></div>
+    <p id="curveText" style="margin:12px 0 4px; line-height:1.7"></p>
+    <div class="legend" id="curveLegend"></div>
+    <div class="chart-box short"><canvas id="curveChart"></canvas></div>
+    <h3 id="polTitle"></h3>
+    <p class="hint" id="polHint"></p>
+    <div class="legend" id="polLegend"></div>
+    <div class="chart-box short"><canvas id="polChart"></canvas></div>
+  </section>
+
+  <section class="card" id="inflation">
+    <div class="card-head"><div>
+      <h2 data-en="Inflation and long-term rates">通胀和长期利率</h2>
+      <p class="hint" data-en="If inflation alone set long-term rates, yields would have peaked when inflation did in 2022. The table compares the 2021–23 inflation peak with today.">如果长期利率只看通胀，那么 2022 年通胀最高时长期利率也应该最高。下表比较 2021–23 年通胀最高的那个月和现在。</p>
+    </div></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th data-en="Country">国家</th><th data-en="Inflation peak">通胀最高</th><th data-en="10-yr then">那时 10 年期</th><th data-en="Inflation now">现在通胀</th><th data-en="10-yr now">现在 10 年期</th></tr></thead>
+      <tbody id="inflTable"></tbody>
+    </table></div>
+    <p class="tally" id="inflText"></p>
+    <div class="seg-scroll" style="margin-top:14px"><div class="seg" id="inflCc"></div></div>
+    <div class="legend" id="inflLegend"></div>
+    <div class="chart-box short"><canvas id="inflChart"></canvas></div>
+  </section>
+
+  <section class="card" id="debt">
+    <div class="card-head"><div>
+      <h2 data-en="Government debt">政府债务</h2>
+      <p class="hint" data-en="General government (central plus state and local), as a share of the economy (GDP); a negative budget balance is a deficit. Net interest (interest paid minus interest received) as a share of revenue is worked out from the IMF's overall and primary balances, so it is low for governments with large financial assets, such as Japan. Figures from 2026 on are IMF forecasts.">全部政府（中央 + 地方）的债务占经济总量（GDP）的比例；财政收支是负数表示赤字。净利息（付出的利息减去收到的利息）占政府收入的比例，用 IMF 的总赤字和基本赤字（不算利息的赤字）相减算出，所以像日本这样政府手里金融资产很多的国家会很低。2026 年起是 IMF 的预测。</p>
+    </div></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th data-en="Country">国家</th><th id="dHead1"></th><th id="dHead2"></th><th id="dHead3"></th><th id="dHead4"></th><th class="nw" id="dHead5"></th></tr></thead>
+      <tbody id="debtTable"></tbody>
+    </table></div>
+    <h3 data-en="Debt as % of GDP since 1980 (countries picked in the chart above)">债务占 GDP，1980 年起（上面走势图选的国家）</h3>
+    <div class="legend" id="debtLegend"></div>
+    <div class="chart-box short"><canvas id="debtChart"></canvas></div>
+  </section>
+
+  <section class="card" id="us">
+    <div class="card-head"><div>
+      <h2 data-en="United States: interest, total debt and who holds it">美国：利息、国债总额和谁在买</h2>
+      <p class="hint" data-en="The US fiscal year runs from 1 October to 30 September.">美国的财年是 10 月 1 日到次年 9 月 30 日。</p>
+    </div></div>
+    <div class="us-tiles" id="usTiles"></div>
+    <h3 data-en="Interest as a share of federal revenue">利息占联邦政府收入的比例</h3>
+    <p class="hint" data-en="“All interest” includes interest paid to government trust funds such as Social Security; “net interest” is the budget figure after taking those out.">“全部利息”包括付给社保等政府信托基金的利息；“净利息”是预算里扣掉这些以后的数。</p>
+    <div class="legend" id="usIntLegend"></div>
+    <div class="chart-box short"><canvas id="usIntChart"></canvas></div>
+    <h3 data-en="Who holds US Treasuries">谁持有美债</h3>
+    <p class="hint" id="holdHint"></p>
+    <div class="legend" id="holdLegend"></div>
+    <div class="chart-box short"><canvas id="holdChart"></canvas></div>
+    <div class="table-wrap" style="margin-top:10px"><table>
+      <thead><tr><th class="wrap" data-en="Holder">持有人</th><th id="hHead1"></th><th id="hHead2"></th><th data-en="Change">变化</th></tr></thead>
+      <tbody id="holdTable"></tbody>
+    </table></div>
+    <h3 data-en="Share of the debt held by the public">外国和美联储各占多少（公众持有的国债里）</h3>
+    <div class="legend" id="shareLegend"></div>
+    <div class="chart-box short"><canvas id="shareChart"></canvas></div>
+    <h3 data-en="Central bank balance sheets">央行的资产负债表</h3>
+    <div class="two">
+      <div>
+        <p class="hint" data-en="Federal Reserve, US$ trillion, weekly">美联储，万亿美元，每周</p>
+        <div class="legend" id="fedLegend"></div>
+        <div class="chart-box short"><canvas id="fedChart"></canvas></div>
+      </div>
+      <div>
+        <p class="hint" data-en="Bank of Japan total assets, ¥ trillion, monthly">日本央行总资产，万亿日元，每月</p>
+        <div class="legend" id="bojLegend"></div>
+        <div class="chart-box short"><canvas id="bojChart"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="disclaim" data-l="zh"><b>不是投资建议。</b>这一页把官方公开数据整理在一起，并核对一段视频里的说法；“几十年来最高”等判断都是按下面写明的数据和方法算出来的，换一种数据口径结果可能略有不同。</p>
+    <p class="disclaim" data-l="en"><b>Not financial advice.</b> This page brings official public data together and checks the claims in a video; findings such as "highest in decades" are worked out from the data and methods described below, and a different measure could give slightly different answers.</p>
+    <p data-l="zh"><b>每日收益率</b>：美国——<a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener">美国财政部每日收益率曲线</a>（更早的历史用 <a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener">FRED</a> 的同一组数，1962 年起）；
+    德国——<a href="https://www.bundesbank.de/en/statistics/money-and-capital-markets/interest-rates-and-yields/term-structure-of-interest-rates" target="_blank" rel="noopener">德国央行</a>上市联邦证券的收益率曲线（1997 年起）；
+    英国——<a href="https://www.bankofengland.co.uk/statistics/yield-curves" target="_blank" rel="noopener">英格兰银行</a>的零息收益率曲线（1979 年起；2016 年以前只到 25 年，有些年份只到 20 年，所以英国 30 年期更早的历史用 25 / 20 年期代替）；
+    日本——<a href="https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm" target="_blank" rel="noopener">日本财务省</a>（1974 年起；30 年期 1999 年起，更早用 20 年期代替）；
+    中国——<a href="https://yield.chinabond.com.cn/cbweb-czb-web/czb/moreInfo?locale=cn_ZH&nameType=1" target="_blank" rel="noopener">财政部—中国债券信息网（中债）国债收益率曲线</a>（2006 年起）；
+    澳洲——<a href="https://www.rba.gov.au/statistics/tables/#interest-rates" target="_blank" rel="noopener">澳洲储备银行表 F2</a>（2013 年起，更早用月平均）。英格兰银行的曲线是根据市场报价估算的，和新闻里常说的某一只国债的收益率会差一点。</p>
+    <p data-l="en"><b>Daily yields</b>: US — the <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener">US Treasury daily yield curve</a> (earlier history from the same series on <a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener">FRED</a>, since 1962);
+    Germany — the <a href="https://www.bundesbank.de/en/statistics/money-and-capital-markets/interest-rates-and-yields/term-structure-of-interest-rates" target="_blank" rel="noopener">Bundesbank</a> yield curve for listed Federal securities (since 1997);
+    UK — the <a href="https://www.bankofengland.co.uk/statistics/yield-curves" target="_blank" rel="noopener">Bank of England</a> zero-coupon curve (since 1979; before 2016 it only goes to 25 years, and in some years only to 20, so earlier UK 30-year history uses the 25- or 20-year yield);
+    Japan — the <a href="https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm" target="_blank" rel="noopener">Ministry of Finance</a> (since 1974; 30-year since 1999, the 20-year before that);
+    China — the <a href="https://yield.chinabond.com.cn/cbweb-czb-web/czb/moreInfo?locale=cn_ZH&nameType=1" target="_blank" rel="noopener">Ministry of Finance–ChinaBond government bond yield curve</a> (since 2006);
+    Australia — <a href="https://www.rba.gov.au/statistics/tables/#interest-rates" target="_blank" rel="noopener">RBA table F2</a> (since 2013; monthly averages before that). The Bank of England curve is estimated from market prices, so it differs a little from the yield of any single bond quoted in the news.</p>
+    <p data-l="zh"><b>月平均</b>：各国 10 年期是 <a href="https://fred.stlouisfed.org/series/IRLTLT01FRM156N" target="_blank" rel="noopener">OECD 的长期利率</a>（经 FRED 下载；欧元区国家和欧洲央行、欧盟统计局的“趋同标准”利率是同一口径）。法国、意大利、希腊没有免费的每日官方数据，所以只有月平均，最新的一个月一般在下个月中旬公布；
+    其他国家最近一两个月用每日数据的平均补上。<b>央行政策利率</b>（月底）和<b>通胀</b>（消费物价同比）来自<a href="https://data.bis.org/" target="_blank" rel="noopener">国际清算银行 (BIS)</a>。</p>
+    <p data-l="en"><b>Monthly averages</b>: 10-year yields are the <a href="https://fred.stlouisfed.org/series/IRLTLT01FRM156N" target="_blank" rel="noopener">OECD long-term interest rates</a> (via FRED; for euro-area countries this is the same measure as the ECB/Eurostat convergence yields). France, Italy and Greece have no free official daily data, so only monthly averages are shown; the latest month usually appears in the middle of the next month.
+    For the other countries the last month or two are filled in from the daily data. <b>Policy rates</b> (end of month) and <b>inflation</b> (consumer prices, year on year) come from the <a href="https://data.bis.org/" target="_blank" rel="noopener">Bank for International Settlements (BIS)</a>.</p>
+    <p data-l="zh"><b>债务</b>：各国政府债务、赤字、收入、开支来自<a href="https://www.imf.org/external/datamapper/" target="_blank" rel="noopener">国际货币基金组织 (IMF)</a> 的《世界经济展望》和《财政监测报告》。美国：国债总额是<a href="https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/" target="_blank" rel="noopener">财政部每日国债总额</a>；
+    财年收入和全部利息来自白宫预算局 / 财政部（经 FRED），净利息来自<a href="https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/" target="_blank" rel="noopener">财政部月度报表 (MTS)</a>；谁持有美债来自<a href="https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.html" target="_blank" rel="noopener">财政部 TIC 数据</a>（每月，比现在晚约两个半月）和 FRED 的季度持有人数据；
+    美联储和日本央行的资产来自 FRED。</p>
+    <p data-l="en"><b>Debt</b>: government debt, balances, revenue and spending come from the <a href="https://www.imf.org/external/datamapper/" target="_blank" rel="noopener">International Monetary Fund (IMF)</a> World Economic Outlook and Fiscal Monitor. US: total debt is the Treasury's <a href="https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/" target="_blank" rel="noopener">Debt to the Penny</a>;
+    fiscal-year revenue and all interest come from the Office of Management and Budget / Treasury (via FRED), net interest from the <a href="https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/" target="_blank" rel="noopener">Monthly Treasury Statement</a>; holders come from the Treasury's <a href="https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.html" target="_blank" rel="noopener">TIC data</a> (monthly, about two and a half months behind) and FRED's quarterly ownership data;
+    Federal Reserve and Bank of Japan assets come from FRED.</p>
+    <p data-l="zh"><b>观点核对</b>：视频内容按用户提供的摘要整理，不是原话。黄金储备的比例引用<a href="https://www.ecb.europa.eu/press/other-publications/ire/html/ecb.ire202606.en.html" target="_blank" rel="noopener">欧洲央行 2026 年 6 月的《欧元的国际地位》报告</a>；
+    开曼群岛的估计引用<a href="https://www.federalreserve.gov/econres/notes/feds-notes/the-cross-border-trail-of-the-treasury-basis-trade-20251015.html" target="_blank" rel="noopener">美联储研究人员 2025 年 10 月的 FEDS Notes</a>。这两项是引用的数字，不会每天更新；其他各项都按每天下载的数据重新计算。</p>
+    <p data-l="en"><b>Claim check</b>: the video's points are taken from a summary provided by the user, not quoted word for word. The gold reserve shares are from the <a href="https://www.ecb.europa.eu/press/other-publications/ire/html/ecb.ire202606.en.html" target="_blank" rel="noopener">ECB's June 2026 report on the international role of the euro</a>;
+    the Cayman Islands estimate is from a <a href="https://www.federalreserve.gov/econres/notes/feds-notes/the-cross-border-trail-of-the-treasury-basis-trade-20251015.html" target="_blank" rel="noopener">Federal Reserve FEDS Note of October 2025</a>. Those two are quoted figures and do not update; everything else is recalculated from the data downloaded each day.</p>
+    <p><span data-en="Data is checked and updated daily by GitHub Actions · last checked: ">数据由 GitHub Actions 每天自动检查更新 · 上次检查：</span><span id="lastChecked">—</span></p>
+  </footer>
+</main>
+<script>GEP.applyLang();</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+"use strict";
+// ============================================================
+//  名称和格式
+// ============================================================
+const CC = ["US", "DE", "FR", "IT", "GR", "GB", "JP", "CN", "AU"];
+const DAILY = ["US", "DE", "GB", "JP", "CN", "AU"];
+const NAME = { US: ["美国", "US"], DE: ["德国", "Germany"], FR: ["法国", "France"], IT: ["意大利", "Italy"], GR: ["希腊", "Greece"],
+               GB: ["英国", "UK"], JP: ["日本", "Japan"], CN: ["中国", "China"], AU: ["澳洲", "Australia"] };
+const POL = { US: "USpol", DE: "XMpol", FR: "XMpol", IT: "XMpol", GR: "XMpol", GB: "GBpol", JP: "JPpol", CN: "CNpol", AU: "AUpol" };
+const BANK = { US: ["美联储", "Fed"], DE: ["欧洲央行", "ECB"], FR: ["欧洲央行", "ECB"], IT: ["欧洲央行", "ECB"], GR: ["欧洲央行", "ECB"],
+               GB: ["英格兰银行", "Bank of England"], JP: ["日本央行", "Bank of Japan"], CN: ["中国人民银行", "PBOC"], AU: ["澳储行", "RBA"] };
+const COLORS = ["--series-1", "--series-2", "--series-3", "--series-4"];
+const STORE = "ge_p_bonds";
+const nm = c => T(...NAME[c]);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const last = a => a[a.length - 1];
+const $ = id => document.getElementById(id);
+const r2 = v => v == null || isNaN(v) ? "—" : v.toFixed(2);
+const pc = (v, d = 2) => v == null || isNaN(v) ? "—" : v.toFixed(d) + "%";
+const sep = () => T("、", ", ");
+// 百分点的变化：+0.84 个百分点
+const pts = (d, short) => {
+  if (d == null || isNaN(d)) return "—";
+  const s = (d > 0.004 ? "+" : d < -0.004 ? "−" : "±") + Math.abs(d).toFixed(2);
+  return short ? s : s + T(" 个百分点", " pts");
+};
+const chg = d => `<span class="chg ${d > 0.004 ? "up" : d < -0.004 ? "down" : ""}">${pts(d)}</span>`;
+const when = p => !p ? "" : GEP.fmt.period(String(p));
+const yr = p => Number(p.slice(0, 4));
+const qtr = p => GEP.fmt.quarter(p.slice(0, 4) + "-Q" + (Math.floor((Number(p.slice(5, 7)) - 1) / 3) + 1));
+// 两个日期之间相差几年（月份按月中算）
+const yearsBetween = (a, b) => periodX(b) - periodX(a);
+function periodX(p) {
+  const y = Number(p.slice(0, 4)), m = Number(p.slice(5, 7)) || 1;
+  if (p.length === 7) return y + (m - 0.5) / 12;
+  const d = Number(p.slice(8, 10)) || 1;
+  return y + (m - 1) / 12 + (d - 1) / 365.25;
+}
+// 钱：十亿美元 → “40.83 万亿美元” / “$40.83 trillion”
+const usdB = b => b == null ? "—" : T(b >= 1000 ? (b / 1000).toFixed(2) + " 万亿美元" : (b / 1000 * 10000).toFixed(0) + " 亿美元",
+                                     b >= 1000 ? "$" + (b / 1000).toFixed(2) + " trillion" : "$" + b.toFixed(0) + " billion");
+
+// ============================================================
+//  读数据
+// ============================================================
+const D = {};
+function parseCsv(text) {
+  const lines = text.trim().split(/\r?\n/), head = lines.shift().split(",");
+  const keys = [], cols = {};
+  head.slice(1).forEach(h => cols[h] = []);
+  for (const l of lines) {
+    const c = l.split(",");
+    keys.push(c[0]);
+    head.forEach((h, i) => { if (i) cols[h].push(c[i] === "" || c[i] == null ? null : Number(c[i])); });
+  }
+  return { keys, cols };
+}
+async function load() {
+  const get = async p => { const r = await fetch(p, { cache: "no-cache" }); if (!r.ok) throw new Error(p + " " + r.status); return r; };
+  const [sm, mo, rc, cv, fi, us] = await Promise.all([
+    get("data/bonds/summary.json").then(r => r.json()), get("data/bonds/monthly.csv").then(r => r.text()),
+    get("data/bonds/recent.csv").then(r => r.text()), get("data/bonds/curves.json").then(r => r.json()),
+    get("data/bonds/fiscal.json").then(r => r.json()), get("data/bonds/us.json").then(r => r.json())]);
+  D.S = sm.summary; D.ep = sm.episodes || {}; D.M = parseCsv(mo); D.R = parseCsv(rc); D.C = cv.curves; D.F = fi; D.US = us;
+  get("data/last_checked.txt").then(r => r.text()).then(t => { const d = new Date(t.trim()); if (!isNaN(d)) $("lastChecked").textContent = d.toLocaleString(GEP.en ? "en-AU" : "zh-CN"); }).catch(() => {});
+}
+// 月度表里某一列在某个月的值
+const mval = (col, m) => { const i = D.M.keys.indexOf(m); return i < 0 || !D.M.cols[col] ? null : D.M.cols[col][i]; };
+const mser = col => (D.M.cols[col] || []).map((v, i) => v == null ? null : { p: D.M.keys[i], v }).filter(Boolean);
+// 10 年期月平均：OECD 的数到哪个月，之后接上每日数据的月平均（中国只有每日的）
+function tenMonthly(cc) {
+  const a = mser(cc + "10m"), b = mser(cc + "10d"), lastA = a.length ? last(a).p : "";
+  return a.concat(b.filter(o => o.p > lastA));
+}
+// 某国某月 10 年期（优先 OECD）
+const ten = (cc, m) => { const v = mval(cc + "10m", m); return v != null ? v : mval(cc + "10d", m); };
+
+// ============================================================
+//  设置（记在浏览器里）
+// ============================================================
+const state = { sel: ["US", "FR", "JP", "GB"], slots: {}, tenor: "10", range: 5, hiTenor: "10", curveCc: "US", inflCc: "US", spRange: 10 };
+try {
+  const s = JSON.parse(localStorage.getItem(STORE) || "null");
+  if (s) {
+    if (Array.isArray(s.sel) && s.sel.length && s.sel.every(c => CC.includes(c))) state.sel = s.sel.slice(0, 4);
+    ["tenor", "hiTenor"].forEach(k => { if (["10", "30", "2"].includes(s[k])) state[k] = s[k]; });
+    if ([1, 5, 20, 0].includes(s.range)) state.range = s.range;
+    if (DAILY.includes(s.curveCc)) state.curveCc = s.curveCc;
+    if (CC.includes(s.inflCc)) state.inflCc = s.inflCc;
+  }
+} catch (e) {}
+state.sel.forEach((c, i) => state.slots[c] = i);
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ sel: state.sel, tenor: state.tenor, range: state.range, hiTenor: state.hiTenor, curveCc: state.curveCc, inflCc: state.inflCc })); } catch (e) {} };
+// 颜色跟着国家走：取消一个国家时，其他国家的颜色不变；新选的用空出来的颜色
+const colorOf = c => COLORS[state.slots[c]];
+const dashOf = c => state.slots[c] === 3 ? [6, 4] : [];
+
+// ============================================================
+//  “多少年来最高”的文字
+// ============================================================
+const MARK = { monthly: "†", alt25: "‡", alt20: "‡" };
+const markOf = (s, h) => s.freq === "monthly" && h.src === "monthly" ? "" : MARK[h.src] || "";
+// 表格里：上面一行“约 24 年来最高”，下面小字写那一天和数值（手机上窄一点）
+function sinceCell(s, key, ref) {
+  const h = s[key];
+  if (!h) return "—";
+  if (h.none) return esc(T("有数据以来最高", "Record high")) + `<div class="sub">${esc(T(`${yr(h.first)} 年起的数据`, `data since ${yr(h.first)}`))}</div>`;
+  const y = Math.floor(yearsBetween(h.date, ref));
+  const main = y >= 2 ? T(`约 ${y} 年来最高`, `${y}-year high`) : T("约 1 年来最高", "1-year high");
+  return esc(main) + `<div class="sub">${esc(T(`${when(h.date)}（${pc(h.value)}）`, `${when(h.date)} (${pc(h.value)})`) + markOf(s, h))}</div>`;
+}
+const sinceYears = (s, key, ref) => { const h = s && s[key]; return !h ? null : h.none ? Infinity : yearsBetween(h.date, ref); };
+const sinceShort = (s, key, ref) => {
+  const h = s[key];
+  if (h.none) return T(`有数据以来最高`, `a record`) + (h.first ? T(`（${yr(h.first)} 年起）`, ` (since ${yr(h.first)})`) : "");
+  return T(`${yr(h.date)} 年以来最高`, `highest since ${yr(h.date)}`) + markOf(s, h);
+};
+
+// ============================================================
+//  顶部：九个国家的 10 年期
+// ============================================================
+function renderTiles() {
+  let latestDay = "";
+  $("tiles").innerHTML = CC.map(c => {
+    const s = D.S[c] && D.S[c]["10"];
+    if (!s) return "";
+    const L = s.latest, mon = s.freq === "monthly";
+    if (!mon && L.date > latestDay) latestDay = L.date;
+    const d1 = s.y1ago ? L.value - s.y1ago.value : null;
+    const yrs = sinceYears(s, "hiSince", s.hi1y.date);
+    const lowNow = s.min && s.min.date === L.date;
+    let badge = "";
+    if (yrs >= 10) badge = `<span class="hot" title="${esc(T("近一年最高点", "Past-year high"))}">▲ ${esc(sinceShort(s, "hiSince", s.hi1y.date).replace(/[†‡]$/, ""))}</span>`;
+    else if (lowNow) badge = `<span class="cool">▼ ${esc(T(`有数据以来最低（${yr(s.first)} 年起）`, `Record low (data since ${yr(s.first)})`))}</span>`;
+    return `<div class="card tile">
+      <div class="label"><span>${esc(nm(c))}</span><small>${T("10 年期", "10-year")}</small></div>
+      <div class="value">${pc(L.value)}</div>
+      <div class="when">${esc(mon ? T(`${when(L.date)}平均`, `${when(L.date)} average`) : when(L.date))}</div>
+      <div class="line">${T("比一年前", "vs a year ago")} ${chg(d1)}</div>
+      <div class="line">${T("近一年最高", "Past-year high")} <b>${pc(s.hi1y.value)}</b>${mon ? "" : `<span class="muted">${esc(T("（", " (") + when(s.hi1y.date).replace(/^\d{4} 年 /, "").replace(/ \d{4}$/, "") + T("）", ")"))}</span>`}</div>
+      ${badge}
+    </div>`;
+  }).join("");
+  $("latest").textContent = T(`每日数据更新到 ${when(latestDay)}（法国、意大利、希腊是月平均）。`, `Daily data up to ${when(latestDay)} (France, Italy and Greece are monthly averages).`);
+}
+
+// ============================================================
+//  几十年来最高的表
+// ============================================================
+function renderHighs() {
+  const t = state.hiTenor;
+  document.querySelectorAll("#hiTenor button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === t));
+  const rows = CC.filter(c => D.S[c] && D.S[c][t]).map(c => {
+    const s = D.S[c][t], mon = s.freq === "monthly";
+    const d1 = s.y1ago ? s.latest.value - s.y1ago.value : null;
+    return `<tr><td>${esc(nm(c))}${mon ? `<div class="sub">${T("月平均", "monthly avg")}</div>` : ""}</td>
+      <td>${pc(s.latest.value)}<div class="sub">${esc(when(s.latest.date))}</div></td>
+      <td class="nw">${chg(d1)}</td>
+      <td>${pc(s.hi1y.value)}<div class="sub">${esc(when(s.hi1y.date))}</div></td>
+      <td class="wrap">${sinceCell(s, "hiSince", s.hi1y.date)}</td></tr>`;
+  });
+  const miss = CC.filter(c => !(D.S[c] && D.S[c][t])).map(nm);
+  $("hiTable").innerHTML = rows.join("");
+  const notes = [T("“上一次这么高”：在近一年以前，最近一次收益率不低于近一年最高点的日子。", "“Last time it was this high”: the most recent day, before the past year, when the yield was at least as high as the past-year high.")];
+  notes.push(T("† 每日数据不够早，接着在月平均里找（月平均会把短暂的高点抹平）。", "† Daily data does not go back far enough, so the search continues in monthly averages (which smooth out brief peaks)."));
+  if (t === "30") notes.push(T("‡ 英国 2016 年以前、日本 1999 年以前没有 30 年期，用 25 / 20 年期代替。", "‡ No 30-year yield for the UK before 2016 or Japan before 1999, so the 25- or 20-year yield is used."));
+  if (miss.length) notes.push(T(`没有 ${t} 年期免费官方数据的国家：`, `No free official ${t}-year data: `) + miss.join(sep()) + T("。", "."));
+  $("hiNote").textContent = notes.join(" ");
+}
+
+// ============================================================
+//  图表（Chart.js）
+// ============================================================
+const charts = {};
+// 每条线各取离鼠标最近的一个点（各条线的日期不一定一样：每日、每月、每季）
+Chart.Interaction.modes.eachNearest = function (chart, e) {
+  const items = [];
+  chart.data.datasets.forEach((ds, di) => {
+    const meta = chart.getDatasetMeta(di), el = meta.data;
+    if (meta.hidden || !el.length || ds.noTip) return;
+    let lo = 0, hi = el.length - 1;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (el[mid].x < e.x) lo = mid + 1; else hi = mid; }
+    let best = -1, bd = Infinity;
+    for (const k of [lo - 1, lo]) if (k >= 0 && k < el.length) { const d = Math.abs(el[k].x - e.x); if (d < bd) { bd = d; best = k; } }
+    if (best >= 0 && bd < 60) items.push({ element: el[best], datasetIndex: di, index: best });
+  });
+  return items;
+};
+// 线尾写名字（色弱也分得清是哪一条）
+const endLabels = {
+  id: "endLabels",
+  afterDatasetsDraw(chart) {
+    const opt = chart.options.plugins.endLabels;
+    if (!opt || !opt.on) return;
+    const { ctx, chartArea: a } = chart, list = [];
+    chart.data.datasets.forEach((ds, i) => {
+      const el = chart.getDatasetMeta(i).data;
+      if (!ds.endLabel || !el.length) return;
+      const p = el[el.length - 1];
+      list.push({ y: p.y, x: p.x, text: ds.endLabel, color: ds.borderColor });
+    });
+    list.sort((p, q) => p.y - q.y);
+    for (let k = 1; k < list.length; k++) if (list[k].y - list[k - 1].y < 13) list[k].y = list[k - 1].y + 13;
+    ctx.save();
+    ctx.font = "11.5px system-ui, -apple-system, sans-serif"; ctx.textBaseline = "middle"; ctx.textAlign = "left";
+    list.forEach(l => {
+      ctx.fillStyle = l.color; ctx.fillRect(l.x + 4, l.y - 1, 6, 2);
+      ctx.fillStyle = css("--ink-2"); ctx.fillText(l.text, Math.min(l.x + 12, a.right + 12), l.y);
+    });
+    ctx.restore();
+  }
+};
+// 0 线
+const zeroLine = {
+  id: "zeroLine",
+  beforeDatasetsDraw(chart) {
+    if (!chart.options.plugins.zeroLine || !chart.options.plugins.zeroLine.on) return;
+    const { ctx, chartArea: a, scales: { y } } = chart;
+    const py = Math.round(y.getPixelForValue(0)) + 0.5;
+    if (py < a.top || py > a.bottom) return;
+    ctx.save(); ctx.strokeStyle = css("--zero"); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.left, py); ctx.lineTo(a.right, py); ctx.stroke(); ctx.restore();
+  }
+};
+// sets: [{ label, color, points:[{x,y,p}], dash, endLabel, stepped, width, dashAfter }]
+function timeChart(id, sets, opt) {
+  const xs = sets.flatMap(s => s.points.map(o => o.x));
+  const start = opt.start != null ? opt.start : Math.min(...xs);
+  const endX = opt.end != null ? opt.end : Math.max(...xs) + 0.01;
+  const span = endX - start;
+  const yearStep = span > 60 ? 20 : span > 30 ? 10 : span > 14 ? 5 : span > 6 ? 2 : 1;
+  const tickLabel = v => {
+    if (span <= 2) {
+      const tm = Math.round(v * 12);
+      if (Math.abs(v * 12 - tm) >= 1e-6) return "";
+      const y = Math.floor(tm / 12), m = ((tm % 12) + 12) % 12;
+      return T(String(y).slice(2) + "年" + (m + 1) + "月", GEP.fmt.monthName(m + 1) + " " + String(y).slice(2));
+    }
+    return Number.isInteger(Math.round(v * 1e6) / 1e6) ? String(Math.round(v)) : "";
+  };
+  if (charts[id]) charts[id].destroy();
+  const surface = css("--surface");
+  const anyEnd = opt.endLabels && sets.some(s => s.endLabel);
+  charts[id] = new Chart($(id), {
+    type: "line",
+    plugins: [endLabels, zeroLine],
+    data: {
+      datasets: sets.map(s => ({
+        label: s.label, data: s.points, endLabel: s.endLabel, noTip: s.noTip,
+        borderColor: css(s.color), backgroundColor: css(s.color),
+        borderWidth: s.width || (s.points.length > 600 ? 1.5 : 2), borderDash: s.dash || [],
+        segment: s.dashAfter != null ? { borderDash: c => c.p1.parsed.x > s.dashAfter ? [5, 4] : (s.dash || undefined) } : undefined,
+        pointRadius: s.dots ? 2.5 : 0, pointHoverRadius: 5, pointHoverBorderWidth: 2, pointHoverBorderColor: surface,
+        tension: 0, spanGaps: s.spanGaps != null ? s.spanGaps : true, stepped: s.stepped || false, fill: false
+      }))
+    },
+    options: {
+      maintainAspectRatio: false, animation: false, parsing: false, normalized: true,
+      layout: { padding: { right: anyEnd ? 64 : 4 } },
+      interaction: { mode: "eachNearest", intersect: false },
+      plugins: {
+        legend: { display: false }, endLabels: { on: anyEnd }, zeroLine: { on: !!opt.zero },
+        tooltip: {
+          backgroundColor: surface, titleColor: css("--ink"), bodyColor: css("--ink-2"), borderColor: css("--axis"), borderWidth: 1,
+          padding: 10, boxPadding: 4, usePointStyle: true,
+          callbacks: {
+            title: items => !items.length ? "" : opt.title ? opt.title(items[0].raw.p) : when(items[0].raw.p) + (items[0].raw.p.length === 7 && !opt.noAvg ? T("（月平均）", " (monthly avg)") : ""),
+            label: item => {
+              const p = item.raw.p, t0 = item.chart.tooltip.dataPoints[0].raw.p;
+              return " " + item.dataset.label + T("：", ": ") + opt.value(item.raw.y) + (p !== t0 ? T(`（${when(p)}）`, ` (${when(p)})`) : "");
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          type: "linear", min: start, max: endX, grid: { display: false }, border: { color: css("--axis") },
+          ticks: { color: css("--muted"), maxRotation: 0, includeBounds: false, autoSkip: span <= 2, autoSkipPadding: 14, callback: tickLabel },
+          afterBuildTicks: ax => {
+            const st = span <= 2 ? Math.max(1, Math.round(span * 2)) : yearStep * 12, t = [];
+            for (let m = Math.ceil(ax.min * 12 / st - 1e-9) * st; m / 12 <= ax.max + 1e-9; m += st) t.push({ value: m / 12 });
+            ax.ticks = t;
+          }
+        },
+        y: { grid: { color: css("--grid") }, border: { display: false }, beginAtZero: !!opt.fromZero,
+             ticks: { color: css("--muted"), maxTicksLimit: 6, callback: opt.axis || (v => v + "%") } }
+      }
+    }
+  });
+}
+const legendHtml = list => list.map(([c, t, k]) => `<span><i class="${k || ""}" style="background:var(${c});border-color:var(${c})"></i>${esc(t)}</span>`).join("");
+const toPts = arr => arr.map(o => ({ x: periodX(o.p), y: o.v, p: o.p }));
+
+// ============================================================
+//  走势图
+// ============================================================
+function renderPicks() {
+  $("picks").innerHTML = CC.map(c => {
+    const on = state.sel.includes(c);
+    const has = state.tenor === "10" || DAILY.includes(c) && (state.tenor !== "30" || c !== "AU");
+    return `<button type="button" class="pick" data-c="${c}" aria-pressed="${on}"${!has && !on ? " disabled" : ""}><i style="${on ? `background:var(${colorOf(c)})` : ""}"></i>${esc(nm(c))}</button>`;
+  }).join("");
+}
+function trendSeries(c) {
+  const t = state.tenor, daily = state.range > 0 && state.range <= 5;
+  if (daily && D.R.cols[c + t]) {
+    const col = D.R.cols[c + t];
+    return { pts: D.R.keys.map((d, i) => col[i] == null ? null : { x: periodX(d), y: col[i], p: d }).filter(Boolean), monthly: false };
+  }
+  if (t === "10") return { pts: toPts(tenMonthly(c)), monthly: true };
+  return { pts: toPts(mser(c + t + "d")), monthly: true };
+}
+function renderTrend() {
+  document.querySelectorAll("#tenor button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === state.tenor));
+  document.querySelectorAll("#range button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.v) === state.range));
+  renderPicks();
+  const t = state.tenor;
+  const sets = [], legend = [], noData = [];
+  let endX = 0;
+  state.sel.forEach(c => {
+    const s = trendSeries(c);
+    if (!s.pts.length) { noData.push(nm(c)); return; }
+    endX = Math.max(endX, last(s.pts).x);
+    const label = nm(c) + (s.monthly && state.range > 0 && state.range <= 5 ? T("（月平均）", " (monthly avg)") : "");
+    sets.push({ label, color: colorOf(c), points: s.pts, dash: dashOf(c), endLabel: nm(c) });
+    legend.push([colorOf(c), label, state.slots[c] === 3 ? "dash" : ""]);
+  });
+  const start = state.range ? endX - state.range : Math.min(...sets.map(s => s.points[0].x));
+  sets.forEach(s => { s.points = s.points.filter(o => o.x >= start - 0.05); });
+  $("trendLegend").innerHTML = legendHtml(legend);
+  $("trendTitle").textContent = T(`${t} 年期国债收益率`, `${t}-year government bond yields`);
+  const daily = state.range > 0 && state.range <= 5;
+  $("trendHint").textContent = (daily ? T("每日收益率；法国、意大利、希腊只有月平均。", "Daily yields; France, Italy and Greece are monthly averages only.")
+    : T("月平均。10 年期用 OECD 的数（中国用中债每日数据的平均），最近一两个月用每日数据补上。", "Monthly averages. The 10-year uses OECD figures (China: averages of ChinaBond daily data), with the last month or two filled in from daily data."))
+    + (noData.length ? T(` ${noData.join("、")}没有 ${t} 年期的免费官方数据。`, ` No free official ${t}-year data for ${noData.join(", ")}.`) : "")
+    + T(" 最多选 4 个国家。", " Pick up to 4 countries.");
+  timeChart("trendChart", sets, { start, end: endX + (state.range === 1 ? 0.01 : 0.02), value: v => pc(v), endLabels: true });
+}
+
+// ============================================================
+//  法国的利差
+// ============================================================
+function renderSpreads() {
+  document.querySelectorAll("#spRange button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.v) === state.spRange));
+  const months = D.M.keys.filter(m => ["FR", "DE", "IT", "GR"].every(c => mval(c + "10m", m) != null));
+  const lastM = last(months);
+  const diff = (a, b) => months.map(m => ({ p: m, v: mval(a + "10m", m) - mval(b + "10m", m) }));
+  const pairs = [["FR", "DE", "--series-1", T("法国 − 德国", "France − Germany")], ["IT", "DE", "--series-2", T("意大利 − 德国", "Italy − Germany")], ["GR", "DE", "--series-3", T("希腊 − 德国", "Greece − Germany")]];
+  const start = state.spRange ? periodX(lastM) - state.spRange : periodX(months[0]) - 0.05;
+  const sets = pairs.map(([a, b, col, lab]) => ({ label: lab, color: col, points: toPts(diff(a, b)).filter(o => o.x >= start), endLabel: nm(a) }));
+  $("spreadLegend").innerHTML = legendHtml(pairs.map(([, , c, l]) => [c, l + T("（百分点）", " (pts)")]));
+  timeChart("spreadChart", sets, { start, value: v => pts(v), axis: v => v.toFixed(1), zero: true, endLabels: true });
+  // 法国从什么时候起高过希腊、意大利（月平均）
+  const streak = x => { let k = months.length - 1; if (!(mval("FR10m", months[k]) > mval(x + "10m", months[k]))) return null; while (k > 0 && mval("FR10m", months[k - 1]) > mval(x + "10m", months[k - 1])) k--; return months[k]; };
+  const sGR = streak("GR"), sIT = streak("IT");
+  const fr = mval("FR10m", lastM), de = mval("DE10m", lastM), it = mval("IT10m", lastM), gr = mval("GR10m", lastM);
+  let txt = T(`${when(lastM)}平均：法国 ${pc(fr)}，德国 ${pc(de)}，意大利 ${pc(it)}，希腊 ${pc(gr)}。法国比德国高 ${(fr - de).toFixed(2)} 个百分点。`,
+              `${when(lastM)} average: France ${pc(fr)}, Germany ${pc(de)}, Italy ${pc(it)}, Greece ${pc(gr)}. France pays ${(fr - de).toFixed(2)} pts more than Germany.`);
+  txt += sGR ? T(`法国从 ${when(sGR)}起每个月都比希腊高；`, ` France has paid more than Greece every month since ${when(sGR)};`) : T("法国现在比希腊低；", " France currently pays less than Greece;");
+  txt += sIT ? T(`从 ${when(sIT)}起比意大利高。`, ` and more than Italy since ${when(sIT)}.`) : T("比意大利低。", " and less than Italy.");
+  $("spreadText").textContent = txt;
+  D.spread = { lastM, fr, de, it, gr, sGR, sIT };
+  $("spMonthHead").textContent = T(`${when(lastM)}平均`, `${when(lastM)} avg`);
+  $("spreadTable").innerHTML = ["FR", "DE", "IT", "GR"].map(c => {
+    const v = mval(c + "10m", lastM);
+    return `<tr><td>${esc(nm(c))}</td><td>${pc(v)}</td><td>${c === "DE" ? "—" : pts(v - de, true)}</td><td>${c === "FR" ? "—" : pts(v - fr, true)}</td></tr>`;
+  }).join("");
+}
+
+// ============================================================
+//  收益率曲线、央行利率
+// ============================================================
+const TEN_LABEL = t => t < 1 ? T(Math.round(t * 12) + " 个月", Math.round(t * 12) + "-month") : T(t + " 年", t + "-year");
+function renderCurve() {
+  const c = state.curveCc;
+  $("curveCc").innerHTML = DAILY.map(k => `<button data-v="${k}" aria-pressed="${k === c}">${esc(nm(k))}</button>`).join("");
+  const cv = D.C[c];
+  if (!cv) return;
+  const xf = t => Math.sqrt(t);
+  const toCurve = snap => Object.keys(snap.y).map(Number).sort((a, b) => a - b).map(t => ({ x: xf(t), y: snap.y[String(t)], p: snap.date, t }));
+  const sets = [], legend = [];
+  [["now", "--ink", T("最新", "Latest"), []], ["y1", "--series-1", T("1 年前", "A year ago"), []], ["y5", "--series-2", T("5 年前", "5 years ago"), [6, 4]]].forEach(([k, col, lab, dash]) => {
+    if (!cv[k]) return;
+    const label = lab + T(`（${when(cv[k].date)}）`, ` (${when(cv[k].date)})`);
+    sets.push({ label, color: col, points: toCurve(cv[k]), dash, dots: true, width: k === "now" ? 2.5 : 2 });
+    legend.push([col, label, dash.length ? "dash" : ""]);
+  });
+  const pol = mser(POL[c]), lp = pol.length ? last(pol) : null;
+  if (lp) legend.push(["--muted", T(`${t2(BANK[c])}政策利率 ${pc(lp.v)}（${when(lp.p)}底）`, `${t2(BANK[c])} policy rate ${pc(lp.v)} (end ${when(lp.p)})`), "dash"]);
+  $("curveLegend").innerHTML = legendHtml(legend);
+  const tenors = [...new Set(sets.flatMap(s => s.points.map(o => o.t)))].sort((a, b) => a - b);
+  if (charts.curveChart) charts.curveChart.destroy();
+  const surface = css("--surface");
+  const polLine = {
+    id: "polLine",
+    beforeDatasetsDraw(chart) {
+      if (!lp) return;
+      const { ctx, chartArea: a, scales: { y } } = chart, py = Math.round(y.getPixelForValue(lp.v)) + 0.5;
+      if (py < a.top || py > a.bottom) return;
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = css("--muted"); ctx.beginPath(); ctx.moveTo(a.left, py); ctx.lineTo(a.right, py); ctx.stroke(); ctx.restore();
+    }
+  };
+  charts.curveChart = new Chart($("curveChart"), {
+    type: "line", plugins: [polLine],
+    data: { datasets: sets.map(s => ({ label: s.label, data: s.points, borderColor: css(s.color), backgroundColor: css(s.color), borderWidth: s.width, borderDash: s.dash,
+      pointRadius: 3, pointHoverRadius: 6, pointHoverBorderColor: surface, pointHoverBorderWidth: 2, tension: 0 })) },
+    options: {
+      maintainAspectRatio: false, animation: false, parsing: false,
+      interaction: { mode: "nearest", axis: "x", intersect: false },
+      plugins: { legend: { display: false }, tooltip: {
+        backgroundColor: surface, titleColor: css("--ink"), bodyColor: css("--ink-2"), borderColor: css("--axis"), borderWidth: 1, padding: 10, usePointStyle: true,
+        callbacks: { title: it => it.length ? TEN_LABEL(it[0].raw.t) : "", label: it => " " + it.dataset.label + T("：", ": ") + pc(it.raw.y) } } },
+      scales: {
+        x: { type: "linear", min: 0, max: xf(Math.max(...tenors)) + 0.15, grid: { display: false }, border: { color: css("--axis") },
+             afterBuildTicks: ax => { ax.ticks = tenors.filter(t => [0.25, 0.5, 1, 2, 5, 10, 20, 30, 40].includes(t)).map(t => ({ value: xf(t) })); },
+             ticks: { color: css("--muted"), maxRotation: 0, autoSkip: false, callback: v => { const t = Math.round(v * v * 100) / 100; return t < 1 ? T(Math.round(t * 12) + "个月", Math.round(t * 12) + "m") : T(t + "年", t + "y"); } } },
+        y: { grid: { color: css("--grid") }, border: { display: false }, ticks: { color: css("--muted"), maxTicksLimit: 6, callback: v => v + "%" } }
+      }
+    }
+  });
+  // 文字：短期 vs 长期
+  const now = cv.now.y, short = now["0.25"] != null ? ["0.25", now["0.25"]] : now["0.5"] != null ? ["0.5", now["0.5"]] : now["1"] != null ? ["1", now["1"]] : ["2", now["2"]];
+  const long = now["30"] != null ? ["30", now["30"]] : ["10", now["10"]];
+  const s210 = now["2"] != null && now["10"] != null ? now["10"] - now["2"] : null;
+  let txt = T(`${nm(c)}现在 ${TEN_LABEL(Number(short[0]))}期 ${pc(short[1])}，${TEN_LABEL(Number(long[0]))}期 ${pc(long[1])}`,
+              `${nm(c)} now: ${TEN_LABEL(Number(short[0]))} ${pc(short[1])}, ${TEN_LABEL(Number(long[0]))} ${pc(long[1])}`);
+  if (s210 != null) txt += T(`；10 年期比 2 年期${s210 >= 0 ? "高" : "低"} ${Math.abs(s210).toFixed(2)} 个百分点${s210 < 0 ? "（倒挂）" : ""}`, `; the 10-year is ${Math.abs(s210).toFixed(2)} pts ${s210 >= 0 ? "above" : "below"} the 2-year${s210 < 0 ? " (inverted)" : ""}`);
+  if (lp) txt += T(`。${t2(BANK[c])}的政策利率是 ${pc(lp.v)}。`, `. The ${t2(BANK[c])} policy rate is ${pc(lp.v)}.`);
+  $("curveText").textContent = txt;
+
+  // 央行利率、2 年期、10 年期（月）
+  $("polTitle").textContent = T(`${nm(c)}：央行利率、2 年期和 10 年期（月）`, `${nm(c)}: policy rate, 2-year and 10-year (monthly)`);
+  $("polHint").textContent = T("央行利率是每月底的数，国债是月平均。2 年期跟着央行利率走得比较紧，10 年期还受通胀预期、政府借债多少、谁来买等影响。",
+                              "Policy rates are end-of-month; bond yields are monthly averages. The 2-year tracks the policy rate closely; the 10-year also reflects inflation expectations, how much governments borrow and who is buying.");
+  const startP = 2000;
+  const ps = [
+    [T(`${t2(BANK[c])}政策利率`, `${t2(BANK[c])} policy rate`), "--muted", toPts(pol), { stepped: true, dash: [4, 3] }],
+    [T("2 年期", "2-year"), "--series-1", toPts(mser(c + "2d")), {}],
+    [T("10 年期", "10-year"), "--series-2", toPts(tenMonthly(c)), {}]
+  ].filter(x => x[2].length).map(([label, color, points, ex]) => ({ label, color, points: points.filter(o => o.x >= startP), ...ex }));
+  $("polLegend").innerHTML = legendHtml(ps.map(s => [s.color, s.label, s.dash ? "dash" : ""]));
+  timeChart("polChart", ps, { start: startP, value: v => pc(v), noAvg: true });
+}
+const t2 = a => T(a[0], a[1]);
+
+// ============================================================
+//  通胀
+// ============================================================
+function inflRows() {
+  return CC.map(c => {
+    const cpi = mser(c + "cpi");
+    if (!cpi.length) return null;
+    const win = cpi.filter(o => o.p >= "2021-01" && o.p <= "2023-12");
+    const pk = win.reduce((b, o) => !b || o.v > b.v ? o : b, null);
+    const lc = last(cpi);
+    const s = D.S[c] && D.S[c]["10"];
+    // 现在的 10 年期：和通胀同一个月的月平均（月平均才和“那时”可比）；没有就用最新
+    const tenThen = pk ? ten(c, pk.p) : null;
+    const tm = tenMonthly(c), tl = tm.length ? last(tm) : null;
+    return { c, pk, tenThen, lc, tenNow: tl ? tl.v : s && s.latest.value, tenNowP: tl ? tl.p : "" };
+  }).filter(Boolean);
+}
+function renderInflation() {
+  const rows = inflRows();
+  $("inflTable").innerHTML = rows.map(r => `<tr><td>${esc(nm(r.c))}</td>
+    <td>${pc(r.pk && r.pk.v, 1)}<div class="sub">${esc(r.pk ? when(r.pk.p) : "")}</div></td>
+    <td>${pc(r.tenThen)}</td>
+    <td>${pc(r.lc.v, 1)}<div class="sub">${esc(when(r.lc.p))}</div></td>
+    <td>${pc(r.tenNow)}<div class="sub">${esc(r.tenNowP ? when(r.tenNowP) : "")}</div></td></tr>`).join("");
+  const match = rows.filter(r => r.pk && r.tenThen != null && r.lc.v < r.pk.v && r.tenNow > r.tenThen);
+  D.infl = { rows, match };
+  $("inflText").textContent = T(`${rows.length} 个国家里有 ${match.length} 个（${match.map(r => nm(r.c)).join("、")}）：现在通胀比 2021–23 年的高点低，10 年期却比那时高。`,
+    `In ${match.length} of ${rows.length} countries (${match.map(r => nm(r.c)).join(", ")}), inflation is now below its 2021–23 peak, yet the 10-year yield is higher than it was then.`);
+  const c = state.inflCc;
+  $("inflCc").innerHTML = CC.map(k => `<button data-v="${k}" aria-pressed="${k === c}">${esc(nm(k))}</button>`).join("");
+  const sets = [
+    { label: T("通胀（同比）", "Inflation (year on year)"), color: "--series-2", points: toPts(mser(c + "cpi")) },
+    { label: T("10 年期国债", "10-year yield"), color: "--series-1", points: toPts(tenMonthly(c)) }
+  ].map(s => ({ ...s, points: s.points.filter(o => o.x >= 2000) })).filter(s => s.points.length);
+  $("inflLegend").innerHTML = legendHtml(sets.map(s => [s.color, s.label]));
+  timeChart("inflChart", sets, { start: 2000, value: v => pc(v, 1), zero: true, noAvg: true });
+}
+
+// ============================================================
+//  政府债务（IMF）
+// ============================================================
+const Y0 = new Date().getFullYear() - 1;   // 最近一个完整的年份；之后是 IMF 的预测
+const fv = (c, k, y) => { const d = D.F.data[c]; return d && d[k] && d[k][String(y)] != null ? d[k][String(y)] : null; };
+const interestShare = (c, y) => { const p = fv(c, "primary", y), b = fv(c, "balance", y), r = fv(c, "revenue", y); return p != null && b != null && r ? (p - b) / r * 100 : null; };
+function renderDebt() {
+  $("dHead1").textContent = T(`债务 ${Y0}`, `Debt ${Y0}`);
+  $("dHead2").textContent = T(`${Y0 + 1}（预测）`, `${Y0 + 1} (fcst)`);
+  $("dHead3").textContent = T(`财政收支 ${Y0}`, `Budget balance ${Y0}`);
+  $("dHead4").textContent = T(`净利息占收入 ${Y0}`, `Net interest / revenue ${Y0}`);
+  $("dHead5").textContent = T(`政府开支 ${Y0}`, `Spending ${Y0}`);
+  const rows = CC.map(c => ({ c, d: fv(c, "debt", Y0), d1: fv(c, "debt", Y0 + 1), b: fv(c, "balance", Y0), i: interestShare(c, Y0), x: fv(c, "spending", Y0) }))
+    .sort((a, b) => (b.d || 0) - (a.d || 0));
+  $("debtTable").innerHTML = rows.map(r => `<tr><td>${esc(nm(r.c))}</td><td>${pc(r.d, 0)}</td><td>${pc(r.d1, 0)}</td>
+    <td>${r.b == null ? "—" : (r.b < 0 ? "−" : "+") + pc(Math.abs(r.b), 1)}</td><td>${pc(r.i, 1)}</td><td class="nw">${pc(r.x, 0)}</td></tr>`).join("");
+  const sets = state.sel.map(c => {
+    const d = (D.F.data[c] || {}).debt || {};
+    return { label: nm(c), color: colorOf(c), dash: dashOf(c), endLabel: nm(c), dashAfter: Y0 + 0.5,
+             points: Object.keys(d).sort().map(y => ({ x: Number(y), y: d[y], p: y })) };
+  }).filter(s => s.points.length);
+  $("debtLegend").innerHTML = legendHtml(sets.map(s => [s.color, s.label, s.dash.length ? "dash" : ""]).concat([["--muted", T(`虚线部分：${Y0 + 1} 年起是 IMF 的预测`, `Dashed part: IMF forecasts from ${Y0 + 1}`), "dash"]]));
+  timeChart("debtChart", sets, { title: p => GEP.fmt.year(p) + (Number(p) > Y0 ? T("（IMF 预测）", " (IMF forecast)") : ""), value: v => pc(v, 0), endLabels: true, noAvg: true, fromZero: true });
+}
+
+// ============================================================
+//  美国
+// ============================================================
+function renderUS() {
+  const U = D.US, fy = U.fy || [], lf = last(fy), pen = U.penny;
+  const share = (a, b) => a != null && b ? a / b * 100 : null;
+  $("usTiles").innerHTML = [
+    [T("国债总额", "Total public debt"), usdB(pen && pen.total), pen ? T(`${when(pen.date)}；公众持有 ${usdB(pen.public)}`, `${when(pen.date)}; held by the public ${usdB(pen.public)}`) : ""],
+    [T(`${lf.fy} 财年政府收入`, `FY${lf.fy} revenue`), usdB(lf.receipts), T("联邦政府全部收入", "All federal receipts")],
+    [T(`${lf.fy} 财年全部利息`, `FY${lf.fy} all interest`), usdB(lf.gross_interest), T(`占收入 ${pc(share(lf.gross_interest, lf.receipts), 1)}`, `${pc(share(lf.gross_interest, lf.receipts), 1)} of revenue`)],
+    [T(`${lf.fy} 财年净利息`, `FY${lf.fy} net interest`), usdB(lf.net_interest), T(`占收入 ${pc(share(lf.net_interest, lf.receipts), 1)}`, `${pc(share(lf.net_interest, lf.receipts), 1)} of revenue`)]
+  ].map(([k, n, s]) => `<div><div class="k">${esc(k)}</div><div class="n">${esc(n)}</div><div class="s">${esc(s)}</div></div>`).join("");
+
+  const gi = fy.filter(r => r.gross_interest != null).map(r => ({ x: r.fy, y: share(r.gross_interest, r.receipts), p: String(r.fy) }));
+  const ni = fy.filter(r => r.net_interest != null).map(r => ({ x: r.fy, y: share(r.net_interest, r.receipts), p: String(r.fy) }));
+  const sets = [{ label: T("全部利息 ÷ 收入", "All interest ÷ revenue"), color: "--series-1", points: gi },
+                { label: T("净利息 ÷ 收入", "Net interest ÷ revenue"), color: "--series-2", points: ni, dots: true }];
+  $("usIntLegend").innerHTML = legendHtml(sets.map(s => [s.color, s.label]));
+  timeChart("usIntChart", sets, { title: p => T(p + " 财年", "FY" + p), start: 1940, value: v => pc(v, 1), noAvg: true, fromZero: true, axis: v => v + "%" });
+
+  // 持有人
+  const H = U.holders || [], lh = last(H), prevY = H.find(r => r.m === (Number(lh.m.slice(0, 4)) - 1) + lh.m.slice(4));
+  $("holdHint").textContent = T(`财政部 TIC 数据，月底，十亿美元；最新是 ${when(lh.m)}。按托管机构所在地统计，例如存在比利时、卢森堡的美债不一定是这两个国家的。英国、开曼群岛 2012 年起才有。`,
+    `Treasury TIC data, end of month, US$ billion; latest ${when(lh.m)}. Counted by where the bonds are held in custody — Treasuries held in Belgium or Luxembourg do not necessarily belong to those countries. The UK and Cayman Islands start in 2012.`);
+  const hs = [["JP", "--series-1", T("日本", "Japan")], ["CN", "--series-2", T("中国大陆", "Mainland China")], ["GB", "--series-3", T("英国", "UK")], ["KY", "--series-4", T("开曼群岛", "Cayman Islands"), [6, 4]]]
+    .map(([k, color, label, dash]) => ({ label, color, dash: dash || [], endLabel: label, points: H.filter(r => r[k] != null).map(r => ({ x: periodX(r.m), y: r[k], p: r.m })) }));
+  $("holdLegend").innerHTML = legendHtml(hs.map(s => [s.color, s.label, s.dash.length ? "dash" : ""]));
+  timeChart("holdChart", hs, { start: 2000, value: v => usdB(v), axis: v => (v / 1000).toFixed(1) + T(" 万亿", "tn"), noAvg: true, endLabels: true });
+  $("hHead1").textContent = when(lh.m) + T("（亿美元）", " ($bn)"); $("hHead2").textContent = prevY ? when(prevY.m) : "";
+  const bn = b => b == null ? "—" : T(Math.round(b * 10).toLocaleString("en-US"), Math.round(b).toLocaleString("en-US"));
+  const hl = [["JP", T("日本", "Japan")], ["GB", T("英国", "UK")], ["CN", T("中国大陆", "Mainland China")], ["BE", T("比利时", "Belgium")], ["KY", T("开曼群岛", "Cayman Islands")],
+              ["CA", T("加拿大", "Canada")], ["LU", T("卢森堡", "Luxembourg")], ["official", T("其中：各国政府和央行（外国官方）", "Of which: foreign official (governments and central banks)")], ["total", T("全部外国持有", "All foreign holders")]];
+  $("holdTable").innerHTML = hl.map(([k, label]) => {
+    const a = lh[k], b = prevY && prevY[k];
+    return `<tr class="${k === "total" ? "total" : ""}"><td class="wrap">${esc(label)}</td><td>${bn(a)}</td><td>${bn(b)}</td><td>${a != null && b != null ? (a >= b ? "+" : "−") + bn(Math.abs(a - b)) : "—"}</td></tr>`;
+  }).join("");
+
+  // 外国、美联储占公众持有的比例（季度）
+  const pub = {}; (U.public_q || []).forEach(([p, v]) => pub[p] = v);
+  const ratio = arr => (arr || []).filter(([p]) => pub[p]).map(([p, v]) => ({ x: periodX(p), y: v / pub[p] * 100, p }));
+  const ss = [{ label: T("外国和国际投资者", "Foreign and international"), color: "--series-1", points: ratio(U.foreign_q) },
+              { label: T("美联储", "Federal Reserve"), color: "--series-2", points: ratio(U.fed_q) }];
+  $("shareLegend").innerHTML = legendHtml(ss.map(s => [s.color, s.label]));
+  timeChart("shareChart", ss, { title: qtr, start: 1970, value: v => pc(v, 1), noAvg: true, fromZero: true });
+
+  // 美联储、日本央行
+  const fw = U.fed_w || [];
+  const fs = [{ label: T("总资产", "Total assets"), color: "--series-1", points: fw.map(([d, a]) => ({ x: periodX(d), y: a / 1000, p: d })) },
+              { label: T("其中美国国债", "Of which Treasuries"), color: "--series-2", points: fw.filter(r => r[2] != null).map(([d, , t]) => ({ x: periodX(d), y: t / 1000, p: d })) }];
+  $("fedLegend").innerHTML = legendHtml(fs.map(s => [s.color, s.label]));
+  timeChart("fedChart", fs, { start: 2003, value: v => T(v.toFixed(2) + " 万亿美元", "$" + v.toFixed(2) + "tn"), axis: v => v, noAvg: true, fromZero: true });
+  const bj = (U.boj_m || []).map(([p, v]) => ({ x: periodX(p), y: v, p }));
+  $("bojLegend").innerHTML = legendHtml([["--series-3", T("总资产", "Total assets")]]);
+  timeChart("bojChart", [{ label: T("总资产", "Total assets"), color: "--series-3", points: bj.filter(o => o.x >= 2003) }],
+    { start: 2003, value: v => T(Math.round(v) + " 万亿日元", "¥" + Math.round(v) + "tn"), axis: v => v, noAvg: true, fromZero: true });
+}
+
+// ============================================================
+//  观点核对
+// ============================================================
+const VERDICT = {
+  yes: ["✔", "对得上", "Matches the data"], part: ["◐", "部分对", "Partly right"],
+  no: ["✘", "对不上", "Does not match"], na: ["?", "查不到 / 不核对", "Can't check here"]
+};
+const vb = v => `<span class="v ${v}">${VERDICT[v][0]} ${esc(T(VERDICT[v][1], VERDICT[v][2]))}</span>`;
+function fedStats() {
+  const fw = D.US.fed_w || [];
+  const in22 = fw.filter(r => r[0] >= "2021-06-01" && r[0] <= "2023-01-01");
+  const pkA = in22.reduce((b, r) => !b || r[1] > b[1] ? r : b, null);
+  const pkT = in22.filter(r => r[2] != null).reduce((b, r) => !b || r[2] > b[2] ? r : b, null);
+  const afterA = fw.filter(r => r[0] > pkA[0]), afterT = fw.filter(r => r[0] > pkT[0] && r[2] != null);
+  const loA = afterA.reduce((b, r) => !b || r[1] < b[1] ? r : b, null), loT = afterT.reduce((b, r) => !b || r[2] < b[2] ? r : b, null);
+  return { pkA, pkT, loA, loT, now: last(fw) };
+}
+function claims() {
+  const S = D.S, U = D.US, H = U.holders || [], lf = last(U.fy || []);
+  const hi = (c, t) => S[c] && S[c][t];
+  const yrsOf = (c, t) => { const s = hi(c, t); return s ? sinceYears(s, "hiSince", s.hi1y.date) : null; };
+  const altNote = h => h && /^alt/.test(h.src || "") ? T(`（更早的年份用 ${h.src.slice(3)} 年期比）`, ` (the ${h.src.slice(3)}-year for earlier years)`) : "";
+  const hiTxt = (c, t, mon) => { const s = hi(c, t); if (!s) return "—";
+    const since = sinceShort(s, "hiSince", s.hi1y.date).replace(/[†‡]$/, "") + altNote(s.hiSince);
+    return T(`${nm(c)} ${t} 年期${mon ? "（月平均）" : " "}${pc(s.hi1y.value)}（${when(s.hi1y.date)}）：${since}`,
+             `${nm(c)} ${t}-year${mon ? " (monthly avg)" : ""} ${pc(s.hi1y.value)} (${when(s.hi1y.date)}): ${since}`); };
+  const out = [];
+  const add = (g, v, say, ev, link) => out.push({ g, v, say, ev, link });
+
+  // ---- 总体
+  const four = [["US", "10"], ["FR", "10"], ["JP", "10"], ["GB", "10"]].map(([c, t]) => yrsOf(c, t));
+  const allHigh = four.every(y => y != null && y >= 20);
+  const deY = yrsOf("DE", "10");
+  add("all", allHigh ? "yes" : four.filter(y => y >= 20).length >= 2 ? "part" : "no",
+    T("美、法、日、英等国的长期国债收益率最近同时升到二三十年来的高点。", "Long-term yields in the US, France, Japan, the UK and others have all recently hit 20–30-year highs."),
+    [hiTxt("US", "10"), hiTxt("US", "30"), hiTxt("FR", "10", true), hiTxt("JP", "10"), hiTxt("JP", "30"), hiTxt("GB", "10"), hiTxt("GB", "30")].join(T("；", "; ")) +
+    T(`。不是所有国家都这样：德国 10 年期近一年最高只是约 ${Math.floor(deY)} 年来最高，中国反而在历史低位（见下面中国一条）。`,
+      `. Not every country: Germany's past-year high is only the highest in about ${Math.floor(deY)} years, and China is at record lows (see China below).`), "#highs");
+  const up = pol => { const s = mser(pol); const l = last(s), a = s.find(o => o.p === (Number(l.p.slice(0, 4)) - 1) + l.p.slice(4)); return { l, a }; };
+  const fu = up("USpol"), us10 = S.US["10"];
+const pv = m => mval("USpol", m), tv = m => ten("US", m);
+const same = fu.a && Math.abs(fu.l.v - fu.a.v) < 0.13;
+add("all", "part", T("长期利率是房贷、企业借贷成本的基础；央行主要管短期利率，长期利率由国债市场决定。", "Long-term rates underpin mortgage and business borrowing costs; central banks mainly set short-term rates, while the bond market sets long-term ones."),
+  T(`大体对。例如 2024 年 9–12 月美联储降息 ${(pv("2024-08") - pv("2024-12")).toFixed(2)} 个百分点（${pc(pv("2024-08"))} → ${pc(pv("2024-12"))}），同一段时间美国 10 年期反而从 ${pc(tv("2024-09"))} 升到 ${pc(tv("2025-01"))}（月平均）。` +
+    (same ? `现在美联储利率和一年前一样（${pc(fu.l.v)}），10 年期却从 ${pc(us10.y1ago.value)} 变到 ${pc(us10.latest.value)}。` : `过去一年美联储利率从 ${pc(fu.a.v)} 变到 ${pc(fu.l.v)}，10 年期从 ${pc(us10.y1ago.value)} 变到 ${pc(us10.latest.value)}。`) +
+    "美国、欧洲的长期固定利率房贷跟长期国债走；澳洲的房贷大多是浮动利率，主要跟澳储行的现金利率走，和长期国债的关系没那么直接。",
+    `Broadly right. When the Fed cut by ${(pv("2024-08") - pv("2024-12")).toFixed(2)} pts in September–December 2024 (${pc(pv("2024-08"))} → ${pc(pv("2024-12"))}), the US 10-year rose from ${pc(tv("2024-09"))} to ${pc(tv("2025-01"))} (monthly averages). ` +
+    (same ? `The Fed's rate is the same as a year ago (${pc(fu.l.v)}), yet the 10-year has gone from ${pc(us10.y1ago.value)} to ${pc(us10.latest.value)}. ` : `Over the past year the Fed's rate went from ${pc(fu.a.v)} to ${pc(fu.l.v)} and the 10-year from ${pc(us10.y1ago.value)} to ${pc(us10.latest.value)}. `) +
+    "Long fixed-rate mortgages in the US and Europe follow long bond yields; most Australian mortgages are variable and follow the RBA cash rate more closely."), "#curve");
+
+  // ---- 美国
+  add("us", us10.latest.value >= 5 ? "yes" : us10.hi1y.value >= 5 ? "part" : "no", T("美国 10 年期国债收益率突破 5%。", "The US 10-year yield has broken above 5%."),
+    T(`最新 ${pc(us10.latest.value)}（${when(us10.latest.date)}）；近一年最高 ${pc(us10.hi1y.value)}（${when(us10.hi1y.date)}），是 ${yr(us10.hiSince.date)} 年以来最高。`,
+      `Latest ${pc(us10.latest.value)} (${when(us10.latest.date)}); the past-year high of ${pc(us10.hi1y.value)} (${when(us10.hi1y.date)}) was the highest since ${yr(us10.hiSince.date)}.`), "#highs");
+  const pen = U.penny;
+  add("us", pen && pen.total >= 40000 ? "yes" : "no", T("美国国债总额突破 40 万亿美元。", "Total US debt has passed $40 trillion."),
+    T(`财政部每日国债总额：${usdB(pen.total)}（${when(pen.date)}），其中公众持有 ${usdB(pen.public)}，政府账户（社保等信托基金）持有 ${usdB(pen.intragov)}。`,
+      `Treasury Debt to the Penny: ${usdB(pen.total)} (${when(pen.date)}), of which ${usdB(pen.public)} is held by the public and ${usdB(pen.intragov)} by government accounts such as the Social Security trust funds.`), "#us");
+  const fy24 = (U.fy || []).find(r => r.fy === 2024);
+  const gs = lf.gross_interest / lf.receipts * 100, ns = lf.net_interest / lf.receipts * 100;
+  add("us", Math.abs(lf.receipts - 5400) < 300 && gs > 20 ? "part" : "no", T("美国一年收入约 5.4 万亿美元，利息至少 1.14 万亿，超过收入的两成。", "US revenue is about $5.4 trillion a year and interest at least $1.14 trillion — over a fifth of revenue."),
+    T(`${lf.fy} 财年收入 ${usdB(lf.receipts)}，对得上。利息要看口径：全部利息 ${usdB(lf.gross_interest)}，占收入 ${pc(gs, 1)}；扣掉付给政府信托基金的以后，净利息 ${usdB(lf.net_interest)}，占 ${pc(ns, 1)}${ns < 20 ? "，略低于两成" : ""}。“1.14 万亿”和 2024 财年的全部利息（${usdB(fy24 && fy24.gross_interest)}）一样，现在已经更高。`,
+      `FY${lf.fy} revenue was ${usdB(lf.receipts)}, which matches. Interest depends on the measure: all interest was ${usdB(lf.gross_interest)}, ${pc(gs, 1)} of revenue; net of payments to government trust funds it was ${usdB(lf.net_interest)}, ${pc(ns, 1)}${ns < 20 ? ", just under a fifth" : ""}. "$1.14 trillion" equals FY2024 all interest (${usdB(fy24 && fy24.gross_interest)}); it is higher now.`), "#us");
+  const off = H.filter(r => r.official != null), lo = last(off), recent = off.filter(r => r.m >= (Number(lo.m.slice(0, 4)) - 2) + lo.m.slice(4));
+  const pkO = recent.reduce((b, r) => !b || r.official > b.official ? r : b, null);
+  const pub = {}; (U.public_q || []).forEach(([p, v]) => pub[p] = v);
+  const fr = (U.foreign_q || []).filter(([p]) => pub[p]).map(([p, v]) => [p, v / pub[p] * 100]);
+  const frPk = fr.reduce((b, r) => !b || r[1] > b[1] ? r : b, null), frL = last(fr);
+  add("us", lo.official < pkO.official * 0.97 ? "yes" : "part", T("外国央行在减持美债。", "Foreign central banks are cutting their holdings of Treasuries."),
+    T(`TIC 的“外国官方”（各国政府和央行）持有量：${when(pkO.m)} ${usdB(pkO.official)} → ${when(lo.m)} ${usdB(lo.official)}（${((lo.official / pkO.official - 1) * 100).toFixed(1)}%）。更长期看，外国投资者持有的比例从 ${qtr(frPk[0])}的 ${pc(frPk[1], 0)} 降到 ${qtr(frL[0])}的 ${pc(frL[1], 0)}（公众持有的国债里），主要是美债增加得快，外国买得没那么多。`,
+      `TIC "foreign official" holdings (governments and central banks): ${usdB(pkO.official)} in ${when(pkO.m)} → ${usdB(lo.official)} in ${when(lo.m)} (${((lo.official / pkO.official - 1) * 100).toFixed(1)}%). Longer term, the foreign share of debt held by the public fell from ${pc(frPk[1], 0)} (${qtr(frPk[0])}) to ${pc(frL[1], 0)} (${qtr(frL[0])}), mainly because the debt grew faster than foreign buying.`), "#us");
+  add("us", "part", T("黄金占各国外汇储备的比例在上升。", "Gold's share of foreign reserves is rising."),
+    T("欧洲央行 2026 年 6 月的报告：按市值算，2025 年底黄金占全球官方储备（外汇 + 黄金）的 27%，超过欧元（15%）和美国国债（22%）。但主要是金价上涨造成的：按 2023 年底的金价算，黄金只占 16%，美国国债仍有 26%。（引用的数字，不每天更新）",
+      "ECB report, June 2026: at market value, gold was 27% of global official reserves (FX plus gold) at the end of 2025, above the euro (15%) and US Treasuries (22%). But that is mostly the gold price: at end-2023 prices gold would be 16% and Treasuries still 26%. (Quoted figures; not updated daily.)"), "#us");
+  const yJ = (() => { for (let y = Number(last(H).m.slice(0, 4)); y > 2000; y--) { const a = H.find(r => r.m === y + "-02"), b = H.find(r => r.m === y + "-07"); if (a && b && a.JP != null && b.JP != null) return { y, a, b }; } return null; })();
+  const dj = yJ ? yJ.a.JP - yJ.b.JP : null;
+  add("us", dj >= 100 ? "yes" : dj > 0 ? "part" : "no", T("日本今年 2–7 月减持了一千多亿美元美债。", "Japan cut its Treasury holdings by over $100 billion between February and July this year."),
+    yJ ? T(`TIC：日本 ${yJ.y} 年 2 月底 ${usdB(yJ.a.JP)} → 7 月底 ${usdB(yJ.b.JP)}，减少 ${usdB(dj)}。日本仍是最大的外国持有者（${when(last(H).m)} ${usdB(last(H).JP)}）。`,
+           `TIC: Japan held ${usdB(yJ.a.JP)} at the end of February ${yJ.y} and ${usdB(yJ.b.JP)} at the end of July, down ${usdB(dj)}. Japan is still the largest foreign holder (${usdB(last(H).JP)} in ${when(last(H).m)}).`) : "—", "#us");
+  const fs = fedStats(), dT = (fs.pkT[2] - fs.loT[2]) / 1000, dA = (fs.pkA[1] - fs.loA[1]) / 1000;
+  add("us", Math.abs(dT - 1.5) <= 0.3 ? "yes" : "part", T("美联储从 2022 年开始缩表约 1.5 万亿美元。", "The Fed has shrunk its balance sheet by about $1.5 trillion since 2022."),
+    T(`美联储持有的美国国债从 ${when(fs.pkT[0])}的 ${(fs.pkT[2] / 1000).toFixed(2)} 万亿美元减到 ${when(fs.loT[0])}的 ${(fs.loT[2] / 1000).toFixed(2)} 万亿，少了约 ${dT.toFixed(1)} 万亿；总资产从 ${(fs.pkA[1] / 1000).toFixed(2)} 万亿减到 ${(fs.loA[1] / 1000).toFixed(2)} 万亿，少了约 ${dA.toFixed(1)} 万亿（还有房贷证券）。最新 ${when(fs.now[0])}：总资产 ${(fs.now[1] / 1000).toFixed(2)} 万亿，国债 ${(fs.now[2] / 1000).toFixed(2)} 万亿${fs.now[2] > fs.loT[2] * 1.02 ? "，已经回升" : ""}。`,
+      `Fed holdings of Treasuries fell from $${(fs.pkT[2] / 1000).toFixed(2)}tn (${when(fs.pkT[0])}) to $${(fs.loT[2] / 1000).toFixed(2)}tn (${when(fs.loT[0])}), about $${dT.toFixed(1)}tn less; total assets fell from $${(fs.pkA[1] / 1000).toFixed(2)}tn to $${(fs.loA[1] / 1000).toFixed(2)}tn, about $${dA.toFixed(1)}tn (including mortgage securities). Latest (${when(fs.now[0])}): total $${(fs.now[1] / 1000).toFixed(2)}tn, Treasuries $${(fs.now[2] / 1000).toFixed(2)}tn${fs.now[2] > fs.loT[2] * 1.02 ? ", rising again" : ""}.`), "#us");
+  const lh = last(H), rankList = ["JP", "GB", "CN", "BE", "KY", "CA", "LU"].filter(k => lh[k] != null).sort((a, b) => lh[b] - lh[a]), rk = rankList.indexOf("KY") + 1;
+  add("us", "part", T("美债最大的外国债主是开曼群岛（对冲基金）。", "The largest foreign holder of US debt is the Cayman Islands (hedge funds)."),
+    T(`官方 TIC 数字不是：${when(lh.m)}开曼群岛 ${usdB(lh.KY)}，排第 ${rk}，日本 ${usdB(lh.JP)}第一。但美联储研究人员 2025 年 10 月估计，开曼的对冲基金实际持有约 1.85 万亿美元（2024 年底），比 TIC 统计的多约 1.4 万亿（很多对冲基金做“基差交易”，TIC 没统计到）；按这个估计开曼就是最大的。所以这是一个有根据的估计，不是官方统计。（估计是引用的数字）`,
+      `Not in the official TIC figures: in ${when(lh.m)} the Cayman Islands held ${usdB(lh.KY)}, ranking ${rk}, with Japan first at ${usdB(lh.JP)}. But Federal Reserve researchers estimated in October 2025 that Cayman hedge funds actually held about $1.85 trillion (end-2024), roughly $1.4 trillion more than TIC records (much of it hedge-fund "basis trades" that TIC misses); on that estimate Cayman would be the largest. So it is a reasoned estimate, not an official statistic. (Quoted estimate.)`), "#us");
+  add("us", "na", T("AI 云服务巨头 2026 年发债约 5000 亿美元，分流了买国债的钱。", "AI cloud giants are issuing about $500 billion of bonds in 2026, drawing money away from government bonds."),
+    T("没有可以每天下载的官方统计（公司债发行量多是投行和数据商的统计），这一页没有核对。", "There is no official, downloadable statistic for this (corporate issuance totals mostly come from banks and data vendors), so this page does not check it."), "");
+
+  // ---- 法国
+  const FRd = D.F.data.FR || {}, bal = Object.assign({}, FRd.balance_weo || {}, FRd.balance || {}), yrsB = Object.keys(bal).sort().filter(y => Number(y) <= Y0);
+  const surplus = yrsB.filter(y => bal[y] >= 0), firstDef = yrsB.find(y => bal[y] < 0 && !surplus.some(s => s > y));
+  add("fr", surplus.every(y => Number(y) <= 1980) ? "part" : "no", T("法国自 1974 年起年年赤字。", "France has run a deficit every year since 1974."),
+    T(`IMF 的数据从 ${yrsB[0]} 年开始：${surplus.length ? surplus.join("、") + " 年是盈余（" + surplus.map(y => "+" + bal[y].toFixed(1) + "%").join("、") + "），" : ""}${firstDef} 年起到 ${Y0} 年每年都是赤字（连续 ${Y0 - Number(firstDef) + 1} 年）。“1974 年”一般指中央政府预算；IMF 算的是全部政府（中央、地方和社保），${yrsB[0]} 年以前这里没有数据核对。`,
+      `IMF data starts in ${yrsB[0]}: ${surplus.length ? surplus.join(", ") + " showed a surplus (" + surplus.map(y => "+" + bal[y].toFixed(1) + "%").join(", ") + "); " : ""}every year from ${firstDef} to ${Y0} was a deficit (${Y0 - Number(firstDef) + 1} years in a row). "1974" usually refers to the central government budget; the IMF figure covers all government (central, local and social security), and there is no data here before ${yrsB[0]}.`), "#debt");
+  const fd = fv("FR", "debt", Y0), fd1 = fv("FR", "debt", Y0 + 1);
+  add("fr", fd1 >= 115 ? "yes" : "part", T("法国政府债务接近 GDP 的 120%。", "French government debt is close to 120% of GDP."),
+    T(`IMF：${Y0} 年 ${pc(fd, 1)}，${Y0 + 1} 年预测 ${pc(fd1, 1)}。`, `IMF: ${pc(fd, 1)} in ${Y0}, forecast ${pc(fd1, 1)} in ${Y0 + 1}.`), "#debt");
+  const sp24 = fv("FR", "spending", 2024);
+  add("fr", sp24 != null && Math.abs(sp24 - 57) < 0.6 ? "yes" : "part", T("法国 2024 年政府开支占 GDP 的 57%。", "French government spending was 57% of GDP in 2024."),
+    T(`IMF：${pc(sp24, 1)}，是这九个国家里最高的。`, `IMF: ${pc(sp24, 1)}, the highest of these nine countries.`), "#debt");
+  const sd = D.spread;
+  add("fr", sd.fr > sd.de && sd.fr > sd.it && sd.fr > sd.gr ? "yes" : sd.fr > sd.de ? "part" : "no", T("法国借钱的成本高于德国，甚至高于意大利、希腊。", "France pays more to borrow than Germany — even more than Italy and Greece."),
+    T(`${when(sd.lastM)}平均 10 年期：法国 ${pc(sd.fr)}，意大利 ${pc(sd.it)}，希腊 ${pc(sd.gr)}，德国 ${pc(sd.de)}。${sd.sGR ? `法国从 ${when(sd.sGR)}起每个月都比希腊高` : "法国现在不比希腊高"}，${sd.sIT ? `从 ${when(sd.sIT)}起比意大利高` : "不比意大利高"}。`,
+      `${when(sd.lastM)} average 10-year: France ${pc(sd.fr)}, Italy ${pc(sd.it)}, Greece ${pc(sd.gr)}, Germany ${pc(sd.de)}. ${sd.sGR ? `France has paid more than Greece every month since ${when(sd.sGR)}` : "France does not currently pay more than Greece"}, ${sd.sIT ? `and more than Italy since ${when(sd.sIT)}` : "nor more than Italy"}.`), "#spreads");
+  add("fr", "na", T("议会分裂，很难削减预算。", "A split parliament makes budget cuts hard."), T("这是政治判断，这一页没有数据核对。", "A political judgement; there is no data on this page to check it."), "");
+
+  // ---- 日本
+  const bj = U.boj_m || [], bjPk = bj.reduce((b, r) => !b || r[1] > b[1] ? r : b, null), bjL = last(bj);
+  const jp10 = S.JP["10"], jp30 = S.JP["30"];
+  const j2 = (() => { const col = D.R.cols.JP10, i = D.R.keys.findIndex(d => d >= (Number(jp10.latest.date.slice(0, 4)) - 2) + jp10.latest.date.slice(4)); return i >= 0 ? { d: D.R.keys[i], v: col[i] } : null; })();
+  add("jp", "yes", T("日本：首相高市早苗扩张财政，日本央行 2024 年起减少买国债，10 年、30 年期收益率快速上升。", "Japan: PM Sanae Takaichi is expanding spending, the Bank of Japan has been buying fewer bonds since 2024, and 10- and 30-year yields have risen fast."),
+    T(`日本央行总资产从 ${when(bjPk[0])}的 ${Math.round(bjPk[1])} 万亿日元降到 ${when(bjL[0])}的 ${Math.round(bjL[1])} 万亿（${((bjL[1] / bjPk[1] - 1) * 100).toFixed(0)}%）。10 年期从两年前的 ${pc(j2 && j2.v)} 升到 ${pc(jp10.latest.value)}，近一年最高 ${pc(jp10.hi1y.value)} 是 ${yr(jp10.hiSince.date)} 年以来最高；30 年期近一年最高 ${pc(jp30.hi1y.value)}，比 1999 年有 30 年期以来都高（用 20 年期往前比是 ${yr(jp30.hiSince.date)} 年以来）。财政政策的部分这一页没有核对。`,
+      `Bank of Japan total assets fell from ¥${Math.round(bjPk[1])}tn (${when(bjPk[0])}) to ¥${Math.round(bjL[1])}tn (${when(bjL[0])}), ${((bjL[1] / bjPk[1] - 1) * 100).toFixed(0)}%. The 10-year rose from ${pc(j2 && j2.v)} two years ago to ${pc(jp10.latest.value)}, and its past-year high of ${pc(jp10.hi1y.value)} was the highest since ${yr(jp10.hiSince.date)}; the 30-year's past-year high of ${pc(jp30.hi1y.value)} is the highest since the 30-year began in 1999 (since ${yr(jp30.hiSince.date)} using the 20-year before that). The fiscal policy part is not checked here.`), "#trend");
+
+  // ---- 英国
+  const tr = (D.ep.truss || []).filter(r => r[1] != null);
+  const t0 = tr.filter(r => r[0] <= "2022-09-22").reduce((b, r) => !b || r[0] > b[0] ? r : b, null) || tr[0];
+  const t0b = tr.find(r => r[0] === "2022-09-21") || t0;
+  const tPk = tr.filter(r => r[0] <= "2022-09-30").reduce((b, r) => !b || r[1] > b[1] ? r : b, null);
+  add("gb", "part", T("英国：特拉斯减税时，30 年期四天从 3.6% 涨到 5.1%。", "UK: under Truss's tax cuts the 30-year went from 3.6% to 5.1% in four days."),
+    tPk ? T(`英格兰银行每天收盘时的 30 年期估计：${when(t0b[0])} ${pc(t0b[1])} → ${when(tPk[0])} ${pc(tPk[1])}，4 个交易日涨了约 ${(tPk[1] - t0b[1]).toFixed(1)} 个百分点，方向和幅度都对；新闻里“5.1%”是 9 月 28 日盘中的最高价（英格兰银行当天出手买债），收盘数据里看不到。`,
+              `Bank of England end-of-day 30-year estimates: ${pc(t0b[1])} on ${when(t0b[0])} → ${pc(tPk[1])} on ${when(tPk[0])}, up about ${(tPk[1] - t0b[1]).toFixed(1)} pts in 4 trading days — the direction and size are right; the "5.1%" in news reports was an intraday high on 28 September (when the Bank stepped in to buy), which end-of-day data does not show.`) : "—", "#highs");
+  const gb30 = S.GB["30"];
+  add("gb", gb30.hi1y.value >= 6 ? "yes" : "no", T("英国 30 年期最近一度超过 6%。", "The UK 30-year recently went above 6%."),
+    T(`${when(gb30.hi1y.date)}到 ${pc(gb30.hi1y.value)}，按 25 / 20 年期往前比是 ${yr(gb30.hiSince.date)} 年以来最高；最新 ${pc(gb30.latest.value)}。`,
+      `It reached ${pc(gb30.hi1y.value)} on ${when(gb30.hi1y.date)}, the highest since ${yr(gb30.hiSince.date)} (comparing with the 25/20-year further back); latest ${pc(gb30.latest.value)}.`), "#highs");
+  add("gb", "na", T("英国养老金制度转型，长期国债的大买家撤离。", "UK pension reforms mean big buyers of long gilts are pulling back."),
+    T("这一页没有英国养老金持有国债的数据，没有核对。", "This page has no data on UK pension fund gilt holdings, so it is not checked."), "");
+
+  // ---- 中国
+  const cn = S.CN["10"];
+  add("cn", cn.latest.value < cn.y1ago.value ? "yes" : "part", T("中国相反：央行宽松、存款流向国债，长期利率走低。", "China is the opposite: easy policy and deposits flowing into bonds are pushing long rates down."),
+    T(`中国 10 年期 ${pc(cn.latest.value)}（${when(cn.latest.date)}），一年前 ${pc(cn.y1ago.value)}${cn.min.date === cn.latest.date ? `，是 ${yr(cn.first)} 年有数据以来最低` : `；最低是 ${when(cn.min.date)}的 ${pc(cn.min.value)}`}。“存款流向国债”这一部分没有数据核对。`,
+      `China's 10-year is ${pc(cn.latest.value)} (${when(cn.latest.date)}), from ${pc(cn.y1ago.value)} a year ago${cn.min.date === cn.latest.date ? ` — the lowest since data began in ${yr(cn.first)}` : `; the low was ${pc(cn.min.value)} on ${when(cn.min.date)}`}. The "deposits flowing into bonds" part is not checked.`), "#trend");
+
+  // ---- 原因
+  const dd = ["US", "FR", "GB", "JP", "IT"].map(c => [c, fv(c, "debt", 2007), fv(c, "debt", Y0)]).filter(r => r[1] != null && r[2] != null);
+  const avg = (c, a, b) => { const s = tenMonthly(c).filter(o => o.p >= a && o.p <= b); return s.reduce((t, o) => t + o.v, 0) / s.length; };
+  add("why", "part", T("2008 年后十几年的低利率，让政府习惯了大量借债。", "A decade-plus of low rates after 2008 got governments used to heavy borrowing."),
+    T(`债务确实大增（IMF，占 GDP）：${dd.map(([c, a, b]) => `${nm(c)} ${a.toFixed(0)}% → ${b.toFixed(0)}%`).join("、")}（2007 → ${Y0}）。美国 10 年期在 2009–2021 年平均只有 ${pc(avg("US", "2009-01", "2021-12"))}。“习惯了”是解读，数据只能看到债务涨得多。`,
+      `Debt did rise sharply (IMF, % of GDP): ${dd.map(([c, a, b]) => `${nm(c)} ${a.toFixed(0)}% → ${b.toFixed(0)}%`).join(", ")} (2007 → ${Y0}). The US 10-year averaged just ${pc(avg("US", "2009-01", "2021-12"))} over 2009–2021. "Got used to it" is an interpretation; the data only shows how much debt grew.`), "#debt");
+  const fy21 = (U.fy || []).find(r => r.fy === 2021), usCpi = D.infl.rows.find(r => r.c === "US"), polPk = mser("USpol").filter(o => o.p >= "2022-01").reduce((b, o) => !b || o.v > b.v ? o : b, null);
+  add("why", "yes", T("疫情后的供给冲击推高通胀，央行加息，政府借债成本飙升。", "Post-pandemic supply shocks pushed up inflation, central banks raised rates, and government borrowing costs soared."),
+    T(`美国通胀 ${when(usCpi.pk.p)}到 ${pc(usCpi.pk.v, 1)}，美联储利率最高到 ${pc(polPk.v, 2)}（${when(polPk.p)}）；美国全部利息从 2021 财年的 ${usdB(fy21.gross_interest)}涨到 ${lf.fy} 财年的 ${usdB(lf.gross_interest)}。`,
+      `US inflation hit ${pc(usCpi.pk.v, 1)} in ${when(usCpi.pk.p)}, the Fed's rate peaked at ${pc(polPk.v, 2)} (${when(polPk.p)}), and US interest costs rose from ${usdB(fy21.gross_interest)} in FY2021 to ${usdB(lf.gross_interest)} in FY${lf.fy}.`), "#inflation");
+  const m = D.infl.match, n = D.infl.rows.length, usR = usCpi;
+  add("why", m.length >= n / 2 ? "yes" : "part", T("单用通胀解释不了：2022 年通胀更高时，长期利率反而更低。", "Inflation alone doesn't explain it: in 2022, when inflation was higher, long-term rates were lower."),
+    T(`${n} 个国家里有 ${m.length} 个是这样（见“通胀和长期利率”）。例如美国：${when(usR.pk.p)}通胀 ${pc(usR.pk.v, 1)} 时 10 年期 ${pc(usR.tenThen)}；现在通胀 ${pc(usR.lc.v, 1)}，10 年期 ${pc(usR.tenNow)}。`,
+      `True in ${m.length} of ${n} countries (see "Inflation and long-term rates"). For example the US: with inflation at ${pc(usR.pk.v, 1)} in ${when(usR.pk.p)}, the 10-year was ${pc(usR.tenThen)}; now inflation is ${pc(usR.lc.v, 1)} and the 10-year ${pc(usR.tenNow)}.`), "#inflation");
+
+  const G = { all: ["总体", "Overall"], us: ["美国", "United States"], fr: ["法国", "France"], jp: ["日本", "Japan"], gb: ["英国", "United Kingdom"], cn: ["中国", "China"], why: ["原因", "The causes"] };
+  $("verdictKey").innerHTML = Object.keys(VERDICT).map(vb).join("");
+  const cnt = k => out.filter(o => o.v === k).length;
+  $("tally").textContent = T(`共 ${out.length} 条：对得上 ${cnt("yes")} 条，部分对 ${cnt("part")} 条，对不上 ${cnt("no")} 条，这一页查不到 / 不核对 ${cnt("na")} 条。`,
+    `${out.length} points: ${cnt("yes")} match the data, ${cnt("part")} are partly right, ${cnt("no")} do not match, and ${cnt("na")} can't be checked here.`);
+  $("claimList").innerHTML = Object.keys(G).map(g => {
+    const list = out.filter(o => o.g === g);
+    return `<h3>${esc(t2(G[g]))}</h3><ul>` + list.map(o => `<li>${vb(o.v)}<div><div class="say">${esc(o.say)}</div><div class="ev">${esc(o.ev)}${o.link ? ` <a href="${o.link}">${T("看数据", "See data")} ↓</a>` : ""}</div></div></li>`).join("") + "</ul>";
+  }).join("");
+}
+
+// ============================================================
+//  开始
+// ============================================================
+function wire() {
+  $("hiTenor").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.hiTenor = b.dataset.v; save(); renderHighs(); });
+  $("tenor").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.tenor = b.dataset.v; save(); renderTrend(); });
+  $("range").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.range = Number(b.dataset.v); save(); renderTrend(); });
+  $("spRange").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.spRange = Number(b.dataset.v); renderSpreads(); });
+  $("picks").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    const c = b.dataset.c, i = state.sel.indexOf(c);
+    if (i >= 0) { if (state.sel.length === 1) return; state.sel.splice(i, 1); delete state.slots[c]; }
+    else {
+      if (state.sel.length >= 4) { const drop = state.sel.shift(); delete state.slots[drop]; }
+      const used = Object.values(state.slots);
+      state.slots[c] = [0, 1, 2, 3].find(k => !used.includes(k));
+      state.sel.push(c);
+    }
+    save(); renderTrend(); renderDebt();
+  });
+  $("curveCc").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.curveCc = b.dataset.v; save(); renderCurve(); });
+  $("inflCc").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.inflCc = b.dataset.v; save(); renderInflation(); });
+}
+(async () => {
+  try {
+    await load();
+  } catch (e) {
+    $("latest").innerHTML = `<span class="error">${esc(T("数据读取失败，请稍后再试：", "Could not load the data, please try again later: ") + e.message)}</span>`;
+    return;
+  }
+  wire();
+  const steps = [renderTiles, renderHighs, renderTrend, renderSpreads, renderCurve, renderInflation, renderDebt, renderUS, claims];
+  for (const f of steps) {
+    try { f(); } catch (e) { console.error(f.name, e); }
+  }
+})();
+</script>
+</body>
+</html>

@@ -28,7 +28,8 @@ SOURCES = {
   "fx"            => "汇率页 · 央行利率和议息日程",
   "stocks"        => "股票页和走势对比 · 六个市场日 K（新浪财经、腾讯财经）、标普 1871 年起月度（Shiller）",
   "fundamentals"  => "股票页 · 基本面（美国证监会 SEC 财报、欧洲央行汇率）",
-  "rent"          => "房价页 · 租金（各州押金和租金数据、ABS 租金指数）"
+  "rent"          => "房价页 · 租金（各州押金和租金数据、ABS 租金指数）",
+  "bonds"         => "国债页 · 各国国债收益率和债务（各国财政部和央行、中债、FRED、BIS、IMF）"
 }
 
 old = (JSON.parse(File.read(FILE)) rescue {})
