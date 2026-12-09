@@ -5595,6 +5595,7 @@ function loadCityRents() {
 function candStrata(c) {
   const st = c && c.checks && c.checks.strata;
   if (st && (st.level === "ok" || st.level === "warn")) return !!st.flag;
+  if (c && c.strataFee > 0) return true;   // 「填写 / 修改房源信息」里填了每季度的 strata 费
   return c && c.type === "unit" ? true : c && c.type === "house" ? false : null;
 }
 // 类似房子的周租（默认）：候选房源所在的区 → ① 所选区域 → 大珀斯（西澳按区的押金登记）；其他州用城市的新租约中位数
@@ -5639,7 +5640,7 @@ function ownFor(ln, c) {
   w.use = wa ? waWaterUse(kl) : 0;
   def.rates = wa ? (grv ? Math.round(w.council + w.esl) : null) : rough.rates;
   def.water = wa ? (grv ? Math.round(WA_WATER.service + w.sewer + w.drain + w.use) : null) : rough.water;
-  def.levy = OWN_LEVY;
+  def.levy = cand && cand.strataFee > 0 ? cand.strataFee * 4 : OWN_LEVY;   // 候选房源填了每季度的 strata 费：× 4
   def.ins = strata ? 0 : rough.ins;
   const rates = pick("rates", def.rates) || 0, water = pick("water", def.water) || 0;
   const levy = strata ? pick("levy", def.levy) : 0, ins = pick("ins", def.ins);
@@ -5677,6 +5678,8 @@ function renderOwn(ln) {
   const box = $("ownBox"), o = state.loan;
   box.hidden = !!o.land;   // 空地：没有房子可住，不算持有成本、不和租房比（说明在上面的注释里）
   if (o.land) return;
+  setSeg($("ownStrataSeg"), o.strata ? "1" : "0");
+  $("ownLevyRow").hidden = !o.strata;
   if (!ln) {
     for (const id of ["ownTiles", "ownLine", "ownNotes", "cmpTiles", "cmpNotes"]) $(id).innerHTML = "";
     $("ownTiles").innerHTML = `<div class="empty">${T("填上房价以后，这里会算持有成本和买 / 租对比。", "Enter a price to see the ongoing costs and the buy-vs-rent comparison.")}</div>`;
@@ -5718,6 +5721,7 @@ function renderOwn(ln) {
                          ` (default: Water Corporation 2026-27: water service $305 + sewerage ${money(own.w.sewer)} + drainage ${money(own.w.drain)} + water use ${money(own.w.use)})`) : "")
     : T("（默认：粗略估计，供水、排污和用水合计）", " (default: a rough estimate of supply, sewerage and water use together)");
   $("ownLevyHint").textContent = mineSet("levy") ? yours("levy")
+    : cand && cand.strataFee > 0 ? T(`（默认：候选 #${cand.no} 填的每季度 ${money(cand.strataFee)} × 4）`, ` (default: ${money(cand.strataFee)} a quarter × 4, from shortlisted #${cand.no})`)
     : T("（默认：粗略估计。小型 villa、联排常常少很多，有电梯、泳池的公寓可能多很多；以卖方给的 strata 资料为准）", " (default: a rough estimate. Small villa and townhouse complexes are often much less, apartments with lifts and pools can be much more; the seller's strata documents have the real figure)");
   $("ownInsHint").textContent = mineSet("ins") ? yours("ins")
     : own.strata ? T("（楼的保险由 strata 买，在 strata 费里；家具财物保险租房也要买，不算）", " (the building is insured by the strata company and paid from the levies; contents insurance is needed when renting too, so it's left out)")
