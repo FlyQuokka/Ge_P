@@ -141,6 +141,15 @@ jobs:
         continue-on-error: true
         run: ruby scripts/update_bonds.rb
 
+      # ⑰ 利率页：12 个央行每天的政策利率（BIS；欧元区是欧洲央行的存款利率；澳洲、美国最近几天用澳储行表 F1、FRED 补上），
+      #    通胀和房价（BIS），10 年期国债（OECD），季度 GDP（OECD、欧盟统计局），澳洲房贷标准利率（澳储行表 F5）。写到 data/rates/
+      #    要排在 ⑯ 之后：日本 1989 年以前、中国 2014 年以前的 10 年期用 data/bonds/monthly.csv。
+      #    平时政策利率只下载最近 70 天，每月 1 号整份重新下载一次
+      - name: Update interest rate data
+        id: rates
+        continue-on-error: true
+        run: ruby scripts/update_rates.rb
+
       # 记录每个数据源连续失败了几天（写到 data/run_status.json）。
       # 网站偶尔临时出故障时会保留旧数据，不影响网页；连续 3 天都失败才算真的出问题。
       - name: Track failures
@@ -162,6 +171,7 @@ jobs:
           OUTCOME_FUNDAMENTALS: ${{ steps.fundamentals.outcome }}
           OUTCOME_RENT: ${{ steps.rent.outcome }}
           OUTCOME_BONDS: ${{ steps.bonds.outcome }}
+          OUTCOME_RATES: ${{ steps.rates.outcome }}
         run: ruby scripts/track_failures.rb
 
       - name: Save changes
@@ -182,5 +192,5 @@ jobs:
         if: steps.track.outputs.alert == 'true'
         run: |
           echo "有数据源连续失败，详情见上面 Track failures 这一步和 data/run_status.json"
-          echo "这次的结果：月度数据: ${{ steps.monthly.outcome }}，季度数据: ${{ steps.quarterly.outcome }}，长期数据: ${{ steps.longrun.outcome }}，黄金石油: ${{ steps.commodities.outcome }}，找房（西澳）: ${{ steps.househunt.outcome }}，找房（新州）: ${{ steps.househunt_nsw.outcome }}，找房（维州）: ${{ steps.househunt_vic.outcome }}，找房（昆州）: ${{ steps.househunt_qld.outcome }}，找房（南澳）: ${{ steps.househunt_sa.outcome }}，找房（塔州）: ${{ steps.househunt_tas.outcome }}，区域房价: ${{ steps.suburb_prices.outcome }}，汇率页: ${{ steps.fx.outcome }}，股票页: ${{ steps.stocks.outcome }}，基本面: ${{ steps.fundamentals.outcome }}，租金: ${{ steps.rent.outcome }}，国债: ${{ steps.bonds.outcome }}"
+          echo "这次的结果：月度数据: ${{ steps.monthly.outcome }}，季度数据: ${{ steps.quarterly.outcome }}，长期数据: ${{ steps.longrun.outcome }}，黄金石油: ${{ steps.commodities.outcome }}，找房（西澳）: ${{ steps.househunt.outcome }}，找房（新州）: ${{ steps.househunt_nsw.outcome }}，找房（维州）: ${{ steps.househunt_vic.outcome }}，找房（昆州）: ${{ steps.househunt_qld.outcome }}，找房（南澳）: ${{ steps.househunt_sa.outcome }}，找房（塔州）: ${{ steps.househunt_tas.outcome }}，区域房价: ${{ steps.suburb_prices.outcome }}，汇率页: ${{ steps.fx.outcome }}，股票页: ${{ steps.stocks.outcome }}，基本面: ${{ steps.fundamentals.outcome }}，租金: ${{ steps.rent.outcome }}，国债: ${{ steps.bonds.outcome }}，利率: ${{ steps.rates.outcome }}"
           exit 1

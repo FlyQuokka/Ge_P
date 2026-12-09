@@ -29,7 +29,8 @@ SOURCES = {
   "stocks"        => "股票页和走势对比 · 六个市场日 K（新浪财经、腾讯财经）、标普 1871 年起月度（Shiller）",
   "fundamentals"  => "股票页 · 基本面（美国证监会 SEC 财报、欧洲央行汇率）",
   "rent"          => "房价页 · 租金（各州押金和租金数据、ABS 租金指数）",
-  "bonds"         => "国债页 · 各国国债收益率和债务（各国财政部和央行、中债、FRED、BIS、IMF）"
+  "bonds"         => "国债页 · 各国国债收益率和债务（各国财政部和央行、中债、FRED、BIS、IMF）",
+  "rates"         => "利率页 · 各国央行利率、通胀、10 年期、GDP、房价（BIS、欧洲央行、OECD、欧盟统计局、澳储行、FRED）"
 }
 
 old = (JSON.parse(File.read(FILE)) rescue {})

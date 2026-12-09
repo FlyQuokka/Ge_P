@@ -22,6 +22,7 @@
     "twin-lines": '<path d="M3 12.5c2.2-4.6 4.2-4.6 6 0s3.8 4.6 6 0 4-4.6 6-1"/><path d="M3 18.5c2.2-4.6 4.2-4.6 6 0s3.8 4.6 6 0 4-4.6 6-1" opacity=".5"/>',
     "swap": '<path d="M5 8h13.5L15 4.5"/><path d="M19 16H5.5L9 19.5"/>',
     "bond": '<rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8 7.5h8"/><circle cx="9.3" cy="12.3" r="1.2"/><circle cx="14.7" cy="16.7" r="1.2"/><path d="m15 11.6-6 5.8"/>',
+    "percent": '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-7 7"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="15" r="1.3"/>',
     "arrow-right": '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
     "check": '<path d="m5 12.5 4.2 4.2L19 7"/>',
     "alert": '<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 16.8v.2"/>'
