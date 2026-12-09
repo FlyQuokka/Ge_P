@@ -211,6 +211,7 @@
   .notes { margin: 14px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 13px; line-height: 1.7; }
   .money { width: 150px; }
   .narrow { width: 90px; }
+  .row[hidden] { display: none; }   /* 持有成本：没有 strata 时藏起「Strata 费」一行（.row 是 grid，hidden 属性本身压不住） */
 
   /* ⑤ 面积：每平米价格一行、面积说明 */
   .loanline.perm2 { margin: -4px 0 10px; }
@@ -639,6 +640,78 @@
     </div>
     <div class="tiles" id="loanTiles"></div>
     <ul class="notes" id="loanNotes"></ul>
+
+    <!-- 持有成本、买 / 租对比（2026-12-09 加入）：市政费、水费、strata 费、房屋保险、维修、（不自住时）land tax；见 ownFor / renderOwn -->
+    <div id="ownBox">
+      <hr class="divider">
+      <h3 data-en="Ongoing costs of owning">每年持有成本</h3>
+      <p class="hint" data-en="What you keep paying after you buy. All estimates: change them to the real figures from the listing, the seller's documents or the bills">买了以后每年还要交的钱。都是估计，可以改成房源、卖方资料或账单上的实际数字</p>
+      <div class="form" id="ownForm">
+        <div class="row">
+          <span class="lbl">Strata</span>
+          <div class="ctl">
+            <div class="seg" id="ownStrataSeg">
+              <button type="button" data-v="0" data-en="No (freehold)">没有（独立产权）</button>
+              <button type="button" data-v="1" data-en="Yes (strata)">有 strata</button>
+            </div>
+            <span class="hint" id="ownStrataHint"></span>
+          </div>
+        </div>
+        <div class="row" data-region="WA">
+          <span class="lbl">GRV</span>
+          <div class="ctl"><input id="ownGrv" class="money" inputmode="decimal" aria-label="GRV（每年）" data-en-aria-label="GRV (a year)"><span class="hint" data-en="a year">/ 年</span><span class="hint" id="ownGrvHint"></span></div>
+        </div>
+        <div class="row">
+          <span class="lbl" data-en="Council rates">市政费</span>
+          <div class="ctl"><input id="ownRates" class="money" inputmode="decimal" aria-label="市政费（每年）" data-en-aria-label="Council rates (a year)"><span class="hint" data-en="a year">/ 年</span><span class="hint" id="ownRatesHint"></span></div>
+        </div>
+        <div class="row">
+          <span class="lbl" data-en="Water">水费</span>
+          <div class="ctl"><input id="ownWater" class="money" inputmode="decimal" aria-label="水费（每年）" data-en-aria-label="Water (a year)"><span class="hint" data-en="a year">/ 年</span>
+            <span class="hint" data-region="WA" data-en="water use">用水</span><input id="ownKl" class="narrow" type="text" inputmode="decimal" data-region="WA" aria-label="每年用水（kL）" data-en-aria-label="Water use a year (kL)"><span class="hint" data-region="WA" data-en="kL a year">kL / 年</span>
+            <span class="hint" id="ownWaterHint"></span></div>
+        </div>
+        <div class="row" id="ownLevyRow">
+          <span class="lbl" data-en="Strata levies">Strata 费</span>
+          <div class="ctl"><input id="ownLevy" class="money" inputmode="decimal" aria-label="Strata 费（每年）" data-en-aria-label="Strata levies (a year)"><span class="hint" data-en="a year">/ 年</span><span class="hint" id="ownLevyHint"></span></div>
+        </div>
+        <div class="row">
+          <span class="lbl" data-en="Insurance">房屋保险</span>
+          <div class="ctl"><input id="ownIns" class="money" inputmode="decimal" aria-label="房屋保险（每年）" data-en-aria-label="Building insurance (a year)"><span class="hint" data-en="a year">/ 年</span><span class="hint" id="ownInsHint"></span></div>
+        </div>
+        <div class="row">
+          <span class="lbl" data-en="Maintenance">维修</span>
+          <div class="ctl">
+            <span class="hint" data-en="each year">每年</span><input id="ownMaint" class="narrow" type="text" inputmode="decimal" aria-label="每年维修费占房子本身价值的 %" data-en-aria-label="Maintenance a year, % of the building's value"><span class="hint" data-en="% of the building's value;">% × 房子本身（不含土地）的价值；</span>
+            <span class="hint" data-en="the building is about">房子本身约占房价</span><input id="ownBld" class="narrow" type="text" inputmode="decimal" aria-label="房子本身占房价的 %" data-en-aria-label="Building's share of the price %"><span class="hint">%</span>
+            <span class="hint" id="ownMaintHint"></span>
+          </div>
+        </div>
+      </div>
+      <div class="tiles" id="ownTiles"></div>
+      <p class="loanline" id="ownLine"></p>
+      <ul class="notes" id="ownNotes"></ul>
+
+      <hr class="divider">
+      <h3 data-en="Buying vs renting a similar home">买房和租类似的房子比</h3>
+      <p class="hint" data-en="The first year, with the figures above. Money gone = money you don't get back. Only to help you compare, not advice to buy or rent">按上面的数字算第一年。「花掉的」= 拿不回来的钱。只是帮你比较，不是买房或租房建议</p>
+      <div class="form">
+        <div class="row">
+          <span class="lbl" data-en="Rent">租金</span>
+          <div class="ctl"><input id="cmpRent" class="money" inputmode="decimal" aria-label="类似房子的每周租金" data-en-aria-label="Weekly rent for a similar home"><span class="hint" data-en="a week">/ 周</span><span class="hint" id="cmpRentHint"></span></div>
+        </div>
+        <div class="row">
+          <span class="lbl" data-en="Savings rate">存款利率</span>
+          <div class="ctl"><input id="cmpOpp" class="narrow" type="text" inputmode="decimal" aria-label="存款利率 %" data-en-aria-label="Savings rate %"><span class="hint" data-en="% a year">% / 年</span><span class="hint" id="cmpOppHint"></span></div>
+        </div>
+        <div class="row">
+          <span class="lbl" data-en="Years">住几年</span>
+          <div class="ctl"><input id="cmpYears" class="narrow" type="text" inputmode="decimal" aria-label="打算住几年" data-en-aria-label="Years you plan to stay"><span class="hint" data-en="years: stamp duty and other one-off costs are spread over them">年：印花税和其他一次性费用按这几年平均分摊</span></div>
+        </div>
+      </div>
+      <div class="tiles" id="cmpTiles"></div>
+      <ul class="notes" id="cmpNotes"></ul>
+    </div>
   </section>
 
   <!-- ⑤ 面积：换算、每平米价格、澳洲的几种面积怎么看（2026-12-05 加入） -->
@@ -1343,7 +1416,10 @@ const DEFAULT_STATE = {
   region: "WA",
   tenure: "buy",
   regions: { WA: newRegionState(), NSW: newRegionState(), VIC: newRegionState(), QLD: newRegionState(), SA: newRegionState(), TAS: newRegionState() },
-  loan: { price: 0, depositPct: 20, rate: null, years: 30, firstHome: false, ppr: true, land: false, other: 3000 },
+  loan: { price: 0, depositPct: 20, rate: null, years: 30, firstHome: false, ppr: true, land: false, other: 3000,
+          // 持有成本、买 / 租对比（2026-12-09 加入）：null = 用默认（估计）。from = 从哪个候选房源「详细计算」带过来的（id）
+          // 这间房自己的数字：strata（有没有）、grv、rates、water、levy、ins、rentWk（类似房子的周租）；假设：kl（每年用水）、maint（维修 %）、bld（房子本身占房价 %）、opp（存款利率 %）、stay（住几年）
+          from: "", strata: false, grv: null, rates: null, water: null, levy: null, ins: null, rentWk: null, kl: null, maint: null, bld: null, opp: null, stay: null },
   rentCost: { rent: 0, income: 0, pet: false },   // ④ 租房成本：每周租金（0 = 用 ① 的最高租金）、家庭税前年收入、有没有宠物
   ui: { overlays: { flood: true, fire: true }, basemap: "street", onlyMatch: false, sort: "no",
         // ⑤ 面积换算：数字按所选单位存（landU 等是 AREA_UNITS 的 id），from = 从哪个候选房源带入的
@@ -5079,7 +5155,7 @@ function candCard(c, sc) {
     .map(([d, r]) => `<li><b>${d.name}</b>${T("：", ": ")}${esc(r.detail + (r.more ? "\n" + r.more : ""))}</li>`).join("") : "";
   const ln = isRent() ? null : loanFor(c.price);
   const loanLine = isRent() ? rentLine(c) : ln ? `<div class="loanline">${T(`贷款（首付 ${state.loan.depositPct}%、利率 ${ln.rate}%、${state.loan.years} 年）：每月约 <b>${money(ln.monthly)}</b> · 印花税 <b>${money(ln.duty)}</b> · 前期现金约 <b>${money(ln.cash)}</b>`,
-      `Loan (${state.loan.depositPct}% deposit, ${ln.rate}% interest, ${state.loan.years} years): about <b>${money(ln.monthly)}</b> a month · stamp duty <b>${money(ln.duty)}</b> · upfront cash about <b>${money(ln.cash)}</b>`)}
+      `Loan (${state.loan.depositPct}% deposit, ${ln.rate}% interest, ${state.loan.years} years): about <b>${money(ln.monthly)}</b> a month · stamp duty <b>${money(ln.duty)}</b> · upfront cash about <b>${money(ln.cash)}</b>`)}${ownLine(ln, c)}
       <button class="btn small" type="button" data-act="loan">${T("详细计算 ↓", "Full calculation ↓")}</button></div>` : "";
   const typeOpts = `<option value="">—</option>` + Object.entries(TYPES).map(([v, t]) => `<option value="${v}"${c.type === v ? " selected" : ""}>${t}</option>`).join("");
   const val = v => v == null ? "" : esc(v);
@@ -5180,7 +5256,14 @@ function wireCandidates() {
         $("rentCard").scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
-      if (c && c.price) { state.loan.price = c.price; state.loan.land = c.type === "land"; saveState(); renderLoan(); }
+      if (c && c.price) {
+        state.loan.price = c.price; state.loan.land = c.type === "land";
+        // 持有成本：换了一间房，上一间自己的数字（GRV、市政费、水费、strata 费、保险、租金）不再适用；strata 按这间的检查结果
+        if (state.loan.from !== c.id) for (const k of ["grv", "rates", "water", "levy", "ins", "rentWk"]) state.loan[k] = null;
+        state.loan.from = c.id;
+        const st = candStrata(c); if (st != null) state.loan.strata = st;
+        saveState(); renderLoan();
+      }
       $("loanCard").scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
@@ -5341,7 +5424,11 @@ function loanFor(price, override = {}) {
   const pay = r => { const m = r / 100 / 12; return m > 0 ? loan * m / (1 - Math.pow(1 + m, -n)) : loan / n; };
   const monthly = pay(rate);
   const d = transferDuty(price, o);
+  // 第一年的利息和本金（每月还款一样，但前面大部分是利息，越往后本金越多）
+  let bal = loan, int1 = 0;
+  for (let i = 0; i < 12 && i < n; i++) { const it = bal * rate / 100 / 12; int1 += it; bal -= monthly - it; }
   return { price, rate, dep, loan, lvr: loan / price * 100, monthly, stress: pay(rate + 3), interest: monthly * n - loan,
+           int1, prin1: monthly * Math.min(12, n) - int1,
            duty: d.amount, dutyRule: d.rule, cash: dep + d.amount + (o.other || 0) };
 }
 function renderLoan() {
@@ -5366,6 +5453,7 @@ function renderLoan() {
   if (!ln) {
     $("loanTiles").innerHTML = T(`<div class="empty">填上房价，或在候选房源里点「详细计算」。</div>`, `<div class="empty">Enter a price, or click "Full calculation" on a shortlisted home.</div>`);
     $("loanNotes").innerHTML = "";
+    renderOwn(null);
     return;
   }
   const tile = (label, value, note) => `<div class="tile"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note}</div></div>`;
@@ -5434,11 +5522,14 @@ function renderLoan() {
     "Stamp duty is estimated with Revenue NSW 2026/27 rates; foreign buyers pay an extra 9% surcharge.")
                  : T("印花税按 WA Treasury 2026 年 5 月 7 日起的税率估算；外国买家另有 7% 附加税。",
     "Stamp duty is estimated with WA Treasury rates from 7 May 2026; foreign buyers pay an extra 7% surcharge."));
+  if (o.land) notes.push(T("空地：没有房子可住，所以下面不算持有成本、不和租房比。空地每年也要交市政费；不自住还有 land tax。",
+    "Vacant land: there's no home to live in, so ongoing costs and the buy-vs-rent comparison aren't shown. Land still pays council rates, and land tax if you don't live on it."));
   $("loanNotes").innerHTML = notes.map(n => `<li>${n}</li>`).join("");
+  renderOwn(ln);
 }
 function wireLoan() {
   const changed = () => { saveState(); renderLoan(); renderCandidates(); };
-  $("loanPrice").addEventListener("change", e => { state.loan.price = parseMoney(e.target.value) || 0; changed(); });
+  $("loanPrice").addEventListener("change", e => { state.loan.price = parseMoney(e.target.value) || 0; state.loan.from = ""; changed(); });
   onSeg($("depositSeg"), v => { state.loan.depositPct = +v; changed(); });
   $("depositPct").addEventListener("input", e => { const v = numOrNull(e.target.value); if (v != null) { state.loan.depositPct = Math.min(100, Math.max(0, v)); changed(); } });
   $("depositPct").addEventListener("change", e => { const v = numOrNull(e.target.value); if (v != null) state.loan.depositPct = Math.min(100, Math.max(0, v)); changed(); });
@@ -5454,6 +5545,275 @@ function wireLoan() {
   $("ppr").addEventListener("change", e => { state.loan.ppr = e.target.checked; changed(); });
   onSeg($("landSeg"), v => { state.loan.land = v === "1"; changed(); });
   $("otherCost").addEventListener("change", e => { state.loan.other = parseMoney(e.target.value) || 0; changed(); });
+}
+
+// ============================================================
+//  ④ 持有成本、买 / 租对比（2026-12-09 加入，在「贷款和买房成本」卡片下半部分）
+//  用户说：「增加实际成本，比如每个月 council fee，每个月的水使用费，每个月的 strata fee（如果这个房子有 strata 的话），还有每年的平均维修费……
+//  这样子才能区分出当下经济情况下，买房或者租房的优势/劣势」
+//  西澳按 GRV（Landgate 估的年租金价值）算市政费、ESL、排污费、排水费。下面的数字每年 7 月 1 日会变，要更新（2026-12-09 查过 2026-27 年度）：
+//  - Water Corporation 2026-27（watercorporation.com.au 的 Understanding your service charges / Understanding your water use charges）
+//  - ESL 2026-27（dfes.wa.gov.au/emergency-services-levy）：第 1 类（珀斯都会区）每元 GRV 0.011033，最低 $113，独立住宅最高 $560
+//  - 市政费：各市政府自己定。2026-27 住宅 GRV 税率（每元几分）和最低收费：Stirling 4.1688 / $1,039、Joondalup 4.345 / $995、Canning 4.103 / $1,188、
+//    Wanneroo 5.139 / $1,206、Melville 5.656295 / $1,564.90、Rockingham 6.216 / $1,525（Joondalup、Rockingham、Wanneroo 是公告征求意见时的数字）→ 取 4.8 分、最低 $1,200
+//  - land tax（不自住才交）：wa.gov.au「Land tax assessment」的税率表 + MRIT（都会区，超过 $30 万的部分 0.14%）
+//  其他州没有找到统一的公开平均数，只给粗略估计（页面上写明「粗略」）
+// ============================================================
+const WA_WATER = { service: 305.05, sewer1: 0.03059, sewerCut: 30000, sewer2: 0.03946, sewerMin: 506.73, sewerMax: 1383.42,
+                   drain: 0.00444, drainMin: 142.86, use: [[150, 2.108], [500, 2.809], [Infinity, 5.256]] };
+const WA_ESL = { rate: 0.011033, min: 113, max: 560 };
+const WA_COUNCIL = { rate: 0.048, min: 1200 };
+// [到多少, 固定额, 超过部分每元, 从多少起算]
+const WA_LAND_TAX = [[300000, 0, 0, 0], [420000, 300, 0, 0], [1000000, 300, 0.0025, 420000], [1800000, 1750, 0.009, 1000000],
+                     [5000000, 8950, 0.018, 1800000], [11000000, 66550, 0.02, 5000000], [Infinity, 186550, 0.0267, 11000000]];
+// 每年的粗略默认：市政费、水费（供水 + 排污 + 用水）、独立屋的房屋（建筑）保险。西澳的市政费、水费按 GRV 算，不用这里的
+const OWN_ROUGH = { WA: { ins: 1800 }, NSW: { rates: 1500, water: 1550, ins: 2000 }, VIC: { rates: 2000, water: 1200, ins: 1800 },
+                    QLD: { rates: 2000, water: 1600, ins: 2400 }, SA: { rates: 1900, water: 1300, ins: 1700 }, TAS: { rates: 1900, water: 1490, ins: 1700 } };
+const OWN_LEVY = 3000;   // strata 费默认（每年）：各个 strata 差别很大
+const RENT_CITY = { WA: "Perth", NSW: "Sydney", VIC: "Melbourne", QLD: "Brisbane", SA: "Adelaide", TAS: "Hobart" };
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const waWaterUse = kl => { let left = kl, prev = 0, sum = 0; for (const [cap, p] of WA_WATER.use) { const q = Math.max(0, Math.min(left, cap - prev)); sum += q * p; left -= q; prev = cap; } return sum; };
+const waLandTax = v => { for (const [cap, base, rate, from] of WA_LAND_TAX) if (v <= cap) return base + (rate ? (v - from) * rate : 0); return 0; };
+const waMrit = v => v > 300000 ? (v - 300000) * 0.0014 : 0;
+const defaultOpp = () => (RATES && RATES.cash_rate && RATES.cash_rate.value) || 4;
+// 各大城市新租约周租中位数（房价页「租房」用的 data/rent/quarterly.csv，最新一季）：其他州「类似房子的租金」默认用它
+let CITY_RENTS = null, cityRentsLoading = null;
+function loadCityRents() {
+  return cityRentsLoading || (cityRentsLoading = fetch("data/rent/quarterly.csv", { cache: "no-store" }).then(r => r.ok ? r.text() : "").catch(() => "").then(txt => {
+    const out = {};
+    for (const line of txt.trim().split("\n").slice(1)) {
+      const [q, city, area, type, median, count] = line.split(",");
+      if (!(+median > 0)) continue;
+      const k = city + "|" + type;
+      if (!out[k] || q > out[k].q) out[k] = { q, area, med: +median, n: +count };
+    }
+    CITY_RENTS = Object.keys(out).length ? out : null;
+    return CITY_RENTS;
+  }));
+}
+// 候选房源有没有 strata：先看 strata 检查，没查到时看房型（公寓算有；联排、villa 不一定，不猜）；不知道 = null
+function candStrata(c) {
+  const st = c && c.checks && c.checks.strata;
+  if (st && (st.level === "ok" || st.level === "warn")) return !!st.flag;
+  return c && c.type === "unit" ? true : c && c.type === "house" ? false : null;
+}
+// 类似房子的周租（默认）：候选房源所在的区 → ① 所选区域 → 大珀斯（西澳按区的押金登记）；其他州用城市的新租约中位数
+function similarRent(cand, strata) {
+  if (state.region === "WA" && RENTS) {
+    if (cand) { const r = suburbRent(cand.suburb, cand.postcode); if (r) return { wk: r.med, how: "sub", name: titleCase(cand.suburb), r }; }
+    for (const s of state.criteria.suburbs) { const r = suburbRent(s.n, s.p, true); if (r) return { wk: r.med, how: "sub", name: s.n, r }; }
+    const city = RENTS.city["5GPER"];
+    if (city) return { wk: city.q[4], how: "city", name: T("大珀斯", "Greater Perth") };
+  }
+  const name = RENT_CITY[state.region];
+  if (CITY_RENTS && state.region !== "WA") {
+    const kind = strata ? "unit2" : "house3", x = CITY_RENTS[name + "|" + kind] || CITY_RENTS[name + "|all"];
+    if (x) return { wk: x.med, how: "city", name: x.area, kind: CITY_RENTS[name + "|" + kind] ? kind : "all", q: x.q };
+  }
+  return null;
+}
+// GRV 默认：类似房子的周租 × 52，再退回到估值时（2024 年）的租金水平（大珀斯前 12 个月中位数 ÷ 近 12 个月中位数，没有时 0.93）
+function grvBack() { const c = RENTS && RENTS.city["5GPER"]; return c && c.mp && c.q && c.q[4] ? c.mp / c.q[4] : 0.93; }
+// 持有成本（每年）。c = 候选房源（候选卡片那一行用）；不给 = ④ 卡片上这间。
+// 用户填的这间房自己的数字（GRV、市政费、水费、strata 费、保险、租金）只用在 ④ 卡片上的那间；维修 %、房子占比、用水量、存款利率、住几年是假设，都用
+function ownFor(ln, c) {
+  const o = state.loan, wa = state.region === "WA", rough = OWN_ROUGH[state.region] || OWN_ROUGH.WA;
+  const mine = !c || c.id === o.from;
+  const cand = c || (o.from && state.candidates.find(x => x.id === o.from)) || null;
+  const strata = c && !mine ? candStrata(c) === true : !!o.strata;
+  const pick = (k, def) => mine && o[k] != null ? o[k] : def;
+  const def = {};
+  const rentDef = similarRent(cand, strata);
+  const rentWk = pick("rentWk", rentDef ? rentDef.wk : null);
+  def.rentWk = rentDef ? rentDef.wk : null;
+  const kl = o.kl != null ? o.kl : strata ? 150 : 250;
+  def.grv = wa && rentWk ? Math.round(rentWk * 52 * grvBack() / 100) * 100 : null;
+  const grv = wa ? pick("grv", def.grv) : null;
+  const w = {};   // 西澳各项明细（提示里写）
+  if (wa && grv) {
+    w.esl = clamp(grv * WA_ESL.rate, WA_ESL.min, WA_ESL.max);
+    w.council = Math.max(WA_COUNCIL.min, grv * WA_COUNCIL.rate);
+    w.sewer = clamp(Math.min(grv, WA_WATER.sewerCut) * WA_WATER.sewer1 + Math.max(0, grv - WA_WATER.sewerCut) * WA_WATER.sewer2, WA_WATER.sewerMin, WA_WATER.sewerMax);
+    w.drain = Math.max(WA_WATER.drainMin, grv * WA_WATER.drain);
+  }
+  w.use = wa ? waWaterUse(kl) : 0;
+  def.rates = wa ? (grv ? Math.round(w.council + w.esl) : null) : rough.rates;
+  def.water = wa ? (grv ? Math.round(WA_WATER.service + w.sewer + w.drain + w.use) : null) : rough.water;
+  def.levy = OWN_LEVY;
+  def.ins = strata ? 0 : rough.ins;
+  const rates = pick("rates", def.rates) || 0, water = pick("water", def.water) || 0;
+  const levy = strata ? pick("levy", def.levy) : 0, ins = pick("ins", def.ins);
+  const bld = o.bld != null ? o.bld : strata ? 70 : 40, maintPct = o.maint != null ? o.maint : strata ? 0.5 : 1;
+  const maint = ln.price * bld / 100 * maintPct / 100;
+  const landVal = ln.price * (1 - bld / 100);
+  const ltax = wa && !o.ppr ? waLandTax(landVal) + waMrit(landVal) : 0;
+  const year = rates + water + levy + ins + maint + ltax;
+  return { mine, cand, strata, rentDef, rentWk, kl, grv, w, def, rates, water, levy, ins, bld, maintPct, maint, landVal, ltax, year,
+           month: ln.monthly + year / 12 };
+}
+// 买 / 租对比（第一年，每月）
+function compareFor(ln, own) {
+  const o = state.loan;
+  const opp = o.opp != null ? o.opp : defaultOpp(), stay = o.stay || 10;
+  const oneOff = ln.duty + (o.other || 0);
+  const parts = { int: ln.int1 / 12, hold: own.year / 12, opp: ln.cash * opp / 100 / 12, oneOff: oneOff / stay / 12 };
+  const buyGone = parts.int + parts.hold + parts.opp + parts.oneOff;
+  const rentM = own.rentWk ? own.rentWk * 52 / 12 : null;
+  const useM = state.region === "WA" ? own.w.use / 12 : 0;   // 西澳租客一般付用水费：两边都算
+  const rentGone = rentM != null ? rentM + useM : null;
+  return { opp, stay, oneOff, parts, buyGone, rentM, useM, rentGone, buyCash: own.month, rentCash: rentGone, prin: ln.prin1 / 12,
+           diff: rentGone != null ? buyGone - rentGone : null };
+}
+// 候选卡片那一行后面加「持有每月约 …」
+function ownLine(ln, c) {
+  if (!ln || c.type === "land") return "";
+  const own = ownFor(ln, c);
+  return T(` · 连同持有费用每月约 <b>${money(own.month)}</b>`, ` · with ongoing costs about <b>${money(own.month)}</b> a month`);
+}
+const OWN_MONEY = [["ownGrv", "grv"], ["ownRates", "rates"], ["ownWater", "water"], ["ownLevy", "levy"], ["ownIns", "ins"], ["cmpRent", "rentWk"]];
+const OWN_NUM = [["ownKl", "kl", 0, 5000], ["ownMaint", "maint", 0, 10], ["ownBld", "bld", 0, 100], ["cmpOpp", "opp", 0, 20], ["cmpYears", "stay", 1, 50]];
+let OWN_SHOWN = {};   // 输入框里显示的默认值（用户改回默认值时当作没改）
+function renderOwn(ln) {
+  const box = $("ownBox"), o = state.loan;
+  box.hidden = !!o.land;   // 空地：没有房子可住，不算持有成本、不和租房比（说明在上面的注释里）
+  if (o.land) return;
+  if (!ln) {
+    for (const id of ["ownTiles", "ownLine", "ownNotes", "cmpTiles", "cmpNotes"]) $(id).innerHTML = "";
+    $("ownTiles").innerHTML = `<div class="empty">${T("填上房价以后，这里会算持有成本和买 / 租对比。", "Enter a price to see the ongoing costs and the buy-vs-rent comparison.")}</div>`;
+    return;
+  }
+  const wa = state.region === "WA", own = ownFor(ln), cmp = compareFor(ln, own), d = own.def;
+  const cand = own.cand;
+  setSeg($("ownStrataSeg"), own.strata ? "1" : "0");
+  const cs = cand ? candStrata(cand) : null;
+  $("ownStrataHint").textContent = cand ? (cs != null && cs === own.strata ? T(`按候选 #${cand.no} 的检查结果`, `from the check on shortlisted #${cand.no}`) : T(`候选 #${cand.no}`, `shortlisted #${cand.no}`)) : "";
+  $("ownLevyRow").hidden = !own.strata;
+  // 输入框：显示你填的数字或默认值；提示写默认值怎么来的
+  OWN_SHOWN = { grv: d.grv, rates: d.rates, water: d.water, levy: d.levy, ins: d.ins, rentWk: d.rentWk,
+                kl: own.strata ? 150 : 250, maint: own.strata ? 0.5 : 1, bld: own.strata ? 70 : 40, opp: defaultOpp(), stay: 10 };
+  const showVal = { grv: own.grv, rates: own.rates, water: own.water, levy: own.levy, ins: own.ins, rentWk: own.rentWk,
+                    kl: own.kl, maint: own.maintPct, bld: own.bld, opp: cmp.opp, stay: cmp.stay };
+  for (const [id, k] of OWN_MONEY) if (document.activeElement !== $(id)) $(id).value = showVal[k] != null ? Math.round(showVal[k]).toLocaleString("en-US") : "";
+  for (const [id, k] of OWN_NUM) if (document.activeElement !== $(id)) $(id).value = showVal[k] != null ? +(+showVal[k]).toFixed(2) : "";
+  const mineSet = k => o[k] != null;
+  const yours = k => T(`（你填的；清空恢复默认${OWN_SHOWN[k] != null ? " " + money(OWN_SHOWN[k]) : ""}）`, ` (yours; clear it to go back to the default${OWN_SHOWN[k] != null ? " of " + money(OWN_SHOWN[k]) : ""})`);
+  const rd = own.rentDef;
+  const rentHow = !rd ? T("（填上类似房子的周租才能比较）", " (enter the rent of a similar home to compare)")
+    : rd.how === "sub" ? T(`（默认：${titleCase(rd.name)} 近一年新租约的周租中位数${rd.r && rd.r.n >= RENT_FEW ? `，中间一半 ${midHalf(rd.r.q)}` : "，笔数少"}；不分房型，独立屋一般更贵）`,
+                           ` (default: the median weekly rent of new leases in ${titleCase(rd.name)} in the past year${rd.r && rd.r.n >= RENT_FEW ? `, middle half ${midHalf(rd.r.q)}` : ", few leases"}; all types together, houses usually cost more)`)
+    : state.region === "WA" ? T("（默认：大珀斯近一年新租约的周租中位数；不分房型）", " (default: Greater Perth's median weekly rent of new leases in the past year; all types together)")
+    : T(`（默认：${rd.area || rd.name} ${GEP.fmt.quarter(rd.q)}新租约中位数，${rd.kind === "house3" ? "三房独立屋" : rd.kind === "unit2" ? "两房公寓 / 单元" : "全部房型"}；整个城市一个数）`,
+        ` (default: ${rd.area || rd.name} median for new leases in ${GEP.fmt.quarter(rd.q)}, ${rd.kind === "house3" ? "3-bedroom houses" : rd.kind === "unit2" ? "2-bedroom units" : "all types"}; one figure for the whole city)`);
+  $("cmpRentHint").textContent = mineSet("rentWk") ? yours("rentWk") : rentHow;
+  if (wa) $("ownGrvHint").textContent = mineSet("grv") ? yours("grv")
+    : own.grv ? T(`（默认按周租估：${money(own.rentWk)} × 52 × ${grvBack().toFixed(2)}，退回 2024 年估值时的租金水平。实际数字在这间房的 council rates 通知书上）`,
+                  ` (default from the rent: ${money(own.rentWk)} × 52 × ${grvBack().toFixed(2)}, back to rent levels at the 2024 valuation. The real figure is on the property's council rates notice)`)
+    : T("（填上 GRV 或下面的租金）", " (enter the GRV or the rent below)");
+  $("ownRatesHint").textContent = mineSet("rates") ? yours("rates")
+    : wa ? (own.grv ? T(`（默认：GRV × 4.8 分，最低 $1,200，约 ${money(own.w.council)}；加消防救援费 ESL ${money(own.w.esl)}。各市政府不一样）`,
+                         ` (default: GRV × 4.8 cents, minimum $1,200, about ${money(own.w.council)}; plus the Emergency Services Levy ${money(own.w.esl)}. Each council is different)`) : "")
+    : T("（默认：粗略估计，各市政府差别很大；房源或卖方资料上一般有实际数字）", " (default: a rough estimate, councils differ a lot; the listing or the seller's documents usually show the real figure)");
+  $("ownWaterHint").textContent = mineSet("water") ? yours("water")
+    : wa ? (own.grv ? T(`（默认：Water Corporation 2026-27：供水 $305 + 排污 ${money(own.w.sewer)} + 排水 ${money(own.w.drain)} + 用水 ${money(own.w.use)}）`,
+                         ` (default: Water Corporation 2026-27: water service $305 + sewerage ${money(own.w.sewer)} + drainage ${money(own.w.drain)} + water use ${money(own.w.use)})`) : "")
+    : T("（默认：粗略估计，供水、排污和用水合计）", " (default: a rough estimate of supply, sewerage and water use together)");
+  $("ownLevyHint").textContent = mineSet("levy") ? yours("levy")
+    : T("（默认：粗略估计。小型 villa、联排常常少很多，有电梯、泳池的公寓可能多很多；以卖方给的 strata 资料为准）", " (default: a rough estimate. Small villa and townhouse complexes are often much less, apartments with lifts and pools can be much more; the seller's strata documents have the real figure)");
+  $("ownInsHint").textContent = mineSet("ins") ? yours("ins")
+    : own.strata ? T("（楼的保险由 strata 买，在 strata 费里；家具财物保险租房也要买，不算）", " (the building is insured by the strata company and paid from the levies; contents insurance is needed when renting too, so it's left out)")
+    : T("（默认：粗略估计，只算房屋（建筑）保险；请拿报价）", " (default: a rough estimate of building insurance only; get a quote)");
+  $("ownMaintHint").textContent = T(`= 每年约 ${money(own.maint)}`, `= about ${money(own.maint)} a year`) + (o.maint == null && o.bld == null
+    ? T(own.strata ? "（默认 0.5%、70%：公共部分由 strata 费里的维修基金负担）" : "（默认 1%、40%：常用的估算方法）", own.strata ? " (default 0.5% and 70%: common property is paid from the strata fund)" : " (default 1% and 40%: a common rule of thumb)") : "");
+  $("cmpOppHint").textContent = o.opp != null ? T("（你填的）", " (yours)")
+    : RATES && RATES.cash_rate ? T(`（默认：澳洲储备银行现金利率 ${RATES.cash_rate.value}%，${GEP.fmt.day(RATES.cash_rate.date)}；可以改成你的定期存款利率）`, ` (default: the RBA cash rate of ${RATES.cash_rate.value}% on ${GEP.fmt.day(RATES.cash_rate.date)}; change it to your term deposit rate)`) : "";
+
+  const tile = (label, value, note) => `<div class="tile"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note}</div></div>`;
+  $("ownTiles").innerHTML =
+    tile(T("每月实际持有成本", "Monthly cost of owning"), money(own.month), T(`还款 ${money(ln.monthly)} + 其他费用 ${money(own.year / 12)}`, `repayment ${money(ln.monthly)} + other costs ${money(own.year / 12)}`)) +
+    tile(T("其中利息（花掉的）", "of which interest (gone)"), money(ln.int1 / 12), T("第一年每月平均；以后越来越少", "first-year monthly average; falls over time")) +
+    tile(T("其中本金（变成你的房产）", "of which principal (your equity)"), money(ln.prin1 / 12), T("第一年每月平均；以后越来越多", "first-year monthly average; grows over time")) +
+    tile(T("其中其他费用（花掉的）", "of which other costs (gone)"), money(own.year / 12), T(`每年 ${money(own.year)}`, `${money(own.year)} a year`));
+  const items = [[T("市政费", "council rates"), own.rates], [T("水费", "water"), own.water], [T("strata 费", "strata levies"), own.levy], [T("房屋保险", "building insurance"), own.ins],
+                 [T("维修", "maintenance"), own.maint], ["land tax", own.ltax]].filter(([, v]) => v > 0);
+  $("ownLine").innerHTML = T("每年：", "A year: ") + items.map(([k, v]) => `${k} <b>${money(v)}</b>`).join(" · ") +
+    T(`（每月 ${items.map(([, v]) => money(v / 12)).join(" + ")}）`, ` (a month: ${items.map(([, v]) => money(v / 12)).join(" + ")})`);
+
+  const wc = `<a href="https://www.watercorporation.com.au/help-and-advice/bill-and-account/rates-and-charges/understanding-your-service-charges" target="_blank" rel="noopener">Water Corporation</a>`;
+  const esl = `<a href="https://www.dfes.wa.gov.au/emergency-services-levy" target="_blank" rel="noopener">DFES</a>`;
+  const lt = `<a href="https://www.wa.gov.au/organisation/department-of-finance/land-tax-assessment" target="_blank" rel="noopener">RevenueWA</a>`;
+  const notes = [];
+  if (wa) notes.push(
+    T("GRV（Gross Rental Value）是西澳政府 Landgate 估的这间房一年能租多少钱。珀斯每三年重估一次，现在用的是按 2024 年租金水平估的、2026 年 7 月 1 日起用。市政费、消防救援费（ESL）、排污费、排水费都按它算；实际数字在这间房的 council rates 通知书上，可以向卖方或中介要。",
+      "GRV (gross rental value) is Landgate's estimate of a year's rent for the property. Perth is revalued every three years; the current values reflect 2024 rents and apply from 1 July 2026. Council rates, the Emergency Services Levy (ESL), sewerage and drainage are all worked out from it; the real figure is on the property's council rates notice, which the seller or agent can give you."),
+    T(`市政费 = GRV × 市政府定的税率，不低于最低收费。各市政府差别很大，2026-27 年住宅每元 GRV：Stirling 4.17 分（最低 $1,039）、Joondalup 4.35 分（$995）、Canning 4.10 分（$1,188）、Wanneroo 5.14 分（$1,206）、Melville 5.66 分（$1,565）、Rockingham 6.22 分（$1,525），默认取 4.8 分、最低 $1,200。另加 ESL：GRV × 1.1033%，最低 $113、最高 $560（${esl} 2026-27）。有的市政府另收垃圾费。`,
+      `Council rates = GRV × the council's rate in the dollar, with a minimum. Councils differ a lot; 2026-27 residential rates per dollar of GRV: Stirling 4.17 cents (minimum $1,039), Joondalup 4.35 ($995), Canning 4.10 ($1,188), Wanneroo 5.14 ($1,206), Melville 5.66 ($1,565), Rockingham 6.22 ($1,525). The default is 4.8 cents with a $1,200 minimum. Plus the ESL: GRV × 1.1033%, minimum $113, maximum $560 (${esl} 2026-27). Some councils charge for rubbish separately.`),
+    T(`水费按 ${wc} 2026-27 年的价格：供水 $305.05；排污按 GRV，前 $30,000 每元 3.059 分、超过部分 3.946 分（最低 $506.73、最高 $1,383.42）；排水 0.444 分（最低 $142.86）；用水每年前 150 kL 每 kL $2.108、151–500 kL $2.809、超过 500 kL $5.256。珀斯每户一年一般用两三百 kL（默认独立屋 250、strata 150），有大花园、泳池的多很多。共用水表的 strata 由 strata 分摊用水费。`,
+      `Water uses ${wc} 2026-27 prices: water service $305.05; sewerage from the GRV, 3.059 cents per dollar on the first $30,000 and 3.946 cents above (minimum $506.73, maximum $1,383.42); drainage 0.444 cents (minimum $142.86); water use $2.108 per kL for the first 150 kL a year, $2.809 for 151–500 kL and $5.256 above 500 kL. A Perth household usually uses two to three hundred kL a year (default 250 for a house, 150 for strata), much more with a big garden or a pool. With a shared meter, the strata company splits the water use bill.`));
+  else notes.push(T("这个州的市政费、水费、保险只是粗略估计（没有找到统一的公开平均数），各市政府、水务公司差别很大；房源、卖方资料或上一张账单上有实际数字。",
+    "In this state the council rates, water and insurance are only rough estimates (there's no single public average); councils and water utilities differ a lot. The listing, the seller's documents or the last bill have the real figures."));
+  notes.push(
+    T("Strata 费（levies）包括公共部分的保险、清洁、花园、电梯和维修基金等，由 strata 定、每年可能变。买之前看卖方提供的 strata 资料：每年的 levy、预算、维修基金有多少、会议记录里有没有大修计划（可能要另外摊钱）。",
+      "Strata levies pay for insuring and running the common property (cleaning, gardens, lifts) and the reserve fund; the strata company sets them and they can change every year. Before buying, read the seller's strata documents: the levies, the budget, how much is in the reserve fund, and whether the minutes mention big repairs (which can mean a special levy)."),
+    T("房屋保险只算建筑：家具财物保险租房也要买，两边一样，不算。保险费按地区、房子大小、建筑材料差很多，请拿报价。",
+      "Insurance here is the building only: contents insurance is needed when renting too, so it's left out. Premiums vary a lot with the area, size and construction; get a quote."),
+    T("维修按常用的估算：每年约为房子本身（不含土地）价值的 1%。珀斯、悉尼这些城市独立屋的价值大部分在土地，所以默认房子本身占房价 40%；strata 默认 70%、每年 0.5%（公共部分的维修在 strata 费里）。新房少一些，老房子、有泳池的多一些；有的年份几乎不花钱，有的年份要换屋顶、热水器、空调。",
+      "Maintenance uses a common rule of thumb: about 1% of the building's value (without the land) each year. Most of a house's value in cities like Perth and Sydney is the land, so the default building share is 40%; for strata it's 70% at 0.5% a year (common property repairs come out of the levies). New homes need less, older homes and pools more; some years cost almost nothing, others need a new roof, hot water system or air conditioner."));
+  if (wa && !o.ppr) notes.push(T(`不自住（投资或空着）要交 land tax：约 ${money(own.ltax)} / 年，按土地价值约 ${money(own.landVal)}（房价 × ${100 - own.bld}%，Landgate 的估值可能不一样）和 ${lt} 的税率表算，含都会区 MRIT（超过 $30 万的部分 0.14%）。你名下所有土地合起来算，自住的房子免。`,
+    `Not living in it (an investment or left empty) means land tax: about ${money(own.ltax)} a year, from a land value of about ${money(own.landVal)} (price × ${100 - own.bld}%; Landgate's valuation may differ) and the ${lt} scale, including the metropolitan region improvement tax (0.14% above $300k). All the land in your name is added together; the home you live in is exempt.`));
+  else if (!o.ppr && (state.region === "VIC" || state.region === "QLD")) notes.push(T("不自住要交 land tax：这个州的还没有算进去。", "Not living in it means land tax; it isn't included for this state yet."));
+  $("ownNotes").innerHTML = notes.map(n => `<li>${n}</li>`).join("");
+
+  // 买 / 租对比
+  if (cmp.rentGone == null) {
+    $("cmpTiles").innerHTML = `<div class="empty">${T("填上类似房子的每周租金，这里会和买房比。", "Enter the weekly rent of a similar home to compare it with buying.")}</div>`;
+    $("cmpNotes").innerHTML = "";
+    return;
+  }
+  const p = cmp.parts, gap = Math.abs(cmp.diff), be = cmp.diff * 12 / ln.price * 100;
+  const cashGap = cmp.buyCash - cmp.rentCash;
+  $("cmpTiles").innerHTML =
+    tile(T("买房：每月花掉的", "Buying: gone each month"), money(cmp.buyGone),
+      T(`利息 ${money(p.int)} + 持有费用 ${money(p.hold)} + 首付等少收的存款利息 ${money(p.opp)} + 印花税等分摊 ${money(p.oneOff)}`,
+        `interest ${money(p.int)} + ongoing costs ${money(p.hold)} + lost interest on your deposit and costs ${money(p.opp)} + stamp duty etc. spread out ${money(p.oneOff)}`)) +
+    tile(T("租房：每月花掉的", "Renting: gone each month"), money(cmp.rentGone),
+      cmp.useM ? T(`房租 ${money(cmp.rentM)}（每周 × 52 ÷ 12）+ 用水费 ${money(cmp.useM)}`, `rent ${money(cmp.rentM)} (weekly × 52 ÷ 12) + water use ${money(cmp.useM)}`) : T("每周 × 52 ÷ 12", "weekly × 52 ÷ 12")) +
+    tile(cmp.diff >= 0 ? T("买房每月多花", "Buying costs more by") : T("买房每月少花", "Buying costs less by"), money(gap),
+      cmp.diff >= 0 ? T(`房价每年要涨约 ${be.toFixed(1)}% 才打平`, `the price would need to rise about ${be.toFixed(1)}% a year to break even`)
+                    : T(`房价不涨也是；每年跌超过约 ${(-be).toFixed(1)}% 才比租房贵`, `even with no price growth; only a fall of more than about ${(-be).toFixed(1)}% a year would make it dearer`)) +
+    tile(cashGap >= 0 ? T("买房每月多拿出的现金", "Extra cash out each month when buying") : T("买房每月少拿出的现金", "Less cash out each month when buying"), money(Math.abs(cashGap)),
+      T(`买房 ${money(cmp.buyCash)}、租房 ${money(cmp.rentCash)}；买房的里面 ${money(cmp.prin)} 是还本金，变成你的房产`, `buying ${money(cmp.buyCash)}, renting ${money(cmp.rentCash)}; ${money(cmp.prin)} of the buying cash is principal, which becomes your equity`));
+  const cn = [
+    T(`「花掉的」= 拿不回来的钱：贷款利息、上面的持有费用、首付和印花税这些钱（${money(ln.cash)}）放银行本来能收的利息（按存款利率 ${cmp.opp}%；利息要交税，实际少一些）、印花税和其他一次性费用（${money(cmp.oneOff)}）按住 ${cmp.stay} 年平均分摊。还的本金不算花掉：它变成你在房子里的份额（前提是房价不跌）。`,
+      `"Gone" = money you don't get back: loan interest, the ongoing costs above, the interest the deposit and buying costs (${money(ln.cash)}) could have earned in the bank (at ${cmp.opp}%; that interest is taxed, so it would be a bit less) and the stamp duty and other one-off costs (${money(cmp.oneOff)}) spread over ${cmp.stay} years. Principal repayments aren't gone: they become your share of the home (as long as the price doesn't fall).`),
+    T(`没有算房价涨跌：房价每涨 1%，你的房产多 ${money(ln.price / 100)}（平均每月约 ${money(ln.price / 1200)}），跌也一样。「打平」就是按这个算的：差额 × 12 ÷ 房价。`,
+      `Price changes aren't included: each 1% rise adds ${money(ln.price / 100)} to your home's value (about ${money(ln.price / 1200)} a month), and a fall takes it away. "Break even" is the gap × 12 ÷ the price.`),
+    T(`只算第一年：以后利息越来越少、本金越来越多；租金一般会涨（西澳同一处房子 12 个月最多加一次），浮动利率也可能变。利率每高 1%，第一年每月利息约多 ${money(ln.loan / 1200)}。`,
+      `This is the first year only: interest falls and principal grows over time; rents usually rise (in WA at most once every 12 months for the same home) and variable rates can change. Each 1% higher rate adds about ${money(ln.loan / 1200)} a month of interest in the first year.`),
+    T(`没有算：将来卖房的中介费和广告费（一般是房价的 2–3%，约 ${money(ln.price * 0.02)}–${money(ln.price * 0.03)}）、搬家、LMI、首次置业补助、税（自住房卖出一般不交资本利得税；投资房另有一套）。租房省下的现金存起来或投资也会有收益，这里也没算。`,
+      `Not included: agent and marketing costs when you sell one day (usually 2–3% of the price, about ${money(ln.price * 0.02)}–${money(ln.price * 0.03)}), moving, LMI, first home grants and tax (selling your own home is usually free of capital gains tax; investment property has other rules). The cash a renter saves could also earn something if saved or invested; that isn't included either.`)
+  ];
+  if (!o.ppr && (wa || state.region === "VIC" || state.region === "QLD")) cn.push(T("你没勾「自住」：这里还是按自己住来比较。投资房有租金收入、可以抵税，要另外算。", "\"Will live in it\" isn't ticked: this still compares as if you lived there. An investment property earns rent and has tax deductions, which need a separate calculation."));
+  if (cmp.useM) cn.push(T("西澳的租约一般让租客付用水费（供水、排污这些固定费用由房东付），所以租房这边也加了同样的用水费。", "WA leases usually have the tenant pay for water use (the landlord pays the fixed service charges), so the same water use is added to the renting side."));
+  $("cmpNotes").innerHTML = cn.map(n => `<li>${n}</li>`).join("");
+}
+function wireOwn() {
+  const changed = () => { saveState(); renderLoan(); renderCandidates(); };
+  onSeg($("ownStrataSeg"), v => { state.loan.strata = v === "1"; changed(); });
+  const same = (a, b) => b != null && Math.abs(a - b) < (Math.abs(b) >= 100 ? 1 : 0.005);   // 改回默认值 = 没改
+  for (const [id, k] of OWN_MONEY) $(id).addEventListener("change", e => {
+    const v = k === "rentWk" ? parseRent(e.target.value) : parseMoney(e.target.value);
+    state.loan[k] = v == null || v < 0 || same(v, OWN_SHOWN[k]) ? null : v;
+    changed();
+  });
+  for (const [id, k, lo, hi] of OWN_NUM) $(id).addEventListener("change", e => {
+    const v = numOrNull(e.target.value);
+    state.loan[k] = v == null || same(v, OWN_SHOWN[k]) ? null : clamp(v, lo, hi);
+    changed();
+  });
+  for (const [id] of [...OWN_MONEY, ...OWN_NUM]) {
+    $(id).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
+    $(id).addEventListener("blur", () => renderLoan());
+  }
 }
 
 // ============================================================
@@ -5687,6 +6047,7 @@ function showBucket(overlays) {
   initMap();
   wireCandidates();
   wireLoan();
+  wireOwn();
   wireRentCost();
   wireAreaCalc();
   onSeg($("regionSeg"), v => { if (v !== state.region) useRegion(v); });
@@ -5701,7 +6062,8 @@ function showBucket(overlays) {
   await useRegion(state.region);
   if (jump) focusCard(jumpId);
   absq.then(() => { if (ABSQ && !isRent()) { renderBudget(); renderCandidates(); } });   // 季度数字到了：估计现在的中位价、综合分重画
-  rents.then(() => { if (isRent()) { renderBudget(); renderCompare(); renderCandidates(); } });   // 区域租金到了：租房的预算、对比、候选重画
+  rents.then(() => { if (isRent()) { renderBudget(); renderCompare(); renderCandidates(); } else { renderLoan(); renderCandidates(); } });   // 区域租金到了：租房的预算、对比、候选重画；买房的持有成本（GRV、类似房子的租金）重算
+  loadCityRents().then(() => { if (!isRent() && state.region !== "WA") { renderLoan(); renderCandidates(); } });   // 其他州：城市的新租约中位数（买 / 租对比的默认租金）
   // 在风水页调了朝向 / 建成年份以后回到这一页（同一个分页返回，或另一个分页里改的）：只重查有变化的那几间的风水
   window.addEventListener("storage", e => { if (FS_READY && e.key === FS.HH_KEY) syncFengshui(); });
   window.addEventListener("pageshow", e => { if (e.persisted) syncFengshui(); });
