@@ -117,7 +117,9 @@
     if (!res.ok) throw new Error("HTTP " + res.status);
     const j = await res.json();
     if (j.error) throw new Error(j.error.message || "ArcGIS query error");
-    return (j.features || []).map(f => ({ ...f.attributes, _geom: f.geometry }));
+    const rows = (j.features || []).map(f => ({ ...f.attributes, _geom: f.geometry }));
+    rows.exceeded = !!j.exceededTransferLimit;   // 结果超过服务器一次给的上限（只给了一部分）
+    return rows;
   }
   const atPoint = ([x, y], extra = {}) => ({
     geometry: { x, y, spatialReference: { wkid: 4326 } },
@@ -669,14 +671,250 @@
     return null;
   }
 
-  // 按「州 + 区名 + 街名」一次性列出整条街真实存在的门牌号与坐标（供反向 AI 找房第 3 级“精确到几号”用）
-  async function listStreetAddresses(subEntry, streetDisplayName) {
-    if (!subEntry || !streetDisplayName) return [];
-    const state = subEntry.state;
-    const toks = String(streetDisplayName).toUpperCase().replace(/[.,']/g, " ").trim().split(/\s+/).filter(Boolean);
+  // ---------- 反向选房第 2、3 级：区界、区里有门牌的路、按官方路名列门牌（2026-12-10 加） ----------
+  // 以前第 2 级只用区的外接矩形挑街，邻区的街也混进来（Mount Pleasant 的前 8 条里有 5 条其实在 Brentwood、Booragoon、Applecross），
+  // 第 3 级按本区查门牌就查不到。现在区界用各州政府公开的区（locality）多边形，路名用州政府门牌地址库里这个区真正有门牌的路
+  // （西澳、新州、维州、昆州、塔州一次查完；南澳只有地址查找服务，第 2 级逐条核对）。
+  const BOUNDARY = {
+    WA:  { url: `${SLIP}/Boundaries/MapServer/16`, field: "name" },
+    NSW: { url: `${NSW_SPATIAL}/NSW_Administrative_Boundaries_Theme/FeatureServer/2`, field: "suburbname" },
+    VIC: { url: `${VICMAP}/Vicmap_Admin/FeatureServer/11`, field: "locality_name" },
+    QLD: { url: `${QLPPF}/19`, field: "locality" },
+    SA:  { url: "https://location.sa.gov.au/server6/rest/services/GrowthManagementPublic/CodeAmendments_BaseLayers_plansadb/MapServer/1", field: "suburb" },
+    TAS: { url: `${LIST_TAS}/7`, field: "NAME" }
+  };
+  // 各州门牌地址库的字段：区名、路名、路的类型、后缀（North 等）、门牌号；upper = 这个库的路名大小写不统一，用 UPPER() 比
+  const ROAD_FIELDS = {
+    WA:  { url: EP.WA_ADDR,  loc: "locality",        name: "road_name",   type: "road_type",   suffix: "road_suffix",   num: "road_number_1" },
+    NSW: { url: EP.NSW_ADDR, loc: "suburbname",      name: "roadname",    type: "roadtype",    suffix: "roadsuffix",    num: "housenumberfirst" },
+    VIC: { url: EP.VIC_ADDR, loc: "locality_name",   name: "road_name",   type: "road_type",   suffix: "road_suffix",   num: "house_number_1" },
+    QLD: { url: EP.QLD_ADDR, loc: "UPPER(locality)", name: "street_name", type: "street_type", suffix: "street_suffix", num: "street_no_1", upper: true },
+    TAS: { url: EP.TAS_ADDR, loc: "LOCALITY",        name: "STREET",      type: "ST_TYPE",     suffix: "ST_SUFFIX",     num: "ST_NO_FROM" }
+  };
+  // 地址库里的区名：维州同名的区带括号（ASCOT (BALLARAT)），区域名单的 q 就是这个全名
+  const locName = subEntry => (subEntry.state === "VIC" && subEntry.q) ? subEntry.q : subEntry.upper;
+
+  // 区界多边形：{ rings: [[[经度, 纬度], …], …] }（含飞地和挖空的部分，判断用奇偶规则）；查不到返回 null，服务出错会抛出
+  const boundaryCache = new Map();
+  function suburbBoundary(subEntry) {
+    const def = subEntry && BOUNDARY[subEntry.state];
+    if (!def || !subEntry.bbox || subEntry.bbox.length < 4) return Promise.resolve(null);
+    const key = `${subEntry.state}|${locName(subEntry)}|${subEntry.bbox.join(",")}`;
+    if (!boundaryCache.has(key)) {
+      const [w, s, e, n] = subEntry.bbox;
+      const p = arcQuery(def.url, {
+        where: `UPPER(${def.field})='${sq(locName(subEntry))}'`,
+        // 同名的区（新州、昆州、塔州都有）用区域名单里的范围分开
+        geometry: { xmin: w, ymin: s, xmax: e, ymax: n, spatialReference: { wkid: 4326 } },
+        geometryType: "esriGeometryEnvelope", inSR: 4326, spatialRel: "esriSpatialRelIntersects",
+        outFields: def.field, returnGeometry: true, outSR: 4326, geometryPrecision: 6, maxAllowableOffset: 0.00002
+      }, 15000).then(rows => {
+        const rings = rows.flatMap(r => (r._geom && r._geom.rings) || []).filter(r => r.length >= 4);
+        return rings.length ? { rings } : null;
+      });
+      boundaryCache.set(key, p);
+      p.catch(() => boundaryCache.delete(key));   // 出错的不留着，下次重查
+    }
+    return boundaryCache.get(key);
+  }
+
+  // 这个区里有门牌号的路：[{ name, type, suffix }]（原样照地址库，第 3 级直接拿去查）；partial = 服务器只给了一部分；
+  // 南澳返回 null（没有能按区列路名的公开图层）；服务出错会抛出
+  const roadsCache = new Map();
+  function localityRoads(subEntry) {
+    const f = subEntry && ROAD_FIELDS[subEntry.state];
+    if (!f) return Promise.resolve(null);
+    const key = `${subEntry.state}|${locName(subEntry)}`;
+    if (!roadsCache.has(key)) {
+      const p = arcQuery(f.url, {
+        where: `${f.loc}='${sq(locName(subEntry))}' AND ${f.num} IS NOT NULL`,
+        outFields: `${f.name},${f.type},${f.suffix}`, returnDistinctValues: true, returnGeometry: false,
+        orderByFields: f.name
+      }, 22000).then(rows => {   // 新州这张表没有区名索引，一次约 13 秒
+        const clean = v => (v == null || String(v).trim() === "") ? null : String(v).trim();
+        const roads = rows.filter(r => clean(r[f.name])).map(r => ({ name: clean(r[f.name]), type: clean(r[f.type]), suffix: clean(r[f.suffix]) }));
+        roads.partial = rows.exceeded;
+        return roads;
+      });
+      roadsCache.set(key, p);
+      p.catch(() => roadsCache.delete(key));
+    }
+    return roadsCache.get(key);
+  }
+
+  // OpenStreetMap 的街名（"Mount View Terrace"、"The Esplanade"、"Mowbray Road West"）对上地址库的路名 + 类型 + 后缀
+  const SUFFIX_WORDS = { N: "N", NORTH: "N", S: "S", SOUTH: "S", E: "E", EAST: "E", W: "W", WEST: "W", EX: "EX", EXT: "EX", EXTENSION: "EX" };
+  const normName = s => String(s || "").toUpperCase().replace(/[’'`.]/g, "").replace(/[-–,/]+/g, " ").replace(/\s+/g, " ").trim()
+    .replace(/(^| )SAINT(?= )/g, "$1ST").replace(/(^| )MOUNT(?= )/g, "$1MT");
+  const typeCanon = t => { const u = String(t || "").toUpperCase().replace(/[^A-Z]/g, ""); return STREET_TYPES[u] || u; };
+  // 路的类型：同一个缩写算 2 分；对不上缩写表时，首字母相同、短的字母按顺序都在长的里面（VSTA / VISTA、BDWY / BROADWAY）算 1 分
+  function typeScore(a, b) {
+    const x = typeCanon(a), y = typeCanon(b);
+    if (!x || !y) return 0;
+    if (x === y) return 2;
+    const [s, l] = x.length <= y.length ? [x, y] : [y, x];
+    if (s.length < 2 || s[0] !== l[0]) return 0;
+    let i = 0;
+    for (const ch of l) if (ch === s[i]) i++;
+    return i === s.length ? 1 : 0;
+  }
+  function matchRoad(roads, osmName) {
+    if (!Array.isArray(roads) || !roads.length) return null;
+    if (!roads._idx) {
+      roads._idx = new Map();
+      for (const r of roads) {
+        const k = normName(r.name);
+        if (!roads._idx.has(k)) roads._idx.set(k, []);
+        roads._idx.get(k).push(r);
+      }
+    }
+    const toks = normName(osmName).split(" ").filter(Boolean);
+    if (!toks.length) return null;
+    let suffix = null;
+    if (toks.length >= 3 && SUFFIX_WORDS[toks[toks.length - 1]]) suffix = SUFFIX_WORDS[toks.pop()];
+    // 两种读法：最后一个词是路的类型（Ogilvie Road）；或者整串都是路名、没有类型（The Esplanade、Broadway）
+    const reads = [{ name: toks.join(" "), type: null }];
+    if (toks.length >= 2) reads.push({ name: toks.slice(0, -1).join(" "), type: toks[toks.length - 1] });
+    let best = null, bestPts = 0;
+    for (const rd of reads) {
+      for (const r of roads._idx.get(rd.name) || []) {
+        let pts = (!rd.type && !r.type) ? 4 : (rd.type && r.type) ? typeScore(rd.type, r.type) * 2 : 0;
+        if (!pts) continue;
+        const rs = r.suffix ? (SUFFIX_WORDS[r.suffix.toUpperCase()] || r.suffix.toUpperCase()) : null;
+        if (rs === suffix) pts += 1;
+        if (pts > bestPts) { bestPts = pts; best = r; }
+      }
+    }
+    return best;
+  }
+
+  // 第 3 级的查询条件：有官方路名（road，来自 localityRoads）时按路名 + 类型 + 后缀精确查，
+  // 不会把同区的 Regent Avenue 和 Regent Way 混在一起；没有时退回只按路名查
+  function streetWhere(subEntry, rName, road) {
+    const f = ROAD_FIELDS[subEntry.state];
+    const col = c => (f.upper ? `UPPER(${c})` : c);
+    const val = v => `'${sq(f.upper ? String(v).toUpperCase() : v)}'`;
+    let where = `${f.loc}='${sq(locName(subEntry))}' AND ${col(f.name)}=${val(road ? road.name : rName)}`;
+    if (road) {
+      where += road.type ? ` AND ${col(f.type)}=${val(road.type)}` : ` AND (${f.type} IS NULL OR ${f.type}='')`;
+      where += road.suffix ? ` AND ${col(f.suffix)}=${val(road.suffix)}` : ` AND (${f.suffix} IS NULL OR ${f.suffix}='')`;
+    }
+    return where;
+  }
+  // 街名 → 路名 + 类型（第 3 级没有官方路名时用）
+  function splitStreet(streetDisplayName) {
+    const toks = String(streetDisplayName || "").toUpperCase().replace(/[’`]/g, "'").replace(/[.,]/g, " ").trim().split(/\s+/).filter(Boolean);
     let rType = null;
     if (toks.length > 1 && STREET_TYPES[toks[toks.length - 1]]) rType = STREET_TYPES[toks.pop()];
-    const rName = toks.join(" ");
+    return { rName: toks.join(" "), rType };
+  }
+  // 南澳地址查找：一次「街名 区名」最多给 50 个门牌
+  function saCandidates(single, max) {
+    const u = new URL(`${SAGEO}/findAddressCandidates`);
+    u.searchParams.set("SingleLine", single);
+    u.searchParams.set("outFields", "Addr_type,HouseNumber,StreetName,StreetType,Locality");
+    u.searchParams.set("maxLocations", String(max));
+    u.searchParams.set("outSR", "4326");
+    u.searchParams.set("f", "json");
+    return fetchTimeout(u.href, {}, 8000).then(r => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(j => j.candidates || []);
+  }
+  const saHit = (c, subEntry, rName, rType) => {
+    const a = c.attributes;
+    return !!(a && a.Addr_type === "Address" && a.HouseNumber && c.location
+      && String(a.Locality || "").toUpperCase() === subEntry.upper
+      && String(a.StreetName || "").toUpperCase() === rName
+      && (!rType || !a.StreetType || typeScore(a.StreetType, rType) > 0));
+  };
+
+  // 新州按街列门牌：地址字符串表（AddressString）没有坐标，而且按区名、路名查要 13 秒以上（这两个字段没有索引），
+  // 所以用门牌点图层（AddressPoint）：区的范围（空间索引，快）+ 地址字符串结尾「路名 类型 [后缀] 区名」，约 0.5 秒（2026-12-10 起）。
+  // 返回 [{ num, lat, lng }]；同一个门牌号有好几个单元（1/30、2/30）时留不带单元号的那个
+  const NSW_POINTS = `${NSW_SPATIAL}/NSW_Geocoded_Addressing_Theme/FeatureServer/1`;
+  async function nswStreetPoints(subEntry, rName, rType, road) {
+    const street = road ? [road.name, road.type, road.suffix].filter(Boolean).join(" ")
+                        : [rName, rType ? (STREET_FULL[rType] || rType) : ""].filter(Boolean).join(" ");
+    const tail = `${street} ${subEntry.upper}`;
+    const [w, s, e, n] = subEntry.bbox;
+    const rows = await arcQuery(NSW_POINTS, {
+      where: `address LIKE '% ${sq(tail)}'`,
+      geometry: { xmin: w - 0.002, ymin: s - 0.002, xmax: e + 0.002, ymax: n + 0.002, spatialReference: { wkid: 4326 } },
+      geometryType: "esriGeometryEnvelope", inSR: 4326, spatialRel: "esriSpatialRelIntersects",
+      outFields: "address,housenumber", returnGeometry: true, outSR: 4326, resultRecordCount: 2000
+    }, 12000);
+    const best = new Map();
+    for (const r of rows) {
+      if (!r._geom || r._geom.x == null || !r.housenumber) continue;
+      const addr = String(r.address || "").toUpperCase().trim();
+      if (addr.replace(/^\S+\s+/, "") !== tail) continue;   // 第一个词是门牌号（或 单元/门牌）：Lower Gibbes Street 不算 Gibbes Street
+      // 门牌号取地址第一个词「/」后面的部分（单元地址的 housenumber 是「1/3」这样的，不能当成 1 号）
+      const first = addr.split(" ")[0], isUnit = first.includes("/");
+      const num = first.split("/").pop();
+      if (!/^\d/.test(num)) continue;
+      const prev = best.get(num);
+      if (!prev || (prev.isUnit && !isUnit)) best.set(num, { num, isUnit, lat: r._geom.y, lng: r._geom.x, street: titleCase(street) });
+    }
+    return [...best.values()];
+  }
+
+  // 这条街在这个区里的门牌大概在哪：[[纬度, 经度], …]（第 2 级核对前几名的街旁边真有本区的门牌用；只要粗略位置，数据量小）；
+  // 服务出错会抛出。西澳是地块多边形：取简化后地块的内部点（和第 3 级一样的算法）
+  // 返回 [[纬度, 经度, 门牌号], …]（门牌号给第 2 级按单双号分两侧用，和第 3 级一样）
+  async function streetAddressPoints(subEntry, streetDisplayName, road) {
+    if (!subEntry || !streetDisplayName) return [];
+    const { rName, rType } = splitStreet(streetDisplayName);
+    if (!rName) return [];
+    const state = subEntry.state;
+    if (state === "SA") {
+      const dispStreet = titleCase([rName, rType ? (STREET_FULL[rType] || rType) : ""].filter(Boolean).join(" "));
+      const hit = c => saHit(c, subEntry, rName, rType), toPt = c => [c.location.y, c.location.x, c.attributes.HouseNumber];
+      const cands = await saCandidates(`${dispStreet} ${subEntry.upper}`, 50);
+      let pts = cands.filter(hit).map(toPt);
+      // 南澳地址查询只给最多 50 个候选，而且会偏向一侧（例 Norwood 的 Edward Street 给的 43 个全是单号，实际双号也有 7 个）：
+      // 只有单号（或只有双号）时，再用第 3 级同一套查法（按 1、2、6、11…80 号分几次查）把这条街的门牌补全；还是只有一种，
+      // 才算这条街只有一侧有门牌（例 Norwood 的 Sheppards Lane 只有 2、4 号）。只查「2 号」不够：Edward Street 的双号从大号开始。
+      // 补查出错时 sideUnknown = true，第 2 级不判断只有一侧
+      const par = new Set(pts.map(p => parseInt(p[2], 10) % 2).filter(x => x === 0 || x === 1));
+      let sideUnknown = false;
+      if (par.size === 1) {
+        try { pts = pts.concat((await listStreetAddresses(subEntry, streetDisplayName, road)).map(a => [a.lat, a.lng, a.num])); }
+        catch (e) { sideUnknown = true; }
+      }
+      pts.sample = true;   // 单双号的个数不准，不能按比例判断，只能看有没有
+      pts.sideUnknown = sideUnknown;
+      return pts;
+    }
+    if (state === "NSW") return (await nswStreetPoints(subEntry, rName, rType, road)).map(p => [p.lat, p.lng, p.num]);
+    const f = ROAD_FIELDS[state];
+    if (!f) return [];
+    const where = `${streetWhere(subEntry, rName, road)} AND ${f.num} IS NOT NULL`;
+    if (state === "QLD") {
+      const rows = await arcQuery(f.url, { where, outFields: `latitude,longitude,${f.num}`, resultRecordCount: 400 }, 10000);
+      const pts = rows.filter(a => a.latitude && a.longitude).map(a => [+a.latitude, +a.longitude, a[f.num]]);
+      if (rows.exceeded) pts.sample = true;   // 超过 400 个只拿到一部分
+      return pts;
+    }
+    const rows = await arcQuery(f.url, { where, outFields: f.num, returnGeometry: true, outSR: 4326, geometryPrecision: 6, resultRecordCount: 400,
+                                         ...(state === "WA" ? { maxAllowableOffset: 0.00005 } : {}) }, 10000);
+    const out = [];
+    for (const r of rows) {
+      const g = r._geom;
+      if (!g) continue;
+      if (g.rings && g.rings.length) { const pt = interiorPoint(simplifyRing(mainRing(g))); out.push([pt[1], pt[0], r[f.num]]); }
+      else if (g.x != null && g.y != null) out.push([g.y, g.x, r[f.num]]);
+    }
+    if (rows.exceeded) out.sample = true;   // 超过 400 个只拿到一部分
+    return out;
+  }
+
+  // 按「州 + 区名 + 街名」一次性列出整条街真实存在的门牌号与坐标（供反向 AI 找房第 3 级“精确到几号”用）
+  // road：第 2 级对上的官方路名 { name, type, suffix }（2026-12-10 起），有就按它精确查
+  async function listStreetAddresses(subEntry, streetDisplayName, road = null) {
+    if (!subEntry || !streetDisplayName) return [];
+    const state = subEntry.state;
+    const { rName, rType } = splitStreet(streetDisplayName);
     if (!rName) return [];
     const out = new Map();
     const pushItem = (numRaw, streetStr, lat, lng, ring = null) => {
@@ -692,7 +930,7 @@
     const dispStreet = titleCase([rName, rType ? (STREET_FULL[rType] || rType) : ""].filter(Boolean).join(" "));
     try {
       if (state === "WA") {
-        const where = `locality='${sq(subEntry.upper)}' AND road_name='${sq(rName)}'`;
+        const where = streetWhere(subEntry, rName, road);
         const rows = await arcQuery(EP.WA_ADDR, { where, outFields: WA_FIELDS, returnGeometry: true, outSR: 4326, resultRecordCount: 400 }, 10000);
         for (const r of rows) {
           if (!r.road_number_1 || !r._geom || !r._geom.rings || !r._geom.rings.length) continue;
@@ -702,21 +940,11 @@
           pushItem(r.road_number_1, stName || dispStreet, pt[1], pt[0], mr);
         }
       } else if (state === "NSW") {
-        const rows = await arcQuery(EP.NSW_ADDR, {
-          where: `suburbname='${sq(subEntry.upper)}' AND roadname='${sq(rName)}'`,
-          outFields: "housenumberfirst,housenumberfirstsuffix,roadname,roadtype",
-          returnGeometry: true, outSR: 4326, resultRecordCount: 400
-        }, 10000);
-        for (const r of rows) {
-          if (!r.housenumberfirst || !r._geom || r._geom.x == null) continue;
-          const num = `${r.housenumberfirst}${r.housenumberfirstsuffix || ""}`;
-          const stName = titleCase([r.roadname, r.roadtype].filter(Boolean).join(" "));
-          pushItem(num, stName || dispStreet, r._geom.y, r._geom.x);
-        }
+        // 以前查的地址字符串表没有坐标，这里一个门牌都留不下（新州第 3 级一直查不到门牌），2026-12-10 改查门牌点图层
+        for (const p of await nswStreetPoints(subEntry, rName, rType, road)) pushItem(p.num, p.street || dispStreet, p.lat, p.lng);
       } else if (state === "VIC") {
-        const loc = subEntry.q || subEntry.upper;
         const rows = await arcQuery(EP.VIC_ADDR, {
-          where: `locality_name='${sq(loc)}' AND road_name='${sq(rName)}'`,
+          where: streetWhere(subEntry, rName, road),
           outFields: "house_prefix_1,house_number_1,house_suffix_1,road_name,road_type",
           returnGeometry: true, outSR: 4326, resultRecordCount: 400
         }, 10000);
@@ -728,7 +956,7 @@
         }
       } else if (state === "QLD") {
         const rows = await arcQuery(EP.QLD_ADDR, {
-          where: `UPPER(locality)='${sq(subEntry.upper)}' AND UPPER(street_name)='${sq(rName)}'`,
+          where: streetWhere(subEntry, rName, road),
           outFields: "street_no_1,street_no_1_suffix,street_name,street_type,latitude,longitude",
           resultRecordCount: 400
         }, 10000);
@@ -740,7 +968,7 @@
         }
       } else if (state === "TAS") {
         const rows = await arcQuery(EP.TAS_ADDR, {
-          where: `LOCALITY='${sq(subEntry.upper)}' AND STREET='${sq(rName)}'`,
+          where: streetWhere(subEntry, rName, road),
           outFields: "ST_NO_FROM,NO1_SUFFIX,STREET,ST_TYPE",
           returnGeometry: true, outSR: 4326, resultRecordCount: 400
         }, 10000);
@@ -751,27 +979,22 @@
           pushItem(num, stName || dispStreet, a._geom.y, a._geom.x);
         }
       } else if (state === "SA") {
-        const probes = [1, 2, 6, 11, 18, 25, 34, 45, 60, 80];
-        const lists = await Promise.all(probes.map(n => {
-          const u = new URL(`${SAGEO}/findAddressCandidates`);
-          u.searchParams.set("SingleLine", `${n} ${dispStreet} ${subEntry.upper}`);
-          u.searchParams.set("outFields", "Addr_type,HouseNumber,StreetName,StreetType,Locality");
-          u.searchParams.set("maxLocations", "12");
-          u.searchParams.set("outSR", "4326");
-          u.searchParams.set("f", "json");
-          return fetchTimeout(u.href, {}, 8000).then(r => r.json()).then(j => j.candidates || []).catch(() => []);
-        }));
-        for (const c of lists.flat()) {
-          const a = c.attributes;
-          if (!a || a.Addr_type !== "Address" || !a.HouseNumber || !c.location) continue;
-          if (String(a.Locality || "").toUpperCase() !== subEntry.upper) continue;
-          if (String(a.StreetName || "").toUpperCase() !== rName) continue;
-          pushItem(a.HouseNumber, dispStreet, c.location.y, c.location.x);
+        // 不带门牌号查一次（最多 50 个），再按几个门牌号各查一次补全；只留这个区、这条路（类型也要对上）的
+        const probes = [null, 1, 2, 6, 11, 18, 25, 34, 45, 60, 80];
+        const lists = await Promise.all(probes.map(n =>
+          saCandidates(`${n == null ? "" : n + " "}${dispStreet} ${subEntry.upper}`, n == null ? 50 : 12).catch(() => null)));
+        if (lists.every(l => l === null)) throw new Error("SA geocoder did not respond");
+        for (const c of lists.filter(Boolean).flat()) {
+          if (!saHit(c, subEntry, rName, rType)) continue;
+          pushItem(c.attributes.HouseNumber, dispStreet, c.location.y, c.location.x);
         }
       }
-    } catch (e) {}
+    } catch (e) {
+      // 服务没回应（超时、出错）和「真的没有门牌」分开说（2026-12-10 起；以前都显示成查不到门牌）
+      throw new Error(T(`${state} 州政府地址服务这次没有回应，请稍后再点一次。`, `The ${state} government address service did not respond — please try again shortly.`));
+    }
     return [...out.values()].sort((a, b) => a.numInt - b.numInt);
   }
 
-  window.GEPAddr = { search, lookupAt, listStreetAddresses, parseInput, loadSuburbIndex };
+  window.GEPAddr = { search, lookupAt, listStreetAddresses, parseInput, loadSuburbIndex, suburbBoundary, localityRoads, matchRoad, streetAddressPoints };
 })();

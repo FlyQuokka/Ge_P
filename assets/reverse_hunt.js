@@ -315,26 +315,92 @@
     throw new Error(T("周边路网服务暂时繁忙，请点一次重试", "Street map service is busy — click again to retry") + (lastErr ? ` (${lastErr.message || "timeout"})` : ""));
   }
 
+  // ---------- 区界：判断一个点在不在区里，把街切成区内的几段（2026-12-10 加） ----------
+  const segDist = (px, py, a, b) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy;
+    const t = L ? Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / L)) : 0;
+    return Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy);
+  };
+  // rings：米坐标的区界（奇偶规则，飞地和挖空的部分都对）；离区界 tol 米以内也算在区里
+  function makeInside(rings, tol) {
+    return pt => {
+      if (!pt) return false;
+      const [x, y] = pt;
+      let inside = false;
+      for (const ring of rings) {
+        for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+          const [xi, yi] = ring[i], [xj, yj] = ring[j];
+          if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+        }
+      }
+      if (inside) return true;
+      for (const ring of rings) {
+        for (let i = 0; i + 1 < ring.length; i++) {
+          const a = ring[i], b = ring[i + 1];
+          if (Math.min(a[0], b[0]) - tol > x || Math.max(a[0], b[0]) + tol < x || Math.min(a[1], b[1]) - tol > y || Math.max(a[1], b[1]) + tol < y) continue;
+          if (segDist(x, y, a, b) <= tol) return true;
+        }
+      }
+      return false;
+    };
+  }
+  // 一条折线按每 10 米取点，留下连续落在区里的几段
+  function clipLine(pts, keep) {
+    const out = [];
+    let cur = [];
+    const flush = () => { if (cur.length >= 2) out.push(cur); cur = []; };
+    const add = p => { if (keep(p)) cur.push(p); else flush(); };
+    for (let i = 0; i < pts.length; i++) {
+      if (i > 0) {
+        const q = pts[i - 1], p = pts[i], n = Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / 10);
+        for (let k = 1; k < n; k++) add([q[0] + (p[0] - q[0]) * k / n, q[1] + (p[1] - q[1]) * k / n]);
+      }
+      add(pts[i]);
+    }
+    flush();
+    return out;
+  }
+  const lineLen = segs => segs.reduce((s, seg) => {
+    for (let i = 0; i + 1 < seg.length; i++) s += Math.hypot(seg[i + 1][0] - seg[i][0], seg[i + 1][1] - seg[i][1]);
+    return s;
+  }, 0);
+
   // ---------- 第 2 级：区内筛好街 + 峦头避煞 ----------
   async function scanSuburbStreets({ subEntry, people, period, profile }) {
-    const FS = window.FengShui;
+    const FS = window.FengShui, Addr = window.GEPAddr;
     const prof = profile || buildFamilyProfile(people, period);
     const b = subEntry.bbox;
     const cLng = (b[0] + b[2]) / 2, cLat = (b[1] + b[3]) / 2;
     const decl = FS.declination(cLat, cLng);
 
-    const [osmRes, elevData] = await Promise.all([
+    // 区界和区里有门牌的路（州政府）与路网、地形一起查；roads：数组 = 整区路名单，null = 这个州没有（南澳），undefined = 这次没查到。
+    // 州政府服务最多等 25 秒（新州的路名单一般要 13 秒左右），等不到就当这次没查到，走下面的退路，不让整页卡住
+    const capped = (p, fallback) => Promise.race([p.catch(() => fallback), new Promise(r => setTimeout(() => r(fallback), 25000))]);
+    const [osmRes, elevData, bound, roads] = await Promise.all([
       fetchSuburbOsm(b),
-      FS.fetchElevation(cLat, cLng).catch(() => null)
+      FS.fetchElevation(cLat, cLng).catch(() => null),
+      Addr && Addr.suburbBoundary ? capped(Addr.suburbBoundary(subEntry), null) : null,
+      Addr && Addr.localityRoads ? capped(Addr.localityRoads(subEntry), undefined) : undefined
     ]);
+    const roadList = Array.isArray(roads) && roads.length ? roads : null;
+    if (!bound && !roadList) {
+      throw new Error(T("州政府的区界和门牌地址服务这次没有回应，没法确认哪些街在这个区里，请稍后再点一次。",
+                        "The state boundary and address services did not respond, so the streets can't be checked against this suburb — please try again shortly."));
+    }
     const elements = osmRes ? osmRes.elements : [];
     const P = FS.projector(cLat, cLng);
     const parsed = FS.parseOsm(elements, P);
 
-    // 边界框（略扩 150 米避免切掉界路），换算到以区中心为原点的米坐标
-    const [minX, minY] = P(b[1], b[0]), [maxX, maxY] = P(b[3], b[2]);
-    const pad = 120;
-    const inSuburb = pt => pt && pt[0] >= minX - pad && pt[0] <= maxX + pad && pt[1] >= minY - pad && pt[1] <= maxY + pad;
+    // 哪些路段在区里：有区界就按州政府的区界（离区界 20 米内也算：区界常常就画在路中间，界路两边的房子各属一个区，第 3 级只查本区的门牌）；
+    // 区界这次没查到时才退回区的外接矩形，再靠下面的门牌路名单把邻区的街去掉
+    let inSuburb;
+    if (bound) {
+      inSuburb = makeInside(bound.rings.map(r => r.map(([x, y]) => P(y, x))), 20);
+    } else {
+      const [minX, minY] = P(b[1], b[0]), [maxX, maxY] = P(b[3], b[2]);
+      const pad = 120;
+      inSuburb = pt => pt && pt[0] >= minX - pad && pt[0] <= maxX + pad && pt[1] >= minY - pad && pt[1] <= maxY + pad;
+    }
 
     // 汇总嫌恶设施、主干道、铁路与水体，供逐街做峦头加减分
     const badPois = [];
@@ -350,35 +416,73 @@
     const rails = parsed.rails;
     const waters = parsed.waters;
 
-    // 聚合区内住宅街道（按路名合并折线段）
+    // 聚合区内住宅街道（按路名合并折线段，只留区内的部分）；有整区门牌路名单时，对不上的街（在邻区、或这个区里这条街没有门牌）不列
     const RES_HWY = new Set(["residential", "living_street", "unclassified", "tertiary"]);
-    const streetMap = new Map();
+    const streetMap = new Map(), roadOf = new Map(), notHere = new Set();
     for (const r of parsed.roads) {
       const hwy = (r.tags || {}).highway;
       if (!RES_HWY.has(hwy) || !r.name) continue;
-      if (/^(unnamed|service|driveway)/i.test(r.name)) continue;
+      const nm = r.name.trim();
+      if (/^(unnamed|service|driveway)/i.test(nm)) continue;
       const segPts = (r.pts || []).filter(Boolean);
-      if (segPts.length < 2 || !segPts.some(inSuburb)) continue;
-      const key = r.name.trim().toUpperCase();
-      if (!streetMap.has(key)) streetMap.set(key, { name: r.name.trim(), hwy, segments: [], rawSegs: [] });
+      if (segPts.length < 2) continue;
+      const pieces = clipLine(segPts, inSuburb);
+      if (!pieces.length) continue;
+      if (!roadOf.has(nm)) roadOf.set(nm, roadList ? Addr.matchRoad(roadList, nm) : null);
+      const road = roadOf.get(nm);
+      if (roadList && !road && !roadList.partial) { notHere.add(nm.toUpperCase()); continue; }
+      // 同一条官方路名的几种写法（Mount View Tce / Mt View Terrace）合成一条
+      const key = road ? `R|${road.name}|${road.type || ""}|${road.suffix || ""}` : `O|${nm.toUpperCase()}`;
+      if (!streetMap.has(key)) streetMap.set(key, { name: nm, hwy, road, segments: [], fullSegments: [], rawSegs: [] });
       const entry = streetMap.get(key);
-      entry.segments.push(segPts);
+      entry.segments.push(...pieces);
+      entry.fullSegments.push(segPts);
       if (r.raw && r.raw[0]) entry.rawSegs.push(r.raw[0]);
     }
 
+    // 卡片第一行：两侧都有房子时说较好的那一侧；本区门牌（几乎）都在一侧时说那一侧。
+    // 对过门牌的街写明是单号还是双号那侧（parity），和第 3 级的「单号侧 / 双号侧」对得上
+    const oriPro = (ori, oneSide, parity) => {
+      const pz = parity === "odd" ? "（单号）" : parity === "even" ? "（双号）" : "";
+      const pe = parity === "odd" ? " (odd numbers)" : parity === "even" ? " (even numbers)" : "";
+      return ori.isWsw
+        ? (oneSide ? T(`本区门牌所在的这一侧${pz}房屋天然成「${FS.periodName(period)}旺山旺向」（${ori.shortLabel}）`, `The side with this suburb's houses${pe} naturally forms a ${FS.periodName(period)} prosperous chart (${ori.shortLabel})`)
+                   : T(`一侧${pz}房屋天然成「${FS.periodName(period)}旺山旺向」（${ori.shortLabel}）`, `One side${pe} naturally forms a ${FS.periodName(period)} prosperous chart (${ori.shortLabel})`))
+        : (oneSide ? T(`本区门牌所在的这一侧${pz}天然朝向：${ori.label}`, `Side with this suburb's houses${pe} faces: ${ori.label}`)
+                   : T(`优选侧${pz}天然朝向：${ori.label}`, `Best side${pe} faces: ${ori.label}`));
+    };
+
+    // 街的主导走向：找长度最多的方向（前后 15° 内的小段都算），只在这 ±15° 内加权平均（2026-12-10 起）。
+    // 以前整条街平均，一头拐弯的街会被拐弯那段带偏。没对过门牌的街按它推两侧朝向；对过门牌的前 8 条再按真实门牌改（见下面）
+    const mainAxis = brgs => {
+      const fd = (a, b) => { const d = ((a - b) % 180 + 180) % 180; return Math.min(d, 180 - d); };
+      let bestC = 0, bestL = -1;
+      for (let c = 0; c < 180; c += 2.5) {
+        let L = 0;
+        for (const [b, len] of brgs) if (fd(b, c) <= 15) L += len;
+        if (L > bestL) { bestL = L; bestC = c; }
+      }
+      let s2 = 0, c2 = 0;
+      for (const [b, len] of brgs) {
+        if (fd(b, bestC) > 15) continue;
+        const r = b * Math.PI / 90;   // 两倍角，0° 和 180° 是同一个走向
+        s2 += len * Math.sin(r); c2 += len * Math.cos(r);
+      }
+      return +FS.norm(Math.atan2(s2, c2) * 90 / Math.PI).toFixed(1);
+    };
+
     const streets = [];
     for (const st of streetMap.values()) {
-      // 计算街道总长度、主导走向（双向折叠到 0..180° 加权平均）与中心点
-      let totalLen = 0, sumCos2 = 0, sumSin2 = 0, sumX = 0, sumY = 0, nPts = 0;
+      // 计算街道总长度、主导走向与中心点
+      let totalLen = 0, sumX = 0, sumY = 0, nPts = 0;
+      const brgs = [];   // [走向（度，双向折叠到 0..180）, 长度]
       for (const seg of st.segments) {
         for (let i = 0; i + 1 < seg.length; i++) {
           const [x1, y1] = seg[i], [x2, y2] = seg[i + 1];
           const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
           if (len < 2) continue;
-          const brg = Math.atan2(dx, dy); // 弧度，正北=0 顺时针
+          brgs.push([((Math.atan2(dx, dy) * 180 / Math.PI) % 180 + 180) % 180, len]);   // 正北=0 顺时针
           totalLen += len;
-          sumCos2 += len * Math.cos(2 * brg);
-          sumSin2 += len * Math.sin(2 * brg);
           sumX += (x1 + x2) / 2 * len;
           sumY += (y1 + y2) / 2 * len;
           nPts += len;
@@ -386,7 +490,7 @@
       }
       if (totalLen < 45 || !nPts) continue; // 跳过极短小巷
       const cx = sumX / nPts, cy = sumY / nPts;
-      const roadAxisTrue = FS.norm((Math.atan2(sumSin2, sumCos2) / 2) * 180 / Math.PI);
+      const roadAxisTrue = mainAxis(brgs);
       // 街道两侧住宅的天然朝向（垂直指向马路中心）：一侧朝 roadAxis+90°，对侧朝 roadAxis-90°
       const faceTrueA = FS.norm(roadAxisTrue + 90), faceTrueB = FS.norm(roadAxisTrue + 270);
       const idxA = Math.floor(FS.norm(faceTrueA - decl + 7.5) / 15) % 24;
@@ -449,31 +553,117 @@
                     `Water (${bestWater.name}) ~${Math.round(bestWater.d)} m to the ${FS.dirName(wDir)}${isLing ? " — zero-spirit wealth sector" : ""}`));
       }
 
-      if (bestOri.isWsw) pros.unshift(T(`一侧房屋天然成「${FS.periodName(period)}旺山旺向」（${bestOri.shortLabel}）`, `One side naturally forms a ${FS.periodName(period)} prosperous chart (${bestOri.shortLabel})`));
-      else pros.unshift(T(`优选侧天然朝向：${bestOri.label}`, `Best side orientation: ${bestOri.label}`));
+      pros.unshift(oriPro(bestOri, false));
 
       const streetScore = Math.max(20, Math.min(99, Math.round(bestOri.score + formDelta)));
       const sideDiff = Math.abs(oriA.score - oriB.score);
       const centerLL = [cLat + cy / 110540, cLng + cx / (111320 * Math.cos(cLat * Math.PI / 180))];
 
+      // 这条街有一部分在邻区（查到的路网里区外还有 40 米以上）：长度、走向、中心点只按区内的部分算
+      const fullLen = lineLen(st.fullSegments);
       streets.push({
         name: st.name,
+        road: st.road || null,           // 州政府门牌地址库里的路名（第 3 级按它查门牌）
         lengthM: Math.round(totalLen),
+        partOutside: fullLen - totalLen > 40,
         lat: +centerLL[0].toFixed(6),
         lng: +centerLL[1].toFixed(6),
         roadAxisTrue: +roadAxisTrue.toFixed(1),
         bestOri,
         otherOri,
         sideDiff,
+        oriA,                            // 沿走向左手一侧的房子（朝 走向+90°）
+        oriB,                            // 右手一侧（朝 走向+270°）
+        formDelta,
         score: streetScore,
         pros,
         cautions,
         segments: st.segments,
+        fullSegments: st.fullSegments,
         rawSegs: st.rawSegs
       });
     }
 
     streets.sort((a, b) => (b.score - a.score) || (b.lengthM - a.lengthM));
+
+    // 页面显示的前 8 条逐条向州政府地址服务核对：这条街评的这一段旁边 80 米内要真有本区的门牌（第 3 级也只评这些门牌）。
+    // 例：Booragoon 和 Ardross 的界路 Almondbury Road，路边的房子都属 Ardross，Booragoon 只有两个离路 120 米以上的大地块，不列。
+    // 南澳没有整区路名单，也靠这一步去掉别区的街。凑够 8 条为止，最多问 24 条；服务出错的那条照留（不因为网络问题删街）
+    const nearStretch = (st, lat, lng) => {
+      const [x, y] = P(lat, lng);
+      return st.segments.some(seg => { const n = FS.nearestOnLine(seg, x, y); return n && n.d <= 80; });
+    };
+    // 本区每个门牌的真实朝向，和第 3 级同一个算法：门牌点 → 整条街路中线上最近的点；按单双号分两侧（和第 3 级一样）。
+    // 离路中线 1.5 米内的分不清朝哪边，不算；没有门牌号的不算。同一个号有几个点的（塔州常见：Sandy Bay 的 Rose Court 13 号有 3 个点）
+    // 只算第一个，和第 3 级一样，不然多点的那几户会把「主要朝向」带偏
+    const angGap = (a, b) => Math.abs(((a - b) % 360 + 540) % 360 - 180);
+    const parityFaces = (st, pts) => {
+      const odd = [], even = [], seen = new Set();
+      for (const [lat, lng, num] of pts) {
+        const key = String(num == null ? "" : num).trim().toUpperCase();
+        const n = parseInt(key, 10);
+        if (!(n > 0) || seen.has(key)) continue;
+        seen.add(key);
+        if (!nearStretch(st, lat, lng)) continue;
+        const [x, y] = P(lat, lng);
+        let road = null;
+        for (const sg of (st.fullSegments || st.segments)) { const r = FS.nearestOnLine(sg, x, y); if (r && (!road || r.d < road.d)) road = r; }
+        if (!road || road.d <= 1.5) continue;
+        (n % 2 ? odd : even).push(FS.norm(Math.atan2(road.x - x, road.y - y) * 180 / Math.PI));
+      }
+      return { odd, even };
+    };
+    // 一侧房子最多的那个朝向（和第 3 级「主要朝向」同一个算法：24 山里出现最多的）
+    const mainOri = faces => {
+      const counts = new Map();
+      for (const f of faces) { const i = Math.floor(FS.norm(f - decl + 7.5) / 15) % 24; counts.set(i, (counts.get(i) || 0) + 1); }
+      return prof.orientations[[...counts.entries()].sort((p, q) => (q[1] - p[1]) || (p[0] - q[0]))[0][0]];   // 一样多时取 24 山序号小的（第 3 级同一个规则）
+    };
+    // 地址服务卡住时不一直等：一批 4 条全部出错就停，整个核对最多 25 秒
+    let checks = 0;
+    const until = Date.now() + 25000;
+    while (Addr && Addr.streetAddressPoints && checks < 24 && Date.now() < until) {
+      const todo = streets.filter(s => !s.noAddr).slice(0, 8).filter(s => s.addrChecked === undefined).slice(0, 4);
+      if (!todo.length) break;
+      checks += todo.length;
+      const res = await Promise.all(todo.map(s => Addr.streetAddressPoints(subEntry, s.name, s.road).catch(() => null)));
+      todo.forEach((s, k) => {
+        s.addrChecked = res[k] ? res[k].some(([lat, lng]) => nearStretch(s, lat, lng)) : null;
+        if (s.addrChecked === false) { s.noAddr = true; notHere.add(s.name.toUpperCase()); return; }
+        if (!s.addrChecked) return;
+        // 两侧的朝向改按本区房子的真实朝向：单号、双号两侧各取房子最多的那个朝向（和第 3 级「主要朝向」同一个算法），
+        // 卡片写的朝向就是第 3 级那一侧的主要朝向。以前按街的走向推，弯街、拐弯的街会差一格
+        // （例 Disney Street 卡片写坐辛向乙约 105°，房子大多坐酉向卯约 90°）。
+        // 只拿到一侧的门牌（南澳的样本）时，另一侧还按走向推
+        const { odd, even } = parityFaces(s, res[k]);
+        if (!odd.length && !even.length) return;
+        const axisOpp = ori => (angGap(s.oriA.magDeg, ori.magDeg) > 90 ? s.oriA : s.oriB);
+        const oddO = odd.length ? mainOri(odd) : axisOpp(mainOri(even));
+        const evenO = even.length ? mainOri(even) : axisOpp(mainOri(odd));
+        // 本区门牌都在（或几乎都在，另一侧不超过 15%）街的一侧（界街：例 Sicklemore Street 单号属 Brentwood、双号属 Booragoon；
+        // 或对面是公园、河边：例 Booragoon 的 Shadbolt Street 19 个门牌 17 个是双号）：
+        // 只按这一侧朝向评分，不拿邻区那一侧、或只有一两户的那一侧的好朝向来排名。
+        // 只有两三个门牌时要全在同一侧（例 Applecross 的 Stack Lane 两个门牌都在朝向较差的那一侧）。
+        // 只拿到一部分门牌（南澳的地址查询、或超过 400 个）时单双号的个数不准，不按比例判断，只在另一种一个都没有时才算只有一侧
+        // （南澳缺一种时会按第 3 级的查法补全，见 au_address.js 的 streetAddressPoints）
+        const a = odd.length, b = even.length;
+        const one = a + b >= 2 && !res[k].sideUnknown &&
+          (Math.min(a, b) === 0 || (!res[k].sample && Math.min(a, b) <= 0.15 * (a + b)));
+        const bestIsOdd = one ? a > b : oddO.score >= evenO.score;
+        const best = bestIsOdd ? oddO : evenO;
+        s.oneSide = one;
+        s.bestOri = best;
+        s.otherOri = bestIsOdd ? evenO : oddO;
+        s.bestParity = bestIsOdd ? "odd" : "even";
+        s.sideDiff = one ? 0 : Math.abs(oddO.score - evenO.score);
+        s.score = Math.max(20, Math.min(99, Math.round(best.score + s.formDelta)));
+        s.pros[0] = oriPro(best, one, s.bestParity);
+      });
+      if (res.every(r => r === null)) break;
+      streets.sort((a, b) => (b.score - a.score) || (b.lengthM - a.lengthM));   // 改了分数的街可能掉出前 8，后面的补上再核对
+    }
+    const listed = streets.filter(s => !s.noAddr);
+
     return {
       subEntry,
       centerLat: cLat,
@@ -482,7 +672,11 @@
       osmElements: elements,
       osmServer: osmRes ? osmRes.server : "",
       elevData,
-      streets
+      byBoundary: !!bound,                 // true = 按州政府区界切；false = 区界没查到，退回外接矩形 + 门牌路名单
+      byRoadList: !!roadList && !roadList.partial,
+      excludedCount: notHere.size,         // 查到的路网里、因为不在这个区（或这个区没有它的门牌）没列的街
+      addrAllChecked: listed.slice(0, 8).every(s => s.addrChecked === true),   // 页面显示的前 8 条都对过门牌（地址服务没回应时为 false）
+      streets: listed
     };
   }
 
@@ -490,10 +684,21 @@
   async function scanStreetNumbers({ subEntry, streetObj, suburbScan, people, period, profile }) {
     const FS = window.FengShui, Addr = window.GEPAddr;
     const prof = profile || buildFamilyProfile(people, period);
-    const addrs = await Addr.listStreetAddresses(subEntry, streetObj.name);
-    if (!addrs.length) return { street: streetObj, numbers: [], oddSummary: null, evenSummary: null, empty: true };
+    // 按第 2 级对上的州政府路名查（2026-12-10 起），只查这个区的门牌
+    const allAddrs = await Addr.listStreetAddresses(subEntry, streetObj.name, streetObj.road || null);
+    if (!allAddrs.length) return { street: streetObj, numbers: [], oddSummary: null, evenSummary: null, empty: true };
 
     const P = FS.projector(suburbScan.centerLat, suburbScan.centerLng);
+    // 只评第 2 级评过的那一段（区内的住宅街部分）旁边 80 米内的门牌：同一条路车多的大路段（secondary 以上）、
+    // 或超出这次查的路网范围的那一段，第 2 级没有评，离这一段又远，朝向会算错（2026-12-10 起；以前整条路的门牌都评）
+    const nearSeg = item => {
+      const [hx, hy] = P(item.lat, item.lng);
+      return streetObj.segments.some(seg => { const n = FS.nearestOnLine(seg, hx, hy); return n && n.d <= 80; });
+    };
+    const addrs = allAddrs.filter(nearSeg);
+    const otherCount = allAddrs.length - addrs.length;
+    // 本区的门牌都不在这一段旁边（第 2 级前 8 名已经核对过，一般不会出现）：不拿远处的门牌硬算朝向
+    if (!addrs.length) return { street: streetObj, numbers: [], oddSummary: null, evenSummary: null, empty: true, otherCount };
     // 门牌梅花用“数 + 时”起卦，时辰用现在的（和风水页 ④ 选“门牌号”时一样）；换个时辰卦可能不同，这是梅花本来的做法，不是错误
     const now = new Date();
     const hb = Math.floor((now.getHours() + 1) / 2) % 12;
@@ -501,8 +706,9 @@
     // 对街上每个真实门牌算：房屋点→最近道路中心线的真实朝向、正向飞星与全家八字紫微配合、门牌梅花 + 河图尾数、以及丁字路冲/反弓排查
     const evaluated = addrs.slice(0, 140).map(item => {
       const [hx, hy] = P(item.lat, item.lng);
+      // 门前的路用整条街（含区外的部分；区边上的房子离区外那一段可能更近）
       let bestRoadPt = null;
-      for (const seg of streetObj.segments) {
+      for (const seg of (streetObj.fullSegments || streetObj.segments)) {
         const n = FS.nearestOnLine(seg, hx, hy);
         if (n && (!bestRoadPt || n.d < bestRoadPt.d)) bestRoadPt = n;
       }
@@ -564,7 +770,7 @@
       // 众数朝向
       const counts = new Map();
       for (const x of list) counts.set(x.ori.index, (counts.get(x.ori.index) || 0) + 1);
-      const topOriIdx = [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0];
+      const topOriIdx = [...counts.entries()].sort((a, b) => (b[1] - a[1]) || (a[0] - b[0]))[0][0];   // 一样多时取 24 山序号小的（第 2 级同一个规则）
       return { count: list.length, avgScore: avg, mainOri: prof.orientations[topOriIdx] };
     };
     const oddList = evaluated.filter(x => x.isOdd), evenList = evaluated.filter(x => !x.isOdd);
@@ -576,6 +782,7 @@
     return {
       street: streetObj,
       totalCount: evaluated.length,
+      otherCount,                        // 同一条路、同一个区里，不在评的这一段旁边、没有评的门牌数
       oddSummary,
       evenSummary,
       recommended: ranked.filter(x => !x.hasSha).slice(0, 10),

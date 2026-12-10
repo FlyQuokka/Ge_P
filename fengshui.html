@@ -216,6 +216,10 @@
   /* 手机上“磁北/真北”两个按钮太长：允许按钮里的字换行，盘面设置不撑出屏幕 */
   .luo-panel { grid-template-columns: minmax(0, 1fr); }
   .luo-panel .seg button { white-space: normal; }
+  /* 英文时房型按钮的字长：手机上（375 宽）「Apartment / Flat」和单元提示里「Multi-storey Apartment …」会超出屏幕，允许按钮里的字换行 */
+  #propTypeSeg { max-width: 100%; }
+  #propTypeSeg button, .btn[data-set-pt] { white-space: normal; }
+  .btn[data-set-pt] { text-align: left; }
 
   /* 反向 AI 选房（三级漏斗） */
   .rev-jump { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--c-red-bg); border: 1px solid rgba(200, 64, 42, 0.25);
@@ -654,8 +658,8 @@
 <script src="assets/birth.js?v=3"></script>
 <script src="assets/ziwei.js?v=3"></script>
 <script src="assets/fengshui.js?v=16"></script>
-<script src="assets/au_address.js?v=6"></script>
-<script src="assets/reverse_hunt.js?v=7"></script>
+<script src="assets/au_address.js?v=7"></script>
+<script src="assets/reverse_hunt.js?v=8"></script>
 <script src="assets/floorplan.js?v=7"></script>
 <script>
 "use strict";
@@ -2815,7 +2819,9 @@ function renderReverseStage2() {
     return `<div class="rev-card${revState.activeStIdx === idx ? " active" : ""}">
       <div class="rev-top"><b>${idx + 1}. ${esc(stItem.name)}</b>
         <span class="rev-score">${stItem.score}<small style="font-size:11.5px;font-weight:500;color:var(--muted)"> / 100</small></span></div>
-      <div class="rev-meta">${T(`全长约 ${stItem.lengthM} m · 道路走向 ${stItem.roadAxisTrue}°`, `Length ~${stItem.lengthM} m · axis ${stItem.roadAxisTrue}°`)}${stItem.sideDiff >= 8 ? ` · <b>${T("单双号两侧吉凶差大", "180° sides differ strongly")}</b>` : ""}</div>
+      <div class="rev-meta">${stItem.partOutside
+        ? T(`区内长约 ${stItem.lengthM} m（这条街另一部分在邻区，不算）`, `~${stItem.lengthM} m inside the suburb (the rest is in a neighbouring suburb)`)
+        : T(`全长约 ${stItem.lengthM} m`, `Length ~${stItem.lengthM} m`)} · ${T(`道路走向 ${stItem.roadAxisTrue}°`, `axis ${stItem.roadAxisTrue}°`)}${stItem.oneSide ? ` · <b>${T("本区门牌（几乎）都在街的一侧，只按这一侧评", "(almost) all addresses here are on one side — rated on that side")}</b>` : stItem.sideDiff >= 8 ? ` · <b>${T("单双号两侧吉凶差大", "180° sides differ strongly")}</b>` : ""}</div>
       <div style="font-size:12.5px">${prosHtml}${warnHtml}</div>
       <div class="rev-actions">
         <button type="button" class="btn small primary" data-rev-st-idx="${idx}">${T("③ 查这条街推荐几号 →", "3. Check house numbers →")}</button>
@@ -2827,7 +2833,15 @@ function renderReverseStage2() {
     <h3>${T(`第 2 级 · ${sub.n} (${sub.state} ${sub.p}) 区内优选住宅街（共筛查 ${s2.streets.length} 条街）`,
             `Stage 2 · Top Residential Streets in ${sub.n} (${s2.streets.length} streets analysed)`)}</h3>
     <p class="hint">${T("已按街道两侧房屋天然坐向（旺山旺向 + 全家喜用）、安静度、水景吉位，以及避开主干道/铁路/变电站/医院墓地排序。",
-                        "Ranked by natural house orientations (prosperous charts + family elements), street quietness, water alignment, and distance from main roads, rail and negative facilities.")}</p>
+                        "Ranked by natural house orientations (prosperous charts + family elements), street quietness, water alignment, and distance from main roads, rail and negative facilities.")}
+      ${s2.byBoundary && s2.addrAllChecked
+        ? T(`只列这个区里的街：按州政府公开的区界，并对过州政府门牌地址库，下面每条街评的这一段旁边都有 ${esc(sub.n)} 的门牌${s2.excludedCount ? `（去掉了 ${s2.excludedCount} 条在邻区、或在这个区里没有门牌的街）` : ""}。`,
+            `Only streets inside this suburb are listed: checked against the official state suburb boundary and the state address records — each street below has ${esc(sub.n)} addresses along the rated stretch${s2.excludedCount ? ` (${s2.excludedCount} ${s2.excludedCount === 1 ? "street" : "streets"} in neighbouring suburbs or without addresses here ${s2.excludedCount === 1 ? "was" : "were"} left out)` : ""}.`)
+        : s2.byBoundary
+        ? T(`只列这个区里的街：按州政府公开的区界切${s2.excludedCount ? `（去掉了 ${s2.excludedCount} 条在邻区、或在这个区里没有门牌的街）` : ""}；州政府门牌地址库这次没有及时回应，下面有的街没能再逐条核对门牌，第 3 级查不到时请稍后再点一次。`,
+            `Only streets inside this suburb are listed, cut by the official state suburb boundary${s2.excludedCount ? ` (${s2.excludedCount} ${s2.excludedCount === 1 ? "street" : "streets"} in neighbouring suburbs or without addresses here ${s2.excludedCount === 1 ? "was" : "were"} left out)` : ""}. The state address service was slow this time, so some streets below could not be checked address by address — if stage 3 finds nothing, try again shortly.`)
+        : T(`州政府区界这次没查到，已按门牌地址库只留在 ${esc(sub.n)} 有门牌的街${s2.excludedCount ? `（去掉了 ${s2.excludedCount} 条）` : ""}；街的长度可能含邻区的一段。`,
+            `The state boundary service did not respond, so streets were kept only if the address records list them in ${esc(sub.n)}${s2.excludedCount ? ` (${s2.excludedCount} left out)` : ""}; lengths may include a stretch in a neighbouring suburb.`)}</p>
     <div class="rev-grid">${cards}</div>
   </div>`;
 }
@@ -2861,8 +2875,11 @@ function renderReverseStage3() {
   const sub = s2.subEntry, stName = s3.street.name;
   if (s3.empty) {
     box.innerHTML = `<div class="rev-stage"><h3>${esc(stName)}, ${esc(sub.n)}</h3>
-      <p class="none">${T("在州政府公开地址库中未查到这条街的独立门牌记录（可能是新建道路或路名缩写不同），你可在上方第 1 步直接搜索或在航拍图点选屋顶详测。",
-                          "No individual street numbers returned from the state address service for this street name — you can inspect roofs directly on the aerial map in step 1.")}</p></div>`;
+      <p class="none">${s3.otherCount
+        ? T(`州政府地址库里这条街在 ${esc(sub.n)} 的 ${s3.otherCount} 个门牌都不在第 2 级评的这一段旁边（例如在车多的大路段、或是离路很远的大地块），没有可以推荐的门牌。你可在上方第 1 步直接搜索或在航拍图点选屋顶详测。`,
+            `${s3.otherCount === 1 ? `The only ${esc(sub.n)} address on this street is` : `The ${s3.otherCount} ${esc(sub.n)} addresses on this street are all`} away from the stretch rated in stage 2 (for example on a busier main-road section, or large lots set far back), so there are no numbers to recommend. You can inspect roofs directly on the aerial map in step 1.`)
+        : T("在州政府公开地址库中未查到这条街的独立门牌记录（可能是新建道路或路名缩写不同），你可在上方第 1 步直接搜索或在航拍图点选屋顶详测。",
+            "No individual street numbers returned from the state address service for this street name — you can inspect roofs directly on the aerial map in step 1.")}</p></div>`;
     return;
   }
 
@@ -2903,6 +2920,8 @@ function renderReverseStage3() {
             `Stage 3 · Recommended House Numbers on ${stName}, ${sub.n} (${s3.totalCount} official addresses tested)`)}</h3>
     <p class="hint">${T("结合政府地籍坐标算出的门前真实朝向、单双号分侧、逐号路冲排查、门牌梅花卦象与河图尾数选出。注：若是后屋（Battle-axe）或单元房且大门朝车道开，带入第 1 步后微调红色箭头即可。",
                         "Scored using official address coordinates, street-side facing, per-lot road-rush checks, Meihua number hexagrams and Hetu digits. For rear/battle-axe units with side doors, load into step 1 and adjust the facing arrow.")}</p>
+    ${s3.otherCount ? `<p class="hint">${T(`这条街在 ${esc(sub.n)} 另有 ${s3.otherCount} 个门牌在第 2 级没有评的路段上（例如车多的大路段），离上面评的这一段太远，没有一起评。`,
+                                         `${s3.otherCount} more ${esc(sub.n)} ${s3.otherCount === 1 ? "address on this street lies" : "addresses on this street lie"} along a stretch stage 2 did not rate (for example a busier main-road section), so ${s3.otherCount === 1 ? "it is" : "they are"} not scored here.`)}</p>` : ""}
     ${sideHtml}
     <div class="rev-grid">${numCards}</div>
     ${avoidHtml}
