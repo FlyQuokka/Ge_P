@@ -13,9 +13,16 @@ DIR    = "data/househunt"
 FAILED = []
 Dir.mkdir(DIR) unless Dir.exist?(DIR)
 
-def download(url, binary: false)
+# 下载失败后等多久再试（秒）：一共试 4 次。2026-12-10 以前是 3 次、每次隔 5 秒，
+# 维州 ArcGIS 查询慢的那几天（12-09、12-10）在 GitHub 上连着失败，本机过一会儿再试就好了
+RETRY_WAITS = [10, 30, 60]
+# 这些状态码说明文件不在或不让下载，再试也一样，不重试（也不绕过）
+NO_RETRY = %w[401 403 404 410]
+
+def download(url, binary: false, waits: RETRY_WAITS)
   uri = URI(url)
-  3.times do
+  why = "重定向太多"
+  (waits.size + 1).times do |i|
     begin
       res = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https", open_timeout: 30, read_timeout: 300) do |http|
         http.get(uri.request_uri, "User-Agent" => "Mozilla/5.0")
@@ -25,11 +32,19 @@ def download(url, binary: false)
         next
       end
       return binary ? res.body : res.body.force_encoding("UTF-8") if res.is_a?(Net::HTTPSuccess)
+      why = "HTTP #{res.code}"
+      if NO_RETRY.include?(res.code)
+        warn "  下载失败（#{why}，不重试）：#{url}"
+        return nil
+      end
     rescue StandardError => e
-      warn "  下载出错 #{e.class}：#{url}"
+      why = "#{e.class}"
     end
-    sleep 5
+    break if i == waits.size
+    warn "  下载出错（#{why}），#{waits[i]} 秒后再试：#{url}"
+    sleep waits[i]
   end
+  warn "  下载失败（#{why}，试了 #{waits.size + 1} 次）：#{url}"
   nil
 end
 
@@ -44,11 +59,25 @@ rescue StandardError
   nil
 end
 
-def get_json(url)
-  text = download(url) or raise "下载失败：#{url}"
-  j = JSON.parse(text)
-  raise j["error"]["message"].to_s if j.is_a?(Hash) && j["error"]
-  j
+# ArcGIS 查询太慢时，服务器常常回 200 加 {"error":{"code":500,"message":""}}（没有说明原因），
+# 所以这种回答也隔一会儿再试（20、40 秒）；说明是没权限或找不到的（403、404、498、499）不重试
+def get_json(url, tries: 3, waits: RETRY_WAITS)
+  tries.times do |i|
+    text = download(url, waits: waits) or raise "下载失败：#{url}"
+    j = begin
+      JSON.parse(text)
+    rescue JSON::ParserError
+      { "error" => { "message" => "回来的不是 JSON（#{text[0, 60].gsub(/\s+/, " ")}…）" } }
+    end
+    return j unless j.is_a?(Hash) && j["error"]
+    e = j["error"].is_a?(Hash) ? j["error"] : { "message" => j["error"].to_s }
+    msg = [e["message"], *Array(e["details"])].map(&:to_s).reject(&:empty?).join("；")
+    msg = "没有说明原因，多半是查询太慢" if msg.empty?
+    msg = "错误 #{e["code"]}：#{msg}" if e["code"]
+    raise "#{msg}：#{url}" if i == tries - 1 || %w[403 404 498 499].include?(e["code"].to_s)
+    warn "  服务器回答出错（#{msg}），#{20 * (i + 1)} 秒后再试：#{url}"
+    sleep 20 * (i + 1)
+  end
 end
 
 # 查询 ArcGIS 图层的全部结果（一次最多 2000 条，自动翻页）
@@ -290,7 +319,8 @@ ABS_SA2_LAYER = "https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/SA2/MapSer
 def abs_sa2_at((x, y))
   q = { f: "json", geometry: "#{x},#{y}", geometryType: "esriGeometryPoint", inSR: 4326,
         spatialRel: "esriSpatialRelIntersects", outFields: "sa2_code_2021", returnGeometry: false }
-  f = (get_json("#{ABS_SA2_LAYER}/query?" + URI.encode_www_form(q))["features"] || [])[0]
+  # 一次最多查 80 个点，所以不要等太久（和以前一样：最多试 3 次、隔 5 秒）
+  f = (get_json("#{ABS_SA2_LAYER}/query?" + URI.encode_www_form(q), tries: 1, waits: [5, 5])["features"] || [])[0]
   f && f["attributes"].values.first.to_s
 end
 
