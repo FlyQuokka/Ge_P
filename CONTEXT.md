@@ -1426,6 +1426,10 @@ ruby scripts/update_longrun.rb
   没对过门牌的街走向改取长度最多的方向；② 英文手机宽度时第 1 步房型按钮超出屏幕。另外南澳只有单号或只有双号时按第 3 级的查法补全，英文单复数改对。
   本机复测：第 2 级前 8 条卡片写的朝向和第 3 级那一侧的「主要朝向」比对，Brentwood、Mount Pleasant、Booragoon、Applecross、Chatswood、Toowong、Sandy Bay、Norwood
   共 64 条全部一样（改之前 Disney Street、Orana Crescent、Muir Place、Rose Court、Saint Canice Avenue、Sheppards Lane 等对不上）；维州门牌服务还是时好时坏（Box Hill 的 Parkside Avenue 查到 33 个门牌，都在 Box Hill）。
+  已上传（7df515a）。线上测试（github.io 真页面）：Mount Pleasant、Brentwood、Chatswood、Toowong、Norwood、Sandy Bay 前 8 条共 48 条：第 3 级都有门牌、都写本区、
+  卡片朝向和第 3 级那一侧的主要朝向全部一样；维州 Box Hill 这次门牌服务部分恢复，Bedford Street、Parkside Avenue、Acacia Street 核对通过、朝向一样，
+  其余几条没来得及核对（页面照实说明），Surrey Drive 第 3 级提示「6 个门牌都不在评的这一段旁边」。线上英文手机宽度 Mount Pleasant、中文手机宽度 Brentwood 点过，页面不超出 375 宽。
+  测试改动的浏览器存储（github.io 和本机测试地址）都已恢复原样。
 - 2026-12-10（四，每日运行检查）：#45 里维州区域名单失败的是另一个查询——维州邮编边界（Vicmap_Admin 第 14 层，带边界，每页 1000 个），
   GitHub 上连试 3 次都没拿到（`download` 只在网络出错时打印原因，服务器回了错误状态码时什么都不打印，所以看不到是哪种错误）；
   同一个网址在本机 23 秒拿到（1.3 MB）。前一天（#43、#44）失败的是地址统计查询。两次都是维州 ArcGIS 查询太慢 / 出错、脚本重试太少。
