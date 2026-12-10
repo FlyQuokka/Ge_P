@@ -11,6 +11,7 @@ on:
   # 允许在 GitHub 网页上手动点 "Run workflow" 立即运行
   workflow_dispatch:
 
+# 只给「改仓库内容」这一项权限（存新数据要用），其他权限（议题、拉取请求、包、部署……）都没有
 permissions:
   contents: write
 
@@ -19,7 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        # 钉死在 v5.1.0 这个具体版本（写版本号的话，别人改了 v5 标签就会换成别的代码；2026-12-10 防火墙一起加）
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
 
       # ① 月度数据：realestate.com.au (PropTrack) Home Price Index，每月初发布
       - name: Update monthly data (realestate.com.au PropTrack)

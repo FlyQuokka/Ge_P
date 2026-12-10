@@ -1,0 +1,28 @@
+# 网站防火墙检查（2026-12-10 加入）：每次有人改了网页或程序并上传，就检查每一页的防火墙规则还在不在、
+# HTML 里有没有直接写程序、外部库有没有完整性校验（详见 scripts/site_guard.rb）。
+# 不通过时这次运行显示红色 ✗，GitHub 会发邮件提醒。本机的提交前检查（git 钩子）管不到在 GitHub 网页上直接改的情况，这里补上。
+name: Site guard
+
+on:
+  push:
+    paths:
+      - "*.html"
+      - "assets/**"
+      - "scripts/site_guard.rb"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+# 只读：检查不需要改任何东西
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Check content security policy on every page
+        run: ruby scripts/site_guard.rb check

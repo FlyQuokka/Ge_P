@@ -51,6 +51,10 @@ Ge_P/                              ← 仓库根目录
 │   ├── fengshui.js                ← 风水模块：罗盘、磁偏角、坐向、玄空飞星、梅花易数、峦头分析、全家八字+紫微评分与分房建议，和找房页面的接口
 │   ├── au_address.js              ← 澳洲六州官方门牌地址、地块边界与整街门牌列表查询（风水页搜门牌、地图反查、反向找房第 3 级用，2026-12-01 加入；2026-12-10 起也查区界和区里有门牌的路，给反向找房第 2 级用）
 │   ├── reverse_hunt.js            ← 反向 AI 选房：按全家八字 + 紫微从城市立极点筛区 → 区内筛好街与峦头 → 街道精筛门牌号（2026-12-01 加入）
+│   ├── pages/                     ← 各页自己的程序（2026-12-10 网站防火墙起从 HTML 里搬出来，内容一字没改）：`index.js`、`houseprices.js`、`househunt.js`、`fengshui.js`、
+│   │                                `mingli.js` …… 每页一个同名文件；另有 `househunt_head.js`、`houseprices_head.js`（页面显示前先定买 / 租）、`houseprices_mode.js`、
+│   │                                `houseprices_lang.js`。本文件里说「某页里的 XXX 函数 / 常量」，现在都在这个文件里
+│   ├── apply_lang.js              ← 每页标题栏后面那一句 `GEP.applyLang();`（以前直接写在 HTML 里）
 │   ├── floorplan.js               ← 平面公寓 / Unit 精准定位与户型图罗盘叠加模块：单元号识别、大楼四面正交轴线（含地块主边零网络回退）、本地户型图归北/屋心/阳台/入户门测量与飞星叠加、双立向对照与河图楼层五行（风水页用，2026-12-08 加入）
 │   └── favicon.svg                ← 网站图标
 ├── data/
@@ -122,11 +126,13 @@ Ge_P/                              ← 仓库根目录
 │   ├── update_rent.rb             ← 更新房价页和找房页「租房」的数据（data/rent/：各州押金和租金数据、ABS 租金指数；由 Actions 运行，2026-12-07 加入）
 │   ├── update_bonds.rb            ← 更新国债页的数据（data/bonds/；由 Actions 运行，2026-12-09 加入）
 │   ├── update_rates.rb            ← 更新利率页的数据（data/rates/；由 Actions 运行，要排在 update_bonds.rb 之后，2026-12-09 加入）
+│   ├── site_guard.rb              ← 网站防火墙和个人信息守卫（2026-12-10 加入，见「网站防火墙和个人信息」一节）：fix / check / privacy / install-hooks
 │   ├── build_suburb_sa2.rb        ← 一次性生成 data/househunt/suburb_sa2.json（区 → 统计区对照，手动运行，约 5 分钟）
 │   └── track_failures.rb          ← 记录各数据源连续失败几天，连续 3 天才报警（写 data/run_status.json）
 └── .github/
     └── workflows/
-        └── update-data.yml        ← 定时任务：每天运行一次
+        ├── update-data.yml        ← 定时任务：每天运行一次
+        └── site-guard.yml         ← 有人上传网页或程序时检查防火墙规则还在（只读，2026-12-10 加入）
 ```
 
 没有需要安装的东西，也没有"编译"步骤。`data/` 里的文件都不用手改。
@@ -787,11 +793,47 @@ Ge_P/                              ← 仓库根目录
   **2026-12-09（国债页改成知识页）起**：`tools.js` 是 `?v=14`（首页国债卡片的说明改了；10 个页面都改了）。
   **2026-12-09（利率页）起**：`tools.js` 是 `?v=15`、`site.js` 是 `?v=7`（导航和首页加「利率」，`site.js` 加了 `percent` 图标；11 个页面都改了）。
   **2026-12-10（反向选房只列本区的街）起**：`au_address.js` 是 `?v=7`、`reverse_hunt.js` 是 `?v=8`（两个都只有风水页引用）。
+  **2026-12-10（网站防火墙）起**：各页自己的程序搬进 `assets/pages/<页名>.js`，都从 `?v=1` 开始；`assets/apply_lang.js` 是 `?v=1`（10 个页面引用）。
+  改了 `assets/pages/` 里的文件，同样把引用它那一页的版本号加 1。
 - **加一个新工具**（例如股票）：① 新建页面（照着现有页面的开头和 header）；② 在 `tools.js` 的 `GEP_PAGES` 加一行，`GEP_TOOLS` 里那一项改成 `live` 并填上 `href`；
   ③ 想在首页卡片上显示数字，就在 `index.html` 的 `METRICS` 里加一个同名函数；④ 需要每天更新数据的话，照着其他 `scripts/update_*.rb` 写脚本，
   在 `.github/workflows/update-data.yml` 加一步，并在 `scripts/track_failures.rb` 的 `SOURCES` 里登记（首页卡片的 `sources` 也填上）；
   ⑤ 页面上的文字都写中英文两种（见下方「中英文」），`tools.js` 里填 `label_en`、`name_en`、`desc_en`。
 - 房价页以前叫 `index.html`，现在是 `houseprices.html`。以前收藏的 `…/Ge_P/` 或 `…/Ge_P/index.html` 现在打开首页，从首页或顶部导航点「房价」进去。
+
+## 网站防火墙和个人信息（2026-12-10 加入）
+
+用户要求：给网站建防火墙，防止网络攻击反过来伤到自己的信息；Claude 取数据时时刻记住不能泄漏用户的信息。
+
+- **网站没有自己的服务器**（GitHub Pages），服务器那一层（流量攻击等）由 GitHub 负责，这里管不到。
+  真正会伤到用户信息的，是网页里被人塞进恶意程序：浏览器里存着出生资料（`ge_p_fengshui_birth`）、住址和朝向（`ge_p_fengshui`）、
+  找房候选清单（`ge_p_househunt`），恶意程序能读出来再发出去。来源可能是：地图数据里的名字（OpenStreetMap 谁都能改）、
+  外部图表 / 地图库被人改了、以后改代码时漏了转义。
+- **每一页的 `<head>` 里有一条「内容安全策略」**（`<meta http-equiv="Content-Security-Policy">`，浏览器执行的白名单），由 `scripts/site_guard.rb` 统一生成：
+  - 程序只能来自本站，和 3 个固定版本的外部库（Chart.js 4.4.1、Leaflet 1.9.4、Lightweight Charts 5.2.1），外加股票页用户点了才加载的 TradingView 图；
+    **HTML 里直接写的 `<script>…</script>`、标签上的 `onclick=` 之类、`eval`、`javascript:` 链接一律不执行**——就算哪里漏了转义，塞进来的代码也跑不起来；
+  - 只能连清单里的服务器（各州政府地图 / 地址 / 区界图层、ABS、OSM 地名和 Overpass、Open-Meteo），**别的网址一律连不上**——就算有恶意代码也没法把资料发出去；
+  - 不能改「基准网址」、不能提交表单、不能加载插件；样式（`style="…"`）还允许直接写，因为样式不能执行程序。
+  - 外部库加了**完整性校验**（`integrity`，和 cdnjs / jsDelivr 官方公布的校验值对过）：文件被人改过一个字节，浏览器就不执行。
+  - 点到别的网站时只告诉对方「从 flyquokka.github.io 来」（`referrer` 设置），不带具体页面和参数。
+- **以后改网页要守的规矩**（不守的话功能会被自己的防火墙拦住，浏览器控制台会显示 `Content-Security-Policy`）：
+  - 页面程序写在 `assets/pages/<页名>.js` 或其他 `assets/*.js` 里，用 `<script src="…?v=N">` 加载；**HTML 里不能再写 `<script>…</script>`**；
+  - 按钮等用 `addEventListener`，**不要在 HTML 或拼出来的 HTML 字符串里写 `onclick=` / `onerror=`**；不要用 `eval`、`new Function`；
+  - 外部来的文字（地图名字、地址、接口返回的任何字符串）放进 `innerHTML` 前照旧用 `esc()`；
+  - **网页要直接读一个新的服务器**（新的州政府图层、新接口）：把网址加到 `scripts/site_guard.rb` 的 `MAP_HOSTS`（地图图片 + 数据）或 `API_HOSTS`（只读数据），
+    再跑 `ruby scripts/site_guard.rb fix`（11 页一起更新）；**换外部库版本**：`LIBS` 和 `LIB_DIRS` 一起改，校验值用官方公布的；
+  - 改完跑 `ruby scripts/site_guard.rb check`；本机提交前的钩子、GitHub 上的 `site-guard.yml` 也会跑同一个检查（不通过显示红色 ✗，GitHub 会发邮件）。
+  - 只是链接（`<a href>`、`window.open`）不受白名单限制，不用加。
+- **个人信息**（`ruby scripts/site_guard.rb privacy`；本机 git 钩子用 `ruby scripts/site_guard.rb install-hooks` 装，钩子只在这台电脑上，不上传）：
+  - 仓库是公开的：**提交里的作者邮箱、文件内容、提交说明，任何人都看得到**。提交要用 GitHub 隐私邮箱（`编号+用户名@users.noreply.github.com`），
+    钩子会拦住用别的邮箱的提交和上传；
+  - 个人信息清单放在仓库外面：`~/.config/ge_p/private_patterns.txt`（一行一条，用户自己加真名、电话、住址等），提交前检查改动和说明里有没有这些字，
+    也查通用的邮箱地址和密钥（GitHub 令牌、私钥、API 密钥）；检查结果只说「第几条」，不把内容打印出来；
+  - 自动任务要用的联系方式放 GitHub 仓库的 Secrets（例如 `SEC_CONTACT`），不写进代码和数据；
+  - **Claude 取数据、测试时**：请求里（网址、参数、User-Agent、表单）不放用户的邮箱、名字、住址、出生资料；测试用公开的示范地址（例如 1 Queen St, Sandy Bay）
+    和假的出生日期，不用浏览器里存的用户资料；测试完把浏览器存储恢复原样。出生地查询（`birth.js`）本来就只发地名，不发出生日期时间。
+- **这一层管不到的**：GitHub Pages 不能设置响应头，所以「不许别的网站把本站嵌进去」（frame-ancestors）这条设不了（本站没有转账之类的敏感按钮，影响小）；
+  股票页的 TradingView 图是用户点了才加载的外部程序，加载后和本站程序权限一样；GitHub 账号本身的安全（两步验证等）要用户自己在 GitHub 设置里开。
 
 ## 中英文（2026-11-29 加入）
 
@@ -1409,6 +1451,20 @@ ruby scripts/update_longrun.rb
   塔州的 11 项检查、SES 全州洪水图按点查、学校名单网页现查、没有犯罪数据时的说明；首页找房卡片变成 6 个州；`tools.js` 升到 `?v=4`。
 - 2026-11-29：全站加入中英文切换（新增 `assets/i18n.js`；四个页面、`site.js`、`site.css`、`tools.js`、`fengshui.js`、`events.json`、`cities.json` 加了英文），
   共用文件升到 `?v=3`；找房页手机上选州按钮放不下（看不到「南澳」）的问题修好了。
+- 2026-12-10（四，网站防火墙）：用户要求给网站建防火墙，防止网络攻击反过来伤到自己的信息，并要求取数据时时刻不泄漏用户信息。
+  先查了一遍：① 仓库是公开的，以前 237 个提交的作者 / 提交人邮箱是用户的个人邮箱（`git log` 或 GitHub 的 `.patch` 网址谁都能看到）——这是现在真正已经泄漏的；
+  ② 网页没有任何内容安全策略，外部图表 / 地图库没有完整性校验，浏览器里存的出生资料、住址、找房清单在页面被塞进恶意代码时没有第二道防线；
+  ③ 自动任务只有定时和手动两种触发（没有拉取请求触发，不会跑别人的代码），权限只有改仓库内容，`SEC_CONTACT` 只在 Secrets 里；代码里没有个人信息、没有密钥。
+  做了：11 页的程序从 HTML 搬到 `assets/pages/`（逐字核对过和原来一样），每页加内容安全策略和 referrer 设置，外部库加完整性校验（`scripts/site_guard.rb fix`）；
+  新增 `scripts/site_guard.rb`（防火墙检查、个人信息检查、本机 git 钩子）和 `.github/workflows/site-guard.yml`；`update-data.yml` 的 checkout 钉死在 v5.1.0 的提交编号。
+  本机测试：模拟攻击（塞进页面的 `<script>`、`onerror=`、向外网发数据的 fetch 和图片）4 种都被浏览器拦住；11 页中英文都打开过，没有被误拦：
+  找房页六个州的航拍图和所有图层、六个州各查一个公开地址并加入候选，风水页搜地址 + 分析（Overpass、Open-Meteo）+ 五个州航拍图 + 反向选房，
+  命理页出生地查询和排盘，股票页 K 线和 TradingView 图，其他页图表。`site_guard.rb` 在临时仓库里测过：直接写的程序、onclick、eval、不在清单的外部文件、
+  缺校验都能查出来；钩子拦住了含令牌 / 个人信息的提交和用个人邮箱的上传。测试改动的浏览器存储已恢复。
+  用户同意后：这个仓库的提交邮箱改成 GitHub 隐私邮箱（只改本仓库的 git 设置）；建了本机的个人信息清单 `~/.config/ge_p/private_patterns.txt`（权限只有本人能读）；
+  装了本机钩子 pre-commit / commit-msg / pre-push。验证：现有全部改动通过检查；用旧邮箱的提交在上传前会被拦住；带 Co-Authored-By 的说明能通过。
+  以前 237 个提交里的个人邮箱没有改写历史（要强制上传、所有提交编号都会变，而且已经公开一个月），留给用户决定；
+  建议用户在 GitHub 设置 → Emails 勾选「Keep my email addresses private」和「Block command line pushes that expose my email」，并开两步验证。
 - 2026-12-10（四，反向选房只列本区的街）：用户截图：Mount Pleasant 第 2 级第 1 名是 Brentwood 的 Disney Street，点「③」查不到门牌。
   原因是第 2 级按区的外接矩形挑街（矩形把 Brentwood、Booragoon、Applecross 的街也包进来），第 3 级按「本区 + 路名」查当然查不到。
   改了：`au_address.js`（?v=7）加区界、区里有门牌的路名单、一条街本区门牌的位置；`reverse_hunt.js`（?v=8）按区界切街、对路名单、前 8 条逐条核对门牌、
