@@ -1465,6 +1465,11 @@ ruby scripts/update_longrun.rb
   装了本机钩子 pre-commit / commit-msg / pre-push。验证：现有全部改动通过检查；用旧邮箱的提交在上传前会被拦住；带 Co-Authored-By 的说明能通过。
   以前 237 个提交里的个人邮箱没有改写历史（要强制上传、所有提交编号都会变，而且已经公开一个月），留给用户决定；
   建议用户在 GitHub 设置 → Emails 勾选「Keep my email addresses private」和「Block command line pushes that expose my email」，并开两步验证。
+  已上传（4a05c3a，第一个用隐私邮箱的提交；提交和上传前的钩子都通过）。GitHub 上 Site guard 和 Pages 部署都成功。
+  线上测试（github.io 真页面）：模拟攻击 4 种都被拦住；11 页都打开过、没有被误拦——找房页六个州航拍图和全部图层（昆州山火图层有 12 块是对方服务器 404，和以前一样）、
+  六个州各查一个公开地址、维州加入候选；风水页搜地址 + 分析完成（Overpass、Open-Meteo）、五个州航拍图、反向选房 Mount Pleasant 和 Sandy Bay 到第 3 级；
+  命理页出生地查询和排盘（没勾「记住」，没存出生资料）；股票页 K 线和 TradingView 图；其他页图表。中文、375 宽度看过风水、找房、股票、首页，页面不超出屏幕。
+  测试改动的浏览器存储已恢复原样。
 - 2026-12-10（四，反向选房只列本区的街）：用户截图：Mount Pleasant 第 2 级第 1 名是 Brentwood 的 Disney Street，点「③」查不到门牌。
   原因是第 2 级按区的外接矩形挑街（矩形把 Brentwood、Booragoon、Applecross 的街也包进来），第 3 级按「本区 + 路名」查当然查不到。
   改了：`au_address.js`（?v=7）加区界、区里有门牌的路名单、一条街本区门牌的位置；`reverse_hunt.js`（?v=8）按区界切街、对路名单、前 8 条逐条核对门牌、
