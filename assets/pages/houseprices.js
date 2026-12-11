@@ -587,8 +587,8 @@ function renderTable() {
   const month = last(mSeries("Perth", "dwelling")).m;
   const first = mSeries("Perth", "dwelling")[0].m;
   document.getElementById("tableHint").textContent =
-    T(`${monthLabel(month)} · 独立屋、公寓与全部住宅实际买房中位价，按独立屋价格从高到低排列`,
-      `${monthLabel(month)} · actual median prices for houses, units and all dwellings, sorted by house price`);
+    T(`${monthLabel(month)} · 独立屋、公寓与全部住宅实际买房中位价，按独立屋价格从高到低排列；点城市名看它各区的房价`,
+      `${monthLabel(month)} · actual median prices for houses, units and all dwellings, sorted by house price; click a city to see its suburb prices`);
   document.getElementById("tablePeakNote").textContent =
     T(`月度 / 年度变化及「较近期高点」（${monthLabel(first)}以来）按全部住宅统计`,
       `Monthly / annual changes and 'vs recent peak' (since ${monthLabel(first)}) are for all dwellings`);
@@ -604,8 +604,10 @@ function renderTable() {
     const hv = latestVal(region, "house"), uv = latestVal(region, "unit");
     const peakCell = peak.atPeak ? T("处于高点", "At peak")
       : `${pct(peak.drop)}<span class="city-cn">(${T(peak.month.slice(2, 4) + "年" + Number(peak.month.slice(5)) + "月", GEP.fmt.monthName(Number(peak.month.slice(5))) + " " + peak.month.slice(2, 4))})</span>`;
+    const name = M_TOTALS[region] || GEP.en ? cn : region + `<span class="city-cn">${cn}</span>`;
+    // 城市名是按钮：点了看这个城市的各区房价（assets/pages/houseprices_suburbs.js 接手）
     return `<tr class="${cls}">
-      <td>${M_TOTALS[region] || GEP.en ? cn : region + `<span class="city-cn">${cn}</span>`}</td>
+      <td>${M_TOTALS[region] ? name : `<button type="button" class="city-link" data-city="${region}" title="${T("看这个城市各区的房价", "See this city's suburb prices")}">${name}</button>`}</td>
       <td>${money(hv)}</td>
       <td>${money(uv)}</td>
       <td>${money(p.v)}</td>

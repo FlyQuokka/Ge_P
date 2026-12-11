@@ -16,9 +16,20 @@
 #     sub:  { "APPLECROSS|6153": [[SA2 代码, 这个区在该 SA2 的百分比], …] } }   ← 区 → SA2 对照
 # 区 → SA2 对照来自 data/househunt/suburb_sa2.json（scripts/build_suburb_sa2.rb 一次性生成）；
 # suburbs.json 里有新区、对照表里还没有的，这里用 ABS 的公开地图服务按区范围中心点补上（每次最多 80 个），并写回对照表。
+#
+# 另外给房价页「各区房价」写（同一批下载的数字，全国八个首府 + 各州其他地区，北领地和首都领地也有）：
+#   data/suburbs/<GCCSA 代码>.json（例如 5GPER.json = 大珀斯）
+#     { source, years: [2015, …]（2015–2019 来自 data/suburbs/history.json，ABS 2016 年版统计区，只接上同一块地方的），
+#       region: { c, n, zh, h, hc, u, uc },
+#       sa2: { SA2 代码: { n, h, hc, u, uc, o: 1（有 2015–2019 的旧数字时）, s: [[区名, 邮编, 这个区在这里的百分比], …] } } }
+#   data/suburbs/index.json（搜索用）
+#     { years, regions: { GCCSA: [英文名, 中文名] },
+#       a: [[SA2 代码, 名称, GCCSA, 最新一年独立屋中位价, 最新一年联排 / 单元房中位价], …],
+#       s: [[区名, 邮编, a 里的序号, 百分比, 序号, 百分比, …], …] }   ← 区 → 统计区（北领地、首都领地没有区名单，只能按统计区名字搜）
 # 失败时保留原来的文件，最后报告失败。
 
 require_relative "househunt_lib"
+require "fileutils"
 
 ABS_API = "https://data.api.abs.gov.au/rest/data/ABS,ABS_REGIONAL_ASGS2021"
 MAP_FILE = "#{DIR}/suburb_sa2.json"
@@ -28,8 +39,13 @@ CITY_NAMES = {
   "3GBRI" => ["Greater Brisbane", "大布里斯班"], "3RQLD" => ["Rest of Qld", "昆州其他地区"],
   "4GADE" => ["Greater Adelaide", "大阿德莱德"], "4RSAU" => ["Rest of SA", "南澳其他地区"],
   "5GPER" => ["Greater Perth", "大珀斯"], "5RWAU" => ["Rest of WA", "西澳其他地区"],
-  "6GHOB" => ["Greater Hobart", "大霍巴特"], "6RTAS" => ["Rest of Tas.", "塔州其他地区"]
+  "6GHOB" => ["Greater Hobart", "大霍巴特"], "6RTAS" => ["Rest of Tas.", "塔州其他地区"],
+  "7GDAR" => ["Greater Darwin", "大达尔文"], "7RNTE" => ["Rest of NT", "北领地其他地区"],
+  "8ACTE" => ["Australian Capital Territory", "堪培拉（首都领地）"]
 }
+# 房价页「各区房价」用的文件（八个首府 + 各州其他地区，每个地区一个文件，加一个搜索用的总表）
+TRENDS_DIR = "data/suburbs"
+HISTORY_FILE = "#{TRENDS_DIR}/history.json"   # 2015–2019 年度的旧数字（scripts/build_sa2_history.rb 一次性生成）
 
 # 下载一种地区（SA2 或 GCCSA）的四项数字：{ 地区代码 => { "HOUSES_3" => { 年 => 值 } } }
 def abs_houses(region_type)
@@ -61,6 +77,70 @@ def write_blocks(path, meta, blocks)
   return false if File.exist?(path) && File.binread(path) == text.b
   File.write(path, text)
   true
+end
+
+# 房价页「各区房价」：每个首府 / 州其他地区一个文件，加搜索用的总表（格式见文件开头）
+def write_trends(map, sa2, city, years)
+  hist = File.exist?(HISTORY_FILE) ? JSON.parse(File.read(HISTORY_FILE)) : { "years" => [], "sa2" => {}, "city" => {} }
+  old_years = hist["years"].select { |y| y < years.first }
+  all_years = old_years + years
+  keys = { "h" => "HOUSES_3", "hc" => "HOUSES_2", "u" => "HOUSES_5", "uc" => "HOUSES_4" }
+  join = lambda do |old, rec|
+    keys.map do |k, m|
+      before = old_years.map { |y| old && old[k] ? old[k][hist["years"].index(y)] : nil }
+      [k, before + series(rec, m, years)]
+    end.to_h
+  end
+
+  # 区 → 统计区：各州 suburbs.json 里的区名（大小写照原样）和邮编
+  suburbs = []
+  ABS_STATES.each do |st, (_, dir)|
+    JSON.parse(File.read("#{dir}/suburbs.json")).each do |s|
+      w = map["states"][st][suburb_key(s)]
+      suburbs << [s["n"], s["p"].to_s, w] if w && !w.empty?
+    end
+  end
+  in_area = Hash.new { |h, k| h[k] = [] }
+  suburbs.each { |n, p, w| w.each { |code, pc| in_area[code] << [n, p, pc] if pc >= 5 } }
+
+  FileUtils.mkdir_p(TRENDS_DIR)
+  index_a = []
+  regions = {}
+  changed = 0
+  CITY_NAMES.each do |g, (en, zh)|
+    codes = map["sa2"].select { |_, (_, gg)| gg == g }.keys.sort
+    next if codes.empty? || !city.key?(g)
+    areas = {}
+    codes.each do |c|
+      a = { "n" => map["sa2"][c][0] }.merge(join.call(hist["sa2"][c], sa2[c]))
+      next if (a["h"] + a["u"]).compact.empty?   # 一直没有成交数字的（机场、工业区、公园等）不列
+      a["o"] = 1 if hist["sa2"].key?(c)
+      s = in_area[c].sort_by { |n, _, pc| [-pc, n] }
+      a["s"] = s unless s.empty?
+      areas[c] = a
+      index_a << [c, a["n"], g, a["h"].last, a["u"].last]
+    end
+    region = { "c" => g, "n" => en, "zh" => zh }.merge(join.call(hist["city"][g], city[g]))
+    meta = { "source" => "ABS Data by Region (ABS_REGIONAL_ASGS2021; 2015-2019: ABS_REGIONAL_ASGS2016), CC BY 4.0",
+             "years" => all_years, "region" => region }
+    changed += 1 if write_blocks("#{TRENDS_DIR}/#{g}.json", meta, "sa2" => areas)
+    regions[g] = [en, zh]
+  end
+
+  pos = index_a.each_with_index.map { |r, i| [r[0], i] }.to_h
+  index_s = suburbs.map do |n, p, w|
+    links = w.select { |code, _| pos.key?(code) }.first(3)
+    links.empty? ? nil : [n, p] + links.flat_map { |code, pc| [pos[code], pc] }
+  end.compact.sort_by { |r| [r[0], r[1]] }
+  text = "{\n  \"years\": #{JSON.generate(all_years)},\n  \"regions\": #{JSON.generate(regions)},\n" \
+         "  \"a\": [\n#{index_a.map { |r| "    #{JSON.generate(r)}" }.join(",\n")}\n  ],\n" \
+         "  \"s\": [\n#{index_s.map { |r| "    #{JSON.generate(r)}" }.join(",\n")}\n  ]\n}\n"
+  path = "#{TRENDS_DIR}/index.json"
+  unless File.exist?(path) && File.binread(path) == text.b
+    File.write(path, text)
+    changed += 1
+  end
+  puts "房价页各区房价：#{regions.size} 个地区、#{index_a.size} 个统计区、#{index_s.size} 个区（#{changed} 个文件有变化）"
 end
 
 step("区域房价（ABS）") do
@@ -112,6 +192,8 @@ step("区域房价（ABS）") do
     with = areas.count { |_, a| a["h"].last }
     puts "#{st}：#{areas.size} 个统计区（#{with} 个有 #{years.last} 年度独立屋中位价），#{sub.size}/#{subs.size} 个区对上#{changed ? "" : "（没有变化）"}"
   end
+
+  write_trends(map, sa2, city, years)
 end
 
 abort "这些项目下载失败，已保留旧数据：#{FAILED.join('、')}" unless FAILED.empty?

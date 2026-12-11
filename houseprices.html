@@ -128,10 +128,92 @@
   .tile .unit { font-size: 16px; font-weight: 500; color: var(--ink-2); margin-left: 4px; letter-spacing: 0; }
   .rent-note { margin-top: 12px; }
 
+  /* 各城市表格：点城市名看它的各区房价 */
+  .city-link { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
+               text-decoration: underline dotted var(--axis); text-underline-offset: 4px; }
+  .city-link:hover { color: var(--series-1); text-decoration-color: currentColor; }
+  .link-btn { font: inherit; font-size: 13px; font-weight: 500; color: var(--series-1); background: none; border: 0; padding: 2px 0; cursor: pointer; }
+  .link-btn:hover { text-decoration: underline; }
+  .sub-more { display: inline-flex; gap: 16px; }
+
+  /* 各区房价：搜索框和下拉提示 */
+  .sub-search { position: relative; margin: 2px 0 14px; }
+  .sub-search input {
+    width: 100%; font: inherit; font-size: 15px; padding: 9px 12px 9px 36px; border-radius: 10px;
+    border: 1px solid var(--axis); background: var(--surface); color: var(--ink); -webkit-appearance: none; appearance: none;
+  }
+  .sub-search input:focus { outline: 2px solid var(--c-blue); outline-offset: 0; border-color: transparent; }
+  .sub-search-ic { position: absolute; left: 11px; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; pointer-events: none;
+                   fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+  .sub-suggest {
+    position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
+    background: var(--surface); border: 1px solid var(--axis); border-radius: 10px; box-shadow: var(--shadow-2);
+    max-height: min(380px, 60vh); overflow-y: auto;
+  }
+  .sub-suggest li { padding: 7px 10px; border-radius: 7px; cursor: pointer; display: flex; flex-direction: column; gap: 1px; }
+  .sub-suggest li[aria-selected="true"], .sub-suggest li:hover { background: var(--highlight); }
+  .sub-suggest .sg-main { color: var(--ink); font-weight: 600; }
+  .sub-suggest .sg-pc { color: var(--muted); font-weight: 400; margin-left: 6px; font-size: 13px; }
+  .sub-suggest .sg-sub { color: var(--ink-2); font-size: 12.5px; }
+  .sub-suggest li.sg-info { cursor: default; color: var(--ink-2); font-size: 13px; background: none; }
+
+  /* 各区房价：列表 */
+  .sub-table td.nm { white-space: normal; min-width: 150px; }
+  .sub-name { font: inherit; font-weight: 550; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  .sub-name:hover { color: var(--series-1); text-decoration: underline; }
+  .sub-table tr.on td { background: var(--highlight); }
+  .sub-table .few { color: var(--muted); margin-left: 2px; }
+  .sub-table td.c-spark { padding-top: 4px; padding-bottom: 4px; }
+  .sub-table th.srt { color: var(--ink); }
+  .sub-empty { text-align: left !important; color: var(--muted); white-space: normal !important; }
+  .spark { display: block; margin-left: auto; overflow: visible; }
+  .spark path { fill: none; stroke: var(--series-1); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  .spark circle { fill: var(--series-1); }
+  .spark.u path { stroke: var(--series-2); }
+  .spark.u circle { fill: var(--series-2); }
+  .sub-note, .sub-now-note { margin-top: 8px; }
+  .sub-now-note { margin: -4px 0 8px; }
+
+  /* 各区房价：选中一个区以后的详细框 */
+  .sub-detail { border: 1px solid var(--axis); border-radius: var(--radius-sm); padding: 16px; margin: 0 0 16px; background: var(--page); }
+  .sub-detail-head { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .sub-detail h3 { font-size: 20px; margin: 0 0 2px; letter-spacing: -0.01em; }
+  .sub-detail .hint b { color: var(--ink-2); font-weight: 600; }
+  .sub-close { font: inherit; font-size: 13px; color: var(--ink-2); background: var(--surface); border: 1px solid var(--border);
+               border-radius: 8px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  .sub-close:hover { color: var(--ink); border-color: var(--axis); }
+  .sub-split { font-size: 13px; color: var(--ink-2); margin: 0 0 10px; padding: 8px 10px; border-radius: 8px; background: var(--highlight); }
+  .sub-split .link-btn { font-size: 13px; }
+  .sub-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .sub-stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; }
+  .sub-stat .label { color: var(--ink-2); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .sub-stat .label i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+  .sub-stat .value { font-size: 26px; font-weight: 650; letter-spacing: -0.02em; margin: 2px 0 4px; font-variant-numeric: tabular-nums; }
+  .sub-stat .value small { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+  .sub-stat .line { font-size: 13px; color: var(--ink-2); margin-top: 3px; }
+  .sub-stat .line b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sub-stat .deltas { font-size: 13px; margin-top: 6px; }
+  .sub-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13px; }
+  .sub-links a { color: var(--series-1); text-decoration: none; font-weight: 500; }
+  .sub-links a:hover { text-decoration: underline; }
+  .sub-detail .chart-box { height: 280px; }
+  .sub-detail .sub-foot { margin-top: 8px; }
+
   @media (max-width: 520px) {
     .tile .value { font-size: 30px; }
     .chart-box { height: 250px; }
     .mode-seg button { padding: 6px 14px; }
+    /* 手机上列表只留区域、走势、中位价、5 年（按哪一栏排序，那一栏也留着） */
+    .sub-table .c-1y:not(.srt), .sub-table .c-10y:not(.srt), .sub-table .c-n:not(.srt) { display: none; }
+    .sub-table th, .sub-table td { padding: 8px 5px; }
+    .sub-table th:first-child, .sub-table td:first-child { padding-left: 0; }
+    .sub-table th:last-child, .sub-table td:last-child { padding-right: 0; }
+    .sub-table td.nm { min-width: 92px; }
+    .sub-table .yr, .sub-table .arw, .sub-table.other .c-5y { display: none; }
+    .sub-detail { padding: 12px; margin-left: -4px; margin-right: -4px; }
+    .sub-detail h3 { font-size: 18px; }
+    .sub-stat .value { font-size: 24px; }
+    .sub-detail .chart-box { height: 240px; }
   }
 </style>
 </head>
@@ -182,6 +264,70 @@
     <div class="legend" id="monthlyLegend"></div>
     <div class="chart-box"><canvas id="monthlyChart"></canvas></div>
     <p class="price-gap strip-hint" id="monthlySummary"></p>
+  </section>
+
+  <!-- ========== 各区房价（ABS 每个统计区每个财年的成交中位价；跟着上面的城市走，也可以搜区名 / 邮编） ========== -->
+  <section class="card" id="subCard">
+    <div class="card-head">
+      <div>
+        <h2><span id="subRegionName">大珀斯</span> <span data-en="suburb prices">各区房价走势</span></h2>
+        <p class="hint" id="subHint" data-en="Median sale price in each statistical area (one suburb or a few neighbouring ones) for each financial year, from the ABS. It follows the city picked above; you can also search any suburb or postcode in Australia.">每个统计区（一个区或几个相邻的区）每个财年的成交中位价，来自澳洲统计局 ABS。跟着上面选的城市换，也可以直接搜全澳任何一个区名或邮编。</p>
+      </div>
+      <label class="controls"><span data-en="Area:">地区：</span><select id="subRegion"></select></label>
+    </div>
+    <div class="sub-search">
+      <svg class="sub-search-ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+      <input type="search" id="subSearch" autocomplete="off" spellcheck="false" enterkeyhint="search"
+             role="combobox" aria-expanded="false" aria-controls="subSuggest" aria-autocomplete="list"
+             aria-label="搜区名或邮编" data-en-aria-label="Search a suburb or postcode"
+             placeholder="搜区名或邮编，例如 Applecross、2150、Box Hill" data-en-placeholder="Search a suburb or postcode, e.g. Applecross, 2150, Box Hill">
+      <ul id="subSuggest" class="sub-suggest" role="listbox" aria-label="搜索结果" data-en-aria-label="Search results" hidden></ul>
+    </div>
+    <div id="subDetail" class="sub-detail" hidden></div>
+    <div class="card-sub-bar">
+      <div class="seg" id="subKind" role="group" aria-label="房型" data-en-aria-label="Home type">
+        <button type="button" data-v="h" aria-pressed="true" data-en="Houses">独立屋</button>
+        <button type="button" data-v="u" data-en="Townhouses / units">联排 / 单元房</button>
+      </div>
+      <div class="controls">
+        <label class="controls"><span data-en="Sort:">排序：</span><select id="subSort">
+          <option value="price" data-en="Price: high to low">中位价：高 → 低</option>
+          <option value="cheap" data-en="Price: low to high">中位价：低 → 高</option>
+          <option value="g1" data-en="1-year change">1 年涨幅</option>
+          <option value="g5" data-en="5-year change">5 年涨幅</option>
+          <option value="g10" data-en="10-year change">10 年涨幅</option>
+          <option value="sales" data-en="Most sales">成交最多</option>
+          <option value="name" data-en="Name A–Z">名称 A → Z</option>
+        </select></label>
+        <label class="check"><input type="checkbox" id="subNow"> <span data-en="Estimate today's price">按现在估计</span></label>
+        <label class="check"><input type="checkbox" id="subMin"> <span data-en="Only 20+ sales">只看成交 20 宗以上</span></label>
+      </div>
+    </div>
+    <p class="hint sub-now-note" id="subNowNote" hidden></p>
+    <div class="table-wrap">
+      <table class="sub-table">
+        <thead>
+          <tr>
+            <th data-en="Area">区域</th>
+            <th class="c-spark" id="subSparkHead" data-en="Trend">走势</th>
+            <th class="c-price" id="subPriceHead" data-en="Median">中位价</th>
+            <th class="c-1y" data-en="1 yr">1 年</th>
+            <th class="c-5y" data-en="5 yrs">5 年</th>
+            <th class="c-10y" data-en="10 yrs">10 年</th>
+            <th class="c-n" data-en="Sales">成交</th>
+          </tr>
+        </thead>
+        <tbody id="subRows"><tr><td colspan="7" class="sub-empty" data-en="Loading…">加载中…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="table-foot">
+      <span id="subCount"></span>
+      <span class="sub-more">
+        <button type="button" class="link-btn" id="subMore" hidden></button>
+        <button type="button" class="link-btn" id="subAll" hidden></button>
+      </span>
+    </div>
+    <p class="hint sub-note" id="subNote"></p>
   </section>
 
   <section class="card">
@@ -522,6 +668,20 @@
     <p data-l="en"><b>Quarterly data from 2002</b> comes from the Australian Bureau of Statistics (ABS)
     <a href="https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings" target="_blank" rel="noopener">Total Value of Dwellings</a>:
     actual median sale prices for each capital city's greater metropolitan area. The latest quarter is preliminary (units start in the September quarter 2003).</p>
+    <p data-l="zh"><b>各区房价</b>来自澳大利亚统计局 (ABS)
+    <a href="https://www.abs.gov.au/statistics/people/population/regional-population/data-by-region" target="_blank" rel="noopener">Data by Region</a>（© Commonwealth of Australia，CC BY 4.0）：
+    各州土地登记的成交记录，按统计区（SA2，一个区或几个相邻的区）和财年（7 月到次年 6 月）算的中位价和成交宗数，独立屋是 established house transfers，联排 / 单元房是 attached dwelling transfers。
+    ABS 每年更新一次，所以最新的数字是上一个财年的；成交太少的统计区不公布。2014-15 到 2018-19 年来自 ABS 2016 年版统计区的旧数据，
+    只接上和 2021 年版是同一块地方的统计区（两版都有的 2019-20 年数字对得上），其余从 2019-20 年开始。
+    区名、邮编和统计区的对照按 2021 年人口普查每个小街区的住宅数算（一个区跨几个统计区时写明比例）。
+    「按现在估计」是把最新财年的中位价乘上首府季度成交中位价（上面的 ABS 季度数据）从那个财年到最近两个季度的涨跌，每个区都乘同一个比例，只是粗估。</p>
+    <p data-l="en"><b>Suburb prices</b> come from the Australian Bureau of Statistics (ABS)
+    <a href="https://www.abs.gov.au/statistics/people/population/regional-population/data-by-region" target="_blank" rel="noopener">Data by Region</a> (© Commonwealth of Australia, CC BY 4.0):
+    state land titles sales records, as the median price and number of sales in each statistical area (SA2, one suburb or a few neighbouring ones) for each financial year (July to June);
+    houses are established house transfers, townhouses / units are attached dwelling transfers. The ABS updates it once a year, so the latest figure is for the last financial year, and areas with too few sales are not published.
+    2014-15 to 2018-19 come from the older ABS series on 2016 statistical areas and are only joined on where the area is the same in the 2021 edition (the 2019-20 figures in both match); other areas start in 2019-20.
+    Suburbs and postcodes are matched to statistical areas by the number of homes in each small block at the 2021 Census (where a suburb spans several areas, the shares are shown).
+    "Estimate today's price" multiplies the latest financial-year median by how much the capital city's quarterly median (the ABS quarterly data above) has moved since then, the same factor for every area, so it is a rough guide only.</p>
     <p data-l="zh"><b>1970–2001 年的年度数据</b>来自学术论文 Abelson &amp; Chung (2004)《Housing Prices in Australia: 1970 to 2003》（Macquarie University），
     作者根据各州土地登记部门和房地产协会 (REIA) 的记录整理，不是官方统计。各城市起始年份不同（如 Brisbane 1973、Darwin 1986）。
     它与 ABS 的统计口径不同，两段数据在 2002 年前后衔接处会有落差（Perth 独立屋约 3%，Canberra、Hobart 超过 10%，公寓的落差更大），
@@ -553,6 +713,7 @@
 <script src="assets/pages/houseprices_lang.js?v=1"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="assets/pages/houseprices.js?v=1"></script>
+<script src="assets/pages/houseprices.js?v=2"></script>
+<script src="assets/pages/houseprices_suburbs.js?v=1"></script>
 </body>
 </html>
