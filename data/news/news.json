@@ -1,0 +1,3287 @@
+{
+  "updated": "2026-12-12T00:00:00Z",
+  "keep_days": 7,
+  "keep_cb_days": 45,
+  "sources": {
+    "wiki_en": {
+      "ok": true,
+      "n": 84,
+      "at": "2026-12-12T00:00:00Z",
+      "last_ok": "2026-12-12T00:00:00Z"
+    },
+    "wiki_zh": {
+      "ok": true,
+      "n": 16,
+      "at": "2026-12-12T00:00:00Z",
+      "last_ok": "2026-12-12T00:00:00Z"
+    },
+    "rba": {
+      "ok": true,
+      "n": 1,
+      "at": "2026-12-12T00:00:00Z",
+      "last_ok": "2026-12-12T00:00:00Z"
+    },
+    "fed": {
+      "ok": true,
+      "n": 15,
+      "at": "2026-12-12T00:00:00Z",
+      "last_ok": "2026-12-12T00:00:00Z"
+    },
+    "ecb": {
+      "ok": true,
+      "n": 15,
+      "at": "2026-12-12T00:00:00Z",
+      "last_ok": "2026-12-12T00:00:00Z"
+    },
+    "boj": {
+      "ok": true,
+      "n": 3,
+      "at": "2026-12-12T00:00:00Z",
+      "last_ok": "2026-12-12T00:00:00Z"
+    },
+    "snb": {
+      "ok": true,
+      "n": 20,
+      "at": "2026-12-12T00:00:00Z",
+      "last_ok": "2026-12-12T00:00:00Z"
+    },
+    "bis": {
+      "ok": true,
+      "n": 50,
+      "at": "2026-12-12T00:00:00Z",
+      "last_ok": "2026-12-12T00:00:00Z"
+    },
+    "site": {
+      "ok": true,
+      "n": 5,
+      "at": "2026-12-12T00:00:00Z",
+      "last_ok": "2026-12-12T00:00:00Z"
+    }
+  },
+  "items": [
+    {
+      "id": "snb-db1f34bdbbdb",
+      "src": "snb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "CH",
+      "t": "2026-12-11T16:45:00Z",
+      "d": "2026-12-11",
+      "title": "Silvan Wildhaber nominated for election to Bank Council of Swiss National Bank",
+      "url": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20261211_2",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T16:45:00Z"
+    },
+    {
+      "id": "we-f9820dfe459e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-11",
+      "title": "Indonesian agricultural minister Andi Amran Sulaiman is elected as vice president by the People's Consultative Assembly.",
+      "url": "https://apnews.com/article/indonesia-prabowo-widodo-parliament-raka-943d5190d8b067e78798542813d91e45",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/indonesia-prabowo-widodo-parliament-raka-943d5190d8b067e78798542813d91e45"
+        ]
+      ],
+      "topic": "2026 Indonesian vice-presidential election",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Indonesian_vice-presidential_election",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "we-f7d1d3fe1f09",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-11",
+      "title": "A car bomb in Kyiv, Ukraine, explodes and kills four people, including three high ranking officers in the Ukrainian army.",
+      "url": "https://www.bbc.com/news/videos/cqp86rd69d7ko",
+      "via": [
+        [
+          "BBC",
+          "https://www.bbc.com/news/videos/cqp86rd69d7ko"
+        ]
+      ],
+      "topic": "Russo-Ukrainian war · Kyiv strikes",
+      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "we-e2cbcfa6b7d2",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "sports",
+      "d": "2026-12-11",
+      "title": "In figure skating, American skater Ilia Malinin wins his fourth consecutive ISU Grand Prix Final men's singles title in Chongqing, China, with 298.23 points, equalling compatriot Nathan Chen's record of ten consecutive Grand Prix victories.",
+      "url": "https://www.afp.com/en/malinin-reprises-signature-quad-axel-win-isu-grand-prix-final",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/malinin-reprises-signature-quad-axel-win-isu-grand-prix-final"
+        ]
+      ],
+      "topic": "2026–27 ISU Grand Prix of Figure Skating",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_ISU_Grand_Prix_of_Figure_Skating",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "we-d7662724ca88",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-11",
+      "title": "Two people, including the perpetrator, are killed and another person is injured after a shooting at an Islamic center in Milwaukee, Wisconsin, United States.",
+      "url": "https://abcnews.com/US/1-dead-1-injured-shooting-islamic-center-milwaukee/story?id=138857329",
+      "via": [
+        [
+          "ABC News",
+          "https://abcnews.com/US/1-dead-1-injured-shooting-islamic-center-milwaukee/story?id=138857329"
+        ]
+      ],
+      "topic": "2026 Milwaukee Islamic Dawa Center shooting",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Milwaukee_Islamic_Dawa_Center_shooting",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "we-4ee900d583bb",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "sports",
+      "d": "2026-12-11",
+      "title": "The Wrestling Federation of India suspends wrestler Vinesh Phogat, who led protests against its leadership in 2023, for six months over disciplinary matters, including her failure to meet weight requirements at the 2024 Summer Olympics.",
+      "url": "https://www.france24.com/en/live-news/20261211-indian-wrestler-who-spearheaded-protests-banned-for-six-months",
+      "via": [
+        [
+          "AFP via France 24",
+          "https://www.france24.com/en/live-news/20261211-indian-wrestler-who-spearheaded-protests-banned-for-six-months"
+        ]
+      ],
+      "topic": "2023 Indian wrestlers' protest",
+      "topic_url": "https://en.wikipedia.org/wiki/2023_Indian_wrestlers%27_protest",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "we-23d6536b1b26",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-11",
+      "title": "A Somali Armed Forces VTOL aircraft crashes near Baidoa, South West State, Somalia, killing thirteen people.",
+      "url": "https://www.reuters.com/world/africa/thirteen-people-die-somalia-after-helicopter-crash-defence-ministry-says-2026-12-11/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/africa/thirteen-people-die-somalia-after-helicopter-crash-defence-ministry-says-2026-12-11/"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "we-1ea429cdb0b6",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-11",
+      "title": "A Russian strike on a bus kills 20 people in Zaporizhzhia, Ukraine.",
+      "url": "https://www.bbc.com/news/articles/cm782y0v445do",
+      "via": [
+        [
+          "BBC",
+          "https://www.bbc.com/news/articles/cm782y0v445do"
+        ]
+      ],
+      "topic": "Russo-Ukrainian war · Zaporizhzhia strikes",
+      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "we-088bd1ae783b",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-11",
+      "title": "Israeli attacks kill eight people and injure 18 others in Gaza.",
+      "url": "https://aje.news/vryjwf?update=5235178",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://aje.news/vryjwf?update=5235178"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Gaza war, Gaza genocide",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "we-085939631b1a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-11",
+      "title": "Australian hardware chain Bunnings announces 70,000 customers' records have been hacked.",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/10/tony-burke-warns-of-new-era-of-cyber-attacks-as-woolworths-online-shopping-outage-enters-third-day",
+      "via": [
+        [
+          "The Guardian",
+          "https://www.theguardian.com/australia-news/2026/dec/10/tony-burke-warns-of-new-era-of-cyber-attacks-as-woolworths-online-shopping-outage-enters-third-day"
+        ]
+      ],
+      "topic": "2026 Australian cyberattacks",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "snb-fd16625c6f3f",
+      "src": "snb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "CH",
+      "t": "2026-12-11T08:00:00Z",
+      "d": "2026-12-11",
+      "title": "Direct Investment, 2025 edition",
+      "url": "https://www.snb.ch/en/publications/communication/press-releases/2026/pre_20261211_1",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T08:00:00Z"
+    },
+    {
+      "id": "boj-1df9c5198ea5",
+      "src": "boj",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "JP",
+      "t": "2026-12-11T05:00:00Z",
+      "d": "2026-12-11",
+      "title": "Semiannual Report on Currency and Monetary Control (Summary)",
+      "url": "http://www.boj.or.jp/en/mopo/diet/d_report/hanki26b.htm",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T05:00:00Z"
+    },
+    {
+      "id": "bis-d7a42def6fb6",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-11T00:00:00Z",
+      "d": "2026-12-11",
+      "title": "Innovation in payments and finance",
+      "sum": "Speech by Mr Denis Beau, First Deputy Governor of the Bank of France at ENSICAEN (École nationale supérieure d'ingénieurs de Caen), Caen, 27 November 2026.",
+      "url": "https://www.bis.org/speeches/20261211-innovation-payments-and-finance",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "bis-8358cbd17ffb",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-11T00:00:00Z",
+      "d": "2026-12-11",
+      "title": "The AI opportunity for the euro area and the European Central Bank",
+      "sum": "Speech by Mr Boris Vujčić, Vice-President of the European Central Bank, at the Adopt AI International Summit, Paris, 4 December 2026.",
+      "url": "https://www.bis.org/speeches/20261211-ai-opportunity-euro-area-and-european-central-bank",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "bis-7790bb201879",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-11T00:00:00Z",
+      "d": "2026-12-11",
+      "title": "Closing remarks - “The quantum transition”",
+      "sum": "Closing remarks by Mr Denis Beau, First Deputy Governor of the Bank of France and Delegated Chairman of the Prudential Supervision and Resolution Authority (ACPR), at the “The quantum transition”, Paris, 27 November…",
+      "url": "https://www.bis.org/speeches/20261211-closing-remarks-quantum-transition",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "bis-6f2535cefbec",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-11T00:00:00Z",
+      "d": "2026-12-11",
+      "title": "Launch of IPSA, Albania’s instant payments system",
+      "sum": "Address by Mr Gent Sejko, Governor of the Bank of Albania, at the launch ceremony of the IPSA Instant Payments System, Tirana, 3 December 2026.",
+      "url": "https://www.bis.org/speeches/20261211-launch-ipsa-albanias-instant-payments-system",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "wz-ce29da276499",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-10",
+      "title": "乌兹别克斯坦国际象棋棋手贾沃希尔·辛达罗夫击败印度棋手，卫冕冠军多马拉朱·古凯什，赢得2026年国际象棋世界冠军赛冠军。",
+      "url": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-13",
+      "via": [
+        [
+          "Chess.com",
+          "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-13"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "wz-50c14b49e4e6",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-10",
+      "title": "《侠盗猎车手VI》在2026年游戏大奖上获得包括年度游戏在内的八大奖项，为当届最大赢家。",
+      "url": "https://www.nytimes.com/2026/12/10/arts/game-awards-winners-list-nominees.html",
+      "via": [
+        [
+          "NYTimes",
+          "https://www.nytimes.com/2026/12/10/arts/game-awards-winners-list-nominees.html"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "wz-4bc7d477a2ec",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-10",
+      "title": "大韩民国国会以169票赞成、4票反对、3票弃权、4票无效通过了针对大法院长曹喜大的弹劾案。此举为韩国宪政史上首次通过针对大法院长的弹劾案。",
+      "url": "https://m-cn.yna.co.kr/view/ACK20261210005500881",
+      "via": [
+        [
+          "韩联社",
+          "https://m-cn.yna.co.kr/view/ACK20261210005500881"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "wz-1ba6adda69e3",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-10",
+      "title": "正直党领袖加迪·艾森科特在议会选举过后成功组建联合政府，就任以色列总理。",
+      "url": "https://apnews.com/live/israel-parliament-netanyahu-eisenkot-government-news-updates-12-10-2026",
+      "via": [
+        [
+          "apnews.com",
+          "https://apnews.com/live/israel-parliament-netanyahu-eisenkot-government-news-updates-12-10-2026"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "we-fde3e0b18777",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-10",
+      "title": "The South Korean National Assembly votes 169–4 to impeach the Chief Justice of the Supreme Court Cho Hee-dae due to various allegations such as failure to safeguard judicial independence during the 2024 martial law crisis and alleged irregularities regarding the handling of an election law case against then-presidential candidate and incumbent president Lee Jae Myung.",
+      "url": "https://www.rfi.fr/en/international-news/20261210-south-korea-lawmakers-impeach-chief-justice-in-historic-first",
+      "via": [
+        [
+          "AFP via RFI",
+          "https://www.rfi.fr/en/international-news/20261210-south-korea-lawmakers-impeach-chief-justice-in-historic-first"
+        ],
+        [
+          "The Korea Herald",
+          "https://www.koreaherald.com/article/10966022"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "we-fd6d171bf432",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-10",
+      "title": "A Jubodal leader is shot dead, while several vehicles and four houses belonging to Bangladesh Jamaat-e-Islami leaders are looted and set on fire in Ishwardi Upazila, Pabna District, Bangladesh, following a gunfight over the local sand business between Bangladesh Nationalist Party, Jamaat-e-Islami, and Awami League-backed groups.",
+      "url": "https://observerbd.com/news/612590",
+      "via": [
+        [
+          "The Daily Observer",
+          "https://observerbd.com/news/612590"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "we-f7a7aaa3060a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-10",
+      "title": "Canadian prime minister Mark Carney announces the establishment of Canada's first foreign intelligence service, expanding the Canadian Security Intelligence Service's mandate to gather intelligence abroad on geopolitical and economic matters and reduce dependence on the United States' Central Intelligence Agency.",
+      "url": "https://www.afp.com/en/canada-launch-foreign-intel-service-carney-says",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/canada-launch-foreign-intel-service-carney-says"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "we-c555e9673bbe",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "sports",
+      "d": "2026-12-10",
+      "title": "In chess, Javokhir Sindarov defeats Gukesh Dommaraju to win the World Chess Championship with the score 7½-5½, becoming the 19th undisputed chess world champion.",
+      "url": "https://timesofindia.indiatimes.com/sports/chess/d-gukesh-dethroned-javokhir-sindarov-seals-world-championship-crown-with-draw/articleshow/136635465.cms",
+      "via": [
+        [
+          "The Times of India",
+          "https://timesofindia.indiatimes.com/sports/chess/d-gukesh-dethroned-javokhir-sindarov-seals-world-championship-crown-with-draw/articleshow/136635465.cms"
+        ]
+      ],
+      "topic": "World Chess Championship 2026",
+      "topic_url": "https://en.wikipedia.org/wiki/World_Chess_Championship_2026",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "we-b5eeca2982c0",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "intl",
+      "d": "2026-12-10",
+      "title": "British home secretary Shabana Mahmood bans Eritrean nationals from entering the UK after the Eritrean government refused to take back failed asylum seekers.",
+      "url": "https://www.bbc.co.uk/news/articles/cw772ynrdl03o",
+      "via": [
+        [
+          "BBC News",
+          "https://www.bbc.co.uk/news/articles/cw772ynrdl03o"
+        ],
+        [
+          "CNN",
+          "https://edition.cnn.com/2026/12/10/africa/uk-bans-visitors-from-eritrea-intl"
+        ]
+      ],
+      "topic": "Eritrea–United Kingdom relations, English Channel illegal migrant crossings",
+      "topic_url": "https://en.wikipedia.org/wiki/Eritrea%E2%80%93United_Kingdom_relations",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "we-b072e7949f2d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "arts",
+      "d": "2026-12-10",
+      "title": "The Game Awards takes place at the Peacock Theater in Los Angeles, California, United States, with Rockstar Games' Grand Theft Auto VI winning eight awards, including Game of the Year, from nine nominations.",
+      "url": "https://www.bbc.com/news/articles/cwz0k2rrz3g3o",
+      "via": [
+        [
+          "BBC News",
+          "https://www.bbc.com/news/articles/cwz0k2rrz3g3o"
+        ]
+      ],
+      "topic": "The Game Awards 2026",
+      "topic_url": "https://en.wikipedia.org/wiki/The_Game_Awards_2026",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "we-5583496b5809",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-10",
+      "title": "The Knesset votes 58–50 with 11 abstentions to confirm Gadi Eisenkot as prime minister of Israel, ousting Benjamin Netanyahu.",
+      "url": "https://www.theguardian.com/world/live/2026/dec/10/israel-gadi-eisenkot-benjamin-netanyahu-knesset-vote-latest-news-updates/",
+      "via": [
+        [
+          "The Guardian",
+          "https://www.theguardian.com/world/live/2026/dec/10/israel-gadi-eisenkot-benjamin-netanyahu-knesset-vote-latest-news-updates/"
+        ]
+      ],
+      "topic": "2026 Israeli legislative election",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Israeli_legislative_election",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "we-3b851afb0470",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "health",
+      "d": "2026-12-10",
+      "title": "The Brazilian state of Mato Grosso establishes the 45000 ha jaguar wildlife reserve in the Pantanal wetlands, connecting existing protected areas to form a 3.5-million-hectare wildlife corridor between Bolivia and Brazil.",
+      "url": "https://www.afp.com/en/new-brazil-jaguar-reserve-secures-key-wildlife-corridor-bolivia",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/new-brazil-jaguar-reserve-secures-key-wildlife-corridor-bolivia"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/world/new-giant-reserve-unveiled-protect-jaguar-habitat-brazil-2026-12-10/"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "we-0307d29f30aa",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-10",
+      "title": "Three Palestinians are killed, including a child, and 40 more are rescued after two structures collapse in Gaza City amid heavy rains.",
+      "url": "https://aje.news/kmds9h?update=5230940",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://aje.news/kmds9h?update=5230940"
+        ]
+      ],
+      "topic": "Gaza humanitarian crisis",
+      "topic_url": "https://en.wikipedia.org/wiki/Gaza_humanitarian_crisis",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "snb-827e24ecf13d",
+      "src": "snb",
+      "lang": "en",
+      "cat": [
+        "cb",
+        "finance"
+      ],
+      "bank": "CH",
+      "dec": true,
+      "t": "2026-12-10T08:30:00Z",
+      "d": "2026-12-10",
+      "title": "Monetary policy assessment of 10 December 2026",
+      "url": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20261210",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T08:30:00Z"
+    },
+    {
+      "id": "ecb-537848c7065c",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-10T07:00:00Z",
+      "d": "2026-12-10",
+      "title": "Frank Elderson: Interview with Milano Finanza",
+      "url": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T07:00:00Z"
+    },
+    {
+      "id": "rba-57b9f8a8d975",
+      "src": "rba",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "AU",
+      "t": "2026-12-10T05:45:00Z",
+      "d": "2026-12-10",
+      "title": "Appointments to the Payments System Board",
+      "sum": "The Reserve Bank of Australia welcomes the announcement by the Treasurer of appointments to the Payments System Board.",
+      "url": "https://www.rba.gov.au/media-releases/2026/mr-26-35.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T05:45:00Z"
+    },
+    {
+      "id": "bis-ff9359f77ee4",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-10T00:00:00Z",
+      "d": "2026-12-10",
+      "title": "The euro yield curve - 2026 versus 2019",
+      "sum": "Guest lecture by Philip R Lane, Member of the Executive Board of the European Central Bank, at the Frankfurt School of Finance &amp; Management, Frankfurt am Main, 2 December 2026.",
+      "url": "https://www.bis.org/speeches/20261210-euro-yield-curve-2026-versus-2019",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T00:00:00Z"
+    },
+    {
+      "id": "bis-feb0f24dd275",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-10T00:00:00Z",
+      "d": "2026-12-10",
+      "title": "Credit (and equity) where it’s due? The evolving financing landscape for Irish businesses",
+      "sum": "Speech by Mr Vasileios Madouros, Deputy Governor of the Central Bank of Ireland, at a Dublin Chamber event, Dublin, 1 December 2026.",
+      "url": "https://www.bis.org/speeches/20261210-credit-and-equity-where-its-due-evolving-financing-landscape-irish-businesses",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T00:00:00Z"
+    },
+    {
+      "id": "bis-ac137b7efac3",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-10T00:00:00Z",
+      "d": "2026-12-10",
+      "title": "Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
+      "sum": "Introductory statement by Prof Claudia Buch, Chair of the Supervisory Board of the European Central Bank, at the Hearing of the Committee on Economic and Monetary Affairs of the European Parliament, Brussels, 1 December…",
+      "url": "https://www.bis.org/speeches/20261210-hearing-committee-economic-and-monetary-affairs-european-parliament",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T00:00:00Z"
+    },
+    {
+      "id": "bis-a1c3d9d1539e",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-10T00:00:00Z",
+      "d": "2026-12-10",
+      "title": "Can central banks say too much?",
+      "sum": "Speech by Mr Erik Thedéen, Governor of the Sveriges Riksbank, at the Sveriges Riksbank, Stockholm, 1 December 2026.",
+      "url": "https://www.bis.org/speeches/20261210-can-central-banks-say-too-much",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T00:00:00Z"
+    },
+    {
+      "id": "bis-958a33be833b",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-10T00:00:00Z",
+      "d": "2026-12-10",
+      "title": "Third-party risk in the digital age - lessons learned from DORA and future challenges",
+      "sum": "Speech by Mr Denis Beau, First Deputy Governor of the Bank of France and Delegated Chairman of the Prudential Supervision and Resolution Authority (ACPR), at the European Supervisory Authorities Joint Conference “The…",
+      "url": "https://www.bis.org/speeches/20261210-third-party-risk-digital-age-lessons-learned-dora-and-future-challenges",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T00:00:00Z"
+    },
+    {
+      "id": "bis-7ef696aafe88",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-10T00:00:00Z",
+      "d": "2026-12-10",
+      "title": "Why financial literacy matters for Europe’s future",
+      "sum": "Keynote speech by Ms Christine Lagarde, President of the European Central Bank, at EMERGE Europe 2026, hosted by the Financial Health Network, Amsterdam, 2 December 2026.",
+      "url": "https://www.bis.org/speeches/20261210-why-financial-literacy-matters-europes-future",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T00:00:00Z"
+    },
+    {
+      "id": "bis-6ab923b6bbca",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-10T00:00:00Z",
+      "d": "2026-12-10",
+      "title": "Japan's economy and monetary policy",
+      "sum": "Speech by Mr Kazuo Ueda, Governor of the Bank of Japan, at a meeting with business leaders, Nagoya, 30 November 2026.",
+      "url": "https://www.bis.org/speeches/20261210-japans-economy-and-monetary-policy",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T00:00:00Z"
+    },
+    {
+      "id": "bis-62a5ae3855dd",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-10T00:00:00Z",
+      "d": "2026-12-10",
+      "title": "Presentation of the Financial Stability Report Second Half 2026",
+      "sum": "Presentation by Ms Rosanna Costa, Governor of the Central Bank of Chile, of Central Bank of Chile's Financial Stability Report Second Half 2026 before the Finance Commission of the Honorable Senate of the Republic…",
+      "url": "https://www.bis.org/speeches/20261210-presentation-financial-stability-report-second-half-2026",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T00:00:00Z"
+    },
+    {
+      "id": "bis-397caa9224c9",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-10T00:00:00Z",
+      "d": "2026-12-10",
+      "title": "Paving the way for Sri Lanka’s knowledge economy",
+      "sum": "Address by Dr Chandranath Amarasekara, Senior Deputy Governor of the Central Bank of Sri Lanka, at the Sri Lankan Economic Association Annual International Conference, Colombo, 21 November 2026.",
+      "url": "https://www.bis.org/speeches/20261210-paving-way-sri-lankas-knowledge-economy",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T00:00:00Z"
+    },
+    {
+      "id": "bis-29b0b9a36def",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-10T00:00:00Z",
+      "d": "2026-12-10",
+      "title": "Statement - European Central Bank General Council Seminar",
+      "sum": "Statement by Mr Gent Sejko, Governor of the Bank of Albania, at the European Central Bank General Council Seminar, Frankfurt am Main, 26 November 2026.",
+      "url": "https://www.bis.org/speeches/20261210-statement-european-central-bank-general-council-seminar",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T00:00:00Z"
+    },
+    {
+      "id": "bis-238ab5d0716c",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-10T00:00:00Z",
+      "d": "2026-12-10",
+      "title": "Artificial Intelligence - opportunity, trust and digital sovereignty",
+      "sum": "Keynote address by Mr Denis Beau, First Deputy Governor of the Bank of France, at the Central Bank Data Collaboration Group Annual Conference, Paris, 1 December 2026.",
+      "url": "https://www.bis.org/speeches/20261210-artificial-intelligence-opportunity-trust-and-digital-sovereignty",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T00:00:00Z"
+    },
+    {
+      "id": "bis-1054fd80a0cb",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-10T00:00:00Z",
+      "d": "2026-12-10",
+      "title": "Effective macroprudential policy in an uncertain world",
+      "sum": "Speech by Mr Boris Vujčić, Vice-President of the European Central Bank, at the ECB Conference on Financial Stability and Macroprudential Policy 2026, Frankfurt am Main, 2 December 2026.",
+      "url": "https://www.bis.org/speeches/20261210-effective-macroprudential-policy-uncertain-world",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T00:00:00Z"
+    },
+    {
+      "id": "bis-0d75b36db7ea",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-10T00:00:00Z",
+      "d": "2026-12-10",
+      "title": "Advancing intelligent economies through AI, digital transformation, and sustainable innovation",
+      "sum": "Greeting address by Mr Gent Sejko, Governor of the Bank of Albania, at the ICEBIT (International Conference on Education, Business, Islamic and Technology) 2026 “Advancing intelligent economies through AI, digital…",
+      "url": "https://www.bis.org/speeches/20261210-advancing-intelligent-economies-through-ai-digital-transformation-and-sustainable-innovation",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T00:00:00Z"
+    },
+    {
+      "id": "bis-0d459f4cba6e",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-10T00:00:00Z",
+      "d": "2026-12-10",
+      "title": "Opening remarks - Inaugural Macro-Finance Conference",
+      "sum": "Opening remarks by Mr Howard Lee, Deputy Chief Executive of the Hong Kong Monetary Authority, at the Inaugural Macro-Finance Conference, organised by the Hong Kong University of Science and Technology and the Institute…",
+      "url": "https://www.bis.org/speeches/20261210-opening-remarks-inaugural-macro-finance-conference",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T00:00:00Z"
+    },
+    {
+      "id": "fed-df5e436ca74d",
+      "src": "fed",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "US",
+      "t": "2026-12-09T19:00:00Z",
+      "d": "2026-12-09",
+      "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T19:00:00Z"
+    },
+    {
+      "id": "fed-7d236629684d",
+      "src": "fed",
+      "lang": "en",
+      "cat": [
+        "cb",
+        "finance"
+      ],
+      "bank": "US",
+      "dec": true,
+      "t": "2026-12-09T19:00:00Z",
+      "d": "2026-12-09",
+      "title": "Federal Reserve issues FOMC statement",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T19:00:00Z"
+    },
+    {
+      "id": "ecb-6f493a71252b",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-09T17:30:00Z",
+      "d": "2026-12-09",
+      "title": "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
+      "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T17:30:00Z"
+    },
+    {
+      "id": "wz-c9296902e33e",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-09",
+      "title": "马可·切萨（英语：Marco Chiesa）当选瑞士联邦委员会委员。",
+      "url": "https://www.swissinfo.ch/eng/swiss-politics/charismatic-right-winger-marco-chiesa-elected-to-swiss-government/92514202",
+      "via": [
+        [
+          "SWI swissinfo.ch",
+          "https://www.swissinfo.ch/eng/swiss-politics/charismatic-right-winger-marco-chiesa-elected-to-swiss-government/92514202"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "wz-ab504b0b7fbb",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-09",
+      "title": "大韩民国国会内的共同民主党、祖国革新党、进步党、基本所得党、社会民主党等5个左翼政党于当日发起针对尹锡悦提名的大法院长曹喜大的弹劾案。国会拟定于2026年12月10日下午4时对该案进行表决。",
+      "url": "https://news.jkn.co.kr/editions/chinese/post/1153486",
+      "via": [
+        [
+          "财经日报",
+          "https://news.jkn.co.kr/editions/chinese/post/1153486"
+        ],
+        [
+          "china.hani.co.kr",
+          "https://china.hani.co.kr/arti/politics/17801.html"
+        ],
+        [
+          "매일경제",
+          "https://www.mk.co.kr/news/politics/12230866"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "we-e6d8f6c9da27",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-09",
+      "title": "The Federal Court of Australia lifts an injunction blocking the extradition of Australian citizen and former United States Marine Corps pilot Daniel Duggan to the United States over allegations of providing unauthorized training to Chinese military pilots.",
+      "url": "https://www.afp.com/en/australian-court-clears-way-extradition-ex-us-marines-pilot",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/australian-court-clears-way-extradition-ex-us-marines-pilot"
+        ]
+      ],
+      "topic": "Australia–United States relations, Prosecution of Daniel Duggan",
+      "topic_url": "https://en.wikipedia.org/wiki/Australia%E2%80%93United_States_relations",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "we-e69182aceb7a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-09",
+      "title": "Vice president Ignazio Cassis is elected president to succeed Parmelin.",
+      "url": "https://www.swissinfo.ch/eng/swiss-politics/ignazio-cassis-elected-as-next-swiss-president/92512400",
+      "via": [
+        [
+          "Swissinfo",
+          "https://www.swissinfo.ch/eng/swiss-politics/ignazio-cassis-elected-as-next-swiss-president/92512400"
+        ]
+      ],
+      "topic": "2026 Swiss Federal Council election",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Swiss_Federal_Council_election",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "we-dddce89ea2e2",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-09",
+      "title": "Attacks continue with the National Australia Bank brought offline for five hours.",
+      "url": "https://www.smh.com.au/national/australia-hacks-live-updates-woolworths-australia-post-nab-all-hit-by-cyberattacks-in-same-week-as-nation-s-online-security-crisis-deepens-20261210-p61lb6.html",
+      "via": [
+        [
+          "The Sydney Morning Herald",
+          "https://www.smh.com.au/national/australia-hacks-live-updates-woolworths-australia-post-nab-all-hit-by-cyberattacks-in-same-week-as-nation-s-online-security-crisis-deepens-20261210-p61lb6.html"
+        ]
+      ],
+      "topic": "2026 Australian cyberattacks",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "we-d6d511ac1f91",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-09",
+      "title": "The United States Department of Education revokes the American Bar Association's status as the federally-recognized accrediting organization of law schools in the country.",
+      "url": "https://www.reuters.com/world/american-bar-association-stripped-ability-accredit-law-schools-wsj-reports-2026-12-09/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/american-bar-association-stripped-ability-accredit-law-schools-wsj-reports-2026-12-09/"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "we-d0c0d1354be7",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-09",
+      "title": "Samsung Electronics agrees to purchase American cooling systems manufacturer Modexus Solutions for US$14.5 billion (₩19.1 trillion) to expand its AI infrastructure business, in what would be the largest overseas acquisition by a South Korean company.",
+      "url": "https://www.afp.com/en/samsung-buy-modexus-solutions-145-bln-ai-data-centre-push",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/samsung-buy-modexus-solutions-145-bln-ai-data-centre-push"
+        ]
+      ],
+      "topic": "AI boom",
+      "topic_url": "https://en.wikipedia.org/wiki/AI_boom",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "we-b874abcea81d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-09",
+      "title": "The Houthis launch a missile attack on the Kingdom Centre skyscraper in Riyadh, Saudi Arabia, damaging it and injuring 13 people.",
+      "url": "https://www.reuters.com/world/middle-east/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness-2026-12-08/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/middle-east/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness-2026-12-08/"
+        ]
+      ],
+      "topic": "Houthi–Saudi conflict, Yemeni civil war",
+      "topic_url": "https://en.wikipedia.org/wiki/Houthi%E2%80%93Saudi_conflict",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "we-a3be1d1ef575",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-09",
+      "title": "The Crown Prosecution Service of England and Wales announces that manosphere influencer Andrew Tate has been charged with four counts of sexual activity with a 15-year-old girl in 2012.",
+      "url": "https://www.bbc.com/news/articles/c6jeqpj7zvwjo",
+      "via": [
+        [
+          "BBC News",
+          "https://www.bbc.com/news/articles/c6jeqpj7zvwjo"
+        ],
+        [
+          "CNN",
+          "https://edition.cnn.com/2026/12/09/uk/andrew-tate-further-charges-uk-intl"
+        ]
+      ],
+      "topic": "Legal affairs of the Tate brothers",
+      "topic_url": "https://en.wikipedia.org/wiki/Legal_affairs_of_the_Tate_brothers",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "we-8905b1039604",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-09",
+      "title": "The Philippines' Sandiganbayan appellate court orders the arrest of senator Loren Legarda, her son, representative Leandro Leviste, and former energy secretary Alfonso Cusi on plunder charges involving alleged irregularities in government-awarded solar energy contracts worth ₱35.8 billion (US$557 million).",
+      "url": "https://www.reuters.com/world/asia-pacific/philippine-court-orders-senators-arrest-ahead-duterte-impeachment-verdict-2026-12-09/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/asia-pacific/philippine-court-orders-senators-arrest-ahead-duterte-impeachment-verdict-2026-12-09/"
+        ]
+      ],
+      "topic": "Corruption in the Philippines",
+      "topic_url": "https://en.wikipedia.org/wiki/Corruption_in_the_Philippines",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "we-86f53ee525ea",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-09",
+      "title": "The departmental headquarters of the Justicialist Party in Rosario, Argentina, is targeted in an arson attack involving an improvised incendiary device which damaged its entrance doors but resulted in no injuries.",
+      "url": "https://www.clarin.com/videos/ataque-incendiario-quemaron-puerta-pj-rosario_3_bIVgpwQa3o.html",
+      "via": [
+        [
+          "Diario El Clarín in Spanish",
+          "https://www.clarin.com/videos/ataque-incendiario-quemaron-puerta-pj-rosario_3_bIVgpwQa3o.html"
+        ]
+      ],
+      "topic": "Crime in Argentina",
+      "topic_url": "https://en.wikipedia.org/wiki/Crime_in_Argentina",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "we-8178d64cc5f8",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-09",
+      "title": "Israeli forces rearrest Palestinian legislator and Popular Front for the Liberation of Palestine member Khalida Jarrar in Ramallah, West Bank, following her release from Israeli custody in January 2025 under a Gaza ceasefire agreement.",
+      "url": "https://www.rfi.fr/en/international-news/20261209-israel-re-arrests-prominent-palestinian-leftist-academic",
+      "via": [
+        [
+          "AFP via RFI",
+          "https://www.rfi.fr/en/international-news/20261209-israel-re-arrests-prominent-palestinian-leftist-academic"
+        ]
+      ],
+      "topic": "Palestinians in Israeli custody",
+      "topic_url": "https://en.wikipedia.org/wiki/Palestinians_in_Israeli_custody",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "we-531b06eb89b0",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-09",
+      "title": "One person is killed and another injured in an attempted drone attack on the helicopter of Colombian president Abelardo de la Espriella in Pasto, Nariño Department. The president is unharmed.",
+      "url": "https://www.reuters.com/world/americas/colombia-president-says-he-was-target-attack-which-killed-one-person-2026-12-09",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/americas/colombia-president-says-he-was-target-attack-which-killed-one-person-2026-12-09"
+        ]
+      ],
+      "topic": "Colombian conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Colombian_conflict",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "we-4fa1311cff1d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-09",
+      "title": "At least eleven people are killed and widespread power outages are reported due to violent storms in Asunción, Paraguay.",
+      "url": "https://apnews.com/article/paraguay-asuncion-storms-el-nino-extreme-weather-power-outage-alliana-a8c49ac0373811f0172a8c92c8662159",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/paraguay-asuncion-storms-el-nino-extreme-weather-power-outage-alliana-a8c49ac0373811f0172a8c92c8662159"
+        ]
+      ],
+      "topic": "2026–2027 El Niño event",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "we-4517383bfc1d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-09",
+      "title": "The United Federal Assembly of Switzerland elects CoS member Marco Chiesa as a Federal Councillor, replacing president Guy Parmelin, who is retiring from his seat at the end of the year.",
+      "url": "https://www.reuters.com/world/swiss-elect-marco-chiesa-new-right-winger-federal-cabinet-2026-12-09/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/swiss-elect-marco-chiesa-new-right-winger-federal-cabinet-2026-12-09/"
+        ],
+        [
+          "Swissinfo",
+          "https://www.swissinfo.ch/eng/swiss-politics/swiss-parliament-elects-marco-chiesa-to-federal-council/92511081"
+        ]
+      ],
+      "topic": "2026 Swiss Federal Council election",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Swiss_Federal_Council_election",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "we-3788914c98d3",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-09",
+      "title": "Indonesian president Prabowo Subianto directs security forces to prevent further ethnic violence in Papua following riots triggered by an attack on Papuan students in Kendari, Southeast Sulawesi. The military evacuates more than 5,100 people from Wamena, Jayawijaya Regency.",
+      "url": "https://www.france24.com/en/live-news/20261209-indonesia-orders-forces-to-prevent-wider-violence-in-papua",
+      "via": [
+        [
+          "AFP via France 24",
+          "https://www.france24.com/en/live-news/20261209-indonesia-orders-forces-to-prevent-wider-violence-in-papua"
+        ]
+      ],
+      "topic": "2026 Papua riots",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Papua_riots",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "we-23787efaed54",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-09",
+      "title": "Three police officers are injured in a brick and stone throwing attack by Chhatra League and Awami League supporters during an arrest raid in Kanaighat Upazila, Sylhet District, Bangladesh.",
+      "url": "https://www.tbsnews.net/bangladesh/3-police-injured-attack-during-operation-arrest-chhatra-league-leader-sylhet-1628866",
+      "via": [
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/bangladesh/3-police-injured-attack-during-operation-arrest-chhatra-league-leader-sylhet-1628866"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "mkt-day-6477ecb47640",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-09",
+      "title": "市场一览（12 月 9 日收盘）：标普 500 7,258（+0.0%）；纳斯达克 24,063（+0.2%）；欧洲斯托克 50 6,210（+0.6%）；上证指数 3,635（−0.1%）；恒生指数 22,443（−0.5%）；日经 225 59,355（−1.1%）；KOSPI 5,261（−1.3%）；黄金 $3,766（−0.4%）；布伦特原油 $101.36（+6.5%）；澳元 0.6591 美元（+0.20%）；美元 / 人民币 6.6744；美国 10 年期国债 4.92%（−9 基点）",
+      "title_en": "Markets at the close (9 Dec): S&P 500 7,258 (+0.0%); Nasdaq 24,063 (+0.2%); Euro Stoxx 50 6,210 (+0.6%); Shanghai Composite 3,635 (−0.1%); Hang Seng 22,443 (−0.5%); Nikkei 225 59,355 (−1.1%); KOSPI 5,261 (−1.3%); gold $3,766 (−0.4%); Brent $101.36 (+6.5%); AUD/USD 0.6591 (+0.20%); USD/CNY 6.6744; US 10-year yield 4.92% (−9 bp)",
+      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
+      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
+      "url": "stocks.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "wz-a368e8a37347",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-08",
+      "title": "Key社游戏剧本家及音乐制作人麻枝准于11月28日离世。",
+      "url": "https://megalodon.jp/2026-1208-1725-25/https://x.com:443/key_official/status/2130210788732481989/photo/1",
+      "via": [
+        [
+          "megalodon.jp",
+          "https://megalodon.jp/2026-1208-1725-25/https://x.com:443/key_official/status/2130210788732481989/photo/1"
+        ],
+        [
+          "ライブドアニュース",
+          "https://news.livedoor.com/article/detail/33009944/"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "wz-528a9cc48d64",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-08",
+      "title": "乌尔里希·西格蒙德成为萨克森-安哈尔特州第一位来自另类选择党的州长，他也是第一位来自该党派的州长级政治人物。",
+      "url": "https://www.dw.com/zh/%E5%BE%B7%E5%9B%BD%E9%A6%96%E4%BD%8Dafd%E5%B7%9E%E9%95%BF%E8%A5%BF%E6%A0%BC%E8%92%99%E5%BE%B7%E5%AE%A3%E8%AA%93%E5%B0%B1%E8%81%8C/a-80170976",
+      "via": [
+        [
+          "dw.com",
+          "https://www.dw.com/zh/%E5%BE%B7%E5%9B%BD%E9%A6%96%E4%BD%8Dafd%E5%B7%9E%E9%95%BF%E8%A5%BF%E6%A0%BC%E8%92%99%E5%BE%B7%E5%AE%A3%E8%AA%93%E5%B0%B1%E8%81%8C/a-80170976"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "we-fc4d276ccd21",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-08",
+      "title": "A passenger bus plunges into a ravine in Lower Kohistan District, Khyber Pakhtunkhwa, Pakistan, killing nine people and injuring three others. The vehicle was carrying a wedding party on their way to a wedding ceremony in Kohat District.",
+      "url": "https://english.news.cn/20261208/f16909463f9c40359b0460b3dfa07e30/c.html",
+      "via": [
+        [
+          "Xinhua",
+          "https://english.news.cn/20261208/f16909463f9c40359b0460b3dfa07e30/c.html"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "we-f1c51cf26bf0",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-08",
+      "title": "Over 350 Nepali workers protest at an electrical appliances factory in Ankara, Turkey, accusing the factory owner of underpaying them, denying overtime wages, and failing to provide benefits in their contracts.",
+      "url": "https://kathmandupost.com/national/2026/12/08/350-nepali-workers-protest-alleged-exploitation-at-turkish-factory",
+      "via": [
+        [
+          "Kathmandu Post",
+          "https://kathmandupost.com/national/2026/12/08/350-nepali-workers-protest-alleged-exploitation-at-turkish-factory"
+        ]
+      ],
+      "topic": "Workers' rights in Turkey",
+      "topic_url": "https://en.wikipedia.org/wiki/Human_rights_in_Turkey",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "we-ed9f14067d8d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "health",
+      "d": "2026-12-08",
+      "title": "The Japan Meteorological Agency reports central Tokyo's highest annual rainfall since measurements began in 1875, reaching 2230 mm in 2026 and exceeding the previous record set in 1938.",
+      "url": "https://www.afp.com/en/central-tokyo-logs-record-annual-rainfall-japan-weather-agency",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/central-tokyo-logs-record-annual-rainfall-japan-weather-agency"
+        ]
+      ],
+      "topic": "2026–2027 El Niño event",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "we-dee1e0162eb8",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-08",
+      "title": "Brazilian military police detain a man who threatened to blow up his car outside the Ministry of Foreign Affairs headquarters in Brasília, prompting the evacuation of the Itamaraty Palace and the temporary closure of the Monumental Axis.",
+      "url": "https://www.channelnewsasia.com/world/man-threatens-blow-up-car-in-front-brazils-foreign-ministry-police-6641531",
+      "via": [
+        [
+          "AFP via CNA",
+          "https://www.channelnewsasia.com/world/man-threatens-blow-up-car-in-front-brazils-foreign-ministry-police-6641531"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/world/americas/brazil-police-shut-down-key-brasilia-avenue-after-man-threatens-blow-up-car-2026-12-08/"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "we-c198aec8f9a2",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-08",
+      "title": "Thousands of people, led by Indigenous groups, demonstrate in Ottawa, Canada, against Prime Minister Mark Carney's bill that would accelerate major infrastructure project approvals, citing concerns over environmental assessments and Indigenous consultation rights.",
+      "url": "https://www.afp.com/en/thousands-protest-canada-pms-controversial-major-projects-bill",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/thousands-protest-canada-pms-controversial-major-projects-bill"
+        ],
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/9/protests-hit-canada-over-bill-to-speed-major-projects"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "we-ae539903ca50",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-08",
+      "title": "Around 2,500 garment workers across up to 25 factories in Bangladesh are dismissed or suspended, and over 30 workers and trade union leaders are arrested, following weeks of minumum wage protests.",
+      "url": "https://www.tbsnews.net/economy/rmg/labour-leaders-say-2500-garment-workers-dismissed-suspended-after-wage-protests-1626906",
+      "via": [
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/economy/rmg/labour-leaders-say-2500-garment-workers-dismissed-suspended-after-wage-protests-1626906"
+        ]
+      ],
+      "topic": "2026 Bangladesh garment workers protests",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_garment_workers_protests",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "we-ac89d5c4a17c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-08",
+      "title": "Nine people, including five children, are killed as a boat overturns in a river in Bihar, India.",
+      "url": "https://english.news.cn/20261209/82487595da214ae1a2b0b27e82f72ccc/c.html",
+      "via": [
+        [
+          "Xinhua",
+          "https://english.news.cn/20261209/82487595da214ae1a2b0b27e82f72ccc/c.html"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "we-951fa57a4e44",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-08",
+      "title": "Philippine police arrests two suspects during a manhunt operation in Quezon City, in relation to an arson attack that killed seven people in Mabalacat the previous day.",
+      "url": "https://tribune.net.ph/2026/12/08/suspected-mabalacat-arsonist-arrested-in-quezon-city",
+      "via": [
+        [
+          "Daily Tribune",
+          "https://tribune.net.ph/2026/12/08/suspected-mabalacat-arsonist-arrested-in-quezon-city"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "we-74b50e28cc2b",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-08",
+      "title": "Australia Post announces five million customers' and 335,000 employees' details have been leaked in a cyberattack.",
+      "url": "https://www.theguardian.com/business/2026/dec/08/woolworths-online-shopping-shut-down-across-australia-and-new-zealand-after-second-cyberattack",
+      "via": [
+        [
+          "The Guardian",
+          "https://www.theguardian.com/business/2026/dec/08/woolworths-online-shopping-shut-down-across-australia-and-new-zealand-after-second-cyberattack"
+        ]
+      ],
+      "topic": "2026 Australian cyberattacks",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "we-6d4f25d99f7c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-08",
+      "title": "Several municipality officials are arrested in Istanbul, Turkey, as part of an investigation into alleged illicit overseas transfers made via cryptocurrency platforms.",
+      "url": "https://www.hurriyetdailynews.com/istanbul-officials-detained-in-money-laundering-probe-230296",
+      "via": [
+        [
+          "Hürriyet Daily News",
+          "https://www.hurriyetdailynews.com/istanbul-officials-detained-in-money-laundering-probe-230296"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "we-59ea4a063568",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-08",
+      "title": "Ulrich Siegmund of the Alternative for Germany party is elected Minister-President of Saxony-Anhalt, becoming the first far-right politician to lead a German state since World War II.",
+      "url": "https://edition.cnn.com/2026/12/08/europe/afd-leader-wins-germany-ulrich-siegmund-intl",
+      "via": [
+        [
+          "CNN",
+          "https://edition.cnn.com/2026/12/08/europe/afd-leader-wins-germany-ulrich-siegmund-intl"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "we-4ee458ed1275",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-08",
+      "title": "Australian supermarket chain Woolworths is hit by its second cyberattack in a week, bringing down its website and app.",
+      "url": "https://www.theguardian.com/business/2026/dec/08/woolworths-online-shopping-shut-down-across-australia-and-new-zealand-after-second-cyberattack",
+      "via": [
+        [
+          "The Guardian",
+          "https://www.theguardian.com/business/2026/dec/08/woolworths-online-shopping-shut-down-across-australia-and-new-zealand-after-second-cyberattack"
+        ]
+      ],
+      "topic": "2026 Australian cyberattacks",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "we-1522a166612f",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-08",
+      "title": "Clashes break out in Jamalpur, Bangladesh, after Awami League members broadcast robbery alerts over loudspeakers to incite crowds, leading police to team up with Bangladesh Nationalist Party supporters and fire tear gas, rubber bullets, and stun grenades at protesters.",
+      "url": "https://www.thedailystar.net/news/crime-justice/news/6-arrested-after-clashes-between-police-al-activists-jamalpur-4355656",
+      "via": [
+        [
+          "The Daily Star",
+          "https://www.thedailystar.net/news/crime-justice/news/6-arrested-after-clashes-between-police-al-activists-jamalpur-4355656"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "we-07c8f31ffeb7",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-08",
+      "title": "Students at Amirkabir University of Technology in Tehran, Iran, stage an anti-government demonstration during government spokesperson Fatemeh Mohajerani's visit.",
+      "url": "https://www.france24.com/en/live-news/20261208-rare-protest-at-tehran-university-over-government-official-s-visit-reports",
+      "via": [
+        [
+          "AFP via France 24",
+          "https://www.france24.com/en/live-news/20261208-rare-protest-at-tehran-university-over-government-official-s-visit-reports"
+        ]
+      ],
+      "topic": "2025–2026 Iranian protests",
+      "topic_url": "https://en.wikipedia.org/wiki/2025%E2%80%932026_Iranian_protests",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "mkt-a548fca27a27",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-08",
+      "title": "布伦特原油大涨 6.5%，每桶 $101.36",
+      "title_en": "Brent crude jumps 6.5% to $101.36 a barrel",
+      "url": "commodities.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "ecb-47609962934c",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-08T07:30:00Z",
+      "d": "2026-12-08",
+      "title": "Philip R. Lane: Interview with Le Monde",
+      "url": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T07:30:00Z"
+    },
+    {
+      "id": "bis-fc2117d05bbb",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-08T00:00:00Z",
+      "d": "2026-12-08",
+      "title": "Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
+      "sum": "Speech by Ms Christine Lagarde, President of the European Central Bank, at the Hearing of the Committee on Economic and Monetary Affairs of the European Parliament, Brussels, 30 November 2026.",
+      "url": "https://www.bis.org/speeches/20261208-hearing-committee-economic-and-monetary-affairs-european-parliament",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "bis-e3a93b034c5e",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-08T00:00:00Z",
+      "d": "2026-12-08",
+      "title": "Towards a reconstitution of Islamic economics in meeting the challenges of global economics and finance",
+      "sum": "Keynote address by Mr Adnan Zaylani Mohamad Zahid, Deputy Governor of the Central Bank of Malaysia (Bank Negara Malaysia), at INCEIF University's Seminar “Reconstituting Islamic economics and finance”, Kuala Lumpur, 17…",
+      "url": "https://www.bis.org/speeches/20261208-towards-reconstitution-islamic-economics-meeting-challenges-global-economics-and-finance",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "bis-7c2e7175426b",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-08T00:00:00Z",
+      "d": "2026-12-08",
+      "title": "MSMEs as catalysts for building a resilient and inclusive economy",
+      "sum": "Address by Mr Sanjay Malhotra, Governor of the Reserve Bank of India, at the SME Finance &amp; Investment Summit, Mumbai, 27 November 2026.",
+      "url": "https://www.bis.org/speeches/20261208-msmes-catalysts-building-resilient-and-inclusive-economy",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "bis-66da812f9aa7",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-08T00:00:00Z",
+      "d": "2026-12-08",
+      "title": "Global financial imbalances - looking back, taking stock, and priorities ahead",
+      "sum": "Speech by Ms Signe Krogstrup, Governor of Danmarks Nationalbank, at Danske Bank Nordic Summit, Copenhagen, 25 November 2026.",
+      "url": "https://www.bis.org/speeches/20261208-global-financial-imbalances-looking-back-taking-stock-and-priorities-ahead",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "bis-5ce2680a7faf",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-08T00:00:00Z",
+      "d": "2026-12-08",
+      "title": "Expanding opportunity through Islamic finance",
+      "sum": "Keynote address by Mr Abdul Rasheed Ghaffour, Governor of the Central Bank of Malaysia (Bank Negara Malaysia), at the Philippine Islamic Finance Forum 2026, Manila, 20 November 2026.",
+      "url": "https://www.bis.org/speeches/20261208-expanding-opportunity-through-islamic-finance",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "bis-40b96ac22c9f",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-08T00:00:00Z",
+      "d": "2026-12-08",
+      "title": "Sparks catching and damp squibs - where could we be really wrong?",
+      "sum": "Speech by Ms Sarah Breeden, Deputy Governor for Financial Stability of the Bank of England, at the Society of Professional Economists Annual Conference, London, 1 December 2026.",
+      "url": "https://www.bis.org/speeches/20261208-sparks-catching-and-damp-squibs-where-could-we-be-really-wrong",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "bis-30aeb52a3351",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-08T00:00:00Z",
+      "d": "2026-12-08",
+      "title": "India’s debt markets - shaping the next chapter",
+      "sum": "Address by Mr Rohit Jain, Deputy Governor of the Reserve Bank of India, at the FIMMDA (Fixed Income Money Market and Derivatives Association of India) Connect Event, Mumbai, 1 December 2026.",
+      "url": "https://www.bis.org/speeches/20261208-indias-debt-markets-shaping-next-chapter",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "bis-1f1a08058f27",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-08T00:00:00Z",
+      "d": "2026-12-08",
+      "title": "Climate and the cost of inaction",
+      "sum": "Keynote address by Dr Priscilla Muthoora Thakoor, Governor of the Bank of Mauritius, at the Joint MCB/ICAEW Sustainability &amp; ESG Thought Leadership Event Capital, St Jean, 25 November 2026.",
+      "url": "https://www.bis.org/speeches/20261208-climate-and-cost-inaction",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "bis-1b1087d5baa1",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "t": "2026-12-08T00:00:00Z",
+      "d": "2026-12-08",
+      "title": "Supervision and regulation",
+      "sum": "Speech by Ms Michelle W Bowman, Vice Chair for Supervision of the Board of Governors of the Federal Reserve System, before the Committee on Financial Services, US House of Representatives, Washington DC, 1 December 2026.",
+      "url": "https://www.bis.org/speeches/20261208-supervision-and-regulation",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "wz-276c9dd53ea6",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-07",
+      "title": "中共中央政治局委员、国务院副总理张国清兼任中共上海市委书记，接替此前落马的陈吉宁。",
+      "url": "https://www.news.cn/politics/20261207/d21bef484338479382869749ad8d8bcc/c.html",
+      "via": [
+        [
+          "www.news.cn",
+          "https://www.news.cn/politics/20261207/d21bef484338479382869749ad8d8bcc/c.html"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "we-fc4e2bcc2bac",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-07",
+      "title": "Houthis claim that nine people were killed by Saudi airstrikes across the Dhale, Ibb, Sanaa, and Taiz governorates in Yemen, in retaliation for a Houthi drone strike on Al Faisaliah Tower in Riyadh, Saudi Arabia, the day before.",
+      "url": "https://www.france24.com/en/live-news/20261207-yemen-s-houthis-say-saudi-strikes-kill-9-after-riyadh-skyscraper-hit",
+      "via": [
+        [
+          "AFP via France 24",
+          "https://www.france24.com/en/live-news/20261207-yemen-s-houthis-say-saudi-strikes-kill-9-after-riyadh-skyscraper-hit"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · 2026 Yemen offensives",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "we-eebeb2a228a2",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "intl",
+      "d": "2026-12-07",
+      "title": "Nine suspected Indian unmanned aerial vehicles violate Bangladeshi airspace before retreating following Bangladesh Air Force countermeasures.",
+      "url": "https://www.thedailystar.net/news/crime-justice/news/nine-indian-drones-violate-bangladesh-airspace-4355386",
+      "via": [
+        [
+          "The Daily Star",
+          "https://www.thedailystar.net/news/crime-justice/news/nine-indian-drones-violate-bangladesh-airspace-4355386"
+        ]
+      ],
+      "topic": "Bangladesh–India relations",
+      "topic_url": "https://en.wikipedia.org/wiki/Bangladesh%E2%80%93India_relations",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "we-ec777fe653a1",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "science",
+      "d": "2026-12-07",
+      "title": "NASA releases the first science images taken by the Nancy Grace Roman Space Telescope.",
+      "url": "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope"
+        ],
+        [
+          "Space.com",
+          "https://www.space.com/astronomy/nasa-unveils-first-photos-nancy-grace-roman-space-telescope-stunning-images"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "we-de311312ae6a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-07",
+      "title": "Clashes continues for the second consecutive day between government forces and former state president Abdiaziz Laftagareen's loyalists in Baidoa, South West State, Somalia, with a total of nearly 200 fatalities confirmed.",
+      "url": "https://apnews.com/article/somalia-clashes-baidoa-shabab-19ad64e111f10a0b29a2f5e74007099e",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/somalia-clashes-baidoa-shabab-19ad64e111f10a0b29a2f5e74007099e"
+        ]
+      ],
+      "topic": "Somali Civil War",
+      "topic_url": "https://en.wikipedia.org/wiki/Somali_Civil_War_%282009%E2%80%93present%29",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "we-c17740123d00",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-07",
+      "title": "Eight gunmen of the Los Chapito gang are killed and two more arrested during a shootout with security forces in Concordia, Sinaloa, Mexico.",
+      "url": "https://www.elfinanciero.com.mx/estados/2026/12/06/operativo-en-concordia-sinaloa-abaten-a-8-agresores-y-detienen-a-2-personas-ligadas-a-los-chapitos/",
+      "via": [
+        [
+          "El Financiero",
+          "https://www.elfinanciero.com.mx/estados/2026/12/06/operativo-en-concordia-sinaloa-abaten-a-8-agresores-y-detienen-a-2-personas-ligadas-a-los-chapitos/"
+        ]
+      ],
+      "topic": "Mexican drug war",
+      "topic_url": "https://en.wikipedia.org/wiki/Mexican_drug_war",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "we-b69cd8c20077",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-07",
+      "title": "Human Rights Watch reports finding evidence that the United Arab Emirates trained Colombian mercenaries and Rapid Support Forces fighters and issued operational instructions during the Sudanese civil war.",
+      "url": "https://www.reuters.com/world/americas/uae-trained-colombian-mercenaries-rsf-fighters-sudan-war-human-rights-watch-says-2026-12-07/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/americas/uae-trained-colombian-mercenaries-rsf-fighters-sudan-war-human-rights-watch-says-2026-12-07/"
+        ]
+      ],
+      "topic": "Sudanese civil war",
+      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "we-b283db620014",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-07",
+      "title": "American mass media corporation The New York Times agrees to acquire the New Zealand-based online social cataloguing platform Letterboxd for US$330 million (NZ$610 million). The transaction is expected to conclude in early 2027.",
+      "url": "https://www.afp.com/en/new-york-times-acquires-letterboxd-330-million",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/new-york-times-acquires-letterboxd-330-million"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/world/asia-pacific/new-york-times-buy-film-community-platform-letterboxd-330-million-2026-12-07/"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "we-a7f8ca34cb52",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-07",
+      "title": "An illegal gold mine collapses in Lilongwe, Malawi, killing six people, including two minors, and wounding three more.",
+      "url": "https://english.news.cn/20261208/c8fbbd1942064c7dbcc6ad46bcec4fe6/c.html",
+      "via": [
+        [
+          "Xinhua",
+          "https://english.news.cn/20261208/c8fbbd1942064c7dbcc6ad46bcec4fe6/c.html"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "we-a6870ce4a567",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-07",
+      "title": "Fourteen people are injured after an explosion at a coal mine in Amasra District, Bartın Province, Turkey.",
+      "url": "https://www.turkiyetoday.com/nation/coal-mine-explosion-in-northern-turkiye-injures-14-rescue-operations-underway-3234048",
+      "via": [
+        [
+          "Türkiye",
+          "https://www.turkiyetoday.com/nation/coal-mine-explosion-in-northern-turkiye-injures-14-rescue-operations-underway-3234048"
+        ],
+        [
+          "Xinhua",
+          "https://english.news.cn/20261208/848cfb59f7fe4e4bab54adf7804228a3/c.html"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "we-9c70ed4a0759",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "health",
+      "d": "2026-12-07",
+      "title": "The Nigerian government declares the country Ebola-free after its only confirmed patient was medically evacuated to Switzerland in October.",
+      "url": "https://www.aljazeera.com/news/2026/12/7/government-declares-nigeria-ebola-free-after-42-days-without-infection",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/7/government-declares-nigeria-ebola-free-after-42-days-without-infection"
+        ],
+        [
+          "AllAfrica",
+          "https://allafrica.com/stories/202612070242.html"
+        ]
+      ],
+      "topic": "2026 Ebola epidemic, Ebola in Nigeria",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Ebola_epidemic",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "we-830ac24e83cd",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-07",
+      "title": "Seven people, including four children, are killed, and another person is injured in an arson attack at a resettlement area in Mabalacat, Pampanga, Philippines.",
+      "url": "https://newsinfo.inquirer.net/2353960/7-dead-including-4-kids-in-mabalacat-city-arso/",
+      "via": [
+        [
+          "Philippine Daily Inquirer",
+          "https://newsinfo.inquirer.net/2353960/7-dead-including-4-kids-in-mabalacat-city-arso/"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "we-827290e95024",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-07",
+      "title": "Bolivian police repel an attack by 32 gunmen on a hospital in Santa Cruz de la Sierra, Santa Cruz Department, aimed at freeing Brazilian drug trafficker Engri Junior de Almeida Maia, who remains in police custody pending extradition.",
+      "url": "https://www.afp.com/en/gunmen-attack-bolivia-clinic-failed-bid-free-brazil-crime-boss",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/gunmen-attack-bolivia-clinic-failed-bid-free-brazil-crime-boss"
+        ]
+      ],
+      "topic": "Brazilian drug war, Bolivia–Brazil relations",
+      "topic_url": "https://en.wikipedia.org/wiki/Brazilian_drug_war",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "we-72d785e182ab",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-07",
+      "title": "Pakistan launches airstrikes against a security outpost in Nimruz Province, Afghanistan, killing at least three security personnel and injuring four others.",
+      "url": "https://www.reuters.com/world/asia-pacific/pakistani-airstrikes-kill-least-3-security-personnel-afganistans-nimroz-province-2026-12-08/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/asia-pacific/pakistani-airstrikes-kill-least-3-security-personnel-afganistans-nimroz-province-2026-12-08/"
+        ]
+      ],
+      "topic": "2026 Afghanistan–Pakistan war",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Afghanistan%E2%80%93Pakistan_war",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "we-42e1f7047812",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "science",
+      "d": "2026-12-07",
+      "title": "Brazilian researchers publish a study in Current Biology identifying what they describe as the world's largest tropical marine forest, an underwater ecosystem covering at least 14500 sqkm off the coasts of Bahia and Espírito Santo, Brazil.",
+      "url": "https://www.reuters.com/legal/litigation/brazil-scientists-map-worlds-largest-tropical-marine-forest-off-its-coast-2026-12-07/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/legal/litigation/brazil-scientists-map-worlds-largest-tropical-marine-forest-off-its-coast-2026-12-07/"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "we-421d959b8703",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-07",
+      "title": "Results from yesterday's election in Northern Cyprus indicate that the Republican Turkish Party won 25 out of 50 seats, falling one seat short of a majority. The National Unity Party goes into opposition with 18 seats.",
+      "url": "https://www.france24.com/en/europe/20261207-pro-reunification-opposition-tops-northern-cyprus-parliamentary-election",
+      "via": [
+        [
+          "AFP via France 24",
+          "https://www.france24.com/en/europe/20261207-pro-reunification-opposition-tops-northern-cyprus-parliamentary-election"
+        ]
+      ],
+      "topic": "2026 Northern Cypriot parliamentary election",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Northern_Cypriot_parliamentary_election",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "we-348238b116df",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-07",
+      "title": "Six people are killed in a residential fire in Antipolo, Rizal, Philippines.",
+      "url": "https://mb.com.ph/2026/12/08/family-wiped-out-as-antipolo-house-goes-up-in-flames",
+      "via": [
+        [
+          "Manila Bulletin",
+          "https://mb.com.ph/2026/12/08/family-wiped-out-as-antipolo-house-goes-up-in-flames"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "we-31df22c36fd1",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-07",
+      "title": "Ecuadorian authorities search for up to 12 missing people in San Vicente, Manabí Province, after heavy rainfall associated with El Niño caused floods and landslides that killed at least nine people nationwide, including five children.",
+      "url": "https://www.france24.com/en/live-news/20261207-a-dozen-ecuadorans-missing-in-deadly-el-nino-floods",
+      "via": [
+        [
+          "AFP via France 24",
+          "https://www.france24.com/en/live-news/20261207-a-dozen-ecuadorans-missing-in-deadly-el-nino-floods"
+        ]
+      ],
+      "topic": "2026–2027 El Niño event",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "wz-b52365dce8a1",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-06",
+      "title": "北塞浦路斯举行2026年北塞浦路斯大选（英语：2026 Northern Cypriot parliamentary election），共和土耳其党获胜。",
+      "url": "https://www.aa.com.tr/en/turkiye/ctp-wins-trnc-general-election-with-4018-of-vote/4149984",
+      "via": [
+        [
+          "Anadolu",
+          "https://www.aa.com.tr/en/turkiye/ctp-wins-trnc-general-election-with-4018-of-vote/4149984"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "wz-9eae13d011a8",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-06",
+      "title": "中华人民共和国公安部原党委委员、副部长孟庆丰涉嫌严重违纪违法，接受中共中央纪委纪律审查和国家监委监察调查。",
+      "url": "https://cn.chinadaily.com.cn/a/202612/06/WS6b154394e4b0e14252fcf7d8.html",
+      "via": [
+        [
+          "cn.chinadaily.com.cn",
+          "https://cn.chinadaily.com.cn/a/202612/06/WS6b154394e4b0e14252fcf7d8.html"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "wz-8623bed46aee",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics",
+        "finance"
+      ],
+      "d": "2026-12-06",
+      "title": "2026年新西兰大选正式结果出炉，新西兰总理克里斯托弗·卢克森兼任财政部长。",
+      "url": "https://www.reuters.com/world/asia-pacific/new-zealand-acting-prime-minister-luxon-be-acting-finance-minister-2026-12-06/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/asia-pacific/new-zealand-acting-prime-minister-luxon-be-acting-finance-minister-2026-12-06/"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "wz-467287ff138b",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-06",
+      "title": "以色列加迪·埃森科特宣布已完成组阁。",
+      "url": "https://www.pbs.org/newshour/show/eisenkot-moves-to-form-new-israeli-government-but-netanyahu-not-giving-up",
+      "via": [
+        [
+          "PBS News",
+          "https://www.pbs.org/newshour/show/eisenkot-moves-to-form-new-israeli-government-but-netanyahu-not-giving-up"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-fd532ad76532",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "sports",
+      "d": "2026-12-06",
+      "title": "The 2026 Formula One World Championship concludes, with Mercedes driver Kimi Antonelli winning the World Drivers' Championship in his second season, the first Italian to do so since Alberto Ascari in 1953. Mercedes also wins the World Constructors' Championship, with Ferrari placing second, and Red Bull Racing in third.",
+      "url": "https://www.skysports.com/f1/news/13620687/mclaren-lose-third-in-2026-f1-constructors-championship-to-red-bull-after-lando-norris-given-post-abu-dhabi-gp-time-penalty",
+      "via": [
+        [
+          "Sky Sports",
+          "https://www.skysports.com/f1/news/13620687/mclaren-lose-third-in-2026-f1-constructors-championship-to-red-bull-after-lando-norris-given-post-abu-dhabi-gp-time-penalty"
+        ]
+      ],
+      "topic": "2026 Formula One World Championship",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-e5b2109bd4fa",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-06",
+      "title": "One person is killed, 20 others are injured, and several houses are vandalised as Bangladesh Nationalist Party and Awami League supporters clash with locally made weapons in a power grab over onion-cultivating farmland and local dominance in Saltha Upazila, Faridpur District, Bangladesh.",
+      "url": "https://www.tbsnews.net/bangladesh/one-killed-25-injured-clash-between-rival-members-supporters-faridpur-1624496",
+      "via": [
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/bangladesh/one-killed-25-injured-clash-between-rival-members-supporters-faridpur-1624496"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-d1727db5108d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-06",
+      "title": "In Morocco, ten people are killed and 40 others are injured as a bus overturns on a road between Guelmim and Tiznit.",
+      "url": "https://english.news.cn/20261207/2ab2652017004a75b8c98d1e49072238/c.html",
+      "via": [
+        [
+          "Xinhua",
+          "https://english.news.cn/20261207/2ab2652017004a75b8c98d1e49072238/c.html"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-c78e184896bd",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-06",
+      "title": "United States media outlets report that a Canadian pilot, who distributed leaflets advocating political change over Havana, Cuba, on December 4, is missing after his aircraft crashed in Everglades National Park, Florida.",
+      "url": "https://www.afp.com/en/pilot-who-dropped-leaflets-over-cuba-missing-after-crash-us-media",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/pilot-who-dropped-leaflets-over-cuba-missing-after-crash-us-media"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-b408ae8ab936",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-06",
+      "title": "An Ilyushin Il-76TD cargo plane, reportedly belonging to the Rapid Support Forces, is destroyed after landing at Nyala Airport.",
+      "url": "https://defence-blog.com/sudan-says-it-destroyed-cargo-plane-bringing-arms-to-rsf/?amp",
+      "via": [
+        [
+          "Defense Blog",
+          "https://defence-blog.com/sudan-says-it-destroyed-cargo-plane-bringing-arms-to-rsf/?amp"
+        ]
+      ],
+      "topic": "Sudanese civil war",
+      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-ad9465040480",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-06",
+      "title": "One person is killed and 28 others are wounded in fighting between government forces and former state president Abdiaziz Laftagareen's loyalists in Baidoa, South West State, Somalia.",
+      "url": "https://apnews.com/article/somalia-baidoa-clashes-south-west-state-3f9ac1de3b8a7dc8ef6d35a648807776",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/somalia-baidoa-clashes-south-west-state-3f9ac1de3b8a7dc8ef6d35a648807776"
+        ]
+      ],
+      "topic": "Somali Civil War",
+      "topic_url": "https://en.wikipedia.org/wiki/Somali_Civil_War_%282009%E2%80%93present%29",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-9703f6700334",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-06",
+      "title": "The United States military launches an airstrike on a boat allegedly linked to drug smuggling in the Caribbean, killing the two people on board.",
+      "url": "https://www.dw.com/en/us-military-kills-2-in-caribbean-boat-strike/a-80154239",
+      "via": [
+        [
+          "DW",
+          "https://www.dw.com/en/us-military-kills-2-in-caribbean-boat-strike/a-80154239"
+        ]
+      ],
+      "topic": "Operation Southern Spear · United States strikes on alleged drug traffickers during Operation Southern Spear",
+      "topic_url": "https://en.wikipedia.org/wiki/Operation_Southern_Spear",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-8f5924e12282",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-06",
+      "title": "Yashar politician Gadi Eisenkot informs Israeli president Isaac Herzog that he is in a position to form a government in the Knesset and become prime minister.",
+      "url": "https://www.timesnownews.com/world/middle-east/gadi-eisenkot-israel-new-pm-government-formation-confidence-vote-knesset-benjamin-netanyahu-article-156624500",
+      "via": [
+        [
+          "Times Now",
+          "https://www.timesnownews.com/world/middle-east/gadi-eisenkot-israel-new-pm-government-formation-confidence-vote-knesset-benjamin-netanyahu-article-156624500"
+        ]
+      ],
+      "topic": "2026 Israeli legislative election",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Israeli_legislative_election",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-83b4c7934e2c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-06",
+      "title": "The electoral commission in the Gambia declares that incumbent president and National People’s Party leader Adama Barrow has won a third term in office, defeating United Democratic Party leader Ousainou Darboe.",
+      "url": "https://apnews.com/article/gambia-election-bb0f65c7554772af2c37189d6b6f079f",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/gambia-election-bb0f65c7554772af2c37189d6b6f079f"
+        ],
+        [
+          "APA",
+          "https://apanews.net/barrow-leads-full-gambia-vote-tally-ahead-of-official-declaration/"
+        ]
+      ],
+      "topic": "2026 Gambian presidential election",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Gambian_presidential_election",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-7ca60cf0e869",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-06",
+      "title": "Six Palestinians are killed, including Nafez Sabih, commander of Al-Qassam Brigades, and two children, and nine more are injured in an Israeli airstrike against a building in Gaza City. Sabih is the fifth Al-Qassam Brigades commander to be assassinated since the start of the war.",
+      "url": "https://www.aljazeera.com/news/2026/12/6/israel-kills-fifth-hamas-chief-highlighting-gazas-ceasefire-trap-zone",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/6/israel-kills-fifth-hamas-chief-highlighting-gazas-ceasefire-trap-zone"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Gaza war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-74de3b58dec2",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-06",
+      "title": "Turkish Cypriots in Northern Cyprus vote in early elections for 50 seats of their regional assembly, brought forward due to instability within a coalition government following the sinking of the Filo Jet on 30 August.",
+      "url": "https://ilkha.com/english/world/trnc-voters-to-head-to-polls-for-parliamentary-and-local-elections-580337",
+      "via": [
+        [
+          "Ilkha",
+          "https://ilkha.com/english/world/trnc-voters-to-head-to-polls-for-parliamentary-and-local-elections-580337"
+        ],
+        [
+          "Policypress",
+          "https://policypress.cy/what-is-driving-turkish-cypriot-voters-to-the-polls/"
+        ]
+      ],
+      "topic": "2026 Northern Cypriot parliamentary election",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Northern_Cypriot_parliamentary_election",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-4ea26264bd95",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-06",
+      "title": "At least 25 people are injured and several buildings are destroyed when a tornado makes impact in Siloam Springs, Arkansas, United States.",
+      "url": "https://www.macombdaily.com/2026/12/07/arkansas-tornado-injures-25/",
+      "via": [
+        [
+          "Macomb Daily",
+          "https://www.macombdaily.com/2026/12/07/arkansas-tornado-injures-25/"
+        ]
+      ],
+      "topic": "December 2026 North American storm complex",
+      "topic_url": "https://en.wikipedia.org/wiki/December_2026_North_American_storm_complex",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-4d676444cce4",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-06",
+      "title": "At least five children are killed in a landslide caused by heavy rains in Nuevo Israel, Santo Domingo de los Tsáchilas Province, Ecuador, amid a national alert of dangerous weather due to the super El Niño.",
+      "url": "https://apnews.com/article/ecuador-weather-rain-killed-landslide-floods-9a8270468783af0cc55ecb676e629dd6",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/ecuador-weather-rain-killed-landslide-floods-9a8270468783af0cc55ecb676e629dd6"
+        ]
+      ],
+      "topic": "2026–2027 El Niño event",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-48d1be5c338a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-06",
+      "title": "At least 20 students and teachers are injured and several are detained during clashes with police firing stun grenades and tear gas at Sher-e-Bangla Agricultural University in Sher-e-Bangla Nagar, Dhaka, Bangladesh, during protests against government plans to move the Bangladesh Secretariat onto university-allocated land.",
+      "url": "https://www.tbsnews.net/bangladesh/police-clash-sher-e-bangla-agricultural-university-students-dhaka-1624816",
+      "via": [
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/bangladesh/police-clash-sher-e-bangla-agricultural-university-students-dhaka-1624816"
+        ],
+        [
+          "New Age",
+          "https://www.newagebd.net/post/country/325756/20-sau-students-injured-in-clash-with-police"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-3e58737039b3",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "sports",
+      "d": "2026-12-06",
+      "title": "In competitive swimming, American and Hungarian swimmers break five world records in women's 50-metre freestyle, men's and women's 200-metre backstroke, and men's and women's 4×100-metre medley relays at the World Aquatics Swimming Championships (25m) in Beijing, China.",
+      "url": "https://www.afp.com/en/us-sets-four-more-world-short-course-records-dazzling-night-beijing",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/us-sets-four-more-world-short-course-records-dazzling-night-beijing"
+        ]
+      ],
+      "topic": "2026 World Aquatics Swimming Championships (25 m)",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_World_Aquatics_Swimming_Championships_%2825_m%29",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-2d9219880759",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-06",
+      "title": "Two people are killed when a section of a market building collapses in Singosari, Malang Regency, East Java, Indonesia.",
+      "url": "https://apnews.com/article/indonesia-malang-market-collapse-dfdc4c4d8009dd37ae5d5cd070f2fe23",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/indonesia-malang-market-collapse-dfdc4c4d8009dd37ae5d5cd070f2fe23"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-1eac4f79a789",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-06",
+      "title": "Masked gunmen kill at least 72 people and destroy over 1,000 homes in simultaneous attacks across Plateau State, Nigeria, with no group claiming responsibility.",
+      "url": "https://apnews.com/article/nigeria-violence-armed-groups-attacks-plateau-a27bd454afce7a198d914b284e4707c0",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/nigeria-violence-armed-groups-attacks-plateau-a27bd454afce7a198d914b284e4707c0"
+        ]
+      ],
+      "topic": "Herder-farmer conflict in Nigeria",
+      "topic_url": "https://en.wikipedia.org/wiki/Herder-farmer_conflict_in_Nigeria",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-1656705b059b",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-06",
+      "title": "Sri Lankan police arrest 120 foreign nationals, including 39 Chinese nationals, 79 Vietnamese nationals, and two Cambodians, in a raid on a suspected scam center in Colombo.",
+      "url": "https://www.arabnews.com/world/sri-lanka-arrests-120-in-chinese-backed-scam-crackdown-3015406",
+      "via": [
+        [
+          "AFP via Arab News",
+          "https://www.arabnews.com/world/sri-lanka-arrests-120-in-chinese-backed-scam-crackdown-3015406"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-14572db568e1",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "sports",
+      "d": "2026-12-06",
+      "title": "In Formula One racing, Red Bull Racing driver Max Verstappen wins the 2026 Abu Dhabi Grand Prix for the sixth time, breaking Lewis Hamilton's world record of five wins at the Yas Marina Circuit in Yas Island, Abu Dhabi, United Arab Emirates.",
+      "url": "https://www.espn.com/racing/f1/story/_/id/50703550/max-verstappen-abu-dhabi-f1-win",
+      "via": [
+        [
+          "ESPN",
+          "https://www.espn.com/racing/f1/story/_/id/50703550/max-verstappen-abu-dhabi-f1-win"
+        ]
+      ],
+      "topic": "2026 Formula One World Championship · 2026 Abu Dhabi Grand Prix",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "we-10ebc218954e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "sports",
+      "d": "2026-12-06",
+      "title": "In alpine skiing, Switzerland's Marco Odermatt wins the men's giant slalom in Beaver Creek, Colorado, U.S., defeating Brazil's Lucas Pinheiro Braathen and setting a Swiss record with his 56th career World Cup victory.",
+      "url": "https://www.afp.com/en/odermatt-takes-giant-slalom-title-beaver-creek",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/odermatt-takes-giant-slalom-title-beaver-creek"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/sports/odermatt-beats-pinheiro-braathen-beaver-creek-giant-slalom-win-sets-swiss-record-2026-12-06/"
+        ]
+      ],
+      "topic": "2026–27 FIS Alpine Ski World Cup",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_FIS_Alpine_Ski_World_Cup",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "wz-d734b98f2b1f",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-05",
+      "title": "中国福建省宁德福鼎市沈海高速福鼎段吉坑隧道内发生车辆着火事故，致26人死亡。",
+      "url": "http://www.news.cn/photo/20261205/48a4632bda8347eca02fb1914e074e9d/c.html",
+      "via": [
+        [
+          "新华网",
+          "http://www.news.cn/photo/20261205/48a4632bda8347eca02fb1914e074e9d/c.html"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-05T12:00:00Z"
+    },
+    {
+      "id": "wz-811df2a0c867",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-05",
+      "title": "天问二号首次对振荡天星实施采样，成功获取到小行星样品。",
+      "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10820602/content.html",
+      "via": [
+        [
+          "国家航天局",
+          "https://www.cnsa.gov.cn/n6758823/n6758838/c10820602/content.html"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-05T12:00:00Z"
+    },
+    {
+      "id": "wz-04034c7e7b05",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-05",
+      "title": "冈比亚举行2026年冈比亚总统选举（英语：2026 Gambian presidential election），现任阿达马·巴罗连任成功。",
+      "url": "https://www.bbc.com/news/articles/cxq6ejrddn1vo",
+      "via": [
+        [
+          "bbc.com",
+          "https://www.bbc.com/news/articles/cxq6ejrddn1vo"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-05T12:00:00Z"
+    },
+    {
+      "id": "ecb-80f75b610821",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-04T13:00:00Z",
+      "d": "2026-12-04",
+      "title": "Philip R. Lane: The next decade of the EU’s economic governance framework: the role of independent fiscal institutions (IFIs)",
+      "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-04T13:00:00Z"
+    },
+    {
+      "id": "ecb-bc3d52cf0867",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-04T08:15:00Z",
+      "d": "2026-12-04",
+      "title": "Boris Vujčić: The AI opportunity for the euro area and the ECB",
+      "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-04T08:15:00Z"
+    },
+    {
+      "id": "ecb-72c2a2582fde",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-02T17:30:00Z",
+      "d": "2026-12-02",
+      "title": "Boris Vujčić: Effective macroprudential policy in an uncertain world",
+      "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-02T17:30:00Z"
+    },
+    {
+      "id": "ecb-1959d9a5bedf",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-02T16:00:00Z",
+      "d": "2026-12-02",
+      "title": "Philip R. Lane: Interview with Die Zeit",
+      "url": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261202~515cd68caf.en.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-02T16:00:00Z"
+    },
+    {
+      "id": "ecb-2c6711be4f6b",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-02T15:00:00Z",
+      "d": "2026-12-02",
+      "title": "Philip R. Lane: The euro yield curve: 2026 versus 2019",
+      "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261202_1~29936d0754.en.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-02T15:00:00Z"
+    },
+    {
+      "id": "ecb-9d90965af087",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-02T09:00:00Z",
+      "d": "2026-12-02",
+      "title": "ECB publishes new digital euro progress report",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-02T09:00:00Z"
+    },
+    {
+      "id": "ecb-a4c549716c85",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-02T08:40:00Z",
+      "d": "2026-12-02",
+      "title": "Christine Lagarde: Why financial literacy matters for Europe’s future",
+      "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261202~325cf9f695.en.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-02T08:40:00Z"
+    },
+    {
+      "id": "ecb-ed2c06d27104",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-01T08:00:00Z",
+      "d": "2026-12-01",
+      "title": "Piero Cipollone: Interview with The Banker",
+      "url": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261201~8bea2e3164.en.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-01T08:00:00Z"
+    },
+    {
+      "id": "ecb-a3f197e7f13a",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-11-30T14:30:00Z",
+      "d": "2026-11-30",
+      "title": "Christine Lagarde: Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
+      "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261130~d2ee564cfe.en.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-11-30T14:30:00Z"
+    },
+    {
+      "id": "ecb-4ac9570d2f1d",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-11-30T10:00:00Z",
+      "d": "2026-11-30",
+      "title": "Piero Cipollone: Interview with The Asian Banker",
+      "url": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261130~cc79fb101a.en.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-11-30T10:00:00Z"
+    },
+    {
+      "id": "boj-101a20b6084c",
+      "src": "boj",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "JP",
+      "t": "2026-11-30T08:00:00Z",
+      "d": "2026-11-30",
+      "title": "Quarterly Schedule of Outright Purchases of Japanese Government Bonds (Competitive Auction Method) (October-December 2026)(Schedule Updates)",
+      "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261130a.pdf",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-11-30T08:00:00Z"
+    },
+    {
+      "id": "ecb-b93728a2c79b",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-11-28T08:00:00Z",
+      "d": "2026-11-28",
+      "title": "Boris Vujčić: Interview with Kurier",
+      "url": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261128~10e11f78f1.en.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-11-28T08:00:00Z"
+    },
+    {
+      "id": "ecb-1d194476c8d9",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-11-27T14:00:00Z",
+      "d": "2026-11-27",
+      "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+      "url": "https://www.ecb.europa.eu/press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-11-27T14:00:00Z"
+    },
+    {
+      "id": "fed-04af64fc022b",
+      "src": "fed",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "US",
+      "t": "2026-11-24T19:00:00Z",
+      "d": "2026-11-24",
+      "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-11-24T19:00:00Z"
+    },
+    {
+      "id": "snb-c68b98939359",
+      "src": "snb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "CH",
+      "t": "2026-11-24T08:00:00Z",
+      "d": "2026-11-24",
+      "title": "Exploratory project for a Swiss Financial Ledger",
+      "url": "https://www.snb.ch/en/publications/communication/press-releases/2026/pre_20261124_2",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-11-24T08:00:00Z"
+    },
+    {
+      "id": "snb-53affbea4c8d",
+      "src": "snb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "CH",
+      "t": "2026-11-24T07:00:00Z",
+      "d": "2026-11-24",
+      "title": "Issuance calendar for Confederation bonds and money market debt register claims in 2027",
+      "url": "https://www.snb.ch/en/publications/communication/press-releases/2026/pre_20261124_1",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-11-24T07:00:00Z"
+    },
+    {
+      "id": "fed-dbea10a75a84",
+      "src": "fed",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "US",
+      "t": "2026-11-18T19:00:00Z",
+      "d": "2026-11-18",
+      "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-11-18T19:00:00Z"
+    },
+    {
+      "id": "boj-0a4358e494f3",
+      "src": "boj",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "JP",
+      "t": "2026-11-16T08:00:00Z",
+      "d": "2026-11-16",
+      "title": "Highlights of the Outlook for Economic Activity and Prices (October 2026)",
+      "url": "http://www.boj.or.jp/en/mopo/outlook/highlight/ten202610.htm",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-11-16T08:00:00Z"
+    },
+    {
+      "id": "fed-b8182560b025",
+      "src": "fed",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "US",
+      "t": "2026-11-12T17:45:00Z",
+      "d": "2026-11-12",
+      "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-11-12T17:45:00Z"
+    },
+    {
+      "id": "rate-875f8d21747f",
+      "src": "site",
+      "kind": "rate",
+      "lang": "both",
+      "cat": [
+        "cb",
+        "finance"
+      ],
+      "bank": "GB",
+      "dec": true,
+      "d": "2026-11-05",
+      "title": "英格兰银行加息 25 个基点：银行利率 3.75% → 4.00%",
+      "title_en": "Bank of England raises the Bank Rate by 25 basis points: 3.75% → 4.00%",
+      "sum": "日期是新利率生效的那天（公布一般早一两天）。数据：国际清算银行 BIS 等，见利率页。",
+      "sum_en": "The date is when the new rate took effect (usually a day or two after the announcement). Data: BIS and others, see the interest rates page.",
+      "url": "rates.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-11-05T12:00:00Z"
+    },
+    {
+      "id": "rate-e31cf7f6cdd0",
+      "src": "site",
+      "kind": "rate",
+      "lang": "both",
+      "cat": [
+        "cb",
+        "finance"
+      ],
+      "bank": "AU",
+      "dec": true,
+      "d": "2026-11-04",
+      "title": "澳洲储备银行加息 25 个基点：现金利率 4.60% → 4.85%",
+      "title_en": "Reserve Bank of Australia raises the cash rate by 25 basis points: 4.60% → 4.85%",
+      "sum": "日期是新利率生效的那天（公布一般早一两天）。数据：国际清算银行 BIS 等，见利率页。",
+      "sum_en": "The date is when the new rate took effect (usually a day or two after the announcement). Data: BIS and others, see the interest rates page.",
+      "url": "rates.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-11-04T12:00:00Z"
+    },
+    {
+      "id": "snb-41fe8d9d91db",
+      "src": "snb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "CH",
+      "t": "2026-10-30T06:15:00Z",
+      "d": "2026-10-30",
+      "title": "Interim results of the Swiss National Bank as at 30 September 2026",
+      "url": "https://www.snb.ch/en/publications/communication/press-releases/2026/pre_20261030",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-10-30T06:15:00Z"
+    },
+    {
+      "id": "rate-5dda61b22676",
+      "src": "site",
+      "kind": "rate",
+      "lang": "both",
+      "cat": [
+        "cb",
+        "finance"
+      ],
+      "bank": "CA",
+      "dec": true,
+      "d": "2026-10-29",
+      "title": "加拿大央行加息 25 个基点：隔夜利率目标 2.25% → 2.50%",
+      "title_en": "Bank of Canada raises the overnight rate target by 25 basis points: 2.25% → 2.50%",
+      "sum": "日期是新利率生效的那天（公布一般早一两天）。数据：国际清算银行 BIS 等，见利率页。",
+      "sum_en": "The date is when the new rate took effect (usually a day or two after the announcement). Data: BIS and others, see the interest rates page.",
+      "url": "rates.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-10-29T12:00:00Z"
+    },
+    {
+      "id": "fed-847a7abc2726",
+      "src": "fed",
+      "lang": "en",
+      "cat": [
+        "cb",
+        "finance"
+      ],
+      "bank": "US",
+      "dec": true,
+      "t": "2026-10-28T18:00:00Z",
+      "d": "2026-10-28",
+      "title": "Federal Reserve issues FOMC statement",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-10-28T18:00:00Z"
+    }
+  ]
+}

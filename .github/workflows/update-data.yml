@@ -15,6 +15,11 @@ on:
 permissions:
   contents: write
 
+# 和每 3 小时的新闻更新（update-news.yml）排队运行，不同时改仓库（两边同时上传会互相冲突，这边的整天数据就存不进去）
+concurrency:
+  group: ge-p-data
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -152,6 +157,13 @@ jobs:
         continue-on-error: true
         run: ruby scripts/update_rates.rb
 
+      # ⑱ 全球新闻页：维基百科每天的要闻（英文、中文）、各国央行官网的 RSS、本站数据算出的市场一览和利率变动（写到 data/news/）
+      #    平时由 update-news.yml 每 3 小时更新；这里每天再跑一次，是为了记录连续失败的天数。要排在 ⑬ ⑯ ⑰ 之后（用到股票、国债、利率的最新数据）
+      - name: Update news (Wikipedia, central bank RSS)
+        id: news
+        continue-on-error: true
+        run: ruby scripts/update_news.rb
+
       # 记录每个数据源连续失败了几天（写到 data/run_status.json）。
       # 网站偶尔临时出故障时会保留旧数据，不影响网页；连续 3 天都失败才算真的出问题。
       - name: Track failures
@@ -174,6 +186,7 @@ jobs:
           OUTCOME_RENT: ${{ steps.rent.outcome }}
           OUTCOME_BONDS: ${{ steps.bonds.outcome }}
           OUTCOME_RATES: ${{ steps.rates.outcome }}
+          OUTCOME_NEWS: ${{ steps.news.outcome }}
         run: ruby scripts/track_failures.rb
 
       - name: Save changes
@@ -194,5 +207,5 @@ jobs:
         if: steps.track.outputs.alert == 'true'
         run: |
           echo "有数据源连续失败，详情见上面 Track failures 这一步和 data/run_status.json"
-          echo "这次的结果：月度数据: ${{ steps.monthly.outcome }}，季度数据: ${{ steps.quarterly.outcome }}，长期数据: ${{ steps.longrun.outcome }}，黄金石油: ${{ steps.commodities.outcome }}，找房（西澳）: ${{ steps.househunt.outcome }}，找房（新州）: ${{ steps.househunt_nsw.outcome }}，找房（维州）: ${{ steps.househunt_vic.outcome }}，找房（昆州）: ${{ steps.househunt_qld.outcome }}，找房（南澳）: ${{ steps.househunt_sa.outcome }}，找房（塔州）: ${{ steps.househunt_tas.outcome }}，区域房价: ${{ steps.suburb_prices.outcome }}，汇率页: ${{ steps.fx.outcome }}，股票页: ${{ steps.stocks.outcome }}，基本面: ${{ steps.fundamentals.outcome }}，租金: ${{ steps.rent.outcome }}，国债: ${{ steps.bonds.outcome }}，利率: ${{ steps.rates.outcome }}"
+          echo "这次的结果：月度数据: ${{ steps.monthly.outcome }}，季度数据: ${{ steps.quarterly.outcome }}，长期数据: ${{ steps.longrun.outcome }}，黄金石油: ${{ steps.commodities.outcome }}，找房（西澳）: ${{ steps.househunt.outcome }}，找房（新州）: ${{ steps.househunt_nsw.outcome }}，找房（维州）: ${{ steps.househunt_vic.outcome }}，找房（昆州）: ${{ steps.househunt_qld.outcome }}，找房（南澳）: ${{ steps.househunt_sa.outcome }}，找房（塔州）: ${{ steps.househunt_tas.outcome }}，区域房价: ${{ steps.suburb_prices.outcome }}，汇率页: ${{ steps.fx.outcome }}，股票页: ${{ steps.stocks.outcome }}，基本面: ${{ steps.fundamentals.outcome }}，租金: ${{ steps.rent.outcome }}，国债: ${{ steps.bonds.outcome }}，利率: ${{ steps.rates.outcome }}，新闻: ${{ steps.news.outcome }}"
           exit 1

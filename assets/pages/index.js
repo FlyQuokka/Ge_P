@@ -256,6 +256,22 @@ const METRICS = {
       spark: sp.map(([m, v]) => ({ v, t: periodLabel(m) + T(" 平均 ", " avg ") + r(v) })),
       from: sp.length ? periodLabel(sp[0][0]) : "", to: sp.length ? periodLabel(sp[sp.length - 1][0]) : "", asOf: periodLabel(au.asof)
     };
+  },
+  // 全球新闻：过去一天有几条、最新一条的标题（按当前语言挑）、各类别条数
+  async news() {
+    const j = await json("data/news/news.json");
+    const items = (j.items || []).filter(x => x.kind !== "speech");
+    const now = Date.now(), y = new Date(now - 864e5).toISOString().slice(0, 10);
+    const recent = items.filter(x => x.t ? now - Date.parse(x.t) <= 864e5 : x.d >= y);
+    const pick = items.find(x => x.src !== "site" && (GEP.en ? x.lang !== "zh" : x.lang === "zh")) || items.find(x => x.src !== "site") || items[0];
+    const n = c => recent.filter(x => x.cat.includes(c)).length;
+    const t = pick ? (GEP.en && pick.title_en ? pick.title_en : pick.title) : "";
+    return {
+      label: T("过去一天的新闻", "News in the last day"), value: T(`${recent.length} 条`, `${recent.length} items`),
+      sub: t ? T("最新：", "Latest: ") + (t.length > 70 ? t.slice(0, 68) + "…" : t) : "",
+      chips: [[T("政治", "Politics"), n("politics")], [T("财经", "Business"), n("finance")], [T("央行", "Central banks"), n("cb")]].map(([k, v]) => `${k} ${v}`),
+      asOf: perthTime(j.updated) + T("（珀斯）", " Perth")
+    };
   }
 };
 

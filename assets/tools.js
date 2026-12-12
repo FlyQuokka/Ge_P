@@ -12,6 +12,7 @@
 // 顶部导航（按顺序显示）
 window.GEP_PAGES = [
   { id: "home",        label: "首页",     label_en: "Home",         href: "index.html" },
+  { id: "news",        label: "新闻",     label_en: "News",         href: "news.html" },
   { id: "houseprices", label: "房价",     label_en: "House prices", href: "houseprices.html" },
   { id: "commodities", label: "黄金石油", label_en: "Gold & oil",   href: "commodities.html" },
   { id: "fx",          label: "汇率",     label_en: "Currencies",   href: "fx.html" },
@@ -29,7 +30,7 @@ window.GEP_PAGES = [
 //   group：类别（卡片左上角的小字）
 //   icon：assets/site.js 里 ICONS 的名字；color：assets/site.css 里的 --c-颜色
 //   sources：data/run_status.json 里对应的数据源（首页用来显示"数据正常 / 更新失败"）
-window.GEP_GROUPS = { property: ["房产", "Property"], personal: ["个人", "Personal"], market: ["市场", "Markets"] };
+window.GEP_GROUPS = { property: ["房产", "Property"], personal: ["个人", "Personal"], market: ["市场", "Markets"], news: ["资讯", "News"] };
 window.GEP_TOOLS = [
   { id: "houseprices", group: "property", status: "live", icon: "house-chart", color: "blue", href: "houseprices.html",
     name: "房价监控", name_en: "House prices",
@@ -83,5 +84,10 @@ window.GEP_TOOLS = [
     name: "国债", name_en: "Government bonds",
     desc: "国债知识：国债是什么、价格和收益率为什么反着走、收益率曲线、什么推动长期利率、风险和利差；配上美、德、法、意、希、英、日、中、澳九国每天更新的国债收益率、政府债务和谁在买美债。",
     desc_en: "Government bond basics: what a bond is, why prices and yields move in opposite directions, the yield curve, what moves long-term rates, risks and spreads — with daily yields for the US, Germany, France, Italy, Greece, the UK, Japan, China and Australia, government debt and who buys US Treasuries.",
-    sources: ["bonds"] }
+    sources: ["bonds"] },
+  { id: "news", group: "news", status: "live", icon: "news", color: "slate", href: "news.html",
+    name: "全球新闻", name_en: "World news",
+    desc: "世界各地的热点、政治、财经和各国央行的利率决定，按时间排好，可以搜索；只收录允许转载的来源（维基百科每天的要闻、各国央行官网），每 3 小时自动更新。",
+    desc_en: "Top stories, politics, business and central bank rate decisions from around the world, in time order and searchable. Only sources that allow reuse (Wikipedia's daily news summaries and central banks' own websites); refreshed every 3 hours.",
+    sources: ["news"] }
 ];

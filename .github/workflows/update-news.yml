@@ -1,0 +1,47 @@
+# 全球新闻页（news.html）：每 3 小时读一次维基百科每天的要闻和各国央行官网的 RSS，写到 data/news/news.json
+# 放置位置：仓库里的 .github/workflows/update-news.yml
+#
+# 只读允许转载的来源，每次约 10 个请求；被拒绝（403、429）就保留旧数据，不重试、不绕过。
+# 每天的完整更新（update-data.yml 第 ⑱ 步）也会跑一次，并记录连续失败的天数；这里只更新新闻，失败不发邮件。
+name: Update news
+
+on:
+  schedule:
+    # 每 3 小时一次（UTC 0:50、3:50……= 珀斯 8:50、11:50……）。不放整点（GitHub 整点最忙），也避开每天 0:10 的完整更新
+    - cron: "50 */3 * * *"
+  # 允许在 GitHub 网页上手动点 "Run workflow" 立即运行
+  workflow_dispatch:
+
+# 只给「改仓库内容」这一项权限（存新数据要用）
+permissions:
+  contents: write
+
+# 和每天的完整更新（update-data.yml）排队运行，不同时改仓库
+concurrency:
+  group: ge-p-data
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        # 钉死在 v5.1.0 这个具体版本（和 update-data.yml 一样）
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
+
+      # 某个来源读不到时脚本会报失败，但读到的照样保存（continue-on-error），连续失败由每天那一次记录
+      - name: Update news (Wikipedia, central bank RSS)
+        continue-on-error: true
+        run: ruby scripts/update_news.rb
+
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/news
+          if ! git diff --cached --quiet; then
+            git commit -m "Update news"
+            git pull --rebase origin main
+            git push
+          fi
