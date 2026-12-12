@@ -1,64 +1,109 @@
 {
-  "updated": "2026-12-12T01:57:16Z",
+  "updated": "2026-12-12T15:08:22Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 18,
-      "at": "2026-12-12T01:57:16Z",
-      "last_ok": "2026-12-12T01:57:16Z"
+      "n": 23,
+      "at": "2026-12-12T15:08:22Z",
+      "last_ok": "2026-12-12T15:08:22Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 16,
-      "at": "2026-12-12T01:57:16Z",
-      "last_ok": "2026-12-12T01:57:16Z"
+      "n": 17,
+      "at": "2026-12-12T15:08:22Z",
+      "last_ok": "2026-12-12T15:08:22Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-12T01:57:16Z",
-      "last_ok": "2026-12-12T01:57:16Z"
+      "at": "2026-12-12T15:08:22Z",
+      "last_ok": "2026-12-12T15:08:22Z"
     },
     "fed": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-12T01:57:16Z",
-      "last_ok": "2026-12-12T01:57:16Z"
+      "at": "2026-12-12T15:08:22Z",
+      "last_ok": "2026-12-12T15:08:22Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-12T01:57:16Z",
-      "last_ok": "2026-12-12T01:57:16Z"
+      "at": "2026-12-12T15:08:22Z",
+      "last_ok": "2026-12-12T15:08:22Z"
     },
     "boj": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-12T01:57:16Z",
-      "last_ok": "2026-12-12T01:57:16Z"
+      "at": "2026-12-12T15:08:22Z",
+      "last_ok": "2026-12-12T15:08:22Z"
     },
     "snb": {
       "ok": true,
       "n": 20,
-      "at": "2026-12-12T01:57:16Z",
-      "last_ok": "2026-12-12T01:57:16Z"
+      "at": "2026-12-12T15:08:22Z",
+      "last_ok": "2026-12-12T15:08:22Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-12T01:57:16Z",
-      "last_ok": "2026-12-12T01:57:16Z"
+      "at": "2026-12-12T15:08:22Z",
+      "last_ok": "2026-12-12T15:08:22Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-12T01:57:16Z",
-      "last_ok": "2026-12-12T01:57:16Z"
+      "at": "2026-12-12T15:08:22Z",
+      "last_ok": "2026-12-12T15:08:22Z"
     }
   },
   "items": [
+    {
+      "id": "we-578f0a44beaf",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-12",
+      "title": "Israeli attacks across the Gaza Strip kill at least six Palestinians, including a pregnant woman and her husband.",
+      "url": "https://www.aljazeera.com/news/2026/12/12/pregnant-woman-and-husband-among-five-killed-in-israeli-attacks-on-gaza",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/12/pregnant-woman-and-husband-among-five-killed-in-israeli-attacks-on-gaza"
+        ]
+      ],
+      "topic": "Gaza war",
+      "topic_url": "https://en.wikipedia.org/wiki/Gaza_war",
+      "seen": "2026-12-12T15:08:22Z",
+      "k": "2026-12-12T15:08:22Z"
+    },
+    {
+      "id": "we-57199ff10979",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-12",
+      "title": "A series of explosions at the Prva Iskra munitions factory in the Barič settlement of Belgrade, Serbia, kills at least 11 people, wounds over 1600, and causes damage to several buildings.",
+      "url": "https://apnews.com/article/serbia-explosion-arms-factory-baric-e6940789caa2282d1989085cf315694d",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/serbia-explosion-arms-factory-baric-e6940789caa2282d1989085cf315694d"
+        ]
+      ],
+      "topic": "2026 Barič explosion",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bari%C4%8D_explosion",
+      "seen": "2026-12-12T15:08:22Z",
+      "k": "2026-12-12T15:08:22Z"
+    },
     {
       "id": "snb-db1f34bdbbdb",
       "src": "snb",
@@ -73,6 +118,26 @@
       "url": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20261211_2",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-12-11T16:45:00Z"
+    },
+    {
+      "id": "wz-8b6a7c020d0c",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-11",
+      "title": "安迪·阿姆兰·苏莱曼（英语：Andi Amran Sulaiman）任印尼副总统。",
+      "url": "https://www.npr.org/2026/12/11/g-s1-158877/indonesia-elects-new-vice-president-as-authorities-probe-alleged-plot",
+      "via": [
+        [
+          "npr.org",
+          "https://www.npr.org/2026/12/11/g-s1-158877/indonesia-elects-new-vice-president-as-authorities-probe-alleged-plot"
+        ]
+      ],
+      "seen": "2026-12-12T15:08:22Z",
+      "k": "2026-12-11T12:00:00Z"
     },
     {
       "id": "we-f9820dfe459e",
@@ -94,29 +159,6 @@
       ],
       "topic": "2026 Indonesian vice-presidential election",
       "topic_url": "https://en.wikipedia.org/wiki/2026_Indonesian_vice-presidential_election",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "we-f7d1d3fe1f09",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-11",
-      "title": "A car bomb in Kyiv, Ukraine, explodes and kills four people, including three high ranking officers in the Ukrainian army.",
-      "url": "https://www.bbc.com/news/videos/cqp86rd69d7ko",
-      "via": [
-        [
-          "BBC",
-          "https://www.bbc.com/news/videos/cqp86rd69d7ko"
-        ]
-      ],
-      "topic": "Russo-Ukrainian war",
-      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-12-11T12:00:00Z"
     },
@@ -143,28 +185,6 @@
       "k": "2026-12-11T12:00:00Z"
     },
     {
-      "id": "we-d7662724ca88",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-11",
-      "title": "Two people, including the perpetrator, are killed and another person is injured after a shooting at an Islamic center in Milwaukee, Wisconsin, United States.",
-      "url": "https://abcnews.com/US/1-dead-1-injured-shooting-islamic-center-milwaukee/story?id=138857329",
-      "via": [
-        [
-          "ABC News",
-          "https://abcnews.com/US/1-dead-1-injured-shooting-islamic-center-milwaukee/story?id=138857329"
-        ]
-      ],
-      "topic": "2026 Milwaukee Islamic Dawa Center shooting",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Milwaukee_Islamic_Dawa_Center_shooting",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
       "id": "we-93bbe9bef44e",
       "src": "wiki_en",
       "lang": "en",
@@ -178,13 +198,79 @@
       "url": "https://www.bbc.com/news/articles/cm782y0v445do",
       "via": [
         [
-          "BBC",
+          "BBC News",
           "https://www.bbc.com/news/articles/cm782y0v445do"
         ]
       ],
       "topic": "Russo-Ukrainian war · Zaporizhzhia strikes",
       "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
       "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "we-9183d07ddb14",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-11",
+      "title": "A car bomb in Kyiv, Ukraine, explodes and kills four people, including three high ranking officers in the Ukrainian Army.",
+      "url": "https://www.bbc.com/news/videos/cqp86rd69d7ko",
+      "via": [
+        [
+          "BBC News",
+          "https://www.bbc.com/news/videos/cqp86rd69d7ko"
+        ]
+      ],
+      "topic": "Russo-Ukrainian war",
+      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "we-56f464564443",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-11",
+      "title": "The United States military launches an airstrike on a small boat allegedly linked to drug smuggling in the Pacific Ocean, killing the two people on board.",
+      "url": "https://apnews.com/article/drug-traffickers-trump-military-strikes-boat-smuggling-171e6c11ec4aa4860a022bc265879d5f",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/drug-traffickers-trump-military-strikes-boat-smuggling-171e6c11ec4aa4860a022bc265879d5f"
+        ]
+      ],
+      "topic": "Operation Southern Spear · United States strikes on alleged drug traffickers during Operation Southern Spear",
+      "topic_url": "https://en.wikipedia.org/wiki/Operation_Southern_Spear",
+      "seen": "2026-12-12T15:08:22Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "we-516271bb3ca5",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "health",
+      "d": "2026-12-11",
+      "title": "The Peruvian health ministry reports 154,415 dengue cases and 193 deaths in 2026, more than triple the 2025 figures. The government plans to declare a public health emergency.",
+      "url": "https://www.afp.com/en/peru-dengue-deaths-surge-amid-el-nino-fueled-heat-and-rain",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/peru-dengue-deaths-surge-amid-el-nino-fueled-heat-and-rain"
+        ]
+      ],
+      "seen": "2026-12-12T15:08:22Z",
       "k": "2026-12-11T12:00:00Z"
     },
     {
@@ -210,6 +296,29 @@
       "k": "2026-12-11T12:00:00Z"
     },
     {
+      "id": "we-0a3666b4a2c8",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-11",
+      "title": "A neo-Nazi opens fire at an Islamic center in Milwaukee, Wisconsin, United States, killing a 21-year-old man and injuring another person. The perpetrator, a 19-year-old man, is shot dead by an armed civilian.",
+      "url": "https://www.aljazeera.com/news/2026/12/11/police-responding-to-reported-shooting-at-milwaukee-islamic-centre",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/11/police-responding-to-reported-shooting-at-milwaukee-islamic-centre"
+        ]
+      ],
+      "topic": "2026 Milwaukee Islamic Dawa Center shooting",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Milwaukee_Islamic_Dawa_Center_shooting",
+      "seen": "2026-12-12T15:08:22Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
       "id": "we-088bd1ae783b",
       "src": "wiki_en",
       "lang": "en",
@@ -227,8 +336,8 @@
           "https://aje.news/vryjwf?update=5235178"
         ]
       ],
-      "topic": "Middle Eastern crisis · Gaza war",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "topic": "Gaza war",
+      "topic_url": "https://en.wikipedia.org/wiki/Gaza_war",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-12-11T12:00:00Z"
     },
@@ -322,6 +431,66 @@
       "k": "2026-12-11T12:00:00Z"
     },
     {
+      "id": "bis-d7a42def6fb6",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-11",
+      "title": "Innovation in payments and finance",
+      "sum": "Speech by Mr Denis Beau, First Deputy Governor of the Bank of France at ENSICAEN (École nationale supérieure d'ingénieurs de Caen), Caen, 27 November 2026.",
+      "url": "https://www.bis.org/speeches/20261211-innovation-payments-and-finance",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "bis-8358cbd17ffb",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-11",
+      "title": "The AI opportunity for the euro area and the European Central Bank",
+      "sum": "Speech by Mr Boris Vujčić, Vice-President of the European Central Bank, at the Adopt AI International Summit, Paris, 4 December 2026.",
+      "url": "https://www.bis.org/speeches/20261211-ai-opportunity-euro-area-and-european-central-bank",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "bis-7790bb201879",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-11",
+      "title": "Closing remarks - “The quantum transition”",
+      "sum": "Closing remarks by Mr Denis Beau, First Deputy Governor of the Bank of France and Delegated Chairman of the Prudential Supervision and Resolution Authority (ACPR), at the “The quantum transition”, Paris, 27 November…",
+      "url": "https://www.bis.org/speeches/20261211-closing-remarks-quantum-transition",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "bis-6f2535cefbec",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-11",
+      "title": "Launch of IPSA, Albania’s instant payments system",
+      "sum": "Address by Mr Gent Sejko, Governor of the Bank of Albania, at the launch ceremony of the IPSA Instant Payments System, Tirana, 3 December 2026.",
+      "url": "https://www.bis.org/speeches/20261211-launch-ipsa-albanias-instant-payments-system",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
       "id": "snb-fd16625c6f3f",
       "src": "snb",
       "lang": "en",
@@ -350,66 +519,6 @@
       "url": "http://www.boj.or.jp/en/mopo/diet/d_report/hanki26b.htm",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-12-11T05:00:00Z"
-    },
-    {
-      "id": "bis-d7a42def6fb6",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-11",
-      "title": "Innovation in payments and finance",
-      "sum": "Speech by Mr Denis Beau, First Deputy Governor of the Bank of France at ENSICAEN (École nationale supérieure d'ingénieurs de Caen), Caen, 27 November 2026.",
-      "url": "https://www.bis.org/speeches/20261211-innovation-payments-and-finance",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T00:00:00Z"
-    },
-    {
-      "id": "bis-8358cbd17ffb",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-11",
-      "title": "The AI opportunity for the euro area and the European Central Bank",
-      "sum": "Speech by Mr Boris Vujčić, Vice-President of the European Central Bank, at the Adopt AI International Summit, Paris, 4 December 2026.",
-      "url": "https://www.bis.org/speeches/20261211-ai-opportunity-euro-area-and-european-central-bank",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T00:00:00Z"
-    },
-    {
-      "id": "bis-7790bb201879",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-11",
-      "title": "Closing remarks - “The quantum transition”",
-      "sum": "Closing remarks by Mr Denis Beau, First Deputy Governor of the Bank of France and Delegated Chairman of the Prudential Supervision and Resolution Authority (ACPR), at the “The quantum transition”, Paris, 27 November…",
-      "url": "https://www.bis.org/speeches/20261211-closing-remarks-quantum-transition",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T00:00:00Z"
-    },
-    {
-      "id": "bis-6f2535cefbec",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-11",
-      "title": "Launch of IPSA, Albania’s instant payments system",
-      "sum": "Address by Mr Gent Sejko, Governor of the Bank of Albania, at the launch ceremony of the IPSA Instant Payments System, Tirana, 3 December 2026.",
-      "url": "https://www.bis.org/speeches/20261211-launch-ipsa-albanias-instant-payments-system",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T00:00:00Z"
     },
     {
       "id": "wz-ce29da276499",
@@ -630,6 +739,30 @@
       "k": "2026-12-10T12:00:00Z"
     },
     {
+      "id": "we-a3341289b0b8",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "arts",
+      "d": "2026-12-10",
+      "title": "Ethel Caterham dies at age 117, making American woman Naomi Whitehead the oldest living person.",
+      "url": "https://english.alarabiya.net/News/world/2026/12/12/world-s-oldest-person-ethel-caterham-dies-at-117",
+      "via": [
+        [
+          "Al Arabiya",
+          "https://english.alarabiya.net/News/world/2026/12/12/world-s-oldest-person-ethel-caterham-dies-at-117"
+        ],
+        [
+          "CBS News",
+          "https://www.cbsnews.com/pittsburgh/news/mercer-county-woman-named-oldest-living-person-on-earth/"
+        ]
+      ],
+      "seen": "2026-12-12T15:08:22Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
       "id": "we-5583496b5809",
       "src": "wiki_en",
       "lang": "en",
@@ -719,6 +852,216 @@
       "k": "2026-12-10T12:00:00Z"
     },
     {
+      "id": "bis-ff9359f77ee4",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-10",
+      "title": "The euro yield curve - 2026 versus 2019",
+      "sum": "Guest lecture by Philip R Lane, Member of the Executive Board of the European Central Bank, at the Frankfurt School of Finance & Management, Frankfurt am Main, 2 December 2026.",
+      "url": "https://www.bis.org/speeches/20261210-euro-yield-curve-2026-versus-2019",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "bis-feb0f24dd275",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-10",
+      "title": "Credit (and equity) where it’s due? The evolving financing landscape for Irish businesses",
+      "sum": "Speech by Mr Vasileios Madouros, Deputy Governor of the Central Bank of Ireland, at a Dublin Chamber event, Dublin, 1 December 2026.",
+      "url": "https://www.bis.org/speeches/20261210-credit-and-equity-where-its-due-evolving-financing-landscape-irish-businesses",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "bis-ac137b7efac3",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-10",
+      "title": "Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
+      "sum": "Introductory statement by Prof Claudia Buch, Chair of the Supervisory Board of the European Central Bank, at the Hearing of the Committee on Economic and Monetary Affairs of the European Parliament, Brussels, 1 December…",
+      "url": "https://www.bis.org/speeches/20261210-hearing-committee-economic-and-monetary-affairs-european-parliament",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "bis-a1c3d9d1539e",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-10",
+      "title": "Can central banks say too much?",
+      "sum": "Speech by Mr Erik Thedéen, Governor of the Sveriges Riksbank, at the Sveriges Riksbank, Stockholm, 1 December 2026.",
+      "url": "https://www.bis.org/speeches/20261210-can-central-banks-say-too-much",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "bis-958a33be833b",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-10",
+      "title": "Third-party risk in the digital age - lessons learned from DORA and future challenges",
+      "sum": "Speech by Mr Denis Beau, First Deputy Governor of the Bank of France and Delegated Chairman of the Prudential Supervision and Resolution Authority (ACPR), at the European Supervisory Authorities Joint Conference “The…",
+      "url": "https://www.bis.org/speeches/20261210-third-party-risk-digital-age-lessons-learned-dora-and-future-challenges",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "bis-7ef696aafe88",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-10",
+      "title": "Why financial literacy matters for Europe’s future",
+      "sum": "Keynote speech by Ms Christine Lagarde, President of the European Central Bank, at EMERGE Europe 2026, hosted by the Financial Health Network, Amsterdam, 2 December 2026.",
+      "url": "https://www.bis.org/speeches/20261210-why-financial-literacy-matters-europes-future",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "bis-6ab923b6bbca",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-10",
+      "title": "Japan's economy and monetary policy",
+      "sum": "Speech by Mr Kazuo Ueda, Governor of the Bank of Japan, at a meeting with business leaders, Nagoya, 30 November 2026.",
+      "url": "https://www.bis.org/speeches/20261210-japans-economy-and-monetary-policy",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "bis-62a5ae3855dd",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-10",
+      "title": "Presentation of the Financial Stability Report Second Half 2026",
+      "sum": "Presentation by Ms Rosanna Costa, Governor of the Central Bank of Chile, of Central Bank of Chile's Financial Stability Report Second Half 2026 before the Finance Commission of the Honorable Senate of the Republic…",
+      "url": "https://www.bis.org/speeches/20261210-presentation-financial-stability-report-second-half-2026",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "bis-397caa9224c9",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-10",
+      "title": "Paving the way for Sri Lanka’s knowledge economy",
+      "sum": "Address by Dr Chandranath Amarasekara, Senior Deputy Governor of the Central Bank of Sri Lanka, at the Sri Lankan Economic Association Annual International Conference, Colombo, 21 November 2026.",
+      "url": "https://www.bis.org/speeches/20261210-paving-way-sri-lankas-knowledge-economy",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "bis-29b0b9a36def",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-10",
+      "title": "Statement - European Central Bank General Council Seminar",
+      "sum": "Statement by Mr Gent Sejko, Governor of the Bank of Albania, at the European Central Bank General Council Seminar, Frankfurt am Main, 26 November 2026.",
+      "url": "https://www.bis.org/speeches/20261210-statement-european-central-bank-general-council-seminar",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "bis-238ab5d0716c",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-10",
+      "title": "Artificial Intelligence - opportunity, trust and digital sovereignty",
+      "sum": "Keynote address by Mr Denis Beau, First Deputy Governor of the Bank of France, at the Central Bank Data Collaboration Group Annual Conference, Paris, 1 December 2026.",
+      "url": "https://www.bis.org/speeches/20261210-artificial-intelligence-opportunity-trust-and-digital-sovereignty",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "bis-1054fd80a0cb",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-10",
+      "title": "Effective macroprudential policy in an uncertain world",
+      "sum": "Speech by Mr Boris Vujčić, Vice-President of the European Central Bank, at the ECB Conference on Financial Stability and Macroprudential Policy 2026, Frankfurt am Main, 2 December 2026.",
+      "url": "https://www.bis.org/speeches/20261210-effective-macroprudential-policy-uncertain-world",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "bis-0d75b36db7ea",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-10",
+      "title": "Advancing intelligent economies through AI, digital transformation, and sustainable innovation",
+      "sum": "Greeting address by Mr Gent Sejko, Governor of the Bank of Albania, at the ICEBIT (International Conference on Education, Business, Islamic and Technology) 2026 “Advancing intelligent economies through AI, digital…",
+      "url": "https://www.bis.org/speeches/20261210-advancing-intelligent-economies-through-ai-digital-transformation-and-sustainable-innovation",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "bis-0d459f4cba6e",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-10",
+      "title": "Opening remarks - Inaugural Macro-Finance Conference",
+      "sum": "Opening remarks by Mr Howard Lee, Deputy Chief Executive of the Hong Kong Monetary Authority, at the Inaugural Macro-Finance Conference, organised by the Hong Kong University of Science and Technology and the Institute…",
+      "url": "https://www.bis.org/speeches/20261210-opening-remarks-inaugural-macro-finance-conference",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
       "id": "snb-827e24ecf13d",
       "src": "snb",
       "lang": "en",
@@ -765,216 +1108,6 @@
       "url": "https://www.rba.gov.au/media-releases/2026/mr-26-35.html",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-12-10T05:45:00Z"
-    },
-    {
-      "id": "bis-ff9359f77ee4",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "The euro yield curve - 2026 versus 2019",
-      "sum": "Guest lecture by Philip R Lane, Member of the Executive Board of the European Central Bank, at the Frankfurt School of Finance & Management, Frankfurt am Main, 2 December 2026.",
-      "url": "https://www.bis.org/speeches/20261210-euro-yield-curve-2026-versus-2019",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T00:00:00Z"
-    },
-    {
-      "id": "bis-feb0f24dd275",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Credit (and equity) where it’s due? The evolving financing landscape for Irish businesses",
-      "sum": "Speech by Mr Vasileios Madouros, Deputy Governor of the Central Bank of Ireland, at a Dublin Chamber event, Dublin, 1 December 2026.",
-      "url": "https://www.bis.org/speeches/20261210-credit-and-equity-where-its-due-evolving-financing-landscape-irish-businesses",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T00:00:00Z"
-    },
-    {
-      "id": "bis-ac137b7efac3",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
-      "sum": "Introductory statement by Prof Claudia Buch, Chair of the Supervisory Board of the European Central Bank, at the Hearing of the Committee on Economic and Monetary Affairs of the European Parliament, Brussels, 1 December…",
-      "url": "https://www.bis.org/speeches/20261210-hearing-committee-economic-and-monetary-affairs-european-parliament",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T00:00:00Z"
-    },
-    {
-      "id": "bis-a1c3d9d1539e",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Can central banks say too much?",
-      "sum": "Speech by Mr Erik Thedéen, Governor of the Sveriges Riksbank, at the Sveriges Riksbank, Stockholm, 1 December 2026.",
-      "url": "https://www.bis.org/speeches/20261210-can-central-banks-say-too-much",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T00:00:00Z"
-    },
-    {
-      "id": "bis-958a33be833b",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Third-party risk in the digital age - lessons learned from DORA and future challenges",
-      "sum": "Speech by Mr Denis Beau, First Deputy Governor of the Bank of France and Delegated Chairman of the Prudential Supervision and Resolution Authority (ACPR), at the European Supervisory Authorities Joint Conference “The…",
-      "url": "https://www.bis.org/speeches/20261210-third-party-risk-digital-age-lessons-learned-dora-and-future-challenges",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T00:00:00Z"
-    },
-    {
-      "id": "bis-7ef696aafe88",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Why financial literacy matters for Europe’s future",
-      "sum": "Keynote speech by Ms Christine Lagarde, President of the European Central Bank, at EMERGE Europe 2026, hosted by the Financial Health Network, Amsterdam, 2 December 2026.",
-      "url": "https://www.bis.org/speeches/20261210-why-financial-literacy-matters-europes-future",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T00:00:00Z"
-    },
-    {
-      "id": "bis-6ab923b6bbca",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Japan's economy and monetary policy",
-      "sum": "Speech by Mr Kazuo Ueda, Governor of the Bank of Japan, at a meeting with business leaders, Nagoya, 30 November 2026.",
-      "url": "https://www.bis.org/speeches/20261210-japans-economy-and-monetary-policy",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T00:00:00Z"
-    },
-    {
-      "id": "bis-62a5ae3855dd",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Presentation of the Financial Stability Report Second Half 2026",
-      "sum": "Presentation by Ms Rosanna Costa, Governor of the Central Bank of Chile, of Central Bank of Chile's Financial Stability Report Second Half 2026 before the Finance Commission of the Honorable Senate of the Republic…",
-      "url": "https://www.bis.org/speeches/20261210-presentation-financial-stability-report-second-half-2026",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T00:00:00Z"
-    },
-    {
-      "id": "bis-397caa9224c9",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Paving the way for Sri Lanka’s knowledge economy",
-      "sum": "Address by Dr Chandranath Amarasekara, Senior Deputy Governor of the Central Bank of Sri Lanka, at the Sri Lankan Economic Association Annual International Conference, Colombo, 21 November 2026.",
-      "url": "https://www.bis.org/speeches/20261210-paving-way-sri-lankas-knowledge-economy",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T00:00:00Z"
-    },
-    {
-      "id": "bis-29b0b9a36def",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Statement - European Central Bank General Council Seminar",
-      "sum": "Statement by Mr Gent Sejko, Governor of the Bank of Albania, at the European Central Bank General Council Seminar, Frankfurt am Main, 26 November 2026.",
-      "url": "https://www.bis.org/speeches/20261210-statement-european-central-bank-general-council-seminar",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T00:00:00Z"
-    },
-    {
-      "id": "bis-238ab5d0716c",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Artificial Intelligence - opportunity, trust and digital sovereignty",
-      "sum": "Keynote address by Mr Denis Beau, First Deputy Governor of the Bank of France, at the Central Bank Data Collaboration Group Annual Conference, Paris, 1 December 2026.",
-      "url": "https://www.bis.org/speeches/20261210-artificial-intelligence-opportunity-trust-and-digital-sovereignty",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T00:00:00Z"
-    },
-    {
-      "id": "bis-1054fd80a0cb",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Effective macroprudential policy in an uncertain world",
-      "sum": "Speech by Mr Boris Vujčić, Vice-President of the European Central Bank, at the ECB Conference on Financial Stability and Macroprudential Policy 2026, Frankfurt am Main, 2 December 2026.",
-      "url": "https://www.bis.org/speeches/20261210-effective-macroprudential-policy-uncertain-world",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T00:00:00Z"
-    },
-    {
-      "id": "bis-0d75b36db7ea",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Advancing intelligent economies through AI, digital transformation, and sustainable innovation",
-      "sum": "Greeting address by Mr Gent Sejko, Governor of the Bank of Albania, at the ICEBIT (International Conference on Education, Business, Islamic and Technology) 2026 “Advancing intelligent economies through AI, digital…",
-      "url": "https://www.bis.org/speeches/20261210-advancing-intelligent-economies-through-ai-digital-transformation-and-sustainable-innovation",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T00:00:00Z"
-    },
-    {
-      "id": "bis-0d459f4cba6e",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Opening remarks - Inaugural Macro-Finance Conference",
-      "sum": "Opening remarks by Mr Howard Lee, Deputy Chief Executive of the Hong Kong Monetary Authority, at the Inaugural Macro-Finance Conference, organised by the Hong Kong University of Science and Technology and the Institute…",
-      "url": "https://www.bis.org/speeches/20261210-opening-remarks-inaugural-macro-finance-conference",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T00:00:00Z"
     },
     {
       "id": "fed-df5e436ca74d",
@@ -1797,21 +1930,6 @@
       "k": "2026-12-08T12:00:00Z"
     },
     {
-      "id": "ecb-47609962934c",
-      "src": "ecb",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "bank": "EA",
-      "t": "2026-12-08T07:30:00Z",
-      "d": "2026-12-08",
-      "title": "Philip R. Lane: Interview with Le Monde",
-      "url": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T07:30:00Z"
-    },
-    {
       "id": "bis-fc2117d05bbb",
       "src": "bis",
       "lang": "en",
@@ -1824,7 +1942,7 @@
       "sum": "Speech by Ms Christine Lagarde, President of the European Central Bank, at the Hearing of the Committee on Economic and Monetary Affairs of the European Parliament, Brussels, 30 November 2026.",
       "url": "https://www.bis.org/speeches/20261208-hearing-committee-economic-and-monetary-affairs-european-parliament",
       "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T00:00:00Z"
+      "k": "2026-12-08T12:00:00Z"
     },
     {
       "id": "bis-e3a93b034c5e",
@@ -1839,7 +1957,7 @@
       "sum": "Keynote address by Mr Adnan Zaylani Mohamad Zahid, Deputy Governor of the Central Bank of Malaysia (Bank Negara Malaysia), at INCEIF University's Seminar “Reconstituting Islamic economics and finance”, Kuala Lumpur, 17…",
       "url": "https://www.bis.org/speeches/20261208-towards-reconstitution-islamic-economics-meeting-challenges-global-economics-and-finance",
       "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T00:00:00Z"
+      "k": "2026-12-08T12:00:00Z"
     },
     {
       "id": "bis-7c2e7175426b",
@@ -1854,7 +1972,7 @@
       "sum": "Address by Mr Sanjay Malhotra, Governor of the Reserve Bank of India, at the SME Finance & Investment Summit, Mumbai, 27 November 2026.",
       "url": "https://www.bis.org/speeches/20261208-msmes-catalysts-building-resilient-and-inclusive-economy",
       "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T00:00:00Z"
+      "k": "2026-12-08T12:00:00Z"
     },
     {
       "id": "bis-66da812f9aa7",
@@ -1869,7 +1987,7 @@
       "sum": "Speech by Ms Signe Krogstrup, Governor of Danmarks Nationalbank, at Danske Bank Nordic Summit, Copenhagen, 25 November 2026.",
       "url": "https://www.bis.org/speeches/20261208-global-financial-imbalances-looking-back-taking-stock-and-priorities-ahead",
       "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T00:00:00Z"
+      "k": "2026-12-08T12:00:00Z"
     },
     {
       "id": "bis-5ce2680a7faf",
@@ -1884,7 +2002,7 @@
       "sum": "Keynote address by Mr Abdul Rasheed Ghaffour, Governor of the Central Bank of Malaysia (Bank Negara Malaysia), at the Philippine Islamic Finance Forum 2026, Manila, 20 November 2026.",
       "url": "https://www.bis.org/speeches/20261208-expanding-opportunity-through-islamic-finance",
       "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T00:00:00Z"
+      "k": "2026-12-08T12:00:00Z"
     },
     {
       "id": "bis-40b96ac22c9f",
@@ -1899,7 +2017,7 @@
       "sum": "Speech by Ms Sarah Breeden, Deputy Governor for Financial Stability of the Bank of England, at the Society of Professional Economists Annual Conference, London, 1 December 2026.",
       "url": "https://www.bis.org/speeches/20261208-sparks-catching-and-damp-squibs-where-could-we-be-really-wrong",
       "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T00:00:00Z"
+      "k": "2026-12-08T12:00:00Z"
     },
     {
       "id": "bis-30aeb52a3351",
@@ -1914,7 +2032,7 @@
       "sum": "Address by Mr Rohit Jain, Deputy Governor of the Reserve Bank of India, at the FIMMDA (Fixed Income Money Market and Derivatives Association of India) Connect Event, Mumbai, 1 December 2026.",
       "url": "https://www.bis.org/speeches/20261208-indias-debt-markets-shaping-next-chapter",
       "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T00:00:00Z"
+      "k": "2026-12-08T12:00:00Z"
     },
     {
       "id": "bis-1f1a08058f27",
@@ -1929,7 +2047,7 @@
       "sum": "Keynote address by Dr Priscilla Muthoora Thakoor, Governor of the Bank of Mauritius, at the Joint MCB/ICAEW Sustainability & ESG Thought Leadership Event Capital, St Jean, 25 November 2026.",
       "url": "https://www.bis.org/speeches/20261208-climate-and-cost-inaction",
       "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T00:00:00Z"
+      "k": "2026-12-08T12:00:00Z"
     },
     {
       "id": "bis-1b1087d5baa1",
@@ -1944,7 +2062,22 @@
       "sum": "Speech by Ms Michelle W Bowman, Vice Chair for Supervision of the Board of Governors of the Federal Reserve System, before the Committee on Financial Services, US House of Representatives, Washington DC, 1 December 2026.",
       "url": "https://www.bis.org/speeches/20261208-supervision-and-regulation",
       "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T00:00:00Z"
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "ecb-47609962934c",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-08T07:30:00Z",
+      "d": "2026-12-08",
+      "title": "Philip R. Lane: Interview with Le Monde",
+      "url": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-08T07:30:00Z"
     },
     {
       "id": "wz-276c9dd53ea6",
