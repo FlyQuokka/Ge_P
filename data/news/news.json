@@ -1,61 +1,61 @@
 {
-  "updated": "2026-12-12T00:00:00Z",
+  "updated": "2026-12-12T01:57:16Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 84,
-      "at": "2026-12-12T00:00:00Z",
-      "last_ok": "2026-12-12T00:00:00Z"
+      "n": 18,
+      "at": "2026-12-12T01:57:16Z",
+      "last_ok": "2026-12-12T01:57:16Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 16,
-      "at": "2026-12-12T00:00:00Z",
-      "last_ok": "2026-12-12T00:00:00Z"
+      "at": "2026-12-12T01:57:16Z",
+      "last_ok": "2026-12-12T01:57:16Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-12T00:00:00Z",
-      "last_ok": "2026-12-12T00:00:00Z"
+      "at": "2026-12-12T01:57:16Z",
+      "last_ok": "2026-12-12T01:57:16Z"
     },
     "fed": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-12T00:00:00Z",
-      "last_ok": "2026-12-12T00:00:00Z"
+      "at": "2026-12-12T01:57:16Z",
+      "last_ok": "2026-12-12T01:57:16Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-12T00:00:00Z",
-      "last_ok": "2026-12-12T00:00:00Z"
+      "at": "2026-12-12T01:57:16Z",
+      "last_ok": "2026-12-12T01:57:16Z"
     },
     "boj": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-12T00:00:00Z",
-      "last_ok": "2026-12-12T00:00:00Z"
+      "at": "2026-12-12T01:57:16Z",
+      "last_ok": "2026-12-12T01:57:16Z"
     },
     "snb": {
       "ok": true,
       "n": 20,
-      "at": "2026-12-12T00:00:00Z",
-      "last_ok": "2026-12-12T00:00:00Z"
+      "at": "2026-12-12T01:57:16Z",
+      "last_ok": "2026-12-12T01:57:16Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-12T00:00:00Z",
-      "last_ok": "2026-12-12T00:00:00Z"
+      "at": "2026-12-12T01:57:16Z",
+      "last_ok": "2026-12-12T01:57:16Z"
     },
     "site": {
       "ok": true,
-      "n": 5,
-      "at": "2026-12-12T00:00:00Z",
-      "last_ok": "2026-12-12T00:00:00Z"
+      "n": 8,
+      "at": "2026-12-12T01:57:16Z",
+      "last_ok": "2026-12-12T01:57:16Z"
     }
   },
   "items": [
@@ -115,7 +115,7 @@
           "https://www.bbc.com/news/videos/cqp86rd69d7ko"
         ]
       ],
-      "topic": "Russo-Ukrainian war · Kyiv strikes",
+      "topic": "Russo-Ukrainian war",
       "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-12-11T12:00:00Z"
@@ -165,6 +165,29 @@
       "k": "2026-12-11T12:00:00Z"
     },
     {
+      "id": "we-93bbe9bef44e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-11",
+      "title": "Russian strikes on two buses kill 25 people in Zaporizhzhia, Ukraine.",
+      "url": "https://www.bbc.com/news/articles/cm782y0v445do",
+      "via": [
+        [
+          "BBC",
+          "https://www.bbc.com/news/articles/cm782y0v445do"
+        ]
+      ],
+      "topic": "Russo-Ukrainian war · Zaporizhzhia strikes",
+      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
       "id": "we-4ee900d583bb",
       "src": "wiki_en",
       "lang": "en",
@@ -187,49 +210,6 @@
       "k": "2026-12-11T12:00:00Z"
     },
     {
-      "id": "we-23d6536b1b26",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-11",
-      "title": "A Somali Armed Forces VTOL aircraft crashes near Baidoa, South West State, Somalia, killing thirteen people.",
-      "url": "https://www.reuters.com/world/africa/thirteen-people-die-somalia-after-helicopter-crash-defence-ministry-says-2026-12-11/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/africa/thirteen-people-die-somalia-after-helicopter-crash-defence-ministry-says-2026-12-11/"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "we-1ea429cdb0b6",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-11",
-      "title": "A Russian strike on a bus kills 20 people in Zaporizhzhia, Ukraine.",
-      "url": "https://www.bbc.com/news/articles/cm782y0v445do",
-      "via": [
-        [
-          "BBC",
-          "https://www.bbc.com/news/articles/cm782y0v445do"
-        ]
-      ],
-      "topic": "Russo-Ukrainian war · Zaporizhzhia strikes",
-      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
       "id": "we-088bd1ae783b",
       "src": "wiki_en",
       "lang": "en",
@@ -247,7 +227,7 @@
           "https://aje.news/vryjwf?update=5235178"
         ]
       ],
-      "topic": "Middle Eastern crisis · Gaza war, Gaza genocide",
+      "topic": "Middle Eastern crisis · Gaza war",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-12-11T12:00:00Z"
@@ -272,6 +252,73 @@
       "topic": "2026 Australian cyberattacks",
       "topic_url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks",
       "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "we-0447c5c87652",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-11",
+      "title": "A Somali Armed Forces helicopter crashes near Baidoa, South West State, Somalia, killing thirteen people.",
+      "url": "https://www.reuters.com/world/africa/thirteen-people-die-somalia-after-helicopter-crash-defence-ministry-says-2026-12-11/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/africa/thirteen-people-die-somalia-after-helicopter-crash-defence-ministry-says-2026-12-11/"
+        ]
+      ],
+      "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "mkt-fe61884eb794",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-11",
+      "title": "金价大跌 2.8%，每盎司 $3,660",
+      "title_en": "Gold falls 2.8% to $3,660 an ounce",
+      "url": "commodities.html",
+      "seen": "2026-12-12T01:57:16Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "mkt-day-ffdf96f41eb2",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-11",
+      "title": "市场一览（12 月 11 日收盘）：标普 500 7,066（+0.3%）；纳斯达克 23,588（+1.1%）；欧洲斯托克 50 6,075（−0.7%）；上证指数 3,629（−0.6%）；恒生指数 22,227（−0.9%）；日经 225 57,565（−3.8%）；KOSPI 5,351（+1.7%）；黄金 $3,660（−2.8%）；布伦特原油 $101.36（+6.5%）；澳元 0.6533 美元（−0.77%）；美元 / 人民币 6.6806；美国 10 年期国债 4.88%（−5 基点）",
+      "title_en": "Markets at the close (11 Dec): S&P 500 7,066 (+0.3%); Nasdaq 23,588 (+1.1%); Euro Stoxx 50 6,075 (−0.7%); Shanghai Composite 3,629 (−0.6%); Hang Seng 22,227 (−0.9%); Nikkei 225 57,565 (−3.8%); KOSPI 5,351 (+1.7%); gold $3,660 (−2.8%); Brent $101.36 (+6.5%); AUD/USD 0.6533 (−0.77%); USD/CNY 6.6806; US 10-year yield 4.88% (−5 bp)",
+      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
+      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
+      "url": "stocks.html",
+      "seen": "2026-12-12T01:57:16Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "mkt-077663e1163f",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-11",
+      "title": "日经 225大跌 3.8%，收 57,565",
+      "title_en": "Nikkei 225 falls 3.8%, closing at 57,565",
+      "url": "stocks.html?s=%5EN225",
+      "seen": "2026-12-12T01:57:16Z",
       "k": "2026-12-11T12:00:00Z"
     },
     {
@@ -653,6 +700,26 @@
       "topic": "Gaza humanitarian crisis",
       "topic_url": "https://en.wikipedia.org/wiki/Gaza_humanitarian_crisis",
       "seen": "2026-12-12T00:00:00Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "rate-8c9fdbd9bdb5",
+      "src": "site",
+      "kind": "rate",
+      "lang": "both",
+      "cat": [
+        "cb",
+        "finance"
+      ],
+      "bank": "US",
+      "dec": true,
+      "d": "2026-12-10",
+      "title": "美联储加息 25 个基点：联邦基金利率目标区间 3.75–4.00% → 4.00–4.25%",
+      "title_en": "Federal Reserve raises the federal funds target range by 25 basis points: 3.75–4.00% → 4.00–4.25%",
+      "sum": "日期是新利率生效的那天（公布一般早一两天）。数据：国际清算银行 BIS 等，见利率页。",
+      "sum_en": "The date is when the new rate took effect (usually a day or two after the announcement). Data: BIS and others, see the interest rates page.",
+      "url": "rates.html",
+      "seen": "2026-12-12T01:57:16Z",
       "k": "2026-12-10T12:00:00Z"
     },
     {

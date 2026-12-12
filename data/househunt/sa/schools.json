@@ -1,7 +1,7 @@
 {
   "source": "South Australian Department for Education, SA Government preschool and school sites 2023 (CC BY)",
   "year": 2023,
-  "updated": "2026-12-11T01:54:59Z",
+  "updated": "2026-12-12T01:46:24Z",
   "kinds": {"P":"小学","S":"中学","K12":"小学到中学","X":"特殊学校"},
   "schools": [
     {"c":"536","n":"Aberfoyle Hub Primary School","g":1,"k":"P","y":"Reception to Year 6","lat":-35.07814,"lon":138.59514,"t":"Aberfoyle Park"},
