@@ -162,9 +162,15 @@ step("区域房价（ABS）") do
     JSON.parse(File.read("#{dir}/suburbs.json")).each do |s|
       next if m.key?(suburb_key(s)) || looked >= 80
       b = s["bbox"]
-      code = abs_sa2_at([(b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0]) rescue nil
+      begin
+        code = abs_sa2_at([(b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0])
+      rescue StandardError => e
+        warn "  ABS 补查 #{s['name']} 失败（下次重试）：#{e.message}"
+        sleep 0.2
+        next
+      end
       looked += 1
-      m[suburb_key(s)] = code ? [[code, 100]] : []   # 查不到（中心点在海上等）也记下来，不每天重查
+      m[suburb_key(s)] = code ? [[code, 100]] : []   # 确实查不到（中心点在海上等）才记下来，网络出错时不写死 []
       sleep 0.2
     end
   end

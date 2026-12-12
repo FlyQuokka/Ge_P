@@ -3,7 +3,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://cdn.jsdelivr.net/npm/lightweight-charts@5.2.1/ https://s3.tradingview.com/external-embedding/; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://tile.openstreetmap.org https://public-services.slip.wa.gov.au https://portal.spatial.nsw.gov.au https://maps.six.nsw.gov.au https://mapprod3.environment.nsw.gov.au https://services-ap1.arcgis.com https://services2.arcgis.com https://tiles.arcgis.com https://opendata.maps.vic.gov.au https://base.maps.vic.gov.au https://spatial-gis.information.qld.gov.au https://spatial-img.information.qld.gov.au https://location.sa.gov.au https://basemap.geohub.sa.gov.au https://services.thelist.tas.gov.au https://geo.abs.gov.au; connect-src 'self' https://tile.openstreetmap.org https://public-services.slip.wa.gov.au https://portal.spatial.nsw.gov.au https://maps.six.nsw.gov.au https://mapprod3.environment.nsw.gov.au https://services-ap1.arcgis.com https://services2.arcgis.com https://tiles.arcgis.com https://opendata.maps.vic.gov.au https://base.maps.vic.gov.au https://spatial-gis.information.qld.gov.au https://spatial-img.information.qld.gov.au https://location.sa.gov.au https://basemap.geohub.sa.gov.au https://services.thelist.tas.gov.au https://geo.abs.gov.au https://nominatim.openstreetmap.org https://overpass.openstreetmap.fr https://maps.mail.ru https://overpass-api.de https://overpass.kumi.systems https://api.open-meteo.com; frame-src https://s.tradingview.com https://www.tradingview-widget.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://cdn.jsdelivr.net/npm/lightweight-charts@5.2.1/ https://s3.tradingview.com/external-embedding/; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://tile.openstreetmap.org https://public-services.slip.wa.gov.au https://portal.spatial.nsw.gov.au https://maps.six.nsw.gov.au https://mapprod3.environment.nsw.gov.au https://services-ap1.arcgis.com https://services2.arcgis.com https://tiles.arcgis.com https://opendata.maps.vic.gov.au https://base.maps.vic.gov.au https://spatial-gis.information.qld.gov.au https://spatial-img.information.qld.gov.au https://location.sa.gov.au https://basemap.geohub.sa.gov.au https://services.thelist.tas.gov.au https://geo.abs.gov.au; connect-src 'self' https://tile.openstreetmap.org https://public-services.slip.wa.gov.au https://portal.spatial.nsw.gov.au https://maps.six.nsw.gov.au https://mapprod3.environment.nsw.gov.au https://services-ap1.arcgis.com https://services2.arcgis.com https://tiles.arcgis.com https://opendata.maps.vic.gov.au https://base.maps.vic.gov.au https://spatial-gis.information.qld.gov.au https://spatial-img.information.qld.gov.au https://location.sa.gov.au https://basemap.geohub.sa.gov.au https://services.thelist.tas.gov.au https://geo.abs.gov.au https://nominatim.openstreetmap.org https://overpass.openstreetmap.fr https://maps.mail.ru https://overpass-api.de https://overpass.kumi.systems https://api.open-meteo.com; frame-src https://s.tradingview.com https://www.tradingview-widget.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="assets/i18n.js?v=1"></script>
@@ -11,7 +11,7 @@
 <meta name="description" content="看房子的坐向、玄空飞星、周边峦头（路冲、反弓、河湖海、山和坡度、医院、墓地等），结合八字和梅花易数；南半球同时算不对调和南北对调。"
       data-en-content="A home's orientation, flying stars and surroundings (roads, water, hills, hospitals, cemeteries and more), combined with BaZi and Meihua; in the southern hemisphere both the standard and the north–south flipped readings.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
   :root {
@@ -245,7 +245,7 @@
   .bldg-axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 8px; min-width: 0; }
   .axis-btn { text-align: left; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; font-size: 12.5px; line-height: 1.45; }
   .axis-btn:hover { border-color: var(--ink-2); }
-  .axis-btn.active { border-color: var(--luo); box-shadow: 0 0 0 1px var(--luo); }
+  .axis-btn.active { border-color: var(--c-red); box-shadow: 0 0 0 1px var(--c-red); }
   .axis-btn b { display: block; font-size: 13px; }
   .axis-btn span { color: var(--muted); font-size: 12px; }
   .fp-box { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: var(--page); min-width: 0; max-width: 100%; overflow: hidden; }
@@ -254,12 +254,12 @@
   .fp-body { margin-top: 10px; display: grid; gap: 10px; min-width: 0; max-width: 100%; }
   .fp-bar { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; min-width: 0; max-width: 100%; }
   .fp-drop { border: 1.5px dashed var(--axis); border-radius: 10px; padding: 6px; background: var(--surface); min-width: 0; max-width: 100%; overflow: hidden; }
-  .fp-drop.over { border-color: var(--luo); background: var(--luo-bg); }
+  .fp-drop.over { border-color: var(--c-red); background: var(--c-red-bg); }
   .fp-canvas { width: 100%; max-width: 100%; display: block; border-radius: 8px; touch-action: none; cursor: crosshair; background: #f4f3ee; }
   .fp-readout { font-size: 13px; line-height: 1.65; color: var(--ink-2); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; min-width: 0; word-break: break-word; }
   .dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 10px; margin-top: 8px; }
   .dual-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; background: var(--page); font-size: 13.5px; line-height: 1.6; }
-  .dual-card.lead { border-color: var(--luo); background: var(--surface); }
+  .dual-card.lead { border-color: var(--c-red); background: var(--surface); }
 
   /* 梅花 */
   .hexes { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end; margin: 8px 0 4px; }
@@ -307,8 +307,8 @@
 </head>
 <body>
 <header class="site-header" id="siteHeader" data-page="fengshui"></header>
-<script src="assets/tools.js?v=16"></script>
-<script src="assets/site.js?v=8"></script>
+<script src="assets/tools.js?v=17"></script>
+<script src="assets/site.js?v=9"></script>
 <main>
   <h1 data-en="Feng shui">风水</h1>
   <p class="sub" data-l="zh">八字 + 紫微斗数（支持全家多人）、玄空飞星、梅花易数 + 峦头一起看。结果既有<b>给普通人的白话结论与分房建议</b>，也保留完整盘面供专业核对；南半球的房子<b>“不对调”和“南北对调”两种都算</b>（默认以不对调为主，可以换），南半球出生的家人，八字也可以选三种算法。</p>
@@ -659,10 +659,10 @@
 <script src="assets/cn_districts.js?v=1"></script>
 <script src="assets/birth.js?v=3"></script>
 <script src="assets/ziwei.js?v=3"></script>
-<script src="assets/fengshui.js?v=16"></script>
-<script src="assets/au_address.js?v=7"></script>
-<script src="assets/reverse_hunt.js?v=8"></script>
-<script src="assets/floorplan.js?v=7"></script>
-<script src="assets/pages/fengshui.js?v=1"></script>
+<script src="assets/fengshui.js?v=17"></script>
+<script src="assets/au_address.js?v=8"></script>
+<script src="assets/reverse_hunt.js?v=9"></script>
+<script src="assets/floorplan.js?v=8"></script>
+<script src="assets/pages/fengshui.js?v=2"></script>
 </body>
 </html>

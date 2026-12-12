@@ -42,6 +42,7 @@ function periodX(p) {
   return y + (d - start + 43200000) / (end - start);
 }
 const periodLabel = p => GEP.fmt.period(p);   // 2026 年 10 月 / Oct 2026（assets/i18n.js）
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 async function loadData() {
   const num = v => (v === "" || v == null ? null : Number(v));
@@ -272,14 +273,15 @@ const eventPlugin = {
       const text = labelOf(g.list), left = g.left;
       const wanted = left + g.w / 2 > boxWidth / 2 ? left + g.w - popWidth : left;
       const popLeft = Math.max(4, Math.min(boxWidth - popWidth - 4, wanted)) - left;
-      const pop = g.list.map(e => `<p><b>${e.n}. ${eventWhen(e)} · ${e.title}</b><br>${e.note}</p>`).join("");
+      const pop = g.list.map(e => `<p><b>${e.n}. ${esc(eventWhen(e))} · ${esc(e.title)}</b><br>${esc(e.note)}</p>`).join("");
       return `<button type="button" class="ev-badge" style="left:${left.toFixed(1)}px;width:${g.w}px;top:${(a.top - 24 - g.row * 23).toFixed(1)}px"` +
-             ` aria-label="${T("历史事件", "Historical event")} ${text}">${text}<span class="ev-pop" style="left:${popLeft.toFixed(1)}px;width:${popWidth}px">${pop}</span></button>`;
+             ` aria-label="${esc(T("历史事件", "Historical event"))} ${esc(text)}">${esc(text)}<span class="ev-pop" style="left:${popLeft.toFixed(1)}px;width:${popWidth}px">${pop}</span></button>`;
     }).join("");
   }
 };
 
 // 鼠标提示：每条线各找离鼠标最近的一个点（各条线的数据频率不同）
+if (window.Chart) {
 Chart.Interaction.modes.perDataset = function (chart, e, options, useFinalPosition) {
   const pos = Chart.helpers.getRelativePosition(e, chart);
   const items = [];
@@ -293,11 +295,13 @@ Chart.Interaction.modes.perDataset = function (chart, e, options, useFinalPositi
   });
   return items;
 };
+}
 
 // ============================================================
 //  画图（横轴是连续的时间，月度和每日数据可以画在同一张图上）
 // ============================================================
 function timeChart(canvasId, sets, opt) {
+  if (!window.Chart) return;
   const xs = sets.flatMap(s => s.points.map(o => o.x));
   let endX = xs.length ? Math.max(...xs) + 0.02 : opt.start + 1;
   const showEvents = state.events && visibleEvents().some(e => e.x >= opt.start);
@@ -389,7 +393,8 @@ function timeChart(canvasId, sets, opt) {
 
 function startX() {
   if (!state.years) return 1960;
-  const latest = Math.max(last(series.brent.daily || []).x || 0, last(series.gold.daily || []).x || 0, last(series.gold.monthly).x);
+  const xOf = a => a && a.length ? last(a).x : 0;
+  const latest = Math.max(xOf(series.brent.daily), xOf(series.gold.daily), xOf(series.gold.monthly), xOf(series.brent.monthly));
   return latest - state.years;
 }
 
@@ -461,7 +466,7 @@ function segButtons(id, onPick) {
   try {
     await loadData();
   } catch (e) {
-    document.getElementById("latest").innerHTML = `<span class="error">${T("数据加载失败：", "Could not load the data: ")}${e.message}</span>`;
+    document.getElementById("latest").innerHTML = `<span class="error">${esc(T("数据加载失败：", "Could not load the data: ") + e.message)}</span>`;
     return;
   }
   // 记住上次选的货币（只存在这台设备的浏览器里）

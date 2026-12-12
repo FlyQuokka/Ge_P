@@ -4,5 +4,6 @@
   let m = "buy";
   try { const s = JSON.parse(localStorage.getItem("ge_p_houseprices") || "null"); if (s && s.mode === "rent") m = "rent"; } catch (e) {}
   if (location.hash === "#rent" || location.hash === "#buy") m = location.hash.slice(1);
+  else if (/^#area=\d{9}$/.test(location.hash)) m = "buy";
   document.documentElement.dataset.hpMode = m;
 })();

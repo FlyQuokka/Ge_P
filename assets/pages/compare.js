@@ -31,6 +31,7 @@ const SCALES = [0.67, 0.8, 1, 1.25, 1.5];
 const DEF = { sym: "^GSPC", a: null, b: null, pool: "idx", h: 365, stretch: true, multi: true, amp: false, before: true };
 let st;
 try { st = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { st = Object.assign({}, DEF); }
+if (!HS.some(h => h[0] === st.h)) st.h = DEF.h;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 
 // ============================================================
@@ -162,8 +163,8 @@ function renderControls() {
 // 时段不能超出这只的数据；换了品种时，如果原来的时段在它的数据范围外，就改成最近两年
 function clampRange(symChanged) {
   const ser = series(st.sym);
-  let a = st.a ? A.dayOf(st.a) : null, b = st.b ? A.dayOf(st.b) : null;
-  if (a == null || b == null || (symChanged && (b > ser.last + 7 || a < ser.d0 - 7)) || b <= a) { b = ser.last; a = b - 730; }
+  let a = st.a ? A.dayOf(st.a) : NaN, b = st.b ? A.dayOf(st.b) : NaN;
+  if (!Number.isFinite(a) || !Number.isFinite(b) || (symChanged && (b > ser.last + 7 || a < ser.d0 - 7)) || b <= a) { b = ser.last; a = b - 730; }
   b = Math.min(Math.max(b, ser.d0 + 30), ser.last);
   a = Math.max(Math.min(a, b - 30), ser.d0);
   st.a = A.isoOf(a); st.b = A.isoOf(b);
@@ -311,7 +312,7 @@ function renderAll() { renderVerdict(); renderTiles(); renderLegend(); renderCha
 // ============================================================
 //  结论和数字
 // ============================================================
-const hName = () => T(...HS.find(h => h[0] === st.h).slice(1));
+const hName = () => T(...(HS.find(h => h[0] === st.h) || HS[2]).slice(1));
 const symName = y => D.by[y] ? nameOf(D.by[y]) : y;
 function lean() {
   const s = RES.stats, b = RES.base;

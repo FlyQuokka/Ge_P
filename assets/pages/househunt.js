@@ -3414,7 +3414,7 @@ function criteriaChanged(opts = {}) {
   drawCandidates();
   if (opts.suburbs) { drawSuburbs(true); renderCompare(); }
   renderBudget();   // 预算、房型、所选区域变了：「按预算找区」跟着变
-  if (!state.loan.price) renderLoan();
+  if (!state.loan.price || opts.suburbs) renderLoan();
   if (!state.rentCost.rent) renderRentCost();   // ④ 租房成本没填租金时用 ① 的最高租金
 }
 
@@ -3479,19 +3479,24 @@ function wireCriteria() {
 // ============================================================
 let map, baseLayers = {}, overlayLayers = {}, suburbLayer, candLayer, lotLayer;
 // 把政府地图服务的图片切成地图瓦片（每块按它的经纬度范围向服务器要一张图）
-const ArcExport = L.TileLayer.extend({
+const ArcExport = window.L ? L.TileLayer.extend({
   getTileUrl(c) {
     const ts = this.getTileSize(), crs = this._map.options.crs;
     const nw = crs.project(this._map.unproject(c.scaleBy(ts), c.z));
     const se = crs.project(this._map.unproject(c.add([1, 1]).scaleBy(ts), c.z));
     return this._url + "&bbox=" + [nw.x, se.y, se.x, nw.y].map(v => v.toFixed(2)).join(",");
   }
-});
+}) : null;
 // base：地图服务网址（…/MapServer）
 const exportUrl = (base, extra) => `${base}/export?f=image&bboxSR=3857&imageSR=3857&size=256,256&dpi=96&${extra}`;
 const overlayBase = o => o.url || `${SLIP}/${o.service}/MapServer`;
 
 function initMap() {
+  if (!window.L) {
+    const el = $("map");
+    if (el) el.innerHTML = `<div class="empty" style="padding:36px 16px">${esc(T("地图库暂时无法加载（网络或 CDN 波动），下方的筛选、候选清单和贷款计算仍可正常使用。", "Map library could not load right now — search, shortlist and loan calculator below still work."))}</div>`;
+    return;
+  }
   map = L.map("map", { scrollWheelZoom: false, zoomSnap: 0.5 }).setView(R().center, 11);
   baseLayers.street = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' });
@@ -3525,11 +3530,13 @@ function initMap() {
   map.on("blur", () => map.scrollWheelZoom.disable());
 }
 function showBasemap() {
+  if (!map) return;
   const want = state.ui.basemap === "aerial" ? "aerial" + state.region : "street";
   for (const [key, layer] of Object.entries(baseLayers)) { if (key === want) layer.addTo(map); else if (map.hasLayer(layer)) map.removeLayer(layer); }
 }
 // 换州时重新建地图图层（各州的政府图层不一样）
 function setupOverlays() {
+  if (!map) return;
   for (const layer of Object.values(overlayLayers)) if (map.hasLayer(layer)) map.removeLayer(layer);
   overlayLayers = {};
   const list = overlaysFor(state.region);
@@ -3561,7 +3568,7 @@ function buildParts(o) {
   return g;
 }
 // 放大到 minZoom 以后，每次移动地图就按当前范围下载要素（GeoJSON）来画；缩小时清空
-const FeatureLite = L.LayerGroup.extend({
+const FeatureLite = window.L ? L.LayerGroup.extend({
   initialize(p) { L.LayerGroup.prototype.initialize.call(this); this.p = p; this.seq = 0; },
   onAdd(m) { L.LayerGroup.prototype.onAdd.call(this, m); this.h = () => this.refresh(); m.on("moveend", this.h); this.refresh(); },
   onRemove(m) { m.off("moveend", this.h); this.seq++; this.clearLayers(); L.LayerGroup.prototype.onRemove.call(this, m); },
@@ -3582,10 +3589,10 @@ const FeatureLite = L.LayerGroup.extend({
       this.addLayer(L.geoJSON(j, { interactive: false, style: { color: this.p.color, weight: 1, opacity: 0.8, fillColor: this.p.color, fillOpacity: this.p.fill ?? 0.25 } }));
     } catch (e) {}
   }
-});
+}) : null;
 // 南澳覆盖区：按地图范围读 data/househunt/sa/overlays/ 里的切块来画（local = 覆盖区简写 → 颜色）
-const ovlCanvas = L.canvas({ padding: 0.3 });
-const LocalTiles = L.LayerGroup.extend({
+const ovlCanvas = window.L ? L.canvas({ padding: 0.3 }) : null;
+const LocalTiles = window.L ? L.LayerGroup.extend({
   initialize(p) { L.LayerGroup.prototype.initialize.call(this); this.p = p; this.seq = 0; },
   onAdd(m) { L.LayerGroup.prototype.onAdd.call(this, m); this.h = () => this.refresh(); m.on("moveend", this.h); this.refresh(); },
   onRemove(m) { m.off("moveend", this.h); this.seq++; this.clearLayers(); L.LayerGroup.prototype.onRemove.call(this, m); },
@@ -3604,9 +3611,10 @@ const LocalTiles = L.LayerGroup.extend({
         { renderer: ovlCanvas, interactive: false, stroke: false, fillColor: color, fillOpacity: this.p.fill || 0.3, fillRule: "evenodd" }));
     }
   }
-});
+}) : null;
 // 打开 / 关闭图层；自己画的图层（学校）缩得太小时先不显示
 function syncOverlays() {
+  if (!map) return;
   for (const o of overlaysFor(state.region).filter(x => !x.later)) {
     const layer = overlayLayers[o.id]; if (!layer) continue;
     const on = !!state.ui.overlays[o.id] && (!o.custom || map.getZoom() >= (o.minZoom || 0));
@@ -3661,6 +3669,7 @@ function renderLegend() {
 const boundaryCache = {};
 let suburbDrawSeq = 0;
 async function drawSuburbs(fit) {
+  if (!map || !suburbLayer) return;
   const seq = ++suburbDrawSeq, reg = state.region, subs = state.criteria.suburbs.slice();
   suburbLayer.clearLayers();
   const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#333";
@@ -3693,6 +3702,7 @@ async function drawSuburbs(fit) {
   if (fit) fitMap();
 }
 function fitMap() {
+  if (!map || !window.L) return;
   const b = L.latLngBounds([]);
   for (const s of state.criteria.suburbs) {
     const info = SUBURBS.find(x => x.n === s.n && x.p === s.p);
@@ -3703,6 +3713,7 @@ function fitMap() {
   else map.setView(R().center, 11);
 }
 function drawCandidates() {
+  if (!map || !candLayer) return;
   candLayer.clearLayers();
   for (const c of state.candidates) {
     const ev = evaluate(c);
@@ -3716,6 +3727,7 @@ function drawCandidates() {
 }
 let popupCandId = null, candPopup = null;   // 地图上正在显示哪个候选房源的弹出框（查询完成后要刷新）
 function showCandidateOnMap(id, pan) {
+  if (!map || !lotLayer) return;
   const c = state.candidates.find(x => x.id === id); if (!c) return;
   lotLayer.clearLayers();
   if (c.ring) L.polygon(c.ring.map(([x, y]) => [y, x]), { color: "#e8590c", weight: 3, fillOpacity: 0.12, interactive: false }).addTo(lotLayer);
@@ -4269,7 +4281,13 @@ function wireCandidates() {
         state.candidates = state.candidates.filter(x => x.id !== id);
         renumber(bucket());   // 后面的往前补上编号（接力，不留空号）
         if (FS_READY) FS.setHhOverride(id, null);   // 风水页给这间房调过的朝向也一起删掉
-        saveState(); renderCandidates(); drawCandidates(); lotLayer.clearLayers(); map.closePopup();
+        if (state.loan.from === id) {
+          state.loan.from = null;
+          for (const k of ["grv", "rates", "water", "levy", "ins", "rentWk"]) state.loan[k] = null;
+        }
+        saveState(); renderCandidates(); drawCandidates(); renderLoan();
+        if (lotLayer) lotLayer.clearLayers();
+        if (map) map.closePopup();
       }
     }
     if (act === "loan") {
@@ -4284,7 +4302,7 @@ function wireCandidates() {
         // 持有成本：换了一间房，上一间自己的数字（GRV、市政费、水费、strata 费、保险、租金）不再适用；strata 按这间的检查结果
         if (state.loan.from !== c.id) for (const k of ["grv", "rates", "water", "levy", "ins", "rentWk"]) state.loan[k] = null;
         state.loan.from = c.id;
-        const st = candStrata(c); if (st != null) state.loan.strata = st;
+        state.loan.strata = candStrata(c) === true;
         saveState(); renderLoan();
       }
       $("loanCard").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -4305,7 +4323,13 @@ function wireCandidates() {
     else if (["land", "floor", "internal"].includes(f)) c[f] = parseArea(v);   // 可以写 30 squares、2000 sqft、60坪 等，存成平方米
     else if (f === "type") c[f] = v || null;
     else c[f] = v.trim();
+    if (c.id === state.loan.from) {
+      if (f === "price" && c.price) state.loan.price = c.price;
+      if (f === "type") { state.loan.land = c.type === "land"; state.loan.strata = candStrata(c) === true; }
+      if (f === "strataFee") { state.loan.levy = null; if (c.strataFee > 0) state.loan.strata = true; }
+    }
     saveState(); renderCandidates(); drawCandidates();
+    if (c.id === state.loan.from || f === "strataFee" || f === "type" || f === "price") renderLoan();
   });
 
   // 导出 / 导入备份
@@ -4614,11 +4638,11 @@ function loadCityRents() {
     return CITY_RENTS;
   }));
 }
-// 候选房源有没有 strata：先看 strata 检查，没查到时看房型（公寓算有；联排、villa 不一定，不猜）；不知道 = null
+// 候选房源有没有 strata：先看用户显式填写的 strata 费（> 0 必有），再看 GIS strata 检查，没查到时看房型；不知道 = null
 function candStrata(c) {
+  if (c && c.strataFee > 0) return true;   // 「填写 / 修改房源信息」里填了每季度的 strata 费
   const st = c && c.checks && c.checks.strata;
   if (st && (st.level === "ok" || st.level === "warn")) return !!st.flag;
-  if (c && c.strataFee > 0) return true;   // 「填写 / 修改房源信息」里填了每季度的 strata 费
   return c && c.type === "unit" ? true : c && c.type === "house" ? false : null;
 }
 // 类似房子的周租（默认）：候选房源所在的区 → ① 所选区域 → 大珀斯（西澳按区的押金登记）；其他州用城市的新租约中位数
@@ -4651,22 +4675,26 @@ function ownFor(ln, c) {
   const rentWk = pick("rentWk", rentDef ? rentDef.wk : null);
   def.rentWk = rentDef ? rentDef.wk : null;
   const kl = o.kl != null ? o.kl : strata ? 150 : 250;
-  def.grv = wa && rentWk ? Math.round(rentWk * 52 * grvBack() / 100) * 100 : null;
+  // 把周租改成 0（例如只想隐藏买/租对比）时，不要顺带把西澳 GRV、市政费和水费清零，仍用默认周租推算 GRV
+  const grvRent = rentWk > 0 ? rentWk : (rentDef ? rentDef.wk : null);
+  def.grv = wa && grvRent ? Math.round(grvRent * 52 * grvBack() / 100) * 100 : null;
   const grv = wa ? pick("grv", def.grv) : null;
   const w = {};   // 西澳各项明细（提示里写）
-  if (wa && grv) {
+  if (wa && grv > 0) {
     w.esl = clamp(grv * WA_ESL.rate, WA_ESL.min, WA_ESL.max);
     w.council = Math.max(WA_COUNCIL.min, grv * WA_COUNCIL.rate);
     w.sewer = clamp(Math.min(grv, WA_WATER.sewerCut) * WA_WATER.sewer1 + Math.max(0, grv - WA_WATER.sewerCut) * WA_WATER.sewer2, WA_WATER.sewerMin, WA_WATER.sewerMax);
     w.drain = Math.max(WA_WATER.drainMin, grv * WA_WATER.drain);
+  } else if (wa) {
+    w.esl = 0; w.council = 0; w.sewer = 0; w.drain = 0;
   }
   w.use = wa ? waWaterUse(kl) : 0;
-  def.rates = wa ? (grv ? Math.round(w.council + w.esl) : null) : rough.rates;
-  def.water = wa ? (grv ? Math.round(WA_WATER.service + w.sewer + w.drain + w.use) : null) : rough.water;
-  def.levy = cand && cand.strataFee > 0 ? cand.strataFee * 4 : OWN_LEVY;   // 候选房源填了每季度的 strata 费：× 4
+  def.rates = wa ? (grv != null ? Math.round(w.council + w.esl) : null) : rough.rates;
+  def.water = wa ? (grv != null ? Math.round((grv > 0 ? WA_WATER.service + w.sewer + w.drain : WA_WATER.service) + w.use) : null) : rough.water;
+  def.levy = cand && cand.strataFee != null && cand.strataFee >= 0 ? cand.strataFee * 4 : OWN_LEVY;   // 候选房源填了每季度的 strata 费（含 $0）：× 4
   def.ins = strata ? 0 : rough.ins;
-  const rates = pick("rates", def.rates) || 0, water = pick("water", def.water) || 0;
-  const levy = strata ? pick("levy", def.levy) : 0, ins = pick("ins", def.ins);
+  const rates = pick("rates", def.rates) ?? 0, water = pick("water", def.water) ?? 0;
+  const levy = strata ? (pick("levy", def.levy) ?? 0) : 0, ins = pick("ins", def.ins) ?? 0;
   const bld = o.bld != null ? o.bld : strata ? 70 : 40, maintPct = o.maint != null ? o.maint : strata ? 0.5 : 1;
   const maint = ln.price * bld / 100 * maintPct / 100;
   const landVal = ln.price * (1 - bld / 100);
@@ -4682,8 +4710,9 @@ function compareFor(ln, own) {
   const oneOff = ln.duty + (o.other || 0);
   const parts = { int: ln.int1 / 12, hold: own.year / 12, opp: ln.cash * opp / 100 / 12, oneOff: oneOff / stay / 12 };
   const buyGone = parts.int + parts.hold + parts.opp + parts.oneOff;
-  const rentM = own.rentWk ? own.rentWk * 52 / 12 : null;
-  const useM = state.region === "WA" ? own.w.use / 12 : 0;   // 西澳租客一般付用水费：两边都算
+  const rentM = own.rentWk > 0 ? own.rentWk * 52 / 12 : null;
+  // 西澳租客一般付用水费：与买房侧实际计入的水费保持同口径（用户把水费改低或改 0 时不单边加到租房）
+  const useM = state.region === "WA" ? Math.min(own.water, own.w.use) / 12 : 0;
   const rentGone = rentM != null ? rentM + useM : null;
   return { opp, stay, oneOff, parts, buyGone, rentM, useM, rentGone, buyCash: own.month, rentCash: rentGone, prin: ln.prin1 / 12,
            diff: rentGone != null ? buyGone - rentGone : null };
@@ -4704,6 +4733,11 @@ function renderOwn(ln) {
   setSeg($("ownStrataSeg"), o.strata ? "1" : "0");
   $("ownLevyRow").hidden = !o.strata;
   if (!ln) {
+    OWN_SHOWN = {};
+    for (const [id] of [...OWN_MONEY, ...OWN_NUM]) if ($(id) && document.activeElement !== $(id)) $(id).value = "";
+    for (const id of ["ownStrataHint", "cmpRentHint", "ownGrvHint", "ownRatesHint", "ownWaterHint", "ownLevyHint", "ownInsHint", "ownMaintHint", "cmpOppHint"]) {
+      if ($(id)) $(id).textContent = "";
+    }
     for (const id of ["ownTiles", "ownLine", "ownNotes", "cmpTiles", "cmpNotes"]) $(id).innerHTML = "";
     $("ownTiles").innerHTML = `<div class="empty">${T("填上房价以后，这里会算持有成本和买 / 租对比。", "Enter a price to see the ongoing costs and the buy-vs-rent comparison.")}</div>`;
     return;
@@ -4732,19 +4766,19 @@ function renderOwn(ln) {
         ` (default: ${rd.area || rd.name} median for new leases in ${GEP.fmt.quarter(rd.q)}, ${rd.kind === "house3" ? "3-bedroom houses" : rd.kind === "unit2" ? "2-bedroom units" : "all types"}; one figure for the whole city)`);
   $("cmpRentHint").textContent = mineSet("rentWk") ? yours("rentWk") : rentHow;
   if (wa) $("ownGrvHint").textContent = mineSet("grv") ? yours("grv")
-    : own.grv ? T(`（默认按周租估：${money(own.rentWk)} × 52 × ${grvBack().toFixed(2)}，退回 2024 年估值时的租金水平。实际数字在这间房的 council rates 通知书上）`,
-                  ` (default from the rent: ${money(own.rentWk)} × 52 × ${grvBack().toFixed(2)}, back to rent levels at the 2024 valuation. The real figure is on the property's council rates notice)`)
+    : own.grv ? T(`（默认按周租估：${money(own.rentWk > 0 ? own.rentWk : (own.rentDef && own.rentDef.wk))} × 52 × ${grvBack().toFixed(2)}，退回 2024 年估值时的租金水平。实际数字在这间房的 council rates 通知书上）`,
+                  ` (default from the rent: ${money(own.rentWk > 0 ? own.rentWk : (own.rentDef && own.rentDef.wk))} × 52 × ${grvBack().toFixed(2)}, back to rent levels at the 2024 valuation. The real figure is on the property's council rates notice)`)
     : T("（填上 GRV 或下面的租金）", " (enter the GRV or the rent below)");
   $("ownRatesHint").textContent = mineSet("rates") ? yours("rates")
-    : wa ? (own.grv ? T(`（默认：GRV × 4.8 分，最低 $1,200，约 ${money(own.w.council)}；加消防救援费 ESL ${money(own.w.esl)}。各市政府不一样）`,
+    : wa ? (own.grv > 0 ? T(`（默认：GRV × 4.8 分，最低 $1,200，约 ${money(own.w.council)}；加消防救援费 ESL ${money(own.w.esl)}。各市政府不一样）`,
                          ` (default: GRV × 4.8 cents, minimum $1,200, about ${money(own.w.council)}; plus the Emergency Services Levy ${money(own.w.esl)}. Each council is different)`) : "")
     : T("（默认：粗略估计，各市政府差别很大；房源或卖方资料上一般有实际数字）", " (default: a rough estimate, councils differ a lot; the listing or the seller's documents usually show the real figure)");
   $("ownWaterHint").textContent = mineSet("water") ? yours("water")
-    : wa ? (own.grv ? T(`（默认：Water Corporation 2026-27：供水 $305 + 排污 ${money(own.w.sewer)} + 排水 ${money(own.w.drain)} + 用水 ${money(own.w.use)}）`,
-                         ` (default: Water Corporation 2026-27: water service $305 + sewerage ${money(own.w.sewer)} + drainage ${money(own.w.drain)} + water use ${money(own.w.use)})`) : "")
+    : wa ? (own.grv != null ? T(`（默认：Water Corporation 2026-27：供水 $305${own.grv > 0 ? ` + 排污 ${money(own.w.sewer)} + 排水 ${money(own.w.drain)}` : ""} + 用水 ${money(own.w.use)}）`,
+                         ` (default: Water Corporation 2026-27: water service $305${own.grv > 0 ? ` + sewerage ${money(own.w.sewer)} + drainage ${money(own.w.drain)}` : ""} + water use ${money(own.w.use)})`) : "")
     : T("（默认：粗略估计，供水、排污和用水合计）", " (default: a rough estimate of supply, sewerage and water use together)");
   $("ownLevyHint").textContent = mineSet("levy") ? yours("levy")
-    : cand && cand.strataFee > 0 ? T(`（默认：候选 #${cand.no} 填的每季度 ${money(cand.strataFee)} × 4）`, ` (default: ${money(cand.strataFee)} a quarter × 4, from shortlisted #${cand.no})`)
+    : cand && cand.strataFee != null && cand.strataFee >= 0 ? T(`（默认：候选 #${cand.no} 填的每季度 ${money(cand.strataFee)} × 4）`, ` (default: ${money(cand.strataFee)} a quarter × 4, from shortlisted #${cand.no})`)
     : T("（默认：粗略估计。小型 villa、联排常常少很多，有电梯、泳池的公寓可能多很多；以卖方给的 strata 资料为准）", " (default: a rough estimate. Small villa and townhouse complexes are often much less, apartments with lifts and pools can be much more; the seller's strata documents have the real figure)");
   $("ownInsHint").textContent = mineSet("ins") ? yours("ins")
     : own.strata ? T("（楼的保险由 strata 买，在 strata 费里；家具财物保险租房也要买，不算）", " (the building is insured by the strata company and paid from the levies; contents insurance is needed when renting too, so it's left out)")
@@ -4762,8 +4796,10 @@ function renderOwn(ln) {
     tile(T("其中其他费用（花掉的）", "of which other costs (gone)"), money(own.year / 12), T(`每年 ${money(own.year)}`, `${money(own.year)} a year`));
   const items = [[T("市政费", "council rates"), own.rates], [T("水费", "water"), own.water], [T("strata 费", "strata levies"), own.levy], [T("房屋保险", "building insurance"), own.ins],
                  [T("维修", "maintenance"), own.maint], ["land tax", own.ltax]].filter(([, v]) => v > 0);
-  $("ownLine").innerHTML = T("每年：", "A year: ") + items.map(([k, v]) => `${k} <b>${money(v)}</b>`).join(" · ") +
-    T(`（每月 ${items.map(([, v]) => money(v / 12)).join(" + ")}）`, ` (a month: ${items.map(([, v]) => money(v / 12)).join(" + ")})`);
+  $("ownLine").innerHTML = items.length
+    ? T("每年：", "A year: ") + items.map(([k, v]) => `${k} <b>${money(v)}</b>`).join(" · ") +
+      T(`（每月 ${items.map(([, v]) => money(v / 12)).join(" + ")}）`, ` (a month: ${items.map(([, v]) => money(v / 12)).join(" + ")})`)
+    : T("每年：<b>$0</b>（每月 $0）", "A year: <b>$0</b> ($0 a month)");
 
   const wc = `<a href="https://www.watercorporation.com.au/help-and-advice/bill-and-account/rates-and-charges/understanding-your-service-charges" target="_blank" rel="noopener">Water Corporation</a>`;
   const esl = `<a href="https://www.dfes.wa.gov.au/emergency-services-levy" target="_blank" rel="noopener">DFES</a>`;
@@ -5040,7 +5076,8 @@ function useTenure(t) {
 function showBucket(overlays) {
   renderRegionUI(); renderCriteria(); renderLinks(); renderCompare();
   resetBudgetShown(); renderBudget(); renderScoreHow();
-  map.closePopup(); lotLayer.clearLayers();
+  if (map) map.closePopup();
+  if (lotLayer) lotLayer.clearLayers();
   if (overlays) setupOverlays(); else refreshFsLayer();
   renderCandidates(); drawCandidates(); renderLoan(); renderRentCost(); renderAreaCalc();
   fitMap(); drawSuburbs(false);

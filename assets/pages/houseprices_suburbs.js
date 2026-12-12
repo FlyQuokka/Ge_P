@@ -36,7 +36,7 @@
   const files = {};    // 地区代码 → 下载中的 Promise
   const loaded = {};   // 地区代码 → 已经下载好的数据
   let index = null, indexP = null, absq = null, absqP = null;
-  let sugg = [], active = -1, searchTimer = 0;
+  let sugg = [], active = -1, searchTimer = 0, lastSearchQ = "", openReq = 0;
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -96,10 +96,11 @@
   // 最新财年（year）的中位价推到现在要乘多少：{ f, from, to, prelim, rough }；没有更新的季度数字时返回 null
   const factorCache = new Map();
   function nowFactor(g, k, year) {
+    if (!absq) return null;   // 季度数据还没加载完，不把 null 永久写进缓存
     const key = `${g}|${k}|${year}`;
     if (factorCache.has(key)) return factorCache.get(key);
     let out = null;
-    const cap = CAPITAL[g.charAt(0)], s = absq && absq[cap] && absq[cap][k];
+    const cap = CAPITAL[g.charAt(0)], s = absq[cap] && absq[cap][k];
     if (s && s.length) {
       const m = new Map(s.map(r => [r[0], r[1]]));
       const base = [`${year - 1}-Q3`, `${year - 1}-Q4`, `${year}-Q1`, `${year}-Q2`].map(q => m.get(q));
@@ -264,7 +265,9 @@
 
   // ---------------- 详细框 ----------------
   async function openArea(g, code, via, scroll) {
+    const req = ++openReq;
     st.open = { g, code, via: via || null };
+    if (charts.subChart) { charts.subChart.destroy(); delete charts.subChart; }
     const box = $("subDetail");
     box.hidden = false;
     box.innerHTML = `<p class="hint">${T("加载中…", "Loading…")}</p>`;
@@ -274,10 +277,11 @@
       await loadQuarterly();
       d = await loadRegion(g);
     } catch (e) {
+      if (req !== openReq) return;
       box.innerHTML = `<p class="hint error">${T("数据加载失败：", "Could not load the data: ")}${esc(e.message)}</p>`;
       return;
     }
-    if (!st.open || st.open.code !== code) return;
+    if (req !== openReq || !st.open || st.open.code !== code) return;
     if (!d.sa2[code]) {
       box.innerHTML = `<p class="hint">${T("这个统计区没有成交数字（例如工业区、公园、机场）。", "This statistical area has no sales figures (for example an industrial area, park or airport).")}</p>`;
       return;
@@ -325,8 +329,8 @@
   // 走势图上地区整体那两条虚线的名字：「大珀斯整体 独立屋」/ "Greater Perth houses"
   const wholeLabel = (g, k) => T(`${REGION_NAME[g]}整体 ${KIND[k]}`, `${REGION_NAME[g]} ${KIND_ONE[k]}s`).replace("townhouse / units", "townhouses / units");
 
-  // Domain 的区名网址（和找房页一样的格式）：applecross-wa-6153
-  const domainSlug = (n, code, p) => n.toLowerCase().replace(/'/g, "").replace(/\s+/g, "-") + "-" + STATE[code.charAt(0)].toLowerCase() + "-" + p;
+  // Domain 的区名网址（和找房页一样的格式）：applecross-wa-6153（空邮编不加末尾连字符）
+  const domainSlug = (n, code, p) => n.toLowerCase().replace(/'/g, "").replace(/\s+/g, "-") + "-" + STATE[code.charAt(0)].toLowerCase() + (p ? "-" + p : "");
 
   function renderDetail(d, code, via) {
     const a = d.sa2[code], L = d.years.length - 1;
@@ -354,8 +358,10 @@
              `<a href="https://www.domain.com.au/suburb-profile/${encodeURIComponent(slug)}" target="_blank" rel="noopener">${esc(n)} ${T("区域资料（Domain）", "suburb profile (Domain)")} ↗</a>`;
     }).join("");
     const lowSales = d.years.map((y, i) => ["h", "u"].some(k => a[k][i] != null && a[k + "c"][i] != null && a[k + "c"][i] < FEW));
+    const firstIdx = d.years.findIndex((_, i) => a.h[i] != null || a.u[i] != null);
+    const startFy = fy(d.years[firstIdx >= 0 ? firstIdx : 0]);
     const foot = [
-      a.o ? "" : T(`这个统计区 2021 年重新划分过，旧数字接不上，所以从 ${fy(d.years[5] || d.years[0])} 开始。`, `This area was redrawn in 2021, so earlier figures can't be joined on and the line starts in ${fy(d.years[5] || d.years[0])}.`),
+      a.o ? "" : T(`这个统计区 2021 年重新划分过，旧数字接不上，所以从 ${startFy} 开始。`, `This area was redrawn in 2021, so earlier figures can't be joined on and the line starts in ${startFy}.`),
       lowSales.some(Boolean) ? T(`有些年份成交少于 ${FEW} 宗，那几年的数字容易大起大落，看大方向就好。`, `Some years had fewer than ${FEW} sales; those figures can jump around, so look at the overall direction.`) : "",
       T(`虚线是${REGION_NAME[d.region.c]}整体。鼠标移到图上（手机点一下）看每年的数字和成交宗数。`, `Dashed lines are ${REGION_NAME[d.region.c]} as a whole. Hover over the chart (tap on a phone) for each year's figures and number of sales.`)
     ].filter(Boolean).join(" ");
@@ -398,6 +404,7 @@
       axis: v => moneyShort(v)
     });
     const ch = charts.subChart;
+    if (!ch) return;
     ch.options.plugins.tooltip.callbacks.label = item => {
       const s = sets[item.datasetIndex], c = s.counts ? s.counts[item.dataIndex] : null;
       // 手机上图窄，用 $1.55m 这种短写法，免得提示框被切掉
@@ -474,15 +481,16 @@
   function hideSuggestions() { sugg = []; active = -1; showSuggestions(""); }
 
   async function runSearch() {
-    const q = $("subSearch").value;
-    if (!norm(q)) { hideSuggestions(); return; }
+    const inp = $("subSearch"), q = inp.value;
+    if (!norm(q)) { lastSearchQ = ""; hideSuggestions(); return; }
     if (!index) {
       showSuggestions(`<li class="sg-info">${T("加载区名…", "Loading suburbs…")}</li>`);
       try { await loadIndex(); }
-      catch (e) { showSuggestions(`<li class="sg-info error">${T("数据加载失败：", "Could not load the data: ")}${esc(e.message)}</li>`); return; }
-      if ($("subSearch").value !== q) return;
+      catch (e) { if (document.activeElement === inp) showSuggestions(`<li class="sg-info error">${T("数据加载失败：", "Could not load the data: ")}${esc(e.message)}</li>`); return; }
+      if (inp.value !== q || document.activeElement !== inp) return;
     }
     const { list, more } = search(q);
+    lastSearchQ = q;
     sugg = list;
     active = list.length ? 0 : -1;
     if (!list.length) {
@@ -546,7 +554,12 @@
       $("subCard").scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    segButtons("subKind", btn => { st.kind = btn.dataset.v; st.shown = PAGE; renderList(); });
+    segButtons("subKind", btn => {
+      st.kind = btn.dataset.v; st.shown = PAGE; renderList();
+      if (st.open && loaded[st.open.g] && loaded[st.open.g].sa2[st.open.code] && !$("subDetail").hidden) {
+        renderDetail(loaded[st.open.g], st.open.code, st.open.via);
+      }
+    });
     $("subSort").addEventListener("change", e => { st.sort = e.target.value; st.shown = PAGE; renderList(); });
     $("subNow").addEventListener("change", e => { st.now = e.target.checked; renderList(); });
     $("subMin").addEventListener("change", e => { st.min = e.target.checked; st.shown = PAGE; renderList(); });
@@ -574,7 +587,7 @@
       else if (e.key === "Enter") {
         e.preventDefault();
         clearTimeout(searchTimer);
-        if (sugg.length && !$("subSuggest").hidden) pick(Math.max(0, active));
+        if (lastSearchQ === inp.value && sugg.length && !$("subSuggest").hidden) pick(Math.max(0, active));
         else runSearch().then(() => { if (sugg.length) pick(0); });
       }
       else if (e.key === "Escape") hideSuggestions();
@@ -585,7 +598,7 @@
     ul.addEventListener("click", e => { const li = e.target.closest("li[data-i]"); if (li) pick(Number(li.dataset.i)); });
 
     // 深色 / 浅色切换、从「租房」切回「买房」时重画详细框的图
-    const redraw = () => { const d = st.open && loaded[st.open.g]; if (d && d.sa2[st.open.code] && !$("subDetail").hidden) drawDetailChart(d, st.open.code); };
+    const redraw = () => { const d = st.open && loaded[st.open.g]; if (d && d.sa2[st.open.code] && !$("subDetail").hidden && $("subChart")) drawDetailChart(d, st.open.code); };
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
     narrow.addEventListener("change", () => { if (current()) renderList(); });
     window.addEventListener("hp:mode", e => { if (e.detail !== "rent") setTimeout(redraw, 0); });

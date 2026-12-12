@@ -24,16 +24,17 @@ def download(url, binary: false, waits: RETRY_WAITS)
   why = "重定向太多"
   (waits.size + 1).times do |i|
     begin
-      res = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https", open_timeout: 30, read_timeout: 300) do |http|
-        http.get(uri.request_uri, "User-Agent" => "Mozilla/5.0")
-      end
-      if res.is_a?(Net::HTTPRedirection)
+      res = nil
+      5.times do
+        res = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https", open_timeout: 30, read_timeout: 300) do |http|
+          http.get(uri.request_uri, "User-Agent" => "Mozilla/5.0")
+        end
+        break unless res.is_a?(Net::HTTPRedirection) && res["location"]
         uri = URI.join(uri.to_s, res["location"])
-        next
       end
-      return binary ? res.body : res.body.force_encoding("UTF-8") if res.is_a?(Net::HTTPSuccess)
-      why = "HTTP #{res.code}"
-      if NO_RETRY.include?(res.code)
+      return binary ? res.body : res.body.to_s.force_encoding("UTF-8").scrub("") if res.is_a?(Net::HTTPSuccess)
+      why = res ? "HTTP #{res.code}" : "重定向太多"
+      if res && NO_RETRY.include?(res.code)
         warn "  下载失败（#{why}，不重试）：#{url}"
         return nil
       end

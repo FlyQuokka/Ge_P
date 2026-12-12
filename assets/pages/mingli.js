@@ -1347,8 +1347,9 @@ function renderBazi() {
       <td class="num">${new Date(x.from).getFullYear()}–${new Date(x.to).getFullYear()}</td><td>${esc(CAL.tenName(CAL.tenGod(dm, x.p.stem)))}</td><td>${fvTxt(x.p)}</td></tr>`).join("")}</table></div>
     <p class="hint">${T(`${ch.luck.forward ? "顺排" : "逆排"}：离出生最近的节气 ${ch.luck.forward ? ch.b.nextJie.name : ch.b.prevJie.name} 每 3 天算 1 年，约 ${ch.luck.years.toFixed(1)} 岁起运。`, `${ch.luck.forward ? "Forward" : "Backward"}: 3 days to the nearest solar term (${ch.luck.forward ? ch.b.nextJie.name : ch.b.prevJie.name}) = 1 year; luck starts at about ${ch.luck.years.toFixed(1)}.`)}</p>`
     : `<p class="hint">${T("选了性别才能排大运（阳男阴女顺排、阴男阳女逆排）。", "Choose a gender to see the luck pillars.")}</p>`;
-  const y0 = F.pillarsOn(new Date()).year;
-  const years = Array.from({ length: 10 }, (_, i) => { const g = CAL.gz(y0.i + i); return { y: new Date().getFullYear() + i, g }; });
+  // 用每年年中（7 月 1 日，已过立春）取当年公历年对应的流年干支，避免 1 月–立春前整表错位一年
+  const curY = new Date().getFullYear();
+  const years = Array.from({ length: 10 }, (_, i) => { const y = curY + i; return { y, g: F.pillarsOn(new Date(y, 6, 1)).year }; });
   const yearRows = `<div class="tablewrap"><table class="t"><tr><th>${T("年份", "Year")}</th><th>${T("流年", "Pillar")}</th><th>${T("十神", "Ten god")}</th><th>${T("喜忌", "Fit")}</th><th>${T("和原局", "With your chart")}</th></tr>
     ${years.map(({ y, g }) => {
       const rel = [];

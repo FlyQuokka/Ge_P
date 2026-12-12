@@ -13,7 +13,9 @@
       hpShowMode(m);
       if (save) {
         try { localStorage.setItem("ge_p_houseprices", JSON.stringify({ mode: m })); } catch (e) {}
-        if (location.hash === "#rent" || location.hash === "#buy") history.replaceState(null, "", location.pathname + location.search);
+        if (location.hash === "#rent" || location.hash === "#buy" || (m === "rent" && /^#area=/.test(location.hash))) {
+          history.replaceState(null, "", location.pathname + location.search);
+        }
       }
       window.dispatchEvent(new CustomEvent("hp:mode", { detail: m }));
     };

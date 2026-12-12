@@ -128,7 +128,8 @@ function hl(text) {
 function renderTabs() {
   const base = NEWS.items.filter(x => inRange(x) && inLang(x) && inQuery(x));
   $("tabs").innerHTML = TABS.map(t => {
-    const n = base.filter(x => inTab(x, t)).length;
+    // 没停在「央行利率」标签时，cbKind 控件是隐藏的，计数按全部央行新闻算，免得之前选的「只看利率决定/官员讲话」悄悄影响数字
+    const n = base.filter(x => t === "cb" && st.tab !== "cb" ? (x.cat.includes("cb") && x.kind !== "speech") : inTab(x, t)).length;
     return `<button type="button" data-v="${t}" aria-pressed="${t === st.tab}">${esc(nm(TAB_NAME[t]))}<small>${n}</small></button>`;
   }).join("");
 }
@@ -174,6 +175,10 @@ function itemHtml(x) {
 
 function renderList() {
   const list = NEWS.items.filter(x => inTab(x, st.tab) && inRange(x) && inLang(x) && inQuery(x));
+  // 先按珀斯日期倒序、再按“有准确时间在前、时间倒序”排好全局顺序，再分页切片，避免把有时间戳的条目挤出分页或乱序
+  list.sort((a, b) => (itemDay(b) || "").localeCompare(itemDay(a) || "") || (b.t ? 1 : 0) - (a.t ? 1 : 0) || (b.k || "").localeCompare(a.k || ""));
+  const dayTotals = new Map();
+  for (const x of list) { const d = itemDay(x); dayTotals.set(d, (dayTotals.get(d) || 0) + 1); }
   const groups = new Map();
   for (const x of list.slice(0, shown)) {
     const d = itemDay(x);
@@ -183,15 +188,18 @@ function renderList() {
   const days = [...groups.keys()].sort().reverse();
   let h = "";
   for (const d of days) {
-    const arr = groups.get(d);
-    // 同一天里：有时间的按时间倒序，在前；只有日期的（维基百科、本站数据）按收录先后
-    arr.sort((a, b) => (b.t ? 1 : 0) - (a.t ? 1 : 0) || (b.k || "").localeCompare(a.k || ""));
-    h += `<div class="day-head"><span>${esc(dayLabel(d))}</span><small>${esc(T(`${arr.length} 条`, `${arr.length} item${arr.length > 1 ? "s" : ""}`))}</small></div>`;
+    const arr = groups.get(d), tot = dayTotals.get(d) || arr.length;
+    const cnt = arr.length < tot
+      ? T(`已显示 ${arr.length}/${tot} 条`, `showing ${arr.length} of ${tot}`)
+      : T(`${arr.length} 条`, `${arr.length} item${arr.length > 1 ? "s" : ""}`);
+    h += `<div class="day-head"><span>${esc(dayLabel(d))}</span><small>${esc(cnt)}</small></div>`;
     h += arr.map(itemHtml).join("");
   }
   if (!list.length) {
+    const moreInAll = st.tab === "cb" && st.range < 99 && NEWS.items.some(x => inTab(x, "cb") && inLang(x) && inQuery(x));
     h = `<p class="empty">${esc(st.q ? T("没有找到相关的新闻。换个词，或者把时间范围放宽一点。", "Nothing matches. Try another word or a longer time range.")
-                                  : T("这段时间里这一类没有新闻。把时间范围放宽一点看看。", "No news in this category for this period. Try a longer time range."))}</p>`;
+                                  : moreInAll ? T("这几天没有央行消息；央行消息保留 45 天，点上面“全部”可以查看更早的利率决定。", "No central bank news in this window; central bank items are kept for 45 days — pick “All” above to see earlier decisions.")
+                                              : T("这段时间里这一类没有新闻。把时间范围放宽一点看看。", "No news in this category for this period. Try a longer time range."))}</p>`;
   }
   $("list").innerHTML = h;
   const rest = list.length - shown;
@@ -220,11 +228,12 @@ function renderCb() {
   if (!show) return;
   if (RATES && !$("cbTable").dataset.done) {
     const rows = Object.keys(BANK).filter(a => RATES[a]).map(a => {
-      const s = RATES[a], diff = s.prev != null ? s.rate - s.prev : null;
-      const arrow = diff == null ? "" : diff > 0 ? `<span class="up" aria-hidden="true">▲</span> ` : `<span class="down" aria-hidden="true">▼</span> `;
-      const chg = diff == null ? "—" : T(`${shortDay(s.since)} ${diff > 0 ? "加" : "降"} ${Math.abs(diff).toFixed(2)}`, `${shortDay(s.since)}, ${diff > 0 ? "up" : "down"} ${Math.abs(diff).toFixed(2)}`)
-        + `<span class="muted"> ${esc(T(`（${s.since.slice(0, 4)}）`, ` (${s.since.slice(0, 4)})`))}</span>`;
-      const stale = s.asof && (Date.parse(todayP()) - Date.parse(s.asof)) / 864e5 > 10 ? shortDay(s.asof) : T("最新", "latest");
+      const s = RATES[a], diff = s.rate != null && s.prev != null ? s.rate - s.prev : null;
+      const arrow = diff == null || Math.abs(diff) < 1e-6 ? "" : diff > 0 ? `<span class="up" aria-hidden="true">▲</span> ` : `<span class="down" aria-hidden="true">▼</span> `;
+      const chg = diff == null || !s.since ? "—" : Math.abs(diff) < 1e-6 ? T("持平", "unchanged")
+        : T(`${shortDay(s.since)} ${diff > 0 ? "加" : "降"} ${Math.abs(diff).toFixed(2)}`, `${shortDay(s.since)}, ${diff > 0 ? "up" : "down"} ${Math.abs(diff).toFixed(2)}`)
+          + `<span class="muted"> ${esc(T(`（${s.since.slice(0, 4)}）`, ` (${s.since.slice(0, 4)})`))}</span>`;
+      const stale = !s.asof ? "—" : (Date.parse(todayP()) - Date.parse(s.asof)) / 864e5 > 10 ? shortDay(s.asof) : T("最新", "latest");
       return `<tr><td>${esc(T(BANK[a][0], BANK[a][1]))}<br><span class="muted" style="font-size:12px">${esc(T(BANK[a][2], BANK[a][3]))}</span></td>
         <td class="r">${arrow}${esc(rate(a, s.rate))}</td><td>${chg}</td><td class="muted">${esc(stale)}</td></tr>`;
     });

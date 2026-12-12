@@ -11,18 +11,18 @@
 
 // 顶部导航（按顺序显示）
 window.GEP_PAGES = [
-  { id: "home",        label: "首页",     label_en: "Home",         href: "index.html" },
-  { id: "news",        label: "新闻",     label_en: "News",         href: "news.html" },
-  { id: "houseprices", label: "房价",     label_en: "House prices", href: "houseprices.html" },
-  { id: "commodities", label: "黄金石油", label_en: "Gold & oil",   href: "commodities.html" },
-  { id: "fx",          label: "汇率",     label_en: "Currencies",   href: "fx.html" },
-  { id: "rates",       label: "利率",     label_en: "Interest rates", href: "rates.html" },
-  { id: "bonds",       label: "国债",     label_en: "Bonds",        href: "bonds.html" },
-  { id: "stocks",      label: "股票",     label_en: "Stocks",       href: "stocks.html" },
-  { id: "compare",     label: "走势对比", label_en: "Pattern match", href: "compare.html" },
-  { id: "househunt",   label: "找房",     label_en: "Home finder",  href: "househunt.html" },
-  { id: "fengshui",    label: "风水",     label_en: "Feng shui",    href: "fengshui.html" },
-  { id: "mingli",      label: "命理",     label_en: "Birth chart",  href: "mingli.html" }
+  { id: "home",        label: "首页",     label_en: "Home",        href: "index.html" },
+  { id: "news",        label: "新闻",     label_en: "News",        href: "news.html" },
+  { id: "houseprices", label: "房价",     label_en: "Prices",      href: "houseprices.html" },
+  { id: "commodities", label: "黄金石油", label_en: "Gold & oil",  href: "commodities.html" },
+  { id: "fx",          label: "汇率",     label_en: "FX",          href: "fx.html" },
+  { id: "rates",       label: "利率",     label_en: "Rates",       href: "rates.html" },
+  { id: "bonds",       label: "国债",     label_en: "Bonds",       href: "bonds.html" },
+  { id: "stocks",      label: "股票",     label_en: "Stocks",      href: "stocks.html" },
+  { id: "compare",     label: "走势对比", label_en: "Compare",     href: "compare.html" },
+  { id: "househunt",   label: "找房",     label_en: "Homes",       href: "househunt.html" },
+  { id: "fengshui",    label: "风水",     label_en: "Feng shui",   href: "fengshui.html" },
+  { id: "mingli",      label: "命理",     label_en: "Birth chart", href: "mingli.html" }
 ];
 
 // 首页的工具卡片

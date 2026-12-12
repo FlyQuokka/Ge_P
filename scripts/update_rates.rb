@@ -416,11 +416,24 @@ end
 # 加息 / 降息周期：同一个方向的连续变动算一轮（中间暂停不算结束），方向反过来或者没有政策利率了就结束
 def cycles(changes, since)
   list = changes.select { |d, _| d >= since }
-  # 维持不到 10 天就又变了的数不算一次变动（例如香港 2022 年 12 月按同业拆息公式算出、只用了一两天的 4.28%、4.34%），
-  # 否则一轮加息会被这种小波动切成好几段。最后一个数（现在的利率）总是保留。
-  list = list.each_with_index.reject do |(d, v), i|
-    v && i + 1 < list.size && list[i + 1][1] && (Date.parse(list[i + 1][0]) - Date.parse(d)).to_i < 10
-  end.map(&:first)
+  # 维持不到 10 天且很快反向折回的毛刺不算一次变动（例如香港 2022 年 12 月按同业拆息公式算出、只用了一两天的 4.28%、4.34%），
+  # 但同方向连续加息 / 降息（如加拿大 1994–95 年、美联储 2008-01-22 紧急降息）要保留，不能一刀切删掉。
+  loop do
+    kept = []
+    removed = false
+    list.each_with_index do |(d, v), i|
+      prev_v = kept.last && kept.last[1]
+      nxt = list[i + 1]
+      if v && prev_v && nxt && nxt[1] && (Date.parse(nxt[0]) - Date.parse(d)).to_i < 10 &&
+         (v - prev_v) * (nxt[1] - v) < 0
+        removed = true
+        next
+      end
+      kept << [d, v]
+    end
+    list = kept
+    break unless removed
+  end
   out = []
   cur = nil
   prev = nil

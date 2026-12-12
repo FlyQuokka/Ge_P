@@ -45,23 +45,26 @@ class Refused < StandardError; end
 def download(url, ua)
   uri = URI(url)
   tries = 0
+  redirects = 0
   loop do
-    tries += 1
     begin
       res = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https", open_timeout: 20, read_timeout: 60) do |http|
         http.get(uri.request_uri, "User-Agent" => ua, "Accept" => "*/*")
       end
-      if res.is_a?(Net::HTTPRedirection) && tries < 5
+      if res.is_a?(Net::HTTPRedirection) && res["location"] && redirects < 5
+        redirects += 1
         uri = URI.join(uri.to_s, res["location"])
         next
       end
       return res.body.to_s.force_encoding("UTF-8").scrub("") if res.is_a?(Net::HTTPSuccess)
       code = res.code.to_i
+      tries += 1
       raise Refused, "HTTP #{code}" if code < 500 || tries >= 3
       warn "  HTTP #{code}，稍后再试：#{url}"
     rescue Refused
       raise
     rescue StandardError => e
+      tries += 1
       raise Refused, "#{e.class}" if tries >= 3
       warn "  下载出错 #{e.class}，稍后再试：#{url}"
     end
@@ -92,8 +95,15 @@ def clip(s, max = 220)
 end
 
 def html_text(h)
-  CGI.unescapeHTML(h.to_s.gsub(/<(script|style)\b.*?<\/\1>/m, "").gsub(/<br\s*\/?>/i, " ").gsub(/<[^>]+>/, ""))
-     .gsub(" ", " ").gsub(/\s+/, " ").strip
+  s = h.to_s
+  # 最多解两轮：处理 RSS/HTML 里双重转义的 &amp;amp; 或编码后的 &lt;tag&gt;
+  2.times do
+    prev = s
+    s = s.gsub(/<(script|style)\b.*?<\/\1>/im, "").gsub(/<br\s*\/?>/i, " ").gsub(/<\/?[a-zA-Z!][^>]*>/, "")
+    s = CGI.unescapeHTML(s)
+    break if s == prev
+  end
+  s.gsub(/<\/?[a-zA-Z!][^>]*>/, "").gsub("\u00A0", " ").gsub(/\s+/, " ").strip
 end
 
 # ---------- 维基百科英文版：Portal:Current events/<年>_<月>_<日> ----------
@@ -211,16 +221,22 @@ def wiki_zh_month(year, month)
   refs = {}
   html.scan(/<li id="cite(?:&#95;|_)note-([^"]+)">(.*?)<\/li>/m) do |rid, body|
     a = body.match(/<a [^>]*class="external[^"]*"[^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/m) ||
-        body.match(/<a [^>]*href="(https?:[^"]+)"[^>]*class="external[^"]*"[^>]*>(.*?)<\/a>/m) or next
+        body.match(/<a [^>]*href="((?:https?:|\/\/)[^"]+)"[^>]*class="external[^"]*"[^>]*>(.*?)<\/a>/m) or next
     # 网站名：英文引用写在 <i> 里；中文引用写在链接后面「. 韩联社. 2026-12-10」
     site = body[/<i>(.*?)<\/i>/m, 1]
     if site.nil?
       after = body[/class="external[^"]*"[^>]*>.*?<\/a>\.?\s*([^<]{1,40}?)[.。]\s+(?=\d|<|&#91;|\[)/m, 1].to_s.strip
       site = after unless after.empty? || after =~ /\A\d/
     end
+    href = CGI.unescapeHTML(a[1]).strip
+    href = "https:" + href if href.start_with?("//")
+    next unless href =~ /\Ahttps?:\/\//i
     name = html_text(site || a[2])
-    name = (URI(CGI.unescapeHTML(a[1])).host.to_s.sub(/\Awww\./, "") rescue name) if name.empty? || name.length > 40 || name =~ /\A[a-z]{1,3}\z/i
-    refs[CGI.unescapeHTML(rid)] = [name, CGI.unescapeHTML(a[1])]
+    name = (URI(href).host.to_s.sub(/\Awww\./, "") rescue name) if name.empty? || name.length > 40 || name =~ /\A[a-z]{1,3}\z/i
+    key_raw = CGI.unescapeHTML(rid)
+    key_dec = (URI.decode_www_form_component(key_raw) rescue key_raw)
+    refs[key_raw] = [name, href]
+    refs[key_dec] = [name, href]
   end
   items = []
   heads = []
@@ -241,7 +257,10 @@ def wiki_zh_month(year, month)
       end
       next unless chunk =~ /\A<li[ >]/
       body = chunk.sub(/<\/li>.*\z/m, "")
-      ids = body.scan(/href="#cite_note-([^"]+)"/).flatten.map { |x| CGI.unescapeHTML(x) }
+      ids = body.scan(/href="#cite_note-([^"]+)"/).flatten.map do |x|
+        u = CGI.unescapeHTML(x)
+        (URI.decode_www_form_component(u) rescue u)
+      end
       text = html_text(body.gsub(/<sup[^>]*class="reference".*?<\/sup>/m, "").gsub(/<sup[^>]*>.*?<\/sup>/m, ""))
       next if text.length < 6
       via = ids.map { |x| refs[x] }.compact.uniq
@@ -296,8 +315,15 @@ def feed_items(key, bank, url, dec_re, keep)
     link  = CGI.unescapeHTML(link.to_s.strip).sub(%r{\A(https?://[^/]+)//+}, '\1/')   # 欧洲央行的网址有双斜线
     next nil if title.empty? || link.empty?
     next nil if keep && !keep.call(title, link)
-    ds = xml_field(it, "pubDate", "dc:date", "published", "updated")
-    t = (Time.parse(ds).utc rescue nil)
+    ds = xml_field(it, "pubDate", "dc:date", "published", "updated").to_s.strip
+    # 纯日期（YYYY-MM-DD）或 BIS 零点占位时间不强行当作精确 UTC 时刻，避免非 UTC 主机跨日偏移或页面显示假的 08:00
+    if ds =~ /\A(\d{4}-\d{2}-\d{2})\z/ || (key == "bis" && ds =~ /\A(\d{4}-\d{2}-\d{2})T00:00:00(?:\.0+)?(?:Z|[+-]00:00)?\z/)
+      t = nil
+      d = $1
+    else
+      t = (Time.parse(ds).utc rescue nil) unless ds.empty?
+      d = t ? t.to_date.iso8601 : TODAY.iso8601
+    end
     desc = html_text(xml_field(it, "description", "summary") || "")
     desc = "" if desc == title
     dec = dec_re && title =~ dec_re ? true : nil
@@ -306,7 +332,7 @@ def feed_items(key, bank, url, dec_re, keep)
     {
       "id" => key + "-" + sid(link), "src" => key, "lang" => "en", "cat" => cat,
       "bank" => bank, "dec" => dec, "kind" => key == "bis" ? "speech" : nil,
-      "t" => t && t.iso8601, "d" => t ? t.to_date.iso8601 : TODAY.iso8601,
+      "t" => t && t.iso8601, "d" => d,
       "title" => clip(title, 300), "sum" => desc.empty? ? nil : clip(desc), "url" => link
     }.reject { |_, v| v.nil? }
   end.compact
@@ -346,6 +372,7 @@ def rate_items
       date = Date.parse(d) rescue next
       next if (TODAY - date).to_i > KEEP_CB_DAYS
       prev = rec[i - 1][1]
+      next unless r.is_a?(Numeric) && prev.is_a?(Numeric)
       diff = (r - prev).round(4)
       next if diff.abs < 0.005
       up = diff > 0
@@ -539,7 +566,9 @@ source("site") do
   begin
     list.concat(rate_items)
   rescue StandardError => e
-    warn "  利率变动没生成：#{e.message}"
+    warn "  利率变动没生成：#{e.message}（保留旧的利率变动条目）"
+    list.concat(old_items.select { |x| x["src"] == "site" && x["kind"] == "rate" })
+    FAILED << "site_rates"
   end
   list.concat(market_items)
   fresh["site"] = list

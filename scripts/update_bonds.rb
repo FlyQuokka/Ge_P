@@ -108,10 +108,14 @@ def write_daily(cc, rows, tenors)
   File.write("#{DAILY}/#{cc}.csv", out.join("\n") + "\n")
 end
 
-def merge!(rows, fresh)
+def merge!(rows, fresh, replace: false)
   fresh.each do |d, h|
     next if h.empty?
-    (rows[d] ||= {}).merge!(h)
+    if replace
+      rows[d] = h.dup
+    else
+      (rows[d] ||= {}).merge!(h)
+    end
   end
   rows
 end
@@ -136,7 +140,13 @@ def xlsx_sheet(path, name)
   xml  = read.("xl/" + tgt.sub(%r{^/?xl/}, ""))
   xml.scan(/<row [^>]*>(.*?)<\/row>/m).map do |(r)|
     h = {}
-    r.scan(/<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>(.*?)<\/c>)/m) { |col, _a, inner| v = inner.to_s[/<v>([^<]*)<\/v>/, 1]; h[col] = v if v }
+    r.scan(/<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>(.*?)<\/c>)/m) do |col, attrs, inner|
+      # 跳过非数值单元格（t="s" 共享字符串索引、错误值、布尔等；英格兰银行缺数时会存成共享字符串，不能把索引号当收益率）
+      t = attrs[/\bt="([^"]+)"/, 1]
+      next if t && t != "n"
+      v = inner.to_s[/<v>([^<]*)<\/v>/, 1]
+      h[col] = v if v
+    end
     h
   end
 end
@@ -258,10 +268,10 @@ step("英国国债收益率（英格兰银行）") do
       names = names.select { |n| n.include?("present") } unless rows.empty?   # 只缺最近几天时，只读最新那一个
       names.each do |n|
         system("unzip", "-o", "-q", "#{tmp}/arc.zip", n, "-d", tmp) or raise "解压失败：#{n}"
-        merge!(rows, boe_spot("#{tmp}/#{n}"))
+        merge!(rows, boe_spot("#{tmp}/#{n}"), replace: true)
       end
     end
-    merge!(rows, latest)
+    merge!(rows, latest, replace: true)
   end
   check_fresh!("GB", rows)
   write_daily("GB", rows, GB_TENORS)
@@ -318,7 +328,8 @@ step("中国国债收益率（中债）") do
     next unless t && CN_TENORS.include?(t)
     (s["seriesData"] || []).each do |ms, v|
       d = (Time.at(ms / 1000 + 8 * 3600).utc.to_date).iso8601
-      (fresh[d] ||= {})[t] = v.to_f if v
+      val = num(v)
+      (fresh[d] ||= {})[t] = val if val
     end
   end
   raise "没读到数" if fresh.empty?
@@ -572,16 +583,28 @@ def fred_series(id)
 end
 
 step("美国财政收入、利息、国债（FRED、财政部）") do
-  # 每个财年（10 月 1 日到次年 9 月 30 日）：收入、国债的全部利息（含付给社保等政府信托基金的），
-  # 白宫预算局 / 财政部，经 FRED，1940 年起（百万美元 → 十亿美元）
+  # 每个财年（10 月 1 日到次年 9 月 30 日）：
+  # 注意：FRED 的 FYOINT 在 2014 财年及以前是白宫预算局（OMB）口径的「净利息」（Net Interest），
+  # 2015 财年起切换为财政部口径的「全部利息」（Gross Interest，含付给社保等政府信托基金的利息）；
+  # 所以 2014 及以前归入 net_interest，与 2015 财年起财政部 MTS 表 9 的 Net Interest 接成同口径长曲线，
+  # 2015 财年起的 FYOINT 单独作为 gross_interest（全部利息），避免 2015 年出现口径切换造成的假跳升。
   rec = fred_series("FYFR").map { |d, v| [d[0, 4], (v / 1000).round(1)] }.to_h
   int = fred_series("FYOINT").map { |d, v| [d[0, 4], (v / 1000).round(1)] }.to_h
-  fy = rec.keys.select { |y| int[y] }.sort.map { |y| { "fy" => y.to_i, "receipts" => rec[y], "gross_interest" => int[y] } }
+  fy = rec.keys.select { |y| int[y] }.sort.map do |y|
+    yi = y.to_i
+    row = { "fy" => yi, "receipts" => rec[y] }
+    if yi < 2015
+      row["net_interest"] = int[y]
+    else
+      row["gross_interest"] = int[y]
+    end
+    row
+  end
   # 净利息（全部利息减去政府信托基金收到的利息等，预算里的 Net Interest），财政部月度报表 MTS 表 9，2015 财年起
   body = download("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_9?filter=classification_desc:eq:Net%20Interest,record_calendar_month:eq:09&fields=record_date,current_fytd_rcpt_outly_amt&page%5Bsize%5D=100")
   if body
     net = JSON.parse(body)["data"].map { |r| [r["record_date"][0, 4].to_i, (r["current_fytd_rcpt_outly_amt"].to_f / 1e9).round(1)] }.to_h
-    fy.each { |r| r["net_interest"] = net[r["fy"]] if net[r["fy"]] }
+    fy.each { |r| r["net_interest"] = net[r["fy"]] if r["fy"] >= 2015 && net[r["fy"]] }
     raise "净利息读不到" if net.size < 5
   else
     FAILED << "美国净利息（财政部 MTS）"
@@ -632,7 +655,7 @@ def tic_parse(text, hist)
     next unless months && c[0]
     key = HOLDER.find { |re, _| c[0] =~ re }
     next unless key
-    vals = c[1..-1].reject(&:empty?)
+    vals = hist ? c[1..-1].reject(&:empty?) : c[1..-1]
     months.each_with_index { |m, k| v = num(vals[k]); out[m][key[1]] = v if m && v }
   end
   out

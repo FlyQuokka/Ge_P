@@ -61,7 +61,12 @@ const $ = id => document.getElementById(id);
 const sep = () => T("、", ", ");
 const rate = v => v == null || isNaN(v) ? "—" : (v < 0 ? "−" : "") + (Math.abs(v * 100 - Math.round(v * 100)) > 1e-6 ? Math.abs(v).toFixed(3) : Math.abs(v).toFixed(2)) + "%";
 const pc = (v, d = 1) => v == null || isNaN(v) ? "—" : (v < 0 && v.toFixed(d) !== (0).toFixed(d) ? "−" : "") + Math.abs(v).toFixed(d) + "%";
-const pts = (d, dec = 2) => d == null || isNaN(d) ? "—" : (d > 0.004 ? "+" : d < -0.004 ? "−" : "±") + Math.abs(d).toFixed(dec);
+const pts = (d, dec = 2) => {
+  if (d == null || isNaN(d)) return "—";
+  const thr = 0.5 * Math.pow(10, -dec);
+  return (d >= thr ? "+" : d <= -thr ? "−" : "±") + Math.abs(d).toFixed(dec);
+};
+const realPc = (d, dec = 1) => d == null || isNaN(d) ? "—" : pts(d, dec) + "%";
 const ptsTxt = (d, dec = 2) => pts(d, dec) + T(" 个百分点", " pts");
 const chg = d => `<span class="chg ${d > 0.004 ? "up" : d < -0.004 ? "down" : ""}">${ptsTxt(d)}</span>`;
 const chgS = d => `<span class="chg ${d > 0.004 ? "up" : d < -0.004 ? "down" : ""}">${pts(d)}</span>`;   // 表格里：单位写在表头
@@ -190,7 +195,7 @@ function renderNow() {
   $("latest").textContent = T(`政策利率更新到 ${when(day)}；通胀是各地最新公布的月份。`, `Policy rates up to ${when(day)}; inflation is the latest month published for each.`);
   $("tiles").innerHTML = NOW_AREAS.map(a => {
     const s = D.S[a];
-    if (!s || s.rate === undefined) return "";
+    if (!s || s.rate == null) return "";
     const mv = movesSince(a, yearAgo), cpi = s.cpi;
     const real = s.rate != null && cpi ? s.rate - cpi.v : null;
     const d = s.prev != null ? s.rate - s.prev : null;
@@ -208,7 +213,7 @@ function renderNow() {
       ${lastMove}
       <div class="line">${T("过去一年：", "Past year: ")}${esc(year)}</div>
       <div class="line">${T("通胀", "Inflation")} <b>${pc(cpi && cpi.v)}</b>${cpi ? `<span class="muted">${esc(T(`（${when(cpi.m)}）`, ` (${when(cpi.m)})`))}</span>` : ""}</div>
-      <div class="line">${T("实际利率", "Real rate")} <b>${real == null ? "—" : pts(real, 1)}</b></div>
+      <div class="line">${T("实际利率", "Real rate")} <b>${realPc(real, 1)}</b></div>
       ${tag}
     </div>`;
   }).join("");
@@ -230,8 +235,8 @@ function renderNow() {
     + [...hiL, ...loL].map(extTxt).join(T("；", "; ")) + T("。", "."));
   const neg = NOW_AREAS.filter(a => D.S[a].rate != null && D.S[a].cpi && D.S[a].rate - D.S[a].cpi.v < 0);
   const posR = NOW_AREAS.filter(a => D.S[a].rate != null && D.S[a].cpi && !neg.includes(a)).sort((p, q) => (D.S[q].rate - D.S[q].cpi.v) - (D.S[p].rate - D.S[p].cpi.v));
-  facts.push(T(`<b>实际利率为负</b>（利率低于最新通胀，存款的购买力在下降）：${neg.length ? neg.map(a => `${nm(a)} ${pts(D.S[a].rate - D.S[a].cpi.v, 1)}`).join("、") : "没有"}。${posR.length ? `最高的是 ${posR.slice(0, 2).map(a => `${nm(a)} ${pts(D.S[a].rate - D.S[a].cpi.v, 1)}`).join("、")}。` : ""}`,
-    `<b>Negative real rates</b> (rate below latest inflation, so savings lose buying power): ${neg.length ? neg.map(a => `${nm(a)} ${pts(D.S[a].rate - D.S[a].cpi.v, 1)}`).join(", ") : "none"}.${posR.length ? ` Highest: ${posR.slice(0, 2).map(a => `${nm(a)} ${pts(D.S[a].rate - D.S[a].cpi.v, 1)}`).join(", ")}.` : ""}`));
+  facts.push(T(`<b>实际利率为负</b>（利率低于最新通胀，存款的购买力在下降）：${neg.length ? neg.map(a => `${nm(a)} ${realPc(D.S[a].rate - D.S[a].cpi.v, 1)}`).join("、") : "没有"}。${posR.length ? `最高的是 ${posR.slice(0, 2).map(a => `${nm(a)} ${realPc(D.S[a].rate - D.S[a].cpi.v, 1)}`).join("、")}。` : ""}`,
+    `<b>Negative real rates</b> (rate below latest inflation, so savings lose buying power): ${neg.length ? neg.map(a => `${nm(a)} ${realPc(D.S[a].rate - D.S[a].cpi.v, 1)}`).join(", ") : "none"}.${posR.length ? ` Highest: ${posR.slice(0, 2).map(a => `${nm(a)} ${realPc(D.S[a].rate - D.S[a].cpi.v, 1)}`).join(", ")}.` : ""}`));
   const byC = NOW_AREAS.filter(a => D.S[a].cpi).sort((p, q) => D.S[q].cpi.v - D.S[p].cpi.v);
   const over3 = byC.filter(a => D.S[a].cpi.v > 3);
   facts.push(T(`<b>通胀</b>：最高的是 ${nm(byC[0])} ${pc(D.S[byC[0]].cpi.v)}，最低的是 ${nm(last(byC))} ${pc(D.S[last(byC)].cpi.v)}；高于 3% 的有 ${over3.length ? over3.map(nm).join("、") : "没有"}。大多数央行的目标是 2% 左右。`,
@@ -252,6 +257,7 @@ function renderBanks() {
 // ============================================================
 const charts = {};
 // 每条线各取离鼠标最近的一个点（各条线的时间不一定一样：每月、每季）
+if (window.Chart) {
 Chart.Interaction.modes.eachNearest = function (chart, e) {
   const items = [];
   chart.data.datasets.forEach((ds, di) => {
@@ -265,6 +271,7 @@ Chart.Interaction.modes.eachNearest = function (chart, e) {
   });
   return items;
 };
+}
 // 线尾写名字
 const endLabels = {
   id: "endLabels",
@@ -321,11 +328,12 @@ const regionName = r => REGION[r] ? T(...REGION[r]) : NAME[r] ? nm(r) : r;
 // 某个地区的事件：全球的 + 这个地区的；“欧洲”的事件算到欧元区、德国、英国
 const regionHit = (r, areas) => r === "global" || areas.includes(r) || r === "EU" && areas.some(a => ["EA", "DE", "GB"].includes(a));
 const eventsFor = areas => state.ev ? D.E.filter(e => state.kinds.includes(e.rates) && regionHit(e.region, areas)) : [];
-function renderEventList() {
+function renderEventList(start, end) {
   const areas = state.sel;
   const list = D.E.filter(e => state.kinds.includes(e.rates));
-  $("evCount").textContent = list.filter(e => regionHit(e.region, areas)).length;
-  $("evTable").innerHTML = list.map(e => `<tr style="${regionHit(e.region, areas) ? "" : "opacity:.4"}">
+  const inWin = e => regionHit(e.region, areas) && (start == null || (e.x >= start && e.x <= end));
+  $("evCount").textContent = list.filter(inWin).length;
+  $("evTable").innerHTML = list.map(e => `<tr style="${inWin(e) ? "" : "opacity:.4"}">
       <td>${e.n}</td><td>${esc(eventWhen(e))}<div class="sub">${esc(regionName(e.region))}</div></td>
       <td><span class="kind">${esc(T(...KINDS[e.rates]))}</span> <b>${esc(e.title)}</b><br>${esc(e.note)}</td></tr>`).join("");
 }
@@ -404,10 +412,12 @@ function makeEventPlugin(getEvents) {
 // sets: [{ label, color, points:[{x,y,p}], dash, endLabel, width }]
 // opt: { start, end, value, events (函数), bands, zero, clip, title }
 function timeChart(id, sets, opt) {
+  if (!window.Chart) return false;
   const start = opt.start, endX = opt.end;
-  if (charts[id]) charts[id].destroy();
+  if (charts[id]) { charts[id].destroy(); delete charts[id]; }
   const box = $(id).parentNode, oldLayer = box.querySelector(".ev-layer");
   if (oldLayer) oldLayer.remove();
+  if (!isFinite(start) || !isFinite(endX) || endX <= start) return false;
   const evs = opt.events ? opt.events() : [];
   const surface = css("--surface");
   const anyEnd = sets.some(s => s.endLabel);
@@ -482,10 +492,11 @@ function withGaps(arr) {
 function clipNote(sets) {
   const notes = [];
   sets.forEach(s => {
-    const out = s.points.filter(o => o.y != null && (o.y > CLIP_HI || o.y < CLIP_LO) && o.x >= s.from);
+    const out = s.points.filter(o => o.y != null && (o.y > CLIP_HI || o.y < CLIP_LO) && o.x >= s.from && (s.to == null || o.x <= s.to));
     if (!out.length) return;
     const ext = out.reduce((p, q) => Math.abs(q.y) > Math.abs(p.y) ? q : p);
-    notes.push(T(`${s.label}有 ${out.length} 个月超出图的范围（最极端的是 ${when(ext.p)} ${pc(ext.y)}）`, `${s.label}: ${out.length} month${out.length > 1 ? "s" : ""} off the chart (most extreme ${when(ext.p)}, ${pc(ext.y)})`));
+    const uZh = s.unit === "q" ? "个季度" : "个月", uEn = s.unit === "q" ? `quarter${out.length > 1 ? "s" : ""}` : `month${out.length > 1 ? "s" : ""}`;
+    notes.push(T(`${s.label}有 ${out.length} ${uZh}超出图的范围（最极端的是 ${when(ext.p)} ${pc(ext.y)}）`, `${s.label}: ${out.length} ${uEn} off the chart (most extreme ${when(ext.p)}, ${pc(ext.y)})`));
   });
   return notes.length ? T("图的范围是 −25% 到 30%：", "The chart runs from −25% to 30%: ") + notes.join(T("；", "; ")) + T("。", ".") : "";
 }
@@ -562,10 +573,20 @@ function renderHist() {
   if (!era && state.ev) eventsFor(state.sel).forEach(e => { if (e.x > endX) end = Math.max(end, e.x + 0.3); });
   const first = sets.length ? Math.min(...sets.map(s => s.points[0].x)) : start;
   if (!era && first > start + 2) start = Math.floor(first);
-  sets.forEach(s => { s.from = start; });
+  // 所选国家在当前年代已无数据时（例如单选德国且看 2000 年以后），保证横轴有效并明确提示
+  const nowX = periodX(asOfDay() || `${new Date().getFullYear()}-12-31`) + 0.3;
+  if (!isFinite(end) || end <= start) end = Math.max(start + 1, nowX);
+  sets.forEach(s => { s.from = start; s.to = end; });
+  const hasVisible = sets.some(s => s.points.some(o => o.y != null && o.x >= start && o.x <= end));
   $("histLegend").innerHTML = legendHtml(legend);
-  timeChart("histChart", sets, { start, end, events: () => eventsFor(state.sel).filter(e => e.x >= start && e.x <= end), eventBands: true, value: v => pc(v, 2) });
+  if (hasVisible) {
+    timeChart("histChart", sets, { start, end, events: () => eventsFor(state.sel).filter(e => e.x >= start && e.x <= end), eventBands: true, value: v => pc(v, 2) });
+  } else if (charts.histChart) {
+    charts.histChart.destroy(); delete charts.histChart;
+    const oldL = $("histChart").parentNode.querySelector(".ev-layer"); if (oldL) oldL.remove();
+  }
   const notes = [];
+  if (!hasVisible) notes.push(T("所选地区在这段时间里没有政策利率数据（例如德国 1999 年起使用欧元区利率，请勾选“欧元区”或切换更早的年代）。", "No policy rate data for the selected area(s) in this period (for example, Germany has used euro area rates since 1999 — add “Euro area” or pick an earlier range)."));
   const cn = clipNote(sets);
   if (cn) notes.push(cn);
   const missing = state.sel.filter(a => !sets.some(s => s.label === nm(a)));
@@ -581,7 +602,7 @@ function renderHist() {
   if (real) notes.push(T("“减去通胀”：每个月的政策利率减去同一个月的通胀（比一年前），也就是大致的实际利率；在 0 以下表示利率追不上物价。", "“Minus inflation”: each month's policy rate minus that month's inflation (year on year) — roughly the real rate; below zero means rates were not keeping up with prices."));
   $("histNote").innerHTML = notes.map(n => `<p>${esc(n)}</p>`).join("");
   $("histHint").textContent = T("每月平均，最多选 4 个；点图上方的编号看事件。各国早年的利率口径不同，见页面最下方。", "Monthly averages; pick up to 4. Tap the numbers above the chart for events. Early series differ by country — see the bottom of the page.");
-  renderEventList();
+  renderEventList(start, end);
 }
 
 // ============================================================
@@ -620,7 +641,7 @@ function renderOne() {
   const legend = [["--ink", T("政策利率", "Policy rate") + ` · ${T(...SHORT[a])}`]];
   if (has.cpi && state.lines.cpi) { sets.push({ label: T("通胀", "Inflation"), color: "--series-2", points: withGaps(mser(a + "cpi")), endLabel: T("通胀", "Infl.") }); legend.push(["--series-2", T("通胀（比一年前）", "Inflation (year on year)")]); }
   if (has.y10 && state.lines.y10) { sets.push({ label: T("10 年期", "10-year"), color: "--series-1", points: withGaps(mser(a + "10")), endLabel: T("10 年", "10-yr") }); legend.push(["--series-1", a === "EA" ? T("德国 10 年期国债", "German 10-year bond") : T("10 年期国债", "10-year bond")]); }
-  if (has.hp && state.lines.hp) { sets.push({ label: T("房价涨幅", "House prices"), color: "--series-3", points: toPts(qser(a + "hp")), endLabel: T("房价", "Homes") }); legend.push(["--series-3", T("房价比一年前（扣除通胀）", "House prices vs a year earlier, after inflation")]); }
+  if (has.hp && state.lines.hp) { sets.push({ label: T("房价涨幅", "House prices"), color: "--series-3", points: toPts(qser(a + "hp")), unit: "q", endLabel: T("房价", "Homes") }); legend.push(["--series-3", T("房价比一年前（扣除通胀）", "House prices vs a year earlier, after inflation")]); }
   if (has.mort && state.lines.mort) {
     const mg = D.MG.keys.map((m, i) => ({ p: m, v: D.MG.cols.svr[i] })).filter(o => o.v != null);
     sets.push({ label: T("房贷利率", "Mortgage rate"), color: "--series-4", points: toPts(mg), dash: [6, 4], endLabel: T("房贷", "Mortgage") });
@@ -635,7 +656,7 @@ function renderOne() {
   // “全部”从政策利率开始；选了年份就从那年开始（政策利率开始得晚，就先看通胀、国债），但不早于最早的一条线
   const firstAny = Math.min(...sets.map(s => { const p = s.points.find(o => o.y != null); return p ? p.x : Infinity; }));
   const start = state.oneRange ? Math.max(state.oneRange, Math.floor(firstAny)) : Math.floor(firstPol);
-  sets.forEach(s => { s.from = start; });
+  sets.forEach(s => { s.from = start; s.to = endX; });
   $("oneLegend").innerHTML = legendHtml(legend);
   $("oneTitle").textContent = T(`${nm(a)}：利率、通胀、国债和房价`, `${nm(a)}: rates, inflation, bonds and house prices`);
   timeChart("oneChart", sets, { start, end: endX, bands, events: () => eventsFor([a]).filter(e => e.x >= start && e.x <= endX) });
@@ -673,15 +694,16 @@ function renderRelations(a) {
     if (mx) {
       const p = mval(a + "pol", mx.p);
       parts.push(T(`${na} ${live ? "1960 年以来" : "1960–1998 年"}通胀最高是 <b>${pc(mx.v)}</b>（${when(mx.p)}）${p != null ? `，那时政策利率（月平均）${pc(p, 2)}` : ""}`, `${na}'s highest inflation ${live ? "since 1960" : "in 1960–1998"} was <b>${pc(mx.v)}</b> (${when(mx.p)})${p != null ? `, when the policy rate averaged ${pc(p, 2)}` : ""}`)
-        + (p != null ? T(`，实际利率 ${pts(p - mx.v, 1)}。`, `, a real rate of ${pts(p - mx.v, 1)}.`) : T("（那时还没有政策利率的数据）。", " (before the policy rate data begins).")));
+        + (p != null ? T(`，实际利率 ${realPc(p - mx.v, 1)}。`, `, a real rate of ${realPc(p - mx.v, 1)}.`) : T("（那时还没有政策利率的数据）。", " (before the policy rate data begins).")));
     }
     const rFrom = live ? "1990-01" : "1960-01";
     const rs = realSer(a).filter(o => o.p >= rFrom);
     if (rs.length > 24) {
       const neg = rs.filter(o => o.v < 0).length;
-      parts.push(T(`${live ? "1990 年以来" : "1960–1998 年"}，实际利率为负的月份占 <b>${Math.round(neg / rs.length * 100)}%</b>。`, `${live ? "Since 1990" : "In 1960–1998"} the real rate was negative in <b>${Math.round(neg / rs.length * 100)}%</b> of months.`));
+      const y0 = yr(rs[0].p);
+      parts.push(T(`${live ? `${y0} 年以来` : `${y0}–1998 年`}，实际利率为负的月份占 <b>${Math.round(neg / rs.length * 100)}%</b>。`, `${live ? `Since ${y0}` : `In ${y0}–1998`} the real rate was negative in <b>${Math.round(neg / rs.length * 100)}%</b> of months.`));
     }
-    if (live && s.rate != null && s.cpi) parts.push(T(`现在：利率 ${rate(s.rate)}，通胀 ${pc(s.cpi.v)}（${when(s.cpi.m)}），实际利率 <b>${pts(s.rate - s.cpi.v, 1)}</b>。`, `Now: rate ${rate(s.rate)}, inflation ${pc(s.cpi.v)} (${when(s.cpi.m)}), real rate <b>${pts(s.rate - s.cpi.v, 1)}</b>.`));
+    if (live && s.rate != null && s.cpi) parts.push(T(`现在：利率 ${rate(s.rate)}，通胀 ${pc(s.cpi.v)}（${when(s.cpi.m)}），实际利率 <b>${realPc(s.rate - s.cpi.v, 1)}</b>。`, `Now: rate ${rate(s.rate)}, inflation ${pc(s.cpi.v)} (${when(s.cpi.m)}), real rate <b>${realPc(s.rate - s.cpi.v, 1)}</b>.`));
     $("relInfl").innerHTML = parts.join(" ") || T("这个地区没有通胀数据。", "No inflation data for this area.");
   }
   // 利率和国债
@@ -705,7 +727,7 @@ function renderRelations(a) {
       const inv = pol.filter(o => { const t = mval(a + "10", o.p); return t != null && t < o.v; });
       const both = pol.filter(o => mval(a + "10", o.p) != null);
       if (a === "CN") parts.push(T("注意：中国图上的“政策利率”是 1 年期贷款利率（银行给企业的贷款利率），本来就比国债收益率高，所以不能用它判断倒挂。", "Note: China's chart rate is the 1-year lending rate (what banks charge borrowers), which is naturally above government bond yields, so it cannot be used to judge inversion."));
-      else if (both.length > 60) parts.push(T(`1990 年以来，10 年期低于政策利率（倒挂）的月份占 ${Math.round(inv.length / both.length * 100)}%。`, `Since 1990 the 10-year has been below the policy rate (inverted) in ${Math.round(inv.length / both.length * 100)}% of months.`));
+      else if (both.length > 60) { const y0 = yr(both[0].p); parts.push(T(`${y0} 年以来，10 年期低于政策利率（倒挂）的月份占 ${Math.round(inv.length / both.length * 100)}%。`, `Since ${y0} the 10-year has been below the policy rate (inverted) in ${Math.round(inv.length / both.length * 100)}% of months.`)); }
     }
     $("relBond").innerHTML = parts.join(" ");
   }
@@ -838,10 +860,12 @@ function renderMortgage() {
   const dec = Object.keys(by).filter(d => d >= 1990).map(d => T(`${d} 年代 ${(by[d].reduce((p, q) => p + q, 0) / by[d].length).toFixed(1)}`, `${d}s ${(by[d].reduce((p, q) => p + q, 0) / by[d].length).toFixed(1)}`));
   const hi = mg.reduce((p, q) => q.v > p.v ? q : p), L = last(mg);
   const now = D.R && D.R.mortgage_variable_new;
+  const nowM = now ? now.date.slice(0, 7) : null;
+  const sameSvr = nowM && D.MG.idx[nowM] != null && D.MG.cols.svr[D.MG.idx[nowM]] != null ? D.MG.cols.svr[D.MG.idx[nowM]] : L.v;
   $("mortNote").innerHTML = T(`标准浮动利率最高是 ${pc(hi.v, 2)}（${when(hi.p)}），现在 ${pc(L.v, 2)}（${when(L.p)}）。它平均比现金利率高：${dec.join("、")} 个百分点。`,
                               `The standard variable rate peaked at ${pc(hi.v, 2)} (${when(hi.p)}) and is ${pc(L.v, 2)} now (${when(L.p)}). On average it was above the cash rate by: ${dec.join(", ")} points.`)
-    + (now ? T(` 差距变大的一个原因是：现在大多数人拿到的利率比银行挂牌的标准利率低不少，例如新发放贷款的平均浮动利率是 ${now.value.toFixed(2)}%（澳储行表 F6），比标准利率低约 ${(L.v - now.value).toFixed(1)} 个百分点。`,
-               ` One reason the gap has widened is that most borrowers now pay well below the banks' advertised standard rate: the average variable rate on new loans is ${now.value.toFixed(2)}% (RBA table F6), about ${(L.v - now.value).toFixed(1)} points below the standard rate.`) : "");
+    + (now ? T(` 差距变大的一个原因是：现在大多数人拿到的利率比银行挂牌的标准利率低不少，例如新发放贷款的平均浮动利率是 ${now.value.toFixed(2)}%（澳储行表 F6，${when(nowM)}），比同期标准利率低约 ${(sameSvr - now.value).toFixed(1)} 个百分点。`,
+               ` One reason the gap has widened is that most borrowers now pay well below the banks' advertised standard rate: the average variable rate on new loans is ${now.value.toFixed(2)}% (RBA table F6, ${when(nowM)}), about ${(sameSvr - now.value).toFixed(1)} points below the same month's standard rate.`) : "");
 }
 
 // ============================================================

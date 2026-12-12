@@ -73,7 +73,6 @@ def policy
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'none'",
-    "upgrade-insecure-requests",
   ].join("; ")
 end
 
@@ -118,6 +117,7 @@ def check
     errs << "#{p}：缺少 referrer 设置（跑 fix）" unless s.include?(REF_META)
     s.scan(/<script(?![^>]*\bsrc=)[^>]*>/) { errs << "#{p}：HTML 里直接写了程序 #{$&}（会被防火墙拦住；把程序放进 assets/pages/ 下的 .js 文件再用 <script src> 加载）" }
     s.scan(/<[a-z][^>]*\son[a-z]+\s*=/i) { errs << "#{p}：标签上写了 on…= 事件（会被拦住；改用 addEventListener）：#{$&[0, 80]}" }
+    s.scan(/href\s*=\s*["']\s*javascript:/i) { errs << "#{p}：HTML 里写了 javascript: 链接（会被拦住）：#{$&}" }
     s.scan(/<(?:script|link)[^>]*(?:src|href)="(https?:[^"]+)"[^>]*>/) do
       tag, url = $&, $1
       next if tag.start_with?("<link") && tag !~ /rel="stylesheet"/
@@ -131,11 +131,18 @@ def check
   js, = Open3.capture2("git", "ls-files", "assets/*.js", "assets/**/*.js", chdir: ROOT)
   (js.split("\n") | Dir.glob("assets/**/*.js", base: ROOT)).uniq.each do |f|
     next unless File.exist?(File.join(ROOT, f))
-    read_file(f).each_line.with_index(1) do |l, i|
+    src = read_file(f)
+    src.each_line.with_index(1) do |l, i|
       next if l =~ /^\s*\/\//
       errs << "#{f}:#{i}：用了 eval / new Function（会被防火墙拦住）" if l =~ /\beval\(|new Function\(/
       errs << "#{f}:#{i}：在拼出来的 HTML 里写了 on…= 事件（会被拦住；改用 addEventListener）" if l =~ /<[a-z][^<>]*\son(click|error|load|change|input|submit|mouse\w+|key\w+|focus|blur)\s*=/i
-      errs << "#{f}:#{i}：javascript: 链接（会被拦住）" if l =~ /["'`]javascript:/i
+      errs << "#{f}:#{i}：用了 setAttribute(\"on…\")（会被拦住；改用 addEventListener）" if l =~ /\.setAttribute\s*\(\s*["'`]on[a-z]+["'`]/i
+      errs << "#{f}:#{i}：给 setTimeout/setInterval 传了字符串（会被防火墙拦住）" if l =~ /\b(?:setTimeout|setInterval)\s*\(\s*["'`]/
+      errs << "#{f}:#{i}：javascript: 链接（会被拦住）" if l =~ /["'`]\s*javascript:/i
+    end
+    # 跨行模板字符串里的内联事件处理（单行正则会漏检）
+    if src =~ /<[a-z][^<>]*\s+on(click|error|load|change|input|submit|mouse\w+|key\w+|focus|blur)\s*=/im
+      errs << "#{f}：跨行拼出来的 HTML 里写了 on…= 事件（会被拦住；改用 addEventListener）"
     end
   end
   if errs.empty?
@@ -231,7 +238,7 @@ def privacy_push(local_sha, remote_sha)
     check_ident(an, ae.to_s, "提交 #{h[0, 7]} 作者", pats, errs)
     check_ident(cn, ce.to_s, "提交 #{h[0, 7]} 提交人", pats, errs)
     scan_text(msg.to_s, "提交 #{h[0, 7]} 的说明", pats, errs)
-    scan_diff(git("show", "--no-color", "-U0", "--format=", h), errs, pats)
+    scan_diff(git("show", "-m", "--no-color", "-U0", "--format=", h), errs, pats)
   end
   report(errs, "上传前个人信息检查通过（#{shas.size} 个提交）")
 end

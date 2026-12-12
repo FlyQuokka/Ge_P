@@ -18,6 +18,7 @@ const SOURCE_CN = {
   cpi_m: T("ABS 新版 CPI（每月）", "ABS monthly CPI")
 };
 const SERIES_COLORS = ["--series-1", "--series-2", "--series-3", "--series-4"];
+const escHtml = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // ============================================================
 //  数据
@@ -276,6 +277,7 @@ function renderTiles() {
 //  通用折线图
 // ============================================================
 function lineChart(canvasId, labels, datasets, opt) {
+  if (!window.Chart) return;
   if (charts[canvasId]) charts[canvasId].destroy();
   charts[canvasId] = new Chart(document.getElementById(canvasId), {
     type: "line",
@@ -717,8 +719,8 @@ function renderEventList() {
   document.getElementById("evCount").textContent = events.length;
   document.getElementById("evTable").innerHTML = events.map(e => `
     <tr class="${eventMatches(e) ? "" : "dim"}">
-      <td>${e.n}</td><td>${eventWhen(e)}</td><td>${REGION_CN[e.region] || e.region}</td>
-      <td><b>${e.title}</b><br>${e.note}</td>
+      <td>${e.n}</td><td>${escHtml(eventWhen(e))}</td><td>${escHtml(REGION_CN[e.region] || e.region)}</td>
+      <td><b>${escHtml(e.title)}</b><br>${escHtml(e.note)}</td>
     </tr>`).join("");
 }
 
@@ -806,9 +808,9 @@ const eventPlugin = {
       const left = g.left;
       const wanted = left + g.w / 2 > boxWidth / 2 ? left + g.w - popWidth : left;
       const popLeft = Math.max(4, Math.min(boxWidth - popWidth - 4, wanted)) - left;
-      const pop = g.list.map(e => `<p><b>${e.n}. ${eventWhen(e)} · ${e.title}</b><br>${e.note}</p>`).join("");
+      const pop = g.list.map(e => `<p><b>${e.n}. ${escHtml(eventWhen(e))} · ${escHtml(e.title)}</b><br>${escHtml(e.note)}</p>`).join("");
       return `<button type="button" class="ev-badge" style="left:${left.toFixed(1)}px;width:${g.w}px;top:${(a.top - 24 - g.row * 23).toFixed(1)}px"` +
-             ` aria-label="${T("历史事件", "Historical event")} ${text}">${text}` +
+             ` aria-label="${escHtml(T("历史事件", "Historical event"))} ${escHtml(text)}">${escHtml(text)}` +
              `<span class="ev-pop" style="left:${popLeft.toFixed(1)}px;width:${popWidth}px">${pop}</span></button>`;
     }).join("");
   }
@@ -818,6 +820,7 @@ const eventPlugin = {
 //  长期数据：画图（横轴是连续的年份，年度和季度数据可以画在一起）
 // ============================================================
 function xyChart(canvasId, sets, opt) {
+  if (!window.Chart) return;
   const xs = [...new Set(sets.flatMap(s => s.points.map(o => o.x)))]
     .filter(x => x >= opt.start).sort((a, b) => a - b);
   const info = {};   // info[x] = { p: 时期, src: 来源 }
@@ -983,6 +986,7 @@ const cityLabel = (country, city) => cityNames[country + "|" + city] || city;
 const fxPerUsd = (cur, p) => cur === "USD" ? 1 : periodValue(fx[cur], p);
 
 // 鼠标提示：每条线各找离鼠标最近的一个点（各条线的数据频率不同，不能按"第几个点"对齐）
+if (window.Chart) {
 Chart.Interaction.modes.perDataset = function (chart, e, options, useFinalPosition) {
   const pos = Chart.helpers.getRelativePosition(e, chart);
   const items = [];
@@ -997,6 +1001,7 @@ Chart.Interaction.modes.perDataset = function (chart, e, options, useFinalPositi
   });
   return items;
 };
+}
 
 // 一条线的原始数据。key 形如 "N|US"（美国全国指数）或 "C|US|New York"（纽约）
 function cmpSource(key) {
@@ -1262,7 +1267,7 @@ async function showRent() {
       renderRentTable();
     }).catch(e => {
       rent = null;
-      document.getElementById("rentLatest").innerHTML = `<span class="error">${T("租金数据加载失败：", "Could not load the rent data: ")}${e.message}</span>`;
+      document.getElementById("rentLatest").innerHTML = `<span class="error">${escHtml(T("租金数据加载失败：", "Could not load the rent data: ") + e.message)}</span>`;
     });
   }
   await rentLoading;
@@ -1285,7 +1290,7 @@ function segButtons(id, onPick) {
   try {
     await Promise.all([loadMonthly(), loadGrowth(), loadLongrun(), loadCompareData(), loadEvents(), loadRates()]);
   } catch (e) {
-    document.getElementById("latest").innerHTML = `<span class="error">${T("数据加载失败：", "Could not load the data: ")}${e.message}</span>`;
+    document.getElementById("latest").innerHTML = `<span class="error">${escHtml(T("数据加载失败：", "Could not load the data: ") + e.message)}</span>`;
     return;
   }
   loadLastChecked();

@@ -548,13 +548,18 @@
       const doorFacingTrue = bearingCanvas(dp, dout);
       const doorPosMag = norm(doorPosTrue - W.decl);
       const doorDirIdx = FS ? FS.dirIndex(doorPosMag) : Math.floor(norm(doorPosMag + 22.5) / 45) % 8;
+      // 按图像长宽比做等比例距离，避免竖版/扁长户型图归一化距离畸变
+      const isoDist = (a, b) => {
+        const iw = W.imgW || 1, ih = W.imgH || 1, ref = Math.max(iw, ih);
+        return Math.hypot((a.x - b.x) * iw, (a.y - b.y) * ih) / ref;
+      };
       const pinInfo = pt => {
         if (!pt) return null;
         const cp = imgToCanvas(pt);
         const trueB = bearingCanvas(c, cp);
         const magB = norm(trueB - W.decl);
         const dirIdx = FS ? FS.dirIndex(magB) : Math.floor(norm(magB + 22.5) / 45) % 8;
-        const distNorm = Math.hypot(pt.x - W.center.x, pt.y - W.center.y);
+        const distNorm = isoDist(pt, W.center);
         return { trueDeg: r1(trueB), magDeg: r1(magB), dirIdx, inCenter: distNorm <= 0.14 };
       };
       const angDiff = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
@@ -567,14 +572,15 @@
         stove: pinInfo(W.stove),
         toilet: pinInfo(W.toilet),
         stairs: pinInfo(W.stairs),
-        stoveToiletDist: W.stove && W.toilet ? r1(Math.hypot(W.stove.x - W.toilet.x, W.stove.y - W.toilet.y) * 100) / 100 : null,
-        toiletDoorDist: W.toilet ? r1(Math.hypot(W.toilet.x - W.doorPos.x, W.toilet.y - W.doorPos.y) * 100) / 100 : null,
-        stairsDoorDist: W.stairs ? r1(Math.hypot(W.stairs.x - W.doorPos.x, W.stairs.y - W.doorPos.y) * 100) / 100 : null,
-        stoveDoorDist: W.stove ? r1(Math.hypot(W.stove.x - W.doorPos.x, W.stove.y - W.doorPos.y) * 100) / 100 : null,
+        stoveToiletDist: W.stove && W.toilet ? r1(isoDist(W.stove, W.toilet) * 100) / 100 : null,
+        toiletDoorDist: W.toilet ? r1(isoDist(W.toilet, W.doorPos) * 100) / 100 : null,
+        stairsDoorDist: W.stairs ? r1(isoDist(W.stairs, W.doorPos) * 100) / 100 : null,
+        stoveDoorDist: W.stove ? r1(isoDist(W.stove, W.doorPos) * 100) / 100 : null,
         stoveDoorAng: lineAng(W.stove),
         toiletDoorAng: lineAng(W.toilet)
       };
       return {
+        mode: W.mode,
         rot: r1(norm(W.rot)),
         balconyTrue: r1(balconyTrue),
         balconyMag: r1(norm(balconyTrue - W.decl)),

@@ -121,8 +121,8 @@ footer a { color: var(--ink-2); }
   border-bottom: 1px solid var(--border);
 }
 .site-bar {
-  max-width: max(var(--page-max), 1260px); margin: 0 auto; padding: 9px 16px;
-  display: flex; align-items: center; gap: 12px; min-height: 58px;
+  max-width: max(var(--page-max), 1440px); margin: 0 auto; padding: 9px 16px;
+  display: flex; align-items: center; gap: 10px; min-height: 58px;
 }
 .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; flex: none; border-radius: 10px; }
 .brand .logo { width: 32px; height: 32px; display: block; filter: drop-shadow(0 2px 6px rgba(42, 120, 214, 0.25)); }
@@ -132,15 +132,18 @@ footer a { color: var(--ink-2); }
   display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none;
   padding: 3px; border-radius: 999px; background: rgba(127, 127, 120, 0.08);
 }
+.site-nav.fade-r { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 24px), transparent); }
+.site-nav.fade-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 100%); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 100%); }
+.site-nav.fade-l.fade-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
 .site-nav::-webkit-scrollbar { display: none; }
 .site-nav a {
-  padding: 6px 12px; border-radius: 999px; color: var(--ink-2); text-decoration: none;
+  padding: 6px 11px; border-radius: 999px; color: var(--ink-2); text-decoration: none;
   font-size: 14px; font-weight: 550; white-space: nowrap; transition: background-color .15s, color .15s;
 }
-html[data-lang="en"] .site-nav a { padding: 6px 9px; font-size: 13.5px; }
+html[data-lang="en"] .site-nav a { padding: 6px 8px; font-size: 13px; }
 .site-nav a:hover { color: var(--ink); background: var(--surface); }
 .site-nav a[aria-current="page"] { background: var(--ink); color: var(--page); }
-.site-end { display: flex; align-items: center; gap: 10px; margin-left: auto; flex: none; }
+.site-end { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: none; }
 .site-slot { display: flex; align-items: center; gap: 8px; }
 .site-slot:empty { display: none; }
 /* 中英文切换 */
@@ -165,7 +168,8 @@ html[data-lang="en"] [data-l="zh"], html[data-lang="zh"] [data-l="en"] { display
   main { padding-top: 20px; }
   .card { padding: 16px; }
   .seg button { padding: 5px 9px; }
-  .site-bar { gap: 10px; padding: 8px 12px; min-height: 54px; }
+  .site-bar { gap: 8px; padding: 8px 12px; min-height: 54px; }
   .brand .logo { width: 30px; height: 30px; }
+  .brand-name small { display: none; }
   .site-nav a { padding: 6px 9px; font-size: 13.5px; }
 }

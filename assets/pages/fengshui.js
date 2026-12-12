@@ -91,14 +91,14 @@ function saveBirth() {
 let map, baseLayers = {}, houseMarker = null, facingHandle = null, draggingFacing = false, lotLayer, facingLayer, featureLayer, featureMarkers = {};
 let luoLayer = null, luoHub = null, draggingLuo = false;
 // 把政府地图服务的图片切成地图瓦片（西澳航拍图用；和找房页面一样）
-const ArcExport = L.TileLayer.extend({
+const ArcExport = window.L ? L.TileLayer.extend({
   getTileUrl(c) {
     const ts = this.getTileSize(), crs = this._map.options.crs;
     const nw = crs.project(this._map.unproject(c.scaleBy(ts), c.z));
     const se = crs.project(this._map.unproject(c.add([1, 1]).scaleBy(ts), c.z));
     return this._url + "&bbox=" + [nw.x, se.y, se.x, nw.y].map(v => v.toFixed(2)).join(",");
   }
-});
+}) : null;
 // 房子在哪个州（大致范围，只用来选航拍图）：昆州 / 新州边界约南纬 29°（东段到 28.2°）；新州 / 维州边界大致沿墨累河
 const MURRAY = [[141, -34.0], [142.2, -34.15], [143.3, -34.7], [144.75, -36.13], [146.92, -36.08], [148.2, -36.8], [149.98, -37.5]];
 function stateOf(lat, lng) {
@@ -115,6 +115,11 @@ function stateOf(lat, lng) {
   return lat < top ? "VIC" : "NSW";
 }
 function initMap() {
+  if (!window.L) {
+    const el = $("map");
+    if (el) el.innerHTML = `<div class="none" style="padding:36px 16px">${esc(T("地图库暂时无法加载（网络或 CDN 波动），下方的朝向、户型图罗盘、八字与反向选房仍可正常使用。", "Map library could not load right now — facing input, floorplan compass, BaZi and reverse hunt below still work."))}</div>`;
+    return;
+  }
   const c = st.lat != null ? [st.lat, st.lng] : [-31.95, 115.86];
   map = L.map("map", { scrollWheelZoom: false, zoomSnap: 0.5 }).setView(c, st.lat != null ? 18 : 11);
   baseLayers.street = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -145,6 +150,7 @@ function initMap() {
 }
 // 航拍图按当前地图视野所在的州；南澳、北领地没有公开的航拍图，用街道图
 function showBasemap() {
+  if (!map) return;
   const c = map ? map.getCenter() : (st.lat != null ? { lat: st.lat, lng: st.lng } : { lat: -31.95, lng: 115.86 });
   const s = stateOf(c.lat, c.lng);
   const want = st.basemap === "aerial" && baseLayers[s] ? s : "street";
@@ -155,14 +161,16 @@ function showBasemap() {
 const destLL = (lat, lng, deg, m) => [lat + m * Math.cos(deg * Math.PI / 180) / 110540, lng + m * Math.sin(deg * Math.PI / 180) / (111320 * Math.cos(lat * Math.PI / 180))];
 const houseName = () => st.label || T("地图上点的位置", "Spot picked on the map");
 function drawHouse() {
-  lotLayer.clearLayers();
+  if (lotLayer) lotLayer.clearLayers();
   if (st.lat == null) return;
-  if (!houseMarker) {
-    houseMarker = L.marker([st.lat, st.lng], { draggable: true, icon: L.divIcon({ className: "hmk", html: "<span></span>", iconSize: [24, 24], iconAnchor: [12, 12] }),
-                                               title: T("房子屋顶中心（可拖动；不要点在大门口）", "Centre of the roof (drag to move; not the front door)") }).addTo(map);
-    houseMarker.on("dragend", () => { const p = houseMarker.getLatLng(); setHouse({ lat: p.lat, lng: p.lng, keepAddress: true, lookupLot: true }); });
-  } else houseMarker.setLatLng([st.lat, st.lng]);
-  if (st.ring) L.polygon(st.ring.map(p => [p[1], p[0]]), { color: "#c8402a", weight: 2, fillOpacity: 0.06, interactive: false }).addTo(lotLayer);
+  if (map && window.L) {
+    if (!houseMarker) {
+      houseMarker = L.marker([st.lat, st.lng], { draggable: true, icon: L.divIcon({ className: "hmk", html: "<span></span>", iconSize: [24, 24], iconAnchor: [12, 12] }),
+                                                 title: T("房子屋顶中心（可拖动；不要点在大门口）", "Centre of the roof (drag to move; not the front door)") }).addTo(map);
+      houseMarker.on("dragend", () => { const p = houseMarker.getLatLng(); setHouse({ lat: p.lat, lng: p.lng, keepAddress: true, lookupLot: true }); });
+    } else houseMarker.setLatLng([st.lat, st.lng]);
+    if (st.ring && lotLayer) L.polygon(st.ring.map(p => [p[1], p[0]]), { color: "#c8402a", weight: 2, fillOpacity: 0.06, interactive: false }).addTo(lotLayer);
+  }
   $("houseLabel").innerHTML = `<b>${esc(houseName())}</b> · ${st.lat.toFixed(5)}, ${st.lng.toFixed(5)}`;
   if (st.luoOn) updateLuoReadout();
   updateHhBanner();
@@ -291,14 +299,15 @@ function setLuoOrigin(lat, lng, label, zoom, cityId = "") {
   st.luoCityId = cityId;
   st.luoLabel = label || "";
   save();
-  if (zoom != null) map.setView([lat, lng], zoom);
-  else map.panTo([lat, lng]);
+  if (zoom != null && map) map.setView([lat, lng], zoom);
+  else if (map) map.panTo([lat, lng]);
   showBasemap();
   drawMapLuopan();
   syncRevCenterHint();
 }
 // 朝向线（红 = 向，可直接拖箭头尖端调方向；灰虚线 = 坐）和八方分界线（随地图缩放自适应长度，放大看屋顶时也都在视野内）
 function drawFacing() {
+  if (!facingLayer || !map) return;
   facingLayer.clearLayers();
   if (st.lat == null || st.facing == null) {
     if (facingHandle && map.hasLayer(facingHandle)) map.removeLayer(facingHandle);
@@ -394,7 +403,7 @@ function setHouse({ lat, lng, label, address, ring = null, region = null, keepAd
   showLotTip(tip || (stayInLot ? T("已将红点移到此处（屋顶中心）；红箭头尖端可直接拖动来微调大门朝向。", "Moved the red dot to this roof spot; drag the red arrow tip if the front door faces another way.") : ""));
   save();
   drawHouse();
-  map.setView([lat, lng], Math.max(map.getZoom(), 18.5));
+  if (map) map.setView([lat, lng], Math.max(map.getZoom(), 18.5));
   showBasemap();
   if (moved) prefetch(true);
   updateFacingUI();
@@ -687,6 +696,7 @@ function updateFpReadout(m) {
   if (inn && inn.toilet) pinLine.push(`🚽 ${T("卫浴", "Bath")}：${inn.toilet.inCenter ? T("中宫", "centre") : FS.dirName(inn.toilet.dirIdx) + T("宫", "")}`);
   if (inn && inn.stairs) pinLine.push(`🪜 ${T("楼梯", "Stairs")}：${inn.stairs.inCenter ? T("中宫", "centre") : FS.dirName(inn.stairs.dirIdx) + T("宫", "")}`);
   box.hidden = false;
+  if (m && m.mode && $("fpModeSeg")) seg($("fpModeSeg"), m.mode);
   box.innerHTML =
     `<div>☀️ <b>${T("主采光 / 阳台朝向", "Balcony / main window facing")}</b>：${FS.dir8(m.balconyTrue)} · ${T(`坐${bSit.name}向${bFac.name}`, `sit ${bSit.py} / face ${bFac.py}`)}（${T("真北", "true")} ${m.balconyTrue}° / ${T("磁北", "mag")} ${m.balconyMag}°）</div>` +
     `<div>🚪 <b>${T("入户门位置（落宫）", "Front door sector")}</b>：${T(`全屋<b>${FS.dirName(m.doorDirIdx)}宫</b>（罗盘 ${m.doorPosMag}°）`, `<b>${FS.dirName(m.doorDirIdx)} palace</b> (mag ${m.doorPosMag}°)`)}</div>` +
@@ -1649,6 +1659,7 @@ function renderForm(ev) {
 
 // 地图上的周边东西
 function drawFeatures(ev) {
+  if (!featureLayer || !window.L) return;
   featureLayer.clearLayers(); featureMarkers = {};
   for (const i of ev.form.items) {
     if (!i.geo || !i.geo[0] || !i.geo[0].length) continue;
@@ -2116,18 +2127,19 @@ async function runReverseStage2(subEntry, subIdx = -1) {
   if (revState.stage1) renderReverseStage1();
   box2.hidden = false;
   box3.hidden = true;
-  box2.innerHTML = `<div class="rev-stage"><p class="hint">${T(`正在实时拉取 ${subEntry.n} (${subEntry.state} ${subEntry.p}) 的街道走向、水系、坡度与周边设施，请稍候约 2–4 秒……`,
-                                                                `Scanning streets, waterways, slope and nearby facilities in ${subEntry.n} (${subEntry.state} ${subEntry.p}) — about 2–4 s…`)}</p></div>`;
+  box2.innerHTML = `<div class="rev-stage"><p class="hint">${T(`正在实时拉取 ${esc(subEntry.n)} (${esc(subEntry.state)} ${esc(subEntry.p)}) 的街道走向、水系、坡度与周边设施，请稍候约 2–4 秒……`,
+                                                                `Scanning streets, waterways, slope and nearby facilities in ${esc(subEntry.n)} (${esc(subEntry.state)} ${esc(subEntry.p)}) — about 2–4 s…`)}</p></div>`;
   box2.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
   try {
-    const family = (revState.stage1 && revState.stage1.family) || computeFamily();
-    const period = Number($("revPeriod").value) || 9;
-    const profile = (revState.stage1 && revState.stage1.profile) || REV.buildFamilyProfile(family.peopleForEval, period, mainKey());
-    // 确保后台缓存里有这套 profile/family（方便用户直接搜区名跳过第 1 步时也能跑第 3 步）
-    if (!revState.stage1) {
+    // 直接输入区名跳进第 2 级（subIdx < 0）时，按当前八字表单与元运重算全家画像，不沿用旧的 stage1 缓存
+    const direct = subIdx < 0 || !revState.stage1;
+    const family = direct ? computeFamily() : revState.stage1.family;
+    const period = Number($("revPeriod").value) || (revState.stage1 && revState.stage1.period) || 9;
+    const profile = direct ? REV.buildFamilyProfile(family.peopleForEval, period, mainKey()) : revState.stage1.profile;
+    if (direct) {
       const orig = resolveRevOrigin();
-      revState.stage1 = { profile, family, orig, period, list: [] };
+      revState.stage1 = { profile, family, orig, period, list: revState.stage1 ? revState.stage1.list : [] };
       renderReverseProfile();
     }
     const s2 = await REV.scanSuburbStreets({ subEntry, people: family.peopleForEval, period, profile });
@@ -2166,8 +2178,8 @@ function renderReverseStage2() {
   }).join("");
 
   box.innerHTML = `<div class="rev-stage">
-    <h3>${T(`第 2 级 · ${sub.n} (${sub.state} ${sub.p}) 区内优选住宅街（共筛查 ${s2.streets.length} 条街）`,
-            `Stage 2 · Top Residential Streets in ${sub.n} (${s2.streets.length} streets analysed)`)}</h3>
+    <h3>${T(`第 2 级 · ${esc(sub.n)} (${esc(sub.state)} ${esc(sub.p)}) 区内优选住宅街（共筛查 ${s2.streets.length} 条街）`,
+            `Stage 2 · Top Residential Streets in ${esc(sub.n)} (${s2.streets.length} streets analysed)`)}</h3>
     <p class="hint">${T("已按街道两侧房屋天然坐向（旺山旺向 + 全家喜用）、安静度、水景吉位，以及避开主干道/铁路/变电站/医院墓地排序。",
                         "Ranked by natural house orientations (prosperous charts + family elements), street quietness, water alignment, and distance from main roads, rail and negative facilities.")}
       ${s2.byBoundary && s2.addrAllChecked
@@ -2189,8 +2201,8 @@ async function runReverseStage3(stIdx, scroll) {
   renderReverseStage2();
   const streetObj = s2.streets[stIdx];
   box3.hidden = false;
-  box3.innerHTML = `<div class="rev-stage"><p class="hint">${T(`正在向 ${s2.subEntry.state} 州政府官方地籍地址库查询 ${streetObj.name} 的真实门牌号并逐号排查路冲与门牌卦象……`,
-                                                                `Querying official ${s2.subEntry.state} government address records on ${streetObj.name} and checking road-rush & number hexagrams…`)}</p></div>`;
+  box3.innerHTML = `<div class="rev-stage"><p class="hint">${T(`正在向 ${esc(s2.subEntry.state)} 州政府官方地籍地址库查询 ${esc(streetObj.name)} 的真实门牌号并逐号排查路冲与门牌卦象……`,
+                                                                `Querying official ${esc(s2.subEntry.state)} government address records on ${esc(streetObj.name)} and checking road-rush & number hexagrams…`)}</p></div>`;
   if (scroll) box3.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
   try {
@@ -2252,8 +2264,8 @@ function renderReverseStage3() {
     : `<p class="hint" style="margin-top:10px">${T("这条街已检出的门牌均未发现明显的丁字路口路冲。", "No obvious T-junction road-rush detected among the mapped numbers on this street.")}</p>`;
 
   box.innerHTML = `<div class="rev-stage">
-    <h3>${T(`第 3 级 · ${stName}, ${sub.n} 推荐具体门牌号（共实测 ${s3.totalCount} 个官方门牌）`,
-            `Stage 3 · Recommended House Numbers on ${stName}, ${sub.n} (${s3.totalCount} official addresses tested)`)}</h3>
+    <h3>${T(`第 3 级 · ${esc(stName)}, ${esc(sub.n)} 推荐具体门牌号（共实测 ${s3.totalCount} 个官方门牌）`,
+            `Stage 3 · Recommended House Numbers on ${esc(stName)}, ${esc(sub.n)} (${s3.totalCount} official addresses tested)`)}</h3>
     <p class="hint">${T("结合政府地籍坐标算出的门前真实朝向、单双号分侧、逐号路冲排查、门牌梅花卦象与河图尾数选出。注：若是后屋（Battle-axe）或单元房且大门朝车道开，带入第 1 步后微调红色箭头即可。",
                         "Scored using official address coordinates, street-side facing, per-lot road-rush checks, Meihua number hexagrams and Hetu digits. For rear/battle-axe units with side doors, load into step 1 and adjust the facing arrow.")}</p>
     ${s3.otherCount ? `<p class="hint">${T(`这条街在 ${esc(sub.n)} 另有 ${s3.otherCount} 个门牌在第 2 级没有评的路段上（例如车多的大路段），离上面评的这一段太远，没有一起评。`,
@@ -2309,8 +2321,10 @@ function setupReverse() {
       if (!it) return;
       const orig = revState.stage1.orig;
       setLuoOrigin(orig.lat, orig.lng, orig.label, null);
-      const bounds = L.latLngBounds([[orig.lat, orig.lng], [it.lat, it.lng]]);
-      map.fitBounds(bounds, { maxZoom: 13, padding: [55, 55] });
+      if (map && window.L) {
+        const bounds = L.latLngBounds([[orig.lat, orig.lng], [it.lat, it.lng]]);
+        map.fitBounds(bounds, { maxZoom: 13, padding: [55, 55] });
+      }
       $("map").scrollIntoView({ behavior: "smooth", block: "center" });
       showLotTip(T(`已在地图开启大太极罗盘（圆心：${orig.label}）—— ${it.name} 位于立极点的 ${it.dirName}（${it.mountainName}山，${it.km} km）`,
                    `Compass centred at ${orig.label} — ${it.name} lies to the ${it.dirName} (${it.mountainName}, ${it.km} km)`));

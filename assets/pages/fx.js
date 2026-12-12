@@ -196,9 +196,11 @@ function renderLevels() {
     sig.push(T(`<b>RSI（14 日）${r.toFixed(0)}</b>：${w}。70 以上算超买、30 以下算超卖。`, `<b>RSI (14-day) ${r.toFixed(0)}</b>: ${w}. Above 70 counts as overbought, below 30 as oversold.`));
   }
   if (L.bbUp != null) {
+    const bw = L.bbUp - L.bbLo;
     const where = v > L.bbUp ? T("在上轨之上（短期涨得很急）", "above the upper band (a sharp short-term rise)")
       : v < L.bbLo ? T("在下轨之下（短期跌得很急）", "below the lower band (a sharp short-term fall)")
-      : T(`在带内 ${Math.round((v - L.bbLo) / (L.bbUp - L.bbLo) * 100)}% 的位置`, `${Math.round((v - L.bbLo) / (L.bbUp - L.bbLo) * 100)}% of the way up the band`);
+      : bw > 1e-12 ? T(`在带内 ${Math.round((v - L.bbLo) / bw * 100)}% 的位置`, `${Math.round((v - L.bbLo) / bw * 100)}% of the way up the band`)
+      : T("与 20 日均线几乎重合", "right on the 20-day average");
     sig.push(T(`<b>布林带</b>（20 日均线 ±2 个标准差）：${fmtRate(L.bbLo)} – ${fmtRate(L.bbUp)}，现价${where}。`, `<b>Bollinger bands</b> (20-day average ±2 standard deviations): ${fmtRate(L.bbLo)} – ${fmtRate(L.bbUp)}; the rate is ${where}.`));
   }
   if (L.ma200 != null) sig.push(T(`<b>200 日均线</b> ${fmtRate(L.ma200)}：现价在它${v >= L.ma200 ? "上方" : "下方"} ${Math.abs((v / L.ma200 - 1) * 100).toFixed(1)}%，常被看作长期的分界线。`,
@@ -633,8 +635,9 @@ function segButtons(id, onPick) {
   if (!F.CURS.includes(state.to) || state.to === state.from) state.to = state.from === "CNY" ? "AUD" : "CNY";
   // 网址里可以直接带货币：fx.html?pair=AUDCNY
   const q = new URLSearchParams(location.search).get("pair");
-  if (q && q.length === 6 && F.CURS.includes(q.slice(0, 3).toUpperCase()) && F.CURS.includes(q.slice(3).toUpperCase()) && q.slice(0, 3) !== q.slice(3)) {
-    state.from = q.slice(0, 3).toUpperCase(); state.to = q.slice(3).toUpperCase();
+  const qa = q && q.length === 6 ? q.slice(0, 3).toUpperCase() : "", qb = q && q.length === 6 ? q.slice(3).toUpperCase() : "";
+  if (qa && qb && F.CURS.includes(qa) && F.CURS.includes(qb) && qa !== qb) {
+    state.from = qa; state.to = qb;
   }
   try { await loadData(); }
   catch (e) { document.getElementById("latest").innerHTML = `<span class="error">${T("数据加载失败：", "Could not load the data: ")}${esc(e.message)}</span>`; return; }

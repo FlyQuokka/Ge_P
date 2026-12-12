@@ -764,7 +764,11 @@
   function parseOsm(elements, P) {
     const geo = g => (g || []).map(p => (p ? P(p.lat, p.lon) : null));
     const out = { roads: [], rails: [], waters: [], pois: [], buildings: [], tall: [], parks: [] };
+    const seenEl = new Set();
     for (const e of elements) {
+      const uid = e.type + ":" + e.id;
+      if (seenEl.has(uid)) continue;   // .r 与 .o 重叠命中的要素（如电车与机动车道共线）不重复收录
+      seenEl.add(uid);
       const t = e.tags || {};
       let parts = [];
       if (e.type === "node") parts = [[P(e.lat, e.lon)]];
@@ -780,13 +784,16 @@
         (g0 && g0.length > 3 && g0[0] && g0[g0.length - 1] && Math.hypot(g0[0][0] - g0[g0.length - 1][0], g0[0][1] - g0[g0.length - 1][1]) < 0.2)
       ));
       const base = { id: e.type[0] + e.id, osm: e.type + "/" + e.id, tags: t, name: t["name:" + (en ? "en" : "zh")] || t.name || "", parts, closed, raw: rawGeo, nodes: e.nodes || [] };
+      const isCons = t.landuse === "construction" || t.building === "construction";
+      const isBadLand = /^(industrial|cemetery|landfill|construction)$/.test(t.landuse || "");
       // 有楼高（height 或 building:levels）的楼另外记一份：天斩煞、高楼逼压、以楼为山都用（楼本身照下面的规则再分一次类）
       const hgt = buildingHeight(t);
-      if (t.building && t.building !== "construction" && closed && hgt != null) out.tall.push({ ...base, h: hgt });
+      if (t.building && !isCons && closed && hgt != null) out.tall.push({ ...base, h: hgt });
       if (t.highway && ROAD_CLASS[t.highway]) out.roads.push({ ...base, cls: ROAD_CLASS[t.highway], name: t.name || t.ref || "", pts: parts[0] });
       else if (t.railway) out.rails.push(base);
       else if (t.natural === "coastline" || t.waterway || t.natural === "water") out.waters.push(base);
-      else if (t.building && t.building !== "construction" && e.type === "way" && closed && parts[0].length >= 4 && !t.amenity && !t.healthcare && !t.power && !t.man_made && !t.shop) out.buildings.push(base);
+      else if (isCons) out.pois.push(base);
+      else if (t.building && e.type === "way" && closed && parts[0].length >= 4 && !t.amenity && !t.healthcare && !t.power && !t.man_made && !t.shop && !isBadLand) out.buildings.push(base);
       else if (/^(park|nature_reserve)$/.test(t.leisure || "") || /^(recreation_ground|village_green)$/.test(t.landuse || "")) out.parks.push(base);
       else out.pois.push(base);
     }
@@ -857,18 +864,19 @@
         ` It is some way off, so it counts ${w === 0.5 ? "half" : "a quarter"} (full within 100 m, half within 300 m, a quarter within 600 m; four times further for the sea, half as far for creeks and ponds).`);
   // 分数规则的版本：找房页存着的结果版本不一样就重查（1 = 2026-12-06 以前；2 = 峦头优先；3 = 2026-12-07 起星按现运；4 = 2026-12-08 剪刀煞/邻屋角煞/工业区/卷帘水/教堂中性校准；
   // 5 = 2026-12-08 核对后：寺庙和教堂分开算；环岛、匝道照旧算剪刀煞，用户 2026-12-09 定的；
-  // 6 = 2026-12-09 现代城市风水：天斩煞、镰刀煞 / 高架、穿心煞（隧道）、以楼为山、高楼逼压、门前公园、施工动土；隧道里的路和铁路不再当地面的路算）
-  const SCORE_VERSION = 6;
+  // 6 = 2026-12-09 现代城市风水：天斩煞、镰刀煞 / 高架、穿心煞（隧道）、以楼为山、高楼逼压、门前公园、施工动土；隧道里的路和铁路不再当地面的路算；
+  // 7 = 2026-12-12 校准：天斩煞顶点无关前口/防穿楼/窄缝比例、双幅高架镰刀煞与电车共线去重、教堂不升级重扣、高楼逼压最小距离、多边形公园面积
+  const SCORE_VERSION = 7;
   const relPos = (b, facing) => { const r = norm(b - facing); return r <= 45 || r >= 315 ? "front" : r >= 135 && r <= 225 ? "back" : r < 180 ? "right" : "left"; };
   const REL_TEXT = { front: ["前方", "in front"], back: ["后方", "behind"], left: ["左边（青龙方）", "on the left (Green Dragon side)"],
                      right: ["右边（白虎方）", "on the right (White Tiger side)"] };
   const relText = r => T(REL_TEXT[r][0], REL_TEXT[r][1]);
   const fmtDist = d => d < 1000 ? Math.round(d / 5) * 5 + T(" 米", " m") : (d / 1000).toFixed(1) + T(" 公里", " km");
 
-  // 估计房子朝向：门前的路（有地块边界时用地块对着路的那条边）
+  // 估计房子朝向：门前的路（有地块边界时用地块对着路的那条边；忽略地下隧道）
   function estimateFacing({ lat, lng, ring, osm, address }) {
     const P = projector(lat, lng), d = parseOsm(osm, P), want = streetFromAddress(address);
-    const roads = d.roads.filter(r => r.pts.filter(Boolean).length > 1);
+    const roads = d.roads.filter(r => !isTunnel(r) && r.pts.filter(Boolean).length > 1);
     if (!roads.length) return null;
     const match = r => want && normStreet(r.name) === want;
     if (ring && ring.length > 3) {
@@ -1157,11 +1165,13 @@
     const sickleRoads = new Set();
     for (const r of d.roads) {
       if (!isElevated(r)) continue;
+      const key = r.name || r.tags.ref || r.id;
+      if (sickleRoads.has(key)) continue;   // 双幅分离高架同路名不重复扣分
       const c = curveAt(r.pts, 120, 50);
       if (!c || c.inside) continue;
       const b = bearingXY(c.x, c.y), rel = relPos(b, facing), sev = c.d <= 60;
       const nm = r.name || r.tags.ref || T("高架路", "the elevated road");
-      sickleRoads.add(r.name || r.id);
+      sickleRoads.add(key);
       add({ id: "sickle:" + r.id, cat: "road", kind: "liandao", level: "bad", pts: rel === "front" ? -8 : -6, sha: true, severe: sev, bearing: b, dist: c.d,
         title: T(`镰刀煞：高架 ${nm} 弯背向房子`, `Sickle sha: elevated ${nm} curves away from the home`),
         detail: T(`高架路 / 桥在约 ${Math.round(c.d)} 米处转弯约 ${Math.round(c.turn)}°，弧形的外侧对着房子，像镰刀的刀口（现代城市风水叫“镰刀煞”，比地面的反弓路更重；和高架差不多高的楼层最受影响）。车声、灰尘和夜里的车灯也直接对着这边。` +
@@ -1171,7 +1181,7 @@
         geo: [[toLL(c.x, c.y)]] });
     }
     // 高架路贴近（拦腰煞 / 声煞）：80 米内有高架路或长桥，已经算了镰刀煞的那条不再重复
-    const elevRd = d.roads.filter(r => isElevated(r) && !sickleRoads.has(r.name || r.id)).map(r => ({ r, n: nearestOnLine(r.pts) }))
+    const elevRd = d.roads.filter(r => isElevated(r) && !sickleRoads.has(r.name || r.tags.ref || r.id)).map(r => ({ r, n: nearestOnLine(r.pts) }))
       .filter(x => x.n && x.n.d <= 80).sort((a, b) => a.n.d - b.n.d)[0];
     if (elevRd) {
       const nm = elevRd.r.name || elevRd.r.tags.ref || T("高架路", "an elevated road"), close2 = elevRd.n.d <= 40;
@@ -1296,23 +1306,31 @@
       if (!n) continue;
       const dist = n.d;
       if (dist > type.r[2]) continue;
-      // 同一个地方常有一个点 + 一个建筑轮廓：同类、同名、相距 80 米以内只算一次
-      if (seen.some(s => s.type === type.id && s.name === p.name && Math.hypot(s.x - n.x, s.y - n.y) < 80)) continue;
-      seen.push({ type: type.id, name: p.name, x: n.x, y: n.y });
+      // 同一个地方常有一个点 + 一个建筑轮廓：同类（含寺庙与宗教场所）、同名、相距 80 米以内只算一次
+      const grp = type.id === "temple" || type.id === "worship" ? "relig" : type.id;
+      if (seen.some(s => s.grp === grp && s.name === p.name && Math.hypot(s.x - n.x, s.y - n.y) < 80)) continue;
+      seen.push({ grp, type: type.id, name: p.name, x: n.x, y: n.y });
       let level = dist <= type.r[0] ? "bad" : dist <= type.r[1] ? "warn" : "info";
       const b = bearingXY(n.x, n.y), rel = relPos(b, facing);
       const facingIt = Math.abs(((norm(b - facing) + 180) % 360) - 180) <= 30;
       const behind = Math.abs(((norm(b - facing - 180) + 180) % 360) - 180) <= 30;
       let extra = "";
-      if (level !== "bad" && (facingIt || ((type.id === "worship" || type.id === "temple") && behind && dist <= type.r[1]))) {
+      if (type.id === "worship") {
+        // 教堂等其他宗教场所按现代校准从轻，最高到 warn，不升级为 bad，也不标“庙后”
+        if (facingIt) {
+          if (level === "info") level = "warn";
+          extra = T("正对房子前方，可实地留意尖顶是否正对门窗。", "It faces the front of the home — check on site whether any spire faces your door or windows.");
+        }
+      } else if (level !== "bad" && (facingIt || (type.id === "temple" && behind && dist <= type.r[1]))) {
         level = level === "info" ? "warn" : "bad";
         extra = facingIt ? T("正对房子的前方，影响更大。", "It is straight in front of the home, which makes it stronger.") : T("在房子正后方（庙后），也忌。", "It is right behind the home, which is also avoided.");
       }
-      if (type.id === "construction" && rel === "right" && level === "info") {
-        level = "warn";
-        extra = T("在右边（白虎方）动土，更忌。", "It is on the right-hand (White Tiger) side, which is avoided more.");
+      if (type.id === "construction" && rel === "right") {
+        if (level === "info") level = "warn";
+        extra = (extra ? extra + " " : "") + T("在右边（白虎方）动土，更忌。", "It is on the right-hand (White Tiger) side, which is avoided more.");
       }
-      const volt = type.id === "powerline" && p.tags.voltage ? ` ${Math.round(Math.max(...String(p.tags.voltage).split(";").map(Number).filter(isFinite)) / 1000)} kV` : "";
+      const volts = type.id === "powerline" && p.tags.voltage ? String(p.tags.voltage).split(";").map(Number).filter(v => isFinite(v) && v > 0) : [];
+      const volt = volts.length ? ` ${Math.round(Math.max(...volts) / 1000)} kV` : "";
       const nm = p.name || "";
       const severe = dist <= type.r[0];   // 在“较重”那一档的距离以内（紧挨着）= 重煞
       add({ id: "poi:" + p.id, cat: "poi", kind: type.id, level, pts: LEVEL_PTS[level], sha: true, severe, bearing: b, dist, name: nm,
@@ -1348,36 +1366,48 @@
       detail: T(`房子后面约 ${Math.round(backT.n.d)} 米有一栋约 ${Math.round(backT.h)} 米高的楼。现代城市风水“以楼为山”：背后有稳固的高楼，等于有靠山，吉（背后的楼不要高得压过来、也不要是尖角对着房子）。`,
                 `About ${Math.round(backT.n.d)} m behind the home stands a building about ${Math.round(backT.h)} m tall. Modern urban feng shui treats buildings as hills: a solid building behind acts as backing, which is good (as long as it doesn't loom right over you or point a corner at you).`),
       geo: [[toLL(backT.n.x, backT.n.y)]] });
-    // 高楼逼压：前面 40 米内有 6 层（约 18 米）以上的楼正对着，明堂被挡
-    const press = talls.filter(x => x.h >= 18 && x.n.d <= 40 && offFacing(x.b) <= 30).sort((a, b) => a.n.d - b.n.d)[0];
+    // 高楼逼压：前面 6–40 米内有 6 层（约 18 米）以上的楼正对着，明堂被挡（< 6 米通常是自家公寓轮廓边缘偏移，不算）
+    const press = talls.filter(x => x.h >= 18 && x.n.d >= 6 && x.n.d <= 40 && offFacing(x.b) <= 30).sort((a, b) => a.n.d - b.n.d)[0];
     if (press) add({ id: "loupress:" + press.tb.id, cat: "terrain", kind: "loubiya", level: "warn", pts: -3, sha: true, bearing: press.b, dist: press.n.d,
       title: T(`高楼逼压：前面紧挨着约 ${Math.round(press.h)} 米高的楼`, `A tall building presses on the front (about ${Math.round(press.h)} m)`),
       detail: T(`正前方约 ${Math.round(press.n.d)} 米就是一栋约 ${Math.round(press.h)} 米高的楼，明堂被挡、采光和视野受压（古书说“前有高山逼压”，现代城市里高楼就是山）。住低楼层更明显。`,
                 `A building about ${Math.round(press.h)} m tall stands only ${Math.round(press.n.d)} m in front: the open space in front (the 'bright hall') is blocked and light and views are squeezed — the city version of a hill pressing on the front. Lower floors feel it most.`),
       geo: [[toLL(press.n.x, press.n.y)]] });
-    // 天斩煞：前方两栋高楼（都 15 米以上）之间一道窄缝（1.5–15 米）正对着房子，像被刀从半空斩开；缝越窄越长、离得越近越凶
+    // 天斩煞：前方两栋高楼（都 15 米以上）之间一道窄缝正对着房子，像被刀从半空斩开；
+    // 平行墙体有多个等距点时取离房子最近的前口，同时校验视线不穿过 A/B 自身，并要求缝宽与楼高成窄缝比例、两楼沿视线有一定纵深重合
     const gapOf = (A, B) => {
-      let best = null;
-      for (const p of A) { const n = nearestOnLine(B, p[0], p[1]); if (n && (!best || n.d < best.w)) best = { w: n.d, p, q: [n.x, n.y] }; }
-      for (const q of B) { const n = nearestOnLine(A, q[0], q[1]); if (n && (!best || n.d < best.w)) best = { w: n.d, p: [n.x, n.y], q }; }
-      return best;
+      const cands = [];
+      let minW = Infinity;
+      for (const p of A) { const n = nearestOnLine(B, p[0], p[1]); if (n) { if (n.d < minW) minW = n.d; cands.push({ w: n.d, p, q: [n.x, n.y] }); } }
+      for (const q of B) { const n = nearestOnLine(A, q[0], q[1]); if (n) { if (n.d < minW) minW = n.d; cands.push({ w: n.d, p: [n.x, n.y], q }); } }
+      if (!cands.length) return null;
+      const near = cands.filter(c => c.w <= minW + 0.5);
+      near.sort((u, v) => Math.hypot((u.p[0] + u.q[0]) / 2, (u.p[1] + u.q[1]) / 2) - Math.hypot((v.p[0] + v.q[0]) / 2, (v.p[1] + v.q[1]) / 2));
+      return near[0];
     };
     const front2 = talls.filter(x => x.h >= 15 && offFacing(bearingXY(x.cx, x.cy)) <= 70);
     let slit = null;
     for (let i = 0; i < front2.length; i++) for (let j = i + 1; j < front2.length; j++) {
       const A = front2[i], B = front2[j];
-      if (Math.hypot(A.cx - B.cx, A.cy - B.cy) > A.rad + B.rad + 15) continue;
+      const maxGap = Math.min(12, Math.min(A.h, B.h) * 0.55);   // 正常 5 层公寓 12–15m 规范楼距不算天斩煞，必须是明显窄缝
+      if (Math.hypot(A.cx - B.cx, A.cy - B.cy) > A.rad + B.rad + maxGap) continue;
       const g = gapOf(A.ring, B.ring);
-      if (!g || g.w < 1.5 || g.w > 15) continue;
+      if (!g || g.w < 1.5 || g.w > maxGap) continue;
       const M = [(g.p[0] + g.q[0]) / 2, (g.p[1] + g.q[1]) / 2], dm = Math.hypot(M[0], M[1]);
       if (dm < 20 || dm > 250) continue;
       const across = unit(g.q[0] - g.p[0], g.q[1] - g.p[1]), toHome = unit(-M[0], -M[1]);
       if (Math.abs(across[0] * toHome[0] + across[1] * toHome[1]) > 0.34) continue;   // 缝要顺着对着房子
       const sideA = toHome[0] * (A.cy - M[1]) - toHome[1] * (A.cx - M[0]), sideB = toHome[0] * (B.cy - M[1]) - toHome[1] * (B.cx - M[0]);
       if (sideA * sideB >= 0) continue;   // 两栋楼要在缝的两边
+      // 两栋楼要在缝口后面有一定纵深重合（至少 3 米），避免前后错落的两个建筑角点误判
+      const fwd = [-toHome[0], -toHome[1]];
+      const depthOf = ring => Math.max(...ring.map(v => (v[0] - M[0]) * fwd[0] + (v[1] - M[1]) * fwd[1]));
+      if (depthOf(A.ring) < 3 || depthOf(B.ring) < 3) continue;
       const bm = bearingXY(M[0], M[1]);
       if (relPos(bm, facing) !== "front") continue;
-      // 中间有 3 层（约 9 米）以上的楼挡住视线，从房子看不到这道缝，不算
+      // 视线到缝口前（缩短 0.5 米避开边界接触点）不得穿过 A/B 自身或中间任何 3 层（9 米）以上的楼
+      const Mshort = [M[0] * (1 - 0.5 / dm), M[1] * (1 - 0.5 / dm)];
+      if (segHitsRing([0, 0], Mshort, A.ring) || segHitsRing([0, 0], Mshort, B.ring)) continue;
       if (talls.some(x => x !== A && x !== B && x.h >= 9 && segHitsRing([0, 0], M, x.ring))) continue;
       if (!slit || dm < slit.dm) slit = { dm, w: g.w, M, bm, A, B };
     }
@@ -1397,8 +1427,24 @@
     for (const pk of d.parks || []) {
       const n = nearestOf(pk);
       if (!n || n.inside) continue;
+      // 关系型 multipolygon 公园常由多段开放边界组成，不能只拿 parts[0] 算环面积
       const ring0 = (pk.parts[0] || []).filter(Boolean);
-      if (pk.closed && ring0.length >= 3 && ringArea(ring0) < 1500) continue;   // 太小的街角绿地不算
+      const isClosedRing = r => r.length >= 4 && Math.hypot(r[0][0] - r[r.length - 1][0], r[0][1] - r[r.length - 1][1]) < 1;
+      let area = Infinity;
+      if (pk.parts.length === 1 && isClosedRing(ring0)) {
+        area = ringArea(ring0);
+      } else {
+        const closedSum = pk.parts.map(p => p.filter(Boolean)).filter(isClosedRing).reduce((s, r) => s + ringArea(r), 0);
+        if (closedSum > 0) area = closedSum;
+        else {
+          const allPts = pk.parts.flat().filter(Boolean);
+          if (allPts.length >= 3) {
+            const xs = allPts.map(q => q[0]), ys = allPts.map(q => q[1]);
+            area = (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys)) * 0.5;
+          }
+        }
+      }
+      if (pk.closed && area < 1500) continue;   // 太小的街角绿地不算
       const pb = bearingXY(n.x, n.y), front = relPos(pb, facing) === "front";
       if (!(front && n.d <= 150) && n.d > 40) continue;
       const rank = (front ? 0 : 1000) + n.d;

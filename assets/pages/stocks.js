@@ -1068,7 +1068,7 @@ function renderTv() {
   const cfd = /^OANDA:/.test(s.tv);
   $("tvRow").innerHTML = `<button type="button" class="btn" id="tvLoad"${tvOn ? " hidden" : ""}>${T("加载 TradingView 图", "Load TradingView chart")}</button>
     <span>${T("代码", "Symbol")} <b>${esc(s.tv)}</b>${cfd ? T("（交易所不允许嵌入指数本身，用 OANDA 的差价合约 CFD 代替：走势和指数基本一样，数值略有不同）", " (the exchange doesn't allow the index itself to be embedded, so this is OANDA's CFD: it moves with the index but the level differs slightly)") : ""}</span>`;
-  $("tvLoad").onclick = () => { tvOn = true; loadTv(s); renderTv(); };
+  $("tvLoad").onclick = () => { tvOn = true; renderTv(); };
   if (tvOn) loadTv(s);
 }
 function loadTv(s) {

@@ -228,16 +228,21 @@ const METRICS = {
   async bonds() {
     const S = (await json("data/bonds/summary.json")).summary, us = S.US["10"];
     const p2 = v => v.toFixed(2) + "%";
-    const d1 = us.latest.value - us.y1ago.value;
-    const hs = us.hiSince, yrs = hs && !hs.none ? Number(us.hi1y.date.slice(0, 4)) - Number(hs.date.slice(0, 4)) : null;
+    const d1 = us.y1ago ? us.latest.value - us.y1ago.value : null;
+    const hs = us.hiSince;
+    const yrs = hs ? (hs.none ? Infinity : Number(us.hi1y.date.slice(0, 4)) - Number(hs.date.slice(0, 4))) : null;
+    const hiTxt = hs && hs.none
+      ? T(`近一年最高 ${p2(us.hi1y.value)}，${hs.first ? hs.first.slice(0, 4) + " 年" : ""}有数据以来最高`,
+          `past-year high ${p2(us.hi1y.value)}, highest since data began${hs.first ? " in " + hs.first.slice(0, 4) : ""}`)
+      : (yrs >= 10 ? T(`近一年最高 ${p2(us.hi1y.value)}，${hs.date.slice(0, 4)} 年以来最高`, `past-year high ${p2(us.hi1y.value)}, the highest since ${hs.date.slice(0, 4)}`) : "");
     const nm = { DE: T("德国", "Germany"), FR: T("法国", "France"), GB: T("英国", "UK"), JP: T("日本", "Japan"), CN: T("中国", "China"), AU: T("澳洲", "Australia") };
+    const sp = us.spark || [];
     return {
       label: T("美国 10 年期国债收益率", "US 10-year Treasury yield"), value: p2(us.latest.value),
-      sub: T(`比一年前 ${d1 >= 0 ? "+" : "−"}${Math.abs(d1).toFixed(2)} 个百分点`, `${d1 >= 0 ? "+" : "−"}${Math.abs(d1).toFixed(2)} pts on a year ago`)
-        + (yrs >= 10 ? T(` · 近一年最高 ${p2(us.hi1y.value)}，${hs.date.slice(0, 4)} 年以来最高`, ` · past-year high ${p2(us.hi1y.value)}, the highest since ${hs.date.slice(0, 4)}`) : ""),
+      sub: [d1 != null ? T(`比一年前 ${d1 >= 0 ? "+" : "−"}${Math.abs(d1).toFixed(2)} 个百分点`, `${d1 >= 0 ? "+" : "−"}${Math.abs(d1).toFixed(2)} pts on a year ago`) : "", hiTxt].filter(Boolean).join(" · "),
       chips: ["JP", "GB", "FR", "DE", "CN", "AU"].filter(c => S[c] && S[c]["10"]).map(c => nm[c] + " " + p2(S[c]["10"].latest.value)),
-      spark: (us.spark || []).map(([d, v]) => ({ v, t: periodLabel(d) + " " + p2(v) })),
-      from: periodLabel(us.spark[0][0]), to: periodLabel(us.latest.date), asOf: periodLabel(us.latest.date)
+      spark: sp.map(([d, v]) => ({ v, t: periodLabel(d) + " " + p2(v) })),
+      from: sp.length ? periodLabel(sp[0][0]) : "", to: periodLabel(us.latest.date), asOf: periodLabel(us.latest.date)
     };
   },
   async rates() {
@@ -248,10 +253,12 @@ const METRICS = {
     // 美联储从 2008 年 12 月起是一个区间（例如 3.75–4.00%），数据里是中点
     const us = v => (v - 0.125).toFixed(2) + "–" + (v + 0.125).toFixed(2) + "%";
     const sp = au.spark || [];
+    const subParts = [];
+    if (d != null) subParts.push(T(`${periodLabel(au.since)}${d > 0 ? "加息" : "降息"} ${Math.abs(d).toFixed(2)} 个百分点`, `${d > 0 ? "Up" : "Down"} ${Math.abs(d).toFixed(2)} pts on ${periodLabel(au.since)}`));
+    if (au.cpi) subParts.push(T(`通胀 ${au.cpi.v.toFixed(1)}%（${periodLabel(au.cpi.m)}）`, `inflation ${au.cpi.v.toFixed(1)}% (${periodLabel(au.cpi.m)})`));
     return {
       label: T("澳洲现金利率", "Australian cash rate"), value: r(au.rate),
-      sub: (d == null ? "" : T(`${periodLabel(au.since)}${d > 0 ? "加息" : "降息"} ${Math.abs(d).toFixed(2)} 个百分点`, `${d > 0 ? "Up" : "Down"} ${Math.abs(d).toFixed(2)} pts on ${periodLabel(au.since)}`))
-        + (au.cpi ? T(` · 通胀 ${au.cpi.v.toFixed(1)}%（${periodLabel(au.cpi.m)}）`, ` · inflation ${au.cpi.v.toFixed(1)}% (${periodLabel(au.cpi.m)})`) : ""),
+      sub: subParts.join(" · "),
       chips: ["US", "EA", "GB", "JP", "CN", "NZ"].filter(c => S[c] && S[c].rate != null).map(c => nm[c] + " " + (c === "US" ? us(S[c].rate) : r(S[c].rate))),
       spark: sp.map(([m, v]) => ({ v, t: periodLabel(m) + T(" 平均 ", " avg ") + r(v) })),
       from: sp.length ? periodLabel(sp[0][0]) : "", to: sp.length ? periodLabel(sp[sp.length - 1][0]) : "", asOf: periodLabel(au.asof)
@@ -261,16 +268,24 @@ const METRICS = {
   async news() {
     const j = await json("data/news/news.json");
     const items = (j.items || []).filter(x => x.kind !== "speech");
-    const now = Date.now(), y = new Date(now - 864e5).toISOString().slice(0, 10);
+    const now = Date.now();
+    // 与 news.html 保持一致：按珀斯时区算“昨天”的日期，避免 00:00–08:00 珀斯时间跨日误差
+    const y = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Perth" }).format(new Date(now - 864e5));
     const recent = items.filter(x => x.t ? now - Date.parse(x.t) <= 864e5 : x.d >= y);
     const pick = items.find(x => x.src !== "site" && (GEP.en ? x.lang !== "zh" : x.lang === "zh")) || items.find(x => x.src !== "site") || items[0];
     const n = c => recent.filter(x => x.cat.includes(c)).length;
     const t = pick ? (GEP.en && pick.title_en ? pick.title_en : pick.title) : "";
+    const pt = perthTime(j.updated);
+    const badSrc = Object.values(j.sources || {}).filter(s => s && s.ok === false).length;
+    const statusHtmlStr = badSrc
+      ? `<span class="status attn">${icon("alert")}${T(`有 ${badSrc} 个来源这次没读到`, `${badSrc} source${badSrc > 1 ? "s" : ""} unavailable`)}</span>`
+      : `<span class="status ok">${icon("check")}${T("数据正常", "Data OK")}${pt ? " · " + T(pt + " 更新", "updated " + pt) : ""}</span>`;
     return {
       label: T("过去一天的新闻", "News in the last day"), value: T(`${recent.length} 条`, `${recent.length} items`),
       sub: t ? T("最新：", "Latest: ") + (t.length > 70 ? t.slice(0, 68) + "…" : t) : "",
       chips: [[T("政治", "Politics"), n("politics")], [T("财经", "Business"), n("finance")], [T("央行", "Central banks"), n("cb")]].map(([k, v]) => `${k} ${v}`),
-      asOf: perthTime(j.updated) + T("（珀斯）", " Perth")
+      asOf: pt ? pt + T("（珀斯）", " Perth") : "",
+      statusHtml: statusHtmlStr
     };
   }
 };
@@ -350,7 +365,8 @@ function statusHtml(st, sources) {
   if (bad.length) return `<span class="status attn">${icon("alert")}${T(`最近 ${days} 天没更新成功，显示的是之前的数据`,
     `Not updated for ${days} day${days > 1 ? "s" : ""} — showing earlier data`)}</span>`;
   const t = list.map(s => s.last_success).filter(Boolean).sort()[0];
-  return `<span class="status ok">${icon("check")}${T("数据正常", "Data OK")}${t ? " · " + T(perthTime(t) + " 更新", "updated " + perthTime(t)) : ""}</span>`;
+  const pt = t ? perthTime(t) : null;
+  return `<span class="status ok">${icon("check")}${T("数据正常", "Data OK")}${pt ? " · " + T(pt + " 更新", "updated " + pt) : ""}</span>`;
 }
 
 function render() {
@@ -361,14 +377,19 @@ function render() {
   $("soonHead").hidden = $("gridSoon").hidden = !soon.length;
   for (const t of TOOLS.filter(x => x.status === "live")) {
     const box = $("metric-" + t.id), fn = METRICS[t.id];
-    if (!fn) { box.remove(); continue; }
-    fn().then(m => {
-      box.innerHTML = metricHtml(m);
-      const sp = box.querySelector(".spark");
-      if (sp) drawSpark(sp, m.spark);
-      if (m.asOf) $("asof-" + t.id).textContent = m.asOf;
-    }).catch(e => { box.innerHTML = `<p class="m-err">${esc(T(`数据暂时读不到（${e.message}），点开页面看看。`, `Data unavailable right now (${e.message}). Open the page to check.`))}</p>`; });
-    loadStatus().then(st => { $("status-" + t.id).innerHTML = statusHtml(st, t.sources); });
+    let hasCustomStatus = false;
+    if (!fn) {
+      box.remove();
+    } else {
+      fn().then(m => {
+        box.innerHTML = metricHtml(m);
+        const sp = box.querySelector(".spark");
+        if (sp) drawSpark(sp, m.spark);
+        if (m.asOf) $("asof-" + t.id).textContent = m.asOf;
+        if (m.statusHtml) { hasCustomStatus = true; $("status-" + t.id).innerHTML = m.statusHtml; }
+      }).catch(e => { box.innerHTML = `<p class="m-err">${esc(T(`数据暂时读不到（${e.message}），点开页面看看。`, `Data unavailable right now (${e.message}). Open the page to check.`))}</p>`; });
+    }
+    loadStatus().then(st => { if (!hasCustomStatus && $("status-" + t.id)) $("status-" + t.id).innerHTML = statusHtml(st, t.sources); });
   }
 }
 

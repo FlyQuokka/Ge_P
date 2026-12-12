@@ -64,7 +64,15 @@
     `</div>`;
   header.querySelector(".site-slot").append(...extra);
   header.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => GEP.setLang && GEP.setLang(b.dataset.setLang)));
-  // 手机上导航可以左右滑：让当前页的按钮露出来
+  // 窄屏或手机上导航可以左右滑：让当前页的按钮露出来，并在两侧加渐隐提示可滚动
   const nav = header.querySelector(".site-nav"), on = nav.querySelector('[aria-current="page"]');
+  const syncFade = () => {
+    const over = nav.scrollWidth - nav.clientWidth > 2;
+    nav.classList.toggle("fade-l", over && nav.scrollLeft > 4);
+    nav.classList.toggle("fade-r", over && nav.scrollLeft < nav.scrollWidth - nav.clientWidth - 4);
+  };
   if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, on.offsetLeft - nav.offsetLeft - 24);
+  syncFade();
+  nav.addEventListener("scroll", syncFade, { passive: true });
+  window.addEventListener("resize", syncFade, { passive: true });
 })();

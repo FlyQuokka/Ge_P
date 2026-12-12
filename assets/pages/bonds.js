@@ -106,8 +106,10 @@ function sinceCell(s, key, ref) {
   const h = s[key];
   if (!h) return "—";
   if (h.none) return esc(T("有数据以来最高", "Record high")) + `<div class="sub">${esc(T(`${yr(h.first)} 年起的数据`, `data since ${yr(h.first)}`))}</div>`;
-  const y = Math.floor(yearsBetween(h.date, ref));
-  const main = y >= 2 ? T(`约 ${y} 年来最高`, `${y}-year high`) : T("约 1 年来最高", "1-year high");
+  const yrs = yearsBetween(h.date, ref), y = Math.floor(yrs), mo = Math.max(1, Math.round(yrs * 12));
+  const main = y >= 2 ? T(`约 ${y} 年来最高`, `${y}-year high`)
+             : mo >= 11 ? T("约 1 年来最高", "1-year high")
+             : T(`约 ${mo} 个月来最高`, `${mo}-month high`);
   return esc(main) + `<div class="sub">${esc(T(`${when(h.date)}（${pc(h.value)}）`, `${when(h.date)} (${pc(h.value)})`) + markOf(s, h))}</div>`;
 }
 const sinceYears = (s, key, ref) => { const h = s && s[key]; return !h ? null : h.none ? Infinity : yearsBetween(h.date, ref); };
@@ -174,6 +176,7 @@ function renderHighs() {
 // ============================================================
 const charts = {};
 // 每条线各取离鼠标最近的一个点（各条线的日期不一定一样：每日、每月、每季）
+if (window.Chart) {
 Chart.Interaction.modes.eachNearest = function (chart, e) {
   const items = [];
   chart.data.datasets.forEach((ds, di) => {
@@ -187,6 +190,7 @@ Chart.Interaction.modes.eachNearest = function (chart, e) {
   });
   return items;
 };
+}
 // 线尾写名字（色弱也分得清是哪一条）
 const endLabels = {
   id: "endLabels",
@@ -224,9 +228,13 @@ const zeroLine = {
 };
 // sets: [{ label, color, points:[{x,y,p}], dash, endLabel, stepped, width, dashAfter }]
 function timeChart(id, sets, opt) {
+  if (!window.Chart) return;
+  if (charts[id]) { charts[id].destroy(); delete charts[id]; }
   const xs = sets.flatMap(s => s.points.map(o => o.x));
+  if (!xs.length) return;
   const start = opt.start != null ? opt.start : Math.min(...xs);
   const endX = opt.end != null ? opt.end : Math.max(...xs) + 0.01;
+  if (!isFinite(start) || !isFinite(endX) || endX <= start) return;
   const span = endX - start;
   const yearStep = span > 60 ? 20 : span > 30 ? 10 : span > 14 ? 5 : span > 6 ? 2 : 1;
   const tickLabel = v => {
@@ -315,6 +323,7 @@ function renderTrend() {
   document.querySelectorAll("#range button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.v) === state.range));
   renderPicks();
   const t = state.tenor;
+  const hasTenor = c => state.tenor === "10" || (DAILY.includes(c) && (state.tenor !== "30" || c !== "AU"));
   const sets = [], legend = [], noData = [];
   let endX = 0;
   state.sel.forEach(c => {
@@ -325,15 +334,19 @@ function renderTrend() {
     sets.push({ label, color: colorOf(c), points: s.pts, dash: dashOf(c), endLabel: nm(c) });
     legend.push([colorOf(c), label, state.slots[c] === 3 ? "dash" : ""]);
   });
-  const start = state.range ? endX - state.range : Math.min(...sets.map(s => s.points[0].x));
-  sets.forEach(s => { s.points = s.points.filter(o => o.x >= start - 0.05); });
   $("trendLegend").innerHTML = legendHtml(legend);
   $("trendTitle").textContent = T(`${t} 年期国债收益率`, `${t}-year government bond yields`);
   const daily = state.range > 0 && state.range <= 5;
   $("trendHint").textContent = (daily ? T("每日收益率；法国、意大利、希腊只有月平均。", "Daily yields; France, Italy and Greece are monthly averages only.")
     : T("月平均。10 年期用 OECD 的数（中国用中债每日数据的平均），最近一两个月用每日数据补上。", "Monthly averages. The 10-year uses OECD figures (China: averages of ChinaBond daily data), with the last month or two filled in from daily data."))
-    + (noData.length ? T(` ${noData.join("、")}没有 ${t} 年期的免费官方数据。`, ` No free official ${t}-year data for ${noData.join(", ")}.`) : "")
+    + (noData.length ? T(` ${noData.join("、")}没有 ${t} 年期的免费官方数据${!sets.length ? "，请点选其他国家或切换期限" : ""}。`, ` No free official ${t}-year data for ${noData.join(", ")}${!sets.length ? " — pick another country or switch maturity" : ""}.`) : "")
     + T(" 最多选 4 个国家。", " Pick up to 4 countries.");
+  if (!sets.length) {
+    if (charts.trendChart) { charts.trendChart.destroy(); delete charts.trendChart; }
+    return;
+  }
+  const start = state.range ? endX - state.range : Math.min(...sets.map(s => s.points[0].x));
+  sets.forEach(s => { s.points = s.points.filter(o => o.x >= start - 0.05); });
   timeChart("trendChart", sets, { start, end: endX + (state.range === 1 ? 0.01 : 0.02), value: v => pc(v), endLabels: true });
 }
 
@@ -389,6 +402,7 @@ function renderCurve() {
   if (lp) legend.push(["--muted", T(`${t2(BANK[c])}政策利率 ${pc(lp.v)}（${when(lp.p)}底）`, `${t2(BANK[c])} policy rate ${pc(lp.v)} (end ${when(lp.p)})`), "dash"]);
   $("curveLegend").innerHTML = legendHtml(legend);
   const tenors = [...new Set(sets.flatMap(s => s.points.map(o => o.t)))].sort((a, b) => a - b);
+  if (!window.Chart) return;
   if (charts.curveChart) charts.curveChart.destroy();
   const surface = css("--surface");
   const polLine = {
@@ -519,10 +533,10 @@ function renderUS() {
     [T(`${lf.fy} 财年净利息`, `FY${lf.fy} net interest`), usdB(lf.net_interest), T(`占收入 ${pc(share(lf.net_interest, lf.receipts), 1)}`, `${pc(share(lf.net_interest, lf.receipts), 1)} of revenue`)]
   ].map(([k, n, s]) => `<div><div class="k">${esc(k)}</div><div class="n">${esc(n)}</div><div class="s">${esc(s)}</div></div>`).join("");
 
-  const gi = fy.filter(r => r.gross_interest != null).map(r => ({ x: r.fy, y: share(r.gross_interest, r.receipts), p: String(r.fy) }));
   const ni = fy.filter(r => r.net_interest != null).map(r => ({ x: r.fy, y: share(r.net_interest, r.receipts), p: String(r.fy) }));
-  const sets = [{ label: T("全部利息 ÷ 收入", "All interest ÷ revenue"), color: "--series-1", points: gi },
-                { label: T("净利息 ÷ 收入", "Net interest ÷ revenue"), color: "--series-2", points: ni, dots: true }];
+  const gi = fy.filter(r => r.gross_interest != null).map(r => ({ x: r.fy, y: share(r.gross_interest, r.receipts), p: String(r.fy) }));
+  const sets = [{ label: T("净利息 ÷ 收入（1940 起同口径）", "Net interest ÷ revenue (consistent since 1940)"), color: "--series-1", points: ni },
+                { label: T("全部利息 ÷ 收入（2015 起，含信托基金）", "All interest ÷ revenue (from 2015, incl. trust funds)"), color: "--series-2", points: gi, dots: true }];
   $("usIntLegend").innerHTML = legendHtml(sets.map(s => [s.color, s.label]));
   timeChart("usIntChart", sets, { title: p => T(p + " 财年", "FY" + p), start: 1940, value: v => pc(v, 1), noAvg: true, fromZero: true, axis: v => v + "%" });
 
@@ -624,6 +638,8 @@ const calcMark = {
   }
 };
 function calcChartInit() {
+  if (!window.Chart) return;
+  if (charts.calcChart) charts.calcChart.destroy();
   const xs = []; for (let i = 0; i <= 80; i++) xs.push(i / 10);
   const surface = css("--surface");
   $("calcLegend").innerHTML = legendHtml(CALC.map(([n, col]) => [col, calcName(n)]).concat([["--muted", T("现在的市场利率", "Market rate now"), "dash"]]));
@@ -739,13 +755,15 @@ function renderHoldText() {
   $("holdText").textContent = T(zh, en);
   const f = fedStats(), b = bojStats();
   const back = f.now && f.now[2] != null && f.now[2] > f.loT[2] * 1.02;
+  const bojPct = b.pk && b.now ? Math.round((b.now[1] / b.pk[1] - 1) * 100) : null;
+  const bojPctStr = bojPct == null ? "" : (bojPct > 0 ? "+" : bojPct < 0 ? "−" : "±") + Math.abs(bojPct) + "%";
   $("cbText").textContent = T(
     `美联储持有的美债从 ${when(f.pkT[0].slice(0, 7))}的 ${tn(f.pkT[2])} 万亿美元减到 ${when(f.loT[0].slice(0, 7))}的 ${tn(f.loT[2])} 万亿，少了约 ${((f.pkT[2] - f.loT[2]) / 1000).toFixed(1)} 万亿` +
       (back ? `，之后又回升，最新（${when(f.now[0])}）是 ${tn(f.now[2])} 万亿。` : "。") +
-      (b.pk && b.now ? `日本央行总资产从 ${when(b.pk[0])}的 ${Math.round(b.pk[1])} 万亿日元降到 ${when(b.now[0])}的 ${Math.round(b.now[1])} 万亿（${signPct((b.now[1] / b.pk[1] - 1) * 100).replace(/\.\d%/, "%")}）。` : ""),
+      (b.pk && b.now ? `日本央行总资产从 ${when(b.pk[0])}的 ${Math.round(b.pk[1])} 万亿日元降到 ${when(b.now[0])}的 ${Math.round(b.now[1])} 万亿（${bojPctStr}）。` : ""),
     `Federal Reserve holdings of Treasuries fell from $${tn(f.pkT[2])}tn in ${when(f.pkT[0].slice(0, 7))} to $${tn(f.loT[2])}tn in ${when(f.loT[0].slice(0, 7))}, about $${((f.pkT[2] - f.loT[2]) / 1000).toFixed(1)}tn less` +
       (back ? `, and have risen since — $${tn(f.now[2])}tn in the latest week (${when(f.now[0])}).` : ".") +
-      (b.pk && b.now ? ` Bank of Japan total assets fell from ¥${Math.round(b.pk[1])}tn in ${when(b.pk[0])} to ¥${Math.round(b.now[1])}tn in ${when(b.now[0])} (${signPct((b.now[1] / b.pk[1] - 1) * 100).replace(/\.\d%/, "%")}).` : ""));
+      (b.pk && b.now ? ` Bank of Japan total assets fell from ¥${Math.round(b.pk[1])}tn in ${when(b.pk[0])} to ¥${Math.round(b.now[1])}tn in ${when(b.now[0])} (${bojPctStr}).` : ""));
 }
 
 // ============================================================
@@ -758,12 +776,13 @@ function renderFacts() {
   const us = S.US && S.US["10"];
   const hiList = ["US", "GB", "JP", "FR", "AU", "DE", "IT", "GR"].map(c => {
     const s = S[c] && S[c]["10"];
-    if (!s || !s.hiSince || s.hiSince.none) return null;
+    if (!s || !s.hiSince) return null;
+    if (s.hiSince.none) return s.hiSince.first && yearsBetween(s.hiSince.first, s.hi1y.date) >= 20 ? { c, y: yr(s.hiSince.first), rec: true } : null;
     return sinceYears(s, "hiSince", s.hi1y.date) >= 20 ? { c, y: yr(s.hiSince.date) } : null;
   }).filter(Boolean);
   if (hiList.length && us) add(T(
-    `过去一年里，${hiList.map(o => `${esc(nm(o.c))}（${o.y} 年以来）`).join("、")}的 10 年期国债收益率都到过至少 20 年来的最高点。美国 10 年期最新 <b>${pc(us.latest.value)}</b>（${esc(when(us.latest.date))}）。`,
-    `In the past year, 10-year yields in ${enList(hiList.map(o => `${esc({ US: "the US", GB: "the UK" }[o.c] || nm(o.c))} (since ${o.y})`))} all reached their highest in at least 20 years. The US 10-year is now <b>${pc(us.latest.value)}</b> (${esc(when(us.latest.date))}).`), "#now");
+    `过去一年里，${hiList.map(o => `${esc(nm(o.c))}（${o.y} 年${o.rec ? "有数据" : ""}以来）`).join("、")}的 10 年期国债收益率都到过至少 20 年来的最高点。美国 10 年期最新 <b>${pc(us.latest.value)}</b>（${esc(when(us.latest.date))}）。`,
+    `In the past year, 10-year yields in ${enList(hiList.map(o => `${esc({ US: "the US", GB: "the UK" }[o.c] || nm(o.c))} (${o.rec ? "data " : ""}since ${o.y})`))} all reached their highest in at least 20 years. The US 10-year is now <b>${pc(us.latest.value)}</b> (${esc(when(us.latest.date))}).`), "#now");
   const cn = S.CN && S.CN["10"];
   if (cn && cn.min && cn.min.date === cn.latest.date) add(T(
     `中国相反：10 年期 <b>${pc(cn.latest.value)}</b>，是 ${yr(cn.first)} 年有数据以来最低。`,
@@ -804,8 +823,11 @@ function wire() {
   $("picks").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b || b.disabled) return;
     const c = b.dataset.c, i = state.sel.indexOf(c);
-    if (i >= 0) { if (state.sel.length === 1) return; state.sel.splice(i, 1); delete state.slots[c]; }
-    else {
+    if (i >= 0) {
+      const hasData = state.tenor === "10" || (DAILY.includes(c) && (state.tenor !== "30" || c !== "AU"));
+      if (state.sel.length === 1 && hasData) return;
+      state.sel.splice(i, 1); delete state.slots[c];
+    } else {
       if (state.sel.length >= 4) { const drop = state.sel.shift(); delete state.slots[drop]; }
       const used = Object.values(state.slots);
       state.slots[c] = [0, 1, 2, 3].find(k => !used.includes(k));
@@ -815,6 +837,12 @@ function wire() {
   });
   $("curveCc").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.curveCc = b.dataset.v; save(); renderCurve(); });
   $("inflCc").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.inflCc = b.dataset.v; save(); renderInflation(); });
+  // 系统切换深色 / 浅色模式时重绘全部图表（颜色从 CSS 变量读）
+  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    for (const f of [calcChartInit, renderCalc, renderTrend, renderSpreads, renderCurve, renderInflation, renderDebt, renderUS]) {
+      try { f(); } catch (e) {}
+    }
+  });
 }
 (async () => {
   for (const f of [drawCashflow, drawShapes, calcChartInit, renderCalc]) {
