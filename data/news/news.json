@@ -1,66 +1,111 @@
 {
-  "updated": "2026-12-13T13:35:49Z",
+  "updated": "2026-12-13T22:21:50Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 22,
-      "at": "2026-12-13T13:35:49Z",
-      "last_ok": "2026-12-13T13:35:49Z"
+      "n": 26,
+      "at": "2026-12-13T22:21:50Z",
+      "last_ok": "2026-12-13T22:21:50Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 16,
-      "at": "2026-12-13T13:35:49Z",
-      "last_ok": "2026-12-13T13:35:49Z"
+      "n": 18,
+      "at": "2026-12-13T22:21:50Z",
+      "last_ok": "2026-12-13T22:21:50Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-13T13:35:49Z",
-      "last_ok": "2026-12-13T13:35:49Z"
+      "at": "2026-12-13T22:21:50Z",
+      "last_ok": "2026-12-13T22:21:50Z"
     },
     "fed": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-13T13:35:49Z",
-      "last_ok": "2026-12-13T13:35:49Z"
+      "at": "2026-12-13T22:21:50Z",
+      "last_ok": "2026-12-13T22:21:50Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-13T13:35:49Z",
-      "last_ok": "2026-12-13T13:35:49Z"
+      "at": "2026-12-13T22:21:50Z",
+      "last_ok": "2026-12-13T22:21:50Z"
     },
     "boj": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-13T13:35:49Z",
-      "last_ok": "2026-12-13T13:35:49Z"
+      "at": "2026-12-13T22:21:50Z",
+      "last_ok": "2026-12-13T22:21:50Z"
     },
     "snb": {
       "ok": true,
       "n": 20,
-      "at": "2026-12-13T13:35:49Z",
-      "last_ok": "2026-12-13T13:35:49Z"
+      "at": "2026-12-13T22:21:50Z",
+      "last_ok": "2026-12-13T22:21:50Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-13T13:35:49Z",
-      "last_ok": "2026-12-13T13:35:49Z"
+      "at": "2026-12-13T22:21:50Z",
+      "last_ok": "2026-12-13T22:21:50Z"
     },
     "site": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-13T13:35:49Z",
-      "last_ok": "2026-12-13T13:35:49Z"
+      "at": "2026-12-13T22:21:50Z",
+      "last_ok": "2026-12-13T22:21:50Z"
     }
   },
   "items": [
     {
-      "id": "we-f1653646e3b4",
+      "id": "we-cf1045de607f",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "sports",
+      "d": "2026-12-13",
+      "title": "In badminton, Danish player Anders Antonsen and Chinese player Wang Zhiyi win their second BWF World Tour Finals men's and women's singles titles, respectively, in Hangzhou, China, defeating Indonesian player Alwi Farhan and Chinese player Chen Yufei.",
+      "url": "https://www.afp.com/en/denmarks-antonsen-chinas-wang-win-season-ending-badminton-titles",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/denmarks-antonsen-chinas-wang-win-season-ending-badminton-titles"
+        ]
+      ],
+      "topic": "2026 BWF World Tour Finals",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_BWF_World_Tour_Finals",
+      "seen": "2026-12-13T22:21:50Z",
+      "k": "2026-12-13T22:21:50Z"
+    },
+    {
+      "id": "we-bdcb6a853826",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-13",
+      "title": "Moldova's unrecognized separatist region of Transnistria holds presidential elections that are managed by Sheriff. The only two approved candidates are deputy prime minister Vitali Neagu and parliament member Vadim Kravchuk.",
+      "url": "https://www.reuters.com/world/separatist-moldovan-region-voting-new-leader-2026-12-13/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/separatist-moldovan-region-voting-new-leader-2026-12-13/"
+        ]
+      ],
+      "topic": "2026 Transnistrian presidential election",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Transnistrian_presidential_election",
+      "seen": "2026-12-13T22:21:50Z",
+      "k": "2026-12-13T22:21:50Z"
+    },
+    {
+      "id": "we-aa6507ed7fd7",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -68,16 +113,39 @@
       ],
       "sec": "disaster",
       "d": "2026-12-13",
-      "title": "Twelve people are killed and two others are seriously injured after a minibus collided head-on with a bus on the Mombasa–Nairobi Expressway, Kenya.",
-      "url": "https://english.news.cn/20261213/ba6c7b5bd0bb49dea4454b6b8ce28adb/c.html",
+      "title": "An Indonesian Bell-412EP military helicopter crashes during a training exercise, killing six Indonesian soldiers and injuring one.",
+      "url": "https://www.channelnewsasia.com/asia/indonesia-helicopter-crash-military-kills-six-6713311",
       "via": [
         [
-          "Xinhua",
-          "https://english.news.cn/20261213/ba6c7b5bd0bb49dea4454b6b8ce28adb/c.html"
+          "AFP via CNA",
+          "https://www.channelnewsasia.com/asia/indonesia-helicopter-crash-military-kills-six-6713311"
         ]
       ],
-      "seen": "2026-12-13T13:35:49Z",
-      "k": "2026-12-13T13:35:49Z"
+      "seen": "2026-12-13T22:21:50Z",
+      "k": "2026-12-13T22:21:50Z"
+    },
+    {
+      "id": "we-0cf03d008088",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-13",
+      "title": "A drone attack kills six soldiers and injures four others in Ábrego, Norte de Santander Department, Colombia. Separate attacks in Bolívar and Nariño departments injure eleven additional people, including five civilians.",
+      "url": "https://www.afp.com/en/six-soldiers-killed-drone-attack-colombia-army",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/six-soldiers-killed-drone-attack-colombia-army"
+        ]
+      ],
+      "topic": "Colombian conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Colombian_conflict",
+      "seen": "2026-12-13T22:21:50Z",
+      "k": "2026-12-13T22:21:50Z"
     },
     {
       "id": "we-a49ce2bfaa5c",
@@ -92,7 +160,7 @@
       "url": "https://www.channelstv.com/2026/12/13/serbia-holds-national-mourning-after-factory-blasts-kill-11-injure-nearly-1800/",
       "via": [
         [
-          "Channels TV/AFP",
+          "AFP via Channels TV",
           "https://www.channelstv.com/2026/12/13/serbia-holds-national-mourning-after-factory-blasts-kill-11-injure-nearly-1800/"
         ]
       ],
@@ -102,25 +170,22 @@
       "k": "2026-12-13T13:35:49Z"
     },
     {
-      "id": "we-5a95b4aae909",
+      "id": "we-75891bbe5e3c",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
-        "hot",
-        "politics"
+        "hot"
       ],
-      "sec": "politics",
+      "sec": "disaster",
       "d": "2026-12-13",
-      "title": "Transnistria holds presidential elections managed by Sheriff. The only two approved candidates are deputy prime minister Vitali Neagu and parliament member Vadim Kravchuk.",
-      "url": "https://www.straitstimes.com/world/europe/separatist-moldovan-region-voting-for-new-leader",
+      "title": "Twelve people are killed and two others are seriously injured after a minibus collides head-on with a bus on the Mombasa–Nairobi Expressway, Kenya.",
+      "url": "https://english.news.cn/20261213/ba6c7b5bd0bb49dea4454b6b8ce28adb/c.html",
       "via": [
         [
-          "The Straits Times",
-          "https://www.straitstimes.com/world/europe/separatist-moldovan-region-voting-for-new-leader"
+          "Xinhua",
+          "https://english.news.cn/20261213/ba6c7b5bd0bb49dea4454b6b8ce28adb/c.html"
         ]
       ],
-      "topic": "2026 Transnistrian presidential election",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Transnistrian_presidential_election",
       "seen": "2026-12-13T13:35:49Z",
       "k": "2026-12-13T13:35:49Z"
     },
@@ -164,8 +229,8 @@
           "https://www.aljazeera.com/news/2026/12/12/pregnant-woman-and-husband-among-five-killed-in-israeli-attacks-on-gaza"
         ]
       ],
-      "topic": "Gaza war",
-      "topic_url": "https://en.wikipedia.org/wiki/Gaza_war",
+      "topic": "Middle Eastern crisis · Gaza war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-12T15:08:22Z",
       "k": "2026-12-12T15:08:22Z"
     },
@@ -186,6 +251,46 @@
         ]
       ],
       "seen": "2026-12-13T06:07:03Z",
+      "k": "2026-12-12T12:00:00Z"
+    },
+    {
+      "id": "wz-37cd46e4608d",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-12",
+      "title": "比利时总理巴尔特·德韦弗辞职。",
+      "url": "https://www.bbc.com/news/articles/c9772g3v4ng6o",
+      "via": [
+        [
+          "bbc.com",
+          "https://www.bbc.com/news/articles/c9772g3v4ng6o"
+        ]
+      ],
+      "seen": "2026-12-13T22:21:50Z",
+      "k": "2026-12-12T12:00:00Z"
+    },
+    {
+      "id": "wz-1f377bcb779d",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-12",
+      "title": "美国路易斯安那州两个众议院选区投票完成，2026年美国选举正式结束。",
+      "url": "https://www.wbrz.com/news/voters-head-to-the-polls-as-louisiana-s-dec-12-runoff-elections-kick-off/",
+      "via": [
+        [
+          "WBRZ",
+          "https://www.wbrz.com/news/voters-head-to-the-polls-as-louisiana-s-dec-12-runoff-elections-kick-off/"
+        ]
+      ],
+      "seen": "2026-12-13T22:21:50Z",
       "k": "2026-12-12T12:00:00Z"
     },
     {
@@ -255,7 +360,27 @@
       "k": "2026-12-12T12:00:00Z"
     },
     {
-      "id": "we-515873f19e25",
+      "id": "we-90890729906d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "sports",
+      "d": "2026-12-12",
+      "title": "In American football, Ohio State Buckeyes wide receiver Jeremiah Smith wins the Heisman Trophy.",
+      "url": "https://www.espn.com/college-football/story/_/id/50765428/ohio-state-wr-jeremiah-smith-adds-heisman-trophy-resume",
+      "via": [
+        [
+          "ESPN",
+          "https://www.espn.com/college-football/story/_/id/50765428/ohio-state-wr-jeremiah-smith-adds-heisman-trophy-resume"
+        ]
+      ],
+      "seen": "2026-12-13T22:21:50Z",
+      "k": "2026-12-12T12:00:00Z"
+    },
+    {
+      "id": "we-7145f47f89da",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -264,7 +389,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-12",
-      "title": "The Iranian military says that a supertanker carrying more than two million barrels of crude oil struck a naval mine and caught fire in the southern Strait of Hormuz after taking an unauthorized route, leaving the vessel abandoned with heavy engine room damage.",
+      "title": "The Iranian Islamic Revolutionary Guard Corps says that a supertanker carrying more than two million barrels of crude oil struck a naval mine and caught fire in the southern Strait of Hormuz after taking an unauthorized route, leaving the vessel abandoned with heavy engine room damage.",
       "url": "https://www.dawn.com/news/2050884/supertanker-with-2m-barrel-oil-explodes-in-hormuz",
       "via": [
         [
@@ -276,8 +401,8 @@
           "https://www.middleeastmonitor.com/20261212-supertanker-catches-fire-after-striking-naval-mine-in-hormuz-irans-irgc"
         ]
       ],
-      "topic": "2026 Strait of Hormuz crisis",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+      "topic": "Middle Eastern crisis · 2026 Iran war · 2026 Strait of Hormuz crisis",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-13T06:07:03Z",
       "k": "2026-12-12T12:00:00Z"
     },
