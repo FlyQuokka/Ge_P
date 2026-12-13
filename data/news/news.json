@@ -1,66 +1,88 @@
 {
-  "updated": "2026-12-12T15:08:22Z",
+  "updated": "2026-12-13T06:07:03Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 23,
-      "at": "2026-12-12T15:08:22Z",
-      "last_ok": "2026-12-12T15:08:22Z"
+      "n": 19,
+      "at": "2026-12-13T06:07:03Z",
+      "last_ok": "2026-12-13T06:07:03Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 17,
-      "at": "2026-12-12T15:08:22Z",
-      "last_ok": "2026-12-12T15:08:22Z"
+      "n": 15,
+      "at": "2026-12-13T06:07:03Z",
+      "last_ok": "2026-12-13T06:07:03Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-12T15:08:22Z",
-      "last_ok": "2026-12-12T15:08:22Z"
+      "at": "2026-12-13T06:07:03Z",
+      "last_ok": "2026-12-13T06:07:03Z"
     },
     "fed": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-12T15:08:22Z",
-      "last_ok": "2026-12-12T15:08:22Z"
+      "at": "2026-12-13T06:07:03Z",
+      "last_ok": "2026-12-13T06:07:03Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-12T15:08:22Z",
-      "last_ok": "2026-12-12T15:08:22Z"
+      "at": "2026-12-13T06:07:03Z",
+      "last_ok": "2026-12-13T06:07:03Z"
     },
     "boj": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-12T15:08:22Z",
-      "last_ok": "2026-12-12T15:08:22Z"
+      "at": "2026-12-13T06:07:03Z",
+      "last_ok": "2026-12-13T06:07:03Z"
     },
     "snb": {
       "ok": true,
       "n": 20,
-      "at": "2026-12-12T15:08:22Z",
-      "last_ok": "2026-12-12T15:08:22Z"
+      "at": "2026-12-13T06:07:03Z",
+      "last_ok": "2026-12-13T06:07:03Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-12T15:08:22Z",
-      "last_ok": "2026-12-12T15:08:22Z"
+      "at": "2026-12-13T06:07:03Z",
+      "last_ok": "2026-12-13T06:07:03Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-12T15:08:22Z",
-      "last_ok": "2026-12-12T15:08:22Z"
+      "at": "2026-12-13T06:07:03Z",
+      "last_ok": "2026-12-13T06:07:03Z"
     }
   },
   "items": [
     {
-      "id": "we-578f0a44beaf",
+      "id": "we-96c8c1438fe9",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-12",
+      "title": "A series of explosions at the Prva Iskra munitions factory in Barič, Belgrade, Serbia, kills at least 11 people, wounds over 1,600 others, and causes damage to several nearby buildings.",
+      "url": "https://apnews.com/article/serbia-explosion-arms-factory-baric-e6940789caa2282d1989085cf315694d",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/serbia-explosion-arms-factory-baric-e6940789caa2282d1989085cf315694d"
+        ]
+      ],
+      "topic": "2026 Barič explosion",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bari%C4%8D_explosion",
+      "seen": "2026-12-12T15:08:22Z",
+      "k": "2026-12-12T15:08:22Z"
+    },
+    {
+      "id": "we-89ee1fa2f595",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -69,7 +91,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-12",
-      "title": "Israeli attacks across the Gaza Strip kill at least six Palestinians, including a pregnant woman and her husband.",
+      "title": "Israeli attacks across the Gaza Strip kill at least six Palestinians, including a pregnant woman and her husband in al-Mawasi, Khan Younis, and several in Jabalia.",
       "url": "https://www.aljazeera.com/news/2026/12/12/pregnant-woman-and-husband-among-five-killed-in-israeli-attacks-on-gaza",
       "via": [
         [
@@ -83,7 +105,26 @@
       "k": "2026-12-12T15:08:22Z"
     },
     {
-      "id": "we-57199ff10979",
+      "id": "wz-e5f769c93b50",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-12",
+      "title": "塞尔维亚贝尔格莱德郊外巴里奇的兵工厂发生大爆炸。",
+      "url": "https://www.dw.com/zh/%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%82%B8%E8%8D%AF%E5%8E%82%E7%88%86%E7%82%B8-%E8%87%B3%E5%B0%9111%E6%AD%BB-%E9%80%BE1600%E4%BA%BA%E4%BC%A4/a-80209004",
+      "via": [
+        [
+          "dw.com",
+          "https://www.dw.com/zh/%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%82%B8%E8%8D%AF%E5%8E%82%E7%88%86%E7%82%B8-%E8%87%B3%E5%B0%9111%E6%AD%BB-%E9%80%BE1600%E4%BA%BA%E4%BC%A4/a-80209004"
+        ]
+      ],
+      "seen": "2026-12-13T06:07:03Z",
+      "k": "2026-12-12T12:00:00Z"
+    },
+    {
+      "id": "we-b252dbb7bc10",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -91,18 +132,131 @@
       ],
       "sec": "disaster",
       "d": "2026-12-12",
-      "title": "A series of explosions at the Prva Iskra munitions factory in the Barič settlement of Belgrade, Serbia, kills at least 11 people, wounds over 1600, and causes damage to several buildings.",
-      "url": "https://apnews.com/article/serbia-explosion-arms-factory-baric-e6940789caa2282d1989085cf315694d",
+      "title": "At least nine people are injured when a 14-vehicle collision causes a fire in the Carlin Tunnel in Elko County, Nevada, United States. State governor Joe Lombardo subsequently declares a state of emergency due to the blockage of the I-80 and US 93 highways.",
+      "url": "https://www.2news.com/news/local/gov-lombardo-declares-state-of-emergency-after-carlin-tunnel-crash-westbound-80-reopens/article_1699c5fa-df15-427d-ac59-b6c267f8473b.html",
+      "via": [
+        [
+          "KVTN",
+          "https://www.2news.com/news/local/gov-lombardo-declares-state-of-emergency-after-carlin-tunnel-crash-westbound-80-reopens/article_1699c5fa-df15-427d-ac59-b6c267f8473b.html"
+        ],
+        [
+          "Elko Daily Free Press",
+          "https://elkodaily.com/news/local/article_e5a3f018-3f85-401e-a1d2-10425bffbcb1.html"
+        ]
+      ],
+      "seen": "2026-12-13T06:07:03Z",
+      "k": "2026-12-12T12:00:00Z"
+    },
+    {
+      "id": "we-acc789f2657a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-12",
+      "title": "King Philippe accepts the resignation of Belgian prime minister Bart De Wever following budget negotiations failure. De Wever assumes a caretaker position until a new prime minister is appointed.",
+      "url": "https://apnews.com/article/belgium-prime-minister-resigns-budget-economy-7387c2c0395712eb8b83150719cc2684",
       "via": [
         [
           "AP",
-          "https://apnews.com/article/serbia-explosion-arms-factory-baric-e6940789caa2282d1989085cf315694d"
+          "https://apnews.com/article/belgium-prime-minister-resigns-budget-economy-7387c2c0395712eb8b83150719cc2684"
         ]
       ],
-      "topic": "2026 Barič explosion",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bari%C4%8D_explosion",
-      "seen": "2026-12-12T15:08:22Z",
-      "k": "2026-12-12T15:08:22Z"
+      "seen": "2026-12-13T06:07:03Z",
+      "k": "2026-12-12T12:00:00Z"
+    },
+    {
+      "id": "we-916c05fc0994",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-12",
+      "title": "The Bangladesh Air Force shoots down an unidentified flying object at an altitude of 22,000 feet inside Bangladeshi airspace.",
+      "url": "https://www.daily-sun.com/bangladesh/914449/air-force-downs-unidentified-flying-object-ispr",
+      "via": [
+        [
+          "Daily Sun",
+          "https://www.daily-sun.com/bangladesh/914449/air-force-downs-unidentified-flying-object-ispr"
+        ]
+      ],
+      "seen": "2026-12-13T06:07:03Z",
+      "k": "2026-12-12T12:00:00Z"
+    },
+    {
+      "id": "we-515873f19e25",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-12",
+      "title": "The Iranian military says that a supertanker carrying more than two million barrels of crude oil struck a naval mine and caught fire in the southern Strait of Hormuz after taking an unauthorized route, leaving the vessel abandoned with heavy engine room damage.",
+      "url": "https://www.dawn.com/news/2050884/supertanker-with-2m-barrel-oil-explodes-in-hormuz",
+      "via": [
+        [
+          "Dawn",
+          "https://www.dawn.com/news/2050884/supertanker-with-2m-barrel-oil-explodes-in-hormuz"
+        ],
+        [
+          "Middle East Monitor",
+          "https://www.middleeastmonitor.com/20261212-supertanker-catches-fire-after-striking-naval-mine-in-hormuz-irans-irgc"
+        ]
+      ],
+      "topic": "2026 Strait of Hormuz crisis",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+      "seen": "2026-12-13T06:07:03Z",
+      "k": "2026-12-12T12:00:00Z"
+    },
+    {
+      "id": "we-4f040a7fc157",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-12",
+      "title": "One child is killed and two civilians are injured after bomb-like objects explode at five locations in Faridpur District, Bangladesh, with locals alleging that a low-flying helicopter dropped unidentified objects in the area.",
+      "url": "https://www.dhakatribune.com/bangladesh/nation/427370/child-killed-two-injured-in-faridpur-explosions?hl=en-US",
+      "via": [
+        [
+          "Dhaka Tribune",
+          "https://www.dhakatribune.com/bangladesh/nation/427370/child-killed-two-injured-in-faridpur-explosions?hl=en-US"
+        ]
+      ],
+      "seen": "2026-12-13T06:07:03Z",
+      "k": "2026-12-12T12:00:00Z"
+    },
+    {
+      "id": "we-1d606a38de6b",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "sports",
+      "d": "2026-12-12",
+      "title": "In figure skating, Japanese skater Mao Shimada wins her first senior ISU Grand Prix Final women's singles title in Chongqing, China, with a personal best of 247.42 points, ahead of compatriots Ami Nakai and Mone Chiba.",
+      "url": "https://www.afp.com/en/teenager-shimada-shines-win-isu-grand-prix-final-gold",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/teenager-shimada-shines-win-isu-grand-prix-final-gold"
+        ]
+      ],
+      "topic": "2026–27 ISU Grand Prix of Figure Skating · 2026–27 Grand Prix of Figure Skating Final",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_ISU_Grand_Prix_of_Figure_Skating",
+      "seen": "2026-12-13T06:07:03Z",
+      "k": "2026-12-12T12:00:00Z"
     },
     {
       "id": "snb-db1f34bdbbdb",
@@ -179,7 +333,7 @@
           "https://www.afp.com/en/malinin-reprises-signature-quad-axel-win-isu-grand-prix-final"
         ]
       ],
-      "topic": "2026–27 ISU Grand Prix of Figure Skating",
+      "topic": "2026–27 ISU Grand Prix of Figure Skating · 2026–27 Grand Prix of Figure Skating Final",
       "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_ISU_Grand_Prix_of_Figure_Skating",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-12-11T12:00:00Z"
@@ -504,6 +658,21 @@
       "url": "https://www.snb.ch/en/publications/communication/press-releases/2026/pre_20261211_1",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-12-11T08:00:00Z"
+    },
+    {
+      "id": "boj-d62a3613afc7",
+      "src": "boj",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "JP",
+      "t": "2026-12-11T05:00:00Z",
+      "d": "2026-12-11",
+      "title": "Semiannual Report on Currency and Monetary Control (Summary)",
+      "url": "https://www.boj.or.jp/en/mopo/diet/d_report/hanki26b.htm",
+      "seen": "2026-12-13T06:07:03Z",
+      "k": "2026-12-11T05:00:00Z"
     },
     {
       "id": "boj-1df9c5198ea5",
@@ -2545,14 +2714,14 @@
       "k": "2026-12-06T12:00:00Z"
     },
     {
-      "id": "wz-467287ff138b",
+      "id": "wz-66e8803538b7",
       "src": "wiki_zh",
       "lang": "zh",
       "cat": [
         "hot"
       ],
       "d": "2026-12-06",
-      "title": "以色列加迪·埃森科特宣布已完成组阁。",
+      "title": "以色列正直党党魁加迪·埃森科特宣布已完成组阁。",
       "url": "https://www.pbs.org/newshour/show/eisenkot-moves-to-form-new-israeli-government-but-netanyahu-not-giving-up",
       "via": [
         [
@@ -3022,64 +3191,6 @@
       "k": "2026-12-06T12:00:00Z"
     },
     {
-      "id": "wz-d734b98f2b1f",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-05",
-      "title": "中国福建省宁德福鼎市沈海高速福鼎段吉坑隧道内发生车辆着火事故，致26人死亡。",
-      "url": "http://www.news.cn/photo/20261205/48a4632bda8347eca02fb1914e074e9d/c.html",
-      "via": [
-        [
-          "新华网",
-          "http://www.news.cn/photo/20261205/48a4632bda8347eca02fb1914e074e9d/c.html"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-05T12:00:00Z"
-    },
-    {
-      "id": "wz-811df2a0c867",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-05",
-      "title": "天问二号首次对振荡天星实施采样，成功获取到小行星样品。",
-      "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10820602/content.html",
-      "via": [
-        [
-          "国家航天局",
-          "https://www.cnsa.gov.cn/n6758823/n6758838/c10820602/content.html"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-05T12:00:00Z"
-    },
-    {
-      "id": "wz-04034c7e7b05",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-05",
-      "title": "冈比亚举行2026年冈比亚总统选举（英语：2026 Gambian presidential election），现任阿达马·巴罗连任成功。",
-      "url": "https://www.bbc.com/news/articles/cxq6ejrddn1vo",
-      "via": [
-        [
-          "bbc.com",
-          "https://www.bbc.com/news/articles/cxq6ejrddn1vo"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-05T12:00:00Z"
-    },
-    {
       "id": "ecb-80f75b610821",
       "src": "ecb",
       "lang": "en",
@@ -3230,6 +3341,21 @@
       "k": "2026-11-30T10:00:00Z"
     },
     {
+      "id": "boj-ccd8cad750f4",
+      "src": "boj",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "JP",
+      "t": "2026-11-30T08:00:00Z",
+      "d": "2026-11-30",
+      "title": "Quarterly Schedule of Outright Purchases of Japanese Government Bonds (Competitive Auction Method) (October-December 2026)(Schedule Updates)",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261130a.pdf",
+      "seen": "2026-12-13T06:07:03Z",
+      "k": "2026-11-30T08:00:00Z"
+    },
+    {
       "id": "boj-101a20b6084c",
       "src": "boj",
       "lang": "en",
@@ -3335,6 +3461,21 @@
       "k": "2026-11-18T19:00:00Z"
     },
     {
+      "id": "boj-87adc45efce2",
+      "src": "boj",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "JP",
+      "t": "2026-11-16T08:00:00Z",
+      "d": "2026-11-16",
+      "title": "Highlights of the Outlook for Economic Activity and Prices (October 2026)",
+      "url": "https://www.boj.or.jp/en/mopo/outlook/highlight/ten202610.htm",
+      "seen": "2026-12-13T06:07:03Z",
+      "k": "2026-11-16T08:00:00Z"
+    },
+    {
       "id": "boj-0a4358e494f3",
       "src": "boj",
       "lang": "en",
@@ -3438,23 +3579,6 @@
       "url": "rates.html",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-10-29T12:00:00Z"
-    },
-    {
-      "id": "fed-847a7abc2726",
-      "src": "fed",
-      "lang": "en",
-      "cat": [
-        "cb",
-        "finance"
-      ],
-      "bank": "US",
-      "dec": true,
-      "t": "2026-10-28T18:00:00Z",
-      "d": "2026-10-28",
-      "title": "Federal Reserve issues FOMC statement",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-10-28T18:00:00Z"
     }
   ]
 }
