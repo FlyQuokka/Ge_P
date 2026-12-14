@@ -1,4 +1,4 @@
-# 全球新闻页（news.html）：每 3 小时读一次维基百科每天的要闻和各国央行官网的 RSS，写到 data/news/news.json
+# 全球新闻页（news.html）：大约每 3 小时读一次维基百科每天的要闻和各国央行官网的 RSS，写到 data/news/news.json
 # 放置位置：仓库里的 .github/workflows/update-news.yml
 #
 # 只读允许转载的来源，每次约 10 个请求；被拒绝（403、429）就保留旧数据，不重试、不绕过。
@@ -7,28 +7,62 @@ name: Update news
 
 on:
   schedule:
-    # 每 3 小时一次（UTC 0:50、3:50……= 珀斯 8:50、11:50……）。不放整点（GitHub 整点最忙），也避开每天 0:10 的完整更新
-    - cron: "50 */3 * * *"
-  # 允许在 GitHub 网页上手动点 "Run workflow" 立即运行
+    # 每小时的第 23 分钟看一眼，离上次更新不到 2 小时 45 分就直接结束，所以真正去读来源的还是大约每 3 小时一次。
+    # 为什么不直接写「每 3 小时」：GitHub 忙的时候会丢掉定时任务，2026-12-12 到 14 日每 3 小时那种写法两天只跑了 3 次
+    - cron: "23 * * * *"
+  # 允许在 GitHub 网页上手动点 "Run workflow" 立即运行（手动的总是会去读）
   workflow_dispatch:
 
 # 只给「改仓库内容」这一项权限（存新数据要用）
 permissions:
   contents: write
 
-# 和每天的完整更新（update-data.yml）排队运行，不同时改仓库
-concurrency:
-  group: ge-p-data
-  cancel-in-progress: false
-
 jobs:
+  # 先看上次更新是什么时候（news.json 里的 updated，每天的完整更新也会写它）
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - name: Updated in the last 2 h 45 min?
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          upd=$(gh api "repos/$GITHUB_REPOSITORY/contents/data/news/news.json?ref=main" -H "Accept: application/vnd.github.raw" 2>/dev/null | jq -r '.updated // empty' 2>/dev/null || true)
+          age=""
+          # 读不到就照常运行（注意 date -d "" 会给出现在，所以空的不能拿去算）
+          if [ -n "$upd" ]; then
+            t=$(date -d "$upd" +%s 2>/dev/null || true)
+            if [ -n "$t" ]; then age=$(( ( $(date +%s) - t ) / 60 )); fi
+          fi
+          echo "上次更新：${upd:-（读不到）}，${age:-?} 分钟前"
+          if [ -n "$age" ] && [ "$age" -lt 165 ]; then
+            echo "不到 2 小时 45 分，这次不用读"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   news:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # 和每天的完整更新（update-data.yml）排队运行，不同时改仓库
+    concurrency:
+      group: ge-p-data
+      cancel-in-progress: false
     steps:
       - name: Check out repository
         # 钉死在 v5.1.0 这个具体版本（和 update-data.yml 一样）
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
+        with:
+          # 取开始运行那一刻 main 的最新版本（排队等过每天的完整更新的话，触发那一刻的版本已经旧了）
+          ref: main
 
       # 某个来源读不到时脚本会报失败，但读到的照样保存（continue-on-error），连续失败由每天那一次记录
       - name: Update news (Wikipedia, central bank RSS)

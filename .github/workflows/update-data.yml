@@ -8,25 +8,62 @@ on:
     # 每天 UTC 0:10（= 珀斯早上 8:10）。2026-12-05 从早上 6 点改晚：新浪要到珀斯 7–8 点才出美股前一天的日 K，6 点运行美股总是晚一天。
     # 不放在整点：GitHub 整点最忙，定时任务常常推迟
     - cron: "10 0 * * *"
-  # 允许在 GitHub 网页上手动点 "Run workflow" 立即运行
+    # 后备时间（珀斯 10:37、13:43、17:19）：GitHub 忙的时候会把定时任务推迟好几个小时，甚至整个丢掉
+    # （2026-12-13 那次晚了 13 个小时）。今天已经更新过的话，后备这几次只看一眼就结束（见下面的 gate）
+    - cron: "37 2 * * *"
+    - cron: "43 5 * * *"
+    - cron: "19 9 * * *"
+  # 允许在 GitHub 网页上手动点 "Run workflow" 立即运行（手动的总是完整运行）
   workflow_dispatch:
 
 # 只给「改仓库内容」这一项权限（存新数据要用），其他权限（议题、拉取请求、包、部署……）都没有
 permissions:
   contents: write
 
-# 和每 3 小时的新闻更新（update-news.yml）排队运行，不同时改仓库（两边同时上传会互相冲突，这边的整天数据就存不进去）
-concurrency:
-  group: ge-p-data
-  cancel-in-progress: false
-
 jobs:
-  update:
+  # 先看今天（珀斯日期）是不是已经更新过：data/last_checked.txt 是每次完整更新最后写的时间
+  gate:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - name: Already updated today?
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          last=$(gh api "repos/$GITHUB_REPOSITORY/contents/data/last_checked.txt?ref=main" -H "Accept: application/vnd.github.raw" 2>/dev/null | head -c 40 | tr -d '\r\n' || true)
+          last_day=""
+          # 读不到就照常运行（注意 date -d "" 会给出今天，所以空的不能拿去算）
+          if [ -n "$last" ]; then last_day=$(TZ=Australia/Perth date -d "$last" +%F 2>/dev/null || true); fi
+          today=$(TZ=Australia/Perth date +%F)
+          echo "上次完整更新：${last:-（读不到）}（珀斯 ${last_day:-?}），今天：$today"
+          if [ -n "$last_day" ] && [ "$last_day" = "$today" ]; then
+            echo "今天已经更新过，这次不用再跑"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  update:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    # 和新闻更新（update-news.yml）排队运行，不同时改仓库（两边同时上传会互相冲突，这边的整天数据就存不进去）
+    concurrency:
+      group: ge-p-data
+      cancel-in-progress: false
     steps:
       - name: Check out repository
         # 钉死在 v5.1.0 这个具体版本（写版本号的话，别人改了 v5 标签就会换成别的代码；2026-12-10 防火墙一起加）
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
+        with:
+          # 取开始运行那一刻 main 的最新版本。不写的话取的是「触发那一刻」的版本：排队等新闻更新的时候，
+          # 新闻已经存了新的 news.json，这边再改同一个文件，上传时就会冲突、整天的数据存不进去
+          ref: main
 
       # ① 月度数据：realestate.com.au (PropTrack) Home Price Index，每月初发布
       - name: Update monthly data (realestate.com.au PropTrack)

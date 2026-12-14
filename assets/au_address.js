@@ -106,14 +106,18 @@
     const ac = new AbortController(), id = setTimeout(() => ac.abort(), ms);
     try { return await fetch(url, { ...opts, signal: ac.signal }); } finally { clearTimeout(id); }
   }
-  async function arcQuery(layerUrl, params, timeoutMs = 14000) {
+  // retryAfterTimeout = false：等满了还没回来就不再问第二遍（慢的服务器再问一遍通常一样慢）；连不上这类很快失败的照样再试一次
+  async function arcQuery(layerUrl, params, timeoutMs = 14000, retryAfterTimeout = true) {
     const u = new URL(`${layerUrl}/query`);
     const all = { f: "json", returnGeometry: false, outFields: "*", ...params };
     for (const [k, v] of Object.entries(all)) u.searchParams.set(k, typeof v === "object" ? JSON.stringify(v) : String(v));
     const send = () => u.href.length > 1800
       ? fetchTimeout(`${layerUrl}/query`, { method: "POST", body: u.searchParams }, timeoutMs)
       : fetchTimeout(u.href, {}, timeoutMs);
-    const res = await send().catch(() => new Promise(r => setTimeout(r, 800)).then(send));
+    const res = await send().catch(e => {
+      if (!retryAfterTimeout && e && e.name === "AbortError") throw e;
+      return new Promise(r => setTimeout(r, 800)).then(send);
+    });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const j = await res.json();
     if (j.error) throw new Error(j.error.message || "ArcGIS query error");
@@ -344,7 +348,18 @@
   async function searchVIC(subEntries, p) {
     const locs = [...new Set(subEntries.map(s => s.q || s.upper))];
     const inLoc = `locality_name IN (${locs.map(x => `'${sq(x)}'`).join(",")})`;
-    const q = where => arcQuery(EP.VIC_ADDR, { where, outFields: VIC_FIELDS, returnGeometry: true, outSR: 4326, resultRecordCount: 1000 });
+    // Vicmap 门牌服务有时很慢（2026-12-14 实测 11–15 秒才回来，原来等 14 秒就放弃、再问一遍，一个地址要转一分钟）：
+    // 给它 25 秒、等满了不再问第二遍；这次搜索里只要超时一次，后面的门牌查询就不再问它，直接用 OpenStreetMap 找
+    let vicSlow = false;
+    const q = async where => {
+      if (vicSlow) throw new Error("Vicmap timeout");
+      try {
+        return await arcQuery(EP.VIC_ADDR, { where, outFields: VIC_FIELDS, returnGeometry: true, outSR: 4326, resultRecordCount: 1000 }, 25000, false);
+      } catch (e) {
+        if (e && e.name === "AbortError") vicSlow = true;
+        throw e;
+      }
+    };
     const n = p.num ? parseInt(p.num, 10) : null;
     const un = p.unit && /^\d+$/.test(p.unit) ? parseInt(p.unit, 10) : null;
     let addrs = [];

@@ -313,8 +313,15 @@ def feed_items(key, bank, url, dec_re, keep)
     title = html_text(xml_field(it, "title")).sub(/\A\d{4}-\d{2}-\d{2}\s*-\s*/, "")   # 瑞士央行的标题前面带日期
     link  = xml_field(it, "link") || it[/<link[^>]*href="([^"]+)"/, 1] || it[/rdf:about="([^"]+)"/, 1]
     link  = CGI.unescapeHTML(link.to_s.strip).sub(%r{\A(https?://[^/]+)//+}, '\1/')   # 欧洲央行的网址有双斜线
+    # 这几家央行的网站都支持 https；日本央行的 RSS 2026-12-13 起从 http 改成 https，不统一的话同一条会因为网址变了出现两次
+    link  = link.sub(%r{\Ahttp://}i, "https://")
     next nil if title.empty? || link.empty?
     next nil if keep && !keep.call(title, link)
+    # BIS 的讲话标题不带讲话人（同一个听证会不同人讲，标题一模一样），讲话人在 dc:creator 里，照欧洲央行的写法放在前面
+    if key == "bis"
+      who = html_text(xml_field(it, "dc:creator").to_s)
+      title = "#{who}: #{title}" unless who.empty? || who.length > 80 || title.include?(who)
+    end
     ds = xml_field(it, "pubDate", "dc:date", "published", "updated").to_s.strip
     # 纯日期（YYYY-MM-DD）或 BIS 零点占位时间不强行当作精确 UTC 时刻，避免非 UTC 主机跨日偏移或页面显示假的 08:00
     if ds =~ /\A(\d{4}-\d{2}-\d{2})\z/ || (key == "bis" && ds =~ /\A(\d{4}-\d{2}-\d{2})T00:00:00(?:\.0+)?(?:Z|[+-]00:00)?\z/)
@@ -575,30 +582,40 @@ source("site") do
   list.size
 end
 
+# 比较网址时不管 http / https、结尾的斜线（日本央行 2026-12-13 把 RSS 里的网址从 http 改成 https，旧条目要认得出是同一条）
+def url_key(u)
+  u.to_s.sub(%r{\Ahttps?://}i, "").sub(%r{/\z}, "")
+end
+feed_src = FEEDS.map { |fd| fd[0] }
+
 old_by_id  = {}
 old_by_url = {}
 old_items.each do |x|
+  x["url"] = x["url"].sub(%r{\Ahttp://}i, "https://") if x["url"] && feed_src.include?(x["src"])
   old_by_id[x["id"]] = x
-  old_by_url[[x["src"], x["url"]]] ||= x if x["url"]
+  old_by_url[[x["src"], url_key(x["url"])]] ||= x if x["url"]
 end
 
 kept = old_items.reject do |x|
-  next true if fresh[x["src"]] && fresh[x["src"]].any? { |n| n["id"] == x["id"] || (n["url"] == x["url"] && FEEDS.any? { |fd| fd[0] == x["src"] }) }
+  next true if fresh[x["src"]] && fresh[x["src"]].any? { |n| n["id"] == x["id"] || (feed_src.include?(x["src"]) && url_key(n["url"]) == url_key(x["url"])) }
   rd = replace_days[x["src"]]
   rd && rd.include?(x["d"])
 end
 
 now_s = NOW.iso8601
-items = kept + fresh.values.flatten.map do |n|
-  o = old_by_id[n["id"]] || (n["src"].start_with?("wiki") ? old_by_url[[n["src"], n["url"]]] : nil)
+items = fresh.values.flatten.map do |n|
+  o = old_by_id[n["id"]] || (n["src"].start_with?("wiki") || feed_src.include?(n["src"]) ? old_by_url[[n["src"], url_key(n["url"])]] : nil)
   n["seen"] = o ? (o["seen"] || now_s) : now_s
   n
-end
+end + kept
 
-# 同一来源、同一网址只留一条（维基百科同一篇报道有时被两条引用，留先出现的）
+# 同一来源只留一条：维基百科按「同一天、同一句」，央行 RSS 按网址（不管 http / https），其他按 id；新读到的排在前面，所以留的是新的
 seen_key = {}
 items = items.select do |x|
-  k = x["src"].start_with?("wiki") ? [x["src"], x["d"], x["title"]] : [x["src"], x["id"]]
+  k = if x["src"].start_with?("wiki") then [x["src"], x["d"], x["title"]]
+      elsif feed_src.include?(x["src"]) && x["url"] then [x["src"], url_key(x["url"])]
+      else [x["src"], x["id"]]
+      end
   next false if seen_key[k]
   seen_key[k] = true
 end

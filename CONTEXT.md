@@ -139,7 +139,7 @@ Ge_P/                              ← 仓库根目录
 └── .github/
     └── workflows/
         ├── update-data.yml        ← 定时任务：每天运行一次
-        ├── update-news.yml        ← 定时任务：每 3 小时更新一次新闻（只改 data/news/，2026-12-12 加入）
+        ├── update-news.yml        ← 定时任务：大约每 3 小时更新一次新闻（每小时检查一次，只改 data/news/，2026-12-12 加入）
         └── site-guard.yml         ← 有人上传网页或程序时检查防火墙规则还在（只读，2026-12-10 加入）
 ```
 
@@ -148,7 +148,10 @@ Ge_P/                              ← 仓库根目录
 ## 怎么运作
 
 1. **每天 UTC 0:10（珀斯早上 8:10）**，GitHub Actions 运行 `update-data.yml`（2026-12-05 以前是 UTC 22:00 = 珀斯早上 6 点；改晚是因为新浪要到珀斯 7–8 点才出美股前一天的日 K。
-   不放整点是因为 GitHub 整点最忙，定时任务常常推迟）
+   不放整点是因为 GitHub 整点最忙，定时任务常常推迟）。
+   **备用时间**（2026-12-14 起）：另外在 UTC 2:37、5:43、9:19（珀斯 10:37、13:43、17:19）也各排一次。GitHub 忙的时候会把定时任务推迟很久或者干脆不跑
+   （12-13 那次推迟了 13 小时，12-14 早上那次到 UTC 6 点都没跑）。每次定时触发先跑一个很小的 `gate` 工作：读 `main` 上的 `data/last_checked.txt`，
+   珀斯今天已经跑成功过就跳过（`update` 显示 skipped），没跑过才真正更新。所以一天最多更新一次，哪一次先被 GitHub 跑起来就用哪一次。手动运行（Run workflow）不看这个，照样跑。
 2. 第 ① 步运行 `scripts/update_monthly.rb`，读取 PropTrack 最新一个月的数据（PropTrack 网页的图表；2026-11 起图表不更新了，
    我们的数据落后时改读 realestate.com.au 每月的房价报告文章，见下方第 ① 部分）：
    - 这个月的数据写进 `data/monthly.csv`（已有的月份覆盖，新月份追加 —— 所以历史会越积越长）
@@ -167,13 +170,16 @@ Ge_P/                              ← 仓库根目录
    第 ⑯ 步运行 `scripts/update_bonds.rb`（国债页：各国收益率、央行利率、通胀、政府债务、美债持有人，写到 `data/bonds/`，见「国债」一节），
    第 ⑰ 步运行 `scripts/update_rates.rb`（利率页：12 个央行的政策利率、通胀、10 年期、GDP、房价、澳洲房贷标准利率，写到 `data/rates/`，见「利率」一节；
    要排在第 ⑯ 步之后，因为日本、中国早年的 10 年期用 `data/bonds/monthly.csv`），
-   第 ⑱ 步运行 `scripts/update_news.rb`（新闻页；要排在第 ⑰ 步之后，因为央行利率变动读 `data/rates/summary.json`。平时另一个工作流 `update-news.yml` 每 3 小时也跑它，见「全球新闻」一节）
+   第 ⑱ 步运行 `scripts/update_news.rb`（新闻页；要排在第 ⑰ 步之后，因为央行利率变动读 `data/rates/summary.json`。平时另一个工作流 `update-news.yml` 大约每 3 小时也跑它，见「全球新闻」一节）
 7. 各步互不影响：一个失败，其他照常更新，失败的那一项保留旧数据不动。
    `scripts/track_failures.rb` 把每个数据源连续失败的天数记在 `data/run_status.json`；**连续失败 3 天**才让运行显示红色 ✗（GitHub 发邮件），
    偶尔一天的网站故障不再报警（2026-11-27 改，之前 11 月 16、19、24 日的三次失败都是外部网站临时故障）
 8. 自动提交（commit），GitHub Pages 随后自动重新发布
 9. **两个工作流排队运行**（2026-12-12 起）：`update-data.yml` 和 `update-news.yml` 都写了 `concurrency: group: ge-p-data`，同一时间只跑一个，另一个等着，免得两个同时往仓库推送；
    `update-news.yml` 推送前先 `git pull --rebase`。
+   2026-12-14 起 `concurrency` 写在真正更新的那个 job 上（不是整个工作流），这样 `gate` 不用排队，跳过的那次也不会占着队伍。
+   两个工作流的 `actions/checkout` 都写了 `ref: main`：不写的话，排队等了很久的运行拿到的是**触发那一刻**的旧版本，
+   中间另一个工作流已经推送了新数据，最后 `pull --rebase` 时同一个文件（例如 `data/news/news.json`）会冲突、推送失败。
 
 ## 数据来源
 
@@ -616,6 +622,8 @@ Ge_P/                              ← 仓库根目录
   页面里按州区分的地方尽量用这些设置（`R().crimeBy`、`R().zones`、`R().finder`、`R().edu`），不再写死 "NSW"。
   - 地图服务：Vicmap（`services-ap1.arcgis.com/P744lA0wf4LlBZ84`，页面里的 `LYV`）。**按地图上的点查很快，按编号或属性查地块很慢**（10–55 秒），
     所以找地址是：先在 Vicmap Address 按街道查（快），挑出最接近的 8 个，再按地址点查 Vicmap Property 拿地块范围。
+    Vicmap Address 有时整段变慢（2026-12-14 实测一次 11–15 秒）：页面给它 25 秒，等满了不再重问；同一次搜索里只要超时一次，
+    后面的门牌查询就不再问它，直接改用 OpenStreetMap（Nominatim）找（以前等 14 秒放弃、又重问，一个地址要转一分多钟）。
     地图上点选用 Vicmap_Property_Address（地块 + 地址，按点查）。同名的区地址库写成 "ASCOT (BALLARAT)"，`suburbs.json` 里的 `q` 就是这个名字。
   - Vicmap 的网址长度有限：带整块地边界的查询太长会返回 404，所以 `arcQuery` 网址超过 1800 个字符时改用表单（POST）发送（所有州通用）。
   - 检查：owners corporation（Vicmap Parcel：同一个 plan 有 lot "CM…" 公共部分，或旧的 SP / RP plan）、洪水（规划覆盖区 LSIO / SBO / FO / RFO）、
@@ -833,6 +841,7 @@ Ge_P/                              ← 仓库根目录
   **2026-12-10（网站防火墙）起**：各页自己的程序搬进 `assets/pages/<页名>.js`，都从 `?v=1` 开始；`assets/apply_lang.js` 是 `?v=1`（10 个页面引用）。
   **2026-12-11（房价页各区房价）起**：`assets/pages/houseprices.js` 是 `?v=2`（各城市表格的城市名改成按钮），新加 `assets/pages/houseprices_suburbs.js?v=1`（都只有房价页引用）。
   **2026-12-12（全球新闻页）起**：`tools.js` 是 `?v=16`、`site.js` 是 `?v=8`（导航和首页加「新闻」，`site.js` 加了 `news` 图标；12 个页面都改了）；`assets/pages/index.js` 是 `?v=2`（首页新闻卡片），新加 `assets/pages/news.js?v=1`。
+  **2026-12-14（运行检查）起**：`au_address.js` 是 `?v=9`（只有风水页引用）。
   改了 `assets/pages/` 里的文件，同样把引用它那一页的版本号加 1。
 - **加一个新工具**（例如股票）：① 新建页面（照着现有页面的开头和 header）；② 在 `tools.js` 的 `GEP_PAGES` 加一行，`GEP_TOOLS` 里那一项改成 `live` 并填上 `href`；
   ③ 想在首页卡片上显示数字，就在 `index.html` 的 `METRICS` 里加一个同名函数；④ 需要每天更新数据的话，照着其他 `scripts/update_*.rb` 写脚本，
@@ -1310,13 +1319,17 @@ Nominatim（使用规定：每秒最多 1 次、不能做输入联想，所以�
 - **中文维基**：读本月（月初几天也读上个月）的「YYYY年M月」页，按「M月D日」分天；来源名优先取 `<i>` 里的报纸名，其次取链接后面的站名，都没有就用网址的域名。分类按关键词。
 - **央行 RSS**：每个来源一行 `FEEDS`（代码、地区、网址、利率决定的标题规则）。日本央行的 RSS 什么都有，只留货币政策、政策委员会、总裁、短观、展望报告这几类。
   利率决定（例如「FOMC statement」「Monetary policy assessment」）标 `dec: true`，同时算「财经」。
+  网址统一成 `https://`（2026-12-13 起日本央行的 RSS 从 http 改成 https，不统一的话同一条会出现两次）；合并和去重比较网址时不看 `http(s)://` 和最后的 `/`。
+  BIS 讲话的标题不带讲话人，讲话人在 `dc:creator` 里，2026-12-14 起照欧洲央行的写法放在前面（「Denis Beau: Innovation in payments and finance」）。
 - **本站数据**：`data/rates/summary.json` 里最近 45 天的利率变动（日期是**生效日**，页面上写「生效」）；股票指数涨跌 ≥2% 或创 52 周新高新低、
   黄金 ≥2.5%、布伦特 ≥4%、澳元 ≥1%、人民币 ≥0.5%、美国 10 年期 ≥15 个基点，各一条；每天一条「市场一览」。链接到本站对应的页面。
 - **合并**：英文维基、中文维基按天整天替换；RSS 新旧合并（同一个 id 或同一个网址只留新的）；`seen` 沿用旧的。普通新闻留 7 天，央行网站的消息（不含讲话）留 45 天。
 - **下载**：维基百科用 `Ge_P-data-updater/1.0 (https://flyquokka.github.io/Ge_P/; …)`（Wikimedia 要求写网站地址，这是公开的网站地址，不是个人信息），RSS 用 `Mozilla/5.0`。
   网络错误和 5xx 隔 10 / 30 秒再试（共 3 次）；**4xx（403、404、429）不重试**，那个来源这次算失败、保留旧数据。任何来源失败脚本就以 1 结束（读到的照样保存）；一条都没有就不写文件。
-- **工作流**：`update-news.yml` 每 3 小时（UTC 0:50、3:50……）跑一次，只提交 `data/news/`；失败不发邮件。每天的 `update-data.yml` 第 ⑱ 步也跑一次，
-  `track_failures.rb` 的 `news` 记连续失败天数（连续 3 天才报警）。两个工作流排队运行（`concurrency: ge-p-data`）。
+- **工作流**：`update-news.yml` 只提交 `data/news/`；失败不发邮件。每天的 `update-data.yml` 第 ⑱ 步也跑一次，
+  `track_failures.rb` 的 `news` 记连续失败天数（连续 3 天才报警）。两个工作流排队运行（`concurrency: ge-p-data`，写在 job 上）。
+  2026-12-14 起：每小时第 23 分触发一次（原来是每 3 小时的第 50 分，但 GitHub 12-12 到 12-14 两天只跑了 3 次）；先跑 `gate` 读 `main` 上 `news.json` 的 `updated`，
+  **不到 165 分钟就跳过**，所以实际还是大约每 3 小时更新一次，只是 GitHub 漏掉一次也很快补上。读不到时照样更新；手动运行不看这个。checkout 写了 `ref: main`。
 - **网页不连外网**：页面只读本站的 `data/news/news.json`、`data/rates/summary.json`、`data/fx/calendar.json`，防火墙不用加新网址。
 
 ### 页面（`news.html` + `assets/pages/news.js`）
@@ -1552,6 +1565,21 @@ ruby scripts/update_longrun.rb
   塔州的 11 项检查、SES 全州洪水图按点查、学校名单网页现查、没有犯罪数据时的说明；首页找房卡片变成 6 个州；`tools.js` 升到 `?v=4`。
 - 2026-11-29：全站加入中英文切换（新增 `assets/i18n.js`；四个页面、`site.js`、`site.css`、`tools.js`、`fengshui.js`、`events.json`、`cities.json` 加了英文），
   共用文件升到 `?v=3`；找房页手机上选州按钮放不下（看不到「南澳」）的问题修好了。
+- 2026-12-14（一，运行检查）：用户要求「检查一下目前运行有无错误，有无新的 bug，全部都修复」。
+  **查了什么**：GitHub 上的运行（每天的 #47、#48 成功；「Update news」1–3 次成功；12-12 的审计提交 236fefc 的 Site guard 成功）；`data/run_status.json`（18 个来源连续失败天数都是 0）；
+  数据抽查（国债收益率没有怪数，各国最新日期正常，新闻 190 条没有重复 id、没有残留 HTML）；线上 12 个页面中文电脑版、英文手机 375 宽（控制台没有错误，没有超出屏幕，
+  只有本来就能左右滑的按钮条）；审计提交 236fefc 里新闻部分的改动逐条看过，没发现新问题。另外点了房价页 `#area=` 直接打开某个区、买房 / 租房来回切换、
+  风水页按地址找（西澳、新州、维州各一个公开地址）、命理页排盘（大运、流年）。
+  **找到并修好的（本机，未上传）**：
+  ① **GitHub 定时任务漏跑、晚跑**：12-13 的每天更新推迟了 13 小时才跑，12-14 早上那次到 UTC 6 点还没跑；新闻工作流两天只跑了 3 次（应该 16 次左右）。
+  GitHub 状态页没有故障，是 GitHub 忙时的常见现象。`update-data.yml` 加三个备用时间 + `gate`（今天已经跑过就跳过）；`update-news.yml` 改成每小时检查、不到 165 分钟就跳过。
+  ② **排队后用旧版本**：checkout 没写 `ref`，排队久的运行用触发时的旧提交，推送时 `news.json` 可能冲突；两个工作流都加了 `ref: main`，`concurrency` 移到 job 上。
+  ③ **日本央行新闻重复**：它的 RSS 12-13 起从 http 改成 https，同一条出现两次；`update_news.rb` 网址统一成 https，比较网址不看协议和最后的 `/`。
+  ④ **BIS 讲话没写是谁讲的**：标题前加上讲话人（`dc:creator`）。
+  ⑤ **风水页维州地址一直转圈**：Vicmap 门牌服务慢时每次等 14 秒放弃又重问，「1 Spring Street, Melbourne」转了 80 多秒才出来；改成等 25 秒、不重问、
+  超时一次后直接用 OpenStreetMap（模拟 Vicmap 不回应时 25 秒出结果），`au_address.js?v=9`。
+  本机测试（localhost:8765）：新闻页央行利率「官员讲话（BIS）」标题带讲话人，日本央行没有重复，控制台没有错误；风水页维州地址正常时 1 秒出结果；
+  两个工作流的 YAML 能读、`gate` 的 8 种情况用假的 `gh`/`date` 模拟过都对；`site_guard.rb check` 通过。本机和线上浏览器存的东西测试前备份、测试后还原（4 项，核对过一样）。
 - 2026-12-12（六，全球新闻页）：主会话交来的任务：新做「全球新闻」页（热点、政治、财经、各国央行利率决定），用户以前最常看同花顺 7×24，条件是「要不被禁止的拿」「数据刷新不用那么频繁，不被干扰即可」。
   先查了每个来源的 robots.txt、使用条款和官方 RSS / API（结果见「全球新闻」一节的表）：同花顺、中新网、财联社、半岛、法国 24、FT 中文网、联合国新闻、人民银行条款或 robots 不允许，
   加拿大央行、新西兰储备银行回 403、GDELT 回 429（都没有重试或绕过），人民日报和新华社的 RSS 停更；最后只用维基百科（中英文）、六个央行 / BIS 的官网 RSS 和本站自己的数据。
