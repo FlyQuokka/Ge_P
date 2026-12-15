@@ -1,61 +1,97 @@
 {
-  "updated": "2026-12-15T03:50:06Z",
+  "updated": "2026-12-15T04:25:37Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 16,
-      "at": "2026-12-15T03:50:06Z",
-      "last_ok": "2026-12-15T03:50:06Z"
+      "n": 17,
+      "at": "2026-12-15T04:25:37Z",
+      "last_ok": "2026-12-15T04:25:37Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 16,
-      "at": "2026-12-15T03:50:06Z",
-      "last_ok": "2026-12-15T03:50:06Z"
+      "at": "2026-12-15T04:25:37Z",
+      "last_ok": "2026-12-15T04:25:37Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-15T03:50:06Z",
-      "last_ok": "2026-12-15T03:50:06Z"
+      "at": "2026-12-15T04:25:37Z",
+      "last_ok": "2026-12-15T04:25:37Z"
     },
     "fed": {
       "ok": true,
-      "n": 15,
-      "at": "2026-12-15T03:50:06Z",
-      "last_ok": "2026-12-15T03:50:06Z"
+      "n": 5,
+      "at": "2026-12-15T04:25:37Z",
+      "last_ok": "2026-12-15T04:25:37Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-15T03:50:06Z",
-      "last_ok": "2026-12-15T03:50:06Z"
+      "at": "2026-12-15T04:25:37Z",
+      "last_ok": "2026-12-15T04:25:37Z"
     },
     "boj": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-15T03:50:06Z",
-      "last_ok": "2026-12-15T03:50:06Z"
+      "at": "2026-12-15T04:25:37Z",
+      "last_ok": "2026-12-15T04:25:37Z"
     },
     "snb": {
       "ok": true,
-      "n": 20,
-      "at": "2026-12-15T03:50:06Z",
-      "last_ok": "2026-12-15T03:50:06Z"
+      "n": 7,
+      "at": "2026-12-15T04:25:37Z",
+      "last_ok": "2026-12-15T04:25:37Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-15T03:50:06Z",
-      "last_ok": "2026-12-15T03:50:06Z"
+      "at": "2026-12-15T04:25:37Z",
+      "last_ok": "2026-12-15T04:25:37Z"
     },
     "site": {
       "ok": true,
-      "n": 6,
-      "at": "2026-12-15T03:50:06Z",
-      "last_ok": "2026-12-15T03:50:06Z"
+      "n": 8,
+      "at": "2026-12-15T04:25:37Z",
+      "last_ok": "2026-12-15T04:25:37Z"
+    },
+    "boe": {
+      "ok": true,
+      "n": 21,
+      "at": "2026-12-15T04:25:37Z",
+      "last_ok": "2026-12-15T04:25:37Z"
+    },
+    "boc": {
+      "ok": true,
+      "n": 4,
+      "at": "2026-12-15T04:25:37Z",
+      "last_ok": "2026-12-15T04:25:37Z"
+    },
+    "rbnz": {
+      "ok": true,
+      "n": 11,
+      "at": "2026-12-15T04:25:37Z",
+      "last_ok": "2026-12-15T04:25:37Z"
+    },
+    "un_zh": {
+      "ok": true,
+      "n": 30,
+      "at": "2026-12-15T04:25:37Z",
+      "last_ok": "2026-12-15T04:25:37Z"
+    },
+    "un_en": {
+      "ok": true,
+      "n": 30,
+      "at": "2026-12-15T04:25:37Z",
+      "last_ok": "2026-12-15T04:25:37Z"
+    },
+    "wto": {
+      "ok": true,
+      "n": 7,
+      "at": "2026-12-15T04:25:37Z",
+      "last_ok": "2026-12-15T04:25:37Z"
     }
   },
   "items": [
@@ -71,7 +107,7 @@
       "d": "2026-12-14",
       "title": "Tankan (Dec.): Comprehensive Data Set",
       "url": "https://www.boj.or.jp/en/statistics/tk/tankan12b.htm",
-      "seen": "2026-12-15T03:50:06Z",
+      "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-14T23:50:00Z"
     },
     {
@@ -86,7 +122,7 @@
       "d": "2026-12-14",
       "title": "ECB selects design for new euro banknotes",
       "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
-      "seen": "2026-12-15T03:50:06Z",
+      "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-14T16:40:00Z"
     },
     {
@@ -101,7 +137,7 @@
       "d": "2026-12-14",
       "title": "ECB adopts opinions on appointment of its future President and two Executive Board members",
       "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
-      "seen": "2026-12-15T03:50:06Z",
+      "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-14T15:00:00Z"
     },
     {
@@ -120,8 +156,8 @@
           "https://www.sankei.com/article/20261214-OPF3U5JNDBMNTN45PQXDWTYXMI/?outputType=asynd"
         ]
       ],
-      "seen": "2026-12-14T14:14:44Z",
-      "k": "2026-12-14T14:14:44Z"
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
     },
     {
       "id": "wz-2a69d0adbe5d",
@@ -139,31 +175,28 @@
           "https://www.xinhuanet.com/20261214/b7bed2e4e5b645b08e44b106f40dc4a7/c.html"
         ]
       ],
-      "seen": "2026-12-14T14:14:44Z",
-      "k": "2026-12-14T14:14:44Z"
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
     },
     {
-      "id": "we-c1ff0e7a7d28",
+      "id": "we-ff1eb6f06d7b",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
-        "hot",
-        "politics"
+        "hot"
       ],
-      "sec": "politics",
+      "sec": "arts",
       "d": "2026-12-14",
-      "title": "In preliminary results from yesterday's election in Moldova's unrecognized separatist region of Transnistria, deputy prime minister Vitali Neagu is elected as president.",
-      "url": "https://www.reuters.com/world/separatist-moldovan-region-elects-deputy-pm-new-leader-2026-12-14/",
+      "title": "Merriam-Webster declares the word \"agency\" their word of the year for 2026.",
+      "url": "https://apnews.com/article/merriam-webster-word-of-year-2026-agency-521f09e8a7aa486c13096bd8017b6b31",
       "via": [
         [
-          "Reuters",
-          "https://www.reuters.com/world/separatist-moldovan-region-elects-deputy-pm-new-leader-2026-12-14/"
+          "AP",
+          "https://apnews.com/article/merriam-webster-word-of-year-2026-agency-521f09e8a7aa486c13096bd8017b6b31"
         ]
       ],
-      "topic": "2026 Transnistrian presidential election",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Transnistrian_presidential_election",
-      "seen": "2026-12-14T14:14:44Z",
-      "k": "2026-12-14T14:14:44Z"
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
     },
     {
       "id": "we-e98987e979e1",
@@ -185,7 +218,7 @@
       ],
       "topic": "2026 G20 Miami summit",
       "topic_url": "https://en.wikipedia.org/wiki/2026_G20_Miami_summit",
-      "seen": "2026-12-15T03:50:06Z",
+      "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-14T12:00:00Z"
     },
     {
@@ -207,7 +240,7 @@
       ],
       "topic": "2026–2027 El Niño event",
       "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
-      "seen": "2026-12-15T03:50:06Z",
+      "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-14T12:00:00Z"
     },
     {
@@ -234,7 +267,7 @@
       ],
       "topic": "Islamic terrorism in Europe · Terrorism in Norway",
       "topic_url": "https://en.wikipedia.org/wiki/Islamic_terrorism_in_Europe",
-      "seen": "2026-12-15T03:50:06Z",
+      "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-14T12:00:00Z"
     },
     {
@@ -255,7 +288,30 @@
           "https://www.khaleejtimes.com/uae/transport/dubai-air-taxi-flies-airport-to-dubai-marina-route-in-trial-flight-2"
         ]
       ],
-      "seen": "2026-12-15T03:50:06Z",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "we-c1ff0e7a7d28",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-14",
+      "title": "In preliminary results from yesterday's election in Moldova's unrecognized separatist region of Transnistria, deputy prime minister Vitali Neagu is elected as president.",
+      "url": "https://www.reuters.com/world/separatist-moldovan-region-elects-deputy-pm-new-leader-2026-12-14/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/separatist-moldovan-region-elects-deputy-pm-new-leader-2026-12-14/"
+        ]
+      ],
+      "topic": "2026 Transnistrian presidential election",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Transnistrian_presidential_election",
+      "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-14T12:00:00Z"
     },
     {
@@ -275,7 +331,7 @@
           "https://www.france24.com/en/live-news/20261214-dozens-of-sea-turtles-wash-up-dead-on-philippine-shores"
         ]
       ],
-      "seen": "2026-12-15T03:50:06Z",
+      "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-14T12:00:00Z"
     },
     {
@@ -295,7 +351,203 @@
           "https://newsinfo.inquirer.net/2357632/6-including-7-year-old-boy-dead-in-nueva-ecija-fire/"
         ]
       ],
-      "seen": "2026-12-15T03:50:06Z",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "un_zh-c8feda0f36aa",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-14T12:00:00Z",
+      "d": "2026-12-14",
+      "title": "禁化武组织向安理会通报：叙利亚又发现两枚疑似化学炸弹",
+      "sum": "全球化学武器监督机构负责人周一向安理会通报称，叙利亚当局又发现了两枚大型化学炸弹，其类型与2017年对汗谢洪镇致命沙林毒气袭击中所用的炸弹相同，并称赞此项工作是“多边主义付诸实践的成功范例”。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143357",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "un_zh-9787a861decc",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-14T12:00:00Z",
+      "d": "2026-12-14",
+      "title": "儿基会：拉美和加勒比地区儿童凶杀率是全球平均水平的3倍多",
+      "sum": "联合国儿童基金会周一发布最新《儿童警报》报告指出，拉丁美洲和加勒比地区儿童及青少年凶杀率是全球平均水平的3倍多。武装暴力正在严重影响该地区儿童的生活，使他们面临被杀害、招募、剥削、性暴力、流离失所和恐吓等风险。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143359",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "un_zh-96f3bd1f3dd3",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-14T12:00:00Z",
+      "d": "2026-12-14",
+      "title": "联大向即将离任的秘书长古特雷斯致敬：肯定其十年来对联合国的贡献",
+      "sum": "联合国大会周一举行全会，向即将离任的联合国秘书长古特雷斯致敬，并通过决议，高度评价他过去十年来为联合国所作的不懈努力和无私奉献，肯定他在履行职责过程中展现的专业素养、坚定奉献精神和领导力。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143358",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "un_zh-54f51ad90dcc",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-14T12:00:00Z",
+      "d": "2026-12-14",
+      "title": "【专题报道】深度伪造：眼见不再为实，谁来守护真相？",
+      "sum": "一名学生拒绝向同学发送裸露照片，却发现自己的色情影像已经在学校传播。她从未拍摄或发送过这样的照片。是有人在利用人工智能将她的一张普通照片篡改成色情影像，并以此对她进行羞辱和威胁。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143353",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "un_zh-466fbba921d4",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-14T12:00:00Z",
+      "d": "2026-12-14",
+      "title": "国际劳工组织：农业工人收入低于整体经济水平",
+      "sum": "国际劳工组织周一发布的一份新报告指出，尽管农业部门占全球就业总量的四分之一以上，但农业工人的收入仍远低于整体经济水平。报告强调，农业就业普遍存在收入低且不稳定、工作条件恶劣和社会保护不足等问题，亟需采取政策措施改善农业工人的生计，特别是小农户和妇女的处境。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143356",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "un_zh-2409e812bcf8",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-14T12:00:00Z",
+      "d": "2026-12-14",
+      "title": "安理会审议乌克兰局势：平民伤亡上升 儿童和弱势群体面临严峻冬季危机",
+      "sum": "联合国高级官员周一在安理会审议乌克兰局势时表示，战争持续近四年来，平民伤亡不断增加，能源基础设施和民用设施遭到袭击，严冬进一步加剧人道主义危机。他们呼吁各方保护平民和民用设施，确保人道主义援助准入，并通过外交努力结束战争。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143355",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "un_en-656bd5efa0d9",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-14T12:00:00Z",
+      "d": "2026-12-14",
+      "title": "Escalating violence in Sudan’s Blue Nile displaces thousands",
+      "sum": "Insecurity in Sudan’s Blue Nile state has displaced more than 257,000 people this year, roughly half of them children, the UN Children’s Fund, UNICEF, said on Monday in an update.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168997",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "un_en-5b5545fe096f",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-14T12:00:00Z",
+      "d": "2026-12-14",
+      "title": "‘Imperfect, yes. But indispensable’: Guterres reflects on a decade leading the UN",
+      "sum": "As he prepares to step down after a decade at the helm of the United Nations, Secretary-General António Guterres addressed the General Assembly on Monday, reflecting on his work, the state of the world and the future of…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169000",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "un_en-4def2f912913",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-14T12:00:00Z",
+      "d": "2026-12-14",
+      "title": "Syria finds two more suspected chemical bombs, watchdog tells Security Council",
+      "sum": "Syrian authorities have found two more large chemical bombs of the type used in the deadly 2017 sarin attack on Khan Shaykhun, the head of the global chemical weapons watchdog told the UN Security Council on Monday…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169002",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "un_en-3a31f952eace",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-14T12:00:00Z",
+      "d": "2026-12-14",
+      "title": "Security Council LIVE: Ukraine under fire",
+      "sum": "Russian attacks are ramping up, with intensifying drone attacks and strikes on civilians and growing casualties and widespread damage. On Monday, the Security Council heard the latest briefings on developments on the…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168998",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "un_en-37947dbe7fae",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-14T12:00:00Z",
+      "d": "2026-12-14",
+      "title": "World News in Brief: Ukraine war ‘waged against civilians’, DR Congo fighting disrupts health care, Afghanistan winter hardship",
+      "sum": "The human cost of Russia’s full-scale invasion of Ukraine has now reached its highest level since 2022, UN human rights chief Volker Türk said at the Interactive Dialogue on the human rights situation in Ukraine on…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169001",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "un_en-249060132119",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-14T12:00:00Z",
+      "d": "2026-12-14",
+      "title": "El Niño threatens more than 2 million children in Burundi",
+      "sum": "In Burundi, more than two million children face growing threats from El Niño-driven flooding, displacement and disease.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168996",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "un_en-07dbce725ba1",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-14T12:00:00Z",
+      "d": "2026-12-14",
+      "title": "Serbia: UN official calls for investigation after deadly blast",
+      "sum": "Senior United Nations officials have expressed solidarity with Serbia in the wake of the deadly blast at a military explosives factory near the capital, Belgrade, this past weekend, offering emergency assistance and…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168995",
+      "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-14T12:00:00Z"
     },
     {
@@ -310,7 +562,7 @@
       "d": "2026-12-14",
       "title": "SNB adjusts remuneration of sight deposits",
       "url": "https://www.snb.ch/en/publications/communication/press-releases/2026/pre_20261214",
-      "seen": "2026-12-14T14:14:44Z",
+      "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-14T08:30:00Z"
     },
     {
@@ -325,7 +577,7 @@
       "d": "2026-12-13",
       "title": "Tankan (Dec.): Summary and Outline",
       "url": "https://www.boj.or.jp/en/statistics/tk/tankan12a.htm",
-      "seen": "2026-12-14T14:14:44Z",
+      "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-13T23:50:00Z"
     },
     {
@@ -475,7 +727,7 @@
           "https://english.news.cn/20261214/afcb2c4020cb4db9b3998cdb9ea9c917/c.html"
         ]
       ],
-      "seen": "2026-12-15T03:50:06Z",
+      "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-13T12:00:00Z"
     },
     {
@@ -498,7 +750,7 @@
       ],
       "topic": "2026 Bangladesh political violence",
       "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-14T14:14:44Z",
+      "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-13T12:00:00Z"
     },
     {
@@ -520,7 +772,37 @@
       ],
       "topic": "2026 Huining earthquake",
       "topic_url": "https://en.wikipedia.org/wiki/2026_Huining_earthquake",
-      "seen": "2026-12-14T14:14:44Z",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-13T12:00:00Z"
+    },
+    {
+      "id": "un_zh-6eae95ffa7b0",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-13T12:00:00Z",
+      "d": "2026-12-13",
+      "title": "古特雷斯对塞尔维亚军工厂爆炸事故造成人员伤亡表示哀悼",
+      "sum": "联合国秘书长古特雷斯周日通过发言人发表声明，对塞尔维亚首都贝尔格莱德附近一座军工厂发生爆炸、造成重大人员伤亡表示深切悲痛，并向遇难者家属以及塞尔维亚人民和政府致以诚挚慰问。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143352",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-13T12:00:00Z"
+    },
+    {
+      "id": "un_en-e7de6cd8265e",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-13T12:00:00Z",
+      "d": "2026-12-13",
+      "title": "Treating malnutrition, one child at a time in central Haiti",
+      "sum": "Around the village of Cange, Haiti, the hills are thick with vegetation, but greenery does not fill a plate.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168986",
+      "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-13T12:00:00Z"
     },
     {
@@ -644,7 +926,7 @@
           "https://www.nikkei.com/article/DGXZQOCB122BJ0S6A211C2000000/"
         ]
       ],
-      "seen": "2026-12-14T14:14:44Z",
+      "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-12T12:00:00Z"
     },
     {
@@ -800,6 +1082,52 @@
       "topic": "2026–27 ISU Grand Prix of Figure Skating · 2026–27 Grand Prix of Figure Skating Final",
       "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_ISU_Grand_Prix_of_Figure_Skating",
       "seen": "2026-12-13T06:07:03Z",
+      "k": "2026-12-12T12:00:00Z"
+    },
+    {
+      "id": "un_zh-67eb37d26122",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-12T12:00:00Z",
+      "d": "2026-12-12",
+      "title": "【专题报道 | 前方视野】人工智能介入核武器决策：人类能否守住核战争的最后防线？",
+      "sum": "据报道，2026年春季，美国与伊朗发生军事冲突期间，一名美国情报分析人员使用人工智能聊天机器人处理六份信号情报。人工智能随后给出了一个令人震惊的结论：一艘船正在通过霍尔木兹海峡，船上载有与伊朗核武器计划有关的部件。这一错误情报险些导致美国军方采取行动。当错误最终被发现时，美方的军事飞机已经升空。这一事件促使人们重新审视一个重要问题：如果人工智能在情报分析中出现错误，是否可能导致军事误判和冲突升级、甚至引发核战争？本期《前方视野》就让我们…",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143351",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-12T12:00:00Z"
+    },
+    {
+      "id": "un_en-78c542f4cb95",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-12T12:00:00Z",
+      "d": "2026-12-12",
+      "title": "‘More than a seat at the table’: Young people push for influence at first UN Youth Townhall",
+      "sum": "More than 47,000 people applied to attend the first-ever UN Youth Townhall in Germany. For those who made it, the message was clear: young people want more than an invitation to speak. They want a say in shaping the…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168994",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-12T12:00:00Z"
+    },
+    {
+      "id": "un_en-0c6ebfd92e0c",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-12T12:00:00Z",
+      "d": "2026-12-12",
+      "title": "Bringing war-torn Gaza’s historic Firas Market back to life",
+      "sum": "Palestinians of all ages are eagerly anticipating the re-opening of Gaza City’s historic Firas Market, which turned into a waste and debris dump during the devastating two-year-long Hamas-Israel war.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168987",
+      "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-12T12:00:00Z"
     },
     {
@@ -1101,6 +1429,203 @@
       "k": "2026-12-11T12:00:00Z"
     },
     {
+      "id": "un_zh-c356aa1aece3",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-11T12:00:00Z",
+      "d": "2026-12-11",
+      "title": "联合国官员：叙利亚政治过渡和重建仍面临重大挑战",
+      "sum": "联合国高级官员周五向安理会通报叙利亚局势时表示，阿萨德政权倒台两年来，叙利亚在政治过渡、国际关系恢复和难民返乡方面取得进展，但政治包容、安全保障、司法问责和经济复苏仍面临重大挑战。目前，该国有超过1560万人需要人道主义援助。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143347",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "un_zh-adca7a50f631",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-11T12:00:00Z",
+      "d": "2026-12-11",
+      "title": "联合国警告：苏丹冲突外溢加剧中非地区安全风险",
+      "sum": "联合国秘书长中非问题特别代表兼联合国中部非洲区域办事处主任苏埃夫周五向安理会通报中非局势时警告，苏丹冲突正在加剧中非地区的安全和人道主义压力，乍得和中非共和国尤其面临跨境袭击、难民涌入和社区紧张局势等挑战。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143344",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "un_zh-a7eea8f31f1f",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-11T12:00:00Z",
+      "d": "2026-12-11",
+      "title": "世卫组织：高收入国家人均公共卫生支出是低收入国家的300多倍",
+      "sum": "世界卫生组织最新报告指出，全球公共卫生资金差距持续扩大，正危及全民健康覆盖的进程。2024年，高收入国家政府人均卫生支出平均为2814美元，而低收入国家仅为9美元，两者相差超过300倍。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143345",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "un_zh-65a162998042",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-11T12:00:00Z",
+      "d": "2026-12-11",
+      "title": "【子午播报】2026年12月11日",
+      "sum": "纽约时间零点，北京时间13点，欢迎收看《联合国子午播报》。本期节目您将看到，古特雷斯表示，安理会“瘫痪”导致下一任秘书长人选久拖未决；八十年前的今天，联合国儿童基金会成立；二十美元，在联合国市集能淘到什么礼物？挑战开始！",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143342",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "un_zh-629e379edbb6",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-11T12:00:00Z",
+      "d": "2026-12-11",
+      "title": "【世界进行时】2026年12月11日",
+      "sum": "本期要点：安理会审议伊朗核问题，中俄与美英法德立场分歧明显；联合国敦促缅甸落实国际法院裁决，追究针对罗兴亚人的种族灭绝责任；古特雷斯：安理会陷于“瘫痪”，联合国新秘书长人选久拖未决；伊朗抗议活动一周年：人权高专对镇压加剧、死刑激增和经济困境表示关切；刚果（金）东部冲突升级，两名援助人员遇害冲击埃博拉防控；联合国发起370亿美元2027年人道主义援助募捐呼吁；2026年前九个月全球国际游客抵达量增长1.3%。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143349",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "un_zh-4ec065e5cc79",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-11T12:00:00Z",
+      "d": "2026-12-11",
+      "title": "难民署：资金短缺加剧，数百万人将面临严冬考验",
+      "sum": "联合国难民署周五表示，乌克兰、叙利亚、阿富汗和黎巴嫩境内的数百万难民和境内流离失所者，包括许多返乡家庭，将不得不在受损房屋、帐篷和临时庇护所中度过又一个寒冬。严重的资金短缺正在削弱为他们提供冬季保护的能力。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143346",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "un_zh-12040ea93011",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-11T12:00:00Z",
+      "d": "2026-12-11",
+      "title": "古特雷斯：塞浦路斯问题谈判进程取得进展 希土双方同意增设新过境点",
+      "sum": "联合国秘书长古特雷斯周四表示，塞浦路斯希族塞人和土族塞人社区领导人已就增设四个过境点达成协议，并同意在三个月内汇报谈判进展。这是双方在建立信任措施方面取得的一项重要进展。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143343",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "un_en-f93a781746e1",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-11T12:00:00Z",
+      "d": "2026-12-11",
+      "title": "Ukraine: WHO delivers trauma kits amid spike in casualties",
+      "sum": "Amid a spike in Russian attacks on civilians in Ukraine, the UN World Health Organization (WHO) began delivering more than 1,100 emergency surgery kits on Friday to key medical facilities to treat injured patients…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168984",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "un_en-bfb29d3d6045",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-11T12:00:00Z",
+      "d": "2026-12-11",
+      "title": "‘The world can change’: Children take centre stage as UNICEF turns 80",
+      "sum": "Why can some children go to school while others cannot? Why do some children have plenty to eat while others go hungry? Why do children have to suffer because of wars they are powerless to stop? These are the questions…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168992",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "un_en-80ba893bfda8",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-11T12:00:00Z",
+      "d": "2026-12-11",
+      "title": "World News in Brief: Violence escalates in Haiti, three-digit global health spending inequality, human rights experts under attack",
+      "sum": "Escalating armed violence in Haiti’s capital, Port-au-Prince, and the neighbouring commune of Carrefour is forcing thousands to flee their homes, while leaving others trapped without access to essential services, the UN…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168993",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "un_en-7cb75d14ab51",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-11T12:00:00Z",
+      "d": "2026-12-11",
+      "title": "Security Council LIVE: Syria’s fragile progress",
+      "sum": "Syria continues to grapple with peace, humanitarian needs and a fragile security landscape two years after the fall of the Bashar Al-Assad regime following more than a decade of war. The Security Council heard the…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168990",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "un_en-6b10887188ba",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-11T12:00:00Z",
+      "d": "2026-12-11",
+      "title": "DR Congo: Ebola cases top 13,000 as fighting hampers response",
+      "sum": "Fighting and artillery fire near a displacement camp in the eastern Democratic Republic of the Congo (DRC) are hampering efforts to contain an Ebola outbreak that has surpassed 13,000 confirmed cases.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168991",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "un_en-4bb6754c5269",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-11T12:00:00Z",
+      "d": "2026-12-11",
+      "title": "Security Council LIVE: Armed violence wreaking havoc in Central Africa",
+      "sum": "The UN Security Council heard on Friday the latest updates on efforts to tackle the scourge of the Lord’s Resistance Army (LRA) and other armed groups that have been spreading terror and lawlessness in Central Africa.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168985",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
       "id": "mkt-fe61884eb794",
       "src": "site",
       "kind": "market",
@@ -1223,6 +1748,22 @@
       "k": "2026-12-11T12:00:00Z"
     },
     {
+      "id": "boe-f72773eb4736",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-12-11T10:00:00Z",
+      "d": "2026-12-11",
+      "title": "New rules ensure safeguards for insurers’ use of funded reinsurance",
+      "sum": "The Prudential Regulation Authority (PRA) has today finalised new rules designed to support the safe, long-term use of funded reinsurance, by better reflecting its risks on UK life insurers’ balance sheets.",
+      "url": "https://www.bankofengland.co.uk/news/2026/december/new-rules-ensure-safeguards-for-insurers-use-of-funded-reinsurance",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-11T10:00:00Z"
+    },
+    {
       "id": "snb-fd16625c6f3f",
       "src": "snb",
       "lang": "en",
@@ -1251,6 +1792,22 @@
       "url": "https://www.boj.or.jp/en/mopo/diet/d_report/hanki26b.htm",
       "seen": "2026-12-13T06:07:03Z",
       "k": "2026-12-11T05:00:00Z"
+    },
+    {
+      "id": "wto-76a21c41376b",
+      "src": "wto",
+      "lang": "en",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-11T00:00:00Z",
+      "d": "2026-12-11",
+      "title": "Barometer signals resilient goods trade through the end of 2026",
+      "sum": "Global goods trade is expected to remain resilient through the fourth quarter of 2026 according to the WTO Goods Trade Barometer released on 11 December. Merchandise trade volumes should be supported by rising export…",
+      "url": "https://www.wto.org/english/news_e/news26_e/wtoi_11dec26_584_e.htm",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-11T00:00:00Z"
     },
     {
       "id": "wz-ce29da276499",
@@ -1564,6 +2121,246 @@
       "k": "2026-12-10T12:00:00Z"
     },
     {
+      "id": "un_zh-ee01f492e745",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-10T12:00:00Z",
+      "d": "2026-12-10",
+      "title": "联合国机构警告：南苏丹870万人面临严重粮食不安全",
+      "sum": "联合国粮食及农业组织、联合国儿童基金会和世界粮食计划署今天发布联合警告称，南苏丹约870万人正面临严重粮食不安全，占分析人口的58%。如果不立即扩大人道主义援助和基本服务，2027年饥饿和儿童营养不良状况将进一步恶化。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143339",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "un_zh-d8e95386cf20",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-10T12:00:00Z",
+      "d": "2026-12-10",
+      "title": "【专题报道】“她已离去”，生前衣物仍在替她发声——联合国特别展览呼吁关注针对妇女的暴力",
+      "sum": "在全球开展为期16天的“联合起来制止侵害妇女的暴力行为”宣传活动之际，纽约联合国总部举办了一场名为“她已离去”的特别展览。 展览展出的是被伴侣或丈夫杀害的女性生前穿过的衣服，希望通过这些衣物唤起社会对性别暴力问题的关注，推动公众采取行动，共同制止针对妇女的暴力行为。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143335",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "un_zh-80917bdec7c0",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-10T12:00:00Z",
+      "d": "2026-12-10",
+      "title": "印度打击人口贩运先驱荣获国际移民组织首届“十字路口”奖",
+      "sum": "印度打击人口贩运先驱哈西娜·卡尔比赫荣获国际移民组织首届“十字路口”奖。三十多年来，她通过推动政府、执法部门和民间社会合作，帮助南亚和东南亚地区约7.4万名人口贩运和剥削幸存者重建生活。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143341",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "un_zh-4f439a5cb44d",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-10T12:00:00Z",
+      "d": "2026-12-10",
+      "title": "联合国水事会议闭幕，呼吁付诸行动而非空谈",
+      "sum": "对于本周齐聚阿布扎比的大多数部长而言，水资源短缺不过是政策文件中的一行文字。但对佩米·马约迪纳来说，这是她从小就面对的现实——而她的家乡至今仍在与之抗争。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143338",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "un_zh-49dee9c9600a",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-10T12:00:00Z",
+      "d": "2026-12-10",
+      "title": "安理会审议阿富汗问题：妇女权利受限，人道主义需求持续加剧",
+      "sum": "联合国秘书长阿富汗问题特别代表兼联阿援助团团长法蒂玛、联合国妇女署助理秘书长兼副执行主任马迪，以及联合国主管人道主义事务副秘书长兼紧急救济协调员弗莱彻周四向安理会通报阿富汗局势，重点介绍了妇女和女童权利、人道主义危机、人口回流及安全等方面的挑战。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143337",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "un_zh-30d4c002e987",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-10T12:00:00Z",
+      "d": "2026-12-10",
+      "title": "缅甸罂粟种植面积创21年来新高",
+      "sum": "联合国毒品和犯罪问题办公室最新发布的鸦片调查报告指出，尽管武装冲突影响了农民的生产活动，缅甸罂粟种植面积仍达到21年来的最高水平，而鸦片产量基本保持稳定。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143336",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "un_zh-23000955478b",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-10T12:00:00Z",
+      "d": "2026-12-10",
+      "title": "联合国警告：随着新风险的出现，预防种族灭绝需要加大投入",
+      "sum": "联合国预防灭绝种族问题特别顾问周四警告说，在全球紧张局势加剧、技术快速变革以及国际法律秩序面临挑战的背景下，国际社会必须加大对预防种族灭绝工作的投入。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143340",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "un_en-f390f8f47f96",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-10T12:00:00Z",
+      "d": "2026-12-10",
+      "title": "Security Council LIVE: Afghanistan in the spotlight",
+      "sum": "Amid sporadic deadly violence, soaring opium production, growing hunger and rising calls for the Taliban to end discriminatory restrictions against women and girls, the UN Security Council focused on Afghanistan on…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168975",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "un_en-db54a02d752f",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-10T12:00:00Z",
+      "d": "2026-12-10",
+      "title": "‘The issue is political’: UN ready to help move critical goods across Black Sea, says UNOPS chief",
+      "sum": "The UN can put in place a mechanism to allow grain, fertilizer and other critical commodities to move across the Black Sea, but only if the parties have the political will, the head of the UN Office for Project Services…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168983",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "un_en-6d0e1f86f956",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-10T12:00:00Z",
+      "d": "2026-12-10",
+      "title": "‘Stand with children’: UNICEF launches $7.63 billion appeal for 2027",
+      "sum": "The UN child rights agency, UNICEF, is seeking $7.63 billion to deliver lifesaving assistance to 73 million children worldwide next year.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168972",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "un_en-6997c784aecd",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-10T12:00:00Z",
+      "d": "2026-12-10",
+      "title": "South Sudan: Record 8.7 million face severe hunger as famine risk looms in five counties",
+      "sum": "A record 8.7 million people in South Sudan are projected to face high levels of acute food insecurity during next year’s lean season, after dry spells and conflict wrecked this year’s harvest, three UN agencies warned…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168980",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "un_en-6404e4102949",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-10T12:00:00Z",
+      "d": "2026-12-10",
+      "title": "Genocide prevention needs greater investment as new risks emerge, UN adviser warns",
+      "sum": "The international community must invest more in preventing genocide amid rising global tensions, rapid technological change and challenges to the international legal order, the UN’s Special Adviser on the Prevention of…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168982",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "un_en-375dde1780c6",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-10T12:00:00Z",
+      "d": "2026-12-10",
+      "title": "‘You can be anyone you want to be’: Forced to marry at 14, Malawian woman reclaims her future",
+      "sum": "Thabisa Msakwiza was just 14 when her childhood was suddenly upended. Pregnant by a fellow student, the Malawian schoolgirl was swiftly forced into marriage – and instead of staying in school as planned, she became a…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168960",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "un_en-2af3f264848a",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-10T12:00:00Z",
+      "d": "2026-12-10",
+      "title": "World News in Brief: Deadly floods in Gaza, human rights under attack, famine risk in Yemen",
+      "sum": "More people in Gaza are being killed, injured and displaced as heavy rain continues to batter the territory, where many are living in unsafe conditions amid severely damaged infrastructure. The warning issued on…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168981",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "un_en-059e4e4e06de",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-10T12:00:00Z",
+      "d": "2026-12-10",
+      "title": "‘A minister of water without water’: UN conference closes with call for action, not just talk",
+      "sum": "For most of the ministers in Abu Dhabi this week, water scarcity is a line in a policy paper. For Pemmy Majodina, it is something she grew up with – and her home village still lives with it.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168977",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "un_en-001415a64991",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-10T12:00:00Z",
+      "d": "2026-12-10",
+      "title": "Myanmar: Families turn to opium cultivation as poverty and displacement deepen",
+      "sum": "Opium poppy cultivation in Myanmar rose by nine per cent to 58,100 hectares in 2026. Cultivation in northern Shan State increased by 48 per cent. Buying food is the main reason farmers give for growing opium.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168973",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
       "id": "rate-8c9fdbd9bdb5",
       "src": "site",
       "kind": "rate",
@@ -1794,6 +2591,22 @@
       "k": "2026-12-10T12:00:00Z"
     },
     {
+      "id": "rbnz-41b2f7461f05",
+      "src": "rbnz",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "NZ",
+      "t": "2026-12-10T11:00:00Z",
+      "d": "2026-12-10",
+      "title": "RBNZ encourages New Zealanders to consider second banking relationship to strengthen resilience",
+      "sum": "We are encouraging New Zealanders to consider having accounts with at least 2 different deposit takers as a practical precaution against disruptions to banking services, including those caused by cyber-attacks.",
+      "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/rbnz-encourages-new-zealanders-to-consider-second-banking-relationship-to-strengthen-resilience",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T11:00:00Z"
+    },
+    {
       "id": "snb-827e24ecf13d",
       "src": "snb",
       "lang": "en",
@@ -1842,6 +2655,22 @@
       "k": "2026-12-10T05:45:00Z"
     },
     {
+      "id": "wto-2d0e799a5a5b",
+      "src": "wto",
+      "lang": "en",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-10T00:00:00Z",
+      "d": "2026-12-10",
+      "title": "WTO Secretariat launches new web portal for annual compilation of key WTO decisions, reports",
+      "sum": "A new web portal has been launched by the WTO Secretariat to bring together annual compilations of key WTO decisions and reports. Published under the title of Basic Instruments and Selected Documents (BISD), each…",
+      "url": "https://www.wto.org/english/news_e/news26_e/publ_10dec26_582_e.htm",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-10T00:00:00Z"
+    },
+    {
       "id": "fed-df5e436ca74d",
       "src": "fed",
       "lang": "en",
@@ -1887,6 +2716,22 @@
       "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-12-09T17:30:00Z"
+    },
+    {
+      "id": "boe-2f240f724089",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-12-09T15:00:00Z",
+      "d": "2026-12-09",
+      "title": "First meeting of the Systemic Resilience Council",
+      "sum": "The Systemic Resilience Council brings together authorities and industry leaders to strengthen the cyber and operational resilience of the UK financial system.",
+      "url": "https://www.bankofengland.co.uk/news/2026/december/first-meeting-of-the-systemic-resilience-council",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-09T15:00:00Z"
     },
     {
       "id": "wz-c9296902e33e",
@@ -2280,6 +3125,171 @@
       "k": "2026-12-09T12:00:00Z"
     },
     {
+      "id": "un_zh-90ddb373badb",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-09T12:00:00Z",
+      "d": "2026-12-09",
+      "title": "世卫组织报告：全球疟疾防治进展放缓，疾病演变带来新挑战",
+      "sum": "世界卫生组织周三发布的《2026年世界疟疾报告》指出，尽管全球疟疾防治工作已挽救大量生命，但冲突、极端天气、生物威胁以及持续存在的资金缺口正威胁着已有成果，全球疟疾防治进展放缓。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143334",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "un_zh-83f32713d1c7",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-09T12:00:00Z",
+      "d": "2026-12-09",
+      "title": "安理会审议刚果（金）局势：东部冲突持续，埃博拉疫情应对受阻",
+      "sum": "联合国秘书长刚果民主共和国（刚果（金））问题特别代表兼联刚稳定团团长斯旺周三在安理会通报时表示，尽管非洲联盟、卡塔尔和美国持续推动外交斡旋，刚果（金）东部敌对行动仍未停止，平民伤亡和人道主义危机持续加剧。与此同时，世界卫生组织总干事谭德塞在会议上指出，安全局势不稳已成为遏制埃博拉疫情传播的最大障碍，呼吁冲突各方至少达成为期六个月的停火。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143331",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "un_zh-7c5b30327fa9",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-09T12:00:00Z",
+      "d": "2026-12-09",
+      "title": "好莱坞明星马特·达蒙加入联合国筹集水资源资金的行动",
+      "sum": "当好莱坞明星马特·达蒙在赞比亚农村遇到一位梦想成为护士的女学生时，他仿佛回到了自己14岁那年。周三，他在阿布扎比举行的联合国水事会议上表示，如果她那偏远的家附近没有一口井，她就不可能来到教室上课。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143329",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "un_zh-7b8bf5ea159e",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-09T12:00:00Z",
+      "d": "2026-12-09",
+      "title": "联合国报告：乌克兰平民伤亡人数创2022年以来新高",
+      "sum": "联合国人权事务高级专员办事处周三发布报告指出，过去六个月，乌克兰平民伤亡人数达到2022年初以来的最高水平。针对民用基础设施的袭击加剧，对能源设施的大规模打击导致乌克兰部分地区在冬季来临前就出现长期停电。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143333",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "un_zh-4581ffe6ec53",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-09T12:00:00Z",
+      "d": "2026-12-09",
+      "title": "人权高专警告：世界范围内冲突加剧、自由受限",
+      "sum": "联合国人权事务高级专员蒂尔克周三表示，从冒着生命危险运送救援物资的苏丹年轻人，到幸免于暗杀未遂的墨西哥土著广播记者，在基本自由面临日益加剧的威胁之际，人权活动家们正展现出非凡的勇气。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143330",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "un_zh-23c8118c213a",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-09T12:00:00Z",
+      "d": "2026-12-09",
+      "title": "联合国三大机构负责人呼吁保护海员免受武装冲突影响",
+      "sum": "国际劳工组织总干事洪博、国际海事组织秘书长多明格斯和联合国人权事务高级专员蒂尔克周三发表联合声明，对霍尔木兹海峡、红海和黑海等地区商船及船员持续遭受袭击表示关切，呼吁各国采取措施，保护海员的安全、人权和劳动权利。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143332",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "un_en-e97dcdc809d9",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-09T12:00:00Z",
+      "d": "2026-12-09",
+      "title": "World News in Brief: $2 billion appeal for Myanmar, Blue Nile displacement doubles in Sudan, pregnant women at risk in Yemen",
+      "sum": "The UN and partners launched a $2 billion appeal to provide life-saving assistance and protection to 11.1 million people in Myanmar in 2027.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168971",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "un_en-d1e70aa4c8af",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-09T12:00:00Z",
+      "d": "2026-12-09",
+      "title": "UN rights chief warns of worsening conflicts, shrinking freedoms",
+      "sum": "From Sudanese youngsters risking their lives to deliver aid to an Indigenous radio journalist in Mexico who survived an assassination attempt, human rights activists are showing extraordinary courage amid growing…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168967",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "un_en-a972d7d997e4",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-09T12:00:00Z",
+      "d": "2026-12-09",
+      "title": "Humanitarian truce needed in DRC to contain Ebola, WHO warns",
+      "sum": "At a UN Security Council meeting on Wednesday, the head of the World Health Organization called for a six-month humanitarian truce in the Democratic Republic of Congo (DRC) to allow health teams to contain the deadly…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168970",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "un_en-a0d5b4d95c76",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-09T12:00:00Z",
+      "d": "2026-12-09",
+      "title": "Civilian harm in Ukraine at highest level since early 2022, new report finds",
+      "sum": "Civilians had gathered in an underground school in Komyshuvakha, a frontline settlement in Ukraine’s Zaporizhzhia region, to collect humanitarian aid on 2 November when Russian aerial glide bombs struck, collapsing the…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168969",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "un_en-37744dcccb06",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-09T12:00:00Z",
+      "d": "2026-12-09",
+      "title": "Security Council LIVE: Continued fighting in DR Congo impacts Ebola response",
+      "sum": "The UN Security Council met on Wednesday to discuss the situation in the Democratic Republic of the Congo (DRC) against the backdrop of the country’s worst Ebola outbreak, with nearly 13,000 cases and more than 6,000…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168966",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-09T12:00:00Z"
+    },
+    {
       "id": "mkt-day-6477ecb47640",
       "src": "site",
       "kind": "market",
@@ -2295,6 +3305,38 @@
       "url": "stocks.html",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "rbnz-d77b9e7d4530",
+      "src": "rbnz",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "NZ",
+      "t": "2026-12-09T11:00:00Z",
+      "d": "2026-12-09",
+      "title": "Reserve Bank confirms acting Assistant Governor appointments",
+      "sum": "The Reserve Bank of New Zealand – Te Pūtea Matua (RBNZ) has confirmed four acting Assistant Governor appointments, effective 21 December 2026.",
+      "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/reserve-bank-confirms-acting-assistant-governor-appointments",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-09T11:00:00Z"
+    },
+    {
+      "id": "boc-d15e9f6fb9ca",
+      "src": "boc",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "CA",
+      "t": "2026-12-09T09:47:11Z",
+      "d": "2026-12-09",
+      "title": "Bank of Canada raises the policy rate by 25 basis points to 2¾%",
+      "sum": "The Bank of Canada today increased its target for the overnight rate by 25 basis points to 2.75%, with the Bank Rate at 3% and the deposit rate at 2.70%.",
+      "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-09T09:47:11Z"
     },
     {
       "id": "wz-a368e8a37347",
@@ -2647,6 +3689,38 @@
       "k": "2026-12-08T12:00:00Z"
     },
     {
+      "id": "un_zh-ac1cf3d4279b",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-08T12:00:00Z",
+      "d": "2026-12-08",
+      "title": "伊朗抗议活动一周年：人权高专对镇压加剧、死刑激增和经济困境表示关切",
+      "sum": "联合国人权事务高级专员蒂尔克周二表示，过去一年，伊朗人民在权利和自由受到长期限制、国内镇压加剧以及经济困境不断恶化的情况下，承受着日益加深的苦难。他敦促伊朗当局停止镇压，并呼吁各方停止敌对行动，重返谈判桌。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143327",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "un_zh-0ff743018f4c",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-08T12:00:00Z",
+      "d": "2026-12-08",
+      "title": "难民署启动“志在更高”计划 承诺到2035年提供逾14万个高等教育名额",
+      "sum": "联合国难民署与全球高校、政府、企业、学生及难民领袖组成的联盟周二在日内瓦启动“志在更高”（Aiming Higher）计划，旨在扩大难民接受高等教育的机会，消除学习障碍，促进经济融入和自力更生。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143328",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-08T12:00:00Z"
+    },
+    {
       "id": "mkt-a548fca27a27",
       "src": "site",
       "kind": "market",
@@ -2797,6 +3871,24 @@
       "k": "2026-12-08T12:00:00Z"
     },
     {
+      "id": "rbnz-92b3f8dd27a2",
+      "src": "rbnz",
+      "lang": "en",
+      "cat": [
+        "cb",
+        "finance"
+      ],
+      "bank": "NZ",
+      "dec": true,
+      "t": "2026-12-08T11:00:00Z",
+      "d": "2026-12-08",
+      "title": "OCR increased by 25 basis points to 3%",
+      "sum": "Monetary Policy Statement media release and the MPC’s Record of Meeting, which summarises the committee's discussions.",
+      "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-08T11:00:00Z"
+    },
+    {
       "id": "ecb-47609962934c",
       "src": "ecb",
       "lang": "en",
@@ -2812,6 +3904,37 @@
       "k": "2026-12-08T07:30:00Z"
     },
     {
+      "id": "wto-3cca0a508443",
+      "src": "wto",
+      "lang": "en",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-08T00:00:00Z",
+      "d": "2026-12-08",
+      "title": "Trade Policy Review: European Union",
+      "sum": "The sixteenth review of the trade policies and practices of the European Union takes place on 8 and 10 December 2026. The basis for the review is a report by the WTO Secretariat and a report by the European Union.",
+      "url": "https://www.wto.org/english/tratop_e/tpr_e/tpr_eec_08dec26_e.htm",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "boe-28e507c0eb59",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-12-07T08:30:00Z",
+      "d": "2026-12-07",
+      "title": "FCA and Bank of England set out path to transform UK wholesale markets through tokenisation",
+      "url": "https://www.bankofengland.co.uk/news/2026/december/fca-and-bank-of-england-set-out-path-to-tranform-uk-wholesale-markets-through-tokenisation",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-07T08:30:00Z"
+    },
+    {
       "id": "ecb-80f75b610821",
       "src": "ecb",
       "lang": "en",
@@ -2825,6 +3948,22 @@
       "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-12-04T13:00:00Z"
+    },
+    {
+      "id": "boe-f9c151ac1f86",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-12-04T12:00:00Z",
+      "d": "2026-12-04",
+      "title": "Nathanaël Benjamin reappointed to the Financial Policy Committee",
+      "sum": "Nathanaël Benjamin has been reappointed to the Financial Policy Committee (FPC), by the Governor, after consultation with the Chancellor.",
+      "url": "https://www.bankofengland.co.uk/news/2026/december/nathanael-benjamin-reappointed-to-the-financial-policy-committee",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-04T12:00:00Z"
     },
     {
       "id": "ecb-bc3d52cf0867",
@@ -2917,6 +4056,38 @@
       "k": "2026-12-02T08:40:00Z"
     },
     {
+      "id": "boe-3cf2491e2149",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-12-01T13:17:16Z",
+      "d": "2026-12-01",
+      "title": "Statistical Notice 2026/10 - Confidentiality Permission Review 2027",
+      "sum": "Statistical Notices update the definitions and guidance contained in the Banking Statistics Yellow Folder",
+      "url": "https://www.bankofengland.co.uk/statistics/notice/2026/statistical-notice-2026-10",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-01T13:17:16Z"
+    },
+    {
+      "id": "boc-e52d94052ba7",
+      "src": "boc",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "CA",
+      "t": "2026-12-01T10:00:54Z",
+      "d": "2026-12-01",
+      "title": "Bank of Canada announces finalists for the twelfth annual Governor’s Challenge",
+      "sum": "The Bank of Canada has announced the five finalist teams in the 2026-27 edition of The Governor’s Challenge, a competition where university students simulate the role of advisor to the Bank’s Governing Council.",
+      "url": "https://www.bankofcanada.ca/2026/12/bank-canada-announces-finalists-twelfth-annual-governors-challenge/",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-01T10:00:54Z"
+    },
+    {
       "id": "ecb-ed2c06d27104",
       "src": "ecb",
       "lang": "en",
@@ -2960,6 +4131,22 @@
       "url": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261130~cc79fb101a.en.html",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-11-30T10:00:00Z"
+    },
+    {
+      "id": "boe-f9b9a71647be",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-11-30T09:30:00Z",
+      "d": "2026-11-30",
+      "title": "Bank of England statement: Bank Sepah International Plc",
+      "sum": "Statement from the Bank of England on Bank Sepah International Plc",
+      "url": "https://www.bankofengland.co.uk/news/2026/november/boe-statement-bank-sepah-international-plc",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-30T09:30:00Z"
     },
     {
       "id": "boj-ccd8cad750f4",
@@ -3007,24 +4194,68 @@
       "k": "2026-11-27T14:00:00Z"
     },
     {
-      "id": "rate-885b790b7c2e",
-      "src": "site",
-      "kind": "rate",
-      "lang": "both",
+      "id": "boe-c5cd3f64250f",
+      "src": "boe",
+      "lang": "en",
       "cat": [
-        "cb",
-        "finance"
+        "cb"
       ],
-      "bank": "KR",
-      "dec": true,
+      "bank": "GB",
+      "t": "2026-11-26T15:00:00Z",
       "d": "2026-11-26",
-      "title": "韩国央行加息 25 个基点：基准利率 3.00% → 3.25%",
-      "title_en": "Bank of Korea raises the base rate by 25 basis points: 3.00% → 3.25%",
-      "sum": "日期是新利率生效的那天（公布一般早一两天）。数据：国际清算银行 BIS 等，见利率页。",
-      "sum_en": "The date is when the new rate took effect (usually a day or two after the announcement). Data: BIS and others, see the interest rates page.",
-      "url": "rates.html",
-      "seen": "2026-12-14T14:14:44Z",
-      "k": "2026-11-26T12:00:00Z"
+      "title": "Payments systems Memorandum of Understanding",
+      "sum": "Bank of England, PRA, FCA and PSR review Memorandum of Understanding in relation to payment systems in the UK",
+      "url": "https://www.bankofengland.co.uk/news/2024/march/payment-systems-memorandum-of-understanding",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-26T15:00:00Z"
+    },
+    {
+      "id": "boe-384a68556b0b",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-11-26T12:49:47Z",
+      "d": "2026-11-26",
+      "title": "Statistical Notice 2026/09 - Update to the classification of accounts guide",
+      "sum": "Statistical Notices update the definitions and guidance contained in the Banking Statistics Yellow Folder",
+      "url": "https://www.bankofengland.co.uk/statistics/notice/2026/statistical-notice-2026-09",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-26T12:49:47Z"
+    },
+    {
+      "id": "boe-e6520a247e2b",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-11-26T10:30:00Z",
+      "d": "2026-11-26",
+      "title": "Financial Policy Committee Record – November 2026",
+      "sum": "Our Financial Policy Committee (FPC) meets to identify risks to financial stability and agree policy actions aimed at safeguarding the resilience of the UK financial system.",
+      "url": "https://www.bankofengland.co.uk/financial-policy-committee-record/2026/november-2026",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-26T10:30:00Z"
+    },
+    {
+      "id": "boe-ec323e447ca2",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-11-25T10:00:00Z",
+      "d": "2026-11-25",
+      "title": "Regulators implement growth-friendly securitisation reforms",
+      "sum": "The Prudential Regulation Authority and Financial Conduct Authority have today published revised rules designed to support securitisation’s contribution to economic growth.",
+      "url": "https://www.bankofengland.co.uk/news/2026/november/regulators-implement-growth-friendly-securitisation-reforms",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-25T10:00:00Z"
     },
     {
       "id": "fed-04af64fc022b",
@@ -3040,6 +4271,38 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-11-24T19:00:00Z"
+    },
+    {
+      "id": "boe-79075bc7d3bd",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-11-24T16:00:00Z",
+      "d": "2026-11-24",
+      "title": "Daniel E. Pinto appointed to the Bank of England’s Financial Policy Committee",
+      "sum": "Daniel E. Pinto has been appointed as an external member of the Financial Policy Committee.",
+      "url": "https://www.bankofengland.co.uk/news/2026/november/daniel-pinto-appointment-fpc",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-24T16:00:00Z"
+    },
+    {
+      "id": "rbnz-419b554f36bc",
+      "src": "rbnz",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "NZ",
+      "t": "2026-11-24T11:00:00Z",
+      "d": "2026-11-24",
+      "title": "Payments system modernisation crucial for global connection",
+      "sum": "New Zealand needs to establish a pathway to deliver the retail payments capabilities required by a modern economy.",
+      "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/11/payments-system-modernisation-crucial-for-global-connection",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-24T11:00:00Z"
     },
     {
       "id": "snb-c68b98939359",
@@ -3072,6 +4335,70 @@
       "k": "2026-11-24T07:00:00Z"
     },
     {
+      "id": "rbnz-dd665b64fd74",
+      "src": "rbnz",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "NZ",
+      "t": "2026-11-23T11:00:00Z",
+      "d": "2026-11-23",
+      "title": "New RBNZ research sheds light on economic impacts of drought",
+      "sum": "El Niño does not necessarily mean drought for New Zealand, new research from the Reserve Bank of New Zealand – Te Pūtea Matua (RBNZ) finds.",
+      "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/11/new-rbnz-research-sheds-light-on-economic-impacts-of-drought",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-23T11:00:00Z"
+    },
+    {
+      "id": "boe-1c4013d2aca8",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-11-23T10:00:00Z",
+      "d": "2026-11-23",
+      "title": "General insurance stress test highlights value of rehearsing crisis response and recovery",
+      "sum": "The Prudential Regulation Authority (PRA) has today published the results of its 2026 Dynamic General Insurance Stress Test (DyGIST)",
+      "url": "https://www.bankofengland.co.uk/news/2026/november/general-insurance-stress-test-highlights-value-of-rehearsing-crisis-response-and-recovery",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-23T10:00:00Z"
+    },
+    {
+      "id": "boe-3e0ac5bced96",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-11-19T08:00:00Z",
+      "d": "2026-11-19",
+      "title": "Cyber resilience guidance consultation and AI and quantum effective practices",
+      "sum": "UK’s financial regulators are proposing a new guidance to help financial services firms prepare for and recover from cyber incidents as threats grow.",
+      "url": "https://www.bankofengland.co.uk/news/2026/november/cyber-resilience-guidance-consultation-and-ai-and-quantum-effective-practices",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-19T08:00:00Z"
+    },
+    {
+      "id": "boe-2d9adea4acff",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-11-19T07:30:00Z",
+      "d": "2026-11-19",
+      "title": "Minutes of the Market Participants Group meeting – 18 November 2026",
+      "sum": "The Market Participants Group (MPG) is a senior-level forum for financial market participants to share their views on relevant themes and narratives in financial markets with members of the Bank of England’s Monetary…",
+      "url": "https://www.bankofengland.co.uk/minutes/2026/november/market-participants-group-meeting-18-november-2026",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-19T07:30:00Z"
+    },
+    {
       "id": "fed-dbea10a75a84",
       "src": "fed",
       "lang": "en",
@@ -3085,6 +4412,54 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-11-18T19:00:00Z"
+    },
+    {
+      "id": "rbnz-19c0bdd99fbd",
+      "src": "rbnz",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "NZ",
+      "t": "2026-11-18T11:00:00Z",
+      "d": "2026-11-18",
+      "title": "RBNZ Governor outlines inflation outlook amid uneven recovery",
+      "sum": "Inflation remains above the 2% target mid-point, while New Zealand’s economic recovery continues to be uneven, RBNZ Governor Dr Anna Breman said today at an Auckland Institute of Directors event.",
+      "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/11/rbnz-governor-outlines-inflation-outlook-amid-uneven-recovery",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-18T11:00:00Z"
+    },
+    {
+      "id": "rbnz-bdeb6cc316bf",
+      "src": "rbnz",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "NZ",
+      "t": "2026-11-16T11:00:00Z",
+      "d": "2026-11-16",
+      "title": "Financial system remains resilient as global risks increase",
+      "sum": "New Zealand’s financial system remains resilient despite increasing global risks, the Reserve Bank of New Zealand – Te Pūtea Matua concludes in its Financial Stability Report today.",
+      "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/11/financial-system-remains-resilient-as-global-risks-increase",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-16T11:00:00Z"
+    },
+    {
+      "id": "boc-9fec26a85d70",
+      "src": "boc",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "CA",
+      "t": "2026-11-16T10:00:04Z",
+      "d": "2026-11-16",
+      "title": "Bank of Canada Governor Tiff Macklem to step down in June 2027",
+      "sum": "The Board of Directors of the Bank of Canada announced today that Governor Tiff Macklem has informed them that he will not seek a second term as Governor when his seven-year term expires on June 2, 2027.",
+      "url": "https://www.bankofcanada.ca/2026/11/bank-of-canada-governor-tiff-macklem-to-step-down-in-june-2027/",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-16T10:00:04Z"
     },
     {
       "id": "boj-87adc45efce2",
@@ -3102,6 +4477,22 @@
       "k": "2026-11-16T08:00:00Z"
     },
     {
+      "id": "boe-9d84fa0dc040",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-11-13T09:00:00Z",
+      "d": "2026-11-13",
+      "title": "The Bank of England, the Monetary Authority of Singapore, and the Bank of Thailand: Project Meridian FX APAC",
+      "sum": "Joint media release",
+      "url": "https://www.bankofengland.co.uk/news/2026/november/the-boe-monetary-authority-of-singapore-and-bank-of-thailand-media-release",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-13T09:00:00Z"
+    },
+    {
       "id": "fed-b8182560b025",
       "src": "fed",
       "lang": "en",
@@ -3115,6 +4506,54 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-11-12T17:45:00Z"
+    },
+    {
+      "id": "rbnz-f257a559078f",
+      "src": "rbnz",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "NZ",
+      "t": "2026-11-11T11:00:00Z",
+      "d": "2026-11-11",
+      "title": "RBNZ Reverse Stress Test demonstrates resilience of insurers and improves risk management",
+      "sum": "The Reserve Bank of New Zealand – Te Pūtea Matua (RBNZ) today published findings from its Life and Health Insurance Industry Reverse Stress Test. The exercise found that a combination of severe shocks is required before…",
+      "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/11/rbnz-reverse-stress-test-demonstrates-resilience-of-insurers-and-improves-risk-management",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-11T11:00:00Z"
+    },
+    {
+      "id": "boe-05b2880fa0f0",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-11-10T12:00:00Z",
+      "d": "2026-11-10",
+      "title": "Exchange of letters between the Governor and the Chancellor on the Asset Purchase Facility - November 2026",
+      "sum": "Exchange of letters between the Governor and the Chancellor",
+      "url": "https://www.bankofengland.co.uk/letter/2026/asset-purchase-facility-november-2026",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-10T12:00:00Z"
+    },
+    {
+      "id": "boc-539e907647ee",
+      "src": "boc",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "CA",
+      "t": "2026-11-05T16:00:19Z",
+      "d": "2026-11-05",
+      "title": "Joint Statement of the Government of Canada and the Bank of Canada on the Renewal of the Monetary Policy Framework",
+      "sum": "The Government and the Bank agree that monetary policy must work to promote the economic and financial well-being of Canadians. We also agree that the best way monetary policy can do this is by keeping inflation low…",
+      "url": "https://www.bankofcanada.ca/2026/11/joint-statement-of-the-government-of-canada-and-the-bank-of-canada-on-the-renewal-of-the-monetary-policy-framework-2026/",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-05T16:00:19Z"
     },
     {
       "id": "rate-875f8d21747f",
@@ -3137,6 +4576,56 @@
       "k": "2026-11-05T12:00:00Z"
     },
     {
+      "id": "boe-26d3012260db",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb",
+        "finance"
+      ],
+      "bank": "GB",
+      "dec": true,
+      "t": "2026-11-05T12:00:00Z",
+      "d": "2026-11-05",
+      "title": "Bank rate increased to 4% - November 2026 Monetary Policy Summary and Minutes",
+      "sum": "The Bank of England’s Monetary Policy Committee is responsible for making decisions about Bank Rate.",
+      "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-05T12:00:00Z"
+    },
+    {
+      "id": "rbnz-256547c572cf",
+      "src": "rbnz",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "NZ",
+      "t": "2026-11-05T11:00:00Z",
+      "d": "2026-11-05",
+      "title": "Reserve Bank files DCS disclosure charge against Westpac New Zealand Limited",
+      "sum": "The Reserve Bank of New Zealand – Te Pūtea Matua has filed a charge against Westpac New Zealand Limited in the District Court.",
+      "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/11/reserve-bank-files-dcs-disclosure-charge-against-westpac-new-zealand-limited",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-05T11:00:00Z"
+    },
+    {
+      "id": "boe-e8d32c587300",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-11-04T14:51:45Z",
+      "d": "2026-11-04",
+      "title": "Summary of the RTGS CHAPS Industry Forum - 13 October 2026",
+      "sum": "The second meeting of the RTGS CHAPS Industry Forum",
+      "url": "https://www.bankofengland.co.uk/minutes/2026/october/rtgs-chaps-industry-forum-13-october-2026",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-04T14:51:45Z"
+    },
+    {
       "id": "rate-e31cf7f6cdd0",
       "src": "site",
       "kind": "rate",
@@ -3155,6 +4644,38 @@
       "url": "rates.html",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-11-04T12:00:00Z"
+    },
+    {
+      "id": "boe-b12ce0cca21b",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-11-03T10:00:00Z",
+      "d": "2026-11-03",
+      "title": "Regulators explore credit union reforms to support growth, innovation and better outcomes for members",
+      "sum": "Credit unions could benefit from several ideas put forward today by the Prudential Regulation Authority and Financial Conduct Authority aimed at helping the sector grow, innovate and meet the changing needs of their…",
+      "url": "https://www.bankofengland.co.uk/news/2026/november/regulators-explore-credit-union-reforms-to-support-growth-innovation-and-better-outcomes-for-members",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-03T10:00:00Z"
+    },
+    {
+      "id": "rbnz-8a9c597ee595",
+      "src": "rbnz",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "NZ",
+      "t": "2026-11-02T11:00:00Z",
+      "d": "2026-11-02",
+      "title": "RBNZ registers Revolut as a bank in New Zealand",
+      "sum": "The Reserve Bank of New Zealand – Te Pūtea Matua has today announced that it has registered Revolut Bank New Zealand Limited (Revolut NZ) to provide banking services in New Zealand.",
+      "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/11/rbnz-registers-revolut-as-a-bank-in-new-zealand",
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-11-02T11:00:00Z"
     }
   ]
 }

@@ -8,12 +8,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://cdn.jsdelivr.net/npm/lightweight-charts@5.2.1/ https://s3.tradingview.com/external-embedding/; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://tile.openstreetmap.org https://public-services.slip.wa.gov.au https://portal.spatial.nsw.gov.au https://maps.six.nsw.gov.au https://mapprod3.environment.nsw.gov.au https://services-ap1.arcgis.com https://services2.arcgis.com https://tiles.arcgis.com https://opendata.maps.vic.gov.au https://base.maps.vic.gov.au https://spatial-gis.information.qld.gov.au https://spatial-img.information.qld.gov.au https://location.sa.gov.au https://basemap.geohub.sa.gov.au https://services.thelist.tas.gov.au https://geo.abs.gov.au; connect-src 'self' https://tile.openstreetmap.org https://public-services.slip.wa.gov.au https://portal.spatial.nsw.gov.au https://maps.six.nsw.gov.au https://mapprod3.environment.nsw.gov.au https://services-ap1.arcgis.com https://services2.arcgis.com https://tiles.arcgis.com https://opendata.maps.vic.gov.au https://base.maps.vic.gov.au https://spatial-gis.information.qld.gov.au https://spatial-img.information.qld.gov.au https://location.sa.gov.au https://basemap.geohub.sa.gov.au https://services.thelist.tas.gov.au https://geo.abs.gov.au https://nominatim.openstreetmap.org https://overpass.openstreetmap.fr https://maps.mail.ru https://overpass-api.de https://overpass.kumi.systems https://api.open-meteo.com; frame-src https://s.tradingview.com https://www.tradingview-widget.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="assets/i18n.js?v=1"></script>
+<meta name="theme-color" content="#131722">
+<link rel="manifest" href="manifest.json">
+<script src="assets/i18n.js?v=2"></script>
 <title data-en="World news">全球新闻</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 <style>
   :root {
+    --page-max: 1280px;
     /* 全站共用的颜色在 assets/site.css；这里只放这一页专用的（类别小标签的颜色，都配文字，不只靠颜色区分） */
     --t-pol: #6d4fd8; --t-pol-bg: rgba(109, 79, 216, 0.10);
     --t-fin: #a86a00; --t-fin-bg: rgba(237, 161, 0, 0.15);
@@ -105,12 +108,64 @@
   .more-btn:hover { border-color: var(--ink-2); }
   .more-btn[hidden] { display: none; }
 
+  /* 两栏：左边新闻，右边情报栏 */
+  .news-shell { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+  .news-main { min-width: 0; }
+  .news-side { position: sticky; top: 70px; max-height: calc(100vh - 84px); overflow-y: auto; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .news-side .card { margin: 0; padding: 14px 16px; }
+  .news-side h2 { font-size: 14.5px; margin: 0 0 10px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .news-side h2 a { font-size: 12px; font-weight: 400; color: var(--ink-2); white-space: nowrap; }
+
+  /* 话题雷达 */
+  .themes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .themes button {
+    font: inherit; font-size: 12.5px; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--ink-2); cursor: pointer; white-space: nowrap;
+  }
+  .themes button:hover { color: var(--ink); border-color: var(--axis); }
+  .themes button[aria-pressed="true"] { background: var(--c-blue-bg); color: var(--c-blue); border-color: var(--c-blue); }
+  .themes button small { font-size: 11px; opacity: .8; margin-left: 4px; font-family: var(--mono); }
+  .radar { display: flex; flex-direction: column; gap: 4px; }
+  .radar button {
+    font: inherit; display: grid; grid-template-columns: 112px minmax(0, 1fr) 34px; gap: 8px; align-items: center;
+    padding: 4px 6px; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; text-align: left; font-size: 12.5px;
+  }
+  .radar button:hover { background: var(--surface-2); }
+  .radar button[aria-pressed="true"] { border-color: var(--c-blue); background: var(--c-blue-bg); }
+  .radar .bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+  .radar .bar i { display: block; height: 100%; background: var(--c-blue); border-radius: 4px; }
+  .radar b { font-family: var(--mono); font-weight: 600; text-align: right; font-size: 12px; }
+  ul.side-cal { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  ul.side-cal li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--grid); align-items: center; }
+  ul.side-cal li:last-child { border-bottom: 0; }
+  ul.side-cal .d { color: var(--ink-2); font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+  .badge { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--c-amber-bg); color: var(--c-amber); white-space: nowrap; }
+  .badge.soon { background: var(--c-red-bg); color: var(--c-red); }
+  .rate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .rate-grid div { padding: 6px 8px; border-radius: 6px; background: var(--surface-2); font-size: 12px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 6px; }
+  .rate-grid b { font-family: var(--mono); color: var(--ink); font-weight: 650; white-space: nowrap; }
+  .src-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .src-pill { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--c-green-bg); color: var(--c-green); }
+  .src-pill.bad { background: var(--c-red-bg); color: var(--c-red); }
+
+  /* 新闻 → 相关市场 */
+  .assets { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .assets a {
+    font-size: 11.5px; padding: 1px 8px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--ink-2); text-decoration: none; white-space: nowrap; font-family: var(--mono);
+  }
+  .assets a:hover { color: var(--c-blue); border-color: var(--c-blue); }
+
   .links-card p { margin: 0 0 8px; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
   .links-card a { white-space: nowrap; }
   .disclaim { border-left: 3px solid var(--axis); padding: 2px 0 2px 12px; }
   footer p { font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
   footer a { color: var(--ink-2); }
 
+  @media (max-width: 1020px) {
+    .news-shell { grid-template-columns: minmax(0, 1fr); }
+    .news-side { position: static; max-height: none; overflow: visible; }
+  }
   @media (max-width: 760px) {
     .cb-grid { grid-template-columns: 1fr; }
   }
@@ -130,14 +185,17 @@
 <body>
 <header class="site-header" id="siteHeader" data-page="news"></header>
 <script src="assets/tools.js?v=17"></script>
-<script src="assets/site.js?v=9"></script>
+<script src="assets/site.js?v=10"></script>
 <main>
   <h1 data-en="World news">全球新闻</h1>
-  <p class="sub" data-en="Top stories, politics, business and central bank rate decisions from around the world. Only sources that allow reuse are included (Wikipedia's daily news summaries and central banks' own websites), updated automatically every 3 hours. Each entry shows the headline, source, time and a short summary; follow the link for the full story.">世界各地的热点、政治、财经和各国央行的利率决定。只收录允许转载的来源（维基百科每天的要闻、各国央行官网），每 3 小时自动更新；每条只放标题、来源、时间和简短摘要，点标题看原文。</p>
+  <p class="sub" data-en="Top stories, politics, business and central bank rate decisions from around the world. Only sources that allow reuse are included (Wikipedia's daily news summaries, UN News, the WTO and central banks' own websites), updated automatically every 3 hours. Each entry shows the headline, source, time and a short summary; follow the link for the full story.">世界各地的热点、政治、财经和各国央行的利率决定。只收录允许转载的来源（维基百科每天的要闻、联合国新闻、世贸组织、各国央行官网），每 3 小时自动更新；每条只放标题、来源、时间和简短摘要，点标题看原文。</p>
   <div class="status" id="status"><span data-en="Loading…">正在读取……</span></div>
 
+  <div class="news-shell">
+  <div class="news-main">
   <div class="card filters">
     <div class="tabs" id="tabs" role="group" aria-label="类别" data-en-aria-label="Category"></div>
+    <div class="themes" id="themeBar" role="group" aria-label="话题雷达" data-en-aria-label="Topic radar"></div>
     <div class="row2">
       <input type="search" id="q" placeholder="搜索：标题、来源、话题" data-en-placeholder="Search headlines, sources, topics" aria-label="搜索" data-en-aria-label="Search">
       <div class="seg" id="range" role="group" aria-label="时间范围" data-en-aria-label="Time range">
@@ -169,6 +227,27 @@
 
   <div id="list" class="timeline" aria-live="polite"></div>
   <button type="button" id="more" class="more-btn" hidden></button>
+  </div>
+
+  <aside class="news-side" id="newsSidebar" aria-label="情报栏" data-en-aria-label="Intelligence sidebar">
+    <div class="card">
+      <h2 data-en="Topic Heat Radar">时政与宏观热度雷达</h2>
+      <div class="radar" id="radarBox"></div>
+    </div>
+    <div class="card">
+      <h2><span data-en="Upcoming CB Meetings">接下来央行议息</span><a href="fx.html" data-en="Calendar">日程</a></h2>
+      <ul class="side-cal" id="sideCal"></ul>
+    </div>
+    <div class="card">
+      <h2><span data-en="Policy Rates">主要央行利率速览</span><a href="rates.html" data-en="Rates page">利率页</a></h2>
+      <div class="rate-grid" id="sideRates"></div>
+    </div>
+    <div class="card">
+      <h2 data-en="Source Health">数据源状态</h2>
+      <div class="src-pills" id="sideSources"></div>
+    </div>
+  </aside>
+  </div>
 
   <div class="card links-card" style="margin-top:30px">
     <h2 data-en="Want faster flash news?">想看更快的快讯</h2>
@@ -189,15 +268,17 @@
     <p class="disclaim" data-l="zh"><b>不是投资建议。</b>这一页把允许转载的新闻摘要放在一起，内容以原文为准；维基百科由志愿者编写，偶尔会有错或改动。「市场一览」和大涨大跌提醒是本站按自己的数据算的（股票页、黄金石油页、汇率页、国债页同一份数据）。</p>
     <p class="disclaim" data-l="en"><b>Not financial advice.</b> This page brings together news summaries that may be reused; the original reports are the final word. Wikipedia is written by volunteers and is occasionally wrong or changed. "Markets at the close" and the big-move notes are worked out from this site's own data (the same data as the stocks, gold & oil, currencies and bonds pages).</p>
     <p data-l="zh"><b>来源和授权</b>：要闻来自<a href="https://en.wikipedia.org/wiki/Portal:Current_events" target="_blank" rel="noopener">英文维基百科「时事」</a>和<a href="https://zh.wikipedia.org/wiki/Portal:%E6%96%B0%E8%81%9E%E5%8B%95%E6%85%8B" target="_blank" rel="noopener">中文维基百科「新闻动态」</a>（每月大事记），文字按 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-SA 4.0</a> 授权使用，只去掉了维基链接和注释格式，每条附原始报道链接。
-      央行消息来自各央行官网的 RSS：<a href="https://www.rba.gov.au/rss/" target="_blank" rel="noopener">澳洲储备银行</a>（CC BY 4.0）、<a href="https://www.federalreserve.gov/feeds/feeds.htm" target="_blank" rel="noopener">美联储</a>、<a href="https://www.ecb.europa.eu/home/rss/html/index.en.html" target="_blank" rel="noopener">欧洲央行</a>、<a href="https://www.boj.or.jp/en/about/rss/index.htm" target="_blank" rel="noopener">日本央行</a>、<a href="https://www.snb.ch/en/" target="_blank" rel="noopener">瑞士央行</a>，各国央行官员讲话来自<a href="https://www.bis.org/cbspeeches/" target="_blank" rel="noopener">国际清算银行 (BIS)</a>；它们都允许非商业使用并写明来源。
-      利率数据见<a href="rates.html">利率页</a>，议息日程见<a href="fx.html">汇率页</a>。英格兰银行、加拿大央行、新西兰储备银行、中国人民银行等没有收录官网消息（条款要求另外申请，或网站不让程序读取），它们的利率变动仍按利率页的数据列出。</p>
+      央行消息来自各央行官网的 RSS：<a href="https://www.rba.gov.au/rss/" target="_blank" rel="noopener">澳洲储备银行</a>（CC BY 4.0）、<a href="https://www.federalreserve.gov/feeds/feeds.htm" target="_blank" rel="noopener">美联储</a>、<a href="https://www.ecb.europa.eu/home/rss/html/index.en.html" target="_blank" rel="noopener">欧洲央行</a>、<a href="https://www.boj.or.jp/en/about/rss/index.htm" target="_blank" rel="noopener">日本央行</a>、<a href="https://www.snb.ch/en/" target="_blank" rel="noopener">瑞士央行</a>、<a href="https://www.bankofengland.co.uk/rss" target="_blank" rel="noopener">英格兰银行</a>、<a href="https://www.bankofcanada.ca/" target="_blank" rel="noopener">加拿大央行</a>、<a href="https://www.rbnz.govt.nz/" target="_blank" rel="noopener">新西兰储备银行</a>，各国央行官员讲话来自<a href="https://www.bis.org/cbspeeches/" target="_blank" rel="noopener">国际清算银行 (BIS)</a>。
+      国际时政和贸易来自官方 RSS：<a href="https://news.un.org/zh/" target="_blank" rel="noopener">联合国新闻</a>（中文、英文）和<a href="https://www.wto.org/" target="_blank" rel="noopener">世界贸易组织 WTO</a>。每条只放标题、简短摘要和原文链接，并写明来源。
+      利率数据见<a href="rates.html">利率页</a>，议息日程见<a href="fx.html">汇率页</a>。中国人民银行等没有收录官网消息，它们的利率变动仍按利率页的数据列出。话题雷达和「相关市场」小标签是本站按关键词自动归类的，可能不准。</p>
     <p data-l="en"><b>Sources and licences</b>: top stories come from <a href="https://en.wikipedia.org/wiki/Portal:Current_events" target="_blank" rel="noopener">Wikipedia's Current events portal</a> and the <a href="https://zh.wikipedia.org/wiki/Portal:%E6%96%B0%E8%81%9E%E5%8B%95%E6%85%8B" target="_blank" rel="noopener">Chinese Wikipedia news pages</a> (monthly event lists), used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, with only the wiki links and reference formatting removed, and a link to the original report on every entry.
-      Central bank news comes from the banks' own RSS feeds: <a href="https://www.rba.gov.au/rss/" target="_blank" rel="noopener">Reserve Bank of Australia</a> (CC BY 4.0), <a href="https://www.federalreserve.gov/feeds/feeds.htm" target="_blank" rel="noopener">Federal Reserve</a>, <a href="https://www.ecb.europa.eu/home/rss/html/index.en.html" target="_blank" rel="noopener">European Central Bank</a>, <a href="https://www.boj.or.jp/en/about/rss/index.htm" target="_blank" rel="noopener">Bank of Japan</a> and <a href="https://www.snb.ch/en/" target="_blank" rel="noopener">Swiss National Bank</a>; central bankers' speeches come from the <a href="https://www.bis.org/cbspeeches/" target="_blank" rel="noopener">Bank for International Settlements (BIS)</a>. All allow non-commercial use with the source named.
-      Rate data is on the <a href="rates.html">interest rates page</a> and meeting dates on the <a href="fx.html">currencies page</a>. The Bank of England, Bank of Canada, Reserve Bank of New Zealand, People's Bank of China and others have no website news here (their terms ask for separate permission, or their sites refuse automated readers), but their rate changes are still listed from the interest rate data.</p>
+      Central bank news comes from the banks' own RSS feeds: <a href="https://www.rba.gov.au/rss/" target="_blank" rel="noopener">Reserve Bank of Australia</a> (CC BY 4.0), <a href="https://www.federalreserve.gov/feeds/feeds.htm" target="_blank" rel="noopener">Federal Reserve</a>, <a href="https://www.ecb.europa.eu/home/rss/html/index.en.html" target="_blank" rel="noopener">European Central Bank</a>, <a href="https://www.boj.or.jp/en/about/rss/index.htm" target="_blank" rel="noopener">Bank of Japan</a>, <a href="https://www.snb.ch/en/" target="_blank" rel="noopener">Swiss National Bank</a>, <a href="https://www.bankofengland.co.uk/rss" target="_blank" rel="noopener">Bank of England</a>, <a href="https://www.bankofcanada.ca/" target="_blank" rel="noopener">Bank of Canada</a> and <a href="https://www.rbnz.govt.nz/" target="_blank" rel="noopener">Reserve Bank of New Zealand</a>; central bankers' speeches come from the <a href="https://www.bis.org/cbspeeches/" target="_blank" rel="noopener">Bank for International Settlements (BIS)</a>.
+      World affairs and trade come from official RSS feeds: <a href="https://news.un.org/en/" target="_blank" rel="noopener">UN News</a> (English and Chinese) and the <a href="https://www.wto.org/" target="_blank" rel="noopener">World Trade Organization (WTO)</a>. Each entry keeps only the headline, a short summary and a link to the original, with the source named.
+      Rate data is on the <a href="rates.html">interest rates page</a> and meeting dates on the <a href="fx.html">currencies page</a>. The People's Bank of China and others have no website news here, but their rate changes are still listed from the interest rate data. The topic radar and "related markets" tags are sorted automatically by keywords on this site and may be wrong.</p>
     <p><span data-en="News is checked every 3 hours by GitHub Actions · last update: ">新闻由 GitHub Actions 每 3 小时自动检查 · 上次更新：</span><span id="lastChecked">—</span></p>
   </footer>
 </main>
 <script src="assets/apply_lang.js?v=1"></script>
-<script src="assets/pages/news.js?v=2"></script>
+<script src="assets/pages/news.js?v=4"></script>
 </body>
 </html>

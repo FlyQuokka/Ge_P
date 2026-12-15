@@ -26,7 +26,12 @@
     "news": '<rect x="3.5" y="4.5" width="13" height="15" rx="1.6"/><path d="M16.5 8.5h2.5a1.5 1.5 0 0 1 1.5 1.5v7.5a2 2 0 0 1-4 0"/><path d="M7 8.5h6M7 12h6M7 15.5h4"/>',
     "arrow-right": '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
     "check": '<path d="m5 12.5 4.2 4.2L19 7"/>',
-    "alert": '<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 16.8v.2"/>'
+    "alert": '<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 16.8v.2"/>',
+    "search": '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    "moon": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    "chevron-up": '<path d="m6 15 6-6 6 6"/>',
+    "chevron-down": '<path d="m6 9 6 6 6-6"/>'
   };
   GEP.icon = (name, cls) =>
     `<svg class="ic${cls ? " " + cls : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ` +
@@ -57,6 +62,8 @@
         `<span class="brand-name">Ge_P<small>${T("工具箱", "Toolbox")}</small></span></a>` +
       `<nav class="site-nav" aria-label="${T("切换页面", "Pages")}">${links}</nav>` +
       `<div class="site-end"><div class="site-slot"></div>` +
+        `<button type="button" class="hdr-btn" id="cmdkBtn" title="${T("搜索 (⌘K / /)", "Search (⌘K / /)")}" aria-label="${T("搜索", "Search")}" aria-haspopup="dialog">${GEP.icon("search")}</button>` +
+        `<button type="button" class="hdr-btn" id="themeBtn"></button>` +
         `<div class="lang-switch" role="group" aria-label="${T("语言", "Language")}">` +
           `<button type="button" lang="zh-CN" data-set-lang="zh" aria-pressed="${!en}" title="切换到中文">中文</button>` +
           `<button type="button" lang="en" data-set-lang="en" aria-pressed="${en}" title="Switch to English">EN</button>` +
@@ -75,4 +82,302 @@
   syncFade();
   nav.addEventListener("scroll", syncFade, { passive: true });
   window.addEventListener("resize", syncFade, { passive: true });
+
+  // ---------- 共用的小工具 ----------
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const getJSON = url => fetch(url, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const getText = url => fetch(url, { cache: "no-cache" }).then(r => r.ok ? r.text() : null).catch(() => null);
+  const nf = (v, d) => Number(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pct = (a, b) => (isFinite(a) && isFinite(b) && b) ? (a / b - 1) * 100 : null;
+
+  // ---------- 深色 / 浅色切换 ----------
+  const themeBtn = header.querySelector("#themeBtn");
+  const syncThemeBtn = () => {
+    const dark = GEP.isDark ? GEP.isDark() : false;
+    const label = dark ? T("切换到浅色", "Switch to light theme") : T("切换到深色", "Switch to dark theme");
+    themeBtn.innerHTML = GEP.icon(dark ? "sun" : "moon");
+    themeBtn.title = label;
+    themeBtn.setAttribute("aria-label", label);
+  };
+  const toggleTheme = () => { if (GEP.setTheme) GEP.setTheme(GEP.isDark() ? "light" : "dark"); };
+  syncThemeBtn();
+  themeBtn.addEventListener("click", toggleTheme);
+  window.addEventListener("gep:theme", syncThemeBtn);
+
+  // ---------- 行情条（导航下面一条：股指、黄金、石油、汇率、国债、利率、珀斯房价） ----------
+  const TICK_KEY = "ge_p_ticker_v2", TICK_COLLAPSED = "ge_p_ticker_collapsed", TICK_TTL = 5 * 60 * 1000;
+  const ticker = document.createElement("div");
+  ticker.className = "gep-ticker";
+  ticker.id = "gepTicker";
+  ticker.innerHTML = `<div class="ticker-track" role="list" aria-label="${T("行情", "Markets")}"><span class="tk-empty">${T("行情加载中…", "Loading markets…")}</span></div>` +
+    `<button type="button" class="ticker-toggle"></button>`;
+  header.insertAdjacentElement("afterend", ticker);
+  const track = ticker.querySelector(".ticker-track"), tickBtn = ticker.querySelector(".ticker-toggle");
+  const setCollapsed = c => {
+    ticker.classList.toggle("is-collapsed", c);
+    lsSet(TICK_COLLAPSED, c ? "1" : "0");
+    const label = c ? T("展开行情条", "Show market ticker") : T("收起行情条", "Hide market ticker");
+    tickBtn.innerHTML = GEP.icon(c ? "chevron-down" : "chevron-up") + `<span class="tt-label">${T("行情", "Markets")}</span>`;
+    tickBtn.title = label;
+    tickBtn.setAttribute("aria-label", label);
+    tickBtn.setAttribute("aria-expanded", String(!c));
+  };
+  const toggleTicker = () => setCollapsed(!ticker.classList.contains("is-collapsed"));
+  setCollapsed(lsGet(TICK_COLLAPSED) === "1");
+  tickBtn.addEventListener("click", toggleTicker);
+
+  // CSV 最后两行有数的值（col = 第几列）
+  const lastTwo = (text, col) => {
+    if (!text) return null;
+    const out = [], lines = text.trim().split("\n");
+    for (let i = lines.length - 1; i > 0 && out.length < 2; i--) {
+      const v = parseFloat(lines[i].split(",")[col]);
+      if (isFinite(v)) out.push(v);
+    }
+    return out.length === 2 ? out : null;
+  };
+  const csvRows = (text, cols) => {
+    if (!text) return null;
+    const out = [], lines = text.trim().split("\n");
+    for (let i = lines.length - 1; i > 0 && out.length < 2; i--) {
+      const p = lines[i].split(","), vs = cols.map(c => parseFloat(p[c]));
+      if (vs.every(isFinite)) out.push(vs);
+    }
+    return out.length === 2 ? out : null;
+  };
+  // 每一项：{ zh, en, v: 显示的数, chg: 涨跌 %（没有就是 null）, href }
+  const buildTicker = async () => {
+    const [stocks, gold, oil, fx, bonds, rates, monthly] = await Promise.all([
+      getJSON("data/stocks/summary.json"), getText("data/commodities/gold_daily.csv"), getText("data/commodities/oil_daily.csv"),
+      getText("data/commodities/fx_daily.csv"), getJSON("data/bonds/summary.json"), getJSON("data/rates/summary.json"), getText("data/monthly.csv")
+    ]);
+    const items = [];
+    const sy = stocks && stocks.symbols || {};
+    [["^GSPC", "标普500", "S&P 500"], ["^IXIC", "纳指", "NASDAQ"], ["000001.SS", "上证", "SSE"], ["^HSI", "恒生", "HSI"]].forEach(([s, zh, en_]) => {
+      const q = sy[s];
+      if (q && isFinite(q.c)) items.push({ zh, en: en_, v: nf(q.c, 2), chg: pct(q.c, q.p), href: "stocks.html?s=" + encodeURIComponent(s) });
+    });
+    const g = lastTwo(gold, 1);
+    if (g) items.push({ zh: "黄金", en: "Gold", v: "$" + nf(g[0], 0), chg: pct(g[0], g[1]), href: "commodities.html#gold" });
+    const o = lastTwo(oil, 1);
+    if (o) items.push({ zh: "布伦特", en: "Brent", v: "$" + nf(o[0], 2), chg: pct(o[0], o[1]), href: "commodities.html#oil" });
+    const f = csvRows(fx, [1, 2]);   // 每 1 美元换多少澳元、人民币
+    if (f) {
+      const [[a0, c0], [a1, c1]] = f;
+      items.push({ zh: "澳元/人民币", en: "AUD/CNY", v: nf(c0 / a0, 4), chg: pct(c0 / a0, c1 / a1), href: "fx.html?pair=AUDCNY" });
+      items.push({ zh: "澳元/美元", en: "AUD/USD", v: nf(1 / a0, 4), chg: pct(a1, a0), href: "fx.html?pair=AUDUSD" });
+    }
+    const bs = bonds && (bonds.summary || bonds);
+    const by = (k, zh, en_) => { const x = bs && bs[k] && bs[k]["10"] && bs[k]["10"].latest; if (x && isFinite(x.value)) items.push({ zh, en: en_, v: nf(x.value, 2) + "%", chg: null, href: "bonds.html" }); };
+    by("US", "美债10年", "US 10Y"); by("AU", "澳债10年", "AU 10Y");
+    const ar = rates && rates.areas || {};
+    [["AU", "澳联储", "RBA"], ["US", "美联储", "Fed"]].forEach(([k, zh, en_]) => {
+      if (ar[k] && isFinite(ar[k].rate)) items.push({ zh, en: en_, v: nf(ar[k].rate, 2) + "%", chg: null, href: "rates.html" });
+    });
+    if (monthly) {
+      let best = null;
+      monthly.trim().split("\n").forEach(l => { const p = l.split(","); if (p[1] === "Perth" && p[2] === "dwelling" && (!best || p[0] > best[0])) best = p; });
+      if (best && isFinite(+best[3])) items.push({ zh: "珀斯房价", en: "Perth", v: "A$" + nf(best[3] / 1000, 0) + "k", chg: isFinite(parseFloat(best[5])) ? parseFloat(best[5]) : null, href: "houseprices.html", yoy: true });
+    }
+    return items;
+  };
+  const renderTicker = items => {
+    if (!items || !items.length) { track.innerHTML = `<span class="tk-empty">${T("暂时没有行情", "Market data unavailable")}</span>`; return; }
+    track.innerHTML = items.map(it => {
+      const c = it.chg, cls = c == null ? "" : c > 0 ? " up" : c < 0 ? " down" : "";
+      const badge = c == null ? "" : `<span class="tk-chg${cls}" title="${esc(it.yoy ? T("比去年同期", "Year on year") : T("比前一天", "Day on day"))}">${c > 0 ? "+" : c < 0 ? "−" : ""}${nf(Math.abs(c), 2)}%</span>`;
+      return `<a class="tk" role="listitem" href="${esc(it.href)}"><span class="tk-name">${esc(T(it.zh, it.en))}</span><span class="tk-val">${esc(it.v)}</span>${badge}</a>`;
+    }).join("");
+  };
+  (async () => {
+    try {
+      const c = JSON.parse(sessionStorage.getItem(TICK_KEY) || "null");
+      if (c && Date.now() - c.t < TICK_TTL && Array.isArray(c.items) && c.items.length) { renderTicker(c.items); return; }
+    } catch (e) {}
+    let items = [];
+    try { items = await buildTicker(); } catch (e) {}
+    renderTicker(items);
+    if (items.length) { try { sessionStorage.setItem(TICK_KEY, JSON.stringify({ t: Date.now(), items })); } catch (e) {} }
+  })();
+
+  // ---------- 搜索框（⌘K / Ctrl+K / "/"）：页面、股票、各区、汇率、新闻、快捷操作 ----------
+  const STOCK_NAMES = {
+    "^GSPC": ["标普500", "S&P 500"], "^IXIC": ["纳斯达克", "NASDAQ"], "^DJI": ["道琼斯", "Dow Jones"], "000001.SS": ["上证指数", "SSE Composite"],
+    "399001.SZ": ["深证成指", "SZSE Component"], "000300.SS": ["沪深300", "CSI 300"], "399006.SZ": ["创业板指", "ChiNext"], "^HSI": ["恒生指数", "Hang Seng"],
+    "HSTECH.HK": ["恒生科技", "Hang Seng Tech"], "^HSCE": ["国企指数", "HS China Enterprises"], "^N225": ["日经225", "Nikkei 225"], "^KS11": ["韩国综合", "KOSPI"],
+    "^STOXX50E": ["欧洲斯托克50", "Euro Stoxx 50"], "^GDAXI": ["德国DAX", "DAX"], "^FCHI": ["法国CAC40", "CAC 40"]
+  };
+  const FX_PAIRS = [["AUDCNY", "澳元 → 人民币", "AUD → CNY"], ["AUDUSD", "澳元 → 美元", "AUD → USD"], ["USDCNY", "美元 → 人民币", "USD → CNY"],
+    ["EURUSD", "欧元 → 美元", "EUR → USD"], ["EURAUD", "欧元 → 澳元", "EUR → AUD"]];
+  let cmdData = null, cmdLoading = null, cmdEl = null, cmdInput = null, cmdList = null, cmdItems = [], cmdSel = 0, cmdPrevFocus = null;
+
+  const loadCmdData = () => cmdLoading || (cmdLoading = Promise.all([
+    getJSON("data/stocks/summary.json"), getJSON("data/suburbs/index.json"), getJSON("data/news/news.json")
+  ]).then(([s, sub, news]) => { cmdData = { s, sub, news }; if (cmdEl && !cmdEl.hidden) renderCmd(); }));
+
+  const pagesItems = () => {
+    const seen = new Set(), out = [];
+    (window.GEP_PAGES || []).forEach(p => {
+      seen.add(p.href);
+      const tool = (window.GEP_TOOLS || []).find(t => t.href === p.href);
+      out.push({ g: "pages", icon: tool ? tool.icon : "arrow-right", title: T(p.label, p.label_en), sub: tool ? T(tool.name, tool.name_en) : "",
+        href: p.href, keys: [p.id, p.label, p.label_en, tool && tool.name, tool && tool.name_en].join(" ") });
+    });
+    (window.GEP_TOOLS || []).forEach(t => {
+      if (t.status !== "live" || !t.href || seen.has(t.href)) return;
+      seen.add(t.href);
+      out.push({ g: "pages", icon: t.icon, title: T(t.name, t.name_en), sub: "", href: t.href, keys: [t.id, t.name, t.name_en].join(" ") });
+    });
+    return out;
+  };
+  const actionItems = () => [
+    { g: "actions", icon: GEP.isDark && GEP.isDark() ? "sun" : "moon", title: T("切换深色 / 浅色", "Toggle dark / light theme"), run: toggleTheme, keys: "theme dark light 深色 浅色 主题 夜间" },
+    { g: "actions", icon: "swap", title: en ? "切换到中文" : "Switch to English", sub: "中文 / EN", run: () => GEP.setLang && GEP.setLang(en ? "zh" : "en"), keys: "language lang 中文 english 语言 zh en" },
+    { g: "actions", icon: "candles", title: T("显示 / 收起行情条", "Toggle market ticker"), run: toggleTicker, keys: "ticker markets 行情 行情条" }
+  ];
+  const GROUPS = { pages: ["页面", "Pages"], stocks: ["股票", "Stocks"], suburbs: ["澳洲各区", "AU suburbs"], fx: ["汇率", "FX"], news: ["新闻", "News"], actions: ["快捷操作", "Quick actions"] };
+
+  const buildCmdItems = q => {
+    const ql = q.trim().toLowerCase();
+    const hit = keys => !ql || String(keys).toLowerCase().includes(ql);
+    const out = [];
+    out.push(...pagesItems().filter(i => hit(i.keys)));
+    if (ql && cmdData && cmdData.s && cmdData.s.symbols) {
+      const st = [];
+      for (const [sym, v] of Object.entries(cmdData.s.symbols)) {
+        const nm = STOCK_NAMES[sym] || [];
+        if (!hit([sym, sym.replace(/^\^/, ""), nm[0], nm[1]].join(" "))) continue;
+        const c = pct(v.c, v.p);
+        st.push({ g: "stocks", icon: "candles", title: nm.length ? `${T(nm[0], nm[1])} · ${sym}` : sym,
+          sub: isFinite(v.c) ? nf(v.c, 2) + (c == null ? "" : `  ${c >= 0 ? "+" : "−"}${nf(Math.abs(c), 2)}%`) : "",
+          href: "stocks.html?s=" + encodeURIComponent(sym), rank: sym.toLowerCase().startsWith(ql) ? 0 : 1 });
+      }
+      out.push(...st.sort((a, b) => a.rank - b.rank).slice(0, 8));
+    }
+    if (ql && cmdData && cmdData.sub && Array.isArray(cmdData.sub.a)) {
+      const regs = cmdData.sub.regions || {}, sb = [];
+      for (const e of cmdData.sub.a) {
+        const name = String(e[1] || "").toLowerCase(), at = name.indexOf(ql);
+        if (at < 0) continue;
+        const r = regs[e[2]], med = e[3] || e[4];
+        sb.push({ g: "suburbs", icon: "house-chart", title: e[1],
+          sub: (r ? T(r[1], r[0]) : "") + (med ? ` · A$${nf(med / 1000, 0)}k` : ""), href: "houseprices.html#area=" + encodeURIComponent(e[0]), rank: at });
+      }
+      out.push(...sb.sort((a, b) => a.rank - b.rank).slice(0, 8));
+    }
+    out.push(...FX_PAIRS.filter(p => hit(p.join(" ") + " fx 汇率")).map(p => ({ g: "fx", icon: "swap", title: T(p[1], p[2]), sub: p[0], href: "fx.html?pair=" + p[0] })));
+    if (ql && cmdData && cmdData.news && Array.isArray(cmdData.news.items)) {
+      out.push(...cmdData.news.items.filter(n => n && n.title && hit(n.title + " " + (n.topic || ""))).slice(0, 5).map(n => {
+        const ext = /^https:\/\//.test(n.url || "");
+        return { g: "news", icon: "news", title: n.title, sub: n.d ? GEP.fmt ? GEP.fmt.day(n.d) : n.d : "", href: ext ? n.url : "news.html", ext };
+      }));
+    }
+    out.push(...actionItems().filter(i => hit(i.keys + " " + i.title)));
+    return out;
+  };
+
+  const renderCmd = () => {
+    if (!cmdEl) return;
+    cmdItems = buildCmdItems(cmdInput.value);
+    if (cmdSel >= cmdItems.length) cmdSel = Math.max(0, cmdItems.length - 1);
+    if (!cmdItems.length) {
+      cmdList.innerHTML = `<div class="cmdk-empty">${cmdData ? T("没有找到", "No results") : T("加载中…", "Loading…")}</div>`;
+      cmdInput.removeAttribute("aria-activedescendant");
+      return;
+    }
+    let html = "", g = "";
+    cmdItems.forEach((it, i) => {
+      if (it.g !== g) { g = it.g; html += `<div class="cmdk-group" role="presentation">${esc(T(GROUPS[g][0], GROUPS[g][1]))}</div>`; }
+      const inner = GEP.icon(it.icon || "arrow-right") + `<span class="ci-main">${esc(it.title)}</span>` + (it.sub ? `<span class="ci-sub">${esc(it.sub)}</span>` : "");
+      const attrs = `class="cmdk-item" role="option" id="cmdk-i-${i}" data-i="${i}" aria-selected="${i === cmdSel}"`;
+      html += it.href ? `<a ${attrs} href="${esc(it.href)}"${it.ext ? ' target="_blank" rel="noopener noreferrer"' : ""} tabindex="-1">${inner}</a>`
+                      : `<div ${attrs}>${inner}</div>`;
+    });
+    cmdList.innerHTML = html;
+    cmdInput.setAttribute("aria-activedescendant", "cmdk-i-" + cmdSel);
+  };
+  const selectCmd = i => {
+    if (!cmdItems.length) return;
+    cmdSel = (i + cmdItems.length) % cmdItems.length;
+    cmdList.querySelectorAll('.cmdk-item[aria-selected="true"]').forEach(el => el.setAttribute("aria-selected", "false"));
+    const el = cmdList.querySelector(`#cmdk-i-${cmdSel}`);
+    if (el) { el.setAttribute("aria-selected", "true"); el.scrollIntoView({ block: "nearest" }); }
+    cmdInput.setAttribute("aria-activedescendant", "cmdk-i-" + cmdSel);
+  };
+  const runCmd = (i, newTab) => {
+    const it = cmdItems[i];
+    if (!it) return;
+    closeCmd();
+    if (it.run) it.run();
+    else if (it.ext || newTab) window.open(it.href, "_blank", "noopener");
+    else location.href = it.href;
+  };
+
+  const buildCmd = () => {
+    cmdEl = document.createElement("div");
+    cmdEl.className = "cmdk-backdrop";
+    cmdEl.hidden = true;
+    cmdEl.innerHTML =
+      `<div class="cmdk-modal" role="dialog" aria-modal="true" aria-label="${T("搜索", "Search")}">` +
+        `<div class="cmdk-head">${GEP.icon("search")}<input type="text" id="cmdkInput" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdkList" ` +
+          `placeholder="${T("搜索页面、股票、澳洲各区、汇率、新闻…", "Search pages, stocks, suburbs, FX, news…")}"><span class="cmdk-kbd">Esc</span></div>` +
+        `<div class="cmdk-list" id="cmdkList" role="listbox"></div>` +
+        `<div class="cmdk-foot"><span><span class="cmdk-kbd">↑</span> <span class="cmdk-kbd">↓</span> ${T("选择", "Navigate")}</span>` +
+          `<span><span class="cmdk-kbd">↵</span> ${T("打开", "Open")}</span><span><span class="cmdk-kbd">Esc</span> ${T("关闭", "Close")}</span></div>` +
+      `</div>`;
+    document.body.appendChild(cmdEl);
+    cmdInput = cmdEl.querySelector("input");
+    cmdList = cmdEl.querySelector(".cmdk-list");
+    cmdEl.addEventListener("mousedown", e => { if (e.target === cmdEl) closeCmd(); });
+    cmdInput.addEventListener("input", () => { cmdSel = 0; renderCmd(); });
+    cmdInput.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown") { e.preventDefault(); selectCmd(cmdSel + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); selectCmd(cmdSel - 1); }
+      else if (e.key === "Enter") { e.preventDefault(); runCmd(cmdSel, e.metaKey || e.ctrlKey); }
+      else if (e.key === "Escape") { e.preventDefault(); closeCmd(); }
+      else if (e.key === "Tab") e.preventDefault();   // 焦点留在搜索框里
+    });
+    cmdList.addEventListener("mousemove", e => { const el = e.target.closest(".cmdk-item"); if (el && +el.dataset.i !== cmdSel) selectCmd(+el.dataset.i); });
+    cmdList.addEventListener("click", e => {
+      const el = e.target.closest(".cmdk-item");
+      if (!el) return;
+      const it = cmdItems[+el.dataset.i];
+      if (it && it.href && (e.metaKey || e.ctrlKey || e.shiftKey || it.ext)) { closeCmd(); return; }   // 让浏览器自己开新标签页
+      e.preventDefault();
+      runCmd(+el.dataset.i);
+    });
+  };
+  const openCmd = () => {
+    if (!cmdEl) buildCmd();
+    if (!cmdEl.hidden) return;
+    cmdPrevFocus = document.activeElement;
+    cmdEl.hidden = false;
+    cmdInput.value = "";
+    cmdSel = 0;
+    renderCmd();
+    cmdInput.focus();
+    loadCmdData();
+  };
+  const closeCmd = () => {
+    if (!cmdEl || cmdEl.hidden) return;
+    cmdEl.hidden = true;
+    if (cmdPrevFocus && cmdPrevFocus.focus) { try { cmdPrevFocus.focus(); } catch (e) {} }
+  };
+  GEP.openSearch = openCmd;
+  header.querySelector("#cmdkBtn").addEventListener("click", openCmd);
+  document.addEventListener("keydown", e => {
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === "k" || e.key === "K")) {
+      e.preventDefault();
+      if (cmdEl && !cmdEl.hidden) closeCmd(); else openCmd();
+      return;
+    }
+    if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      const t = e.target, tag = t && t.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+      e.preventDefault();
+      openCmd();
+    }
+  });
 })();

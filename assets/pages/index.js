@@ -46,6 +46,12 @@ function perthTime(iso) {
 // ============================================================
 const loadStatus = once(() => json("data/run_status.json").catch(() => null));
 const loadRates = once(() => json("data/househunt/rates.json"));
+// 卡片、宏观温度计、自选共用（每个文件只下载一次）
+const loadStocks = once(async () => { const [list, summary] = await Promise.all([json("data/stocks/list.json"), json("data/stocks/summary.json")]); return { list, summary }; });
+const loadBonds = once(async () => (await json("data/bonds/summary.json")).summary);
+const loadCbRates = once(async () => (await json("data/rates/summary.json")).areas);
+const loadNews = once(() => json("data/news/news.json"));
+const loadCalendar = once(() => json("data/fx/calendar.json"));
 
 // 黄金、石油、汇率：和「黄金与石油」页面用同样的文件、同样的算法，两边的数字一致
 const CUR = { USD: { name: "美元", sym: "US$" }, AUD: { name: "澳元", sym: "A$" }, CNY: { name: "人民币", sym: "¥" }, EUR: { name: "欧元", sym: "€" } };
@@ -179,7 +185,7 @@ const METRICS = {
   },
   // 股票：股票页自选里的第一只（ge_p_stocks，默认标普 500）的走势，再加六大指数最近一天的涨跌
   async stocks() {
-    const [L, Sm] = await Promise.all([json("data/stocks/list.json"), json("data/stocks/summary.json")]);
+    const { list: L, summary: Sm } = await loadStocks();
     const by = {}; L.symbols.forEach(x => by[x.y] = x);
     const sum = Sm.symbols, six = ["^GSPC", "000001.SS", "^HSI", "^N225", "^KS11", "^STOXX50E"].filter(y => sum[y] && by[y]);
     let y = "^GSPC";
@@ -226,7 +232,7 @@ const METRICS = {
   },
   // 国债：美国 10 年期最新、比一年前、近一年高点是多少年来最高；其他国家的 10 年期放在小标签里
   async bonds() {
-    const S = (await json("data/bonds/summary.json")).summary, us = S.US["10"];
+    const S = await loadBonds(), us = S.US["10"];
     const p2 = v => v.toFixed(2) + "%";
     const d1 = us.y1ago ? us.latest.value - us.y1ago.value : null;
     const hs = us.hiSince;
@@ -246,7 +252,7 @@ const METRICS = {
     };
   },
   async rates() {
-    const S = (await json("data/rates/summary.json")).areas, au = S.AU;
+    const S = await loadCbRates(), au = S.AU;
     const r = v => (Math.abs(v * 100 - Math.round(v * 100)) > 1e-6 ? v.toFixed(3) : v.toFixed(2)) + "%";
     const d = au.prev != null ? au.rate - au.prev : null;
     const nm = { US: T("美国", "US"), EA: T("欧元区", "Euro area"), GB: T("英国", "UK"), JP: T("日本", "Japan"), CN: T("中国", "China"), NZ: T("新西兰", "NZ") };
@@ -266,7 +272,7 @@ const METRICS = {
   },
   // 全球新闻：过去一天有几条、最新一条的标题（按当前语言挑）、各类别条数
   async news() {
-    const j = await json("data/news/news.json");
+    const j = await loadNews();
     const items = (j.items || []).filter(x => x.kind !== "speech");
     const now = Date.now();
     // 与 news.html 保持一致：按珀斯时区算“昨天”的日期，避免 00:00–08:00 珀斯时间跨日误差
@@ -305,7 +311,7 @@ function cardHtml(t) {
     </div>
     <p class="tool-desc">${esc(T(t.desc, t.desc_en))}</p>`;
   if (!live) return `<div class="tool ${t.status} c-${t.color}" id="tool-${t.id}">${head}</div>`;
-  return `<a class="tool c-${t.color}" href="${esc(t.href)}" id="tool-${t.id}">${head}
+  return `<a class="tool c-${t.color}" href="${esc(t.href)}" id="tool-${t.id}" data-g="${esc(t.group)}">${head}
     <div class="metric" id="metric-${t.id}">
       <div class="skel" style="height:14px;width:42%"></div>
       <div class="skel" style="height:34px;width:62%;margin-top:8px"></div>
@@ -426,5 +432,133 @@ async function renderHero() {
   $("factsNote").textContent = notes.join(" · ");
 }
 
+// ============================================================
+//  宏观温度计：4 个信号都从 data/ 现算，再机械地合成 0–100（0 = 避险，100 = 偏风险）
+// ============================================================
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "");
+async function renderMacro() {
+  const box = $("macroPulse");
+  if (!box) return;
+  const st = p => p.then(v => v, () => null);
+  const [B, C, R, S] = await Promise.all([st(loadBonds()), st(loadCommodities()), st(loadCbRates()), st(loadStocks())]);
+  const cells = [], scores = [];   // scores: [0–100, 权重]
+  // 1. 美债 10Y − 2Y
+  try {
+    const bp = Math.round((B.US["10"].latest.value - B.US["2"].latest.value) * 100);
+    const [cls, tag] = bp >= 25 ? ["ok", T("正常陡峭", "Normal")] : bp >= 0 ? ["warn", T("平坦警戒", "Flat")] : ["bad", T("倒挂预警", "Inverted")];
+    cells.push({ k: T("美债利差 10Y–2Y", "US 10Y–2Y spread"), v: sgn(bp) + Math.abs(bp) + "bp", cls, tag,
+                 sub: `10Y ${B.US["10"].latest.value.toFixed(2)}% · 2Y ${B.US["2"].latest.value.toFixed(2)}%`, href: "bonds.html" });
+    scores.push([clamp(50 + bp, 0, 100), 0.25]);
+  } catch (e) {}
+  // 2. 金油比（每日金价 ÷ 布伦特）
+  try {
+    const g = C.latestInfo("gold").now.v, b = C.latestInfo("brent").now.v, r = g / b;
+    const [cls, tag] = r > 40 ? ["bad", T("避险偏高", "Risk-off high")] : r >= 20 ? ["ok", T("区间均衡", "Balanced")] : ["warn", T("能源偏强", "Energy led")];
+    cells.push({ k: T("金油比 黄金/布伦特", "Gold / Brent"), v: r.toFixed(1) + "x", cls, tag,
+                 sub: T(`金 US$${Math.round(g).toLocaleString("en-US")} · 油 US$${b.toFixed(2)}`, `Gold US$${Math.round(g).toLocaleString("en-US")} · Brent US$${b.toFixed(2)}`), href: "commodities.html#oil" });
+    scores.push([clamp(100 - (r - 20) * 2.5, 0, 100), 0.25]);
+  } catch (e) {}
+  // 3. 澳美利差（美联储用区间中点）
+  try {
+    const bp = Math.round((R.AU.rate - R.US.rate) * 100);
+    const [cls, tag] = bp > 0 ? ["ok", T("澳元正套息", "AUD carry +")] : bp < 0 ? ["bad", T("澳元负套息", "AUD carry −")] : ["warn", T("利差持平", "No carry")];
+    cells.push({ k: T("澳美利差 RBA − Fed", "RBA − Fed"), v: sgn(bp) + Math.abs(bp) + "bp", cls, tag,
+                 sub: `RBA ${R.AU.rate.toFixed(2)}% · Fed ${R.US.rate.toFixed(3).replace(/0$/, "")}%`, href: "rates.html" });
+    scores.push([clamp(50 + bp / 4, 0, 100), 0.15]);
+  } catch (e) {}
+  // 4. 标普 500 与 200 日均线
+  try {
+    const s = S.summary.symbols["^GSPC"], c = s.closes;
+    if (c.length < 200) throw new Error("short");
+    const ma = c.slice(-200).reduce((a, v) => a + v, 0) / 200, gap = (s.c / ma - 1) * 100;
+    const [cls, tag] = gap >= 0 ? ["ok", T("多头区间", "Bullish")] : ["bad", T("承压回调", "Below 200D")];
+    cells.push({ k: T("美股动量 标普 vs 200 日线", "S&P 500 vs 200D MA"), v: sgn(gap) + Math.abs(gap).toFixed(1) + "%", cls, tag,
+                 sub: T(`收盘 ${s.c.toLocaleString("en-US")} · 200 日线 ${Math.round(ma).toLocaleString("en-US")}`, `Close ${s.c.toLocaleString("en-US")} · 200D ${Math.round(ma).toLocaleString("en-US")}`), href: "stocks.html?s=%5EGSPC" });
+    scores.push([clamp(50 + gap * 5, 0, 100), 0.35]);
+  } catch (e) {}
+  if (!cells.length) { box.innerHTML = `<p class="m-err">${esc(T("数据暂时读不到。", "Data unavailable right now."))}</p>`; return; }
+  const wsum = scores.reduce((a, [, w]) => a + w, 0);
+  const score = Math.round(scores.reduce((a, [v, w]) => a + v * w, 0) / wsum);
+  const [zone, line] = score < 35
+    ? ["bad", T("偏避险：多数信号显示市场谨慎", "Risk-off: most signals point to caution")]
+    : score > 65 ? ["ok", T("偏风险：多数信号显示市场乐观", "Risk-on: most signals look constructive")]
+    : ["warn", T("中性：信号互有分歧", "Neutral: the signals are mixed")];
+  box.innerHTML = `<div class="mp-grid">${cells.map(c => `<a class="mp-cell" href="${esc(c.href)}">
+        <span class="mp-k">${esc(c.k)}</span><span class="mp-v">${esc(c.v)}</span>
+        <span class="mp-badge ${c.cls}">${esc(c.tag)}</span><span class="mp-sub">${esc(c.sub)}</span></a>`).join("")}</div>
+    <div class="mp-baro">
+      <div class="mp-baro-head"><span>${esc(T("宏观风险温度", "Macro risk barometer"))}</span><b class="mp-score ${zone}">${score}</b><span class="mp-line">${esc(line)}</span></div>
+      <div class="mp-bar" role="img" aria-label="${esc(T(`风险温度 ${score} / 100`, `Risk barometer ${score} of 100`))}"><span class="mp-mark" style="left:${score}%"></span></div>
+      <div class="mp-scale"><span>${esc(T("避险 0", "Risk-off 0"))}</span><span>${esc(T("中性 50", "Neutral 50"))}</span><span>${esc(T("偏风险 100", "Risk-on 100"))}</span></div>
+      <p class="mp-note">${esc(T(`由 ${cells.length} 个信号按固定规则算出，只供参考，不是投资建议。`, `Computed by fixed rules from ${cells.length} signals — for reference only, not investment advice.`))}</p>
+    </div>`;
+}
+
+// ============================================================
+//  右栏：央行议息倒计时 + 最新新闻
+// ============================================================
+const perthDay = t => new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Perth" }).format(t);
+const BANK = { RBA: ["澳储行", "RBA"], Fed: ["美联储", "Fed"], ECB: ["欧洲央行", "ECB"], PBOC: ["中国央行 LPR", "PBOC LPR"], BoJ: ["日本央行", "BoJ"], BOJ: ["日本央行", "BoJ"], BoE: ["英国央行", "BoE"], BOE: ["英国央行", "BoE"], RBNZ: ["新西兰央行", "RBNZ"] };
+const NEWS_CAT = { hot: ["热点", "Top"], politics: ["政治", "Politics"], finance: ["财经", "Business"], cb: ["央行", "Central bank"] };
+async function renderWire() {
+  const cbEl = $("wireCb"), nEl = $("wireNews");
+  if (!cbEl || !nEl) return;
+  loadCalendar().then(cal => {
+    const today = perthDay(new Date()), t0 = Date.parse(today + "T00:00:00Z");
+    const ev = (cal.events || []).map(e => ({ ...e, pd: e.utc ? perthDay(new Date(e.utc)) : e.date })).filter(e => e.pd >= today)
+      .sort((a, b) => a.pd.localeCompare(b.pd)).slice(0, 3);
+    cbEl.innerHTML = ev.length ? ev.map(e => {
+      const n = Math.round((Date.parse(e.pd + "T00:00:00Z") - t0) / 864e5);
+      const pill = n === 0 ? T("今天", "Today") : n === 1 ? T("明天", "Tomorrow") : T(`${n} 天后`, `in ${n}d`);
+      return `<a class="cb-item" href="fx.html"><span class="cb-bank">${esc(T(...(BANK[e.bank] || [e.bank, e.bank])))}</span>
+        <span class="cb-date">${esc((e.approx ? "≈ " : "") + GEP.fmt.day(e.pd))}</span><span class="cb-pill${n <= 1 ? " soon" : ""}">${esc(pill)}</span></a>`;
+    }).join("") : `<p class="m-err">${esc(T("近期没有议息会议数据", "No upcoming meetings listed"))}</p>`;
+  }).catch(() => { cbEl.innerHTML = `<p class="m-err">${esc(T("议息日程暂时读不到", "Meeting calendar unavailable"))}</p>`; });
+  loadNews().then(j => {
+    const key = x => x.t || x.d || "";
+    const all = (j.items || []).filter(x => x.kind !== "speech" && x.title && /^https?:\/\//.test(x.url || "")).sort((a, b) => key(b).localeCompare(key(a)));
+    const mine = x => (GEP.en ? x.lang !== "zh" || x.title_en : x.lang === "zh");
+    const pick = all.filter(mine).slice(0, 5);
+    for (const x of all) { if (pick.length >= 5) break; if (!pick.includes(x)) pick.push(x); }
+    pick.sort((a, b) => key(b).localeCompare(key(a)));
+    nEl.innerHTML = pick.map(x => {
+      const when = x.t ? perthTime(x.t) : GEP.fmt.day(x.d);
+      const cat = NEWS_CAT[(x.cat || []).find(c => NEWS_CAT[c])] || NEWS_CAT.hot;
+      const title = GEP.en && x.title_en ? x.title_en : x.title;
+      return `<li><span class="nw-meta"><span class="nw-cat">${esc(T(...cat))}</span>${esc(when || "")}</span>
+        <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(title.length > 120 ? title.slice(0, 118) + "…" : title)}</a></li>`;
+    }).join("") || `<li class="m-err">${esc(T("暂时没有新闻", "No news right now"))}</li>`;
+  }).catch(() => { nEl.innerHTML = `<li class="m-err">${esc(T("新闻暂时读不到", "News unavailable"))}</li>`; });
+}
+
+// ============================================================
+//  工具分类筛选（这次打开网页期间记住）
+// ============================================================
+const FILTERS = [["all", "全部", "All"], ["market", "市场", "Markets"], ["property", "房产", "Property"], ["news", "资讯", "News"], ["personal", "个人", "Personal"]];
+function renderFilter() {
+  const bar = $("gridFilter");
+  if (!bar) return;
+  let cur = "all";
+  try { const s = sessionStorage.getItem("ge_p_home_cat"); if (FILTERS.some(f => f[0] === s)) cur = s; } catch (e) {}
+  const apply = () => {
+    bar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.g === cur)));
+    $("gridLive").querySelectorAll(".tool").forEach(c => { c.hidden = cur !== "all" && c.dataset.g !== cur; });
+  };
+  bar.innerHTML = FILTERS.map(([g, zh, en]) => `<button type="button" class="pill" data-g="${g}" aria-pressed="false">${esc(T(zh, en))}</button>`).join("");
+  bar.addEventListener("click", e => {
+    const b = e.target.closest("button[data-g]");
+    if (!b) return;
+    cur = b.dataset.g;
+    try { sessionStorage.setItem("ge_p_home_cat", cur); } catch (e2) {}
+    apply();
+  });
+  apply();
+}
+
 render();
+renderFilter();
 renderHero();
+renderMacro();
+renderWire();
+if (window.GEPWatch) GEPWatch.render($("watchlistPanel"), { stocks: loadStocks(), commodities: loadCommodities(), bonds: loadBonds() });

@@ -6,12 +6,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://cdn.jsdelivr.net/npm/lightweight-charts@5.2.1/ https://s3.tradingview.com/external-embedding/; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://tile.openstreetmap.org https://public-services.slip.wa.gov.au https://portal.spatial.nsw.gov.au https://maps.six.nsw.gov.au https://mapprod3.environment.nsw.gov.au https://services-ap1.arcgis.com https://services2.arcgis.com https://tiles.arcgis.com https://opendata.maps.vic.gov.au https://base.maps.vic.gov.au https://spatial-gis.information.qld.gov.au https://spatial-img.information.qld.gov.au https://location.sa.gov.au https://basemap.geohub.sa.gov.au https://services.thelist.tas.gov.au https://geo.abs.gov.au; connect-src 'self' https://tile.openstreetmap.org https://public-services.slip.wa.gov.au https://portal.spatial.nsw.gov.au https://maps.six.nsw.gov.au https://mapprod3.environment.nsw.gov.au https://services-ap1.arcgis.com https://services2.arcgis.com https://tiles.arcgis.com https://opendata.maps.vic.gov.au https://base.maps.vic.gov.au https://spatial-gis.information.qld.gov.au https://spatial-img.information.qld.gov.au https://location.sa.gov.au https://basemap.geohub.sa.gov.au https://services.thelist.tas.gov.au https://geo.abs.gov.au https://nominatim.openstreetmap.org https://overpass.openstreetmap.fr https://maps.mail.ru https://overpass-api.de https://overpass.kumi.systems https://api.open-meteo.com; frame-src https://s.tradingview.com https://www.tradingview-widget.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="assets/i18n.js?v=1"></script>
+<meta name="theme-color" content="#131722">
+<link rel="manifest" href="manifest.json">
+<script src="assets/i18n.js?v=2"></script>
 <title data-en="Feng shui · Ge_P Toolbox">风水 · Ge_P 工具箱</title>
 <meta name="description" content="看房子的坐向、玄空飞星、周边峦头（路冲、反弓、河湖海、山和坡度、医院、墓地等），结合八字和梅花易数；南半球同时算不对调和南北对调。"
       data-en-content="A home's orientation, flying stars and surroundings (roads, water, hills, hospitals, cemeteries and more), combined with BaZi and Meihua; in the southern hemisphere both the standard and the north–south flipped readings.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
   :root {
@@ -308,7 +310,7 @@
 <body>
 <header class="site-header" id="siteHeader" data-page="fengshui"></header>
 <script src="assets/tools.js?v=17"></script>
-<script src="assets/site.js?v=9"></script>
+<script src="assets/site.js?v=10"></script>
 <main>
   <h1 data-en="Feng shui">风水</h1>
   <p class="sub" data-l="zh">八字 + 紫微斗数（支持全家多人）、玄空飞星、梅花易数 + 峦头一起看。结果既有<b>给普通人的白话结论与分房建议</b>，也保留完整盘面供专业核对；南半球的房子<b>“不对调”和“南北对调”两种都算</b>（默认以不对调为主，可以换），南半球出生的家人，八字也可以选三种算法。</p>

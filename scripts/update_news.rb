@@ -5,7 +5,8 @@
 # 生成 data/news/news.json（网页只读这一个文件）。只用「明确允许转载」的来源（2026-12-12 逐个查过网站的 robots.txt 和使用条款，见 CONTEXT.md「全球新闻」一节）：
 #   · 维基百科英文版「Portal:Current events/<日期>」：每天的世界要闻，每条一两句话，附原始报道的链接（CC BY-SA 4.0）
 #   · 维基百科中文版「<年>年<月>月」大事记：每天几条（CC BY-SA 4.0；用简体版本）
-#   · 央行官方 RSS：澳储行、美联储、欧洲央行、日本央行、瑞士央行，和国际清算银行 BIS 的各国央行官员讲话（都允许非商业使用，写明来源）
+#   · 央行官方 RSS：澳储行、美联储、欧洲央行、日本央行、瑞士央行、英格兰银行、加拿大央行、新西兰储备银行，和国际清算银行 BIS 的各国央行官员讲话（写明来源）
+#   · 官方国际时政 / 贸易 RSS：联合国新闻（中文、英文）、世界贸易组织 WTO
 #   · 本站自己的数据：利率页的各国利率变动（data/rates/summary.json）、股票 / 黄金石油 / 汇率 / 国债的最新数字（生成「市场一览」和大涨大跌提醒）
 # 同花顺、新浪、财联社等的快讯版权归它们自己，条款不许复制、转载，所以不读（网页上只放链接）。
 #
@@ -103,7 +104,7 @@ def html_text(h)
     s = CGI.unescapeHTML(s)
     break if s == prev
   end
-  s.gsub(/<\/?[a-zA-Z!][^>]*>/, "").gsub("\u00A0", " ").gsub(/\s+/, " ").strip
+  s.gsub(/<\/?[a-zA-Z!][^>]*>/, "").gsub(/&nbsp;/i, " ").gsub("\u00A0", " ").gsub(/\s+/, " ").strip
 end
 
 # ---------- 维基百科英文版：Portal:Current events/<年>_<月>_<日> ----------
@@ -292,6 +293,9 @@ FEEDS = [
   ["boj", "JP", "https://www.boj.or.jp/en/rss/whatsnew.xml", /Statement on Monetary Policy/i,
    ->(title, link) { link =~ %r{/(mopo|about/press|announcements/release_\d{4}/rel)} || title =~ /monetary policy|policy board|governor|tankan|outlook for economic/i }],
   ["snb", "CH", "https://www.snb.ch/public/en/rss/pressrel", /monetary policy assessment/i, nil],
+  ["boe", "GB", "https://www.bankofengland.co.uk/rss/news", /Bank Rate|Monetary Policy Summary/i, nil],
+  ["boc", "CA", "https://www.bankofcanada.ca/content_type/press-releases/feed/", /target for the overnight rate|policy interest rate/i, nil],
+  ["rbnz", "NZ", "https://www.rbnz.govt.nz/feeds/news", /Official Cash Rate|\bOCR\b/i, nil],
   ["bis", nil, "https://www.bis.org/doclist/cbspeeches.rss", nil, nil]
 ]
 
@@ -331,9 +335,11 @@ def feed_items(key, bank, url, dec_re, keep)
       t = (Time.parse(ds).utc rescue nil) unless ds.empty?
       d = t ? t.to_date.iso8601 : TODAY.iso8601
     end
+    # 新西兰储备银行的 RSS 有约 200 条：太旧的（超过央行保留天数 + 2）直接跳过
+    next nil if (TODAY - Date.parse(d)).to_i > KEEP_CB_DAYS + 2
     desc = html_text(xml_field(it, "description", "summary") || "")
     desc = "" if desc == title
-    dec = dec_re && title =~ dec_re ? true : nil
+    dec =dec_re && title =~ dec_re ? true : nil
     cat = ["cb"]
     cat << "finance" if dec
     {
@@ -343,6 +349,56 @@ def feed_items(key, bank, url, dec_re, keep)
       "title" => clip(title, 300), "sum" => desc.empty? ? nil : clip(desc), "url" => link
     }.reject { |_, v| v.nil? }
   end.compact
+end
+
+# ---------- 官方的国际时政 / 贸易 RSS：联合国新闻（中、英）、世界贸易组织 ----------
+GEO_FEEDS = [
+  # 键、语言、网址、基本类别
+  ["un_zh", "zh", "https://news.un.org/feed/subscribe/zh/news/all/rss.xml", ["politics"]],
+  ["un_en", "en", "https://news.un.org/feed/subscribe/en/news/all/rss.xml", ["politics"]],
+  ["wto",   "en", "https://www.wto.org/library/rss/latest_news_e.xml", ["politics", "finance"]]
+]
+GEO_KEYS = GEO_FEEDS.map(&:first)
+FIN_EN_GEO = /\b(econom|trade|tariff|inflation|debt|IMF|World Bank|market|energy|oil|food price|sanction)/i
+
+def geo_feed_items(key, lang, url, base_cats)
+  xml = download(url, FEED_UA)
+  raw = xml.scan(/<item\b.*?<\/item>/m) + xml.scan(/<entry\b.*?<\/entry>/m)
+  raise "没有读到任何条目（格式可能变了）" if raw.empty? && xml !~ /<(rss|rdf:RDF|feed)\b/
+  out = []
+  raw.each do |it|
+    break if out.size >= 30
+    title = html_text(xml_field(it, "title"))
+    link  = xml_field(it, "link") || it[/<link[^>]*href="([^"]+)"/, 1]
+    link  = CGI.unescapeHTML(link.to_s.strip).sub(%r{\Ahttp://}i, "https://")
+    next if title.empty? || link !~ %r{\Ahttps://}i
+    ds = xml_field(it, "pubDate", "dc:date", "published", "updated").to_s.strip
+    if ds =~ /\A(\d{4}-\d{2}-\d{2})\z/   # 只有日期：不当作精确时刻
+      t = nil
+      d = $1
+    else
+      t = (Time.parse(ds).utc rescue nil) unless ds.empty?
+      d = t ? t.to_date.iso8601 : TODAY.iso8601
+    end
+    next if (TODAY - Date.parse(d)).to_i > KEEP_DAYS + 2
+    desc = html_text(xml_field(it, "description", "summary") || "")
+    desc = "" if desc == title
+    text = "#{title} #{desc}"
+    cat = base_cats.dup
+    if key == "un_zh"
+      cat << "finance" if text =~ FIN_ZH
+      cat << "cb" if text =~ CB_ZH
+    elsif key == "un_en"
+      cat << "finance" if text =~ FIN_EN_GEO
+      cat << "cb" if text =~ CB_EN
+    end
+    out << {
+      "id" => key + "-" + sid(link), "src" => key, "lang" => lang, "cat" => cat.uniq,
+      "t" => t && t.iso8601, "d" => d,
+      "title" => clip(title, 300), "sum" => desc.empty? ? nil : clip(desc), "url" => link
+    }.reject { |_, v| v.nil? }
+  end
+  out
 end
 
 # ---------- 本站自己的数据：利率变动、市场一览 ----------
@@ -568,6 +624,14 @@ FEEDS.each do |key, bank, url, dec_re, keep|
   end
 end
 
+GEO_FEEDS.each do |key, lang, url, base_cats|
+  source(key) do
+    list = geo_feed_items(key, lang, url, base_cats)
+    fresh[key] = list
+    list.size
+  end
+end
+
 source("site") do
   list = []
   begin
@@ -586,7 +650,7 @@ end
 def url_key(u)
   u.to_s.sub(%r{\Ahttps?://}i, "").sub(%r{/\z}, "")
 end
-feed_src = FEEDS.map { |fd| fd[0] }
+feed_src = FEEDS.map { |fd| fd[0] } + GEO_KEYS
 
 old_by_id  = {}
 old_by_url = {}
@@ -622,7 +686,7 @@ end
 
 items.select! do |x|
   age = (TODAY - Date.parse(x["d"])).to_i rescue 999
-  limit = x["cat"].include?("cb") && !x["src"].start_with?("wiki") && x["kind"] != "speech" ? KEEP_CB_DAYS : KEEP_DAYS
+  limit = x["cat"].include?("cb") && !x["src"].start_with?("wiki") && x["kind"] != "speech" && !GEO_KEYS.include?(x["src"]) ? KEEP_CB_DAYS : KEEP_DAYS
   age <= limit && age >= -2
 end
 

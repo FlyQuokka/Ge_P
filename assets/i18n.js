@@ -31,6 +31,28 @@
   root.dataset.lang = lang;
 
   const GEP = (window.GEP = window.GEP || {});
+
+  // 深色 / 浅色：在页面画出来之前定好（不闪）。记在 ge_p_theme；没选过就跟系统
+  const THEME_KEY = "ge_p_theme", THEME_BG = { dark: "#131722", light: "#f4f6fa" };
+  let theme = null;
+  try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") theme = t; } catch (e) {}
+  if (!theme) theme = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const paintTheme = t => {
+    root.dataset.theme = t;
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", THEME_BG[t]);
+  };
+  paintTheme(theme);
+  GEP.theme = theme;
+  GEP.isDark = () => root.dataset.theme === "dark";
+  GEP.setTheme = mode => {
+    if (mode !== "dark" && mode !== "light") return;
+    try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+    GEP.theme = mode;
+    paintTheme(mode);
+    window.dispatchEvent(new CustomEvent("gep:theme", { detail: { theme: mode } }));
+  };
+
   GEP.lang = lang;
   GEP.en = en;
   // T("中文", "English")：按当前语言返回其中一个（没写英文时用中文）
