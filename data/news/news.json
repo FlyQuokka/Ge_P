@@ -1,64 +1,109 @@
 {
-  "updated": "2026-12-14T14:14:44Z",
+  "updated": "2026-12-15T03:50:06Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 18,
-      "at": "2026-12-14T14:14:44Z",
-      "last_ok": "2026-12-14T14:14:44Z"
+      "n": 16,
+      "at": "2026-12-15T03:50:06Z",
+      "last_ok": "2026-12-15T03:50:06Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 17,
-      "at": "2026-12-14T14:14:44Z",
-      "last_ok": "2026-12-14T14:14:44Z"
+      "n": 16,
+      "at": "2026-12-15T03:50:06Z",
+      "last_ok": "2026-12-15T03:50:06Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-14T14:14:44Z",
-      "last_ok": "2026-12-14T14:14:44Z"
+      "at": "2026-12-15T03:50:06Z",
+      "last_ok": "2026-12-15T03:50:06Z"
     },
     "fed": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-14T14:14:44Z",
-      "last_ok": "2026-12-14T14:14:44Z"
+      "at": "2026-12-15T03:50:06Z",
+      "last_ok": "2026-12-15T03:50:06Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-14T14:14:44Z",
-      "last_ok": "2026-12-14T14:14:44Z"
+      "at": "2026-12-15T03:50:06Z",
+      "last_ok": "2026-12-15T03:50:06Z"
     },
     "boj": {
       "ok": true,
-      "n": 4,
-      "at": "2026-12-14T14:14:44Z",
-      "last_ok": "2026-12-14T14:14:44Z"
+      "n": 5,
+      "at": "2026-12-15T03:50:06Z",
+      "last_ok": "2026-12-15T03:50:06Z"
     },
     "snb": {
       "ok": true,
       "n": 20,
-      "at": "2026-12-14T14:14:44Z",
-      "last_ok": "2026-12-14T14:14:44Z"
+      "at": "2026-12-15T03:50:06Z",
+      "last_ok": "2026-12-15T03:50:06Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-14T14:14:44Z",
-      "last_ok": "2026-12-14T14:14:44Z"
+      "at": "2026-12-15T03:50:06Z",
+      "last_ok": "2026-12-15T03:50:06Z"
     },
     "site": {
       "ok": true,
       "n": 6,
-      "at": "2026-12-14T14:14:44Z",
-      "last_ok": "2026-12-14T14:14:44Z"
+      "at": "2026-12-15T03:50:06Z",
+      "last_ok": "2026-12-15T03:50:06Z"
     }
   },
   "items": [
+    {
+      "id": "boj-a561368fb0c2",
+      "src": "boj",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "JP",
+      "t": "2026-12-14T23:50:00Z",
+      "d": "2026-12-14",
+      "title": "Tankan (Dec.): Comprehensive Data Set",
+      "url": "https://www.boj.or.jp/en/statistics/tk/tankan12b.htm",
+      "seen": "2026-12-15T03:50:06Z",
+      "k": "2026-12-14T23:50:00Z"
+    },
+    {
+      "id": "ecb-7b96042fdb8c",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-14T16:40:00Z",
+      "d": "2026-12-14",
+      "title": "ECB selects design for new euro banknotes",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+      "seen": "2026-12-15T03:50:06Z",
+      "k": "2026-12-14T16:40:00Z"
+    },
+    {
+      "id": "ecb-8205b0ecc9dc",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-14T15:00:00Z",
+      "d": "2026-12-14",
+      "title": "ECB adopts opinions on appointment of its future President and two Executive Board members",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
+      "seen": "2026-12-15T03:50:06Z",
+      "k": "2026-12-14T15:00:00Z"
+    },
     {
       "id": "wz-4c2efd7c6ec4",
       "src": "wiki_zh",
@@ -119,6 +164,139 @@
       "topic_url": "https://en.wikipedia.org/wiki/2026_Transnistrian_presidential_election",
       "seen": "2026-12-14T14:14:44Z",
       "k": "2026-12-14T14:14:44Z"
+    },
+    {
+      "id": "we-e98987e979e1",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-14",
+      "title": "U.S. president Donald Trump and Indian Prime Minister Narendra Modi announces that the United States and India have signed a $500 million trade deal during the G20 summit.",
+      "url": "https://www.reuters.com/world/india/india-us-likely-sign-trade-deal-monday-afternoon-ani-reports-2026-12-14/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/india/india-us-likely-sign-trade-deal-monday-afternoon-ani-reports-2026-12-14/"
+        ]
+      ],
+      "topic": "2026 G20 Miami summit",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_G20_Miami_summit",
+      "seen": "2026-12-15T03:50:06Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "we-d7c93414c3e6",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "health",
+      "d": "2026-12-14",
+      "title": "The Peruvian health ministry declares a 90-day nationwide public health emergency following an increase in dengue infections associated with El Niño, having recorded 154,415 cases and 193 deaths in 2026 as of December 10.",
+      "url": "https://www.afp.com/en/peru-declares-90-day-health-emergency-over-dengue",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/peru-declares-90-day-health-emergency-over-dengue"
+        ]
+      ],
+      "topic": "2026–2027 El Niño event",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-15T03:50:06Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "we-c767a60899d8",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-14",
+      "title": "A politician from the Norwegian Progress Party in Sveio, near Haugesund is found killed in his own garage, and a Romanian Muslim convert is apprehended and arrested on suspicion of murder. The suspect is wanted internationally and is not a Norwegian citizen.",
+      "url": "https://informat.ro/en/diaspora/romanian-man-wanted-in-norway-suspected-of-killing-local-politician-152308",
+      "via": [
+        [
+          "informant",
+          "https://informat.ro/en/diaspora/romanian-man-wanted-in-norway-suspected-of-killing-local-politician-152308"
+        ],
+        [
+          "Uten Filter in Norwegian",
+          "https://www.utenfilter.no/2026/12/14/muslimske-baciu-cosmin-pagrepet-etter-sveio-drapet/"
+        ]
+      ],
+      "topic": "Islamic terrorism in Europe · Terrorism in Norway",
+      "topic_url": "https://en.wikipedia.org/wiki/Islamic_terrorism_in_Europe",
+      "seen": "2026-12-15T03:50:06Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "we-c53f2401b619",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-14",
+      "title": "Dubai Crown Prince Hamdan bin Mohammed Al Maktoum announces that Dubai, United Arab Emirates, has completed its first test flight of its electric flying taxi from Dubai International Airport to Dubai Marina.",
+      "url": "https://www.khaleejtimes.com/uae/transport/dubai-air-taxi-flies-airport-to-dubai-marina-route-in-trial-flight-2",
+      "via": [
+        [
+          "Khaleej Times",
+          "https://www.khaleejtimes.com/uae/transport/dubai-air-taxi-flies-airport-to-dubai-marina-route-in-trial-flight-2"
+        ]
+      ],
+      "seen": "2026-12-15T03:50:06Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "we-9b2b99e2c25b",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "health",
+      "d": "2026-12-14",
+      "title": "In the Philippines, Romblon governor Trina Firmalo-Fabic reports that at least 85 sea turtles were found dead along the province's coastline between November 27 and December 13, marking the country's largest recorded mass mortality of sea turtles.",
+      "url": "https://www.france24.com/en/live-news/20261214-dozens-of-sea-turtles-wash-up-dead-on-philippine-shores",
+      "via": [
+        [
+          "AFP via France 24",
+          "https://www.france24.com/en/live-news/20261214-dozens-of-sea-turtles-wash-up-dead-on-philippine-shores"
+        ]
+      ],
+      "seen": "2026-12-15T03:50:06Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "we-75a6a4494db8",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-14",
+      "title": "Six people are killed and two others are injured after a fire razes a residential area in Santa Rosa, Nueva Ecija, Philippines.",
+      "url": "https://newsinfo.inquirer.net/2357632/6-including-7-year-old-boy-dead-in-nueva-ecija-fire/",
+      "via": [
+        [
+          "Philippine Daily Inquirer",
+          "https://newsinfo.inquirer.net/2357632/6-including-7-year-old-boy-dead-in-nueva-ecija-fire/"
+        ]
+      ],
+      "seen": "2026-12-15T03:50:06Z",
+      "k": "2026-12-14T12:00:00Z"
     },
     {
       "id": "snb-ec37259061f5",
@@ -239,28 +417,6 @@
       "k": "2026-12-13T22:21:50Z"
     },
     {
-      "id": "we-a49ce2bfaa5c",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-13",
-      "title": "Serbia begins three days of national mourning for the victims of the explosions at the Prva Iskra munitions factory.",
-      "url": "https://www.channelstv.com/2026/12/13/serbia-holds-national-mourning-after-factory-blasts-kill-11-injure-nearly-1800/",
-      "via": [
-        [
-          "AFP via Channels TV",
-          "https://www.channelstv.com/2026/12/13/serbia-holds-national-mourning-after-factory-blasts-kill-11-injure-nearly-1800/"
-        ]
-      ],
-      "topic": "2026 Barič explosions",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bari%C4%8D_explosions",
-      "seen": "2026-12-13T13:35:49Z",
-      "k": "2026-12-13T13:35:49Z"
-    },
-    {
       "id": "we-75891bbe5e3c",
       "src": "wiki_en",
       "lang": "en",
@@ -279,6 +435,48 @@
       ],
       "seen": "2026-12-13T13:35:49Z",
       "k": "2026-12-13T13:35:49Z"
+    },
+    {
+      "id": "we-1cecd11304c6",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-13",
+      "title": "Serbia begins three days of national mourning for the victims of the explosions at the Prva Iskra munitions factory in Barič, Belgrade.",
+      "url": "https://www.channelstv.com/2026/12/13/serbia-holds-national-mourning-after-factory-blasts-kill-11-injure-nearly-1800/",
+      "via": [
+        [
+          "AFP via Channels TV",
+          "https://www.channelstv.com/2026/12/13/serbia-holds-national-mourning-after-factory-blasts-kill-11-injure-nearly-1800/"
+        ]
+      ],
+      "topic": "2026 Barič explosions",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bari%C4%8D_explosions",
+      "seen": "2026-12-13T13:35:49Z",
+      "k": "2026-12-13T13:35:49Z"
+    },
+    {
+      "id": "we-66e311f6125d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-13",
+      "title": "At least nineteen people are killed after an under construction building collapsed in Bukavu, Democratic Republic of the Congo.",
+      "url": "https://english.news.cn/20261214/afcb2c4020cb4db9b3998cdb9ea9c917/c.html",
+      "via": [
+        [
+          "Xinhua",
+          "https://english.news.cn/20261214/afcb2c4020cb4db9b3998cdb9ea9c917/c.html"
+        ]
+      ],
+      "seen": "2026-12-15T03:50:06Z",
+      "k": "2026-12-13T12:00:00Z"
     },
     {
       "id": "we-3c3a044aa50f",
@@ -304,7 +502,7 @@
       "k": "2026-12-13T12:00:00Z"
     },
     {
-      "id": "we-183d58f3ac66",
+      "id": "we-1d58208ccd2b",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -312,7 +510,7 @@
       ],
       "sec": "disaster",
       "d": "2026-12-13",
-      "title": "At least 61 people are killed, 121 others are injured and 44 are reportedly trapped after a earthquake strikes Xiji County, Ningxia, China.",
+      "title": "At least 61 people are killed, 121 others are injured, and 44 are reportedly trapped after a earthquake strikes Xiji County, Ningxia, China.",
       "url": "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/",
       "via": [
         [
@@ -320,8 +518,8 @@
           "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/"
         ]
       ],
-      "topic": "2026 Xiji earthquake",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Xiji_earthquake",
+      "topic": "2026 Huining earthquake",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Huining_earthquake",
       "seen": "2026-12-14T14:14:44Z",
       "k": "2026-12-13T12:00:00Z"
     },
@@ -2614,411 +2812,6 @@
       "k": "2026-12-08T07:30:00Z"
     },
     {
-      "id": "wz-276c9dd53ea6",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-07",
-      "title": "中共中央政治局委员、国务院副总理张国清兼任中共上海市委书记，接替此前落马的陈吉宁。",
-      "url": "https://www.news.cn/politics/20261207/d21bef484338479382869749ad8d8bcc/c.html",
-      "via": [
-        [
-          "www.news.cn",
-          "https://www.news.cn/politics/20261207/d21bef484338479382869749ad8d8bcc/c.html"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
-      "id": "we-fc4e2bcc2bac",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-07",
-      "title": "Houthis claim that nine people were killed by Saudi airstrikes across the Dhale, Ibb, Sanaa, and Taiz governorates in Yemen, in retaliation for a Houthi drone strike on Al Faisaliah Tower in Riyadh, Saudi Arabia, the day before.",
-      "url": "https://www.france24.com/en/live-news/20261207-yemen-s-houthis-say-saudi-strikes-kill-9-after-riyadh-skyscraper-hit",
-      "via": [
-        [
-          "AFP via France 24",
-          "https://www.france24.com/en/live-news/20261207-yemen-s-houthis-say-saudi-strikes-kill-9-after-riyadh-skyscraper-hit"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · 2026 Yemen offensives",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
-      "id": "we-eebeb2a228a2",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "intl",
-      "d": "2026-12-07",
-      "title": "Nine suspected Indian unmanned aerial vehicles violate Bangladeshi airspace before retreating following Bangladesh Air Force countermeasures.",
-      "url": "https://www.thedailystar.net/news/crime-justice/news/nine-indian-drones-violate-bangladesh-airspace-4355386",
-      "via": [
-        [
-          "The Daily Star",
-          "https://www.thedailystar.net/news/crime-justice/news/nine-indian-drones-violate-bangladesh-airspace-4355386"
-        ]
-      ],
-      "topic": "Bangladesh–India relations",
-      "topic_url": "https://en.wikipedia.org/wiki/Bangladesh%E2%80%93India_relations",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
-      "id": "we-ec777fe653a1",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "science",
-      "d": "2026-12-07",
-      "title": "NASA releases the first science images taken by the Nancy Grace Roman Space Telescope.",
-      "url": "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope"
-        ],
-        [
-          "Space.com",
-          "https://www.space.com/astronomy/nasa-unveils-first-photos-nancy-grace-roman-space-telescope-stunning-images"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
-      "id": "we-de311312ae6a",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-07",
-      "title": "Clashes continues for the second consecutive day between government forces and former state president Abdiaziz Laftagareen's loyalists in Baidoa, South West State, Somalia, with a total of nearly 200 fatalities confirmed.",
-      "url": "https://apnews.com/article/somalia-clashes-baidoa-shabab-19ad64e111f10a0b29a2f5e74007099e",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/somalia-clashes-baidoa-shabab-19ad64e111f10a0b29a2f5e74007099e"
-        ]
-      ],
-      "topic": "Somali Civil War",
-      "topic_url": "https://en.wikipedia.org/wiki/Somali_Civil_War_%282009%E2%80%93present%29",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
-      "id": "we-c17740123d00",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-07",
-      "title": "Eight gunmen of the Los Chapito gang are killed and two more arrested during a shootout with security forces in Concordia, Sinaloa, Mexico.",
-      "url": "https://www.elfinanciero.com.mx/estados/2026/12/06/operativo-en-concordia-sinaloa-abaten-a-8-agresores-y-detienen-a-2-personas-ligadas-a-los-chapitos/",
-      "via": [
-        [
-          "El Financiero",
-          "https://www.elfinanciero.com.mx/estados/2026/12/06/operativo-en-concordia-sinaloa-abaten-a-8-agresores-y-detienen-a-2-personas-ligadas-a-los-chapitos/"
-        ]
-      ],
-      "topic": "Mexican drug war",
-      "topic_url": "https://en.wikipedia.org/wiki/Mexican_drug_war",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
-      "id": "we-b69cd8c20077",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-07",
-      "title": "Human Rights Watch reports finding evidence that the United Arab Emirates trained Colombian mercenaries and Rapid Support Forces fighters and issued operational instructions during the Sudanese civil war.",
-      "url": "https://www.reuters.com/world/americas/uae-trained-colombian-mercenaries-rsf-fighters-sudan-war-human-rights-watch-says-2026-12-07/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/americas/uae-trained-colombian-mercenaries-rsf-fighters-sudan-war-human-rights-watch-says-2026-12-07/"
-        ]
-      ],
-      "topic": "Sudanese civil war",
-      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
-      "id": "we-b283db620014",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "finance"
-      ],
-      "sec": "business",
-      "d": "2026-12-07",
-      "title": "American mass media corporation The New York Times agrees to acquire the New Zealand-based online social cataloguing platform Letterboxd for US$330 million (NZ$610 million). The transaction is expected to conclude in early 2027.",
-      "url": "https://www.afp.com/en/new-york-times-acquires-letterboxd-330-million",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/new-york-times-acquires-letterboxd-330-million"
-        ],
-        [
-          "Reuters",
-          "https://www.reuters.com/world/asia-pacific/new-york-times-buy-film-community-platform-letterboxd-330-million-2026-12-07/"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
-      "id": "we-a7f8ca34cb52",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-07",
-      "title": "An illegal gold mine collapses in Lilongwe, Malawi, killing six people, including two minors, and wounding three more.",
-      "url": "https://english.news.cn/20261208/c8fbbd1942064c7dbcc6ad46bcec4fe6/c.html",
-      "via": [
-        [
-          "Xinhua",
-          "https://english.news.cn/20261208/c8fbbd1942064c7dbcc6ad46bcec4fe6/c.html"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
-      "id": "we-a6870ce4a567",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-07",
-      "title": "Fourteen people are injured after an explosion at a coal mine in Amasra District, Bartın Province, Turkey.",
-      "url": "https://www.turkiyetoday.com/nation/coal-mine-explosion-in-northern-turkiye-injures-14-rescue-operations-underway-3234048",
-      "via": [
-        [
-          "Türkiye",
-          "https://www.turkiyetoday.com/nation/coal-mine-explosion-in-northern-turkiye-injures-14-rescue-operations-underway-3234048"
-        ],
-        [
-          "Xinhua",
-          "https://english.news.cn/20261208/848cfb59f7fe4e4bab54adf7804228a3/c.html"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
-      "id": "we-9c70ed4a0759",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "health",
-      "d": "2026-12-07",
-      "title": "The Nigerian government declares the country Ebola-free after its only confirmed patient was medically evacuated to Switzerland in October.",
-      "url": "https://www.aljazeera.com/news/2026/12/7/government-declares-nigeria-ebola-free-after-42-days-without-infection",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/7/government-declares-nigeria-ebola-free-after-42-days-without-infection"
-        ],
-        [
-          "AllAfrica",
-          "https://allafrica.com/stories/202612070242.html"
-        ]
-      ],
-      "topic": "2026 Ebola epidemic, Ebola in Nigeria",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Ebola_epidemic",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
-      "id": "we-830ac24e83cd",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-07",
-      "title": "Seven people, including four children, are killed, and another person is injured in an arson attack at a resettlement area in Mabalacat, Pampanga, Philippines.",
-      "url": "https://newsinfo.inquirer.net/2353960/7-dead-including-4-kids-in-mabalacat-city-arso/",
-      "via": [
-        [
-          "Philippine Daily Inquirer",
-          "https://newsinfo.inquirer.net/2353960/7-dead-including-4-kids-in-mabalacat-city-arso/"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
-      "id": "we-827290e95024",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-07",
-      "title": "Bolivian police repel an attack by 32 gunmen on a hospital in Santa Cruz de la Sierra, Santa Cruz Department, aimed at freeing Brazilian drug trafficker Engri Junior de Almeida Maia, who remains in police custody pending extradition.",
-      "url": "https://www.afp.com/en/gunmen-attack-bolivia-clinic-failed-bid-free-brazil-crime-boss",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/gunmen-attack-bolivia-clinic-failed-bid-free-brazil-crime-boss"
-        ]
-      ],
-      "topic": "Brazilian drug war, Bolivia–Brazil relations",
-      "topic_url": "https://en.wikipedia.org/wiki/Brazilian_drug_war",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
-      "id": "we-72d785e182ab",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-07",
-      "title": "Pakistan launches airstrikes against a security outpost in Nimruz Province, Afghanistan, killing at least three security personnel and injuring four others.",
-      "url": "https://www.reuters.com/world/asia-pacific/pakistani-airstrikes-kill-least-3-security-personnel-afganistans-nimroz-province-2026-12-08/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/asia-pacific/pakistani-airstrikes-kill-least-3-security-personnel-afganistans-nimroz-province-2026-12-08/"
-        ]
-      ],
-      "topic": "2026 Afghanistan–Pakistan war",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Afghanistan%E2%80%93Pakistan_war",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
-      "id": "we-42e1f7047812",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "science",
-      "d": "2026-12-07",
-      "title": "Brazilian researchers publish a study in Current Biology identifying what they describe as the world's largest tropical marine forest, an underwater ecosystem covering at least 14500 sqkm off the coasts of Bahia and Espírito Santo, Brazil.",
-      "url": "https://www.reuters.com/legal/litigation/brazil-scientists-map-worlds-largest-tropical-marine-forest-off-its-coast-2026-12-07/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/legal/litigation/brazil-scientists-map-worlds-largest-tropical-marine-forest-off-its-coast-2026-12-07/"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
-      "id": "we-421d959b8703",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-07",
-      "title": "Results from yesterday's election in Northern Cyprus indicate that the Republican Turkish Party won 25 out of 50 seats, falling one seat short of a majority. The National Unity Party goes into opposition with 18 seats.",
-      "url": "https://www.france24.com/en/europe/20261207-pro-reunification-opposition-tops-northern-cyprus-parliamentary-election",
-      "via": [
-        [
-          "AFP via France 24",
-          "https://www.france24.com/en/europe/20261207-pro-reunification-opposition-tops-northern-cyprus-parliamentary-election"
-        ]
-      ],
-      "topic": "2026 Northern Cypriot parliamentary election",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Northern_Cypriot_parliamentary_election",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
-      "id": "we-348238b116df",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-07",
-      "title": "Six people are killed in a residential fire in Antipolo, Rizal, Philippines.",
-      "url": "https://mb.com.ph/2026/12/08/family-wiped-out-as-antipolo-house-goes-up-in-flames",
-      "via": [
-        [
-          "Manila Bulletin",
-          "https://mb.com.ph/2026/12/08/family-wiped-out-as-antipolo-house-goes-up-in-flames"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
-      "id": "we-31df22c36fd1",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-07",
-      "title": "Ecuadorian authorities search for up to 12 missing people in San Vicente, Manabí Province, after heavy rainfall associated with El Niño caused floods and landslides that killed at least nine people nationwide, including five children.",
-      "url": "https://www.france24.com/en/live-news/20261207-a-dozen-ecuadorans-missing-in-deadly-el-nino-floods",
-      "via": [
-        [
-          "AFP via France 24",
-          "https://www.france24.com/en/live-news/20261207-a-dozen-ecuadorans-missing-in-deadly-el-nino-floods"
-        ]
-      ],
-      "topic": "2026–2027 El Niño event",
-      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-07T12:00:00Z"
-    },
-    {
       "id": "ecb-80f75b610821",
       "src": "ecb",
       "lang": "en",
@@ -3362,21 +3155,6 @@
       "url": "rates.html",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-11-04T12:00:00Z"
-    },
-    {
-      "id": "snb-41fe8d9d91db",
-      "src": "snb",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "bank": "CH",
-      "t": "2026-10-30T06:15:00Z",
-      "d": "2026-10-30",
-      "title": "Interim results of the Swiss National Bank as at 30 September 2026",
-      "url": "https://www.snb.ch/en/publications/communication/press-releases/2026/pre_20261030",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-10-30T06:15:00Z"
     }
   ]
 }
