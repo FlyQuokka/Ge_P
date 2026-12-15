@@ -1,100 +1,472 @@
 {
-  "updated": "2026-12-15T04:25:37Z",
+  "updated": "2026-12-15T19:44:12Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 17,
-      "at": "2026-12-15T04:25:37Z",
-      "last_ok": "2026-12-15T04:25:37Z"
+      "n": 27,
+      "at": "2026-12-15T19:44:12Z",
+      "last_ok": "2026-12-15T19:44:12Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 16,
-      "at": "2026-12-15T04:25:37Z",
-      "last_ok": "2026-12-15T04:25:37Z"
+      "n": 17,
+      "at": "2026-12-15T19:44:12Z",
+      "last_ok": "2026-12-15T19:44:12Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-15T04:25:37Z",
-      "last_ok": "2026-12-15T04:25:37Z"
+      "at": "2026-12-15T19:44:12Z",
+      "last_ok": "2026-12-15T19:44:12Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-15T04:25:37Z",
-      "last_ok": "2026-12-15T04:25:37Z"
+      "at": "2026-12-15T19:44:12Z",
+      "last_ok": "2026-12-15T19:44:12Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-15T04:25:37Z",
-      "last_ok": "2026-12-15T04:25:37Z"
+      "at": "2026-12-15T19:44:12Z",
+      "last_ok": "2026-12-15T19:44:12Z"
     },
     "boj": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-15T04:25:37Z",
-      "last_ok": "2026-12-15T04:25:37Z"
+      "at": "2026-12-15T19:44:12Z",
+      "last_ok": "2026-12-15T19:44:12Z"
     },
     "snb": {
       "ok": true,
-      "n": 7,
-      "at": "2026-12-15T04:25:37Z",
-      "last_ok": "2026-12-15T04:25:37Z"
+      "n": 8,
+      "at": "2026-12-15T19:44:12Z",
+      "last_ok": "2026-12-15T19:44:12Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-15T04:25:37Z",
-      "last_ok": "2026-12-15T04:25:37Z"
+      "at": "2026-12-15T19:44:12Z",
+      "last_ok": "2026-12-15T19:44:12Z"
     },
     "site": {
       "ok": true,
-      "n": 8,
-      "at": "2026-12-15T04:25:37Z",
-      "last_ok": "2026-12-15T04:25:37Z"
+      "n": 7,
+      "at": "2026-12-15T19:44:12Z",
+      "last_ok": "2026-12-15T19:44:12Z"
     },
     "boe": {
       "ok": true,
       "n": 21,
-      "at": "2026-12-15T04:25:37Z",
-      "last_ok": "2026-12-15T04:25:37Z"
+      "at": "2026-12-15T19:44:12Z",
+      "last_ok": "2026-12-15T19:44:12Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-15T04:25:37Z",
-      "last_ok": "2026-12-15T04:25:37Z"
+      "at": "2026-12-15T19:44:12Z",
+      "last_ok": "2026-12-15T19:44:12Z"
     },
     "rbnz": {
       "ok": true,
       "n": 11,
-      "at": "2026-12-15T04:25:37Z",
-      "last_ok": "2026-12-15T04:25:37Z"
+      "at": "2026-12-15T19:44:12Z",
+      "last_ok": "2026-12-15T19:44:12Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-15T04:25:37Z",
-      "last_ok": "2026-12-15T04:25:37Z"
+      "at": "2026-12-15T19:44:12Z",
+      "last_ok": "2026-12-15T19:44:12Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-15T04:25:37Z",
-      "last_ok": "2026-12-15T04:25:37Z"
+      "at": "2026-12-15T19:44:12Z",
+      "last_ok": "2026-12-15T19:44:12Z"
     },
     "wto": {
       "ok": true,
-      "n": 7,
-      "at": "2026-12-15T04:25:37Z",
-      "last_ok": "2026-12-15T04:25:37Z"
+      "n": 9,
+      "at": "2026-12-15T19:44:12Z",
+      "last_ok": "2026-12-15T19:44:12Z"
     }
   },
   "items": [
+    {
+      "id": "we-d8b4016a44b8",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-15",
+      "title": "The casualty toll for the earthquake in Ningxia and Gansu, China, increases to 62 people killed and over 150 others injured.",
+      "url": "https://hongkongfp.com/2026/12/15/earthquake-kills-62-injures-almost-150-in-chinas-freezing-northwest/",
+      "via": [
+        [
+          "AFP via Hong Kong Free Press",
+          "https://hongkongfp.com/2026/12/15/earthquake-kills-62-injures-almost-150-in-chinas-freezing-northwest/"
+        ]
+      ],
+      "topic": "2026 Huining earthquake",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Huining_earthquake",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "we-7f71d0a23ab7",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-15",
+      "title": "The Philippine anti-graft court convicts detained businesswoman Janet Lim-Napoles, four of her employees, and four former officials of the Department of Agrarian Reform of 97 counts of malversation and 97 counts of graft, and sentences them to prison terms of up to 40 years in relation to the illegal disbursement of Malampaya funds in 2009.",
+      "url": "https://www.gmanetwork.com/news/topstories/nation/1012725/napoles-8-others-found-guilty-in-p900-m-malampaya-fund-misuse/story/",
+      "via": [
+        [
+          "GMA News",
+          "https://www.gmanetwork.com/news/topstories/nation/1012725/napoles-8-others-found-guilty-in-p900-m-malampaya-fund-misuse/story/"
+        ]
+      ],
+      "topic": "Corruption in the Philippines",
+      "topic_url": "https://en.wikipedia.org/wiki/Corruption_in_the_Philippines",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "we-58a801672bf0",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-15",
+      "title": "Officials in Sudan report that military drone strikes hit a training camp of the Rapid Support Forces outside Nyala, South Darfur, on weekend, killing at least 160 people and injuring about 200 others.",
+      "url": "https://apnews.com/article/sudan-military-drone-strikes-paramilitary-camp-darfur-c1a1013a6eb0f48e6e70d7c9fe85d3e2",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/sudan-military-drone-strikes-paramilitary-camp-darfur-c1a1013a6eb0f48e6e70d7c9fe85d3e2"
+        ]
+      ],
+      "topic": "Sudanese civil war · Darfur campaign",
+      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "we-07dd63a24077",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-15",
+      "title": "28 people are injured, including 2 critically, after a fire breaks out in a highrise apartment building in Jerusalem.",
+      "url": "https://www.timesofisrael.com/blaze-erupts-at-jerusalem-high-rise-trapping-dozens-inside-2-people-seriously-hurt/",
+      "via": [
+        [
+          "The Times of Israel",
+          "https://www.timesofisrael.com/blaze-erupts-at-jerusalem-high-rise-trapping-dozens-inside-2-people-seriously-hurt/"
+        ]
+      ],
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "mkt-fc5e32a5dc9f",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-15",
+      "title": "KOSPI大跌 2.4%，收 5,010",
+      "title_en": "KOSPI falls 2.4%, closing at 5,010",
+      "url": "stocks.html?s=%5EKS11",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "bis-ed288ce76d39",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-15",
+      "title": "Soledad Núñez: Banking sector resilience and risks to financial stability",
+      "sum": "Speech by Ms Soledad Núñez, Deputy Governor of the Bank of Spain, at the 9th Banking Forum, organised by elEconomista.es, Madrid, 20 November 2026.",
+      "url": "https://www.bis.org/speeches/20261215-banking-sector-resilience-and-risks-financial-stability",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "bis-ec1d39cb9206",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-15",
+      "title": "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
+      "sum": "Opening remarks by Mr Frank Elderson, Member of the Executive Board of the European Central Bank and Vice-Chair of the Supervisory Board of the European Central Bank, at the Grand Continent Summit, Aosta, 9 December…",
+      "url": "https://www.bis.org/speeches/20261215-bank-resilience-age-ai-and-emerging-risks-cryptography",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "bis-e2dbfd95e684",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-15",
+      "title": "Jameel Ahmad: Keynote address - Standard Chartered Bank’s Annual Global Research Briefing",
+      "sum": "Keynote address by Mr Jameel Ahmad, Governor of the State Bank of Pakistan, at Standard Chartered Bank’s Annual Global Research Briefing, Karachi, 18 November 2026.",
+      "url": "https://www.bis.org/speeches/20261215-keynote-address-standard-chartered-banks-annual-global-research-briefing",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "bis-e0a8a6dbad22",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-15",
+      "title": "Claudia Buch: The future of money and finance in Europe",
+      "sum": "Opening remarks by Prof Claudia Buch, Chair of the Supervisory Board of the European Central Bank, for a panel discussion at the CEPR (Centre for Economic Policy Research) Paris Symposium, Paris, 7 December 2026.",
+      "url": "https://www.bis.org/speeches/20261215-future-money-and-finance-europe",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "bis-dfcd93816df8",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-15",
+      "title": "Phil Mnisi: The Central Bank of Eswatini Foreign Exchange Support and Retail Bond Programmes",
+      "sum": "Remarks by Mr Phil Mnisi, Governor of the Central Bank of Eswatini, at the launch of the Central Bank of Eswatini Foreign Exchange Support and Retail Bond Programmes, Ezulwini, 27 November 2026.",
+      "url": "https://www.bis.org/speeches/20261215-central-bank-eswatini-foreign-exchange-support-and-retail-bond-programmes",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "bis-d8021a9df6fe",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-15",
+      "title": "Rashad Cassim: Remarks at the Annual Financial Markets Cocktail Function",
+      "sum": "Opening remarks by Mr Rashad Cassim, Deputy Governor of the South African Reserve Bank, at the Annual Financial Markets Cocktail Function, Johannesburg, 1 December 2026.",
+      "url": "https://www.bis.org/speeches/20261215-remarks-annual-financial-markets-cocktail-function",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "bis-c9b59c6876e6",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-15",
+      "title": "Dr Priscilla Muthoora Thakoor: Address - AfricaNenda Foundation SIIPS 2026 Report launch",
+      "sum": "Address by Dr Priscilla Muthoora Thakoor, Governor of the Bank of Mauritius, at the AfricaNenda Foundation SIIPS 2026 Report launch, Balaclava, 19 November 2026.",
+      "url": "https://www.bis.org/speeches/20261215-address-africanenda-foundation-siips-2026-report-launch",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "bis-bfe7ffa64d02",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-15",
+      "title": "Swaminathan J: A supervisory perspective on innovation, resilience and public trust",
+      "sum": "Keynote Address by Mr Shri Swaminathan J, Deputy Governor of the Reserve Bank of India, at the Microsoft Asia Financial Services AI Innovation and Regulatory Summit, Singapore, 20 November 2026.",
+      "url": "https://www.bis.org/speeches/20261215-supervisory-perspective-innovation-resilience-and-public-trust",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "bis-a72102302fe3",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-15",
+      "title": "Lisa D Cook: Continuous improvement in financial stability analysis",
+      "sum": "Speech by Ms Lisa D Cook, Member of the Board of Governors of the Federal Reserve System, at the New York Association for Business Economics, New York City, 11 December 2026.",
+      "url": "https://www.bis.org/speeches/20261215-continuous-improvement-financial-stability-analysis",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "bis-9da0258223bf",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-15",
+      "title": "Darryl Chan: Opening remarks - 16th workshop on exchange rates",
+      "sum": "Opening remarks by Mr Darryl Chan, Deputy Chief Executive of the Hong Kong Monetary Authority, at the16th workshop on exchange rates, Hong Kong, 10 December 2026.",
+      "url": "https://www.bis.org/speeches/20261215-opening-remarks-16th-workshop-exchange-rates",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "bis-95a2d5c1b102",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-15",
+      "title": "Tiff Macklem: Monetary Policy Decision",
+      "sum": "Opening statement by Mr Tiff Macklem, Governor of the Bank of Canada and Ms Carolyn Rogers, Senior Deputy Governor of the Bank of Canada, at the press conference following the monetary policy decision, Ottawa, Ontario…",
+      "url": "https://www.bis.org/speeches/20261215-monetary-policy-decision",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "bis-5b0f61991f1f",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-15",
+      "title": "Martin Schlegel: Introductory remarks by the Governing Board, Swiss National Bank news conference",
+      "sum": "Introductory remarks by Mr Martin Schlegel, Chairman of the Governing Board of the SNB, Mr Antoine Martin, Vice Chairman of the Governing Board of the SNB, and Ms Petra Tschudin, Member of the Governing Board of the…",
+      "url": "https://www.bis.org/speeches/20261215-introductory-remarks-governing-board-swiss-national-bank-news-conference",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "bis-370616670ebd",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-15",
+      "title": "Sergio Nicoletti Altimari: From knowledge to innovation - the role of finance",
+      "sum": "Welcome address by Mr Sergio Nicoletti Altimari, Deputy Governor of the Bank of Italy, at the Bank of Italy - Centre for Economic Policy Research (CEPR) - Einaudi Institute for Economics and Finance (EIEF) conference on…",
+      "url": "https://www.bis.org/speeches/20261215-knowledge-innovation-role-finance",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "bis-3185e1ef66cf",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-15",
+      "title": "Andrew Bailey: Modernising UK financial markets - from experimentation to adoption",
+      "sum": "Speech by Mr Andrew Bailey, Governor of the Bank of England, at the UK Policy Series \"The roadmap to rokenised markets\", London, 7 December 2026.",
+      "url": "https://www.bis.org/speeches/20261215-modernising-uk-financial-markets-experimentation-adoption",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
+    {
+      "id": "un_en-fea75f1925ef",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-15T12:00:00Z",
+      "d": "2026-12-15",
+      "title": "Child homicide rates in Latin America and Caribbean triple global average",
+      "sum": "Homicide rates among children and adolescents in Latin America and the Caribbean are over three times the global average as armed violence shatters young lives across the region, the UN Children’s Fund (UNICEF) said in…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169003",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "un_en-17e16517abd1",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-15T12:00:00Z",
+      "d": "2026-12-15",
+      "title": "AI is outpacing the rules, UN chief warns as global internet forum opens in Nairobi",
+      "sum": "The people who build or govern the internet and those whose lives continue to be shaped by it have gathered in the Kenyan capital this week to help forge a resilient global digital future amid the promise and threat of…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169005",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "un_en-0707ddef85d8",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-15T12:00:00Z",
+      "d": "2026-12-15",
+      "title": "Security Council LIVE: ‘Libya must not become an arena for external conflict’",
+      "sum": "Libya’s long-stalled path to elections opened up in August, when rival blocs signed a UN-brokered deal for presidential and parliamentary polls under a unified government within two years. The country’s de facto upper…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169006",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "snb-8489bab5fdfb",
+      "src": "snb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "CH",
+      "t": "2026-12-15T06:15:00Z",
+      "d": "2026-12-15",
+      "title": "Management takeover of Landqart AG",
+      "url": "https://www.snb.ch/en/publications/communication/press-releases/2026/pre_20261215",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T06:15:00Z"
+    },
     {
       "id": "boj-a561368fb0c2",
       "src": "boj",
@@ -139,6 +511,26 @@
       "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
       "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-14T15:00:00Z"
+    },
+    {
+      "id": "wz-fd75e29d1554",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-14",
+      "title": "二十国集团峰会在美国佛罗里达州迈阿密多勒尔举行。",
+      "url": "https://www.dw.com/en/g20-summit-in-miami-trump-invites-putin-but-not-ukraine/video-80224477",
+      "via": [
+        [
+          "Deutsche Welle",
+          "https://www.dw.com/en/g20-summit-in-miami-trump-invites-putin-but-not-ukraine/video-80224477"
+        ]
+      ],
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-14T12:00:00Z"
     },
     {
       "id": "wz-4c2efd7c6ec4",
@@ -199,25 +591,22 @@
       "k": "2026-12-14T12:00:00Z"
     },
     {
-      "id": "we-e98987e979e1",
+      "id": "we-f4aae891c219",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
-        "hot",
-        "finance"
+        "hot"
       ],
-      "sec": "business",
+      "sec": "science",
       "d": "2026-12-14",
-      "title": "U.S. president Donald Trump and Indian Prime Minister Narendra Modi announces that the United States and India have signed a $500 million trade deal during the G20 summit.",
-      "url": "https://www.reuters.com/world/india/india-us-likely-sign-trade-deal-monday-afternoon-ani-reports-2026-12-14/",
+      "title": "Dubai crown prince Hamdan bin Mohammed Al Maktoum announces that Dubai, United Arab Emirates, has completed its first test flight of its electric flying taxi from Dubai International Airport to Dubai Marina.",
+      "url": "https://www.khaleejtimes.com/uae/transport/dubai-air-taxi-flies-airport-to-dubai-marina-route-in-trial-flight-2",
       "via": [
         [
-          "Reuters",
-          "https://www.reuters.com/world/india/india-us-likely-sign-trade-deal-monday-afternoon-ani-reports-2026-12-14/"
+          "Khaleej Times",
+          "https://www.khaleejtimes.com/uae/transport/dubai-air-taxi-flies-airport-to-dubai-marina-route-in-trial-flight-2"
         ]
       ],
-      "topic": "2026 G20 Miami summit",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_G20_Miami_summit",
       "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-14T12:00:00Z"
     },
@@ -244,51 +633,26 @@
       "k": "2026-12-14T12:00:00Z"
     },
     {
-      "id": "we-c767a60899d8",
+      "id": "we-d67ce5fef3c4",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
         "hot",
         "politics"
       ],
-      "sec": "conflict",
+      "sec": "intl",
       "d": "2026-12-14",
-      "title": "A politician from the Norwegian Progress Party in Sveio, near Haugesund is found killed in his own garage, and a Romanian Muslim convert is apprehended and arrested on suspicion of murder. The suspect is wanted internationally and is not a Norwegian citizen.",
-      "url": "https://informat.ro/en/diaspora/romanian-man-wanted-in-norway-suspected-of-killing-local-politician-152308",
+      "title": "King Mohammed VI of Morocco appoints career diplomat Zineb Bentahila as the country's first ambassador to Israel, six years after bilateral relations normalized.",
+      "url": "https://www.reuters.com/world/middle-east/moroccos-king-appoints-envoy-israel-2026-12-14/",
       "via": [
         [
-          "informant",
-          "https://informat.ro/en/diaspora/romanian-man-wanted-in-norway-suspected-of-killing-local-politician-152308"
-        ],
-        [
-          "Uten Filter in Norwegian",
-          "https://www.utenfilter.no/2026/12/14/muslimske-baciu-cosmin-pagrepet-etter-sveio-drapet/"
+          "Reuters",
+          "https://www.reuters.com/world/middle-east/moroccos-king-appoints-envoy-israel-2026-12-14/"
         ]
       ],
-      "topic": "Islamic terrorism in Europe · Terrorism in Norway",
-      "topic_url": "https://en.wikipedia.org/wiki/Islamic_terrorism_in_Europe",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "we-c53f2401b619",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "finance"
-      ],
-      "sec": "business",
-      "d": "2026-12-14",
-      "title": "Dubai Crown Prince Hamdan bin Mohammed Al Maktoum announces that Dubai, United Arab Emirates, has completed its first test flight of its electric flying taxi from Dubai International Airport to Dubai Marina.",
-      "url": "https://www.khaleejtimes.com/uae/transport/dubai-air-taxi-flies-airport-to-dubai-marina-route-in-trial-flight-2",
-      "via": [
-        [
-          "Khaleej Times",
-          "https://www.khaleejtimes.com/uae/transport/dubai-air-taxi-flies-airport-to-dubai-marina-route-in-trial-flight-2"
-        ]
-      ],
-      "seen": "2026-12-15T04:25:37Z",
+      "topic": "Israel–Morocco relations",
+      "topic_url": "https://en.wikipedia.org/wiki/Israel%E2%80%93Morocco_relations",
+      "seen": "2026-12-15T19:44:12Z",
       "k": "2026-12-14T12:00:00Z"
     },
     {
@@ -315,6 +679,29 @@
       "k": "2026-12-14T12:00:00Z"
     },
     {
+      "id": "we-9b37c5f75526",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-14",
+      "title": "Australian company Lindian Resources opens the first rare earth mine in Malawi, the Kangankunde mine in Balaka District, with initial exports of monazite concentrate to Kazakhstan scheduled for January 2027.",
+      "url": "https://www.france24.com/en/live-news/20261215-malawi-s-first-rare-earth-mine-begins-production",
+      "via": [
+        [
+          "AFP via France 24",
+          "https://www.france24.com/en/live-news/20261215-malawi-s-first-rare-earth-mine-begins-production"
+        ]
+      ],
+      "topic": "Mining industry of Malawi",
+      "topic_url": "https://en.wikipedia.org/wiki/Mining_industry_of_Malawi",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
       "id": "we-9b2b99e2c25b",
       "src": "wiki_en",
       "lang": "en",
@@ -331,6 +718,29 @@
           "https://www.france24.com/en/live-news/20261214-dozens-of-sea-turtles-wash-up-dead-on-philippine-shores"
         ]
       ],
+      "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "we-8e925e9ce66c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-14",
+      "title": "Indian prime minister Narendra Modi and United States president Donald Trump announce the signing of a US$500 billion trade deal between India and the U.S. during the G20 summit in Doral, Florida.",
+      "url": "https://www.reuters.com/world/india/india-us-likely-sign-trade-deal-monday-afternoon-ani-reports-2026-12-14/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/india/india-us-likely-sign-trade-deal-monday-afternoon-ani-reports-2026-12-14/"
+        ]
+      ],
+      "topic": "2026 G20 Miami summit, India–United States relations",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_G20_Miami_summit",
       "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-14T12:00:00Z"
     },
@@ -352,6 +762,51 @@
         ]
       ],
       "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "we-2e5e4343af1d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-14",
+      "title": "A survey selects a new design for the Euro banknote that features birds and rivers. It is expected to enter circulation by 2030–2031.",
+      "url": "https://www.theguardian.com/environment/2026/dec/14/storks-kingfishers-european-wildlife-redesigned-new-euro-banknotes",
+      "via": [
+        [
+          "The Guardian",
+          "https://www.theguardian.com/environment/2026/dec/14/storks-kingfishers-european-wildlife-redesigned-new-euro-banknotes"
+        ]
+      ],
+      "topic": "Third series euro redesign",
+      "topic_url": "https://en.wikipedia.org/wiki/Third_series_euro_redesign",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "we-2c3efca08ece",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-14",
+      "title": "The Tokyo District Court in Japan convicts and sentences to death the ringleader of a syndicate who remotely orchestrated a series of robberies, one of which resulted in the death of a victim, while detained at an immigration facility in the Philippines. The ruling is reportedly the first time the death penalty has been given for a robbery with a single fatality.",
+      "url": "https://www.bbc.com/news/articles/cqx2xzx1lx9ro",
+      "via": [
+        [
+          "BBC News",
+          "https://www.bbc.com/news/articles/cqx2xzx1lx9ro"
+        ]
+      ],
+      "topic": "Luffy robberies",
+      "topic_url": "https://en.wikipedia.org/wiki/Luffy_robberies",
+      "seen": "2026-12-15T19:44:12Z",
       "k": "2026-12-14T12:00:00Z"
     },
     {
@@ -551,6 +1006,23 @@
       "k": "2026-12-14T12:00:00Z"
     },
     {
+      "id": "mkt-day-27bddd05c47b",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-14",
+      "title": "市场一览（12 月 14 日收盘）：标普 500 6,985（−1.2%）；纳斯达克 23,309（−1.2%）；欧洲斯托克 50 6,008（−1.1%）；上证指数 3,628（−0.1%）；恒生指数 22,126（−0.9%）；日经 225 58,684（+1.9%）；KOSPI 5,010（−2.4%）；黄金 $3,713（+0.0%）；布伦特原油 $101.36（+6.5%）；澳元 0.6442 美元（−0.66%）；美元 / 人民币 6.6986；美国 10 年期国债 4.86%（−2 基点）",
+      "title_en": "Markets at the close (14 Dec): S&P 500 6,985 (−1.2%); Nasdaq 23,309 (−1.2%); Euro Stoxx 50 6,008 (−1.1%); Shanghai Composite 3,628 (−0.1%); Hang Seng 22,126 (−0.9%); Nikkei 225 58,684 (+1.9%); KOSPI 5,010 (−2.4%); gold $3,713 (+0.0%); Brent $101.36 (+6.5%); AUD/USD 0.6442 (−0.66%); USD/CNY 6.6986; US 10-year yield 4.86% (−2 bp)",
+      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
+      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
+      "url": "stocks.html",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
       "id": "snb-ec37259061f5",
       "src": "snb",
       "lang": "en",
@@ -564,6 +1036,22 @@
       "url": "https://www.snb.ch/en/publications/communication/press-releases/2026/pre_20261214",
       "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-14T08:30:00Z"
+    },
+    {
+      "id": "wto-ba7828e136f1",
+      "src": "wto",
+      "lang": "en",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-14T00:00:00Z",
+      "d": "2026-12-14",
+      "title": "Norway commits NOK 20 million to promote safe trade, food security in developing countries",
+      "sum": "Norway is committing NOK 20 million (approximately CHF 1.7 million) to the Standards and Trade Development Facility (STDF) for the period 2026-2030 through the Norwegian Agency for Development Cooperation (Norad). The…",
+      "url": "https://www.wto.org/english/news_e/news26_e/pres_14dec26_585_e.htm",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-14T00:00:00Z"
     },
     {
       "id": "boj-315b2bf17c76",
@@ -711,6 +1199,52 @@
       "k": "2026-12-13T13:35:49Z"
     },
     {
+      "id": "we-8c4647567ecc",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-13",
+      "title": "An explosion at an underground coal mine in Kulti in West Bengal, India, leaves either one or two workers dead. More than 50 others are believed trapped.",
+      "url": "https://apnews.com/article/india-coal-mine-blast-workers-trapped-bengal-304b8e98350fbb9a80dd95726b3e0b69",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/india-coal-mine-blast-workers-trapped-bengal-304b8e98350fbb9a80dd95726b3e0b69"
+        ],
+        [
+          "BBC News",
+          "https://www.bbc.com/news/articles/cm2klej1zw49o"
+        ]
+      ],
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-13T12:00:00Z"
+    },
+    {
+      "id": "we-772253289820",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "health",
+      "d": "2026-12-13",
+      "title": "The government of Ecuador declares a 90-day nationwide state of emergency in relation to widespread flooding associated with El Niño. Meanwhile, education officials announce the moving of the 2027 end of the school year from February to January 8.",
+      "url": "https://www.euronews.com/2026/12/14/ecuador-declares-90-day-national-emergency-over-el-nino-related-storm-damage",
+      "via": [
+        [
+          "AFP via Euronews",
+          "https://www.euronews.com/2026/12/14/ecuador-declares-90-day-national-emergency-over-el-nino-related-storm-damage"
+        ]
+      ],
+      "topic": "2026–2027 El Niño event",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-13T12:00:00Z"
+    },
+    {
       "id": "we-66e311f6125d",
       "src": "wiki_en",
       "lang": "en",
@@ -773,6 +1307,26 @@
       "topic": "2026 Huining earthquake",
       "topic_url": "https://en.wikipedia.org/wiki/2026_Huining_earthquake",
       "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-13T12:00:00Z"
+    },
+    {
+      "id": "we-036bb67ba2b1",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-13",
+      "title": "Fourteen people are killed and eleven others are injured in an attack by gunmen at a residence in Padilla, Cauca Department, Colombia. No group has claimed responsibility for the massacre.",
+      "url": "https://www.afp.com/en/surging-guerrilla-violence-leaves-20-dead-colombia",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/surging-guerrilla-violence-leaves-20-dead-colombia"
+        ]
+      ],
+      "seen": "2026-12-15T19:44:12Z",
       "k": "2026-12-13T12:00:00Z"
     },
     {
@@ -1792,6 +2346,22 @@
       "url": "https://www.boj.or.jp/en/mopo/diet/d_report/hanki26b.htm",
       "seen": "2026-12-13T06:07:03Z",
       "k": "2026-12-11T05:00:00Z"
+    },
+    {
+      "id": "wto-ce565394553f",
+      "src": "wto",
+      "lang": "en",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-11T00:00:00Z",
+      "d": "2026-12-11",
+      "title": "Members address WTO reform, ongoing negotiations at year-end General Council",
+      "sum": "WTO members reviewed progress on WTO reform and ongoing negotiations at the final General Council meeting of 2026, held on 11 and 14-15 December. Members broadly supported moving towards more focused, results-oriented…",
+      "url": "https://www.wto.org/english/news_e/news26_e/gc_11dec26_586_e.htm",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-11T00:00:00Z"
     },
     {
       "id": "wto-76a21c41376b",
@@ -4224,6 +4794,26 @@
       "url": "https://www.bankofengland.co.uk/statistics/notice/2026/statistical-notice-2026-09",
       "seen": "2026-12-15T04:25:37Z",
       "k": "2026-11-26T12:49:47Z"
+    },
+    {
+      "id": "rate-885b790b7c2e",
+      "src": "site",
+      "kind": "rate",
+      "lang": "both",
+      "cat": [
+        "cb",
+        "finance"
+      ],
+      "bank": "KR",
+      "dec": true,
+      "d": "2026-11-26",
+      "title": "韩国央行加息 25 个基点：基准利率 3.00% → 3.25%",
+      "title_en": "Bank of Korea raises the base rate by 25 basis points: 3.00% → 3.25%",
+      "sum": "日期是新利率生效的那天（公布一般早一两天）。数据：国际清算银行 BIS 等，见利率页。",
+      "sum_en": "The date is when the new rate took effect (usually a day or two after the announcement). Data: BIS and others, see the interest rates page.",
+      "url": "rates.html",
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-11-26T12:00:00Z"
     },
     {
       "id": "boe-e6520a247e2b",
