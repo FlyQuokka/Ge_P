@@ -1,100 +1,120 @@
 {
-  "updated": "2026-12-15T19:44:12Z",
+  "updated": "2026-12-16T00:32:03Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 27,
-      "at": "2026-12-15T19:44:12Z",
-      "last_ok": "2026-12-15T19:44:12Z"
+      "n": 18,
+      "at": "2026-12-16T00:32:03Z",
+      "last_ok": "2026-12-16T00:32:03Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 17,
-      "at": "2026-12-15T19:44:12Z",
-      "last_ok": "2026-12-15T19:44:12Z"
+      "n": 15,
+      "at": "2026-12-16T00:32:03Z",
+      "last_ok": "2026-12-16T00:32:03Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-15T19:44:12Z",
-      "last_ok": "2026-12-15T19:44:12Z"
+      "at": "2026-12-16T00:32:03Z",
+      "last_ok": "2026-12-16T00:32:03Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-15T19:44:12Z",
-      "last_ok": "2026-12-15T19:44:12Z"
+      "at": "2026-12-16T00:32:03Z",
+      "last_ok": "2026-12-16T00:32:03Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-15T19:44:12Z",
-      "last_ok": "2026-12-15T19:44:12Z"
+      "at": "2026-12-16T00:32:03Z",
+      "last_ok": "2026-12-16T00:32:03Z"
     },
     "boj": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-15T19:44:12Z",
-      "last_ok": "2026-12-15T19:44:12Z"
+      "at": "2026-12-16T00:32:03Z",
+      "last_ok": "2026-12-16T00:32:03Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-15T19:44:12Z",
-      "last_ok": "2026-12-15T19:44:12Z"
+      "at": "2026-12-16T00:32:03Z",
+      "last_ok": "2026-12-16T00:32:03Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-15T19:44:12Z",
-      "last_ok": "2026-12-15T19:44:12Z"
+      "at": "2026-12-16T00:32:03Z",
+      "last_ok": "2026-12-16T00:32:03Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-15T19:44:12Z",
-      "last_ok": "2026-12-15T19:44:12Z"
+      "at": "2026-12-16T00:32:03Z",
+      "last_ok": "2026-12-16T00:32:03Z"
     },
     "boe": {
       "ok": true,
-      "n": 21,
-      "at": "2026-12-15T19:44:12Z",
-      "last_ok": "2026-12-15T19:44:12Z"
+      "n": 19,
+      "at": "2026-12-16T00:32:03Z",
+      "last_ok": "2026-12-16T00:32:03Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-15T19:44:12Z",
-      "last_ok": "2026-12-15T19:44:12Z"
+      "at": "2026-12-16T00:32:03Z",
+      "last_ok": "2026-12-16T00:32:03Z"
     },
     "rbnz": {
       "ok": true,
-      "n": 11,
-      "at": "2026-12-15T19:44:12Z",
-      "last_ok": "2026-12-15T19:44:12Z"
+      "n": 10,
+      "at": "2026-12-16T00:32:03Z",
+      "last_ok": "2026-12-16T00:32:03Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-15T19:44:12Z",
-      "last_ok": "2026-12-15T19:44:12Z"
+      "at": "2026-12-16T00:32:03Z",
+      "last_ok": "2026-12-16T00:32:03Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-15T19:44:12Z",
-      "last_ok": "2026-12-15T19:44:12Z"
+      "at": "2026-12-16T00:32:03Z",
+      "last_ok": "2026-12-16T00:32:03Z"
     },
     "wto": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-15T19:44:12Z",
-      "last_ok": "2026-12-15T19:44:12Z"
+      "at": "2026-12-16T00:32:03Z",
+      "last_ok": "2026-12-16T00:32:03Z"
     }
   },
   "items": [
+    {
+      "id": "we-f3a02e634f47",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-15",
+      "title": "Twenty-eight people are injured, including two critically, in a fire at a highrise apartment building in Jerusalem, Israel.",
+      "url": "https://www.timesofisrael.com/blaze-erupts-at-jerusalem-high-rise-trapping-dozens-inside-2-people-seriously-hurt/",
+      "via": [
+        [
+          "The Times of Israel",
+          "https://www.timesofisrael.com/blaze-erupts-at-jerusalem-high-rise-trapping-dozens-inside-2-people-seriously-hurt/"
+        ]
+      ],
+      "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T19:44:12Z"
+    },
     {
       "id": "we-d8b4016a44b8",
       "src": "wiki_en",
@@ -110,6 +130,10 @@
         [
           "AFP via Hong Kong Free Press",
           "https://hongkongfp.com/2026/12/15/earthquake-kills-62-injures-almost-150-in-chinas-freezing-northwest/"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/"
         ]
       ],
       "topic": "2026 Huining earthquake",
@@ -159,26 +183,6 @@
       ],
       "topic": "Sudanese civil war · Darfur campaign",
       "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "we-07dd63a24077",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-15",
-      "title": "28 people are injured, including 2 critically, after a fire breaks out in a highrise apartment building in Jerusalem.",
-      "url": "https://www.timesofisrael.com/blaze-erupts-at-jerusalem-high-rise-trapping-dozens-inside-2-people-seriously-hurt/",
-      "via": [
-        [
-          "The Times of Israel",
-          "https://www.timesofisrael.com/blaze-erupts-at-jerusalem-high-rise-trapping-dozens-inside-2-people-seriously-hurt/"
-        ]
-      ],
       "seen": "2026-12-15T19:44:12Z",
       "k": "2026-12-15T19:44:12Z"
     },
@@ -408,6 +412,71 @@
       "k": "2026-12-15T19:44:12Z"
     },
     {
+      "id": "we-e9f65235a608",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-15",
+      "title": "Seven suspected migrants, including six Ethiopians and a Zambian, are found drowned in the Zambezi River in Kazungula, Zambia, near the border with Botswana.",
+      "url": "https://www.independent.co.uk/news/world/africa/zambia-border-botswana-migrants-deaths-b3103203.html",
+      "via": [
+        [
+          "The Independent",
+          "https://www.independent.co.uk/news/world/africa/zambia-border-botswana-migrants-deaths-b3103203.html"
+        ]
+      ],
+      "topic": "Intra-African migration",
+      "topic_url": "https://en.wikipedia.org/wiki/Intra-African_migration",
+      "seen": "2026-12-16T00:32:03Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "we-8a9c9f59f0b1",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-15",
+      "title": "Russia and Ukraine conduct a prisoner exchange of 500 prisoners of war in Gomel, Belarus, as part of the first stage of the largest prisoner exchange in the war's history, involving 3,404 prisoners in total.",
+      "url": "https://apnews.com/article/russia-ukraine-belarus-prisoner-exchange-80cd80e16240f05f9f13f17ba5768142",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/russia-ukraine-belarus-prisoner-exchange-80cd80e16240f05f9f13f17ba5768142"
+        ]
+      ],
+      "topic": "Russo-Ukrainian war · Prisoners of war in the Russo-Ukrainian war",
+      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
+      "seen": "2026-12-16T00:32:03Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "we-4bb571fe4735",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-15",
+      "title": "Three people are injured when an El Al Airlines plane and an Endeavor Air plane lightly collide at John F. Kennedy International Airport in New York, United States.",
+      "url": "https://apnews.com/article/jfk-airport-planes-collide-new-york-d8b5a120990f054a3068c2cf3c04264b",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/jfk-airport-planes-collide-new-york-d8b5a120990f054a3068c2cf3c04264b"
+        ]
+      ],
+      "seen": "2026-12-16T00:32:03Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
       "id": "un_en-fea75f1925ef",
       "src": "un_en",
       "lang": "en",
@@ -420,6 +489,67 @@
       "sum": "Homicide rates among children and adolescents in Latin America and the Caribbean are over three times the global average as armed violence shatters young lives across the region, the UN Children’s Fund (UNICEF) said in…",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169003",
       "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "un_en-fb7a80f0f79d",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-15T12:00:00Z",
+      "d": "2026-12-15",
+      "title": "Be ‘clear-eyed’ about AI risks, embrace opportunities: General Assembly President",
+      "sum": "Artificial intelligence (AI) has immense potential to accelerate development, but growing inequalities in access and mounting safety concerns threaten to undermine its benefits, the UN General Assembly heard on Tuesday.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169009",
+      "seen": "2026-12-16T00:32:03Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "un_en-b7578e258396",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-15T12:00:00Z",
+      "d": "2026-12-15",
+      "title": "Security Council LIVE: Young peacebuilders need a seat at the table, funding and protection",
+      "sum": "Eleven years after the Security Council first recognised that young people have a vital part to play in building lasting peace, ambassadors are meeting in New York Tuesday to take stock. There has been real progress…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169008",
+      "seen": "2026-12-16T00:32:03Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "un_en-7989503265fd",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-15T12:00:00Z",
+      "d": "2026-12-15",
+      "title": "Occupied Ukraine: Russia used schools to erode children’s identity, UN inquiry finds",
+      "sum": "Russia forced its school curriculum – including patriotic and military education – on Ukrainian children in occupied areas of the country, committing the crime against humanity of persecution, an independent UN inquiry…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169007",
+      "seen": "2026-12-16T00:32:03Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "un_en-78e4c841f965",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-15T12:00:00Z",
+      "d": "2026-12-15",
+      "title": "Cuba facing its ‘most difficult year’ in decades",
+      "sum": "Health, water and food needs across Cuba have grown dramatically since US sanctions were tightened in January, in what may be the most difficult year in the country’s recent history, the UN’s top official there told…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169010",
+      "seen": "2026-12-16T00:32:03Z",
       "k": "2026-12-15T12:00:00Z"
     },
     {
@@ -3909,538 +4039,6 @@
       "k": "2026-12-09T09:47:11Z"
     },
     {
-      "id": "wz-a368e8a37347",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-08",
-      "title": "Key社游戏剧本家及音乐制作人麻枝准于11月28日离世。",
-      "url": "https://megalodon.jp/2026-1208-1725-25/https://x.com:443/key_official/status/2130210788732481989/photo/1",
-      "via": [
-        [
-          "megalodon.jp",
-          "https://megalodon.jp/2026-1208-1725-25/https://x.com:443/key_official/status/2130210788732481989/photo/1"
-        ],
-        [
-          "ライブドアニュース",
-          "https://news.livedoor.com/article/detail/33009944/"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "wz-528a9cc48d64",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-08",
-      "title": "乌尔里希·西格蒙德成为萨克森-安哈尔特州第一位来自另类选择党的州长，他也是第一位来自该党派的州长级政治人物。",
-      "url": "https://www.dw.com/zh/%E5%BE%B7%E5%9B%BD%E9%A6%96%E4%BD%8Dafd%E5%B7%9E%E9%95%BF%E8%A5%BF%E6%A0%BC%E8%92%99%E5%BE%B7%E5%AE%A3%E8%AA%93%E5%B0%B1%E8%81%8C/a-80170976",
-      "via": [
-        [
-          "dw.com",
-          "https://www.dw.com/zh/%E5%BE%B7%E5%9B%BD%E9%A6%96%E4%BD%8Dafd%E5%B7%9E%E9%95%BF%E8%A5%BF%E6%A0%BC%E8%92%99%E5%BE%B7%E5%AE%A3%E8%AA%93%E5%B0%B1%E8%81%8C/a-80170976"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "we-fc4d276ccd21",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-08",
-      "title": "A passenger bus plunges into a ravine in Lower Kohistan District, Khyber Pakhtunkhwa, Pakistan, killing nine people and injuring three others. The vehicle was carrying a wedding party on their way to a wedding ceremony in Kohat District.",
-      "url": "https://english.news.cn/20261208/f16909463f9c40359b0460b3dfa07e30/c.html",
-      "via": [
-        [
-          "Xinhua",
-          "https://english.news.cn/20261208/f16909463f9c40359b0460b3dfa07e30/c.html"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "we-f1c51cf26bf0",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-08",
-      "title": "Over 350 Nepali workers protest at an electrical appliances factory in Ankara, Turkey, accusing the factory owner of underpaying them, denying overtime wages, and failing to provide benefits in their contracts.",
-      "url": "https://kathmandupost.com/national/2026/12/08/350-nepali-workers-protest-alleged-exploitation-at-turkish-factory",
-      "via": [
-        [
-          "Kathmandu Post",
-          "https://kathmandupost.com/national/2026/12/08/350-nepali-workers-protest-alleged-exploitation-at-turkish-factory"
-        ]
-      ],
-      "topic": "Workers' rights in Turkey",
-      "topic_url": "https://en.wikipedia.org/wiki/Human_rights_in_Turkey",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "we-ed9f14067d8d",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "health",
-      "d": "2026-12-08",
-      "title": "The Japan Meteorological Agency reports central Tokyo's highest annual rainfall since measurements began in 1875, reaching 2230 mm in 2026 and exceeding the previous record set in 1938.",
-      "url": "https://www.afp.com/en/central-tokyo-logs-record-annual-rainfall-japan-weather-agency",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/central-tokyo-logs-record-annual-rainfall-japan-weather-agency"
-        ]
-      ],
-      "topic": "2026–2027 El Niño event",
-      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "we-dee1e0162eb8",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-08",
-      "title": "Brazilian military police detain a man who threatened to blow up his car outside the Ministry of Foreign Affairs headquarters in Brasília, prompting the evacuation of the Itamaraty Palace and the temporary closure of the Monumental Axis.",
-      "url": "https://www.channelnewsasia.com/world/man-threatens-blow-up-car-in-front-brazils-foreign-ministry-police-6641531",
-      "via": [
-        [
-          "AFP via CNA",
-          "https://www.channelnewsasia.com/world/man-threatens-blow-up-car-in-front-brazils-foreign-ministry-police-6641531"
-        ],
-        [
-          "Reuters",
-          "https://www.reuters.com/world/americas/brazil-police-shut-down-key-brasilia-avenue-after-man-threatens-blow-up-car-2026-12-08/"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "we-c198aec8f9a2",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-08",
-      "title": "Thousands of people, led by Indigenous groups, demonstrate in Ottawa, Canada, against Prime Minister Mark Carney's bill that would accelerate major infrastructure project approvals, citing concerns over environmental assessments and Indigenous consultation rights.",
-      "url": "https://www.afp.com/en/thousands-protest-canada-pms-controversial-major-projects-bill",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/thousands-protest-canada-pms-controversial-major-projects-bill"
-        ],
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/9/protests-hit-canada-over-bill-to-speed-major-projects"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "we-ae539903ca50",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "finance"
-      ],
-      "sec": "business",
-      "d": "2026-12-08",
-      "title": "Around 2,500 garment workers across up to 25 factories in Bangladesh are dismissed or suspended, and over 30 workers and trade union leaders are arrested, following weeks of minumum wage protests.",
-      "url": "https://www.tbsnews.net/economy/rmg/labour-leaders-say-2500-garment-workers-dismissed-suspended-after-wage-protests-1626906",
-      "via": [
-        [
-          "The Business Standard",
-          "https://www.tbsnews.net/economy/rmg/labour-leaders-say-2500-garment-workers-dismissed-suspended-after-wage-protests-1626906"
-        ]
-      ],
-      "topic": "2026 Bangladesh garment workers protests",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_garment_workers_protests",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "we-ac89d5c4a17c",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-08",
-      "title": "Nine people, including five children, are killed as a boat overturns in a river in Bihar, India.",
-      "url": "https://english.news.cn/20261209/82487595da214ae1a2b0b27e82f72ccc/c.html",
-      "via": [
-        [
-          "Xinhua",
-          "https://english.news.cn/20261209/82487595da214ae1a2b0b27e82f72ccc/c.html"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "we-951fa57a4e44",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-08",
-      "title": "Philippine police arrests two suspects during a manhunt operation in Quezon City, in relation to an arson attack that killed seven people in Mabalacat the previous day.",
-      "url": "https://tribune.net.ph/2026/12/08/suspected-mabalacat-arsonist-arrested-in-quezon-city",
-      "via": [
-        [
-          "Daily Tribune",
-          "https://tribune.net.ph/2026/12/08/suspected-mabalacat-arsonist-arrested-in-quezon-city"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "we-74b50e28cc2b",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-08",
-      "title": "Australia Post announces five million customers' and 335,000 employees' details have been leaked in a cyberattack.",
-      "url": "https://www.theguardian.com/business/2026/dec/08/woolworths-online-shopping-shut-down-across-australia-and-new-zealand-after-second-cyberattack",
-      "via": [
-        [
-          "The Guardian",
-          "https://www.theguardian.com/business/2026/dec/08/woolworths-online-shopping-shut-down-across-australia-and-new-zealand-after-second-cyberattack"
-        ]
-      ],
-      "topic": "2026 Australian cyberattacks",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "we-6d4f25d99f7c",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-08",
-      "title": "Several municipality officials are arrested in Istanbul, Turkey, as part of an investigation into alleged illicit overseas transfers made via cryptocurrency platforms.",
-      "url": "https://www.hurriyetdailynews.com/istanbul-officials-detained-in-money-laundering-probe-230296",
-      "via": [
-        [
-          "Hürriyet Daily News",
-          "https://www.hurriyetdailynews.com/istanbul-officials-detained-in-money-laundering-probe-230296"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "we-59ea4a063568",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-08",
-      "title": "Ulrich Siegmund of the Alternative for Germany party is elected Minister-President of Saxony-Anhalt, becoming the first far-right politician to lead a German state since World War II.",
-      "url": "https://edition.cnn.com/2026/12/08/europe/afd-leader-wins-germany-ulrich-siegmund-intl",
-      "via": [
-        [
-          "CNN",
-          "https://edition.cnn.com/2026/12/08/europe/afd-leader-wins-germany-ulrich-siegmund-intl"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "we-4ee458ed1275",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-08",
-      "title": "Australian supermarket chain Woolworths is hit by its second cyberattack in a week, bringing down its website and app.",
-      "url": "https://www.theguardian.com/business/2026/dec/08/woolworths-online-shopping-shut-down-across-australia-and-new-zealand-after-second-cyberattack",
-      "via": [
-        [
-          "The Guardian",
-          "https://www.theguardian.com/business/2026/dec/08/woolworths-online-shopping-shut-down-across-australia-and-new-zealand-after-second-cyberattack"
-        ]
-      ],
-      "topic": "2026 Australian cyberattacks",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "we-1522a166612f",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-08",
-      "title": "Clashes break out in Jamalpur, Bangladesh, after Awami League members broadcast robbery alerts over loudspeakers to incite crowds, leading police to team up with Bangladesh Nationalist Party supporters and fire tear gas, rubber bullets, and stun grenades at protesters.",
-      "url": "https://www.thedailystar.net/news/crime-justice/news/6-arrested-after-clashes-between-police-al-activists-jamalpur-4355656",
-      "via": [
-        [
-          "The Daily Star",
-          "https://www.thedailystar.net/news/crime-justice/news/6-arrested-after-clashes-between-police-al-activists-jamalpur-4355656"
-        ]
-      ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "we-07c8f31ffeb7",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-08",
-      "title": "Students at Amirkabir University of Technology in Tehran, Iran, stage an anti-government demonstration during government spokesperson Fatemeh Mohajerani's visit.",
-      "url": "https://www.france24.com/en/live-news/20261208-rare-protest-at-tehran-university-over-government-official-s-visit-reports",
-      "via": [
-        [
-          "AFP via France 24",
-          "https://www.france24.com/en/live-news/20261208-rare-protest-at-tehran-university-over-government-official-s-visit-reports"
-        ]
-      ],
-      "topic": "2025–2026 Iranian protests",
-      "topic_url": "https://en.wikipedia.org/wiki/2025%E2%80%932026_Iranian_protests",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "un_zh-ac1cf3d4279b",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-08T12:00:00Z",
-      "d": "2026-12-08",
-      "title": "伊朗抗议活动一周年：人权高专对镇压加剧、死刑激增和经济困境表示关切",
-      "sum": "联合国人权事务高级专员蒂尔克周二表示，过去一年，伊朗人民在权利和自由受到长期限制、国内镇压加剧以及经济困境不断恶化的情况下，承受着日益加深的苦难。他敦促伊朗当局停止镇压，并呼吁各方停止敌对行动，重返谈判桌。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143327",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "un_zh-0ff743018f4c",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-08T12:00:00Z",
-      "d": "2026-12-08",
-      "title": "难民署启动“志在更高”计划 承诺到2035年提供逾14万个高等教育名额",
-      "sum": "联合国难民署与全球高校、政府、企业、学生及难民领袖组成的联盟周二在日内瓦启动“志在更高”（Aiming Higher）计划，旨在扩大难民接受高等教育的机会，消除学习障碍，促进经济融入和自力更生。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143328",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "mkt-a548fca27a27",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-08",
-      "title": "布伦特原油大涨 6.5%，每桶 $101.36",
-      "title_en": "Brent crude jumps 6.5% to $101.36 a barrel",
-      "url": "commodities.html",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "bis-fc2117d05bbb",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-08",
-      "title": "Christine Lagarde: Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
-      "sum": "Speech by Ms Christine Lagarde, President of the European Central Bank, at the Hearing of the Committee on Economic and Monetary Affairs of the European Parliament, Brussels, 30 November 2026.",
-      "url": "https://www.bis.org/speeches/20261208-hearing-committee-economic-and-monetary-affairs-european-parliament",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "bis-e3a93b034c5e",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-08",
-      "title": "Adnan Zaylani Mohamad Zahid: Towards a reconstitution of Islamic economics in meeting the challenges of global economics and finance",
-      "sum": "Keynote address by Mr Adnan Zaylani Mohamad Zahid, Deputy Governor of the Central Bank of Malaysia (Bank Negara Malaysia), at INCEIF University's Seminar “Reconstituting Islamic economics and finance”, Kuala Lumpur, 17…",
-      "url": "https://www.bis.org/speeches/20261208-towards-reconstitution-islamic-economics-meeting-challenges-global-economics-and-finance",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "bis-7c2e7175426b",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-08",
-      "title": "Sanjay Malhotra: MSMEs as catalysts for building a resilient and inclusive economy",
-      "sum": "Address by Mr Sanjay Malhotra, Governor of the Reserve Bank of India, at the SME Finance & Investment Summit, Mumbai, 27 November 2026.",
-      "url": "https://www.bis.org/speeches/20261208-msmes-catalysts-building-resilient-and-inclusive-economy",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "bis-66da812f9aa7",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-08",
-      "title": "Signe Krogstrup: Global financial imbalances - looking back, taking stock, and priorities ahead",
-      "sum": "Speech by Ms Signe Krogstrup, Governor of Danmarks Nationalbank, at Danske Bank Nordic Summit, Copenhagen, 25 November 2026.",
-      "url": "https://www.bis.org/speeches/20261208-global-financial-imbalances-looking-back-taking-stock-and-priorities-ahead",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "bis-5ce2680a7faf",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-08",
-      "title": "Abdul Rasheed Ghaffour: Expanding opportunity through Islamic finance",
-      "sum": "Keynote address by Mr Abdul Rasheed Ghaffour, Governor of the Central Bank of Malaysia (Bank Negara Malaysia), at the Philippine Islamic Finance Forum 2026, Manila, 20 November 2026.",
-      "url": "https://www.bis.org/speeches/20261208-expanding-opportunity-through-islamic-finance",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "bis-40b96ac22c9f",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-08",
-      "title": "Sarah Breeden: Sparks catching and damp squibs - where could we be really wrong?",
-      "sum": "Speech by Ms Sarah Breeden, Deputy Governor for Financial Stability of the Bank of England, at the Society of Professional Economists Annual Conference, London, 1 December 2026.",
-      "url": "https://www.bis.org/speeches/20261208-sparks-catching-and-damp-squibs-where-could-we-be-really-wrong",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "bis-30aeb52a3351",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-08",
-      "title": "Rohit Jain: India’s debt markets - shaping the next chapter",
-      "sum": "Address by Mr Rohit Jain, Deputy Governor of the Reserve Bank of India, at the FIMMDA (Fixed Income Money Market and Derivatives Association of India) Connect Event, Mumbai, 1 December 2026.",
-      "url": "https://www.bis.org/speeches/20261208-indias-debt-markets-shaping-next-chapter",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "bis-1f1a08058f27",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-08",
-      "title": "Dr Priscilla Muthoora Thakoor: Climate and the cost of inaction",
-      "sum": "Keynote address by Dr Priscilla Muthoora Thakoor, Governor of the Bank of Mauritius, at the Joint MCB/ICAEW Sustainability & ESG Thought Leadership Event Capital, St Jean, 25 November 2026.",
-      "url": "https://www.bis.org/speeches/20261208-climate-and-cost-inaction",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
-      "id": "bis-1b1087d5baa1",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-08",
-      "title": "Michelle W Bowman: Supervision and regulation",
-      "sum": "Speech by Ms Michelle W Bowman, Vice Chair for Supervision of the Board of Governors of the Federal Reserve System, before the Committee on Financial Services, US House of Representatives, Washington DC, 1 December 2026.",
-      "url": "https://www.bis.org/speeches/20261208-supervision-and-regulation",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-08T12:00:00Z"
-    },
-    {
       "id": "rbnz-92b3f8dd27a2",
       "src": "rbnz",
       "lang": "en",
@@ -4472,22 +4070,6 @@
       "url": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-12-08T07:30:00Z"
-    },
-    {
-      "id": "wto-3cca0a508443",
-      "src": "wto",
-      "lang": "en",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-08T00:00:00Z",
-      "d": "2026-12-08",
-      "title": "Trade Policy Review: European Union",
-      "sum": "The sixteenth review of the trade policies and practices of the European Union takes place on 8 and 10 December 2026. The basis for the review is a report by the WTO Secretariat and a report by the European Union.",
-      "url": "https://www.wto.org/english/tratop_e/tpr_e/tpr_eec_08dec26_e.htm",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-08T00:00:00Z"
     },
     {
       "id": "boe-28e507c0eb59",
