@@ -1,102 +1,171 @@
 {
-  "updated": "2026-12-16T12:33:14Z",
+  "updated": "2026-12-16T16:33:59Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 24,
-      "at": "2026-12-16T12:33:14Z",
-      "last_ok": "2026-12-16T12:33:14Z"
+      "n": 29,
+      "at": "2026-12-16T16:33:59Z",
+      "last_ok": "2026-12-16T16:33:59Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 18,
-      "at": "2026-12-16T12:33:14Z",
-      "last_ok": "2026-12-16T12:33:14Z"
+      "at": "2026-12-16T16:33:59Z",
+      "last_ok": "2026-12-16T16:33:59Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-16T12:33:14Z",
-      "last_ok": "2026-12-16T12:33:14Z"
+      "at": "2026-12-16T16:33:59Z",
+      "last_ok": "2026-12-16T16:33:59Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-16T12:33:14Z",
-      "last_ok": "2026-12-16T12:33:14Z"
+      "at": "2026-12-16T16:33:59Z",
+      "last_ok": "2026-12-16T16:33:59Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-16T12:33:14Z",
-      "last_ok": "2026-12-16T12:33:14Z"
+      "at": "2026-12-16T16:33:59Z",
+      "last_ok": "2026-12-16T16:33:59Z"
     },
     "boj": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-16T12:33:14Z",
-      "last_ok": "2026-12-16T12:33:14Z"
+      "at": "2026-12-16T16:33:59Z",
+      "last_ok": "2026-12-16T16:33:59Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-16T12:33:14Z",
-      "last_ok": "2026-12-16T12:33:14Z"
+      "at": "2026-12-16T16:33:59Z",
+      "last_ok": "2026-12-16T16:33:59Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-16T12:33:14Z",
-      "last_ok": "2026-12-16T12:33:14Z"
+      "at": "2026-12-16T16:33:59Z",
+      "last_ok": "2026-12-16T16:33:59Z"
     },
     "site": {
       "ok": true,
-      "n": 7,
-      "at": "2026-12-16T12:33:14Z",
-      "last_ok": "2026-12-16T12:33:14Z"
+      "n": 8,
+      "at": "2026-12-16T16:33:59Z",
+      "last_ok": "2026-12-16T16:33:59Z"
     },
     "boe": {
       "ok": true,
-      "n": 20,
-      "at": "2026-12-16T12:33:14Z",
-      "last_ok": "2026-12-16T12:33:14Z"
+      "n": 21,
+      "at": "2026-12-16T16:33:59Z",
+      "last_ok": "2026-12-16T16:33:59Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-16T12:33:14Z",
-      "last_ok": "2026-12-16T12:33:14Z"
+      "at": "2026-12-16T16:33:59Z",
+      "last_ok": "2026-12-16T16:33:59Z"
     },
     "rbnz": {
       "ok": true,
       "n": 10,
-      "at": "2026-12-16T12:33:14Z",
-      "last_ok": "2026-12-16T12:33:14Z"
+      "at": "2026-12-16T16:33:59Z",
+      "last_ok": "2026-12-16T16:33:59Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-16T12:33:14Z",
-      "last_ok": "2026-12-16T12:33:14Z"
+      "at": "2026-12-16T16:33:59Z",
+      "last_ok": "2026-12-16T16:33:59Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-16T12:33:14Z",
-      "last_ok": "2026-12-16T12:33:14Z"
+      "at": "2026-12-16T16:33:59Z",
+      "last_ok": "2026-12-16T16:33:59Z"
     },
     "wto": {
       "ok": true,
-      "n": 9,
-      "at": "2026-12-16T12:33:14Z",
-      "last_ok": "2026-12-16T12:33:14Z"
+      "n": 10,
+      "at": "2026-12-16T16:33:59Z",
+      "last_ok": "2026-12-16T16:33:59Z"
     }
   },
   "items": [
     {
-      "id": "we-e7d3027d5560",
+      "id": "we-f1868ee520ee",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-16",
+      "title": "Two Nepalese UN peacekeepers are killed and 15 wounded after Israeli artillery fire accidentally strikes a UN post near Mount Hermon.",
+      "url": "https://www.ynetnews.com/article/hyej11xez7g",
+      "via": [
+        [
+          "Ynet News",
+          "https://www.ynetnews.com/article/hyej11xez7g"
+        ]
+      ],
+      "topic": "Israeli invasion of Syria (2024–present)",
+      "topic_url": "https://en.wikipedia.org/wiki/Israeli_invasion_of_Syria_%282024%E2%80%93present%29",
+      "seen": "2026-12-16T16:33:59Z",
+      "k": "2026-12-16T16:33:59Z"
+    },
+    {
+      "id": "we-d931fe924258",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-16",
+      "title": "Dominicans vote to elect 21 members of the House of Assembly. Incumbent prime minister Roosevelt Skerrit is running for a sixth consecutive term in office under Labour.",
+      "url": "https://www.reuters.com/world/americas/dominica-heads-polls-skerrit-looks-extend-22-year-premiership-2026-12-16/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/americas/dominica-heads-polls-skerrit-looks-extend-22-year-premiership-2026-12-16/"
+        ]
+      ],
+      "topic": "2026 Dominican general election",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Dominican_general_election",
+      "seen": "2026-12-16T16:33:59Z",
+      "k": "2026-12-16T16:33:59Z"
+    },
+    {
+      "id": "we-b8ba6d156935",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-16",
+      "title": "At least 10 civilians and a soldier are killed, and three others are injured, when Balochistan Liberation Front militants attack security forces and open fire on vehicles along the Makran Coastal Highway near Pasni, Gwadar District, Balochistan, Pakistan, with six militants killed in subsequent clashes.",
+      "url": "https://www.aljazeera.com/news/2026/12/16/separatists-attack-highway-in-pakistans-balochistan-killing-10-civilians",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/16/separatists-attack-highway-in-pakistans-balochistan-killing-10-civilians"
+        ]
+      ],
+      "topic": "Insurgency in Balochistan",
+      "topic_url": "https://en.wikipedia.org/wiki/Insurgency_in_Balochistan",
+      "seen": "2026-12-16T16:33:59Z",
+      "k": "2026-12-16T16:33:59Z"
+    },
+    {
+      "id": "we-30503467d32f",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -104,16 +173,70 @@
       ],
       "sec": "disaster",
       "d": "2026-12-16",
-      "title": "Rescuers recover ten bodies inside the Chinakuri coal mine in Asansol, West Bengal, India, bringing the death toll from the Sunday explosion to 18.",
-      "url": "https://www.thehindu.com/news/national/west-bengal/west-bengal-coal-mine-explosion-asansol-blast-rescue-operations-death-toll-live-updates-december-16-2026/article71820747.ece",
+      "title": "Rescuers locate ten bodies inside the Chinakuri coal mine in Asansol, West Bengal, India, bringing the death toll from the Sunday explosion to 18.",
+      "url": "https://www.aljazeera.com/news/2026/12/16/india-coal-mine-blast-death-toll-rises-to-18",
       "via": [
         [
-          "The Hindu",
-          "https://www.thehindu.com/news/national/west-bengal/west-bengal-coal-mine-explosion-asansol-blast-rescue-operations-death-toll-live-updates-december-16-2026/article71820747.ece"
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/16/india-coal-mine-blast-death-toll-rises-to-18"
         ]
       ],
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-16T12:33:14Z"
+      "seen": "2026-12-16T16:33:59Z",
+      "k": "2026-12-16T16:33:59Z"
+    },
+    {
+      "id": "we-1c9cb21d4033",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-16",
+      "title": "The British government annnounces that the £180 television licence fee will be replaced with a universal £150 levy on all households, whether they own a television or not. The new fee, to be brought in from 2028, will be known as the \"National Media Licence\", according to culture secretary Lisa Nandy.",
+      "url": "https://www.theguardian.com/media/2026/dec/16/bbc-licence-fee-all-households-universal-levy-cut-150-burnham?googsrc=ai-uk",
+      "via": [
+        [
+          "The Guardian",
+          "https://www.theguardian.com/media/2026/dec/16/bbc-licence-fee-all-households-universal-levy-cut-150-burnham?googsrc=ai-uk"
+        ]
+      ],
+      "topic": "Television licensing in the United Kingdom",
+      "topic_url": "https://en.wikipedia.org/wiki/Television_licensing_in_the_United_Kingdom",
+      "seen": "2026-12-16T16:33:59Z",
+      "k": "2026-12-16T16:33:59Z"
+    },
+    {
+      "id": "mkt-c338d044deb1",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-16",
+      "title": "恒生指数创一年新低，收 21,957",
+      "title_en": "Hang Seng hits a 52-week low, closing at 21,957",
+      "url": "stocks.html?s=%5EHSI",
+      "seen": "2026-12-16T16:33:59Z",
+      "k": "2026-12-16T16:33:59Z"
+    },
+    {
+      "id": "boe-6df8b9ca67cf",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-12-16T14:30:00Z",
+      "d": "2026-12-16",
+      "title": "Index-linked Treasury Stock",
+      "sum": "Index-linked treasury stocks are gilts issued by the UK Government. They pay out twice a year, with the amount indexed to the Retail Prices Index.",
+      "url": "https://www.bankofengland.co.uk/news/2026/december/index-linked-treasury-stock-dec-2026",
+      "seen": "2026-12-16T16:33:59Z",
+      "k": "2026-12-16T14:30:00Z"
     },
     {
       "id": "we-acf2ecf79b98",
@@ -199,6 +322,51 @@
       "k": "2026-12-16T12:33:14Z"
     },
     {
+      "id": "un_en-e6a43f039dc0",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-16T12:00:00Z",
+      "d": "2026-12-16",
+      "title": "Security Council LIVE: How do we make peace last?",
+      "sum": "Wars appear to be escalating in every region of the world, affecting millions as efforts continue to establish lasting peace agreements. The UN Security Council under the gavel of Liberia – which knows all too well the…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169013",
+      "seen": "2026-12-16T16:33:59Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "un_en-395b207edafe",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-16T12:00:00Z",
+      "d": "2026-12-16",
+      "title": "Ukraine: War and cold forced nearly 4 million to flee",
+      "sum": "Nearly four million people in Ukraine were forced from their homes over the past year, and without urgent action millions more could be displaced as cold and power cuts take hold, Amy Pope, head of the International…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169012",
+      "seen": "2026-12-16T16:33:59Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "un_en-044a6c8decaa",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-16T12:00:00Z",
+      "d": "2026-12-16",
+      "title": "Bhutan certified malaria-free by WHO",
+      "sum": "Bhutan has been certified malaria-free by the World Health Organization (WHO), which on Wednesday hailed the country's decades-long commitment to tackling the potentially deadly disease.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169011",
+      "seen": "2026-12-16T16:33:59Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
       "id": "boe-fbba013831f4",
       "src": "boe",
       "lang": "en",
@@ -213,6 +381,22 @@
       "url": "https://www.bankofengland.co.uk/news/2026/december/statement-announcing-governors-interview",
       "seen": "2026-12-16T12:33:14Z",
       "k": "2026-12-16T10:00:00Z"
+    },
+    {
+      "id": "wto-44a0d12b80c5",
+      "src": "wto",
+      "lang": "en",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-16T00:00:00Z",
+      "d": "2026-12-16",
+      "title": "Trade Policy Review: United States of America",
+      "sum": "The sixteenth review of the trade policies and practices of the United States of America takes place on 16 and 18 December 2026. The basis for the review is a report by the WTO Secretariat and a report by the Government…",
+      "url": "https://www.wto.org/english/tratop_e/tpr_e/tpr_usa_16dec26_e.htm",
+      "seen": "2026-12-16T16:33:59Z",
+      "k": "2026-12-16T00:00:00Z"
     },
     {
       "id": "we-e91584a3126c",
@@ -586,7 +770,7 @@
       "url": "https://www.aftenposten.no/norge/i/QrxxW8/leif-tore-haukaas-62-ble-drept-i-sveio-bekrefter-politiet/",
       "via": [
         [
-          "Aftenposten",
+          "Aftenposten in Norwegian",
           "https://www.aftenposten.no/norge/i/QrxxW8/leif-tore-haukaas-62-ble-drept-i-sveio-bekrefter-politiet/"
         ]
       ],
@@ -615,6 +799,33 @@
       "topic": "Intra-African migration",
       "topic_url": "https://en.wikipedia.org/wiki/Intra-African_migration",
       "seen": "2026-12-16T00:32:03Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "we-9863cb0cf2d7",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-15",
+      "title": "A Russian ballistic missile strikes Kyiv, Ukraine, killing seven people and wounding 20 others.",
+      "url": "https://www.reuters.com/world/kyiv-mayor-says-four-killed-three-injured-russian-attack-capital-2026-12-15/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/kyiv-mayor-says-four-killed-three-injured-russian-attack-capital-2026-12-15/"
+        ],
+        [
+          "The Kyiv Independent",
+          "https://kyivindependent.com/russian-ballistic-missiles-slam-kyiv-in-massive-attack-as-prisoner-exchange-underway/"
+        ]
+      ],
+      "topic": "Russo-Ukrainian war · Kyiv strikes",
+      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
+      "seen": "2026-12-16T16:33:59Z",
       "k": "2026-12-15T12:00:00Z"
     },
     {
@@ -931,6 +1142,23 @@
       "sum": "Libya’s long-stalled path to elections opened up in August, when rival blocs signed a UN-brokered deal for presidential and parliamentary polls under a unified government within two years. The country’s de facto upper…",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169006",
       "seen": "2026-12-15T19:44:12Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "mkt-day-98d913d8ee19",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-15",
+      "title": "市场一览（12 月 15 日收盘）：标普 500 6,893（−1.3%）；纳斯达克 23,106（−0.9%）；欧洲斯托克 50 6,008（−1.1%）；上证指数 3,622（−0.1%）；恒生指数 21,957（−0.8%）；日经 225 58,198（−0.8%）；KOSPI 5,010（−2.4%）；黄金 $3,624（−2.4%）；布伦特原油 $101.36（+6.5%）；澳元 0.6401 美元（−0.64%）；美元 / 人民币 6.7118；美国 10 年期国债 4.84%（−2 基点）",
+      "title_en": "Markets at the close (15 Dec): S&P 500 6,893 (−1.3%); Nasdaq 23,106 (−0.9%); Euro Stoxx 50 6,008 (−1.1%); Shanghai Composite 3,622 (−0.1%); Hang Seng 21,957 (−0.8%); Nikkei 225 58,198 (−0.8%); KOSPI 5,010 (−2.4%); gold $3,624 (−2.4%); Brent $101.36 (+6.5%); AUD/USD 0.6401 (−0.64%); USD/CNY 6.7118; US 10-year yield 4.84% (−2 bp)",
+      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
+      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
+      "url": "stocks.html",
+      "seen": "2026-12-16T16:33:59Z",
       "k": "2026-12-15T12:00:00Z"
     },
     {
