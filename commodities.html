@@ -11,7 +11,7 @@
 <script src="assets/i18n.js?v=2"></script>
 <title data-en="Gold and oil prices">黄金与石油</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <style>
   :root {
     /* 全站共用的颜色（--page、--ink 等）在 assets/site.css；这里只放这一页专用的 */
@@ -19,21 +19,24 @@
     --series-2: #eb6834;   /* WTI */
     --series-3: #1baf7a;   /* 金油比 */
     --series-4: #eda100;   /* 黄金 */
-    --up: #006300;
-    --down: #d03b3b;
-    --event-line: rgba(11,11,11,0.28); --event-badge: #fcfcfb; --event-band: rgba(208,59,59,0.07);
+    --up: #089981;
+    --down: #f23645;
+    --up-bg: rgba(8,153,129,0.12); --down-bg: rgba(242,54,69,0.10);
+    --event-line: rgba(19,23,34,0.28); --event-badge: #ffffff; --event-band: rgba(242,54,69,0.07);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
-      --up: #0ca30c; --down: #e66767;
-      --event-line: rgba(255,255,255,0.30); --event-badge: #1a1a19; --event-band: rgba(230,103,103,0.10);
+      --up: #26a69a; --down: #ef5350;
+      --up-bg: rgba(38,166,154,0.16); --down-bg: rgba(239,83,80,0.15);
+      --event-line: rgba(255,255,255,0.30); --event-badge: #1e222d; --event-band: rgba(239,83,80,0.12);
     }
   }
   :root[data-theme="dark"] {
     --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
-    --up: #0ca30c; --down: #e66767;
-    --event-line: rgba(255,255,255,0.30); --event-badge: #1a1a19; --event-band: rgba(230,103,103,0.10);
+    --up: #26a69a; --down: #ef5350;
+    --up-bg: rgba(38,166,154,0.16); --down-bg: rgba(239,83,80,0.15);
+    --event-line: rgba(255,255,255,0.30); --event-badge: #1e222d; --event-band: rgba(239,83,80,0.12);
   }
 
   .strip-hint { margin-top: 10px; }
@@ -84,7 +87,7 @@
   th:first-child, td:first-child { text-align: left; }
   th { color: var(--muted); font-weight: 500; font-size: 13px; }
   td { font-variant-numeric: tabular-nums; }
-  td.sel, th.sel { background: rgba(127,127,127,0.08); font-weight: 600; }
+  td.sel, th.sel { background: var(--surface-2); font-weight: 600; }
   .name-sub { color: var(--muted); font-size: 12px; margin-left: 6px; }
 
   /* 历史事件标记（与房价页相同） */
@@ -109,6 +112,35 @@
 
   .error { color: var(--down); }
 
+  /* 黄金克价与持仓速算器（和汇率页的换汇测算器同一套样式） */
+  .calc { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--grid); }
+  .calc h3 { font-size: 16px; margin: 0 0 4px; }
+  .calc > .hint { margin: 0 0 12px; }
+  .calc-ctl { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
+  .calc-ctl .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .calc-ctl .seg::-webkit-scrollbar { display: none; }
+  .calc-ctl .seg button { white-space: nowrap; }
+  .calc-in { display: inline-flex; align-items: stretch; max-width: 100%; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); overflow: hidden; }
+  .calc-in:focus-within { border-color: var(--tv-blue); box-shadow: 0 0 0 2px var(--c-blue-bg); }
+  .calc-in input { font: inherit; font-size: 16px; font-weight: 600; width: 7em; min-width: 0; padding: 7px 10px; border: 0; outline: none; background: transparent; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .presets button { font: 600 12.5px/1 var(--font); padding: 7px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); cursor: pointer; font-variant-numeric: tabular-nums; }
+  .presets button:hover { background: var(--surface-2); color: var(--ink); }
+  .presets button[aria-pressed="true"] { border-color: var(--tv-blue); color: var(--c-blue); background: var(--c-blue-bg); }
+  .calc-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .calc-tile { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; min-width: 0; }
+  .calc-tile.sel { border-color: var(--tv-blue); box-shadow: inset 3px 0 0 var(--tv-blue); }
+  .calc-tile .k { font-size: 12px; color: var(--muted); }
+  .calc-tile .v { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; margin: 2px 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .calc-tile .s { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .calc-call { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2); border-left: 3px solid var(--muted); font-size: 14.5px; line-height: 1.7; color: var(--ink-2); }
+  .calc-call.up { border-left-color: var(--up); } .calc-call.down { border-left-color: var(--down); }
+  .calc-call b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .calc-call .up { color: var(--up); } .calc-call .down { color: var(--down); }
+  .calc-call .note { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+  @media (max-width: 760px) { .calc-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .calc-tile .v { font-size: 17px; } }
+
   @media (max-width: 520px) {
     .tile .value { font-size: 26px; }
     .chart-box { height: 260px; }
@@ -127,7 +159,7 @@
   </label>
 </header>
 <script src="assets/tools.js?v=17"></script>
-<script src="assets/site.js?v=11"></script>
+<script src="assets/site.js?v=12"></script>
 <main>
   <h1 data-en="Gold and oil">黄金与石油</h1>
   <p class="sub" id="latest" data-en="Loading…">加载中…</p>
@@ -196,6 +228,29 @@
       </div>
     </div>
     <div class="chart-box"><canvas id="goldChart"></canvas></div>
+
+    <div class="calc" id="goldCalcCard">
+      <h3 data-en="Gold weight &amp; value calculator">黄金克价与持仓速算器</h3>
+      <p class="hint" data-en="What a given weight of gold is worth at the latest international spot price, in four currencies, and how that compares with one year ago. Not a shop price: retail adds making charges and tax.">按最新国际现货金价，算一定重量的黄金值多少钱（四种货币），并和 1 年前比较。不是金店价：零售还要加加工费和税。</p>
+      <div class="calc-ctl">
+        <div class="calc-in">
+          <input type="text" id="goldQty" inputmode="decimal" value="100" autocomplete="off" spellcheck="false" aria-label="黄金重量" data-en-aria-label="Gold weight">
+        </div>
+        <div class="seg" id="goldCalcUnit" role="group" aria-label="重量单位" data-en-aria-label="Weight unit">
+          <button type="button" data-v="g" aria-pressed="true" data-en="g">克 g</button>
+          <button type="button" data-v="oz" data-en="oz">盎司 oz</button>
+          <button type="button" data-v="tael" data-en="tael (37.43 g)">港两 tael</button>
+          <button type="button" data-v="liang" data-en="liang (50 g)">市两 50g</button>
+        </div>
+        <div class="presets" id="goldPresets" role="group" aria-label="常用重量" data-en-aria-label="Quick weights">
+          <button type="button" data-v="10">10</button>
+          <button type="button" data-v="50">50</button>
+          <button type="button" data-v="100">100</button>
+          <button type="button" data-v="500">500</button>
+        </div>
+      </div>
+      <div id="goldCalcOut" aria-live="polite"></div>
+    </div>
   </section>
 
   <section class="card" id="oil">
@@ -269,6 +324,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="assets/watchlist.js?v=2"></script>
-<script src="assets/pages/commodities.js?v=3"></script>
+<script src="assets/pages/commodities.js?v=4"></script>
 </body>
 </html>

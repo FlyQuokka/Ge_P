@@ -16,7 +16,7 @@
 <title data-en="Pattern match">走势对比</title>
 <meta name="description" content="选一段股票或指数的走势，在 1871 年以来的历史里找形状最像的时期，看那些时期之后怎么走，并检验这种对比过去准不准。" data-en-content="Pick a stretch of a stock or index chart, find the most similar periods in history back to 1871, see what happened after them, and check how reliable this kind of comparison has been.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <style>
   :root {
     /* 全站共用的颜色在 assets/site.css；这里只放这一页专用的。
@@ -26,12 +26,12 @@
     --k-red: #e0434a;  --k-green: #0c9a6a;
     --t-red: #c9343b;  --t-green: #0a7f57;
     --k-red-soft: rgba(224, 67, 74, 0.13); --k-green-soft: rgba(12, 154, 106, 0.13);
-    --s-blue: #2a78d6; --s-orange: #eb6834; --s-gray: #6b6a65;
+    --s-blue: #2a78d6; --s-orange: #eb6834; --s-gray: #787b86;
     --fan-1: rgba(235, 104, 52, 0.20); --fan-2: rgba(235, 104, 52, 0.09);
-    --sel-bg: rgba(127, 127, 120, 0.16); --hit-bg: rgba(42, 120, 214, 0.20);
-    --after-bg: rgba(127, 127, 120, 0.06);
-    --chart-grid: rgba(127, 127, 120, 0.15);
-    --hover: rgba(127, 127, 120, 0.09);
+    --sel-bg: rgba(120, 123, 134, 0.16); --hit-bg: rgba(42, 120, 214, 0.20);
+    --after-bg: rgba(120, 123, 134, 0.06);
+    --chart-grid: rgba(120, 123, 134, 0.15);
+    --hover: var(--surface-2);
     --c-up: var(--k-red); --c-dn: var(--k-green); --tc-up: var(--t-red); --tc-dn: var(--t-green);
     --c-up-soft: var(--k-red-soft); --c-dn-soft: var(--k-green-soft);
   }
@@ -39,23 +39,23 @@
     :root:not([data-theme="light"]) {
       --k-red: #f0605f; --k-green: #23b07e; --t-red: #ff7d7a; --t-green: #45cf98;
       --k-red-soft: rgba(240, 96, 95, 0.16); --k-green-soft: rgba(35, 176, 126, 0.16);
-      --s-blue: #3987e5; --s-orange: #e06a35; --s-gray: #a9a89f;
+      --s-blue: #3987e5; --s-orange: #e06a35; --s-gray: #9598a1;
       --fan-1: rgba(224, 106, 53, 0.26); --fan-2: rgba(224, 106, 53, 0.12);
-      --sel-bg: rgba(200, 200, 190, 0.14); --hit-bg: rgba(57, 135, 229, 0.28);
-      --after-bg: rgba(200, 200, 190, 0.05);
-      --chart-grid: rgba(200, 200, 190, 0.09);
-      --hover: rgba(200, 200, 190, 0.08);
+      --sel-bg: rgba(149, 152, 161, 0.14); --hit-bg: rgba(57, 135, 229, 0.28);
+      --after-bg: rgba(149, 152, 161, 0.05);
+      --chart-grid: rgba(149, 152, 161, 0.09);
+      --hover: var(--surface-2);
     }
   }
   :root[data-theme="dark"] {
     --k-red: #f0605f; --k-green: #23b07e; --t-red: #ff7d7a; --t-green: #45cf98;
     --k-red-soft: rgba(240, 96, 95, 0.16); --k-green-soft: rgba(35, 176, 126, 0.16);
-    --s-blue: #3987e5; --s-orange: #e06a35; --s-gray: #a9a89f;
+    --s-blue: #3987e5; --s-orange: #e06a35; --s-gray: #9598a1;
     --fan-1: rgba(224, 106, 53, 0.26); --fan-2: rgba(224, 106, 53, 0.12);
-    --sel-bg: rgba(200, 200, 190, 0.14); --hit-bg: rgba(57, 135, 229, 0.28);
-    --after-bg: rgba(200, 200, 190, 0.05);
-    --chart-grid: rgba(200, 200, 190, 0.09);
-    --hover: rgba(200, 200, 190, 0.08);
+    --sel-bg: rgba(149, 152, 161, 0.14); --hit-bg: rgba(57, 135, 229, 0.28);
+    --after-bg: rgba(149, 152, 161, 0.05);
+    --chart-grid: rgba(149, 152, 161, 0.09);
+    --hover: var(--surface-2);
   }
   html.ud-green {
     --c-up: var(--k-green); --c-dn: var(--k-red); --tc-up: var(--t-green); --tc-dn: var(--t-red);
@@ -97,7 +97,7 @@
   /* ---------- 结果 ---------- */
   .verdict { font-size: 16px; line-height: 1.6; margin: 0 0 12px; }
   .verdict b { font-weight: 650; }
-  .pill { display: inline-block; font-weight: 650; font-size: 13.5px; padding: 1px 10px; border-radius: 999px; background: rgba(127,127,120,0.13); color: var(--ink); white-space: nowrap; }
+  .pill { display: inline-block; font-weight: 650; font-size: 13.5px; padding: 1px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink); white-space: nowrap; }
   .pill.up { background: var(--c-up-soft); color: var(--tc-up); }
   .pill.dn { background: var(--c-dn-soft); color: var(--tc-dn); }
   .pill.ok { background: var(--c-blue-bg); color: var(--c-blue); }
@@ -138,7 +138,7 @@
   .simbar { display: inline-block; width: 52px; height: 6px; border-radius: 3px; background: var(--grid); vertical-align: middle; margin-right: 6px; position: relative; overflow: hidden; }
   .simbar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--s-blue); border-radius: 3px; }
   .lvls { display: inline-flex; gap: 3px; }
-  .lvls span { display: inline-block; min-width: 2.2em; text-align: center; font-size: 11.5px; padding: 0 3px; border-radius: 4px; background: rgba(127,127,120,0.12); }
+  .lvls span { display: inline-block; min-width: 2.2em; text-align: center; font-size: 11.5px; padding: 0 3px; border-radius: 4px; background: var(--surface-2); }
   .btn {
     font: inherit; font-size: 13.5px; font-weight: 600; padding: 7px 14px; border-radius: 9px; border: 1px solid var(--ink);
     background: var(--ink); color: var(--surface); cursor: pointer;
@@ -155,10 +155,10 @@
   .fac ul.checks li { display: flex; gap: 8px; align-items: baseline; }
   .fac .ck { flex: none; display: inline-block; width: 1.5em; text-align: center; font-weight: 700; border-radius: 6px; font-size: 13px; line-height: 1.5; }
   .fac .ck.ok { background: var(--c-blue-bg); color: var(--c-blue); }
-  .fac .ck.no { background: rgba(127,127,120,0.13); color: var(--ink-2); }
+  .fac .ck.no { background: var(--surface-2); color: var(--ink-2); }
   .fac .ck.q { background: transparent; color: var(--muted); border: 1px dashed var(--border); }
   .fac .conf { font-size: 15px; line-height: 1.6; margin: 4px 0 6px; }
-  .cyc { display: inline-block; font-size: 11.5px; padding: 0 5px; border-radius: 4px; background: rgba(127,127,120,0.12); white-space: nowrap; }
+  .cyc { display: inline-block; font-size: 11.5px; padding: 0 5px; border-radius: 4px; background: var(--surface-2); white-space: nowrap; }
   .cyc.same { background: var(--c-blue-bg); color: var(--c-blue); }
   .how ol { margin: 8px 0 0; padding-left: 1.3em; line-height: 1.75; font-size: 13.5px; color: var(--ink-2); }
   .how li + li { margin-top: 4px; }
@@ -180,7 +180,7 @@
 <body>
 <header class="site-header" id="siteHeader" data-page="compare"></header>
 <script src="assets/tools.js?v=17"></script>
-<script src="assets/site.js?v=11"></script>
+<script src="assets/site.js?v=12"></script>
 
 <main>
   <h1 data-en="Pattern match">走势对比</h1>

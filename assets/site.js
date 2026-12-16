@@ -32,7 +32,9 @@
     "moon": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
     "chevron-up": '<path d="m6 15 6-6 6 6"/>',
     "chevron-down": '<path d="m6 9 6 6 6-6"/>',
-    "keyboard": '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9"/>'
+    "keyboard": '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9"/>',
+    "bell": '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4z"/><path d="M10 20.5a2.1 2.1 0 0 0 4 0"/>',
+    "save": '<path d="M5 3.5h11.5L20.5 7.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5z"/><path d="M7.5 3.5v5h8v-5"/><rect x="7" y="13" width="10" height="7.5" rx="1"/>'
   };
   GEP.icon = (name, cls) =>
     `<svg class="ic${cls ? " " + cls : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ` +
@@ -108,14 +110,16 @@
   window.addEventListener("gep:theme", syncThemeBtn);
 
   // ---------- 行情条（导航下面一条：股指、黄金、石油、汇率、国债、利率、珀斯房价） ----------
-  const TICK_KEY = "ge_p_ticker_v2", TICK_COLLAPSED = "ge_p_ticker_collapsed", TICK_TTL = 5 * 60 * 1000;
+  const TICK_KEY = "ge_p_ticker_v3", TICK_COLLAPSED = "ge_p_ticker_collapsed", TICK_TTL = 5 * 60 * 1000;
   const ticker = document.createElement("div");
   ticker.className = "gep-ticker";
   ticker.id = "gepTicker";
   ticker.innerHTML = `<div class="ticker-track" role="list" aria-label="${T("行情", "Markets")}"><span class="tk-empty">${T("行情加载中…", "Loading markets…")}</span></div>` +
+    `<button type="button" class="tk-alert-btn" id="alertBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="alertPanel">${GEP.icon("bell")}<span class="tk-alert-badge" hidden></span></button>` +
     `<button type="button" class="ticker-toggle"></button>`;
   header.insertAdjacentElement("afterend", ticker);
   const track = ticker.querySelector(".ticker-track"), tickBtn = ticker.querySelector(".ticker-toggle");
+  const alertBtn = ticker.querySelector("#alertBtn"), alertBadge = alertBtn.querySelector(".tk-alert-badge");
   const setCollapsed = c => {
     ticker.classList.toggle("is-collapsed", c);
     lsSet(TICK_COLLAPSED, c ? "1" : "0");
@@ -149,28 +153,45 @@
     return out.length === 2 ? out : null;
   };
   // 每一项：{ zh, en, v: 显示的数, chg: 涨跌 %（没有就是 null）, href }
+  // quotes：提醒中心拿来对自选目标的数 { "stock|^GSPC": { v, c: 涨跌 % }, "commodity|GOLD", "fx|AUDCNY", "bond|US10Y" … }
   const buildTicker = async () => {
     const [stocks, gold, oil, fx, bonds, rates, monthly] = await Promise.all([
       getJSON("data/stocks/summary.json"), getText("data/commodities/gold_daily.csv"), getText("data/commodities/oil_daily.csv"),
       getText("data/commodities/fx_daily.csv"), getJSON("data/bonds/summary.json"), getJSON("data/rates/summary.json"), getText("data/monthly.csv")
     ]);
-    const items = [];
+    const items = [], quotes = {};
+    const q = (k, v, c) => { if (isFinite(v)) quotes[k] = { v, c: c == null || !isFinite(c) ? null : c }; };
     const sy = stocks && stocks.symbols || {};
+    for (const [s, x] of Object.entries(sy)) if (x && isFinite(x.c)) q("stock|" + s, x.c, pct(x.c, x.p));
     [["^GSPC", "标普500", "S&P 500"], ["^IXIC", "纳指", "NASDAQ"], ["000001.SS", "上证", "SSE"], ["^HSI", "恒生", "HSI"]].forEach(([s, zh, en_]) => {
-      const q = sy[s];
-      if (q && isFinite(q.c)) items.push({ zh, en: en_, v: nf(q.c, 2), chg: pct(q.c, q.p), href: "stocks.html?s=" + encodeURIComponent(s) });
+      const x = sy[s];
+      if (x && isFinite(x.c)) items.push({ zh, en: en_, v: nf(x.c, 2), chg: pct(x.c, x.p), href: "stocks.html?s=" + encodeURIComponent(s) });
     });
     const g = lastTwo(gold, 1);
-    if (g) items.push({ zh: "黄金", en: "Gold", v: "$" + nf(g[0], 0), chg: pct(g[0], g[1]), href: "commodities.html#gold" });
+    if (g) { items.push({ zh: "黄金", en: "Gold", v: "$" + nf(g[0], 0), chg: pct(g[0], g[1]), href: "commodities.html#gold" }); q("commodity|GOLD", g[0], pct(g[0], g[1])); }
     const o = lastTwo(oil, 1);
-    if (o) items.push({ zh: "布伦特", en: "Brent", v: "$" + nf(o[0], 2), chg: pct(o[0], o[1]), href: "commodities.html#oil" });
+    if (o) { items.push({ zh: "布伦特", en: "Brent", v: "$" + nf(o[0], 2), chg: pct(o[0], o[1]), href: "commodities.html#oil" }); q("commodity|BRENT", o[0], pct(o[0], o[1])); }
+    const w = lastTwo(oil, 2);
+    if (w) q("commodity|WTI", w[0], pct(w[0], w[1]));
     const f = csvRows(fx, [1, 2]);   // 每 1 美元换多少澳元、人民币
     if (f) {
       const [[a0, c0], [a1, c1]] = f;
       items.push({ zh: "澳元/人民币", en: "AUD/CNY", v: nf(c0 / a0, 4), chg: pct(c0 / a0, c1 / a1), href: "fx.html?pair=AUDCNY" });
       items.push({ zh: "澳元/美元", en: "AUD/USD", v: nf(1 / a0, 4), chg: pct(a1, a0), href: "fx.html?pair=AUDUSD" });
     }
+    // 美元、澳元、人民币、欧元之间任意两种（和自选列表能选的一样）
+    const f3 = csvRows(fx, [1, 2, 3]) || (f && f.map(r => r.concat(NaN)));
+    if (f3) {
+      const per = r => ({ USD: 1, AUD: r[0], CNY: r[1], EUR: r[2] });   // 每 1 美元换多少
+      const [p0, p1] = f3.map(per), curs = Object.keys(p0);
+      curs.forEach(a => curs.forEach(b => {
+        if (a === b) return;
+        const v0 = p0[b] / p0[a], v1 = p1[b] / p1[a];
+        if (isFinite(v0)) q("fx|" + a + b, v0, pct(v0, v1));
+      }));
+    }
     const bs = bonds && (bonds.summary || bonds);
+    if (bs && typeof bs === "object") for (const [k, b] of Object.entries(bs)) { const x = b && b["10"] && b["10"].latest; if (x && isFinite(x.value)) q("bond|" + k + "10Y", x.value, null); }
     const by = (k, zh, en_) => { const x = bs && bs[k] && bs[k]["10"] && bs[k]["10"].latest; if (x && isFinite(x.value)) items.push({ zh, en: en_, v: nf(x.value, 2) + "%", chg: null, href: "bonds.html" }); };
     by("US", "美债10年", "US 10Y"); by("AU", "澳债10年", "AU 10Y");
     const ar = rates && rates.areas || {};
@@ -182,7 +203,7 @@
       monthly.trim().split("\n").forEach(l => { const p = l.split(","); if (p[1] === "Perth" && p[2] === "dwelling" && (!best || p[0] > best[0])) best = p; });
       if (best && isFinite(+best[3])) items.push({ zh: "珀斯房价", en: "Perth", v: "A$" + nf(best[3] / 1000, 0) + "k", chg: isFinite(parseFloat(best[5])) ? parseFloat(best[5]) : null, href: "houseprices.html", yoy: true });
     }
-    return items;
+    return { items, quotes };
   };
   const renderTicker = items => {
     if (!items || !items.length) { track.innerHTML = `<span class="tk-empty">${T("暂时没有行情", "Market data unavailable")}</span>`; return; }
@@ -192,16 +213,186 @@
       return `<a class="tk" role="listitem" href="${esc(it.href)}"><span class="tk-name">${esc(T(it.zh, it.en))}</span><span class="tk-val">${esc(it.v)}</span>${badge}</a>`;
     }).join("");
   };
-  (async () => {
+  let tickItems = [], tickQuotes = {};
+  const tickerReady = (async () => {
     try {
       const c = JSON.parse(sessionStorage.getItem(TICK_KEY) || "null");
-      if (c && Date.now() - c.t < TICK_TTL && Array.isArray(c.items) && c.items.length) { renderTicker(c.items); return; }
+      if (c && Date.now() - c.t < TICK_TTL && Array.isArray(c.items) && c.items.length && c.quotes && typeof c.quotes === "object") {
+        tickItems = c.items; tickQuotes = c.quotes; renderTicker(tickItems); return;
+      }
     } catch (e) {}
-    let items = [];
-    try { items = await buildTicker(); } catch (e) {}
-    renderTicker(items);
-    if (items.length) { try { sessionStorage.setItem(TICK_KEY, JSON.stringify({ t: Date.now(), items })); } catch (e) {} }
+    let r = null;
+    try { r = await buildTicker(); } catch (e) {}
+    tickItems = r ? r.items : []; tickQuotes = r ? r.quotes : {};
+    renderTicker(tickItems);
+    if (tickItems.length) { try { sessionStorage.setItem(TICK_KEY, JSON.stringify({ t: Date.now(), items: tickItems, quotes: tickQuotes })); } catch (e) {} }
   })();
+
+  // ---------- 提醒中心（行情条右边的 🔔）：自选目标触发、未来 7 天重磅日程、今日显著异动 ----------
+  const WATCH_KEY = "ge_p_watchlist_v1", CAL_KEY = "ge_p_alerts_cal_v1", CAL_TTL = 5 * 60 * 1000, CAL_DAYS = 7;
+  const CAL_BANK = { RBA: ["澳储行议息", "RBA rate decision", 3], Fed: ["美联储议息", "Fed rate decision", 3], ECB: ["欧洲央行议息", "ECB rate decision", 3], PBOC: ["中国 LPR 报价", "China LPR fixing", 2] };
+  const perthDay = d => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Perth", year: "numeric", month: "2-digit", day: "2-digit" }).format(d); } catch (e) { return d.toISOString().slice(0, 10); } };
+  const dayNum = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 : NaN; };
+
+  const watchHref = it => {
+    if (it.kind === "stock") return "stocks.html?s=" + encodeURIComponent(it.id);
+    if (it.kind === "commodity") return "commodities.html#" + (it.id === "GOLD" ? "gold" : "oil");
+    if (it.kind === "fx") return "fx.html?pair=" + encodeURIComponent(it.id);
+    if (it.kind === "bond") return "bonds.html";
+    return "index.html#watchlistPanel";
+  };
+  // 自选里设了目标、而且行情条里有这个数的，看有没有到
+  const targetHits = () => {
+    let list = [];
+    try { const a = JSON.parse(lsGet(WATCH_KEY) || "null"); if (Array.isArray(a)) list = a; } catch (e) {}
+    const out = [];
+    for (const it of list) {
+      if (!it || typeof it !== "object" || (it.alertDir !== "above" && it.alertDir !== "below")) continue;
+      const tv = Number(it.alertVal), qt = tickQuotes[it.kind + "|" + it.id];
+      if (it.alertVal == null || it.alertVal === "" || !isFinite(tv) || !qt || !isFinite(qt.v)) continue;
+      if (it.alertDir === "above" ? qt.v >= tv : qt.v <= tv) out.push({ it, v: qt.v, tv });
+    }
+    return out;
+  };
+
+  let calPromise = null;
+  const loadCalendar = () => calPromise || (calPromise = (async () => {
+    try {
+      const c = JSON.parse(sessionStorage.getItem(CAL_KEY) || "null");
+      if (c && Date.now() - c.t < CAL_TTL && Array.isArray(c.events)) return c.events;
+    } catch (e) {}
+    const [cb, macro] = await Promise.all([getJSON("data/fx/calendar.json"), getJSON("data/news/macro_calendar.json")]);
+    const ev = [];
+    ((cb && cb.events) || []).forEach(e => {
+      const b = e && CAL_BANK[e.bank];
+      if (!b) return;
+      const t = e.utc ? new Date(e.utc) : null;
+      const date = t && !isNaN(t) ? perthDay(t) : String(e.date || "");
+      ev.push({ date, zh: b[0], en: b[1], impact: b[2], cb: true, approx: !!e.approx });
+    });
+    ((macro && macro.events) || []).forEach(e => {
+      if (!e || typeof e.zh !== "string" || !e.date) return;
+      ev.push({ date: String(e.date), zh: e.zh, en: String(e.en || e.zh), impact: Math.max(1, Math.min(3, Math.round(+e.impact) || 1)), cb: e.cat === "cb", approx: !!e.approx });
+    });
+    if (cb || macro) { try { sessionStorage.setItem(CAL_KEY, JSON.stringify({ t: Date.now(), events: ev })); } catch (e) {} }
+    else calPromise = null;   // 两个都没读到：下次再试
+    return ev;
+  })());
+  // 未来 7 天（按珀斯日期），近的在前、重要的在前
+  const upcoming = events => {
+    const today = dayNum(perthDay(new Date()));
+    return (events || []).map(e => ({ ...e, days: dayNum(e.date) - today }))
+      .filter(e => e.days >= 0 && e.days <= CAL_DAYS)
+      .sort((a, b) => a.days - b.days || b.impact - a.impact);
+  };
+  const movers = () => tickItems.filter(it => it.chg != null && isFinite(it.chg) && !it.yoy)
+    .sort((a, b) => Math.abs(b.chg) - Math.abs(a.chg)).slice(0, 3);
+
+  let alertState = { hits: [], events: [] };
+  const syncBadge = () => {
+    const n = alertState.hits.length + alertState.events.length;
+    const hot = alertState.hits.length > 0 || alertState.events.some(e => e.cb && e.days <= 3);
+    alertBadge.hidden = n <= 0;
+    alertBadge.textContent = n > 99 ? "99+" : String(n);
+    alertBtn.classList.toggle("has-hit", hot);
+    const label = T("提醒中心", "Alert center") + (n > 0 ? T(`（${n} 条）`, ` (${n})`) : "");
+    alertBtn.title = label;
+    alertBtn.setAttribute("aria-label", label);
+  };
+  const refreshAlerts = async () => {
+    await tickerReady;
+    let events = [];
+    try { events = upcoming(await loadCalendar()); } catch (e) {}
+    alertState = { hits: targetHits(), events };
+    syncBadge();
+    return alertState;
+  };
+  GEP.refreshAlerts = refreshAlerts;
+  syncBadge();
+  refreshAlerts();
+  window.addEventListener("storage", e => { if (e.key === WATCH_KEY) refreshAlerts().then(() => { if (alertOpen()) renderAlerts(); }); });
+
+  let alertEl = null;
+  const alertOpen = () => !!(alertEl && !alertEl.hidden);
+  const signed = c => `${c > 0 ? "+" : c < 0 ? "−" : ""}${nf(Math.abs(c), 2)}%`;
+  const fmtNum = v => nf(v, Math.abs(v) >= 10 ? 2 : 4);
+  const MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const shortDay = s => { const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(s); return !m ? s : en ? `${+m[2]} ${MON3[+m[1] - 1]}` : `${+m[1]} 月 ${+m[2]} 日`; };
+  const renderAlerts = () => {
+    if (!alertEl) return;
+    const body = alertEl.querySelector(".al-body");
+    const { hits, events } = alertState;
+    const sec = (title, inner) => `<section class="al-sec"><h3>${esc(title)}</h3>${inner}</section>`;
+    let h1;
+    if (hits.length) {
+      h1 = `<ul class="al-list">${hits.map(({ it, v, tv }) =>
+        `<li><a class="al-row is-hit" href="${esc(watchHref(it))}"><span class="al-main">${esc(String((en ? it.label : it.label_zh) || it.label || it.id))}</span>` +
+        `<span class="al-meta">${esc(it.alertDir === "above" ? "≥" : "≤")} ${esc(fmtNum(tv))}</span><span class="al-val">${esc(fmtNum(v))}</span></a></li>`).join("")}</ul>`;
+    } else {
+      h1 = `<p class="al-empty">${esc(T("暂无触发", "No targets hit yet"))} · <a href="index.html#watchlistPanel">${esc(T("去自选列表设目标", "Set targets in your watchlist"))}</a></p>`;
+    }
+    let h2;
+    if (events.length) {
+      const pill = d => d === 0 ? T("今天", "Today") : d === 1 ? T("明天", "Tomorrow") : T(`${d} 天后`, `in ${d} days`);
+      h2 = `<ul class="al-list">${events.map(e => {
+        const dots = "●".repeat(e.impact) + "○".repeat(3 - e.impact);
+        return `<li><a class="al-row" href="news.html"><span class="al-dots imp-${e.impact}" title="${esc(T("重要程度", "Impact"))}">${dots}</span>` +
+          `<span class="al-main">${esc(T(e.zh, e.en))}${e.approx ? `<small>${esc(T(" · 推算", " · est."))}</small>` : ""}</span>` +
+          `<span class="al-meta">${esc(shortDay(e.date))}</span>` +
+          `<span class="al-pill${e.days <= 1 ? " is-soon" : ""}">${esc(pill(e.days))}</span></a></li>`;
+      }).join("")}</ul>`;
+    } else {
+      h2 = `<p class="al-empty">${esc(T("未来 7 天没有重磅日程", "No major events in the next 7 days"))}</p>`;
+    }
+    h2 += `<a class="al-more" href="news.html">${esc(T("查看全部日程和新闻 →", "All events & news →"))}</a>`;
+    const mv = movers();
+    const h3 = mv.length ? `<ul class="al-list">${mv.map(it => {
+      const cls = it.chg > 0 ? " up" : it.chg < 0 ? " down" : "";
+      return `<li><a class="al-row" href="${esc(it.href)}"><span class="al-main">${esc(T(it.zh, it.en))}</span><span class="al-val">${esc(it.v)}</span>` +
+        `<span class="tk-chg${cls}">${esc(signed(it.chg))}</span></a></li>`;
+    }).join("")}</ul>` : `<p class="al-empty">${esc(T("行情加载中或暂时没有数据", "Market data loading or unavailable"))}</p>`;
+    body.innerHTML = sec(T("🎯 自选目标触发", "🎯 Watchlist Target Hits"), h1) + sec(T("📅 未来 7 天重磅日程", "📅 Upcoming Catalysts (7d)"), h2) + sec(T("⚡ 今日显著异动", "⚡ Top Market Movers"), h3);
+  };
+  const placeAlerts = () => {
+    if (!alertOpen()) return;
+    const r = (ticker.classList.contains("is-collapsed") ? alertBtn : ticker).getBoundingClientRect();
+    alertEl.style.top = Math.max(8, Math.round(r.bottom + 6)) + "px";
+  };
+  const buildAlerts = () => {
+    alertEl = document.createElement("div");
+    alertEl.className = "al-panel";
+    alertEl.id = "alertPanel";
+    alertEl.hidden = true;
+    alertEl.setAttribute("role", "dialog");
+    alertEl.setAttribute("aria-labelledby", "alertTitle");
+    alertEl.innerHTML =
+      `<div class="al-head"><h2 id="alertTitle">${GEP.icon("bell")}${esc(T("提醒中心", "Alert center"))}</h2>` +
+        `<button type="button" class="kbd-x" id="alertCloseBtn" aria-label="${esc(T("关闭", "Close"))}">✕</button></div>` +
+      `<div class="al-body"><p class="al-empty">${esc(T("加载中…", "Loading…"))}</p></div>`;
+    document.body.appendChild(alertEl);
+    alertEl.querySelector("#alertCloseBtn").addEventListener("click", () => closeAlerts(true));
+    document.addEventListener("mousedown", e => {
+      if (alertOpen() && !alertEl.contains(e.target) && !alertBtn.contains(e.target)) closeAlerts(false);
+    });
+    window.addEventListener("resize", placeAlerts, { passive: true });
+    window.addEventListener("scroll", placeAlerts, { passive: true });
+  };
+  function openAlerts() {
+    if (!alertEl) buildAlerts();
+    alertEl.hidden = false;
+    alertBtn.setAttribute("aria-expanded", "true");
+    placeAlerts();
+    renderAlerts();
+    alertEl.querySelector("#alertCloseBtn").focus();
+    refreshAlerts().then(() => { if (alertOpen()) renderAlerts(); });
+  }
+  function closeAlerts(refocus) {
+    if (!alertOpen()) return;
+    alertEl.hidden = true;
+    alertBtn.setAttribute("aria-expanded", "false");
+    if (refocus) { try { alertBtn.focus(); } catch (e) {} }
+  }
+  alertBtn.addEventListener("click", () => { if (alertOpen()) closeAlerts(true); else openAlerts(); });
 
   // ---------- 搜索框（⌘K / Ctrl+K / "/"）：页面、股票、各区、汇率、新闻、快捷操作 ----------
   const STOCK_NAMES = {
@@ -237,8 +428,26 @@
     { g: "actions", icon: GEP.isDark && GEP.isDark() ? "sun" : "moon", title: T("切换深色 / 浅色", "Toggle dark / light theme"), run: toggleTheme, keys: "theme dark light 深色 浅色 主题 夜间" },
     { g: "actions", icon: "swap", title: en ? "切换到中文" : "Switch to English", sub: "中文 / EN", run: () => GEP.setLang && GEP.setLang(en ? "zh" : "en"), keys: "language lang 中文 english 语言 zh en" },
     { g: "actions", icon: "candles", title: T("显示 / 收起行情条", "Toggle market ticker"), run: toggleTicker, keys: "ticker markets 行情 行情条" },
-    { g: "actions", icon: "keyboard", title: T("⌨️ 快捷键说明 (?)", "⌨️ Keyboard shortcuts (?)"), run: () => openKbd(), keys: "keyboard shortcuts hotkeys keys help 快捷键 键盘 帮助 ?" }
+    { g: "actions", icon: "keyboard", title: T("快捷键说明 (?)", "Keyboard shortcuts (?)"), run: () => openKbd(), keys: "keyboard shortcuts hotkeys keys help 快捷键 键盘 帮助 ?" },
+    { g: "actions", icon: "save", title: T("数据备份与恢复", "Backup & Restore"), sub: ".json", run: openBackup, keys: "backup restore export import json data sync 备份 恢复 导出 导入 数据 换电脑" },
+    { g: "actions", icon: "bell", title: T("提醒中心", "Alert center"), run: () => openAlerts(), keys: "alerts alert bell notifications targets catalysts movers 提醒 通知 目标 日程 异动" }
   ];
+  // 数据备份与恢复：首页已经加载了 assets/backup.js；别的页面按需加载（本站文件，防火墙允许）
+  let backupLoading = null;
+  function openBackup() {
+    if (window.GEPBackup) { window.GEPBackup.open(); return; }
+    if (!backupLoading) {
+      backupLoading = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "assets/backup.js?v=1";
+        s.addEventListener("load", resolve);
+        s.addEventListener("error", () => { backupLoading = null; s.remove(); reject(new Error("load")); });
+        document.head.appendChild(s);
+      });
+    }
+    backupLoading.then(() => { if (window.GEPBackup) window.GEPBackup.open(); }).catch(() => {});
+  }
+  GEP.openBackup = openBackup;
   const GROUPS = { pages: ["页面", "Pages"], stocks: ["股票", "Stocks"], suburbs: ["澳洲各区", "AU suburbs"], fx: ["汇率", "FX"], news: ["新闻", "News"], actions: ["快捷操作", "Quick actions"] };
 
   const buildCmdItems = q => {
@@ -354,6 +563,7 @@
   const openCmd = () => {
     if (!cmdEl) buildCmd();
     if (!cmdEl.hidden) return;
+    closeAlerts(false);
     cmdPrevFocus = document.activeElement;
     cmdEl.hidden = false;
     cmdInput.value = "";
@@ -416,9 +626,10 @@
   GEP.openShortcuts = openKbd;
   const isTyping = t => { const tag = t && t.tagName; return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || !!(t && t.isContentEditable); };
   // 有没有弹窗开着（搜索框、今日早报、快捷键说明）
-  const anyModalOpen = () => !!document.querySelector(".cmdk-backdrop:not([hidden]), .brief-backdrop:not([hidden]), .kbd-backdrop:not([hidden])");
+  const anyModalOpen = () => !!document.querySelector(".cmdk-backdrop:not([hidden]), .brief-backdrop:not([hidden]), .kbd-backdrop:not([hidden]), .bak-backdrop:not([hidden])");
 
   document.addEventListener("keydown", e => {
+    if (alertOpen() && e.key === "Escape") { e.preventDefault(); closeAlerts(true); return; }
     if (kbdOpen()) {
       if (e.key === "Escape") { e.preventDefault(); closeKbd(); return; }
       if (e.key === "Tab") { e.preventDefault(); return; }   // 焦点留在弹窗里（只有一个关闭按钮）

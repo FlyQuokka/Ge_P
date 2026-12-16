@@ -12,7 +12,7 @@
 <script src="assets/pages/houseprices_head.js?v=2"></script>
 <title data-en="Perth house prices">Perth 房价监控</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <style>
   :root {
     /* 全站共用的颜色（--page、--ink 等）在 assets/site.css；这里只放这一页专用的 */
@@ -78,9 +78,9 @@
   .table-foot a:hover { text-decoration: underline; }
 
   /* 历史事件 */
-  :root { --event-line: rgba(11,11,11,0.28); --event-badge: #fcfcfb; --event-band: rgba(208,59,59,0.07); }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --event-line: rgba(255,255,255,0.30); --event-badge: #1a1a19; --event-band: rgba(230,103,103,0.10); } }
-  :root[data-theme="dark"] { --event-line: rgba(255,255,255,0.30); --event-badge: #1a1a19; --event-band: rgba(230,103,103,0.10); }
+  :root { --event-line: rgba(19,23,34,0.28); --event-badge: #ffffff; --event-band: rgba(242,54,69,0.07); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --event-line: rgba(255,255,255,0.30); --event-badge: #1e222d; --event-band: rgba(239,83,80,0.12); } }
+  :root[data-theme="dark"] { --event-line: rgba(255,255,255,0.30); --event-badge: #1e222d; --event-band: rgba(239,83,80,0.12); }
   .ev-layer { position: absolute; inset: 0; pointer-events: none; }
   .ev-badge {
     position: absolute; pointer-events: auto;
@@ -225,7 +225,7 @@
 <body>
 <header class="site-header" id="siteHeader" data-page="houseprices"></header>
 <script src="assets/tools.js?v=17"></script>
-<script src="assets/site.js?v=11"></script>
+<script src="assets/site.js?v=12"></script>
 <main>
   <div class="page-head">
     <h1><span class="buy-only" data-en="Perth house prices">Perth 房价监控</span><span class="rent-only" data-en="Perth rents">Perth 租金监控</span></h1>

@@ -12,25 +12,28 @@
 <script src="assets/i18n.js?v=2"></script>
 <title data-en="Government bonds">国债</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <style>
   :root {
     /* 全站共用的颜色在 assets/site.css；这里只放这一页专用的。
        多条线的颜色和房价页“国际对比”一样（蓝、橙、绿、黄），第 4 条另外画成虚线、线尾写名字，色弱时也分得清 */
     --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a; --series-4: #eda100;
-    --up: #b42318; --down: #006300; --neutral: #52514e;
-    --zero: rgba(11,11,11,0.45);
+    --up: #f23645; --down: #089981; --neutral: #434651;
+    --up-bg: rgba(242,54,69,0.10); --down-bg: rgba(8,153,129,0.12);
+    --zero: rgba(19,23,34,0.45);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
-      --up: #f97066; --down: #3fb950; --neutral: #c3c2b7;
+      --up: #ef5350; --down: #26a69a; --neutral: #9598a1;
+      --up-bg: rgba(239,83,80,0.15); --down-bg: rgba(38,166,154,0.16);
       --zero: rgba(255,255,255,0.5);
     }
   }
   :root[data-theme="dark"] {
     --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
-    --up: #f97066; --down: #3fb950; --neutral: #c3c2b7;
+    --up: #ef5350; --down: #26a69a; --neutral: #9598a1;
+    --up-bg: rgba(239,83,80,0.15); --down-bg: rgba(38,166,154,0.16);
     --zero: rgba(255,255,255,0.5);
   }
 
@@ -88,7 +91,7 @@
   .cf small { height: 18px; line-height: 18px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .chip {
     font-size: 12px; font-weight: 600; line-height: 1.5; padding: 0 5px; border-radius: 4px; white-space: nowrap;
-    font-variant-numeric: tabular-nums; color: var(--ink); background: rgba(127,127,120,0.10); border-left: 3px solid var(--muted);
+    font-variant-numeric: tabular-nums; color: var(--ink); background: var(--surface-2); border-left: 3px solid var(--muted);
   }
   .chip.c { border-left-color: var(--series-1); } .chip.p { border-left-color: var(--series-3); } .chip.o { border-left-color: var(--muted); }
   .shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 4px; }
@@ -122,8 +125,8 @@
   .tile .line { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
   .tile .line b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
   .chg { white-space: nowrap; } .chg.up { color: var(--up); } .chg.down { color: var(--down); }
-  .hot { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(180,35,24,0.10); color: var(--up); }
-  .cool { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(0,99,0,0.10); color: var(--down); }
+  .hot { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--up-bg); color: var(--up); }
+  .cool { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--down-bg); color: var(--down); }
 
   /* 表格 */
   .table-wrap { overflow-x: auto; }
@@ -159,7 +162,7 @@
   .chart-box.short { height: 260px; }
   .seg-scroll { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .seg-scroll::-webkit-scrollbar { display: none; }
-  .note-box { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: rgba(127,127,120,0.07); font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+  .note-box { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2); font-size: 14px; line-height: 1.7; color: var(--ink-2); }
   .note-box p { margin: 0 0 6px; } .note-box p:last-child { margin: 0; }
   .note-box:empty { display: none; }
   .us-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 6px 0 4px; }
@@ -211,7 +214,7 @@
 <body>
 <header class="site-header" id="siteHeader" data-page="bonds"></header>
 <script src="assets/tools.js?v=17"></script>
-<script src="assets/site.js?v=11"></script>
+<script src="assets/site.js?v=12"></script>
 <main>
   <h1 data-en="Government bonds">国债</h1>
   <p class="sub" data-en="The basics of government bonds: what they are, how prices and yields work, what moves long-term rates, and the risks — with official data for nine countries, updated every day.">国债的基本知识：它是什么、价格和收益率怎么算、什么在推动长期利率、有哪些风险，配上九个国家每天更新的官方数据。</p>

@@ -444,9 +444,73 @@ function renderCharts() {
     { start, value: v => v.toFixed(1) + T(" 桶", " barrels"), axis: v => v.toFixed(0) });
 }
 
+// ============================================================
+//  黄金克价与持仓速算器
+// ============================================================
+const CALC_UNITS = {   // 每个单位多少克
+  g: { g: 1, zh: "克", en: "g" },
+  oz: { g: GRAMS_PER_OZ, zh: "盎司", en: "oz" },
+  tael: { g: 37.429, zh: "港两", en: "tael" },
+  liang: { g: 50, zh: "市两", en: "liang" }
+};
+const calc = { qty: "100", unit: "g" };
+// 用户输入的重量 → 数字：全角数字、中文句号、千位逗号和空格都认（只用来计算，不改输入框里的字）
+const parseQty = s => {
+  const n = Number(String(s ?? "").trim().replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[。．]/g, ".").replace(/[,，\s]+/g, ""));
+  return isFinite(n) && n > 0 ? n : 0;
+};
+const money2 = (v, dp) => v.toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+const moneyAuto = (v, cur) => CUR[cur].sym + money2(v, v >= 1000 ? 0 : 2);
+function saveCalc() { try { localStorage.setItem("ge_p_goldcalc", JSON.stringify(calc)); } catch (e) {} }
+
+function renderGoldCalc() {
+  const out = document.getElementById("goldCalcOut");
+  if (!out || !series.gold.monthly.length && !series.gold.daily.length) return;
+  const qty = parseQty(calc.qty), U = CALC_UNITS[calc.unit] || CALC_UNITS.g;
+  document.querySelectorAll("#goldCalcUnit button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === calc.unit)));
+  document.querySelectorAll("#goldPresets button").forEach(b => b.setAttribute("aria-pressed", String(qty > 0 && Number(b.dataset.v) === qty)));
+  if (!qty) { out.innerHTML = `<p class="hint" style="margin-top:12px">${esc(T("输入一个大于 0 的重量，就会显示价值。", "Enter a weight above zero to see its value."))}</p>`; return; }
+  const oz = qty * U.g / GRAMS_PER_OZ;
+  const info = latestInfo("gold"), now = info.now, ya = info.yearAgo;
+  const qtyTxt = money2(qty, Number.isInteger(qty) ? 0 : 2);
+  const unitTxt = T(U.zh, U.en);
+  const whenNow = periodLabel(now.p) + (now.p.length === 7 ? T("（月平均）", " (monthly average)") : "");
+  const tiles = Object.keys(CUR).map(c => {
+    const r = fxRate(c, now.p);
+    if (r == null) return "";
+    const perG = now.v * r / GRAMS_PER_OZ;
+    return `<div class="calc-tile${c === state.currency ? " sel" : ""}">
+      <div class="k">${esc(T(CUR[c].name + " " + c, c))}</div>
+      <div class="v">${esc(CUR[c].sym + money2(oz * now.v * r, 2))}</div>
+      <div class="s">${esc(T("每克 ", "per g ") + CUR[c].sym + money2(perG, 2))}</div></div>`;
+  }).join("");
+  // 1 年对比（所选货币）：1 年前那天 / 那个月的金价 × 当时的汇率
+  const cur = state.currency, rNow = fxRate(cur, now.p), rThen = ya ? fxRate(cur, ya.p) : null;
+  let call;
+  if (!ya || rNow == null || rThen == null || ya === now || now.x - ya.x < 0.5) {
+    call = `<div class="calc-call">${esc(T("没有 1 年前的金价或汇率，暂时没法比较。", "No gold price or exchange rate from a year ago, so no comparison yet."))}</div>`;
+  } else {
+    const vNow = oz * now.v * rNow, vThen = oz * ya.v * rThen, diff = vNow - vThen, pc = (vNow / vThen - 1) * 100;
+    const same = Math.abs(diff) < 0.005, cls = same ? "" : diff > 0 ? "up" : "down";
+    const whenThen = periodLabel(ya.p) + (ya.p.length === 7 ? T("，月平均价", ", monthly average") : "");
+    const pctTxt = (pc > 0 ? "+" : "") + pc.toFixed(1) + "%";
+    const zh = `按最新金价（${esc(whenNow)}），${esc(qtyTxt)} ${esc(unitTxt)}黄金约值 <b>${esc(moneyAuto(vNow, cur))}</b>；` +
+      `1 年前（${esc(whenThen)}）同样重量值 ${esc(moneyAuto(vThen, cur))}，` +
+      (same ? "价值基本没变。" : `拿到现在${diff > 0 ? "赚了" : "亏了"} <b class="${cls}">${esc(moneyAuto(Math.abs(diff), cur))}</b>（<span class="${cls}">${esc(pctTxt)}</span>）。`);
+    const en = `At the latest price (${esc(whenNow)}), ${esc(qtyTxt)} ${esc(unitTxt)} of gold is worth about <b>${esc(moneyAuto(vNow, cur))}</b>. ` +
+      `The same weight was worth ${esc(moneyAuto(vThen, cur))} a year ago (${esc(whenThen)}), ` +
+      (same ? "so its value has barely changed." : `a ${diff > 0 ? "gain" : "loss"} of <b class="${cls}">${esc(moneyAuto(Math.abs(diff), cur))}</b> (<span class="${cls}">${esc(pctTxt)}</span>) for holding it.`);
+    const note = T(`${qtyTxt} ${U.zh} = ${money2(oz, 3)} 盎司 = ${money2(qty * U.g, 2)} 克（1 盎司 = 31.1035 克，1 港两 = 37.429 克，1 市两 = 50 克）。国际现货价折算，含汇率变化；不含金店加工费、买卖差价和税。`,
+      `${qtyTxt} ${U.en} = ${money2(oz, 3)} oz = ${money2(qty * U.g, 2)} g (1 troy oz = 31.1035 g, 1 tael = 37.429 g, 1 liang = 50 g). International spot price converted at the exchange rate of the day, so currency moves are included; excludes making charges, dealer spreads and tax.`);
+    call = `<div class="calc-call ${cls}">${T(zh, en)}<span class="note">${esc(note)}</span></div>`;
+  }
+  out.innerHTML = (tiles ? `<div class="calc-tiles">${tiles}</div>` : "") + call;
+}
+
 function renderAll() {
   renderTiles();
   renderTable();
+  renderGoldCalc();
   renderCharts();
 }
 
@@ -479,6 +543,22 @@ function segButtons(id, onPick) {
     renderAll();
   });
   segButtons("goldUnit", v => { state.goldUnit = v; renderAll(); });
+  // 速算器：重量、单位、常用重量（输入时只重新计算，不改输入框里的字，光标不会跳）
+  try {
+    const sv = JSON.parse(localStorage.getItem("ge_p_goldcalc") || "null");
+    if (sv && typeof sv === "object") {
+      if (typeof sv.qty === "string" || typeof sv.qty === "number") calc.qty = String(sv.qty);
+      if (CALC_UNITS[sv.unit]) calc.unit = sv.unit;
+    }
+  } catch (e) {}
+  const qtyIn = document.getElementById("goldQty");
+  qtyIn.value = calc.qty;
+  qtyIn.addEventListener("input", () => { calc.qty = qtyIn.value; saveCalc(); renderGoldCalc(); });
+  qtyIn.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); qtyIn.blur(); } });
+  segButtons("goldCalcUnit", v => { if (CALC_UNITS[v]) { calc.unit = v; saveCalc(); renderGoldCalc(); } });
+  document.querySelectorAll("#goldPresets button").forEach(b => b.addEventListener("click", () => {
+    qtyIn.value = b.dataset.v; calc.qty = b.dataset.v; saveCalc(); renderGoldCalc();
+  }));
   segButtons("oilUnit", v => { state.oilUnit = v; renderAll(); });
   segButtons("range", v => { state.years = Number(v); renderCharts(); });
   document.getElementById("logScale").addEventListener("change", e => { state.log = e.target.checked; renderCharts(); });

@@ -37,7 +37,10 @@ const rt = r => (Math.abs(r * 100 - Math.round(r * 100)) > 1e-6 ? r.toFixed(3) :
 //  数据
 // ============================================================
 const D = { daily: [], monthly: [], book: {}, cal: [], events: [] };
-const state = { from: "AUD", to: "CNY", amt: 10000, years: 1, ma: true, bb: false, lv: true, ev: true };
+const state = { from: "AUD", to: "CNY", amt: 10000, calcAmt: "10000", years: 1, ma: true, bb: false, lv: true, ev: true };
+// 用户输入的金额 → 数字：全角数字、中文句号、千位逗号和空格都认（只用来计算，不改输入框里的字）
+const cleanAmt = s => String(s ?? "").trim().replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[。．]/g, ".").replace(/[,，\s]+/g, "");
+const parseAmt = s => { const n = Number(cleanAmt(s)); return isFinite(n) && n > 0 ? n : 0; };
 let P = null;   // 当前这一对货币算好的结果
 const charts = {};
 
@@ -119,8 +122,7 @@ function renderTop() {
   document.getElementById("latest").textContent = T(
     `最新：${day(d)}（欧洲央行参考汇率，每个工作日更新）· 数据从 ${GEP.fmt.year(P.s.d[0].slice(0, 4))}开始`,
     `Latest: ${day(d)} (ECB reference rate, updated each working day) · daily data since ${P.s.d[0].slice(0, 4)}`);
-  const cleanAmt = s => String(s ?? "").trim().replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[。．]/g, ".").replace(/[,，\s]+/g, "");
-  const amt = Math.max(0, Number(cleanAmt(state.amt)) || 0);
+  const amt = parseAmt(state.amt);
   document.getElementById("conv").innerHTML = amt > 0
     ? `<span>${SYM[P.A]}${amt.toLocaleString("en-US", { maximumFractionDigits: 2 })} ${esc(nm(P.A))} ≈</span><b>${SYM[P.B]}${(amt * v).toLocaleString("en-US", { maximumFractionDigits: 2 })}</b><span>${esc(nm(P.B))}</span>`
     : "";
@@ -140,6 +142,53 @@ function renderTop() {
     tile(T("近一年的位置", "Where it sits in the past year"),
       T(`第 ${Math.round(r.pct * 100)}%`, `${ord(r.pct)} pct`), "",
       T(`0% = 一年里最低，100% = 最高 · 近五年在第 ${Math.round(P.r5.pct * 100)}%`, `0% = lowest of the year, 100% = highest · ${ord(P.r5.pct)} percentile over 5 years`), null, bar);
+}
+
+// ============================================================
+//  即时换汇 & 1 年差价测算器
+// ============================================================
+const money = (v, dp) => v.toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+const moneyAuto = v => money(v, v >= 1000 ? 0 : 2);   // 句子里：大数不带小数
+function renderCalc() {
+  const out = document.getElementById("fxCalcOut");
+  if (!out || !P) return;
+  const A = P.A, B = P.B, amt = parseAmt(state.calcAmt);
+  const sel = document.getElementById("fxCalcCur");
+  if (sel && sel.value !== A) sel.value = A;
+  document.querySelectorAll("#fxPresets button").forEach(b => b.setAttribute("aria-pressed", String(amt > 0 && Number(b.dataset.v) === amt)));
+  if (!amt) { out.innerHTML = `<p class="hint" style="margin-top:12px">${esc(T("输入一个大于 0 的金额，就会显示换算结果。", "Enter an amount above zero to see the conversion."))}</p>`; return; }
+  // 最近一个四种货币都有汇率的工作日
+  let row = null;
+  for (let k = D.daily.length - 1; k >= 0 && k >= D.daily.length - 15; k--) { const r = D.daily[k]; if (r.AUD && r.CNY && r.EUR) { row = r; break; } }
+  const amtTxt = money(amt, Number.isInteger(amt) ? 0 : 2);
+  const tiles = row ? F.CURS.filter(c => c !== A).map(c => {
+    const rate = F.cross(row, A, c);
+    if (rate == null) return "";
+    return `<div class="calc-tile${c === B ? " sel" : ""}">
+      <div class="k">${esc(T(nm(c) + " " + c, c + " · " + NAME[c][1]))}</div>
+      <div class="v">${esc(SYM[c] + money(amt * rate, 2))}</div>
+      <div class="s">1 ${esc(A)} = ${esc(fmtRate(rate))} ${esc(c)} · ${esc(day(row.d))}</div></div>`;
+  }).join("") : "";
+  // 1 年对比：这一对货币的每日序列里往回数 252 个交易日（和上面“1 年”涨跌用的是同一个点）
+  const i1 = P.i, i0 = P.i - 252;
+  let call;
+  if (i0 < 0) {
+    call = `<div class="calc-call">${esc(T("这对货币的每日数据还不满 1 年，暂时没法比较。", "There is less than a year of daily data for this pair, so no comparison yet."))}</div>`;
+  } else {
+    const v1 = P.s.v[i1], v0 = P.s.v[i0], now = amt * v1, then = amt * v0, diff = now - then, pc = now / then - 1;
+    const same = Math.abs(diff) < 0.005, cls = same ? "" : diff > 0 ? "up" : "down";
+    const sb = SYM[B], d1 = day(P.s.d[i1]), d0 = day(P.s.d[i0]);
+    const zh = `按今日汇率（${esc(d1)}），${esc(amtTxt)} ${esc(nm(A))}可换 <b>${esc(sb + moneyAuto(now))}</b>，` +
+      (same ? `和 1 年前（${esc(d0)}）一样多。`
+        : `比 1 年前（${esc(d0)}）${diff > 0 ? "多" : "少"}换 <b class="${cls}">${esc(sb + moneyAuto(Math.abs(diff)))}</b>（<span class="${cls}">${esc(pctPlain(pc))}</span>）。`);
+    const en = `At today's rate (${esc(d1)}), ${esc(SYM[A] + amtTxt)} converts to <b>${esc(sb + moneyAuto(now))}</b>` +
+      (same ? ` — the same as 1 year ago (${esc(d0)}).`
+        : ` — <b class="${cls}">${esc(sb + moneyAuto(Math.abs(diff)))}</b> ${diff > 0 ? "more" : "less"} than 1 year ago (${esc(d0)}, <span class="${cls}">${esc(pctPlain(pc))}</span>).`);
+    const note = T(`1 年前 1 ${nm(A)} = ${fmtRate(v0)} ${nm(B)}，现在 = ${fmtRate(v1)} ${nm(B)}。按中间价计算，银行实际报价会差一些。`,
+      `A year ago 1 ${A} = ${fmtRate(v0)} ${B}; now 1 ${A} = ${fmtRate(v1)} ${B}. Mid-market rates; bank quotes will be a little worse.`);
+    call = `<div class="calc-call ${cls}">${T(zh, en)}<span class="note">${esc(note)}</span></div>`;
+  }
+  out.innerHTML = (tiles ? `<div class="calc-tiles">${tiles}</div>` : "") + call;
 }
 
 // ============================================================
@@ -612,7 +661,7 @@ function renderAll() {
   pinRefresh();
   computePair();
   _kindCache = null;
-  renderTop(); renderSummary(); renderTrend(); renderLevels(); renderChart(); renderRates(); renderEvents();
+  renderTop(); renderCalc(); renderSummary(); renderTrend(); renderLevels(); renderChart(); renderRates(); renderEvents();
 }
 function save() { try { localStorage.setItem("ge_p_fx", JSON.stringify(state)); } catch (e) {} }
 function fillSelects() {
@@ -620,6 +669,12 @@ function fillSelects() {
     const el = document.getElementById(id);
     el.innerHTML = F.CURS.map(c => `<option value="${c}">${esc(T(NAME[c][0] + " " + c, c + " · " + NAME[c][1]))}</option>`).join("");
     el.value = state[id];
+  }
+  // 测算器的货币选择：跟着“我有”的货币走
+  const cs = document.getElementById("fxCalcCur");
+  if (cs) {
+    cs.innerHTML = F.CURS.map(c => `<option value="${c}">${esc(c)}</option>`).join("");
+    cs.value = state.from;
   }
 }
 function segButtons(id, onPick) {
@@ -663,6 +718,21 @@ function segButtons(id, onPick) {
     if (cleaned && isFinite(Number(cleaned)) && Number(cleaned) >= 0) { amt.value = cleaned; state.amt = cleaned; save(); renderTop(); }
   });
   amt.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); amt.blur(); } });
+  // 测算器：输入时只重新计算，不改输入框里的字（光标不会跳）
+  const cAmt = document.getElementById("fxAmt");
+  if (typeof state.calcAmt !== "string" && typeof state.calcAmt !== "number") state.calcAmt = "10000";
+  cAmt.value = String(state.calcAmt);
+  cAmt.addEventListener("input", () => { state.calcAmt = cAmt.value; save(); renderCalc(); });
+  cAmt.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); cAmt.blur(); } });
+  document.querySelectorAll("#fxPresets button").forEach(b => b.addEventListener("click", () => {
+    cAmt.value = b.dataset.v; state.calcAmt = b.dataset.v; save(); renderCalc();
+  }));
+  document.getElementById("fxCalcCur").addEventListener("change", e => {
+    const c = e.target.value;
+    if (!F.CURS.includes(c) || c === state.from) return;
+    if (c === state.to) state.to = state.from;
+    state.from = c; fillSelects(); save(); renderAll();
+  });
   document.querySelectorAll("#range button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.v) === Number(state.years)));
   segButtons("range", v => { state.years = Number(v); save(); renderChart(); renderRates(); });
   for (const [id, k] of [["maShow", "ma"], ["bbShow", "bb"], ["lvShow", "lv"], ["evShow", "ev"]]) {

@@ -12,32 +12,35 @@
 <script src="assets/i18n.js?v=2"></script>
 <title data-en="Interest rates">利率</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <style>
   :root {
     /* 全站共用的颜色在 assets/site.css；这里只放这一页专用的。
        多条线的颜色和国债页一样（蓝、橙、绿、黄），第 4 条另外画成虚线、线尾写名字，色弱时也分得清 */
     --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a; --series-4: #eda100;
-    --up: #b42318; --down: #006300;
-    --zero: rgba(11,11,11,0.45);
-    --event-line: rgba(11,11,11,0.28); --event-badge: #fcfcfb; --event-band: rgba(208,59,59,0.07);
-    --band-rec: rgba(82,81,78,0.13); --band-infl: rgba(235,104,52,0.12);
+    --up: #f23645; --down: #089981;
+    --up-bg: rgba(242,54,69,0.10); --down-bg: rgba(8,153,129,0.12);
+    --zero: rgba(19,23,34,0.45);
+    --event-line: rgba(19,23,34,0.28); --event-badge: #ffffff; --event-band: rgba(242,54,69,0.07);
+    --band-rec: rgba(120,123,134,0.13); --band-infl: rgba(235,104,52,0.12);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
-      --up: #f97066; --down: #3fb950;
+      --up: #ef5350; --down: #26a69a;
+      --up-bg: rgba(239,83,80,0.15); --down-bg: rgba(38,166,154,0.16);
       --zero: rgba(255,255,255,0.5);
-      --event-line: rgba(255,255,255,0.30); --event-badge: #1a1a19; --event-band: rgba(230,103,103,0.10);
-      --band-rec: rgba(195,194,183,0.14); --band-infl: rgba(217,89,38,0.16);
+      --event-line: rgba(255,255,255,0.30); --event-badge: #1e222d; --event-band: rgba(239,83,80,0.12);
+      --band-rec: rgba(149,152,161,0.14); --band-infl: rgba(217,89,38,0.16);
     }
   }
   :root[data-theme="dark"] {
     --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
-    --up: #f97066; --down: #3fb950;
+    --up: #ef5350; --down: #26a69a;
+    --up-bg: rgba(239,83,80,0.15); --down-bg: rgba(38,166,154,0.16);
     --zero: rgba(255,255,255,0.5);
-    --event-line: rgba(255,255,255,0.30); --event-badge: #1a1a19; --event-band: rgba(230,103,103,0.10);
-    --band-rec: rgba(195,194,183,0.14); --band-infl: rgba(217,89,38,0.16);
+    --event-line: rgba(255,255,255,0.30); --event-badge: #1e222d; --event-band: rgba(239,83,80,0.12);
+    --band-rec: rgba(149,152,161,0.14); --band-infl: rgba(217,89,38,0.16);
   }
 
   h3 { font-size: 15px; margin: 22px 0 6px; }
@@ -87,9 +90,9 @@
   .tile .line { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
   .tile .line b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
   .chg { white-space: nowrap; } .chg.up { color: var(--up); } .chg.down { color: var(--down); }
-  .tag { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(127,127,120,0.10); color: var(--ink-2); }
-  .tag.up { background: rgba(180,35,24,0.10); color: var(--up); }
-  .tag.down { background: rgba(0,99,0,0.10); color: var(--down); }
+  .tag { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); }
+  .tag.up { background: var(--up-bg); color: var(--up); }
+  .tag.down { background: var(--down-bg); color: var(--down); }
 
   /* 名词解释 */
   .terms { display: grid; grid-template-columns: minmax(8em, 11em) 1fr; margin: 8px 0 0; }
@@ -150,7 +153,7 @@
   .seg-scroll { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .seg-scroll::-webkit-scrollbar { display: none; }
   .row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 12px; }
-  .note-box { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: rgba(127,127,120,0.07); font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+  .note-box { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2); font-size: 14px; line-height: 1.7; color: var(--ink-2); }
   .note-box p { margin: 0 0 6px; } .note-box p:last-child { margin: 0; }
   .note-box:empty { display: none; }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
@@ -158,7 +161,7 @@
   .rel h3 { margin: 0 0 6px; font-size: 15.5px; }
   .rel p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.7; color: var(--ink-2); }
   .rel p:last-child { margin: 0; }
-  .rel .calc { color: var(--ink); background: rgba(127,127,120,0.07); border-radius: 6px; padding: 8px 10px; font-size: 14px; }
+  .rel .calc { color: var(--ink); background: var(--surface-2); border-radius: 6px; padding: 8px 10px; font-size: 14px; }
   .error { color: var(--up); }
   .disclaim { border-left: 3px solid var(--axis); padding: 2px 0 2px 12px; }
   footer p { font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
@@ -204,7 +207,7 @@
   .ev-list td { white-space: normal; text-align: left; vertical-align: top; }
   .ev-list td:first-child { width: 28px; color: var(--muted); }
   .ev-list td:nth-child(2) { white-space: nowrap; }
-  .kind { display: inline-block; font-size: 11.5px; padding: 0 6px; border-radius: 4px; background: rgba(127,127,120,0.12); color: var(--ink-2); white-space: nowrap; }
+  .kind { display: inline-block; font-size: 11.5px; padding: 0 6px; border-radius: 4px; background: rgba(149,152,161,0.12); color: var(--ink-2); white-space: nowrap; }
 
   @media (max-width: 760px) {
     .two { grid-template-columns: 1fr; }
@@ -244,7 +247,7 @@
 <body>
 <header class="site-header" id="siteHeader" data-page="rates"></header>
 <script src="assets/tools.js?v=17"></script>
-<script src="assets/site.js?v=11"></script>
+<script src="assets/site.js?v=12"></script>
 <main>
   <h1 data-en="Interest rates">利率</h1>
   <p class="sub" data-en="What central bank interest rates are, why they go up and down, how they have moved over the decades through crises, inflation and recessions, and how they connect with inflation, government bonds and house prices — with official data for 12 central banks, updated every day.">央行利率是什么、为什么升降、几十年来怎么变（经过了哪些危机、通胀和衰退），以及它和通胀、国债、房价的关系；配上 12 个央行的官方数据，每天更新。</p>

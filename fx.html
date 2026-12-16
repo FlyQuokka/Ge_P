@@ -12,7 +12,7 @@
 <script src="assets/i18n.js?v=2"></script>
 <title data-en="Exchange rate helper">汇率助手</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <style>
   :root {
     /* 全站共用的颜色在 assets/site.css；这里只放这一页专用的。
@@ -21,24 +21,27 @@
     --series-1: #2a78d6;   /* 20 日均线；利率图里“我有”的那种货币 */
     --series-2: #eb6834;   /* 50 日均线；利率图里“想换成”的那种货币 */
     --series-3: #1baf7a;   /* 200 日均线；利率图里的美联储（不在这对货币里时，虚线） */
-    --band: rgba(127,127,120,0.14);
-    --level: rgba(11,11,11,0.55);
-    --up: #006300; --down: #d03b3b;
-    --event-line: rgba(11,11,11,0.28); --event-badge: #fcfcfb; --event-band: rgba(208,59,59,0.07);
+    --band: rgba(149,152,161,0.14);
+    --level: rgba(19,23,34,0.55);
+    --up: #089981; --down: #f23645;
+    --up-bg: rgba(8,153,129,0.12); --down-bg: rgba(242,54,69,0.10);
+    --event-line: rgba(19,23,34,0.28); --event-badge: #ffffff; --event-band: rgba(242,54,69,0.07);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70;
-      --band: rgba(200,200,190,0.14); --level: rgba(255,255,255,0.6);
-      --up: #0ca30c; --down: #e66767;
-      --event-line: rgba(255,255,255,0.30); --event-badge: #1a1a19; --event-band: rgba(230,103,103,0.10);
+      --band: rgba(149,152,161,0.16); --level: rgba(255,255,255,0.6);
+      --up: #26a69a; --down: #ef5350;
+      --up-bg: rgba(38,166,154,0.16); --down-bg: rgba(239,83,80,0.15);
+      --event-line: rgba(255,255,255,0.30); --event-badge: #1e222d; --event-band: rgba(239,83,80,0.12);
     }
   }
   :root[data-theme="dark"] {
     --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70;
-    --band: rgba(200,200,190,0.14); --level: rgba(255,255,255,0.6);
-    --up: #0ca30c; --down: #e66767;
-    --event-line: rgba(255,255,255,0.30); --event-badge: #1a1a19; --event-band: rgba(230,103,103,0.10);
+    --band: rgba(149,152,161,0.16); --level: rgba(255,255,255,0.6);
+    --up: #26a69a; --down: #ef5350;
+    --up-bg: rgba(38,166,154,0.16); --down-bg: rgba(239,83,80,0.15);
+    --event-line: rgba(255,255,255,0.30); --event-badge: #1e222d; --event-band: rgba(239,83,80,0.12);
   }
 
   h3 { font-size: 15px; margin: 18px 0 8px; }
@@ -79,9 +82,9 @@
   .rbar-ends span:last-child { text-align: right; }
 
   /* 判断的标签：箭头 + 文字（不只靠颜色） */
-  .dir { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; font-size: 15px; padding: 3px 12px; border-radius: 999px; background: rgba(127,127,120,0.12); color: var(--ink); white-space: nowrap; }
-  .dir.up { background: rgba(0,99,0,0.10); color: var(--up); }
-  .dir.down { background: rgba(208,59,59,0.10); color: var(--down); }
+  .dir { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; font-size: 15px; padding: 3px 12px; border-radius: 999px; background: var(--surface-2); color: var(--ink); white-space: nowrap; }
+  .dir.up { background: var(--up-bg); color: var(--up); }
+  .dir.down { background: var(--down-bg); color: var(--down); }
   .dir.small { font-size: 13px; padding: 1px 9px; }
 
   /* 综合判断 */
@@ -110,7 +113,7 @@
   th { color: var(--muted); font-weight: 500; font-size: 13px; }
   td { font-variant-numeric: tabular-nums; }
   td.wrap, th.wrap { white-space: normal; text-align: left; min-width: 12em; }
-  tr.now td { background: rgba(127,127,127,0.08); font-weight: 600; }
+  tr.now td { background: var(--surface-2); font-weight: 600; }
   .small-n { color: var(--muted); }
   .small-n td:first-child { padding-left: 1.4em; }
   td .sub { font-size: 12.5px; margin-top: 2px; }
@@ -118,7 +121,7 @@
   .two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; }
   .sig { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; color: var(--ink-2); }
   .sig b { color: var(--ink); font-weight: 600; }
-  .timing { margin-top: 16px; padding: 14px; border-radius: var(--radius-sm); background: rgba(127,127,120,0.07); font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+  .timing { margin-top: 16px; padding: 14px; border-radius: var(--radius-sm); background: var(--surface-2); font-size: 14px; line-height: 1.65; color: var(--ink-2); }
   .timing p { margin: 0 0 6px; }
   .timing p:last-child { margin: 0; }
   .timing b { color: var(--ink); }
@@ -153,6 +156,28 @@
   .ev-pop b { color: var(--ink); font-weight: 600; }
   .ev-badge:hover .ev-pop, .ev-badge:focus .ev-pop { display: block; }
 
+  /* 即时换汇测算器（和黄金石油页的克价速算器同一套样式） */
+  .calc-ctl { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
+  .calc-in { display: inline-flex; align-items: stretch; max-width: 100%; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); overflow: hidden; }
+  .calc-in:focus-within { border-color: var(--tv-blue); box-shadow: 0 0 0 2px var(--c-blue-bg); }
+  .calc-in input { font: inherit; font-size: 16px; font-weight: 600; width: 9em; min-width: 0; padding: 7px 10px; border: 0; outline: none; background: transparent; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .calc-in select { font: inherit; font-size: 14px; border: 0; border-left: 1px solid var(--border); border-radius: 0; padding: 0 8px; background: var(--surface-2); color: var(--ink); cursor: pointer; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .presets button { font: 600 12.5px/1 var(--font); padding: 7px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); cursor: pointer; font-variant-numeric: tabular-nums; }
+  .presets button:hover { background: var(--surface-2); color: var(--ink); }
+  .presets button[aria-pressed="true"] { border-color: var(--tv-blue); color: var(--c-blue); background: var(--c-blue-bg); }
+  .calc-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 14px; }
+  .calc-tile { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; min-width: 0; }
+  .calc-tile.sel { border-color: var(--tv-blue); box-shadow: inset 3px 0 0 var(--tv-blue); }
+  .calc-tile .k { font-size: 12px; color: var(--muted); }
+  .calc-tile .v { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; margin: 2px 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .calc-tile .s { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .calc-call { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2); border-left: 3px solid var(--muted); font-size: 14.5px; line-height: 1.7; color: var(--ink-2); }
+  .calc-call.up { border-left-color: var(--up); } .calc-call.down { border-left-color: var(--down); }
+  .calc-call b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .calc-call .up { color: var(--up); } .calc-call .down { color: var(--down); }
+  .calc-call .note { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+
   details { margin-top: 14px; }
   summary { cursor: pointer; color: var(--ink-2); font-size: 14px; }
   .error { color: var(--down); }
@@ -175,7 +200,7 @@
 <body>
 <header class="site-header" id="siteHeader" data-page="fx"></header>
 <script src="assets/tools.js?v=17"></script>
-<script src="assets/site.js?v=11"></script>
+<script src="assets/site.js?v=12"></script>
 <main>
   <h1 data-en="Exchange rate helper">汇率助手</h1>
   <p class="sub" id="latest" data-en="Loading…">加载中…</p>
@@ -195,6 +220,26 @@
     </div>
     <div class="conv" id="conv"></div>
     <p class="hint" data-en="Converted at the mid-market reference rate. Banks and money-transfer services usually give you 0.3%–3% less, so compare their quotes before a large transfer.">按中间价（参考汇率）换算。银行和换汇机构实际给的价格一般要差 0.3%–3%，大额换汇前先比一比几家的报价。</p>
+  </section>
+
+  <section class="card" id="fxCalcCard">
+    <div class="card-head"><div>
+      <h2 data-en="Quick FX converter &amp; 1-year cost difference">即时换汇 &amp; 1 年差价测算器</h2>
+      <p class="hint" data-en="Converts into the other three currencies at the latest ECB reference rate, and compares what the same amount would have bought one year (252 trading days) ago in the currency you want.">按最新的欧洲央行参考汇率换成另外三种货币，并和 1 年前（252 个交易日前）同样金额能换多少“想换成”的货币作比较。</p>
+    </div></div>
+    <div class="calc-ctl">
+      <div class="calc-in">
+        <input type="text" id="fxAmt" inputmode="decimal" value="10000" autocomplete="off" spellcheck="false" aria-label="换汇金额" data-en-aria-label="Amount to convert">
+        <select id="fxCalcCur" aria-label="金额的货币" data-en-aria-label="Currency of the amount"></select>
+      </div>
+      <div class="presets" id="fxPresets" role="group" aria-label="常用金额" data-en-aria-label="Quick amounts">
+        <button type="button" data-v="1000">1,000</button>
+        <button type="button" data-v="10000">10,000</button>
+        <button type="button" data-v="50000">50,000</button>
+        <button type="button" data-v="100000">100,000</button>
+      </div>
+    </div>
+    <div id="fxCalcOut" aria-live="polite"></div>
   </section>
 
   <div class="tiles" id="tiles"></div>
@@ -312,6 +357,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="assets/fx.js?v=1"></script>
 <script src="assets/watchlist.js?v=2"></script>
-<script src="assets/pages/fx.js?v=3"></script>
+<script src="assets/pages/fx.js?v=4"></script>
 </body>
 </html>

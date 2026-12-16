@@ -842,7 +842,7 @@ function initBrief() {
     if ((e.key === "b" || e.key === "B") && !e.metaKey && !e.ctrlKey && !e.altKey) {
       const t = e.target, tag = t && t.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
-      if (document.querySelector(".cmdk-backdrop:not([hidden]), .kbd-backdrop:not([hidden])")) return;
+      if (document.querySelector(".cmdk-backdrop:not([hidden]), .kbd-backdrop:not([hidden]), .bak-backdrop:not([hidden])")) return;
       e.preventDefault(); open();
     }
   });

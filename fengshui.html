@@ -13,22 +13,22 @@
 <meta name="description" content="看房子的坐向、玄空飞星、周边峦头（路冲、反弓、河湖海、山和坡度、医院、墓地等），结合八字和梅花易数；南半球同时算不对调和南北对调。"
       data-en-content="A home's orientation, flying stars and surroundings (roads, water, hills, hospitals, cemeteries and more), combined with BaZi and Meihua; in the southern hemisphere both the standard and the north–south flipped readings.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
   :root {
     /* 全站共用的颜色（--page、--ink 等）在 assets/site.css；这里只放这一页专用的 */
     /* 吉 / 提示 / 注意 / 凶：每个都配了符号和文字，不只靠颜色 */
-    --good: #1a7f37;
+    --good: #089981;
     --warn: #b25e00;
-    --bad: #c9302c;
-    --info: #2a62c9;
+    --bad: #f23645;
+    --info: #2962ff;
     --on-status: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --good: #3fb950; --warn: #d29922; --bad: #f85149; --info: #58a6ff; --on-status: #0d0d0d; }
+    :root:not([data-theme="light"]) { --good: #26a69a; --warn: #fbbf24; --bad: #ef5350; --info: #4c8dff; --on-status: #131722; }
   }
-  :root[data-theme="dark"] { --good: #3fb950; --warn: #d29922; --bad: #f85149; --info: #58a6ff; --on-status: #0d0d0d; }
+  :root[data-theme="dark"] { --good: #26a69a; --warn: #fbbf24; --bad: #ef5350; --info: #4c8dff; --on-status: #131722; }
 
   h3 { font-size: 15px; margin: 18px 0 8px; }
   .error { color: var(--bad); }
@@ -310,7 +310,7 @@
 <body>
 <header class="site-header" id="siteHeader" data-page="fengshui"></header>
 <script src="assets/tools.js?v=17"></script>
-<script src="assets/site.js?v=11"></script>
+<script src="assets/site.js?v=12"></script>
 <main>
   <h1 data-en="Feng shui">风水</h1>
   <p class="sub" data-l="zh">八字 + 紫微斗数（支持全家多人）、玄空飞星、梅花易数 + 峦头一起看。结果既有<b>给普通人的白话结论与分房建议</b>，也保留完整盘面供专业核对；南半球的房子<b>“不对调”和“南北对调”两种都算</b>（默认以不对调为主，可以换），南半球出生的家人，八字也可以选三种算法。</p>
