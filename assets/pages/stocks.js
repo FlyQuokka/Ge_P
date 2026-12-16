@@ -201,6 +201,12 @@ function refresh() {
 // ============================================================
 //  顶部：名称、价格
 // ============================================================
+// 首页「自选」的 ☆ 按钮：只建一次，每次画顶部时放回去
+const pinBtn = window.GEPWatch ? document.createElement("button") : null;
+const pinRefresh = pinBtn ? GEPWatch.bindPin(pinBtn, () => {
+  const s = D.by[st.sym];
+  return s ? { kind: "stock", id: s.y, label: isIdx(s) ? s.en : `${s.en} (${s.y})`, label_zh: isIdx(s) ? s.zh : `${s.zh} ${s.y}` } : null;
+}) : () => {};
 function renderHead() {
   const s = D.by[st.sym], r = D.sum[st.sym], q = quick(st.sym), cur = curOf(st.sym), money = currency(st.sym);
   const watched = st.watch.includes(st.sym);
@@ -229,6 +235,7 @@ function renderHead() {
       }
     } catch (e) {}
   };
+  if (pinBtn) { $("qhead").querySelector(".qact").appendChild(pinBtn); pinRefresh(); }
   $("symBtnText").textContent = nameOf(s);
   document.title = nameOf(s) + " · " + T("股票", "Stocks");
 }
@@ -1072,7 +1079,7 @@ function renderTv() {
   if (tvOn) loadTv(s);
 }
 function loadTv(s) {
-  const dark = matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light" || document.documentElement.dataset.theme === "dark";
+  const dark = GEP.isDark ? GEP.isDark() : document.documentElement.dataset.theme === "dark";
   const box = $("tvBox");
   box.hidden = false;
   box.innerHTML = `<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>`;
@@ -1118,6 +1125,7 @@ async function init() {
 
 // 深浅色切换、窗口大小变化时重画
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (CUR.b0) build(true); if (tvOn) renderTv(); });
+window.addEventListener("gep:theme", () => { if (CUR.b0) build(true); if (tvOn) renderTv(); });
 let lastSize = chartSize().main, rT = null;
 addEventListener("resize", () => {
   clearTimeout(rT);

@@ -52,6 +52,7 @@ const loadBonds = once(async () => (await json("data/bonds/summary.json")).summa
 const loadCbRates = once(async () => (await json("data/rates/summary.json")).areas);
 const loadNews = once(() => json("data/news/news.json"));
 const loadCalendar = once(() => json("data/fx/calendar.json"));
+const loadMonthly = once(() => csv("data/monthly.csv"));   // 房价卡片和今日早报共用
 
 // 黄金、石油、汇率：和「黄金与石油」页面用同样的文件、同样的算法，两边的数字一致
 const CUR = { USD: { name: "美元", sym: "US$" }, AUD: { name: "澳元", sym: "A$" }, CNY: { name: "人民币", sym: "¥" }, EUR: { name: "欧元", sym: "€" } };
@@ -132,7 +133,7 @@ function commodityMetric(c, item, label, unit, extra) {
 // ============================================================
 const METRICS = {
   async houseprices() {
-    const rows = await csv("data/monthly.csv");
+    const rows = await loadMonthly();
     const pick = type => rows.filter(r => r[1] === "Perth" && r[2] === type)
       .map(r => ({ p: r[0], v: Number(r[3]), mo: Number(r[4]), an: Number(r[5]) })).sort((a, b) => a.p.localeCompare(b.p));
     const dw = pick("dwelling"), now = last(dw);
@@ -437,9 +438,8 @@ async function renderHero() {
 // ============================================================
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "");
-async function renderMacro() {
-  const box = $("macroPulse");
-  if (!box) return;
+// 算一次，宏观温度计卡片和今日早报共用：{ cells, score, zone, line }，没有数据时 cells 为空
+const computeMacro = once(async () => {
   const st = p => p.then(v => v, () => null);
   const [B, C, R, S] = await Promise.all([st(loadBonds()), st(loadCommodities()), st(loadCbRates()), st(loadStocks())]);
   const cells = [], scores = [];   // scores: [0–100, 权重]
@@ -477,13 +477,20 @@ async function renderMacro() {
                  sub: T(`收盘 ${s.c.toLocaleString("en-US")} · 200 日线 ${Math.round(ma).toLocaleString("en-US")}`, `Close ${s.c.toLocaleString("en-US")} · 200D ${Math.round(ma).toLocaleString("en-US")}`), href: "stocks.html?s=%5EGSPC" });
     scores.push([clamp(50 + gap * 5, 0, 100), 0.35]);
   } catch (e) {}
-  if (!cells.length) { box.innerHTML = `<p class="m-err">${esc(T("数据暂时读不到。", "Data unavailable right now."))}</p>`; return; }
+  if (!cells.length) return { cells };
   const wsum = scores.reduce((a, [, w]) => a + w, 0);
   const score = Math.round(scores.reduce((a, [v, w]) => a + v * w, 0) / wsum);
   const [zone, line] = score < 35
     ? ["bad", T("偏避险：多数信号显示市场谨慎", "Risk-off: most signals point to caution")]
     : score > 65 ? ["ok", T("偏风险：多数信号显示市场乐观", "Risk-on: most signals look constructive")]
     : ["warn", T("中性：信号互有分歧", "Neutral: the signals are mixed")];
+  return { cells, score, zone, line };
+});
+async function renderMacro() {
+  const box = $("macroPulse");
+  if (!box) return;
+  const { cells, score, zone, line } = await computeMacro();
+  if (!cells.length) { box.innerHTML = `<p class="m-err">${esc(T("数据暂时读不到。", "Data unavailable right now."))}</p>`; return; }
   box.innerHTML = `<div class="mp-grid">${cells.map(c => `<a class="mp-cell" href="${esc(c.href)}">
         <span class="mp-k">${esc(c.k)}</span><span class="mp-v">${esc(c.v)}</span>
         <span class="mp-badge ${c.cls}">${esc(c.tag)}</span><span class="mp-sub">${esc(c.sub)}</span></a>`).join("")}</div>
@@ -501,27 +508,36 @@ async function renderMacro() {
 const perthDay = t => new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Perth" }).format(t);
 const BANK = { RBA: ["澳储行", "RBA"], Fed: ["美联储", "Fed"], ECB: ["欧洲央行", "ECB"], PBOC: ["中国央行 LPR", "PBOC LPR"], BoJ: ["日本央行", "BoJ"], BOJ: ["日本央行", "BoJ"], BoE: ["英国央行", "BoE"], BOE: ["英国央行", "BoE"], RBNZ: ["新西兰央行", "RBNZ"] };
 const NEWS_CAT = { hot: ["热点", "Top"], politics: ["政治", "Politics"], finance: ["财经", "Business"], cb: ["央行", "Central bank"] };
+// 接下来的 3 次议息（珀斯日期），n = 还有几天
+function upcomingMeetings(cal) {
+  const today = perthDay(new Date()), t0 = Date.parse(today + "T00:00:00Z");
+  return (cal.events || []).map(e => ({ ...e, pd: e.utc ? perthDay(new Date(e.utc)) : e.date })).filter(e => e.pd >= today)
+    .sort((a, b) => a.pd.localeCompare(b.pd)).slice(0, 3)
+    .map(e => ({ ...e, n: Math.round((Date.parse(e.pd + "T00:00:00Z") - t0) / 864e5) }));
+}
+const countdown = n => n === 0 ? T("今天", "Today") : n === 1 ? T("明天", "Tomorrow") : T(`${n} 天后`, `in ${n}d`);
+// 最新的 k 条新闻（不含讲话），优先当前语言
+function pickHeadlines(j, k) {
+  const key = x => x.t || x.d || "";
+  const all = (j.items || []).filter(x => x.kind !== "speech" && x.title && /^https?:\/\//.test(x.url || "")).sort((a, b) => key(b).localeCompare(key(a)));
+  const mine = x => (GEP.en ? x.lang !== "zh" || x.title_en : x.lang === "zh");
+  const pick = all.filter(mine).slice(0, k);
+  for (const x of all) { if (pick.length >= k) break; if (!pick.includes(x)) pick.push(x); }
+  return pick.sort((a, b) => key(b).localeCompare(key(a)));
+}
 async function renderWire() {
   const cbEl = $("wireCb"), nEl = $("wireNews");
   if (!cbEl || !nEl) return;
   loadCalendar().then(cal => {
-    const today = perthDay(new Date()), t0 = Date.parse(today + "T00:00:00Z");
-    const ev = (cal.events || []).map(e => ({ ...e, pd: e.utc ? perthDay(new Date(e.utc)) : e.date })).filter(e => e.pd >= today)
-      .sort((a, b) => a.pd.localeCompare(b.pd)).slice(0, 3);
+    const ev = upcomingMeetings(cal);
     cbEl.innerHTML = ev.length ? ev.map(e => {
-      const n = Math.round((Date.parse(e.pd + "T00:00:00Z") - t0) / 864e5);
-      const pill = n === 0 ? T("今天", "Today") : n === 1 ? T("明天", "Tomorrow") : T(`${n} 天后`, `in ${n}d`);
+      const n = e.n, pill = countdown(n);
       return `<a class="cb-item" href="fx.html"><span class="cb-bank">${esc(T(...(BANK[e.bank] || [e.bank, e.bank])))}</span>
         <span class="cb-date">${esc((e.approx ? "≈ " : "") + GEP.fmt.day(e.pd))}</span><span class="cb-pill${n <= 1 ? " soon" : ""}">${esc(pill)}</span></a>`;
     }).join("") : `<p class="m-err">${esc(T("近期没有议息会议数据", "No upcoming meetings listed"))}</p>`;
   }).catch(() => { cbEl.innerHTML = `<p class="m-err">${esc(T("议息日程暂时读不到", "Meeting calendar unavailable"))}</p>`; });
   loadNews().then(j => {
-    const key = x => x.t || x.d || "";
-    const all = (j.items || []).filter(x => x.kind !== "speech" && x.title && /^https?:\/\//.test(x.url || "")).sort((a, b) => key(b).localeCompare(key(a)));
-    const mine = x => (GEP.en ? x.lang !== "zh" || x.title_en : x.lang === "zh");
-    const pick = all.filter(mine).slice(0, 5);
-    for (const x of all) { if (pick.length >= 5) break; if (!pick.includes(x)) pick.push(x); }
-    pick.sort((a, b) => key(b).localeCompare(key(a)));
+    const pick = pickHeadlines(j, 5);
     nEl.innerHTML = pick.map(x => {
       const when = x.t ? perthTime(x.t) : GEP.fmt.day(x.d);
       const cat = NEWS_CAT[(x.cat || []).find(c => NEWS_CAT[c])] || NEWS_CAT.hot;
@@ -556,8 +572,168 @@ function renderFilter() {
   apply();
 }
 
+// ============================================================
+//  今日早报：只用上面已经下载过的数据现拼（不再多下载任何文件），可复制成 Markdown
+// ============================================================
+const SRC_NAME = { wiki_en: ["维基百科", "Wikipedia"], wiki_zh: ["维基百科", "Wikipedia"], rba: ["澳储行", "RBA"], fed: ["美联储", "Fed"], ecb: ["欧洲央行", "ECB"],
+  boj: ["日本央行", "BoJ"], boe: ["英国央行", "BoE"], boc: ["加拿大央行", "BoC"], snb: ["瑞士央行", "SNB"], bis: ["国际清算银行", "BIS"], site: ["本站", "This site"] };
+const perthStamp = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Perth", year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()).replace(",", "") + T("（珀斯）", " Perth");
+const mdText = s => String(s).replace(/([\\`*_[\]|<>])/g, "\\$1");
+async function buildBrief() {
+  const st = p => p.then(v => v, () => null);
+  const [M, S, C, B, R, H, cal, news] = await Promise.all([st(computeMacro()), st(loadStocks()), st(loadCommodities()), st(loadBonds()),
+    st(loadCbRates()), st(loadMonthly()), st(loadCalendar()), st(loadNews())]);
+  const sec = [];
+  // 1. 宏观温度计
+  sec.push({ t: T("宏观温度计", "Macro Pulse"), k: "macro",
+    score: M && M.cells.length ? M.score : null, zone: M && M.zone, line: M && M.line,
+    rows: M ? M.cells.map(c => ({ k: c.k, v: c.v, tag: c.tag, cls: c.cls })) : [] });
+  // 2. 核心行情
+  const mk = [], f2 = (v, d) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const ch = (a, b) => (a != null && b ? (a / b - 1) * 100 : null);
+  const add = fn => { try { const r = fn(); if (r) mk.push(r); } catch (e) {} };
+  for (const [y, zh, en] of [["^GSPC", "标普 500", "S&P 500"], ["^IXIC", "纳斯达克", "NASDAQ"]])
+    add(() => { const s = S.summary.symbols[y]; return { k: T(zh, en), v: f2(s.c, 2), d: pct(ch(s.c, s.p)), up: s.c - s.p }; });
+  for (const [it, zh, en] of [["gold", "黄金", "Gold"], ["brent", "布伦特原油", "Brent"]])
+    add(() => { const s = C.series[it], p = s.daily.length ? s.daily : s.monthly, a = last(p), b = p[p.length - 2];
+      return { k: T(zh, en), v: "US$" + f2(a.v, a.v >= 1000 ? 0 : 2), d: pct(ch(a.v, b && b.v)), up: b ? a.v - b.v : 0 }; });
+  add(() => {
+    const F = C.fxDaily, got = [];
+    for (let i = F.dates.length - 1; i >= 0 && got.length < 2; i--) if (F.AUD[i] != null && F.CNY[i] != null) got.push(i);
+    const cny = i => F.CNY[i] / F.AUD[i], usd = i => 1 / F.AUD[i], [a, b] = got;
+    mk.push({ k: T("澳元/人民币", "AUD/CNY"), v: "¥" + cny(a).toFixed(4), d: pct(b != null ? ch(cny(a), cny(b)) : null), up: b != null ? cny(a) - cny(b) : 0 });
+    return { k: T("澳元/美元", "AUD/USD"), v: "US$" + usd(a).toFixed(4), d: pct(b != null ? ch(usd(a), usd(b)) : null), up: b != null ? usd(a) - usd(b) : 0 };
+  });
+  add(() => { const u = B.US["10"], d = u.y1ago ? Math.round((u.latest.value - u.y1ago.value) * 100) : null;
+    return { k: T("美债 10Y", "US 10Y"), v: u.latest.value.toFixed(2) + "%", d: d == null ? "—" : sgn(d) + Math.abs(d) + "bp " + T("（1 年）", "(1Y)"), up: d || 0 }; });
+  add(() => { const a = R.AU, d = a.prev != null && Math.abs(a.rate - a.prev) > 1e-9 ? a.rate - a.prev : null;
+    return { k: T("澳储行利率", "RBA rate"), v: a.rate.toFixed(2) + "%", d: d ? sgn(d) + Math.abs(d).toFixed(2) + T(" 个百分点", " pts") : T("不变", "unchanged"), up: d || 0 }; });
+  add(() => { const r = H.filter(x => x[1] === "Perth" && x[2] === "dwelling").sort((a, b) => a[0].localeCompare(b[0])), n = last(r), mo = Number(n[4]);
+    return { k: T("珀斯房价中位数", "Perth median"), v: aud(Number(n[3])), d: pct(mo) + T("（月）", " (mo)"), up: mo }; });
+  sec.push({ t: T("核心行情快照", "Key Markets"), k: "mkt", rows: mk });
+  // 3. 自选（和首页自选同一套算法；地区房价用自选面板已经下载过的文件）
+  const W = window.GEPWatch, wl = W ? W.list() : [], hits = [];
+  if (W && W.quote) {
+    const D = { stocks: S, commodities: C, bonds: B };
+    const qs = await Promise.all(wl.map(it => W.quote(it, D).catch(() => null)));
+    wl.forEach((it, i) => { if (W.hit(it, qs[i])) hits.push({ k: T(it.label_zh, it.label), v: qs[i].text, tgt: (it.alertDir === "above" ? "≥ " : "≤ ") + it.alertVal }); });
+  }
+  sec.push({ t: T("自选观察与触发", "Watchlist & Alerts"), k: "wl", hits, n: wl.length, alerts: wl.filter(x => x.alertDir && x.alertVal != null).length });
+  // 4. 央行议息
+  sec.push({ t: T("近期央行议息", "Upcoming CB Meetings"), k: "cb",
+    rows: cal ? upcomingMeetings(cal).map(e => ({ k: T(...(BANK[e.bank] || [e.bank, e.bank])), v: (e.approx ? "≈ " : "") + GEP.fmt.day(e.pd), d: countdown(e.n), soon: e.n <= 1 })) : [] });
+  // 5. 要闻
+  sec.push({ t: T("今日要闻精选", "Top Headlines"), k: "news",
+    rows: news ? pickHeadlines(news, 3).map(x => ({ k: GEP.en && x.title_en ? x.title_en : x.title, url: x.url,
+      src: T(...(SRC_NAME[x.src] || [String(x.src || "").toUpperCase(), String(x.src || "").toUpperCase()])), when: x.t ? perthTime(x.t) : GEP.fmt.day(x.d) })) : [] });
+  return sec;
+}
+const NA = () => T("暂无数据", "No data");
+function briefHtml(sec) {
+  const tone = v => (v > 0 ? "up" : v < 0 ? "down" : "");
+  return sec.map((s, i) => {
+    let b = "";
+    if (s.k === "macro") {
+      b = s.score == null ? `<p class="bf-empty">${esc(NA())}</p>`
+        : `<div class="bf-score"><b class="mp-score ${esc(s.zone)}">${s.score}</b><span>/ 100 · ${esc(s.line)}</span></div>
+           <div class="bf-chips">${s.rows.map(r => `<span class="bf-chip ${esc(r.cls)}">${esc(r.k)} <b>${esc(r.v)}</b> · ${esc(r.tag)}</span>`).join("")}</div>`;
+    } else if (s.k === "mkt" || s.k === "cb") {
+      b = s.rows.length ? `<table class="bf-tbl"><tbody>${s.rows.map(r => `<tr><th scope="row">${esc(r.k)}</th><td class="num">${esc(r.v)}</td>
+          <td class="num ${s.k === "mkt" ? tone(r.up) : r.soon ? "soon" : ""}">${esc(r.d)}</td></tr>`).join("")}</tbody></table>` : `<p class="bf-empty">${esc(NA())}</p>`;
+    } else if (s.k === "wl") {
+      b = (s.hits.length ? `<ul class="bf-hits">${s.hits.map(h => `<li><span class="wl-tgt hit">${esc(T("🎯 触达目标", "🎯 Target Hit"))}</span><b>${esc(h.k)}</b><span class="num">${esc(h.v)}</span><small>${esc(h.tgt)}</small></li>`).join("")}</ul>` : "")
+        + `<p class="bf-note">${esc(T(`自选 ${s.n} 项 · 设了目标 ${s.alerts} 项 · 触达 ${s.hits.length} 项`, `${s.n} watched · ${s.alerts} with targets · ${s.hits.length} hit`))}</p>`;
+    } else {
+      b = s.rows.length ? `<ol class="bf-news">${s.rows.map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.k)}</a>
+          <span class="bf-meta">${esc(r.src)}${r.when ? " · " + esc(r.when) : ""}</span></li>`).join("")}</ol>` : `<p class="bf-empty">${esc(NA())}</p>`;
+    }
+    return `<section class="bf-sec"><h3><span class="bf-n">${i + 1}</span>${esc(s.t)}</h3>${b}</section>`;
+  }).join("") + `<p class="bf-foot">${esc(T("由本站已下载的数据现算，只供参考，不是投资建议。", "Built from data already on this page — for reference only, not investment advice."))}</p>`;
+}
+function briefMd(sec) {
+  const out = [`# ${T("今日市场早报", "Daily Market Brief")}`, `_${mdText(perthStamp())}_`, ""];
+  sec.forEach((s, i) => {
+    out.push(`## ${i + 1}. ${mdText(s.t)}`);
+    if (s.k === "macro") {
+      if (s.score == null) out.push(NA());
+      else { out.push(`**${s.score} / 100** — ${mdText(s.line)}`, ""); s.rows.forEach(r => out.push(`- ${mdText(r.k)}: **${mdText(r.v)}** (${mdText(r.tag)})`)); }
+    } else if (s.k === "mkt" || s.k === "cb") {
+      if (!s.rows.length) out.push(NA());
+      else { out.push(s.k === "mkt" ? `| ${T("品种", "Market")} | ${T("最新", "Last")} | ${T("变动", "Move")} |` : `| ${T("央行", "Bank")} | ${T("日期", "Date")} | ${T("倒计时", "Countdown")} |`, "|---|---:|---:|");
+        s.rows.forEach(r => out.push(`| ${mdText(r.k)} | ${mdText(r.v)} | ${mdText(r.d)} |`)); }
+    } else if (s.k === "wl") {
+      s.hits.forEach(h => out.push(`- ${T("🎯 触达目标", "🎯 Target Hit")}: **${mdText(h.k)}** ${mdText(h.v)} (${mdText(h.tgt)})`));
+      out.push(T(`自选 ${s.n} 项 · 设了目标 ${s.alerts} 项 · 触达 ${s.hits.length} 项`, `${s.n} watched · ${s.alerts} with targets · ${s.hits.length} hit`));
+    } else {
+      if (!s.rows.length) out.push(NA());
+      s.rows.forEach((r, k) => out.push(`${k + 1}. [${mdText(r.k)}](${r.url.replace(/[()\s<>]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0"))}) — ${mdText(r.src)}${r.when ? " · " + mdText(r.when) : ""}`));
+    }
+    out.push("");
+  });
+  return out.join("\n").trim() + "\n";
+}
+function initBrief() {
+  const btn = $("briefBtn"), bd = $("briefBackdrop"), body = $("briefBody"), copyBtn = $("briefCopyBtn");
+  if (!btn || !bd) return;
+  let md = "", prevFocus = null, copyTimer = 0;
+  const copyLabel = () => { copyBtn.textContent = T("复制 Markdown", "Copy Markdown"); copyBtn.classList.remove("is-done"); };
+  const open = async () => {
+    if (!bd.hidden) return;
+    prevFocus = document.activeElement;
+    $("briefTime").textContent = perthStamp();
+    copyLabel(); copyBtn.disabled = true; md = "";
+    body.innerHTML = `<div class="skel" style="height:90px"></div><div class="skel" style="height:160px;margin-top:12px"></div>`;
+    bd.hidden = false; document.body.classList.add("brief-open");
+    $("briefCloseBtn").focus();
+    try { const sec = await buildBrief(); if (bd.hidden) return; body.innerHTML = briefHtml(sec); md = briefMd(sec); copyBtn.disabled = false; }
+    catch (e) { body.innerHTML = `<p class="m-err">${esc(T("早报暂时生成不了。", "Could not build the brief right now."))}</p>`; }
+  };
+  const close = () => {
+    if (bd.hidden) return;
+    bd.hidden = true; document.body.classList.remove("brief-open");
+    if (prevFocus && prevFocus.focus) { try { prevFocus.focus(); } catch (e) {} }
+  };
+  const done = (ok) => {
+    copyBtn.textContent = ok ? T("✓ 已复制", "✓ Copied") : T("复制失败，请手动选中", "Copy blocked — select manually");
+    copyBtn.classList.toggle("is-done", ok);
+    clearTimeout(copyTimer); copyTimer = setTimeout(copyLabel, 2000);
+  };
+  // 剪贴板被拦时：临时文本框 + execCommand；再不行就把 Markdown 放进可选中的文本框
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = md; ta.setAttribute("readonly", ""); ta.className = "bf-copybox";
+    bd.querySelector(".brief-modal").appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    if (ok) ta.remove(); else { body.appendChild(ta); ta.select(); }
+    done(ok);
+  };
+  copyBtn.addEventListener("click", () => {
+    if (!md) return;
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(md).then(() => done(true), fallback);
+    else fallback();
+  });
+  btn.addEventListener("click", open);
+  $("briefCloseBtn").addEventListener("click", close);
+  bd.addEventListener("click", e => { if (e.target === bd) close(); });
+  document.addEventListener("keydown", e => {
+    if (!bd.hidden) {
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      return;
+    }
+    if ((e.key === "b" || e.key === "B") && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      const t = e.target, tag = t && t.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+      const cmd = document.querySelector(".cmdk-backdrop");
+      if (cmd && !cmd.hidden) return;
+      e.preventDefault(); open();
+    }
+  });
+}
+
 render();
 renderFilter();
+initBrief();
 renderHero();
 renderMacro();
 renderWire();

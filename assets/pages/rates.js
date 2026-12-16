@@ -913,6 +913,7 @@ function wire() {
   $("pay").addEventListener("input", e => { state.pay = Number(e.target.value); save(); renderLoan(); });
   // 换了深色 / 浅色模式：重画图（颜色从 CSS 变量读）
   if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { renderHist(); renderOne(); renderMortgage(); });
+  window.addEventListener("gep:theme", () => { renderHist(); renderOne(); renderMortgage(); });
 }
 (async () => {
   try {

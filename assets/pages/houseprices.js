@@ -1371,6 +1371,7 @@ function segButtons(id, onPick) {
 
   // 系统切换深色/浅色模式时重新画图
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderAllCharts);
+  window.addEventListener("gep:theme", renderAllCharts);
 })();
 
 // 买 / 租 切换（按钮在页面顶部）：切到哪一种就重画那一种的图
@@ -1380,3 +1381,4 @@ window.addEventListener("hp:mode", e => {
 });
 if (document.documentElement.dataset.hpMode === "rent") showRent();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (rent) renderRentCharts(); });
+window.addEventListener("gep:theme", () => { if (rent) renderRentCharts(); });

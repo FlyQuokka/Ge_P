@@ -22,6 +22,9 @@
   const COMMOD = { GOLD: ["gold", "Gold Spot", "国际金价"], BRENT: ["brent", "Brent Crude", "布伦特原油"], WTI: ["wti", "WTI Crude", "WTI 原油"] };
   const PAIRS = ["AUDCNY", "AUDUSD", "USDCNY", "EURUSD", "EURAUD"];
   const CUR_ZH = { AUD: "澳元", CNY: "人民币", USD: "美元", EUR: "欧元" };
+  // 汇率页能选的任意两种货币都能进自选（fxDaily 以美元为基准，有哪种货币就能算哪对）
+  const ALL_PAIRS = PAIRS.concat(Object.keys(CUR_ZH).flatMap(a => Object.keys(CUR_ZH).filter(b => b !== a).map(b => a + b)).filter(p => !PAIRS.includes(p)));
+  const isPair = id => /^[A-Z]{6}$/.test(String(id));
   const BONDS = { US: ["US", "美债"], AU: ["Australia", "澳债"], CN: ["China", "中债"], JP: ["Japan", "日债"], GB: ["UK", "英债"], DE: ["Germany", "德债"] };
 
   // ---------- 存储 ----------
@@ -57,7 +60,34 @@
       return save(load().map(x => same(x, kind, id) ? { ...x, alertDir: dir, alertVal: v } : x));
     },
     clearAlert: (kind, id) => save(load().map(x => same(x, kind, id) ? { ...x, alertDir: null, alertVal: null } : x)),
-    reset() { try { localStorage.removeItem(KEY); } catch (e) {} return load(); }
+    reset() { try { localStorage.removeItem(KEY); } catch (e) {} return load(); },
+    has: (kind, id) => load().some(x => same(x, kind, id)),
+    toggle(item) {
+      if (!item || !KINDS.includes(item.kind) || !item.id) return false;
+      if (W.has(item.kind, item.id)) { W.remove(item.kind, item.id); return false; }
+      W.add(item);
+      return true;
+    },
+    // 各页面的「☆ 加入自选」按钮：getItem() 返回当前选中项（返回 null 就藏起按钮）；返回 refresh()，换了选中项就调用一次
+    bindPin(btn, getItem) {
+      if (!btn) return () => {};
+      btn.type = "button";
+      btn.classList.add("pin-btn");
+      const refresh = () => {
+        const it = getItem();
+        btn.hidden = !it;
+        if (!it) return;
+        const on = W.has(it.kind, it.id);
+        btn.classList.toggle("is-pinned", on);
+        btn.setAttribute("aria-pressed", String(on));
+        btn.textContent = on ? T("★ 已自选", "★ Watched") : T("☆ 加入自选", "☆ Watch");
+        btn.title = on ? T("已在首页自选里，点一下移除", "On your Home watchlist — click to remove") : T("加到首页自选", "Add to your Home watchlist");
+      };
+      btn.addEventListener("click", () => { const it = getItem(); if (it) W.toggle(it); refresh(); });
+      window.addEventListener("storage", e => { if (e.key === KEY) refresh(); });
+      refresh();
+      return refresh;
+    }
   };
 
   // ---------- 数字 ----------
@@ -73,7 +103,7 @@
   function href(it) {
     if (it.kind === "stock") return "stocks.html?s=" + encodeURIComponent(it.id);
     if (it.kind === "commodity") return "commodities.html#" + (it.id === "GOLD" ? "gold" : "oil");
-    if (it.kind === "fx") return "fx.html?pair=" + encodeURIComponent(it.id);
+    if (it.kind === "fx") return isPair(it.id) ? "fx.html?pair=" + encodeURIComponent(it.id) : "fx.html";
     if (it.kind === "bond") return "bonds.html";
     return "houseprices.html#area=" + encodeURIComponent(it.id);
   }
@@ -100,7 +130,7 @@
     }
     if (it.kind === "fx") {
       const F = D.commodities && D.commodities.fxDaily, A = it.id.slice(0, 3), B = it.id.slice(3);
-      if (!F) return null;
+      if (!F || !isPair(it.id) || A === B) return null;
       const r = (cur, i) => (cur === "USD" ? 1 : F[cur] ? F[cur][i] : null);
       const val = i => { const x = r(A, i), y = r(B, i); return x != null && y != null ? y / x : null; };
       const got = [];
@@ -142,7 +172,7 @@
         label: s.t === "index" ? s.en : `${s.en} (${s.y})`, label_zh: s.t === "index" ? s.zh : `${s.zh} ${s.y}`, hay: (s.y + " " + s.en + " " + s.zh).toLowerCase() });
     }
     for (const id in COMMOD) out.push({ kind: "commodity", id, label: COMMOD[id][1], label_zh: COMMOD[id][2], hay: (id + " " + COMMOD[id][1] + " " + COMMOD[id][2] + " oil gold 石油 黄金").toLowerCase() });
-    for (const id of PAIRS) { const a = id.slice(0, 3), b = id.slice(3);
+    for (const id of ALL_PAIRS) { const a = id.slice(0, 3), b = id.slice(3);
       out.push({ kind: "fx", id, label: `${a} / ${b}`, label_zh: `${CUR_ZH[a]}/${CUR_ZH[b]}`, hay: (id + " " + a + "/" + b + " " + CUR_ZH[a] + CUR_ZH[b] + " fx 汇率").toLowerCase() }); }
     for (const c in BONDS) out.push({ kind: "bond", id: c + "10Y", label: `${BONDS[c][0]} 10Y Yield`, label_zh: `${BONDS[c][1]} 10Y`,
       hay: (c + "10y " + BONDS[c][0] + " " + BONDS[c][1] + " bond yield 国债").toLowerCase() });
@@ -276,5 +306,7 @@
   }
 
   W.render = render;
+  W.quote = quote;   // 首页「今日早报」用同一套算法判断是否触达目标
+  W.hit = hit;
   window.GEPWatch = W;
 })();

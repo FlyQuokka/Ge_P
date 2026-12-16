@@ -740,6 +740,7 @@ addEventListener("resize", () => {
   rT = setTimeout(() => { if (innerWidth === lastW) return; lastW = innerWidth; if (D.wk) renderOverview(); if (RES) renderChart(); }, 150);
 });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (RES) renderChart(); });
+window.addEventListener("gep:theme", () => { if (RES) renderChart(); });
 
 if (!A) $("loading").textContent = T("计算程序没有加载成功，请刷新页面。", "The calculation script failed to load. Please refresh the page.");
 else init().catch(e => { console.error(e); $("loading").textContent = T("加载失败，请刷新页面。", "Loading failed. Please refresh the page."); });

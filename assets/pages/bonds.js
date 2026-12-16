@@ -384,9 +384,17 @@ function renderSpreads() {
 //  收益率曲线、央行利率
 // ============================================================
 const TEN_LABEL = t => t < 1 ? T(Math.round(t * 12) + " 个月", Math.round(t * 12) + "-month") : T(t + " 年", t + "-year");
+// 首页「自选」的 ☆ 按钮：跟着收益率曲线卡选的国家走（只有每天有 10 年期数据的国家才显示）
+const PIN_BOND = { US: ["US", "美债"], AU: ["Australia", "澳债"], CN: ["China", "中债"], JP: ["Japan", "日债"], GB: ["UK", "英债"], DE: ["Germany", "德债"] };
+let bondPinRefresh = () => {};
+if (window.GEPWatch) bondPinRefresh = GEPWatch.bindPin($("bondPin"), () => {
+  const c = state.curveCc, n = PIN_BOND[c];
+  return n && DAILY.includes(c) && D.C && D.C[c] ? { kind: "bond", id: c + "10Y", label: n[0] + " 10Y Yield", label_zh: n[1] + " 10Y" } : null;
+});
 function renderCurve() {
   const c = state.curveCc;
   $("curveCc").innerHTML = DAILY.map(k => `<button data-v="${k}" aria-pressed="${k === c}">${esc(nm(k))}</button>`).join("");
+  bondPinRefresh();
   const cv = D.C[c];
   if (!cv) return;
   const xf = t => Math.sqrt(t);
@@ -838,11 +846,13 @@ function wire() {
   $("curveCc").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.curveCc = b.dataset.v; save(); renderCurve(); });
   $("inflCc").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.inflCc = b.dataset.v; save(); renderInflation(); });
   // 系统切换深色 / 浅色模式时重绘全部图表（颜色从 CSS 变量读）
-  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+  const redrawAll = () => {
     for (const f of [calcChartInit, renderCalc, renderTrend, renderSpreads, renderCurve, renderInflation, renderDebt, renderUS]) {
       try { f(); } catch (e) {}
     }
-  });
+  };
+  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawAll);
+  window.addEventListener("gep:theme", redrawAll);
 }
 (async () => {
   for (const f of [drawCashflow, drawShapes, calcChartInit, renderCalc]) {

@@ -485,4 +485,9 @@ function segButtons(id, onPick) {
   document.getElementById("evShow").addEventListener("change", e => { state.events = e.target.checked; renderCharts(); });
   renderAll();
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderCharts);
+  window.addEventListener("gep:theme", renderCharts);
+  if (window.GEPWatch) {
+    GEPWatch.bindPin(document.getElementById("goldPin"), () => ({ kind: "commodity", id: "GOLD", label: "Gold Spot", label_zh: "国际金价" }));
+    GEPWatch.bindPin(document.getElementById("oilPin"), () => ({ kind: "commodity", id: "BRENT", label: "Brent Crude", label_zh: "布伦特原油" }));
+  }
 })();

@@ -14,7 +14,7 @@
 <title data-en="Ge_P Toolbox · House prices, gold, oil, currencies, stocks, home finder, feng shui">Ge_P 工具箱 · 房价 黄金 石油 汇率 股票 找房 风水</title>
 <meta name="description" content="澳洲房价、黄金、石油、汇率、股票、找房助手、风水等常用查询，每天自动更新。" data-en-content="Australian house prices, gold, oil, exchange rates, stocks, a home finder and feng shui — everyday numbers, updated automatically every day.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=8">
 <style>
   body.home { --page-max: 1280px; }
   .home main { padding-top: 4px; }
@@ -283,7 +283,10 @@
 <section class="hero">
   <div class="hero-in">
     <div class="hero-txt">
-      <span class="eyebrow"><span class="pulse" id="heroPulse"></span><span id="heroStatus" data-en="Data updates automatically every morning">数据每天早上自动更新</span></span>
+      <div class="hero-top">
+        <span class="eyebrow"><span class="pulse" id="heroPulse"></span><span id="heroStatus" data-en="Data updates automatically every morning">数据每天早上自动更新</span></span>
+        <button type="button" class="brief-btn" id="briefBtn" aria-haspopup="dialog" aria-controls="briefModal" aria-keyshortcuts="B" title="B" data-en="📋 Daily brief">📋 今日早报</button>
+      </div>
       <h1><span data-l="zh">常用数据，<span class="grad">一站查询</span></span><span data-l="en">Everyday numbers, <span class="grad">all in one place</span></span></h1>
       <p class="lead" data-en="Australian house prices, gold, oil, exchange rates, stocks, finding a home, feng shui… the numbers and tools you use often are all here, and always up to date.">澳洲房价、黄金、石油、汇率、股票、找房、风水……平时常用的查询都放在这里，打开就是最新的。</p>
     </div>
@@ -334,13 +337,26 @@
     <p><span data-en="Last checked: ">上次检查：</span><span id="lastChecked">—</span></p>
   </footer>
 </main>
+
+<div class="brief-backdrop" id="briefBackdrop" hidden>
+  <div class="brief-modal" id="briefModal" role="dialog" aria-modal="true" aria-labelledby="briefTitle">
+    <div class="brief-head">
+      <div class="brief-ttl"><h2 id="briefTitle" data-en="Daily Market Brief">今日市场早报</h2><span class="brief-time" id="briefTime"></span></div>
+      <div class="brief-acts">
+        <button type="button" class="brief-act" id="briefCopyBtn" data-en="Copy Markdown">复制 Markdown</button>
+        <button type="button" class="brief-act brief-x" id="briefCloseBtn" aria-label="关闭" data-en-aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="brief-body" id="briefBody"></div>
+  </div>
+</div>
 <script src="assets/apply_lang.js?v=1"></script>
 
 <script src="assets/calendar.js?v=2"></script>
 <script src="assets/fengshui.js?v=17"></script>
 <script src="assets/astro.js?v=1"></script>
 <script src="assets/fx.js?v=1"></script>
-<script src="assets/watchlist.js?v=1"></script>
-<script src="assets/pages/index.js?v=4"></script>
+<script src="assets/watchlist.js?v=3"></script>
+<script src="assets/pages/index.js?v=5"></script>
 </body>
 </html>

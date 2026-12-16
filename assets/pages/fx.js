@@ -606,7 +606,10 @@ function renderRates() {
 // ============================================================
 //  启动
 // ============================================================
+// 首页「自选」的 ☆ 按钮：跟着当前这对货币走
+let pinRefresh = () => {};
 function renderAll() {
+  pinRefresh();
   computePair();
   _kindCache = null;
   renderTop(); renderSummary(); renderTrend(); renderLevels(); renderChart(); renderRates(); renderEvents();
@@ -667,6 +670,9 @@ function segButtons(id, onPick) {
     el.checked = !!state[k];
     el.addEventListener("change", () => { state[k] = el.checked; save(); renderChart(); });
   }
+  if (window.GEPWatch) pinRefresh = GEPWatch.bindPin(document.getElementById("fxPin"), () => state.from && state.to && state.from !== state.to
+    ? { kind: "fx", id: state.from + state.to, label: state.from + " / " + state.to, label_zh: (NAME[state.from] ? NAME[state.from][0] : state.from) + "/" + (NAME[state.to] ? NAME[state.to][0] : state.to) } : null);
   renderAll();
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { renderChart(); renderRates(); });
+  window.addEventListener("gep:theme", () => { renderChart(); renderRates(); });
 })();

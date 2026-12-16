@@ -264,6 +264,12 @@
   }
 
   // ---------------- 详细框 ----------------
+  // 首页「自选」的 ☆ 按钮：只建一次，每次画打开的区时放回标题栏
+  const pinBtn = window.GEPWatch ? document.createElement("button") : null;
+  const pinRefresh = pinBtn ? GEPWatch.bindPin(pinBtn, () => {
+    const o = st.open, a = o && loaded[o.g] && loaded[o.g].sa2[o.code];
+    return a ? { kind: "suburb", id: o.code, label: a.n, label_zh: a.n, g: o.g } : null;
+  }) : () => {};
   async function openArea(g, code, via, scroll) {
     const req = ++openReq;
     st.open = { g, code, via: via || null };
@@ -372,7 +378,7 @@
           <h3>${esc(via ? via.n : a.n)}${via ? `<span class="city-cn">${esc(st8)} ${esc(via.p)}</span>` : ""}</h3>
           <p class="hint">${esc(REGION_NAME[d.region.c])} · ${T("统计区", "Statistical area")} <b>${esc(a.n)}</b>${subTxt ? T("，包括 ", ", covering ") + subTxt : ""}</p>
         </div>
-        <button type="button" class="sub-close" id="subClose">✕ ${T("关闭", "Close")}</button>
+        <div class="pin-row sub-acts"><button type="button" class="sub-close" id="subClose">✕ ${T("关闭", "Close")}</button></div>
       </div>
       ${split}
       <div class="sub-stats">${statBox(d, code, "h")}${statBox(d, code, "u")}</div>
@@ -385,6 +391,7 @@
       <div class="chart-box"><canvas id="subChart" role="img" aria-label="${T(`${esc(a.n)} 每年成交中位价走势`, `${esc(a.n)} median sale price each year`)}"></canvas></div>
       <p class="hint sub-foot">${foot}</p>
       <div class="sub-links">${links}<a href="househunt.html">${T("在找房助手里看学校、治安、通勤 →", "Schools, crime and commute in the Home finder →")}</a></div>`;
+    if (pinBtn) { $("subDetail").querySelector(".sub-acts").prepend(pinBtn); pinRefresh(); }
     drawDetailChart(d, code);
   }
 
@@ -600,6 +607,7 @@
     // 深色 / 浅色切换、从「租房」切回「买房」时重画详细框的图
     const redraw = () => { const d = st.open && loaded[st.open.g]; if (d && d.sa2[st.open.code] && !$("subDetail").hidden && $("subChart")) drawDetailChart(d, st.open.code); };
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
+    window.addEventListener("gep:theme", redraw);
     narrow.addEventListener("change", () => { if (current()) renderList(); });
     window.addEventListener("hp:mode", e => { if (e.detail !== "rent") setTimeout(redraw, 0); });
 
