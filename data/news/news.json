@@ -1,102 +1,221 @@
 {
-  "updated": "2026-12-16T00:32:03Z",
+  "updated": "2026-12-16T12:33:14Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 18,
-      "at": "2026-12-16T00:32:03Z",
-      "last_ok": "2026-12-16T00:32:03Z"
+      "n": 24,
+      "at": "2026-12-16T12:33:14Z",
+      "last_ok": "2026-12-16T12:33:14Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 15,
-      "at": "2026-12-16T00:32:03Z",
-      "last_ok": "2026-12-16T00:32:03Z"
+      "n": 18,
+      "at": "2026-12-16T12:33:14Z",
+      "last_ok": "2026-12-16T12:33:14Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-16T00:32:03Z",
-      "last_ok": "2026-12-16T00:32:03Z"
+      "at": "2026-12-16T12:33:14Z",
+      "last_ok": "2026-12-16T12:33:14Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-16T00:32:03Z",
-      "last_ok": "2026-12-16T00:32:03Z"
+      "at": "2026-12-16T12:33:14Z",
+      "last_ok": "2026-12-16T12:33:14Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-16T00:32:03Z",
-      "last_ok": "2026-12-16T00:32:03Z"
+      "at": "2026-12-16T12:33:14Z",
+      "last_ok": "2026-12-16T12:33:14Z"
     },
     "boj": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-16T00:32:03Z",
-      "last_ok": "2026-12-16T00:32:03Z"
+      "at": "2026-12-16T12:33:14Z",
+      "last_ok": "2026-12-16T12:33:14Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-16T00:32:03Z",
-      "last_ok": "2026-12-16T00:32:03Z"
+      "at": "2026-12-16T12:33:14Z",
+      "last_ok": "2026-12-16T12:33:14Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-16T00:32:03Z",
-      "last_ok": "2026-12-16T00:32:03Z"
+      "at": "2026-12-16T12:33:14Z",
+      "last_ok": "2026-12-16T12:33:14Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-16T00:32:03Z",
-      "last_ok": "2026-12-16T00:32:03Z"
+      "at": "2026-12-16T12:33:14Z",
+      "last_ok": "2026-12-16T12:33:14Z"
     },
     "boe": {
       "ok": true,
-      "n": 19,
-      "at": "2026-12-16T00:32:03Z",
-      "last_ok": "2026-12-16T00:32:03Z"
+      "n": 20,
+      "at": "2026-12-16T12:33:14Z",
+      "last_ok": "2026-12-16T12:33:14Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-16T00:32:03Z",
-      "last_ok": "2026-12-16T00:32:03Z"
+      "at": "2026-12-16T12:33:14Z",
+      "last_ok": "2026-12-16T12:33:14Z"
     },
     "rbnz": {
       "ok": true,
       "n": 10,
-      "at": "2026-12-16T00:32:03Z",
-      "last_ok": "2026-12-16T00:32:03Z"
+      "at": "2026-12-16T12:33:14Z",
+      "last_ok": "2026-12-16T12:33:14Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-16T00:32:03Z",
-      "last_ok": "2026-12-16T00:32:03Z"
+      "at": "2026-12-16T12:33:14Z",
+      "last_ok": "2026-12-16T12:33:14Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-16T00:32:03Z",
-      "last_ok": "2026-12-16T00:32:03Z"
+      "at": "2026-12-16T12:33:14Z",
+      "last_ok": "2026-12-16T12:33:14Z"
     },
     "wto": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-16T00:32:03Z",
-      "last_ok": "2026-12-16T00:32:03Z"
+      "at": "2026-12-16T12:33:14Z",
+      "last_ok": "2026-12-16T12:33:14Z"
     }
   },
   "items": [
     {
-      "id": "we-f3a02e634f47",
+      "id": "we-e7d3027d5560",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-16",
+      "title": "Rescuers recover ten bodies inside the Chinakuri coal mine in Asansol, West Bengal, India, bringing the death toll from the Sunday explosion to 18.",
+      "url": "https://www.thehindu.com/news/national/west-bengal/west-bengal-coal-mine-explosion-asansol-blast-rescue-operations-death-toll-live-updates-december-16-2026/article71820747.ece",
+      "via": [
+        [
+          "The Hindu",
+          "https://www.thehindu.com/news/national/west-bengal/west-bengal-coal-mine-explosion-asansol-blast-rescue-operations-death-toll-live-updates-december-16-2026/article71820747.ece"
+        ]
+      ],
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-16T12:33:14Z"
+    },
+    {
+      "id": "we-acf2ecf79b98",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-16",
+      "title": "At least 15 workers are injured after an armed group attacks a road construction site in Lama Upazila, Bandarban District, Bangladesh.",
+      "url": "https://www.tbsnews.net/bangladesh/least-15-workers-injured-armed-attack-bandarbans-lama-1634976",
+      "via": [
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/bangladesh/least-15-workers-injured-armed-attack-bandarbans-lama-1634976"
+        ]
+      ],
+      "topic": "Chittagong Hill Tracts conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Chittagong_Hill_Tracts_conflict",
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-16T12:33:14Z"
+    },
+    {
+      "id": "bis-f1c374f08aeb",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-16",
+      "title": "Christopher Kent: Managing Australia’s Official Reserve Assets",
+      "sum": "Speech by Mr Christopher Kent, Assistant Governor (Financial Markets) of the Reserve Bank of Australia, at the Reserve Bank of Australia, Sydney, 15 December 2026.",
+      "url": "https://www.bis.org/speeches/20261216-managing-australias-official-reserve-assets",
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-16T12:33:14Z"
+    },
+    {
+      "id": "bis-e98665e42f0c",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-16",
+      "title": "Elizabeth Genia: Strengthening investor confidence - foreign exchange reform and Papua New Guinea’s Response to FATF grey-listing",
+      "sum": "Speech by Ms Elizabeth Genia, Governor of the Bank of Papua New Guinea, at the Papua New Guinea Investment Week, Port Moresby, 3 December 2026.",
+      "url": "https://www.bis.org/speeches/20261216-strengthening-investor-confidence-foreign-exchange-reform-and-papua-new-guineas-response-fatf-grey-listing",
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-16T12:33:14Z"
+    },
+    {
+      "id": "bis-d2a47114d897",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-16",
+      "title": "Michelle W Bowman: Supervision and regulation",
+      "sum": "Speech by Ms Michelle W Bowman, Vice Chair for Supervision of the Board of Governors of the Federal Reserve System, before the Committee on Banking, Housing, and Urban Affairs, US Senate, Washington DC, 15 December 2026.",
+      "url": "https://www.bis.org/speeches/20261216-supervision-and-regulation",
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-16T12:33:14Z"
+    },
+    {
+      "id": "bis-96da2690059e",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-16",
+      "title": "Phil Mnisi: 2026 Financial Stability Review Launch",
+      "sum": "Speaking notes by Mr Phil Mnisi, Governor of the Central Bank of Eswatini, for the 2026 Financial Stability Review Launch, virtually, 1 December 2026.",
+      "url": "https://www.bis.org/speeches/20261216-2026-financial-stability-review-launch",
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-16T12:33:14Z"
+    },
+    {
+      "id": "boe-fbba013831f4",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-12-16T10:00:00Z",
+      "d": "2026-12-16",
+      "title": "Announcement of the publication of the Governor's interview transcript",
+      "sum": "Statement from the Bank of England",
+      "url": "https://www.bankofengland.co.uk/news/2026/december/statement-announcing-governors-interview",
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-16T10:00:00Z"
+    },
+    {
+      "id": "we-e91584a3126c",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -104,7 +223,7 @@
       ],
       "sec": "disaster",
       "d": "2026-12-15",
-      "title": "Twenty-eight people are injured, including two critically, in a fire at a highrise apartment building in Jerusalem, Israel.",
+      "title": "Twenty-eight people are injured, including two critically, in a fire at a high-rise apartment building in Jerusalem, Israel.",
       "url": "https://www.timesofisrael.com/blaze-erupts-at-jerusalem-high-rise-trapping-dozens-inside-2-people-seriously-hurt/",
       "via": [
         [
@@ -412,6 +531,71 @@
       "k": "2026-12-15T19:44:12Z"
     },
     {
+      "id": "wz-94833529bde2",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-15",
+      "title": "伊戈尔·多迪克（英语：Igor Dodik）任塞族共和国总理。",
+      "url": "https://www.slobodnaevropa.org/a/republika-srpska-skupstina-predsjednik-vlade/33920127.html",
+      "via": [
+        [
+          "Radio Slobodna Evropa",
+          "https://www.slobodnaevropa.org/a/republika-srpska-skupstina-predsjednik-vlade/33920127.html"
+        ]
+      ],
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "we-fcc9cb242710",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-15",
+      "title": "The ancestral home of National Citizen Party leader Sarjis Alam is set on fire using petrol and gunpowder in Atwari Upazila, Panchagarh District.",
+      "url": "https://www.tbsnews.net/bangladesh/arson-attack-targets-ncp-leader-sarjis-alams-family-home-panchagarh-1633716",
+      "via": [
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/bangladesh/arson-attack-targets-ncp-leader-sarjis-alams-family-home-panchagarh-1633716"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "we-ea2451751d0f",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-15",
+      "title": "A Romanian immigrant residing in Norway is arrested in connection to the killing of 62-year-old Norwegian politician and local councillor Leif Tore Haukås, who was a member of the anti-immigration Progress Party.",
+      "url": "https://www.aftenposten.no/norge/i/QrxxW8/leif-tore-haukaas-62-ble-drept-i-sveio-bekrefter-politiet/",
+      "via": [
+        [
+          "Aftenposten",
+          "https://www.aftenposten.no/norge/i/QrxxW8/leif-tore-haukaas-62-ble-drept-i-sveio-bekrefter-politiet/"
+        ]
+      ],
+      "topic": "Killing of Leif Tore Haukås",
+      "topic_url": "https://en.wikipedia.org/wiki/Killing_of_Leif_Tore_Hauk%C3%A5s",
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
       "id": "we-e9f65235a608",
       "src": "wiki_en",
       "lang": "en",
@@ -457,7 +641,30 @@
       "k": "2026-12-15T12:00:00Z"
     },
     {
-      "id": "we-4bb571fe4735",
+      "id": "we-733558545dd9",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-15",
+      "title": "Three petrol bombs are hurled at the ancestral home of Bangladesh Nationalist Party MP S. M. Rafiqul Islam in Sreepur Upazila, Gazipur District, Bangladesh.",
+      "url": "https://www.tbsnews.net/bangladesh/petrol-bombs-hurled-gazipur-3-mps-ancestral-home-1633966",
+      "via": [
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/bangladesh/petrol-bombs-hurled-gazipur-3-mps-ancestral-home-1633966"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "we-319a2b19027d",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -465,15 +672,159 @@
       ],
       "sec": "disaster",
       "d": "2026-12-15",
-      "title": "Three people are injured when an El Al Airlines plane and an Endeavor Air plane lightly collide at John F. Kennedy International Airport in New York, United States.",
-      "url": "https://apnews.com/article/jfk-airport-planes-collide-new-york-d8b5a120990f054a3068c2cf3c04264b",
+      "title": "Seven bodies are recovered from a coal mine in Asansol, West Bengal, India, bringing the death toll from the Sunday explosion to eight. Rescue operation is ongoing for more than 50 miners remained trapped.",
+      "url": "https://www.reuters.com/world/asia-pacific/india-coal-mine-blast-death-toll-rises-8-army-joins-rescue-effort-2026-12-16/",
       "via": [
         [
-          "AP",
-          "https://apnews.com/article/jfk-airport-planes-collide-new-york-d8b5a120990f054a3068c2cf3c04264b"
+          "Reuters",
+          "https://www.reuters.com/world/asia-pacific/india-coal-mine-blast-death-toll-rises-8-army-joins-rescue-effort-2026-12-16/"
         ]
       ],
-      "seen": "2026-12-16T00:32:03Z",
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "we-162401927c3e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "health",
+      "d": "2026-12-15",
+      "title": "The number of dead sea turtles recovered across Romblon, Philippines, rises to 143. Moreover, six others are reported found in Oriental Mindoro and three in Masbate.",
+      "url": "https://www.abs-cbn.com/news/regions/2026/12/15/sea-turtle-death-toll-in-romblon-rises-to-143-congress-moves-to-probe-mass-mortality-2144",
+      "via": [
+        [
+          "ABS-CBN News",
+          "https://www.abs-cbn.com/news/regions/2026/12/15/sea-turtle-death-toll-in-romblon-rises-to-143-congress-moves-to-probe-mass-mortality-2144"
+        ]
+      ],
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "un_zh-fbf225f35c98",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-15T12:00:00Z",
+      "d": "2026-12-15",
+      "title": "联合国呼吁加强青年参与和平进程 赋予青年实质性决策权",
+      "sum": "联合国人口基金执行主任、主管青年事务助理秘书长以及政治和建设和平事务助理秘书长周二在安理会关于“青年、和平与安全”问题的通报会上表示，青年在预防冲突、调解争端和维护和平方面发挥着重要作用，但其参与尚未充分转化为决策影响力。他们呼吁各国加强青年参与、保护和资金支持，让青年成为建设和平的合作伙伴。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143367",
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "un_zh-e8c3d74e8a67",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-15T12:00:00Z",
+      "d": "2026-12-15",
+      "title": "【专题报道】“安全不能等待”：聚焦人工智能安全 三大科技巨头在联合国发声",
+      "sum": "在各国代表准备迎接明年5月第二届全球人工智能治理对话之际，一场题为“负责任的人工智能：一场属于所有人的变革”的非正式会议在联合国举行。安思哲（Anthropic)、谷歌和微软三家人工智能领域的重要企业代表出席会议，分别介绍了企业内部安全措施、AI生成内容识别技术，以及对政府监管和国际协作的政策建议。 在人工智能能力快速演进、全球治理规则仍在探索之际，科技企业如何证明自己能够负责任地开发和部署AI，正成为国际社会关注的焦点。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143369",
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "un_zh-dbd62b0b42a1",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-15T12:00:00Z",
+      "d": "2026-12-15",
+      "title": "联合国：利比亚政治僵局持续近五年，亟需推进选举和机构统一",
+      "sum": "联合国秘书长利比亚问题特别代表塔特12月15日向安理会通报利比亚局势时表示，政治分裂、经济压力和安全局势脆弱等问题持续存在。她呼吁利比亚各方推进政治进程，为举行选举和实现机构统一创造条件。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143363",
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "un_zh-a862f6e41cce",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-15T12:00:00Z",
+      "d": "2026-12-15",
+      "title": "联合国：古巴面临数十年来“最艰难的一年”",
+      "sum": "联合国驻古巴最高官员周二向记者表示，自1月份美国收紧制裁以来，古巴全境在医疗、用水和粮食方面的需求急剧增加，这可能是该国近代史上最艰难的一年。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143368",
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "un_zh-9d3b265c9cd4",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-15T12:00:00Z",
+      "d": "2026-12-15",
+      "title": "38个捐助方承诺为联合国中央应急基金2027年提供2.75亿美元",
+      "sum": "国际捐助方周二在纽约联合国总部举行的中央应急基金年度认捐活动上，承诺为该基金2027年的工作提供2.75亿美元。共有38个国家作出捐款承诺。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143365",
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "un_zh-53b4fbedfb27",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-15T12:00:00Z",
+      "d": "2026-12-15",
+      "title": "独立调查委员会：俄罗斯在乌克兰被占领区强行推行俄式教育，构成危害人类罪",
+      "sum": "联合国乌克兰问题独立国际调查委员会周二发布报告指出，俄罗斯当局在乌克兰被占领区强行推行俄罗斯教育体系，包括爱国主义和军事教育，严重剥夺乌克兰儿童接受尊重其文化认同、语言和民族价值观教育的基本权利。委员会认定，俄罗斯联邦犯下了“迫害”这一危害人类罪。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143364",
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "un_zh-2318df88b18e",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-15T12:00:00Z",
+      "d": "2026-12-15",
+      "title": "联大主席呼吁加强人工智能全球治理 确保发展成果惠及所有国家",
+      "sum": "联合国大会主席拉赫曼周二在联大关于“负责任的人工智能：属于所有人的变革”非正式全体会议开幕致辞中指出，人工智能正在改变经济、公共服务、科学和信息传播方式，但其发展成果和风险分配极不均衡。他呼吁国际社会加强合作，弥合人工智能能力差距，建立共同安全保障，确保所有国家和人民从中受益。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143366",
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "un_zh-15b3ed356efb",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-15T12:00:00Z",
+      "d": "2026-12-15",
+      "title": "全球互联网论坛在内罗毕召开，联合国呼吁建立包容性的人工智能治理机制",
+      "sum": "本周，互联网的建设者、管理者以及生活持续受到互联网影响的人们齐聚肯尼亚首都，旨在人工智能带来的机遇与威胁并存的背景下，共同塑造一个具有韧性的全球数字未来。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143362",
+      "seen": "2026-12-16T12:33:14Z",
       "k": "2026-12-15T12:00:00Z"
     },
     {
@@ -1554,6 +1905,25 @@
       "k": "2026-12-12T12:00:00Z"
     },
     {
+      "id": "wz-9dca8453f6cb",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-12",
+      "title": "非营利组织美国华人联盟将2026年12月12日定为“全美梁杰财纪念日”，号召各地分会及社区团体联合举行集会，提出社区团结、公共安全、尊严及司法问责等诉求。",
+      "url": "https://asamnews.com/2026/12/11/jacky-liang-rallies-december-12-safety-dignity/",
+      "via": [
+        [
+          "AsAmNews",
+          "https://asamnews.com/2026/12/11/jacky-liang-rallies-december-12-safety-dignity/"
+        ]
+      ],
+      "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-12T12:00:00Z"
+    },
+    {
       "id": "wz-37cd46e4608d",
       "src": "wiki_zh",
       "lang": "zh",
@@ -1611,6 +1981,26 @@
         ]
       ],
       "seen": "2026-12-15T04:25:37Z",
+      "k": "2026-12-12T12:00:00Z"
+    },
+    {
+      "id": "wz-0be6889edb7a",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-12",
+      "title": "德涅斯特河沿岸举行2026年德涅斯特河沿岸总统选举（英语：2026 Transnistrian presidential election），维塔利·尼亚古（英语：Vitali Neagu）当选。",
+      "url": "https://www.rbc.ru/politics/14/12/2026/6b1f9c44976af4f86a780f55",
+      "via": [
+        [
+          "РБК",
+          "https://www.rbc.ru/politics/14/12/2026/6b1f9c44976af4f86a780f55"
+        ]
+      ],
+      "seen": "2026-12-16T12:33:14Z",
       "k": "2026-12-12T12:00:00Z"
     },
     {
