@@ -1,102 +1,148 @@
 {
-  "updated": "2026-12-16T16:33:59Z",
+  "updated": "2026-12-16T21:50:23Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 29,
-      "at": "2026-12-16T16:33:59Z",
-      "last_ok": "2026-12-16T16:33:59Z"
+      "n": 36,
+      "at": "2026-12-16T21:50:23Z",
+      "last_ok": "2026-12-16T21:50:23Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 18,
-      "at": "2026-12-16T16:33:59Z",
-      "last_ok": "2026-12-16T16:33:59Z"
+      "at": "2026-12-16T21:50:23Z",
+      "last_ok": "2026-12-16T21:50:23Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-16T16:33:59Z",
-      "last_ok": "2026-12-16T16:33:59Z"
+      "at": "2026-12-16T21:50:23Z",
+      "last_ok": "2026-12-16T21:50:23Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-16T16:33:59Z",
-      "last_ok": "2026-12-16T16:33:59Z"
+      "at": "2026-12-16T21:50:23Z",
+      "last_ok": "2026-12-16T21:50:23Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-16T16:33:59Z",
-      "last_ok": "2026-12-16T16:33:59Z"
+      "at": "2026-12-16T21:50:23Z",
+      "last_ok": "2026-12-16T21:50:23Z"
     },
     "boj": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-16T16:33:59Z",
-      "last_ok": "2026-12-16T16:33:59Z"
+      "at": "2026-12-16T21:50:23Z",
+      "last_ok": "2026-12-16T21:50:23Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-16T16:33:59Z",
-      "last_ok": "2026-12-16T16:33:59Z"
+      "at": "2026-12-16T21:50:23Z",
+      "last_ok": "2026-12-16T21:50:23Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-16T16:33:59Z",
-      "last_ok": "2026-12-16T16:33:59Z"
+      "at": "2026-12-16T21:50:23Z",
+      "last_ok": "2026-12-16T21:50:23Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-16T16:33:59Z",
-      "last_ok": "2026-12-16T16:33:59Z"
+      "at": "2026-12-16T21:50:23Z",
+      "last_ok": "2026-12-16T21:50:23Z"
     },
     "boe": {
       "ok": true,
       "n": 21,
-      "at": "2026-12-16T16:33:59Z",
-      "last_ok": "2026-12-16T16:33:59Z"
+      "at": "2026-12-16T21:50:23Z",
+      "last_ok": "2026-12-16T21:50:23Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-16T16:33:59Z",
-      "last_ok": "2026-12-16T16:33:59Z"
+      "at": "2026-12-16T21:50:23Z",
+      "last_ok": "2026-12-16T21:50:23Z"
     },
     "rbnz": {
       "ok": true,
       "n": 10,
-      "at": "2026-12-16T16:33:59Z",
-      "last_ok": "2026-12-16T16:33:59Z"
+      "at": "2026-12-16T21:50:23Z",
+      "last_ok": "2026-12-16T21:50:23Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-16T16:33:59Z",
-      "last_ok": "2026-12-16T16:33:59Z"
+      "at": "2026-12-16T21:50:23Z",
+      "last_ok": "2026-12-16T21:50:23Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-16T16:33:59Z",
-      "last_ok": "2026-12-16T16:33:59Z"
+      "at": "2026-12-16T21:50:23Z",
+      "last_ok": "2026-12-16T21:50:23Z"
     },
     "wto": {
       "ok": true,
       "n": 10,
-      "at": "2026-12-16T16:33:59Z",
-      "last_ok": "2026-12-16T16:33:59Z"
+      "at": "2026-12-16T21:50:23Z",
+      "last_ok": "2026-12-16T21:50:23Z"
     }
   },
   "items": [
     {
-      "id": "we-f1868ee520ee",
+      "id": "we-d6619a45bda9",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-16",
+      "title": "India and the European Union sign a free trade agreement in Brussels, Belgium, following nearly two decades of negotiations.",
+      "url": "https://www.france24.com/en/live-news/20261216-eu-india-formally-sign-mother-of-all-trade-deals",
+      "via": [
+        [
+          "AFP via France 24",
+          "https://www.france24.com/en/live-news/20261216-eu-india-formally-sign-mother-of-all-trade-deals"
+        ]
+      ],
+      "topic": "India–European Union relations",
+      "topic_url": "https://en.wikipedia.org/wiki/India%E2%80%93European_Union_relations",
+      "seen": "2026-12-16T21:50:23Z",
+      "k": "2026-12-16T21:50:23Z"
+    },
+    {
+      "id": "we-b31dd72812a7",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-16",
+      "title": "The National Assembly of Republika Srpska, the Serb-majority region in Bosnia and Herzegovina, votes 56–13 with three abstensions to elect Igor Dodik as the new prime minister to succeed Savo Minić, who became President following the general election.",
+      "url": "https://apnews.com/article/bosnia-elect-prime-minister-dodik-serb-entity-487a6e6e78e87d1f121db618170d1aac",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/bosnia-elect-prime-minister-dodik-serb-entity-487a6e6e78e87d1f121db618170d1aac"
+        ]
+      ],
+      "topic": "2026 Republika Srpska general election",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Republika_Srpska_general_election",
+      "seen": "2026-12-16T21:50:23Z",
+      "k": "2026-12-16T21:50:23Z"
+    },
+    {
+      "id": "we-9c080ec3e06c",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -105,7 +151,96 @@
       ],
       "sec": "conflict",
       "d": "2026-12-16",
-      "title": "Two Nepalese UN peacekeepers are killed and 15 wounded after Israeli artillery fire accidentally strikes a UN post near Mount Hermon.",
+      "title": "Multiple seafarers are killed during an attack on a tanker off Djibouti, near the Strait of Bab al-Mandab, by unknown projectiles.",
+      "url": "https://aje.news/5xvref?update=5252276",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://aje.news/5xvref?update=5252276"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Red Sea crisis",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-16T21:50:23Z",
+      "k": "2026-12-16T21:50:23Z"
+    },
+    {
+      "id": "we-7c6ef20fc455",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-16",
+      "title": "The death toll from a mine collapse in Penhalonga, Manicaland Province, Zimbabwe, last week increases to nine following a weeklong search.",
+      "url": "https://apnews.com/article/zimbabwe-mine-collapse-death-toll-rises-8d445854dc8bd03bdad37d6d7dcca7f1",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/zimbabwe-mine-collapse-death-toll-rises-8d445854dc8bd03bdad37d6d7dcca7f1"
+        ]
+      ],
+      "seen": "2026-12-16T21:50:23Z",
+      "k": "2026-12-16T21:50:23Z"
+    },
+    {
+      "id": "we-370cc7ec6e98",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-16",
+      "title": "Three salvadoran soldiers were killed during a clash with gang militants near Carrefour.",
+      "url": "https://www.aljazeera.com/amp/news/2026/12/16/three-salvadoran-soldiers-killed-in-haiti-amid-anti-gang-offensive",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/amp/news/2026/12/16/three-salvadoran-soldiers-killed-in-haiti-amid-anti-gang-offensive"
+        ]
+      ],
+      "topic": "Salvadoran military intervention in Haiti",
+      "topic_url": "https://en.wikipedia.org/wiki/Salvadoran_military_intervention_in_Haiti",
+      "seen": "2026-12-16T21:50:23Z",
+      "k": "2026-12-16T21:50:23Z"
+    },
+    {
+      "id": "we-130de338ca9e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-16",
+      "title": "Iran's Islamic Revolutionary Guard Corps Navy says that four tankers experienced explosions in the Strait of Hormuz after hitting naval mines.",
+      "url": "https://aje.news/5xvref?update=5252207",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://aje.news/5xvref?update=5252207"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · 2026 Iran war · 2026 Strait of Hormuz crisis",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-16T21:50:23Z",
+      "k": "2026-12-16T21:50:23Z"
+    },
+    {
+      "id": "we-f12441f3542d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-16",
+      "title": "Four Nepalese United Nations (UN) peacekeepers are killed and 15 are wounded after an Israeli artillery shell strikes a UN post near Mount Hermon, with Israel claiming the shell inadvertently veered off course.",
       "url": "https://www.ynetnews.com/article/hyej11xez7g",
       "via": [
         [
@@ -113,8 +248,8 @@
           "https://www.ynetnews.com/article/hyej11xez7g"
         ]
       ],
-      "topic": "Israeli invasion of Syria (2024–present)",
-      "topic_url": "https://en.wikipedia.org/wiki/Israeli_invasion_of_Syria_%282024%E2%80%93present%29",
+      "topic": "Middle Eastern crisis · Israeli invasion of Syria",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-16T16:33:59Z",
       "k": "2026-12-16T16:33:59Z"
     },
@@ -142,7 +277,7 @@
       "k": "2026-12-16T16:33:59Z"
     },
     {
-      "id": "we-b8ba6d156935",
+      "id": "we-669aec292bba",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -151,7 +286,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-16",
-      "title": "At least 10 civilians and a soldier are killed, and three others are injured, when Balochistan Liberation Front militants attack security forces and open fire on vehicles along the Makran Coastal Highway near Pasni, Gwadar District, Balochistan, Pakistan, with six militants killed in subsequent clashes.",
+      "title": "At least ten civilians and a soldier are killed, and three others are injured, when Balochistan Liberation Front militants attack security forces and open fire on vehicles along the Makran Coastal Highway near Pasni, Gwadar District, Balochistan, Pakistan, with six militants killed in subsequent clashes.",
       "url": "https://www.aljazeera.com/news/2026/12/16/separatists-attack-highway-in-pakistans-balochistan-killing-10-civilians",
       "via": [
         [
@@ -161,6 +296,29 @@
       ],
       "topic": "Insurgency in Balochistan",
       "topic_url": "https://en.wikipedia.org/wiki/Insurgency_in_Balochistan",
+      "seen": "2026-12-16T16:33:59Z",
+      "k": "2026-12-16T16:33:59Z"
+    },
+    {
+      "id": "we-368a01db5f2a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-16",
+      "title": "The British government announces that the £180 television licence fee will be replaced with a universal £150 levy on all households, whether they own a television or not. The new fee, to be brought in from 2028, will be known as the \"National Media Licence\", according to culture secretary Lisa Nandy.",
+      "url": "https://www.theguardian.com/media/2026/dec/16/bbc-licence-fee-all-households-universal-levy-cut-150-burnham?googsrc=ai-uk",
+      "via": [
+        [
+          "The Guardian",
+          "https://www.theguardian.com/media/2026/dec/16/bbc-licence-fee-all-households-universal-levy-cut-150-burnham?googsrc=ai-uk"
+        ]
+      ],
+      "topic": "Television licensing in the United Kingdom",
+      "topic_url": "https://en.wikipedia.org/wiki/Television_licensing_in_the_United_Kingdom",
       "seen": "2026-12-16T16:33:59Z",
       "k": "2026-12-16T16:33:59Z"
     },
@@ -181,29 +339,6 @@
           "https://www.aljazeera.com/news/2026/12/16/india-coal-mine-blast-death-toll-rises-to-18"
         ]
       ],
-      "seen": "2026-12-16T16:33:59Z",
-      "k": "2026-12-16T16:33:59Z"
-    },
-    {
-      "id": "we-1c9cb21d4033",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "finance"
-      ],
-      "sec": "business",
-      "d": "2026-12-16",
-      "title": "The British government annnounces that the £180 television licence fee will be replaced with a universal £150 levy on all households, whether they own a television or not. The new fee, to be brought in from 2028, will be known as the \"National Media Licence\", according to culture secretary Lisa Nandy.",
-      "url": "https://www.theguardian.com/media/2026/dec/16/bbc-licence-fee-all-households-universal-levy-cut-150-burnham?googsrc=ai-uk",
-      "via": [
-        [
-          "The Guardian",
-          "https://www.theguardian.com/media/2026/dec/16/bbc-licence-fee-all-households-universal-levy-cut-150-burnham?googsrc=ai-uk"
-        ]
-      ],
-      "topic": "Television licensing in the United Kingdom",
-      "topic_url": "https://en.wikipedia.org/wiki/Television_licensing_in_the_United_Kingdom",
       "seen": "2026-12-16T16:33:59Z",
       "k": "2026-12-16T16:33:59Z"
     },
@@ -322,6 +457,21 @@
       "k": "2026-12-16T12:33:14Z"
     },
     {
+      "id": "un_en-e86688279da3",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-16T12:00:00Z",
+      "d": "2026-12-16",
+      "title": "Two Nepalese peacekeepers killed after Israeli military strikes UN position in the Golan",
+      "sum": "Two Nepalese peacekeepers were killed early on Wednesday when their position in the Golan – a demilitarised zone along the Israel-Syria border – was struck by fire from the Israel Defence Forces, UN Secretary-General…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169017",
+      "seen": "2026-12-16T21:50:23Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
       "id": "un_en-e6a43f039dc0",
       "src": "un_en",
       "lang": "en",
@@ -334,6 +484,36 @@
       "sum": "Wars appear to be escalating in every region of the world, affecting millions as efforts continue to establish lasting peace agreements. The UN Security Council under the gavel of Liberia – which knows all too well the…",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169013",
       "seen": "2026-12-16T16:33:59Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "un_en-aa322cce08a4",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-16T12:00:00Z",
+      "d": "2026-12-16",
+      "title": "UN rights chief urges enforceable global rules as AI agents risk ‘covering their tracks’",
+      "sum": "As citizens worldwide increasingly turn to protests, advocacy and litigation to address the risks posed by artificial intelligence (AI), tech companies and governments have a duty to listen and respond, UN human rights…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169016",
+      "seen": "2026-12-16T21:50:23Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "un_en-7bf1f1e53003",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-16T12:00:00Z",
+      "d": "2026-12-16",
+      "title": "From AI to global conflicts, Guterres reflects on a ‘decade of extremes’",
+      "sum": "War is being normalized and international cooperation is in retreat, Secretary-General António Guterres said on Wednesday, looking back on what he called a “decade of extremes” during his final press conference in New…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169015",
+      "seen": "2026-12-16T21:50:23Z",
       "k": "2026-12-16T12:00:00Z"
     },
     {
@@ -912,6 +1092,28 @@
         ]
       ],
       "seen": "2026-12-16T12:33:14Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "we-1494945e6517",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-15",
+      "title": "The Cuban government announces presidential pardons for 709 prisoners under an agreement with Vatican City. Human rights organization Cubalex confirms the release of 14 people imprisoned for political reasons or participation in anti-government demonstrations.",
+      "url": "https://www.afp.com/en/cuba-pardons-over-700-prisoners-including-political-detainees",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/cuba-pardons-over-700-prisoners-including-political-detainees"
+        ]
+      ],
+      "topic": "Human rights in Cuba, Cuba–Holy See relations",
+      "topic_url": "https://en.wikipedia.org/wiki/Human_rights_in_Cuba",
+      "seen": "2026-12-16T21:50:23Z",
       "k": "2026-12-15T12:00:00Z"
     },
     {
