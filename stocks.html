@@ -16,7 +16,7 @@
 <title data-en="Stocks">股票</title>
 <meta name="description" content="美股、A 股、港股、日股、韩股和欧元区的主要指数和大公司：K 线图、三十多种技术指标、信号的历史检验、技术评分、选股扫描和市场热力图。" data-en-content="Indices and large companies in the US, China, Hong Kong, Japan, Korea and the euro area: candlestick charts, 30+ technical indicators, signal track records, technical ratings, a stock screener and a market heatmap.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <style>
   :root {
     /* 全站共用的颜色在 assets/site.css；这里只放这一页专用的。
@@ -27,13 +27,13 @@
     --k-red: #e0434a;  --k-green: #0c9a6a;
     --t-red: #c9343b;  --t-green: #0a7f57;
     --k-red-soft: rgba(224, 67, 74, 0.13); --k-green-soft: rgba(12, 154, 106, 0.13);
-    --s-blue: #2a78d6; --s-orange: #eb6834; --s-gray: #6b6a65;
+    --s-blue: #2a78d6; --s-orange: #eb6834; --s-gray: #787b86;
     --s-teal: #0f8a94; --s-pink: #c2417a; --s-violet: #6d4fd8; --s-amber: #a86a00;
     --band: rgba(15, 138, 148, 0.07);
     --vp-in: rgba(78, 93, 108, 0.30); --vp-out: rgba(78, 93, 108, 0.14);
-    --chart-grid: rgba(127, 127, 120, 0.13);
-    --heat-0: #e7e6e0;      /* 热力图中间（不涨不跌）：中性灰 */
-    --hover: rgba(127, 127, 120, 0.09);
+    --chart-grid: rgba(19, 23, 34, 0.08);
+    --heat-0: #e0e3eb;      /* 热力图中间（不涨不跌）：冷灰（和 site.css 的 TradingView 配色一致） */
+    --hover: rgba(41, 98, 255, 0.06);
     --c-up: var(--k-red); --c-dn: var(--k-green); --tc-up: var(--t-red); --tc-dn: var(--t-green);
     --c-up-soft: var(--k-red-soft); --c-dn-soft: var(--k-green-soft);
   }
@@ -41,25 +41,25 @@
     :root:not([data-theme="light"]) {
       --k-red: #f0605f; --k-green: #23b07e; --t-red: #ff7d7a; --t-green: #45cf98;
       --k-red-soft: rgba(240, 96, 95, 0.16); --k-green-soft: rgba(35, 176, 126, 0.16);
-      --s-blue: #3987e5; --s-orange: #d95926; --s-gray: #a9a89f;
+      --s-blue: #3987e5; --s-orange: #d95926; --s-gray: #9598a1;
       --s-teal: #2fc1cc; --s-pink: #e0679b; --s-violet: #a48cff; --s-amber: #e3a51a;
       --band: rgba(47, 193, 204, 0.08);
       --vp-in: rgba(154, 168, 182, 0.30); --vp-out: rgba(154, 168, 182, 0.13);
-      --chart-grid: rgba(200, 200, 190, 0.08);
-      --heat-0: #33332f;
-      --hover: rgba(200, 200, 190, 0.08);
+      --chart-grid: rgba(209, 212, 220, 0.08);
+      --heat-0: #2a2e39;
+      --hover: rgba(41, 98, 255, 0.12);
     }
   }
   :root[data-theme="dark"] {
     --k-red: #f0605f; --k-green: #23b07e; --t-red: #ff7d7a; --t-green: #45cf98;
     --k-red-soft: rgba(240, 96, 95, 0.16); --k-green-soft: rgba(35, 176, 126, 0.16);
-    --s-blue: #3987e5; --s-orange: #d95926; --s-gray: #a9a89f;
+    --s-blue: #3987e5; --s-orange: #d95926; --s-gray: #9598a1;
     --s-teal: #2fc1cc; --s-pink: #e0679b; --s-violet: #a48cff; --s-amber: #e3a51a;
     --band: rgba(47, 193, 204, 0.08);
     --vp-in: rgba(154, 168, 182, 0.30); --vp-out: rgba(154, 168, 182, 0.13);
-    --chart-grid: rgba(200, 200, 190, 0.08);
-    --heat-0: #33332f;
-    --hover: rgba(200, 200, 190, 0.08);
+    --chart-grid: rgba(209, 212, 220, 0.08);
+    --heat-0: #2a2e39;
+    --hover: rgba(41, 98, 255, 0.12);
   }
   /* 绿涨红跌 */
   html.ud-green {
@@ -369,7 +369,7 @@
 <body>
 <header class="site-header" id="siteHeader" data-page="stocks"></header>
 <script src="assets/tools.js?v=17"></script>
-<script src="assets/site.js?v=10"></script>
+<script src="assets/site.js?v=11"></script>
 
 <main>
   <h1 data-en="Stocks">股票</h1>

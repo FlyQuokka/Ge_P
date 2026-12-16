@@ -268,6 +268,34 @@ html[data-lang="en"] [data-l="zh"], html[data-lang="zh"] [data-l="en"] { display
   border-radius: 4px; background: var(--surface-2); color: var(--ink-2); font: 600 11px/1.4 var(--mono); text-align: center;
 }
 
+/* ---------- 快捷键说明（按 ? 打开） ---------- */
+.kbd-backdrop {
+  position: fixed; inset: 0; z-index: 2100; display: flex; justify-content: center; align-items: flex-start;
+  padding: 14vh 16px 16px; background: rgba(19, 23, 34, 0.45);
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+}
+.kbd-backdrop[hidden] { display: none; }
+.kbd-modal {
+  width: min(420px, 100%); min-width: 0; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-2); overflow: hidden;
+}
+.kbd-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--border); }
+.kbd-head h2 { margin: 0; font-size: 15px; letter-spacing: -0.01em; }
+.kbd-x {
+  width: 28px; height: 28px; display: grid; place-items: center; flex: none; padding: 0;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink-2);
+  font: 600 13px/1 var(--font); cursor: pointer;
+}
+.kbd-x:hover { color: var(--ink); background: var(--surface-2); }
+.kbd-x:focus-visible { outline: 2px solid var(--tv-blue); outline-offset: 1px; }
+.kbd-list { list-style: none; margin: 0; padding: 6px 8px 8px; }
+.kbd-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 8px; border-bottom: 1px solid var(--grid); font-size: 13px; min-width: 0; }
+.kbd-list li:last-child { border-bottom: 0; }
+.kbd-desc { min-width: 0; color: var(--ink-2); overflow-wrap: anywhere; }
+.kbd-keys { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px; flex: none; color: var(--muted); font-size: 11px; }
+.kbd-foot { margin: 0; padding: 8px 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11.5px; }
+body.kbd-open { overflow: hidden; }
+
 /* 中等宽度：首页旁的小字「工具箱」先藏起来，保证 12 个页面链接在一行 */
 @media (max-width: 1380px) { .brand-name small { display: none; } }
 
@@ -391,7 +419,7 @@ body.brief-open { overflow: hidden; }
 
 /* ---------- 打印：不印导航和行情条；打印早报时只印弹窗内容 ---------- */
 @media print {
-  .site-header, .gep-ticker, .cmdk-backdrop, .brief-btn, .brief-acts { display: none !important; }
+  .site-header, .gep-ticker, .cmdk-backdrop, .kbd-backdrop, .brief-btn, .brief-acts { display: none !important; }
   body { background: #fff; color: #000; }
   .card { box-shadow: none; break-inside: avoid; }
   body.brief-open > *:not(.brief-backdrop) { display: none !important; }

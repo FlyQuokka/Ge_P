@@ -13,7 +13,7 @@
 <script src="assets/i18n.js?v=2"></script>
 <title data-en="World news">全球新闻</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <style>
   :root {
     --page-max: 1280px;
@@ -135,10 +135,72 @@
   .radar .bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
   .radar .bar i { display: block; height: 100%; background: var(--c-blue); border-radius: 4px; }
   .radar b { font-family: var(--mono); font-weight: 600; text-align: right; font-size: 12px; }
+  /* 全球催化剂日历 */
+  .cal-filter { display: flex; gap: 0; margin: 0 0 8px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .cal-filter button {
+    flex: 1 1 0; min-width: 0; font: inherit; font-size: 12px; padding: 4px 6px; border: 0; border-right: 1px solid var(--border);
+    background: var(--surface); color: var(--ink-2); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .cal-filter button:last-child { border-right: 0; }
+  .cal-filter button:hover { color: var(--ink); background: var(--surface-2); }
+  .cal-filter button[aria-pressed="true"] { background: var(--c-blue-bg); color: var(--c-blue); font-weight: 600; }
+  .cal-filter button small { font-family: var(--mono); font-size: 10.5px; opacity: .8; margin-left: 4px; }
   ul.side-cal { list-style: none; margin: 0; padding: 0; font-size: 13px; }
-  ul.side-cal li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--grid); align-items: center; }
+  ul.side-cal li { padding: 7px 0; border-bottom: 1px solid var(--grid); }
   ul.side-cal li:last-child { border-bottom: 0; }
-  ul.side-cal .d { color: var(--ink-2); font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+  ul.side-cal li.cal-ev { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 6px; align-items: start; }
+  ul.side-cal .d { color: var(--ink-2); font-family: var(--mono); font-size: 11.5px; white-space: nowrap; }
+  .imp { display: inline-flex; gap: 2px; padding-top: 5px; }
+  .imp i { width: 5px; height: 5px; border-radius: 50%; background: var(--c-red); }
+  .imp.imp2 i { background: var(--c-amber); }
+  .imp.imp2 i:last-child { background: transparent; box-shadow: inset 0 0 0 1px var(--axis); }
+  .cal-body { min-width: 0; }
+  .cal-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cal-top .badge { margin-left: auto; }
+  .cpill { font-size: 10.5px; font-weight: 600; padding: 0 6px; border-radius: 3px; line-height: 1.7; letter-spacing: .02em; white-space: nowrap; }
+  .cpill.c-cb { color: var(--t-cb); background: var(--t-cb-bg); }
+  .cpill.c-macro { color: var(--t-fin); background: var(--t-fin-bg); }
+  .cpill.c-geo { color: var(--t-pol); background: var(--t-pol-bg); }
+  .cal-title { margin-top: 2px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+  .cal-title a { color: var(--ink); text-decoration: none; }
+  .cal-title a:hover { color: var(--c-blue); text-decoration: underline; }
+  .cal-note { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cal-more {
+    display: block; width: 100%; margin-top: 6px; font: inherit; font-size: 12.5px; padding: 5px 0; border-radius: 6px;
+    border: 1px dashed var(--border); background: none; color: var(--ink-2); cursor: pointer;
+  }
+  .cal-more:hover { color: var(--c-blue); border-color: var(--c-blue); }
+  .cal-more[hidden] { display: none; }
+  .cal-foot { margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); }
+
+  /* 地区筛选 */
+  .regions { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .regions button {
+    font: inherit; font-size: 12.5px; padding: 3px 10px; border-radius: 4px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--ink-2); cursor: pointer; white-space: nowrap;
+  }
+  .regions button:hover { color: var(--ink); border-color: var(--axis); }
+  .regions button[aria-pressed="true"] { background: var(--c-blue); border-color: var(--c-blue); color: #fff; }
+  .regions button small { font-size: 11px; opacity: .8; margin-left: 4px; font-family: var(--mono); }
+
+  /* 只看高影响 */
+  .hi-btn {
+    font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--ink-2); cursor: pointer; white-space: nowrap;
+  }
+  .hi-btn:hover { color: var(--ink); border-color: var(--c-red); }
+  .hi-btn[aria-pressed="true"] { background: var(--c-red-bg); color: var(--c-red); border-color: var(--c-red); font-weight: 600; }
+
+  /* 高影响标记、收藏按钮 */
+  .tag.hi { background: var(--c-red); color: #fff; font-weight: 700; font-size: 10.5px; letter-spacing: .04em; border-radius: 3px; padding: 0 6px; }
+  .meta .bm {
+    margin-left: auto; font: inherit; font-size: 11.5px; padding: 1px 8px; border-radius: 4px; border: 1px solid transparent;
+    background: none; color: var(--muted); cursor: pointer; white-space: nowrap; line-height: 1.6;
+  }
+  .meta .bm:hover { color: var(--c-amber); border-color: var(--border); }
+  .meta .bm[aria-pressed="true"] { color: var(--c-amber); background: var(--c-amber-bg); font-weight: 600; }
+  .tabs button.tab-saved { border-style: dashed; }
+  .tabs button.tab-saved[aria-pressed="true"] { border-style: solid; }
   .badge { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--c-amber-bg); color: var(--c-amber); white-space: nowrap; }
   .badge.soon { background: var(--c-red-bg); color: var(--c-red); }
   .rate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
@@ -172,6 +234,8 @@
   @media (max-width: 560px) {
     .filters { position: static; padding: 12px; }
     .tabs button { font-size: 13px; padding: 5px 10px; }
+    .regions button { font-size: 12px; padding: 3px 8px; }
+    .hi-btn { font-size: 12.5px; }
     .item { grid-template-columns: 1fr; gap: 2px; }
     .item .when { padding-top: 0; }
     .item.dec { padding-left: 6px; padding-right: 4px; }
@@ -185,7 +249,7 @@
 <body>
 <header class="site-header" id="siteHeader" data-page="news"></header>
 <script src="assets/tools.js?v=17"></script>
-<script src="assets/site.js?v=10"></script>
+<script src="assets/site.js?v=11"></script>
 <main>
   <h1 data-en="World news">全球新闻</h1>
   <p class="sub" data-en="Top stories, politics, business and central bank rate decisions from around the world. Only sources that allow reuse are included (Wikipedia's daily news summaries, UN News, the WTO and central banks' own websites), updated automatically every 3 hours. Each entry shows the headline, source, time and a short summary; follow the link for the full story.">世界各地的热点、政治、财经和各国央行的利率决定。只收录允许转载的来源（维基百科每天的要闻、联合国新闻、世贸组织、各国央行官网），每 3 小时自动更新；每条只放标题、来源、时间和简短摘要，点标题看原文。</p>
@@ -195,6 +259,7 @@
   <div class="news-main">
   <div class="card filters">
     <div class="tabs" id="tabs" role="group" aria-label="类别" data-en-aria-label="Category"></div>
+    <div class="regions" id="regionBar" role="group" aria-label="地区" data-en-aria-label="Region"></div>
     <div class="themes" id="themeBar" role="group" aria-label="话题雷达" data-en-aria-label="Topic radar"></div>
     <div class="row2">
       <input type="search" id="q" placeholder="搜索：标题、来源、话题" data-en-placeholder="Search headlines, sources, topics" aria-label="搜索" data-en-aria-label="Search">
@@ -204,6 +269,7 @@
       <div class="seg" id="langSel" role="group" aria-label="语言" data-en-aria-label="Language">
         <button type="button" data-v="all" data-en="Any language">中英都看</button><button type="button" data-v="zh" data-en="Chinese">中文</button><button type="button" data-v="en">English</button>
       </div>
+      <button type="button" id="hiOnlyBtn" class="hi-btn" aria-pressed="false" data-en="🔥 High impact">🔥 只看高影响</button>
     </div>
   </div>
 
@@ -235,8 +301,11 @@
       <div class="radar" id="radarBox"></div>
     </div>
     <div class="card">
-      <h2><span data-en="Upcoming CB Meetings">接下来央行议息</span><a href="fx.html" data-en="Calendar">日程</a></h2>
+      <h2><span data-en="Global Catalyst Calendar">全球催化剂日历</span><a href="fx.html" data-en="CB calendar">议息日程</a></h2>
+      <div class="cal-filter" id="calFilter" role="group" aria-label="日历分类" data-en-aria-label="Calendar category"></div>
       <ul class="side-cal" id="sideCal"></ul>
+      <button type="button" id="calMore" class="cal-more" aria-expanded="false" hidden></button>
+      <p class="cal-foot" data-en="Perth dates. Central bank dates come from the currencies page; other events follow past schedules where marked “est.” — check official announcements.">珀斯日期。央行议息来自汇率页日程；其他大事标「约」的是按往年惯例推算，以官方公布为准。</p>
     </div>
     <div class="card">
       <h2><span data-en="Policy Rates">主要央行利率速览</span><a href="rates.html" data-en="Rates page">利率页</a></h2>
@@ -279,6 +348,6 @@
   </footer>
 </main>
 <script src="assets/apply_lang.js?v=1"></script>
-<script src="assets/pages/news.js?v=4"></script>
+<script src="assets/pages/news.js?v=5"></script>
 </body>
 </html>

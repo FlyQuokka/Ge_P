@@ -9,9 +9,83 @@ const TZ = "Australia/Perth";
 const KEY = "ge_p_news";
 
 // ---------- 设置（存在浏览器里） ----------
-const TABS = ["all", "hot", "politics", "finance", "cb"];
+const TABS = ["all", "hot", "politics", "finance", "cb", "saved"];
 const RANGES = [1, 3, 7, 99];
-const st = { tab: "all", range: 7, lang: "all", cbKind: "all", q: "", theme: "" };
+const st = { tab: "all", range: 7, lang: "all", cbKind: "all", q: "", theme: "", region: "all", hiOnly: false, calF: "all" };
+
+// ---------- 地区：按来源、央行和中英文关键词归到 6 个地区（一条可以属于几个） ----------
+// 每个地区：[中文名, 英文名, 来源, 央行代码, 不分大小写的英文词, 分大小写的缩写（可为 null）, 中文词]
+const REGIONS = {
+  us: ["美国", "US", ["fed"], ["US"], /\b(united states|america|american|wall street|washington|white house|congress|senate|treasur(y|ies)|federal reserve|fomc|s&p 500|nasdaq|dow jones|trump)\b/i, /\b(US|USA|U\.S\.|Fed|USD)\b/, /美国|美联储|华尔街|华盛顿|白宫|国会|美债|美元|标普|纳斯达克|纳指|道琼斯/],
+  cn: ["中国", "China", [], ["CN", "HK"], /\b(china|chinese|beijing|shanghai|shenzhen|hong kong|taiwan|yuan|renminbi|pboc|hang seng|xi jinping)\b/i, /\b(PBOC|CNY|PRC)\b/, /中国|北京|上海|深圳|香港|台湾|人民币|人民银行|央行LPR|恒生|上证|国务院/],
+  au: ["澳洲", "Australia", ["rba"], ["AU"], /\b(australian?|perth|sydney|melbourne|brisbane|adelaide|canberra|iron ore|albanese)\b/i, /\b(RBA|AUD|ASX)\b/, /澳洲|澳大利亚|澳储行|澳元|珀斯|悉尼|墨尔本|布里斯班|阿德莱德|堪培拉|铁矿/],
+  eu: ["欧洲", "Europe", ["ecb", "boe", "snb"], ["EA", "GB", "CH"], /\b(europe|european|eurozone|euro area|britain|british|england|london|germany|german|france|french|italy|italian|spain|brussels|ukrain\w*|russia\w*|kremlin|nato|switzerland|swiss|gilts?|euro stoxx)\b/i, /\b(EU|UK|ECB|BoE|SNB|EUR|GBP)\b/, /欧洲|欧盟|欧元|英国|英格兰|伦敦|德国|法国|意大利|西班牙|布鲁塞尔|乌克兰|俄罗斯|俄乌|北约|瑞士/],
+  apac: ["亚太", "APAC", ["boj", "rbnz"], ["JP", "NZ", "KR"], /\b(japan|japanese|tokyo|yen|nikkei|korea|korean|seoul|kospi|india|indian|new zealand|asean|indonesia|vietnam|thailand|philippines|singapore|malaysia|pacific)\b/i, /\b(BoJ|RBNZ|JPY|NZD|OCR)\b/, /日本|东京|日元|日经|韩国|首尔|朝鲜|印度|新西兰|东盟|印尼|印度尼西亚|越南|泰国|菲律宾|新加坡|马来西亚|太平洋/],
+  me: ["中东", "Middle East", [], [], /\b(middle east|gaza|israel\w*|iran\w*|saudi|opec\+?|red sea|houthis?|yemen|syria\w*|lebanon|hezbollah|hamas|iraq\w*|qatar|emirates|dubai|tehran|west bank|strait of hormuz)\b/i, /\b(UAE|OPEC)\b/, /中东|加沙|以色列|伊朗|沙特|欧佩克|红海|胡塞|也门|叙利亚|黎巴嫩|真主党|哈马斯|伊拉克|卡塔尔|阿联酋|迪拜|霍尔木兹/]
+};
+const REGION_KEYS = Object.keys(REGIONS);
+const REGION_ALL = ["全球", "Global"];
+function classifyRegions(x) {
+  if (x._rg) return x._rg;
+  const s = [x.title, x.title_en, x.sum, x.sum_en, x.topic].filter(Boolean).join(" ");
+  x._rg = REGION_KEYS.filter(k => {
+    const [, , srcs, banks, en, caps, zh] = REGIONS[k];
+    return srcs.includes(x.src) || banks.includes(x.bank) || en.test(s) || (caps && caps.test(s)) || zh.test(s);
+  });
+  return x._rg;
+}
+
+// ---------- 高影响信号：利率决定、本站的大涨大跌、安理会、战争停火、制裁关税、世贸争端、全国大选、RBA/FOMC 重要声明 ----------
+const HI_EN = /\b(security council|wars?|ceasefire|truce|invasion|invades?|airstrikes?|missile strikes?|sanctions?|tariffs?|trade war|(general|presidential|parliamentary|national|federal|legislative|snap) elections?|monetary policy (decision|statement)|rate decision)\b/i;
+const HI_CAPS = /\b(FOMC|UNSC)\b/;
+const HI_ZH = /安理会|战争|开战|停火|停战|入侵|空袭|制裁|关税|贸易战|大选|总统选举|议会选举|国会选举|议息|利率决定|货币政策声明/;
+function isHighImpact(x) {
+  if (x._hi != null) return x._hi;
+  const s = [x.title, x.title_en, x.sum, x.sum_en, x.topic].filter(Boolean).join(" ");
+  let hi = !!x.dec
+    || (x.src === "site" && x.kind === "market" && !String(x.id || "").startsWith("mkt-day-"))
+    || (x.kind !== "speech" && (HI_EN.test(s) || HI_CAPS.test(s) || HI_ZH.test(s)))
+    || (x.src === "wto" && /\b(disputes?|panel|appellate)\b/i.test(s))
+    || (/\bWTO\b/.test(s) && /\bdisputes?\b/i.test(s)) || /世贸.{0,12}争端|争端.{0,12}世贸/.test(s)
+    || ((x.src === "rba" || x.src === "fed") && x.kind !== "speech" && /\b(monetary policy|statement|decision|minutes)\b/i.test(s));
+  x._hi = hi;
+  return hi;
+}
+
+// ---------- 收藏：整条快照存在浏览器里，超过 7 天滚动窗口也还在 ----------
+const SAVED_KEY = "ge_p_news_saved_v1";
+const SAVED_MAX = 300;
+const SNAP_FIELDS = ["id", "src", "kind", "lang", "cat", "d", "t", "k", "title", "title_en", "sum", "sum_en", "url", "topic", "topic_url", "via", "dec", "bank", "sec"];
+const keyOf = x => String(x.id || `${x.src}|${x.k || x.d}|${x.title}`);
+function snapshot(x) {
+  const o = {};
+  for (const f of SNAP_FIELDS) if (x[f] != null) o[f] = x[f];
+  o.savedAt = new Date().toISOString();
+  return o;
+}
+function loadSaved() {
+  try {
+    const a = JSON.parse(localStorage.getItem(SAVED_KEY));
+    if (!Array.isArray(a)) return [];
+    return a.filter(x => x && typeof x === "object" && typeof x.title === "string" && Array.isArray(x.cat) && typeof x.d === "string")
+      .map(x => { const o = {}; for (const f of SNAP_FIELDS.concat("savedAt")) if (x[f] != null) o[f] = x[f]; o.cat = o.cat.filter(c => typeof c === "string"); if (!Array.isArray(o.via)) delete o.via; return o; })
+      .slice(0, SAVED_MAX);
+  } catch (e) { return []; }
+}
+let SAVED = loadSaved();
+const savedKeys = () => new Set(SAVED.map(keyOf));
+let SAVED_SET = savedKeys();
+function storeSaved() {
+  SAVED_SET = savedKeys();
+  // 不存页面算出来的缓存（_hay、_th、_rg、_hi）
+  try { localStorage.setItem(SAVED_KEY, JSON.stringify(SAVED, (k, v) => k.charAt(0) === "_" ? undefined : v)); } catch (e) {}
+}
+function toggleSaved(x) {
+  const k = keyOf(x);
+  if (SAVED_SET.has(k)) SAVED = SAVED.filter(s => keyOf(s) !== k);
+  else SAVED = [snapshot(x), ...SAVED].slice(0, SAVED_MAX);
+  storeSaved();
+}
 
 // ---------- 话题雷达：按关键词把新闻归到 6 个话题（一条可以属于几个） ----------
 // 每个话题：[中文名, 英文名, 不分大小写的英文词, 分大小写的缩写（可为 null）, 中文词]
@@ -55,13 +129,16 @@ try {
   if (RANGES.includes(o.range)) st.range = o.range;
   if (["all", "zh", "en"].includes(o.lang)) st.lang = o.lang;
   if (["dec", "all", "speech"].includes(o.cbKind)) st.cbKind = o.cbKind;
+  if (o.region === "all" || REGION_KEYS.includes(o.region)) st.region = o.region;
+  if (typeof o.hiOnly === "boolean") st.hiOnly = o.hiOnly;
+  if (["all", "cb", "macro"].includes(o.calF)) st.calF = o.calF;
 } catch (e) {}
 const h0 = location.hash.replace("#", "");
 if (TABS.includes(h0)) st.tab = h0;
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ tab: st.tab, range: st.range, lang: st.lang, cbKind: st.cbKind, theme: st.theme })); } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ tab: st.tab, range: st.range, lang: st.lang, cbKind: st.cbKind, theme: st.theme, region: st.region, hiOnly: st.hiOnly, calF: st.calF })); } catch (e) {} };
 
 // ---------- 名称 ----------
-const TAB_NAME = { all: ["全部", "All"], hot: ["热点", "Top stories"], politics: ["政治", "Politics"], finance: ["财经", "Business"], cb: ["央行利率", "Central banks"] };
+const TAB_NAME = { all: ["全部", "All"], hot: ["热点", "Top stories"], politics: ["政治", "Politics"], finance: ["财经", "Business"], cb: ["央行利率", "Central banks"], saved: ["★ 收藏", "★ Saved"] };
 const CAT_NAME = { hot: ["热点", "Top"], politics: ["政治", "Politics"], finance: ["财经", "Business"], cb: ["央行", "Central bank"] };
 const SEC_NAME = {
   conflict: ["冲突和袭击", "Armed conflicts"], politics: ["政治和选举", "Politics and elections"], intl: ["国际关系", "International relations"],
@@ -121,7 +198,7 @@ function wikiDayUrl(x) {
 }
 
 // ---------- 数据 ----------
-let NEWS = null, RATES = null, CAL = null;
+let NEWS = null, RATES = null, CAL = null, MACRO = null;
 const get = url => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 
 const title = x => (GEP.en && x.title_en) ? x.title_en : x.title;
@@ -154,6 +231,18 @@ function inRange(x) {
 const inLang = x => st.lang === "all" || x.lang === "both" || x.lang === st.lang;
 const inQuery = x => !st.q || hay(x).includes(st.q);
 const inTheme = x => !st.theme || classifyThemes(x).includes(st.theme);
+const inRegion = x => st.region === "all" || classifyRegions(x).includes(st.region);
+const inHi = x => !st.hiOnly || isHighImpact(x);
+
+// 当前要看的那一堆：「收藏」标签看浏览器里存的快照，其他标签看新闻数据
+const pool = () => st.tab === "saved" ? SAVED : NEWS.items;
+// 全部筛选条件；skip 里写上的那一项不看（用来算各个按钮上的数字）。收藏不受类别和时间范围限制
+function pass(x, skip) {
+  skip = skip || {};
+  if (st.tab !== "saved" && !skip.tab && !inTab(x, st.tab)) return false;
+  if (st.tab !== "saved" && !inRange(x)) return false;
+  return inLang(x) && inQuery(x) && (skip.theme || inTheme(x)) && (skip.region || inRegion(x)) && (skip.hi || inHi(x));
+}
 
 // 搜索词标黄：先在原文里找位置，再分段转义（不会把转义后的符号拆开）
 function hl(text) {
@@ -167,16 +256,29 @@ function hl(text) {
 
 // ---------- 画 ----------
 function renderTabs() {
-  const base = NEWS.items.filter(x => inRange(x) && inLang(x) && inQuery(x) && inTheme(x));
+  const base = NEWS.items.filter(x => inRange(x) && inLang(x) && inQuery(x) && inTheme(x) && inRegion(x) && inHi(x));
   $("tabs").innerHTML = TABS.map(t => {
     // 没停在「央行利率」标签时，cbKind 控件是隐藏的，计数按全部央行新闻算，免得之前选的「只看利率决定/官员讲话」悄悄影响数字
-    const n = base.filter(x => t === "cb" && st.tab !== "cb" ? (x.cat.includes("cb") && x.kind !== "speech") : inTab(x, t)).length;
-    return `<button type="button" data-v="${t}" aria-pressed="${t === st.tab}">${esc(nm(TAB_NAME[t]))}<small>${n}</small></button>`;
+    const n = t === "saved" ? SAVED.length
+      : base.filter(x => t === "cb" && st.tab !== "cb" ? (x.cat.includes("cb") && x.kind !== "speech") : inTab(x, t)).length;
+    return `<button type="button" data-v="${t}" aria-pressed="${t === st.tab}"${t === "saved" ? ' class="tab-saved"' : ""}>${esc(nm(TAB_NAME[t]))}<small>${n}</small></button>`;
   }).join("");
 }
-// 话题按钮条和右边的热度雷达：数字按当前类别、时间、语言、搜索算（不受已选话题影响）
+// 地区按钮：数字按其他所有条件算（不受已选地区影响）
+function renderRegions() {
+  const base = pool().filter(x => pass(x, { region: true }));
+  const n = { all: base.length };
+  for (const k of REGION_KEYS) n[k] = 0;
+  for (const x of base) for (const k of classifyRegions(x)) n[k]++;
+  $("regionBar").innerHTML = ["all", ...REGION_KEYS].map(k =>
+    `<button type="button" data-v="${k}" aria-pressed="${st.region === k}">${esc(nm(k === "all" ? REGION_ALL : REGIONS[k]))}<small>${n[k]}</small></button>`).join("");
+  const hb = $("hiOnlyBtn");
+  hb.setAttribute("aria-pressed", String(st.hiOnly));
+  hb.textContent = st.hiOnly ? T("🔥 只看高影响 ✓", "🔥 High impact ✓") : T("🔥 只看高影响", "🔥 High impact");
+}
+// 话题按钮条和右边的热度雷达：数字按当前类别、时间、语言、搜索、地区算（不受已选话题影响）
 function renderThemes() {
-  const base = NEWS.items.filter(x => inTab(x, st.tab) && inRange(x) && inLang(x) && inQuery(x));
+  const base = pool().filter(x => pass(x, { theme: true }));
   const n = {};
   for (const k of THEME_KEYS) n[k] = 0;
   for (const x of base) for (const k of classifyThemes(x)) n[k]++;
@@ -190,11 +292,13 @@ function pressSeg(id, v) { document.querySelectorAll(`#${id} button`).forEach(b 
 
 const PAGE = 150;
 let shown = PAGE;
+const ITEM_BY_KEY = new Map();   // 收藏按钮 → 那一条（每次画列表时重建）
 function itemHtml(x) {
   const url = safeUrl(x.url);
   const local = url && isLocal(url);
   const t = title(x), s = summary(x);
   const tags = [];
+  if (isHighImpact(x)) tags.push(`<span class="tag hi" title="${esc(T("高影响：利率决定、大涨大跌、战争停火、制裁关税、大选等", "High impact: rate decisions, big market moves, war/ceasefire, sanctions/tariffs, elections"))}">${esc(T("高影响", "HIGH"))}</span>`);
   tags.push(`<span>${esc(nm(SRC_NAME[x.src] || [x.src, x.src]))}</span>`);
   if (x.dec) tags.push(`<span class="tag dec">${esc(T("利率决定", "Rate decision"))}</span>`);
   for (const c of ["politics", "finance", "cb"]) if (x.cat.includes(c) && !(c === "cb" && x.dec)) tags.push(`<span class="tag t-${c}">${esc(nm(CAT_NAME[c]))}</span>`);
@@ -216,10 +320,13 @@ function itemHtml(x) {
   }
   if (x.src === "wiki_en" || x.src === "wiki_zh") via.push(`<a href="${esc(wikiDayUrl(x))}" target="_blank" rel="noopener noreferrer">${esc(T("维基百科这一天", "Wikipedia for this day"))}</a> · CC BY-SA`);
   const assets = detectAssets(x).map(a => { const u = safeUrl(a[2]); return u ? `<a href="${esc(u)}">${esc(T(a[0], a[1]))} →</a>` : ""; }).join("");
+  const key = keyOf(x), on = SAVED_SET.has(key);
+  ITEM_BY_KEY.set(key, x);
+  const bm = `<button type="button" class="bm" data-bm="${esc(key)}" aria-pressed="${on}" title="${esc(on ? T("取消收藏", "Remove from saved") : T("收藏到本机（超过 7 天也还在）", "Save on this device (kept past 7 days)"))}">${esc(on ? T("★ 已收藏", "★ Saved") : T("☆ 收藏", "☆ Save"))}</button>`;
   return `<article class="item${x.dec ? " dec" : ""}">
     <div class="when">${esc(when)}</div>
     <div class="body">
-      <div class="meta">${tags.join("")}</div>
+      <div class="meta">${tags.join("")}${bm}</div>
       <h3>${head}</h3>
       ${s ? `<p class="sum">${hl(s)}</p>` : ""}
       ${via.length ? `<p class="via">${via.join(" · ")}</p>` : ""}
@@ -229,7 +336,8 @@ function itemHtml(x) {
 }
 
 function renderList() {
-  const list = NEWS.items.filter(x => inTab(x, st.tab) && inRange(x) && inLang(x) && inQuery(x) && inTheme(x));
+  ITEM_BY_KEY.clear();
+  const list = pool().filter(x => pass(x));
   // 先按珀斯日期倒序、再按“有准确时间在前、时间倒序”排好全局顺序，再分页切片，避免把有时间戳的条目挤出分页或乱序
   list.sort((a, b) => (itemDay(b) || "").localeCompare(itemDay(a) || "") || (b.t ? 1 : 0) - (a.t ? 1 : 0) || (b.k || "").localeCompare(a.k || ""));
   const dayTotals = new Map();
@@ -250,9 +358,16 @@ function renderList() {
     h += `<div class="day-head"><span>${esc(dayLabel(d))}</span><small>${esc(cnt)}</small></div>`;
     h += arr.map(itemHtml).join("");
   }
-  if (!list.length) {
+  if (!list.length && st.tab === "saved") {
+    h = `<p class="empty">${esc(!SAVED.length
+      ? T("还没有收藏。点任意一条新闻右上角的「☆ 收藏」，它就会存在这台设备的浏览器里，过了 7 天也不会消失。",
+          "Nothing saved yet. Tap “☆ Save” at the top right of any story to keep it in this browser — it stays even after it drops out of the 7-day window.")
+      : T("收藏里没有符合当前筛选（搜索、地区、话题、语言、高影响）的新闻。放宽条件看看。",
+          "No saved stories match the current filters (search, region, topic, language, high impact). Try loosening them."))}</p>`;
+  } else if (!list.length) {
     const moreInAll = st.tab === "cb" && st.range < 99 && NEWS.items.some(x => inTab(x, "cb") && inLang(x) && inQuery(x));
-    h = `<p class="empty">${esc(st.theme ? T("这个话题在当前条件下没有新闻。点「全部话题」或放宽时间范围看看。", "No news on this topic with the current filters. Pick “All topics” or a longer time range.")
+    h = `<p class="empty">${esc(st.hiOnly || st.region !== "all" ? T("当前地区 / 高影响筛选下没有新闻。点「全球」或关掉「只看高影响」看看。", "No news with the current region / high-impact filter. Pick “Global” or turn off “High impact”.")
+                                  : st.theme ? T("这个话题在当前条件下没有新闻。点「全部话题」或放宽时间范围看看。", "No news on this topic with the current filters. Pick “All topics” or a longer time range.")
                                   : st.q ? T("没有找到相关的新闻。换个词，或者把时间范围放宽一点。", "Nothing matches. Try another word or a longer time range.")
                                   : moreInAll ? T("这几天没有央行消息；央行消息保留 45 天，点上面“全部”可以查看更早的利率决定。", "No central bank news in this window; central bank items are kept for 45 days — pick “All” above to see earlier decisions.")
                                               : T("这段时间里这一类没有新闻。把时间范围放宽一点看看。", "No news in this category for this period. Try a longer time range."))}</p>`;
@@ -286,17 +401,61 @@ function renderStatus() {
 // 右边：接下来 5 次议息（珀斯日期 + 倒计时）、主要央行利率
 const SIDE_AREAS = [["AU", "澳洲", "AU"], ["US", "美国", "US"], ["EA", "欧元区", "Euro area"], ["GB", "英国", "UK"],
   ["JP", "日本", "Japan"], ["CN", "中国", "China"], ["NZ", "新西兰", "NZ"], ["CA", "加拿大", "Canada"]];
+// ---------- 全球催化剂日历：央行议息（汇率页日程）+ 时政宏观大事（data/news/macro_calendar.json） ----------
+const CAL_REGION = { RBA: "au", Fed: "us", ECB: "eu", PBOC: "cn" };
+const CAT_PILL = { cb: ["央行", "CB"], macro: ["宏观", "Macro"], geo: ["时政", "Geo"] };
+const CAL_F = [["all", "全部", "All"], ["cb", "央行", "CB"], ["macro", "时政宏观", "Macro/Geo"]];
+const CAL_SHOW = 6, CAL_MAX = 16;
+let calOpen = false;
+function calEvents() {
+  const t0 = todayP(), out = [];
+  for (const e of (CAL && CAL.events) || []) {
+    if (!e || !e.utc || isNaN(Date.parse(e.utc))) continue;
+    const d = perthDay(e.utc);
+    if (d < t0) continue;
+    const b = CAL_BANK[e.bank] || [String(e.bank), String(e.bank)];
+    out.push({ date: d, time: perthTime(e.utc), sort: e.utc, cat: "cb", impact: 3, region: CAL_REGION[e.bank] || "global", approx: !!e.approx,
+      zh: `${b[0]}议息`, en: `${b[1]} rate decision`, note_zh: "央行利率决定（来自汇率页日程）", note_en: "Central bank rate decision (from the currencies page calendar)", link: "rates.html" });
+  }
+  for (const e of (MACRO && MACRO.events) || []) {
+    if (!e || !/^\d{4}-\d{2}-\d{2}$/.test(e.date || "") || e.date < t0 || typeof e.zh !== "string" || typeof e.en !== "string") continue;
+    out.push({ date: e.date, time: "", sort: e.date + "T23:59", cat: CAT_PILL[e.cat] ? e.cat : "macro", impact: e.impact === 3 ? 3 : 2,
+      region: e.region, approx: !!e.approx, zh: e.zh, en: e.en, note_zh: e.note_zh || "", note_en: e.note_en || "", link: e.link || null });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date) || b.impact - a.impact || a.sort.localeCompare(b.sort));
+}
+function renderCal() {
+  if (!CAL && !MACRO) { $("sideCal").innerHTML = `<li class="muted">—</li>`; $("calMore").hidden = true; return; }
+  const all = calEvents(), t0 = todayP();
+  const inF = e => st.calF === "all" || (st.calF === "cb" ? e.cat === "cb" : e.cat !== "cb");
+  const cnt = { all: all.length, cb: all.filter(e => e.cat === "cb").length, macro: all.filter(e => e.cat !== "cb").length };
+  $("calFilter").innerHTML = CAL_F.map(([v, zh, en]) => `<button type="button" data-v="${v}" aria-pressed="${st.calF === v}">${esc(T(zh, en))}<small>${cnt[v]}</small></button>`).join("");
+  const list = all.filter(inF).slice(0, CAL_MAX);
+  const vis = calOpen ? list : list.slice(0, CAL_SHOW);
+  $("sideCal").innerHTML = vis.length ? vis.map(e => {
+    const n = Math.round((Date.parse(e.date) - Date.parse(t0)) / 864e5);
+    const badge = n <= 0 ? T("今天", "Today") : n === 1 ? T("明天", "Tomorrow") : T(`${n} 天后`, `in ${n}d`);
+    const u = safeUrl(e.link);
+    const name = T(e.zh, e.en), note = T(e.note_zh, e.note_en);
+    const head = u ? `<a href="${esc(u)}">${esc(name)}</a>` : esc(name);
+    const when = shortDay(e.date) + (e.time ? " " + e.time : "") + (e.approx ? T("（约）", " (est.)") : "");
+    const impLbl = e.impact === 3 ? T("影响：高", "Impact: high") : T("影响：中", "Impact: medium");
+    return `<li class="cal-ev">
+      <span class="imp imp${e.impact}" role="img" aria-label="${esc(impLbl)}" title="${esc(impLbl)}"><i></i><i></i><i></i></span>
+      <div class="cal-body">
+        <div class="cal-top"><span class="cpill c-${e.cat}">${esc(nm(CAT_PILL[e.cat]))}</span><span class="d">${esc(when)}</span><span class="badge${n <= 1 ? " soon" : ""}">${esc(badge)}</span></div>
+        <div class="cal-title"${note ? ` title="${esc(note)}"` : ""}>${head}</div>
+        ${note ? `<div class="cal-note">${esc(note)}</div>` : ""}
+      </div>
+    </li>`;
+  }).join("") : `<li class="muted">${esc(T("这一类暂时没有日程", "No dates in this group yet"))}</li>`;
+  const more = $("calMore");
+  more.hidden = list.length <= CAL_SHOW;
+  more.textContent = calOpen ? T("收起", "Show less") : T(`展开更多（${list.length - CAL_SHOW}）`, `Show more (${list.length - CAL_SHOW})`);
+  more.setAttribute("aria-expanded", String(calOpen));
+}
 function renderSide() {
-  if (CAL) {
-    const now = Date.now(), t0 = todayP();
-    const next = (CAL.events || []).filter(e => Date.parse(e.utc) > now).sort((a, b) => Date.parse(a.utc) - Date.parse(b.utc)).slice(0, 5);
-    $("sideCal").innerHTML = next.length ? next.map(e => {
-      const d = perthDay(e.utc);
-      const n = Math.round((Date.parse(d) - Date.parse(t0)) / 864e5);
-      const badge = n <= 0 ? T("今天", "Today") : n === 1 ? T("明天", "Tomorrow") : T(`${n} 天后`, `in ${n}d`);
-      return `<li><b>${esc(nm(CAL_BANK[e.bank] || [e.bank, e.bank]))}</b><span class="d">${esc(shortDay(d) + " " + perthTime(e.utc) + (e.approx ? T("（推算）", " (est.)") : ""))}</span><span class="badge${n <= 1 ? " soon" : ""}">${esc(badge)}</span></li>`;
-    }).join("") : `<li>${esc(T("暂时没有日程", "No dates yet"))}</li>`;
-  } else $("sideCal").innerHTML = `<li class="muted">—</li>`;
+  renderCal();
   const cells = RATES ? SIDE_AREAS.filter(([a]) => RATES[a]).map(([a, zh, en]) =>
     `<div><span>${esc(T(zh, en))}</span><b>${esc(rate(a, RATES[a].rate))}</b></div>`) : [];
   $("sideRates").innerHTML = cells.length ? cells.join("") : `<div>—</div>`;
@@ -337,6 +496,7 @@ function renderCb() {
 
 function renderAll() {
   renderTabs();
+  renderRegions();
   renderThemes();
   pressSeg("range", st.range);
   pressSeg("langSel", st.lang);
@@ -357,8 +517,38 @@ $("cbKind").addEventListener("click", e => { const b = e.target.closest("button"
 let qT = null;
 $("q").addEventListener("input", () => {
   clearTimeout(qT);
-  qT = setTimeout(() => { st.q = $("q").value.trim().toLowerCase(); shown = PAGE; renderTabs(); renderThemes(); renderList(); }, 150);
+  qT = setTimeout(() => { st.q = $("q").value.trim().toLowerCase(); shown = PAGE; renderTabs(); renderRegions(); renderThemes(); renderList(); }, 150);
 });
+$("regionBar").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const v = b.dataset.v;
+  st.region = v !== "all" && v === st.region ? "all" : (v === "all" || REGION_KEYS.includes(v) ? v : "all");
+  shown = PAGE; save(); renderAll();
+});
+$("hiOnlyBtn").addEventListener("click", () => { st.hiOnly = !st.hiOnly; shown = PAGE; save(); renderAll(); });
+// 收藏按钮：用事件委托，不在 HTML 里写 onclick
+$("list").addEventListener("click", e => {
+  const b = e.target.closest("button.bm"); if (!b) return;
+  const x = ITEM_BY_KEY.get(b.dataset.bm); if (!x) return;
+  toggleSaved(x);
+  renderTabs();
+  if (st.tab === "saved") { renderRegions(); renderThemes(); renderList(); return; }
+  const on = SAVED_SET.has(b.dataset.bm);
+  b.setAttribute("aria-pressed", String(on));
+  b.textContent = on ? T("★ 已收藏", "★ Saved") : T("☆ 收藏", "☆ Save");
+  b.title = on ? T("取消收藏", "Remove from saved") : T("收藏到本机（超过 7 天也还在）", "Save on this device (kept past 7 days)");
+});
+// 别的标签页改了收藏，这里跟着更新
+window.addEventListener("storage", e => {
+  if (e.key !== SAVED_KEY || !NEWS) return;
+  SAVED = loadSaved(); SAVED_SET = savedKeys(); renderAll();
+});
+$("calFilter").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (!CAL_F.some(f => f[0] === b.dataset.v)) return;
+  st.calF = b.dataset.v; calOpen = false; save(); renderCal();
+});
+$("calMore").addEventListener("click", () => { calOpen = !calOpen; renderCal(); });
 // 话题：按钮条和雷达都能点，再点一次取消
 const pickTheme = e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -381,8 +571,9 @@ $("more").addEventListener("click", () => { shown += PAGE; renderList(); });
   renderStatus();
   renderAll();
   // 央行一栏的数据（读不到也不影响新闻）
-  Promise.all([get("data/rates/summary.json").catch(() => null), get("data/fx/calendar.json").catch(() => null)]).then(([r, c]) => {
-    RATES = r && r.areas; CAL = c;
+  Promise.all([get("data/rates/summary.json").catch(() => null), get("data/fx/calendar.json").catch(() => null),
+    get("data/news/macro_calendar.json").catch(() => null)]).then(([r, c, m]) => {
+    RATES = r && r.areas; CAL = c; MACRO = m && Array.isArray(m.events) ? m : null;
     renderCb();
     renderSide();
   });

@@ -31,7 +31,8 @@
     "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
     "moon": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
     "chevron-up": '<path d="m6 15 6-6 6 6"/>',
-    "chevron-down": '<path d="m6 9 6 6 6-6"/>'
+    "chevron-down": '<path d="m6 9 6 6 6-6"/>',
+    "keyboard": '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9"/>'
   };
   GEP.icon = (name, cls) =>
     `<svg class="ic${cls ? " " + cls : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ` +
@@ -235,7 +236,8 @@
   const actionItems = () => [
     { g: "actions", icon: GEP.isDark && GEP.isDark() ? "sun" : "moon", title: T("切换深色 / 浅色", "Toggle dark / light theme"), run: toggleTheme, keys: "theme dark light 深色 浅色 主题 夜间" },
     { g: "actions", icon: "swap", title: en ? "切换到中文" : "Switch to English", sub: "中文 / EN", run: () => GEP.setLang && GEP.setLang(en ? "zh" : "en"), keys: "language lang 中文 english 语言 zh en" },
-    { g: "actions", icon: "candles", title: T("显示 / 收起行情条", "Toggle market ticker"), run: toggleTicker, keys: "ticker markets 行情 行情条" }
+    { g: "actions", icon: "candles", title: T("显示 / 收起行情条", "Toggle market ticker"), run: toggleTicker, keys: "ticker markets 行情 行情条" },
+    { g: "actions", icon: "keyboard", title: T("⌨️ 快捷键说明 (?)", "⌨️ Keyboard shortcuts (?)"), run: () => openKbd(), keys: "keyboard shortcuts hotkeys keys help 快捷键 键盘 帮助 ?" }
   ];
   const GROUPS = { pages: ["页面", "Pages"], stocks: ["股票", "Stocks"], suburbs: ["澳洲各区", "AU suburbs"], fx: ["汇率", "FX"], news: ["新闻", "News"], actions: ["快捷操作", "Quick actions"] };
 
@@ -367,17 +369,81 @@
   };
   GEP.openSearch = openCmd;
   header.querySelector("#cmdkBtn").addEventListener("click", openCmd);
+
+  // ---------- 快捷键说明（? 打开，Esc 或点背景关闭） ----------
+  let kbdEl = null, kbdPrevFocus = null;
+  const KBD_ROWS = () => [
+    [["⌘K", "/"], T("全站搜索", "Global search")],
+    [["T"], T("切换深色 / 浅色", "Toggle dark / light theme")],
+    [["B"], T("今日早报（首页）", "Daily brief (home page)")],
+    [["?"], T("快捷键说明", "Keyboard shortcuts")],
+    [["Esc"], T("关闭弹窗", "Close dialog")]
+  ];
+  const buildKbd = () => {
+    kbdEl = document.createElement("div");
+    kbdEl.className = "kbd-backdrop";
+    kbdEl.id = "kbdBackdrop";
+    kbdEl.hidden = true;
+    const or = `<span>${esc(T("或", "or"))}</span>`;
+    kbdEl.innerHTML =
+      `<div class="kbd-modal" id="kbdModal" role="dialog" aria-modal="true" aria-labelledby="kbdTitle">` +
+        `<div class="kbd-head"><h2 id="kbdTitle">${esc(T("⌨️ 快捷键", "⌨️ Keyboard shortcuts"))}</h2>` +
+          `<button type="button" class="kbd-x" id="kbdCloseBtn" aria-label="${esc(T("关闭", "Close"))}">✕</button></div>` +
+        `<ul class="kbd-list">${KBD_ROWS().map(([keys, desc]) =>
+          `<li><span class="kbd-desc">${esc(desc)}</span><span class="kbd-keys">${keys.map(k => `<kbd class="cmdk-kbd">${esc(k)}</kbd>`).join(or)}</span></li>`).join("")}</ul>` +
+        `<p class="kbd-foot">${esc(T("在输入框里打字时快捷键不起作用。Windows 上 ⌘K 是 Ctrl+K。", "Shortcuts are off while typing in a text box. On Windows, ⌘K is Ctrl+K."))}</p>` +
+      `</div>`;
+    document.body.appendChild(kbdEl);
+    kbdEl.addEventListener("mousedown", e => { if (e.target === kbdEl) closeKbd(); });
+    kbdEl.querySelector("#kbdCloseBtn").addEventListener("click", () => closeKbd());
+  };
+  const kbdOpen = () => !!(kbdEl && !kbdEl.hidden);
+  const openKbd = () => {
+    if (!kbdEl) buildKbd();
+    if (!kbdEl.hidden) return;
+    closeCmd();
+    kbdPrevFocus = document.activeElement;
+    kbdEl.hidden = false;
+    document.body.classList.add("kbd-open");
+    kbdEl.querySelector("#kbdCloseBtn").focus();
+  };
+  const closeKbd = () => {
+    if (!kbdOpen()) return;
+    kbdEl.hidden = true;
+    document.body.classList.remove("kbd-open");
+    if (kbdPrevFocus && kbdPrevFocus.focus) { try { kbdPrevFocus.focus(); } catch (e) {} }
+  };
+  GEP.openShortcuts = openKbd;
+  const isTyping = t => { const tag = t && t.tagName; return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || !!(t && t.isContentEditable); };
+  // 有没有弹窗开着（搜索框、今日早报、快捷键说明）
+  const anyModalOpen = () => !!document.querySelector(".cmdk-backdrop:not([hidden]), .brief-backdrop:not([hidden]), .kbd-backdrop:not([hidden])");
+
   document.addEventListener("keydown", e => {
+    if (kbdOpen()) {
+      if (e.key === "Escape") { e.preventDefault(); closeKbd(); return; }
+      if (e.key === "Tab") { e.preventDefault(); return; }   // 焦点留在弹窗里（只有一个关闭按钮）
+      if (e.key === "?" && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); closeKbd(); return; }
+      if (!((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === "k" || e.key === "K"))) return;
+      closeKbd();
+    }
     if ((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === "k" || e.key === "K")) {
       e.preventDefault();
       if (cmdEl && !cmdEl.hidden) closeCmd(); else openCmd();
       return;
     }
-    if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
-      const t = e.target, tag = t && t.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target)) return;
+    if (e.key === "/") {
+      if (anyModalOpen()) return;
       e.preventDefault();
       openCmd();
+    } else if (e.key === "?") {
+      if (anyModalOpen()) return;
+      e.preventDefault();
+      openKbd();
+    } else if ((e.key === "t" || e.key === "T") && !e.repeat) {
+      if (anyModalOpen()) return;
+      e.preventDefault();
+      toggleTheme();
     }
   });
 })();

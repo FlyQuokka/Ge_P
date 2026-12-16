@@ -503,6 +503,124 @@ async function renderMacro() {
 }
 
 // ============================================================
+//  跨资产强弱热力图：14 个基准品种，只用上面已经下载过的数据（不多下载任何文件）
+//  每个格子：{ zh, en, cls: 分类, href, v: 显示的价格, h: { "1D": 变动, "1M": …, "1Y": … }, unit: "%" 或 "bp", sub: { 周期: 小字 } }
+// ============================================================
+const HM_H = [["1D", "1 天", "1D"], ["1M", "1 个月", "1M"], ["1Y", "1 年", "1Y"]];
+const HM_CLS = { eq: ["股指", "Equity"], cmd: ["商品", "Commodity"], fx: ["汇率", "FX"], bond: ["国债", "Bond"], prop: ["房产", "Property"] };
+// 颜色深浅的分界：[小于这个算持平, 第 2 档起点, 第 3 档起点]
+const HM_STEPS = { "%": { "1D": [0.05, 0.75, 1.75], "1M": [0.2, 2.5, 6], "1Y": [0.5, 8, 20] },
+                   bp: { "1D": [0.5, 4, 10], "1M": [1, 12, 30], "1Y": [2, 35, 80] } };
+const fin = v => v != null && isFinite(v);
+const computeHeatmap = once(async () => {
+  const st = p => p.then(v => v, () => null);
+  const [S, C, B, H] = await Promise.all([st(loadStocks()), st(loadCommodities()), st(loadBonds()), st(loadMonthly())]);
+  const tiles = [], rel = (a, b) => (fin(a) && fin(b) && b ? (a / b - 1) * 100 : null);
+  const f2 = (v, d) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const add = fn => { try { const t = fn(); if (t) tiles.push(t); } catch (e) {} };
+  // 1. 股指
+  for (const [y, zh, en] of [["^GSPC", "标普 500", "S&P 500"], ["^IXIC", "纳斯达克", "NASDAQ"], ["000001.SS", "上证", "SSE"],
+                             ["^HSI", "恒生", "HSI"], ["^N225", "日经", "Nikkei"], ["^STOXX50E", "欧股50", "STOXX 50"]])
+    add(() => {
+      const s = S.summary.symbols[y], c = (s.closes || []).filter(fin), n = c.length;
+      if (!s || !fin(s.c)) return null;
+      const back = k => (n > k ? c[n - 1 - k] : c[0]);
+      return { zh, en, cls: "eq", href: "stocks.html?s=" + encodeURIComponent(y), v: f2(s.c, 2), unit: "%",
+               h: { "1D": rel(s.c, s.p), "1M": n > 1 ? rel(c[n - 1], back(21)) : null, "1Y": n > 1 ? rel(c[n - 1], back(250)) : null } };
+    });
+  // 2. 商品（美元价）
+  for (const [it, zh, en, hash] of [["gold", "黄金", "Gold", "gold"], ["brent", "布伦特原油", "Brent", "oil"]])
+    add(() => {
+      const s = C.series[it], pts = s.daily.length >= 2 ? s.daily : s.monthly, a = last(pts), b = pts[pts.length - 2];
+      const info = C.latestInfo(it), now = info.now.v;
+      return { zh, en, cls: "cmd", href: "commodities.html#" + hash, v: "US$" + f2(now, now >= 1000 ? 0 : 2), unit: "%",
+               h: { "1D": rel(a.v, b && b.v), "1M": rel(now, info.monthAgo.v), "1Y": rel(now, info.yearAgo.v) } };
+    });
+  // 3. 汇率（欧洲央行每日价；fx_daily 里是 1 美元换多少澳元 / 人民币 / 欧元）
+  const F = C && C.fxDaily;
+  for (const [pair, zh, en, need, val, dp] of [
+    ["AUDUSD", "澳元/美元", "AUD/USD", ["AUD"], i => 1 / F.AUD[i], 4],
+    ["AUDCNY", "澳元/人民币", "AUD/CNY", ["AUD", "CNY"], i => F.CNY[i] / F.AUD[i], 4],
+    ["EURUSD", "欧元/美元", "EUR/USD", ["EUR"], i => 1 / F.EUR[i], 4]])
+    add(() => {
+      const idx = [];
+      for (let i = 0; i < F.dates.length; i++) if (need.every(k => fin(F[k][i]) && F[k][i] > 0)) idx.push(i);
+      const n = idx.length;
+      if (!n) return null;
+      const at = k => val(idx[Math.max(0, n - 1 - k)]), now = at(0);
+      return { zh, en, cls: "fx", href: "fx.html?pair=" + pair, v: f2(now, dp), unit: "%",
+               h: { "1D": n > 1 ? rel(now, at(1)) : null, "1M": n > 1 ? rel(now, at(21)) : null, "1Y": n > 1 ? rel(now, at(252)) : null } };
+    });
+  // 4. 国债 10 年期：变动用基点（bp）
+  for (const [k, zh, en] of [["US", "美债10Y", "US 10Y"], ["AU", "澳债10Y", "AU 10Y"]])
+    add(() => {
+      const x = B[k]["10"], now = x.latest.value;
+      if (!fin(now)) return null;
+      const sp = (x.spark || []).filter(p => fin(p[1]));
+      if (!sp.length || sp[sp.length - 1][0] < x.latest.date) sp.push([x.latest.date, now]);
+      const bp = v => (fin(v) ? Math.round((now - v) * 100) : null);
+      let m1 = null;
+      if (sp.length > 1) {
+        const tgt = Date.parse(x.latest.date) - 30 * 864e5;
+        m1 = sp.reduce((best, p) => Math.abs(Date.parse(p[0]) - tgt) < Math.abs(Date.parse(best[0]) - tgt) ? p : best, sp[0])[1];
+      }
+      return { zh, en, cls: "bond", href: "bonds.html", v: now.toFixed(2) + "%", unit: "bp",
+               h: { "1D": sp.length > 1 ? bp(sp[sp.length - 2][1]) : null, "1M": bp(m1), "1Y": x.y1ago ? bp(x.y1ago.value) : null } };
+    });
+  // 5. 珀斯房价（月度数据：1 天那一栏也显示最近一个月的涨跌，并标上「月度」）
+  add(() => {
+    const r = H.filter(x => x[1] === "Perth" && x[2] === "dwelling").sort((a, b) => a[0].localeCompare(b[0])), n = last(r);
+    const num = v => (v === "" || v == null ? null : Number(v)), mo = num(n[4]), an = num(n[5]);
+    return { zh: "珀斯房价", en: "Perth", cls: "prop", href: "houseprices.html", v: aud(Number(n[3])), unit: "%",
+             h: { "1D": fin(mo) ? mo : null, "1M": fin(mo) ? mo : null, "1Y": fin(an) ? an : null },
+             sub: { "1D": T("月度", "1M") }, steps: { "1D": "1M" } };
+  });
+  return tiles;
+});
+function hmLevel(v, unit, hz) {
+  if (!fin(v)) return "hm-na";
+  const [flat, l2, l3] = HM_STEPS[unit][hz], a = Math.abs(v);
+  if (a < flat) return "hm-flat";
+  const lv = a >= l3 ? 3 : a >= l2 ? 2 : 1;
+  return (v > 0 ? "hm-up-" : "hm-dn-") + lv;
+}
+function hmChange(v, unit) {
+  if (!fin(v)) return "—";
+  const s = v > 0 ? "+" : v < 0 ? "−" : "";
+  return unit === "bp" ? s + Math.abs(Math.round(v)) + "bp" : s + Math.abs(v).toFixed(2) + "%";
+}
+async function renderHeatmap() {
+  const box = $("hmGrid"), bar = $("hmHorizon");
+  if (!box || !bar) return;
+  let hz = "1M";
+  try { const s = sessionStorage.getItem("ge_p_hm_h"); if (HM_H.some(h => h[0] === s)) hz = s; } catch (e) {}
+  bar.innerHTML = HM_H.map(([k, zh, en]) => `<button type="button" data-h="${k}" aria-pressed="false">${esc(T(zh, en))}</button>`).join("");
+  let tiles = [];
+  const paint = () => {
+    bar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.h === hz)));
+    if (!tiles.length) { box.innerHTML = `<p class="m-err">${esc(T("数据暂时读不到。", "Data unavailable right now."))}</p>`; return; }
+    box.innerHTML = tiles.map(t => {
+      const v = t.h[hz], lvl = hmLevel(v, t.unit, (t.steps && t.steps[hz]) || hz), sub = t.sub && t.sub[hz];
+      const name = T(t.zh, t.en), ch = hmChange(v, t.unit);
+      const label = T(`${name}（${HM_CLS[t.cls][0]}）：${t.v}，${sub ? "月度" : HM_H.find(h => h[0] === hz)[1]} ${ch}`,
+                      `${name} (${HM_CLS[t.cls][1]}): ${t.v}, ${sub ? "1M" : hz} ${ch}`);
+      return `<a class="hm-tile ${lvl}" href="${esc(t.href)}" aria-label="${esc(label)}" title="${esc(label)}">
+        <span class="hm-name">${esc(name)}</span><span class="hm-val">${esc(t.v)}</span>
+        <span class="hm-ch">${esc(ch)}${sub ? `<small>${esc(sub)}</small>` : ""}</span></a>`;
+    }).join("");
+  };
+  bar.addEventListener("click", e => {
+    const b = e.target.closest("button[data-h]");
+    if (!b || b.dataset.h === hz) return;
+    hz = b.dataset.h;
+    try { sessionStorage.setItem("ge_p_hm_h", hz); } catch (e2) {}
+    paint();
+  });
+  try { tiles = await computeHeatmap(); } catch (e) { tiles = []; }
+  paint();
+}
+
+// ============================================================
 //  右栏：央行议息倒计时 + 最新新闻
 // ============================================================
 const perthDay = t => new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Perth" }).format(t);
@@ -724,8 +842,7 @@ function initBrief() {
     if ((e.key === "b" || e.key === "B") && !e.metaKey && !e.ctrlKey && !e.altKey) {
       const t = e.target, tag = t && t.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
-      const cmd = document.querySelector(".cmdk-backdrop");
-      if (cmd && !cmd.hidden) return;
+      if (document.querySelector(".cmdk-backdrop:not([hidden]), .kbd-backdrop:not([hidden])")) return;
       e.preventDefault(); open();
     }
   });
@@ -736,5 +853,6 @@ renderFilter();
 initBrief();
 renderHero();
 renderMacro();
+renderHeatmap();
 renderWire();
 if (window.GEPWatch) GEPWatch.render($("watchlistPanel"), { stocks: loadStocks(), commodities: loadCommodities(), bonds: loadBonds() });
