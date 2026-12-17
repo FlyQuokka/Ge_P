@@ -131,6 +131,44 @@ h2 { font-size: 18px; margin: 0 0 4px; letter-spacing: -0.01em; }
 .card table tbody tr:hover { background: var(--surface-2); }
 .check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); cursor: pointer; }
 
+/* ---------- TradingView 细节：细滚动条、卡片悬停、键盘焦点框（2026-12 Phase G） ---------- */
+/* 滚动条颜色：浅色 #cbd5e1 滑块配 #f4f6fa 底；深色 #2a2e39 滑块配 #131722 底 */
+:root { --sb-thumb: #cbd5e1; --sb-thumb-hover: #94a3b8; --sb-track: #f4f6fa; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --sb-thumb: #2a2e39; --sb-thumb-hover: #434651; --sb-track: #131722; }
+}
+:root[data-theme="dark"] { --sb-thumb: #2a2e39; --sb-thumb-hover: #434651; --sb-track: #131722; }
+/* Firefox / 新版 Chrome：页面滚动条带底色，页面里面的小滚动区底色透明（放在卡片上也干净） */
+html { scrollbar-width: thin; scrollbar-color: var(--sb-thumb) var(--sb-track); }
+body * { scrollbar-width: thin; scrollbar-color: var(--sb-thumb) transparent; }
+/* Safari 和旧版 Chrome */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-track { background: var(--sb-track); }
+::-webkit-scrollbar-thumb { background: var(--sb-thumb); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--sb-thumb-hover); }
+::-webkit-scrollbar-corner { background: transparent; }
+/* 原本就隐藏滚动条的地方（顶部导航、行情条、各页的横向按钮条）用的是类名，比上面的 body * 优先，继续隐藏 */
+
+/* 卡片：悬停时边框轻轻亮一点（不动位置，不影响图表） */
+.card { transition: border-color .18s ease, box-shadow .18s ease; }
+.card:hover { border-color: color-mix(in srgb, var(--axis) 55%, var(--border)); }
+
+/* 键盘焦点：清楚的蓝色框 + 淡蓝光晕；用鼠标点不出现 */
+:focus:not(:focus-visible) { outline: none; }
+a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid var(--tv-blue); outline-offset: 2px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tv-blue) 20%, transparent);
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--tv-blue); outline-offset: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tv-blue) 18%, transparent);
+}
+::selection { background: color-mix(in srgb, var(--tv-blue) 28%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .card, .seg button { transition: none; }
+}
+
 /* ---------- 页脚 ---------- */
 footer { color: var(--muted); font-size: 13px; line-height: 1.7; }
 footer p { margin: 0 0 10px; }

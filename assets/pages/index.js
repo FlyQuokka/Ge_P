@@ -93,7 +93,7 @@ const loadCommodities = once(async () => {
     if (p > last(monthKeys)) for (let i = monthKeys.length - 1; i >= 0; i--) if (fxMonthly[monthKeys[i]][cur] != null) return fxMonthly[monthKeys[i]][cur];
     return null;
   }
-  // 最新的价格，以及大约 1 个月前、1 年前的价格
+  // 最新的价格，以及大约 1 个月前、3 个月前、1 年前的价格
   function latestInfo(item) {
     const { monthly, daily } = series[item];
     const all = monthly.concat(daily.filter(o => !monthly.length || o.x > last(monthly).x)).sort((a, b) => a.x - b.x);
@@ -102,7 +102,7 @@ const loadCommodities = once(async () => {
       const pool = daily.length && daily[0].x <= targetX + 0.02 ? daily : all;
       return pool.reduce((best, o) => Math.abs(o.x - targetX) < Math.abs(best.x - targetX) ? o : best, pool[0]);
     };
-    return { now, monthAgo: near(now.x - 1 / 12), yearAgo: near(now.x - 1) };
+    return { now, monthAgo: near(now.x - 1 / 12), quarterAgo: near(now.x - 0.25), yearAgo: near(now.x - 1) };
   }
   return { series, fxDaily, fxRate, latestInfo };
 });
@@ -506,11 +506,11 @@ async function renderMacro() {
 //  跨资产强弱热力图：14 个基准品种，只用上面已经下载过的数据（不多下载任何文件）
 //  每个格子：{ zh, en, cls: 分类, href, v: 显示的价格, h: { "1D": 变动, "1M": …, "1Y": … }, unit: "%" 或 "bp", sub: { 周期: 小字 } }
 // ============================================================
-const HM_H = [["1D", "1 天", "1D"], ["1M", "1 个月", "1M"], ["1Y", "1 年", "1Y"]];
+const HM_H = [["1D", "1 天", "1D"], ["1M", "1 个月", "1M"], ["3M", "3 个月", "3M"], ["1Y", "1 年", "1Y"]];
 const HM_CLS = { eq: ["股指", "Equity"], cmd: ["商品", "Commodity"], fx: ["汇率", "FX"], bond: ["国债", "Bond"], prop: ["房产", "Property"] };
 // 颜色深浅的分界：[小于这个算持平, 第 2 档起点, 第 3 档起点]
-const HM_STEPS = { "%": { "1D": [0.05, 0.75, 1.75], "1M": [0.2, 2.5, 6], "1Y": [0.5, 8, 20] },
-                   bp: { "1D": [0.5, 4, 10], "1M": [1, 12, 30], "1Y": [2, 35, 80] } };
+const HM_STEPS = { "%": { "1D": [0.05, 0.75, 1.75], "1M": [0.2, 2.5, 6], "3M": [0.35, 4, 10], "1Y": [0.5, 8, 20] },
+                   bp: { "1D": [0.5, 4, 10], "1M": [1, 12, 30], "3M": [1.5, 20, 50], "1Y": [2, 35, 80] } };
 const fin = v => v != null && isFinite(v);
 const computeHeatmap = once(async () => {
   const st = p => p.then(v => v, () => null);
@@ -526,7 +526,8 @@ const computeHeatmap = once(async () => {
       if (!s || !fin(s.c)) return null;
       const back = k => (n > k ? c[n - 1 - k] : c[0]);
       return { zh, en, cls: "eq", href: "stocks.html?s=" + encodeURIComponent(y), v: f2(s.c, 2), unit: "%",
-               h: { "1D": rel(s.c, s.p), "1M": n > 1 ? rel(c[n - 1], back(21)) : null, "1Y": n > 1 ? rel(c[n - 1], back(250)) : null } };
+               h: { "1D": rel(s.c, s.p), "1M": n > 1 ? rel(c[n - 1], back(21)) : null, "3M": n > 1 ? rel(c[n - 1], back(63)) : null,
+                    "1Y": n > 1 ? rel(c[n - 1], back(250)) : null } };
     });
   // 2. 商品（美元价）
   for (const [it, zh, en, hash] of [["gold", "黄金", "Gold", "gold"], ["brent", "布伦特原油", "Brent", "oil"]])
@@ -534,7 +535,7 @@ const computeHeatmap = once(async () => {
       const s = C.series[it], pts = s.daily.length >= 2 ? s.daily : s.monthly, a = last(pts), b = pts[pts.length - 2];
       const info = C.latestInfo(it), now = info.now.v;
       return { zh, en, cls: "cmd", href: "commodities.html#" + hash, v: "US$" + f2(now, now >= 1000 ? 0 : 2), unit: "%",
-               h: { "1D": rel(a.v, b && b.v), "1M": rel(now, info.monthAgo.v), "1Y": rel(now, info.yearAgo.v) } };
+               h: { "1D": rel(a.v, b && b.v), "1M": rel(now, info.monthAgo.v), "3M": rel(now, info.quarterAgo.v), "1Y": rel(now, info.yearAgo.v) } };
     });
   // 3. 汇率（欧洲央行每日价；fx_daily 里是 1 美元换多少澳元 / 人民币 / 欧元）
   const F = C && C.fxDaily;
@@ -549,7 +550,8 @@ const computeHeatmap = once(async () => {
       if (!n) return null;
       const at = k => val(idx[Math.max(0, n - 1 - k)]), now = at(0);
       return { zh, en, cls: "fx", href: "fx.html?pair=" + pair, v: f2(now, dp), unit: "%",
-               h: { "1D": n > 1 ? rel(now, at(1)) : null, "1M": n > 1 ? rel(now, at(21)) : null, "1Y": n > 1 ? rel(now, at(252)) : null } };
+               h: { "1D": n > 1 ? rel(now, at(1)) : null, "1M": n > 1 ? rel(now, at(21)) : null, "3M": n > 1 ? rel(now, at(63)) : null,
+                    "1Y": n > 1 ? rel(now, at(252)) : null } };
     });
   // 4. 国债 10 年期：变动用基点（bp）
   for (const [k, zh, en] of [["US", "美债10Y", "US 10Y"], ["AU", "澳债10Y", "AU 10Y"]])
@@ -564,15 +566,23 @@ const computeHeatmap = once(async () => {
         const tgt = Date.parse(x.latest.date) - 30 * 864e5;
         m1 = sp.reduce((best, p) => Math.abs(Date.parse(p[0]) - tgt) < Math.abs(Date.parse(best[0]) - tgt) ? p : best, sp[0])[1];
       }
+      // 3 个月前：最接近 91 天前的那个点；走势线覆盖不到（差 20 天以上）就不显示
+      let m3 = null;
+      if (sp.length > 1) {
+        const tgt = Date.parse(x.latest.date) - 91 * 864e5;
+        const p = sp.reduce((best, q) => Math.abs(Date.parse(q[0]) - tgt) < Math.abs(Date.parse(best[0]) - tgt) ? q : best, sp[0]);
+        if (Math.abs(Date.parse(p[0]) - tgt) <= 20 * 864e5) m3 = p[1];
+      }
       return { zh, en, cls: "bond", href: "bonds.html", v: now.toFixed(2) + "%", unit: "bp",
-               h: { "1D": sp.length > 1 ? bp(sp[sp.length - 2][1]) : null, "1M": bp(m1), "1Y": x.y1ago ? bp(x.y1ago.value) : null } };
+               h: { "1D": sp.length > 1 ? bp(sp[sp.length - 2][1]) : null, "1M": bp(m1), "3M": bp(m3), "1Y": x.y1ago ? bp(x.y1ago.value) : null } };
     });
   // 5. 珀斯房价（月度数据：1 天那一栏也显示最近一个月的涨跌，并标上「月度」）
   add(() => {
     const r = H.filter(x => x[1] === "Perth" && x[2] === "dwelling").sort((a, b) => a[0].localeCompare(b[0])), n = last(r);
     const num = v => (v === "" || v == null ? null : Number(v)), mo = num(n[4]), an = num(n[5]);
+    const q = r.length > 3 ? rel(num(n[3]), num(r[r.length - 4][3])) : null;   // 3 个月：和 3 个月前的中位价比
     return { zh: "珀斯房价", en: "Perth", cls: "prop", href: "houseprices.html", v: aud(Number(n[3])), unit: "%",
-             h: { "1D": fin(mo) ? mo : null, "1M": fin(mo) ? mo : null, "1Y": fin(an) ? an : null },
+             h: { "1D": fin(mo) ? mo : null, "1M": fin(mo) ? mo : null, "3M": q, "1Y": fin(an) ? an : null },
              sub: { "1D": T("月度", "1M") }, steps: { "1D": "1M" } };
   });
   return tiles;
@@ -590,14 +600,30 @@ function hmChange(v, unit) {
   return unit === "bp" ? s + Math.abs(Math.round(v)) + "bp" : s + Math.abs(v).toFixed(2) + "%";
 }
 async function renderHeatmap() {
-  const box = $("hmGrid"), bar = $("hmHorizon");
+  const box = $("hmGrid"), bar = $("hmHorizon"), vbar = $("hmView"), wrap = $("hmChartWrap"), note = $("hmNote");
   if (!box || !bar) return;
-  let hz = "1M";
+  let hz = "1M", view = "heat";
   try { const s = sessionStorage.getItem("ge_p_hm_h"); if (HM_H.some(h => h[0] === s)) hz = s; } catch (e) {}
+  try { if (vbar && wrap && sessionStorage.getItem("ge_p_hm_v") === "cmp") view = "cmp"; } catch (e) {}
+  if (view === "cmp" && !HC_N[hz]) hz = "1M";
   bar.innerHTML = HM_H.map(([k, zh, en]) => `<button type="button" data-h="${k}" aria-pressed="false">${esc(T(zh, en))}</button>`).join("");
-  let tiles = [];
+  let tiles = [], loaded = false;
+  // 按钮状态和显示哪个视图：归一化走势至少看 1 个月，「1 天」变灰
+  const sync = () => {
+    bar.querySelectorAll("button").forEach(b => {
+      const off = view === "cmp" && !HC_N[b.dataset.h];
+      b.setAttribute("aria-pressed", String(b.dataset.h === hz));
+      b.disabled = off;
+      if (off) b.title = T("归一化走势至少看 1 个月", "Compare needs 1 month or more"); else b.removeAttribute("title");
+    });
+    if (vbar) vbar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === view)));
+    box.hidden = view === "cmp";
+    if (note) note.hidden = view === "cmp";
+    if (wrap) wrap.hidden = view !== "cmp";
+  };
   const paint = () => {
-    bar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.h === hz)));
+    sync();
+    if (view === "cmp" || !loaded) return;   // 热力图的数字还没算好时，先留着骨架
     if (!tiles.length) { box.innerHTML = `<p class="m-err">${esc(T("数据暂时读不到。", "Data unavailable right now."))}</p>`; return; }
     box.innerHTML = tiles.map(t => {
       const v = t.h[hz], lvl = hmLevel(v, t.unit, (t.steps && t.steps[hz]) || hz), sub = t.sub && t.sub[hz];
@@ -611,14 +637,381 @@ async function renderHeatmap() {
   };
   bar.addEventListener("click", e => {
     const b = e.target.closest("button[data-h]");
-    if (!b || b.dataset.h === hz) return;
+    if (!b || b.disabled || b.dataset.h === hz) return;
     hz = b.dataset.h;
     try { sessionStorage.setItem("ge_p_hm_h", hz); } catch (e2) {}
-    paint();
+    if (view === "cmp") { sync(); hcShow(hz); } else paint();
   });
+  if (vbar) vbar.addEventListener("click", e => {
+    const b = e.target.closest("button[data-v]");
+    if (!b || b.dataset.v === view || !["heat", "cmp"].includes(b.dataset.v)) return;
+    view = b.dataset.v;
+    if (view === "cmp" && !HC_N[hz]) { hz = "1M"; try { sessionStorage.setItem("ge_p_hm_h", hz); } catch (e2) {} }
+    try { sessionStorage.setItem("ge_p_hm_v", view); } catch (e2) {}
+    if (view === "cmp") { sync(); hcShow(hz); } else paint();
+  });
+  sync();
+  if (view === "cmp") hcShow(hz);
   try { tiles = await computeHeatmap(); } catch (e) { tiles = []; }
+  loaded = true;
   paint();
 }
+
+// ============================================================
+//  归一化走势（热力图卡片的第二个视图）：几个品种从窗口第一天起算涨跌 %（第一天 = 0%），按交易日期对齐。
+//  只用上面已经下载过的数据（股票 summary.json、黄金石油、欧洲央行汇率），不多下载任何文件，也不用图表库（手画 SVG）。
+//  股指的日期由 assets/tradedays.js 还原；某个市场休市的日子沿用它前一天的收盘价；数据结束以后不往后画。
+// ============================================================
+const HC_N = { "1M": 21, "3M": 63, "1Y": 250 };   // 窗口：多少个交易日（按周一到周五算）
+// 颜色跟着品种走（关掉别的也不会换色），顺序固定
+const HC = [
+  { k: "spx", zh: "标普 500", en: "S&P 500", c: "#2962ff", on: true },
+  { k: "ixic", zh: "纳斯达克", en: "NASDAQ", c: "#26a69a", on: true },
+  { k: "sse", zh: "上证", en: "SSE", c: "#ef5350", on: true },
+  { k: "gold", zh: "黄金", en: "Gold", c: "#f59e0b", on: true },
+  { k: "brent", zh: "布伦特", en: "Brent", c: "#a78bfa", on: true },
+  { k: "audusd", zh: "澳元/美元", en: "AUD/USD", c: "#06b6d4", on: true },
+  { k: "hsi", zh: "恒生", en: "HSI", c: "#ec4899", on: false },
+  { k: "audcny", zh: "澳元/人民币", en: "AUD/CNY", c: "#84cc16", on: false }
+];
+const HC_KEY = "ge_p_hm_cmp";   // 选了哪些品种（存在这个浏览器里，备份时一起导出）
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+const hcPct = (v, dp) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(dp) + "%";
+// 色块上的文字用深色还是白色：哪个对比度高用哪个（WCAG 相对亮度）
+const hcInk = hex => {
+  const n = parseInt(hex.slice(1), 16);
+  const lin = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  const L = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  return (L + 0.05) / 0.05 > 1.05 / (L + 0.05) ? "#131722" : "#ffffff";
+};
+const HCS = { data: null, active: null, hz: "1M", M: null, v: null, w: 0 };
+function hcLoadActive() {
+  const def = new Set(HC.filter(s => s.on).map(s => s.k));
+  try {
+    const a = JSON.parse(localStorage.getItem(HC_KEY) || "null");
+    if (Array.isArray(a)) return new Set(a.filter(k => HC.some(s => s.k === k)));
+  } catch (e) {}
+  return def;
+}
+// 每个品种：{ d: 日期（升序）, v: 价格, ax: 这一天以前是估算的（黄金的月平均价），exact: 日期是不是准的 }
+const computeCompare = once(async () => {
+  const st = p => p.then(v => v, () => null);
+  const [S, C] = await Promise.all([st(loadStocks()), st(loadCommodities())]);
+  const out = {};
+  const put = (k, d, v, extra) => {
+    const pts = [];
+    for (let i = 0; i < d.length; i++) if (ISO_DAY.test(d[i] || "") && fin(v[i]) && v[i] > 0) pts.push([d[i], v[i]]);
+    pts.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    if (pts.length > 1) out[k] = Object.assign({ d: pts.map(p => p[0]), v: pts.map(p => p[1]), ax: null, exact: true }, extra);
+  };
+  for (const [k, y] of [["spx", "^GSPC"], ["ixic", "^IXIC"], ["sse", "000001.SS"], ["hsi", "^HSI"]]) {
+    try {
+      const s = S.summary.symbols[y], cd = window.GEPDays ? GEPDays.closeDates(s, y) : null;
+      if (cd) put(k, cd.dates, s.closes, { exact: cd.exact });
+    } catch (e) {}
+  }
+  try { const b = C.series.brent.daily; put("brent", b.map(o => o.p), b.map(o => o.v)); } catch (e) {}
+  // 黄金：每日价格只从 2026 年 11 月开始；更早用月平均价（放在每月 15 日）两头插值，图上画虚线
+  try {
+    const g = C.series.gold, first = g.daily.length ? g.daily[0].p : null;
+    const anchors = g.monthly.filter(o => !first || o.p + "-15" < first);
+    put("gold", anchors.map(o => o.p + "-15").concat(g.daily.map(o => o.p)), anchors.map(o => o.v).concat(g.daily.map(o => o.v)),
+        { ax: first || "9999-12-31" });
+  } catch (e) {}
+  // 汇率：fx_daily 是 1 美元换多少澳元、人民币（欧洲央行每天的参考价）
+  try {
+    const F = C.fxDaily, ok = v => fin(v) && v > 0;
+    put("audusd", F.dates, F.AUD.map(a => (ok(a) ? 1 / a : null)));
+    put("audcny", F.dates, F.dates.map((_, i) => (ok(F.AUD[i]) && ok(F.CNY[i]) ? F.CNY[i] / F.AUD[i] : null)));
+  } catch (e) {}
+  return out;
+});
+// 某一天的值：那天或之前最近一个交易日的收盘（休市沿用前一天）；早于第一天、晚于最后一天都是 null
+function hcAt(s, day) {
+  const d = s.d, n = d.length;
+  if (!n || day < d[0] || day > d[n - 1]) return null;
+  let lo = 0, hi = n - 1, i = 0;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (d[m] <= day) { i = m; lo = m + 1; } else hi = m - 1; }
+  if (s.ax && day < s.ax && i + 1 < n) {
+    const t0 = Date.parse(d[i]), t1 = Date.parse(d[i + 1]), t = Date.parse(day);
+    return { v: s.v[i] + (s.v[i + 1] - s.v[i]) * (t1 > t0 ? (t - t0) / (t1 - t0) : 0), a: true };
+  }
+  return { v: s.v[i], a: false };
+}
+// 时间轴：截至 end 的 n + 1 个工作日（第一天是起算日）
+function hcAxis(end, n) {
+  const out = [];
+  for (let t = Date.parse(end + "T00:00:00Z"); out.length <= n; t -= 864e5) {
+    const w = new Date(t).getUTCDay();
+    if (w !== 0 && w !== 6) out.push(new Date(t).toISOString().slice(0, 10));
+  }
+  return out.reverse();
+}
+function hcModel(data, hz, active) {
+  const ends = Object.values(data).map(s => s.d[s.d.length - 1]).sort();
+  if (!ends.length || !HC_N[hz]) return null;
+  const axis = hcAxis(ends[ends.length - 1], HC_N[hz]);
+  const lines = [];
+  for (const def of HC) {
+    const s = data[def.k], base = s ? hcAt(s, axis[0]) : null;
+    if (!base || !(base.v > 0)) { lines.push({ def, r: null, li: -1, on: active.has(def.k) }); continue; }
+    // a = 这一天的价格是估算的（画虚线）；baseEst = 起算日的价格是估算的（之后每个涨跌 % 都标 ≈）
+    const r = axis.map(day => { const p = hcAt(s, day); return p ? { v: (p.v / base.v - 1) * 100, a: p.a } : null; });
+    let li = -1;
+    for (let i = r.length - 1; i >= 0; i--) if (r[i]) { li = i; break; }
+    lines.push({ def, r, li, end: r[li].v, lastDay: axis[li], exact: s.exact, ax: s.ax, baseEst: base.a, est: base.a || r[li].a,
+                 dash: r.some(p => p && p.a), on: active.has(def.k) });
+  }
+  return { axis, lines };
+}
+async function hcShow(hz) {
+  HCS.hz = hz;
+  if (!HCS.active) HCS.active = hcLoadActive();
+  const plot = $("hcPlot");
+  if (!plot) return;
+  if (!HCS.data) {
+    plot.innerHTML = `<div class="skel" style="height:100%"></div>`;
+    try { HCS.data = await computeCompare(); } catch (e) { HCS.data = {}; }
+  }
+  hcPaint();
+}
+function hcPaint() {
+  const wrap = $("hmChartWrap");
+  if (!wrap || wrap.hidden || !HCS.data) return;
+  HCS.M = hcModel(HCS.data, HCS.hz, HCS.active);
+  hcPills();
+  hcRender();
+  hcNote();
+}
+// 品种按钮：颜色点 + 名字 + 这段时间的涨跌（兼作图例）
+function hcPills() {
+  const box = $("hcPills"), M = HCS.M;
+  if (!box) return;
+  box.innerHTML = HC.map(def => {
+    const l = M && M.lines.find(x => x.def.k === def.k), has = !!(l && l.r && l.li > 0), on = HCS.active.has(def.k);
+    const val = has ? (l.est ? "≈" : "") + hcPct(l.end, 2) : "—";
+    const name = T(def.zh, def.en);
+    return `<button type="button" class="hc-pill" data-k="${esc(def.k)}" aria-pressed="${on && has}" style="--sc:${esc(def.c)}"${has ? "" : " disabled"}
+      title="${esc(has ? T(`${name}：${val}（点一下${on ? "隐藏" : "显示"}）`, `${name}: ${val} (click to ${on ? "hide" : "show"})`) : T(`${name}：这段时间没有数据`, `${name}: no data for this period`))}">
+      <i aria-hidden="true"></i><span>${esc(name)}</span><b>${esc(val)}</b></button>`;
+  }).join("");
+}
+function hcNote() {
+  const el = $("hcNote"), M = HCS.M;
+  if (!el) return;
+  if (!M) { el.textContent = ""; return; }
+  const day = d => GEP.fmt.day(d), act = M.lines.filter(l => l.on && l.r && l.li > 0), endDay = M.axis[M.axis.length - 1];
+  const parts = [T(`从 ${day(M.axis[0])} 起算（当天 = 0%），按交易日期对齐；某个市场休市的日子沿用它前一天的收盘价。`,
+                   `Change since ${day(M.axis[0])} (= 0%), aligned by trading date; on a market's holidays its previous close is carried forward.`)];
+  const g = act.find(l => l.def.k === "gold" && (l.dash || l.baseEst));
+  if (g) {
+    const gd = ISO_DAY.test(g.ax || "") && g.ax < "9999" ? day(g.ax) : null;   // 没有每日金价时整条都是月平均价估算的
+    parts.push(!gd ? T("黄金只有月平均价，虚线是按月平均价估算的（标 ≈）。", "Gold has only monthly averages here; the dashed line is estimated from them (marked ≈).")
+      : g.dash ? T(`黄金 ${gd} 以前只有月平均价，虚线是按月平均价估算的（标 ≈）。`, `Gold has only monthly averages before ${gd}; the dashed part is estimated from them (marked ≈).`)
+      : T(`黄金 ${gd} 以前只有月平均价，起算日的金价是估算的（标 ≈）。`, `Gold has only monthly averages before ${gd}, so its starting price is estimated (marked ≈).`));
+  }
+  const lag = act.filter(l => l.li < M.axis.length - 2);
+  if (lag.length) parts.push(lag.map(l => T(`${l.def.zh}数据到 ${day(l.lastDay)}`, `${l.def.en} data to ${day(l.lastDay)}`)).join(T("；", "; ")) + T("。", "."));
+  if (act.some(l => l.exact === false)) parts.push(T("股指的日期是按工作日估算的，节假日前后可能差几天。", "Index dates are estimated from weekdays and may be a few days off around holidays."));
+  parts.push(T(`数据到 ${day(endDay)} · 只供参考。`, `Data to ${day(endDay)} · for reference only.`));
+  el.textContent = parts.join(" ");
+}
+// x 轴刻度：1 个月每周一一个；3 个月、1 年每月第一个交易日（窄屏隔开一些）
+function hcTicks(axis, hz, pw) {
+  const out = [], md = d => GEP.en ? `${Number(d.slice(8))} ${GEP.fmt.monthName(Number(d.slice(5, 7)))}` : `${Number(d.slice(5, 7))}月${Number(d.slice(8))}日`;
+  if (hz === "1M") {
+    axis.forEach((d, i) => { if (i > 0 && new Date(d + "T00:00:00Z").getUTCDay() === 1) out.push([i, md(d)]); });
+    return out;
+  }
+  const every = hz === "1Y" ? (pw < 360 ? 3 : pw < 620 ? 2 : 1) : 1;
+  let k = 0;
+  axis.forEach((d, i) => {
+    if (i === 0 || d.slice(0, 7) === axis[i - 1].slice(0, 7)) return;
+    const m = Number(d.slice(5, 7));
+    if (k++ % every) return;
+    out.push([i, m === 1 ? d.slice(0, 4) : GEP.en ? GEP.fmt.monthName(m) : m + "月"]);
+  });
+  return out;
+}
+function hcRender() {
+  const plot = $("hcPlot"), M = HCS.M;
+  HCS.v = null;
+  if (!plot) return;
+  if (!M) { plot.innerHTML = `<p class="m-err hc-empty">${esc(T("数据暂时读不到。", "Data unavailable right now."))}</p>`; return; }
+  const act = M.lines.filter(l => l.on && l.r && l.li > 0);
+  if (!act.length) {
+    plot.innerHTML = `<p class="m-err hc-empty">${esc(T("点上面的品种按钮，至少选一个。", "Tap a series above to show at least one."))}</p>`;
+    plot.setAttribute("aria-label", T("归一化走势：没有选品种", "Normalised comparison: no series selected"));
+    return;
+  }
+  const W = Math.max(240, Math.round(plot.clientWidth) || 600), H = Math.max(180, Math.round(plot.clientHeight) || 300);
+  HCS.w = W;
+  const P = { l: 4, r: 66, t: 10, b: 22 }, n = M.axis.length, pw = W - P.l - P.r, ph = H - P.t - P.b;
+  const X = i => P.l + (n > 1 ? i / (n - 1) : 0) * pw;
+  let lo = 0, hi = 0;
+  for (const l of act) for (const p of l.r) if (p) { if (p.v < lo) lo = p.v; if (p.v > hi) hi = p.v; }
+  if (hi - lo < 0.4) { const m = (hi + lo) / 2; lo = Math.min(lo, m - 0.2); hi = Math.max(hi, m + 0.2); }
+  const padV = (hi - lo) * 0.08; lo -= padV; hi += padV;
+  const Y = v => P.t + (hi - v) / (hi - lo) * ph;
+  const step = [0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100, 200].find(s => (hi - lo) / s <= (ph < 200 ? 4 : 6)) || 500;
+  const dp = step >= 1 ? 0 : step === 0.25 ? 2 : 1;
+  let grid = "", axisTxt = "";
+  for (let k = Math.ceil(lo / step); k * step <= hi; k++) {
+    const v = k * step, y = Y(v).toFixed(1);
+    grid += `<line class="${k === 0 ? "hc-zero" : "hc-grid"}" x1="${P.l}" x2="${W - P.r}" y1="${y}" y2="${y}"/>`;
+    axisTxt += `<text class="hc-ax" x="${W - P.r + 8}" y="${(+y + 3.5).toFixed(1)}">${esc(hcPct(k === 0 ? 0 : v, dp))}</text>`;
+  }
+  let xt = "";
+  for (const [i, t] of hcTicks(M.axis, HCS.hz, pw)) {
+    const x = X(i);
+    if (x < P.l + 16 || x > W - P.r - 16) continue;
+    xt += `<line class="hc-grid" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${P.t}" y2="${H - P.b}"/>`
+        + `<text class="hc-ax" x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle">${esc(t)}</text>`;
+  }
+  // 线：黄金估算的那一段画虚线；先画的在下面
+  let paths = "", ends = "";
+  for (const l of act) {
+    let la = -1;
+    l.r.forEach((p, i) => { if (p && p.a) la = i; });
+    const seg = (a, b) => {
+      let s = "", on = false;
+      for (let i = a; i <= b; i++) { const p = l.r[i]; if (!p) { on = false; continue; } s += (on ? "L" : "M") + X(i).toFixed(1) + " " + Y(p.v).toFixed(1); on = true; }
+      return s;
+    };
+    const sty = `stroke:${l.def.c}`;
+    if (la >= 0) paths += `<path class="hc-line hc-est" style="${sty}" d="${seg(0, Math.min(la + 1, l.li))}"/>`;
+    if (la + 1 < l.li) paths += `<path class="hc-line" style="${sty}" d="${seg(la + 1, l.li)}"/>`;
+    ends += `<circle class="hc-end" cx="${X(l.li).toFixed(1)}" cy="${Y(l.end).toFixed(1)}" r="2.5" style="fill:${l.def.c}"/>`;
+  }
+  // 右边的最新涨跌标签：按高低排开，挤在一起时往上下推开（细线连到真实位置）
+  const PH = 17, GAP = 2, pills = act.map(l => ({ l, y0: Y(l.end), y: Y(l.end) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < pills.length; i++) pills[i].y = Math.max(pills[i].y, pills[i - 1].y + PH + GAP);
+  const yMax = H - P.b - PH / 2, yMin = P.t + PH / 2 - 6;
+  if (pills.length && pills[pills.length - 1].y > yMax) {
+    pills[pills.length - 1].y = yMax;
+    for (let i = pills.length - 2; i >= 0; i--) pills[i].y = Math.min(pills[i].y, pills[i + 1].y - PH - GAP);
+  }
+  if (pills.length && pills[0].y < yMin) {
+    pills[0].y = yMin;
+    for (let i = 1; i < pills.length; i++) pills[i].y = Math.max(pills[i].y, pills[i - 1].y + PH + GAP);
+  }
+  const px = W - P.r + 4, pwid = P.r - 6;
+  const tags = pills.map(({ l, y0, y }) => `<g class="hc-tag">${Math.abs(y - y0) > 1 ? `<path class="hc-lead" d="M${W - P.r} ${y0.toFixed(1)}L${px} ${y.toFixed(1)}" style="stroke:${l.def.c}"/>` : ""}
+      <rect x="${px}" y="${(y - PH / 2).toFixed(1)}" width="${pwid}" height="${PH}" rx="3" style="fill:${l.def.c}"/>
+      <text x="${(px + pwid / 2).toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" style="fill:${hcInk(l.def.c)}">${esc((l.est ? "≈" : "") + hcPct(l.end, Math.abs(l.end) >= 100 ? 0 : Math.abs(l.end) >= 10 ? 1 : 2))}</text></g>`).join("");
+  const label = T(`归一化走势，${GEP.fmt.day(M.axis[0])} 到 ${GEP.fmt.day(M.axis[n - 1])}：`, `Normalised comparison, ${GEP.fmt.day(M.axis[0])} to ${GEP.fmt.day(M.axis[n - 1])}: `)
+    + act.slice().sort((a, b) => b.end - a.end).map(l => `${T(l.def.zh, l.def.en)} ${hcPct(l.end, 2)}`).join(T("，", ", "))
+    + T("。用左右方向键逐日查看。", ". Use the left and right arrow keys to step through the days.");
+  plot.setAttribute("aria-label", label);
+  plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true" focusable="false">
+      ${grid}${xt}
+      <line class="hc-axisline" x1="${W - P.r}" x2="${W - P.r}" y1="${P.t}" y2="${H - P.b}"/>
+      <line class="hc-axisline" x1="${P.l}" x2="${W - P.r}" y1="${H - P.b}" y2="${H - P.b}"/>
+      ${axisTxt}${paths}${ends}${tags}
+      <g class="hc-cross" visibility="hidden">
+        <line class="hc-hair" data-r="v" x1="0" x2="0" y1="${P.t}" y2="${H - P.b}"/>
+        <line class="hc-hair" data-r="h" x1="${P.l}" x2="${W - P.r}" y1="0" y2="0"/>
+        <g data-r="dots"></g>
+        <g class="hc-xtag" data-r="xt"><rect height="17" rx="3" y="${H - P.b + 2}"/><text y="${H - P.b + 14}" text-anchor="middle"></text></g>
+        <g class="hc-ytag" data-r="yt"><rect x="${px}" width="${pwid}" height="17" rx="3"/><text x="${(px + pwid / 2).toFixed(1)}" text-anchor="middle"></text></g>
+      </g>
+    </svg><div class="hc-tip" hidden></div>`;
+  const svg = plot.querySelector("svg"), q = r => svg.querySelector(`[data-r="${r}"]`);
+  HCS.v = { plot, M, act, X, Y, W, H, P, n, lo, hi, i: null,
+    cross: svg.querySelector(".hc-cross"), vl: q("v"), hl: q("h"), dots: q("dots"), xt: q("xt"), yt: q("yt"), tip: plot.querySelector(".hc-tip") };
+}
+// 十字线：竖线、每条线上的点、底部日期、浮动的图例（按涨跌从高到低排）
+function hcAtIndex(i, py) {
+  const V = HCS.v;
+  if (!V) return;
+  i = Math.max(0, Math.min(V.n - 1, i));
+  V.i = i;
+  const x = V.X(i).toFixed(1), day = V.M.axis[i];
+  V.vl.setAttribute("x1", x); V.vl.setAttribute("x2", x);
+  let dots = "";
+  const rows = V.act.map(l => ({ l, p: l.r[i] }));
+  for (const { l, p } of rows) if (p) dots += `<circle class="hc-dot" cx="${x}" cy="${V.Y(p.v).toFixed(1)}" r="4" style="fill:${l.def.c}"/>`;
+  V.dots.innerHTML = dots;
+  const xtT = V.xt.querySelector("text"), xtR = V.xt.querySelector("rect");
+  xtT.textContent = GEP.fmt.day(day);
+  const tw = (xtT.getComputedTextLength ? xtT.getComputedTextLength() : 70) + 12;
+  const cx = Math.max(V.P.l + tw / 2, Math.min(V.W - V.P.r - tw / 2, +x));
+  xtT.setAttribute("x", cx.toFixed(1)); xtR.setAttribute("x", (cx - tw / 2).toFixed(1)); xtR.setAttribute("width", tw.toFixed(1));
+  // 横线和右边的数字跟着鼠标的高度（键盘操作时不显示）
+  const inPlot = py != null && py >= V.P.t && py <= V.H - V.P.b;
+  V.hl.setAttribute("visibility", inPlot ? "visible" : "hidden");
+  V.yt.setAttribute("visibility", inPlot ? "visible" : "hidden");
+  if (inPlot) {
+    V.hl.setAttribute("y1", py.toFixed(1)); V.hl.setAttribute("y2", py.toFixed(1));
+    const v = V.hi - (py - V.P.t) / (V.H - V.P.t - V.P.b) * (V.hi - V.lo);
+    V.yt.querySelector("rect").setAttribute("y", (py - 8.5).toFixed(1));
+    const yT = V.yt.querySelector("text");
+    yT.setAttribute("y", (py + 4).toFixed(1)); yT.textContent = hcPct(v, 2);
+  }
+  V.cross.setAttribute("visibility", "visible");
+  rows.sort((a, b) => (b.p ? b.p.v : -Infinity) - (a.p ? a.p.v : -Infinity));
+  V.tip.innerHTML = `<div class="hc-tip-d">${esc(GEP.fmt.day(day))}</div>` + rows.map(({ l, p }) =>
+    `<div class="hc-tip-r"><i style="background:${esc(l.def.c)}"></i><span>${esc(T(l.def.zh, l.def.en))}</span>`
+    + `<b class="${p ? (p.v > 0 ? "up" : p.v < 0 ? "dn" : "") : "na"}">${p ? esc((p.a || l.baseEst ? "≈" : "") + hcPct(p.v, 2)) : "—"}</b></div>`).join("");
+  V.tip.hidden = false;
+  const rect = V.plot.getBoundingClientRect(), k = rect.width / V.W, pxl = +x * k, tw2 = V.tip.offsetWidth;
+  let left = pxl + 14;
+  if (left + tw2 > rect.width - 2) left = pxl - 14 - tw2;
+  V.tip.style.left = Math.max(2, left) + "px";
+  V.tip.style.top = (V.P.t + 2) + "px";
+}
+function hcHide() {
+  const V = HCS.v;
+  if (!V) return;
+  V.i = null;
+  V.cross.setAttribute("visibility", "hidden");
+  V.tip.hidden = true;
+}
+(function hcBind() {
+  const plot = $("hcPlot"), pills = $("hcPills");
+  if (!plot || !pills) return;
+  const fromEvent = e => {
+    const V = HCS.v;
+    if (!V) return;
+    const r = plot.getBoundingClientRect(), sx = V.W / (r.width || V.W);
+    const x = (e.clientX - r.left) * sx, y = (e.clientY - r.top) * sx;
+    hcAtIndex(Math.round((x - V.P.l) / (V.W - V.P.l - V.P.r) * (V.n - 1)), y);
+  };
+  plot.addEventListener("pointermove", fromEvent);
+  plot.addEventListener("pointerdown", fromEvent);
+  // 鼠标移出就收起；手指点完留着（点别处 = 失去焦点时收起），开始上下滚动（pointercancel）也收起
+  plot.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hcHide(); });
+  plot.addEventListener("pointercancel", hcHide);
+  plot.addEventListener("blur", hcHide);
+  plot.addEventListener("focus", () => {
+    let kb = false;
+    try { kb = plot.matches(":focus-visible"); } catch (e) {}
+    if (kb && HCS.v && HCS.v.i == null) hcAtIndex(HCS.v.n - 1);
+  });
+  plot.addEventListener("keydown", e => {
+    const V = HCS.v;
+    if (!V) return;
+    const cur = V.i == null ? V.n - 1 : V.i;
+    const to = { ArrowLeft: cur - 1, ArrowRight: cur + 1, Home: 0, End: V.n - 1 }[e.key];
+    if (e.key === "Escape") { hcHide(); return; }
+    if (to == null) return;
+    e.preventDefault();
+    hcAtIndex(V.i == null && (e.key === "ArrowLeft" || e.key === "ArrowRight") ? V.n - 1 : to);
+  });
+  pills.addEventListener("click", e => {
+    const b = e.target.closest("button[data-k]");
+    if (!b || b.disabled || !HCS.active) return;
+    const k = b.dataset.k;
+    if (HCS.active.has(k)) HCS.active.delete(k); else HCS.active.add(k);
+    try { localStorage.setItem(HC_KEY, JSON.stringify(HC.map(s => s.k).filter(x => HCS.active.has(x)))); } catch (e2) {}
+    hcPaint();
+  });
+  let rT = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(rT);
+    rT = setTimeout(() => { if (HCS.M && !$("hmChartWrap").hidden && Math.abs(plot.clientWidth - HCS.w) > 2) hcRender(); }, 150);
+  });
+})();
 
 // ============================================================
 //  右栏：央行议息倒计时 + 最新新闻

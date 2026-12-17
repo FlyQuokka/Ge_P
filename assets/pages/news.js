@@ -11,7 +11,8 @@ const KEY = "ge_p_news";
 // ---------- 设置（存在浏览器里） ----------
 const TABS = ["all", "hot", "politics", "finance", "cb", "saved"];
 const RANGES = [1, 3, 7, 99];
-const st = { tab: "all", range: 7, lang: "all", cbKind: "all", q: "", theme: "", region: "all", hiOnly: false, calF: "all" };
+// mkt：热度条上「市场异动」的筛选（只在这次打开页面时有效，不存）
+const st = { tab: "all", range: 7, lang: "all", cbKind: "all", q: "", theme: "", region: "all", hiOnly: false, calF: "all", mkt: false };
 
 // ---------- 地区：按来源、央行和中英文关键词归到 6 个地区（一条可以属于几个） ----------
 // 每个地区：[中文名, 英文名, 来源, 央行代码, 不分大小写的英文词, 分大小写的缩写（可为 null）, 中文词]
@@ -105,6 +106,32 @@ function classifyThemes(x) {
   x._th = THEME_KEYS.filter(k => { const [, , en, caps, zh] = THEMES[k]; return en.test(s) || (caps && caps.test(s)) || zh.test(s); });
   if (x.bank === "AU" && !x._th.includes("au")) x._th.push("au");
   return x._th;
+}
+
+// ---------- 地缘与政策热度（Pulse）：近 7 天不含讲话的新闻，按类别、远近、是否高影响加权，压到 0–100 ----------
+// 4 个分项：地缘冲突、贸易关税（话题雷达的 geo / trade 关键词）、央行政策（cat 含 cb）、市场异动（本站的大涨大跌提醒）
+const PULSE_KEYS = ["geo", "trade", "cb", "market"];
+const PULSE_NAME = { geo: ["地缘冲突", "Geopolitics"], trade: ["贸易关税", "Trade & tariffs"], cb: ["央行政策", "Central banks"], market: ["市场异动", "Market moves"] };
+const PULSE_TIP = {
+  geo: ["战争、冲突、制裁、外交、安理会等（点一下只看这一类）", "Wars, conflict, sanctions, diplomacy, UN Security Council (tap to filter)"],
+  trade: ["关税、贸易、世贸、进出口、供应链（点一下只看这一类）", "Tariffs, trade, WTO, exports/imports, supply chains (tap to filter)"],
+  cb: ["各央行的决定、声明和消息，不含官员讲话（点一下切到「央行利率」）", "Central bank decisions, statements and news, excluding speeches (tap for Central banks)"],
+  market: ["本站数据算出的大涨大跌提醒（点一下只看这一类）", "Big-move alerts worked out from this site's market data (tap to filter)"]
+};
+const PULSE_W = { geo: 1.0, trade: 0.8, cb: 0.6, market: 0.9 };   // 每条按它所属分项里最大的权重算一次，不重复加
+const PULSE_HALF = 2;    // 半衰期（天）：今天的算 1，两天前的算 0.5
+const PULSE_K = 60;      // 加权和 → 分数的刻度：100 × (1 − e^(−和/60))，加权和 60 ≈ 63 分
+// [分数上限（不含）, 中文, 英文, 样式]
+const REGIMES = [[25, "平静", "Calm", "calm"], [50, "常规", "Normal", "normal"], [75, "升温", "Elevated", "elev"], [Infinity, "高度紧张", "High Alert", "high"]];
+const regimeOf = s => REGIMES.find(r => s < r[0]);
+const isMktAlert = x => x.src === "site" && x.kind === "market" && !String(x.id || "").startsWith("mkt-day-");
+function pulseCats(x) {
+  const th = classifyThemes(x), out = [];
+  if (th.includes("geo")) out.push("geo");
+  if (th.includes("trade")) out.push("trade");
+  if (Array.isArray(x.cat) && x.cat.includes("cb")) out.push("cb");
+  if (isMktAlert(x)) out.push("market");
+  return out;
 }
 
 // ---------- 新闻 → 相关市场：最多 3 个小标签，链到本站对应的页面 ----------
@@ -233,6 +260,7 @@ const inQuery = x => !st.q || hay(x).includes(st.q);
 const inTheme = x => !st.theme || classifyThemes(x).includes(st.theme);
 const inRegion = x => st.region === "all" || classifyRegions(x).includes(st.region);
 const inHi = x => !st.hiOnly || isHighImpact(x);
+const inMkt = x => !st.mkt || isMktAlert(x);
 
 // 当前要看的那一堆：「收藏」标签看浏览器里存的快照，其他标签看新闻数据
 const pool = () => st.tab === "saved" ? SAVED : NEWS.items;
@@ -241,7 +269,7 @@ function pass(x, skip) {
   skip = skip || {};
   if (st.tab !== "saved" && !skip.tab && !inTab(x, st.tab)) return false;
   if (st.tab !== "saved" && !inRange(x)) return false;
-  return inLang(x) && inQuery(x) && (skip.theme || inTheme(x)) && (skip.region || inRegion(x)) && (skip.hi || inHi(x));
+  return inLang(x) && inQuery(x) && inMkt(x) && (skip.theme || inTheme(x)) && (skip.region || inRegion(x)) && (skip.hi || inHi(x));
 }
 
 // 搜索词标黄：先在原文里找位置，再分段转义（不会把转义后的符号拆开）
@@ -256,7 +284,7 @@ function hl(text) {
 
 // ---------- 画 ----------
 function renderTabs() {
-  const base = NEWS.items.filter(x => inRange(x) && inLang(x) && inQuery(x) && inTheme(x) && inRegion(x) && inHi(x));
+  const base = NEWS.items.filter(x => inRange(x) && inLang(x) && inQuery(x) && inMkt(x) && inTheme(x) && inRegion(x) && inHi(x));
   $("tabs").innerHTML = TABS.map(t => {
     // 没停在「央行利率」标签时，cbKind 控件是隐藏的，计数按全部央行新闻算，免得之前选的「只看利率决定/官员讲话」悄悄影响数字
     const n = t === "saved" ? SAVED.length
@@ -366,7 +394,8 @@ function renderList() {
           "No saved stories match the current filters (search, region, topic, language, high impact). Try loosening them."))}</p>`;
   } else if (!list.length) {
     const moreInAll = st.tab === "cb" && st.range < 99 && NEWS.items.some(x => inTab(x, "cb") && inLang(x) && inQuery(x));
-    h = `<p class="empty">${esc(st.hiOnly || st.region !== "all" ? T("当前地区 / 高影响筛选下没有新闻。点「全球」或关掉「只看高影响」看看。", "No news with the current region / high-impact filter. Pick “Global” or turn off “High impact”.")
+    h = `<p class="empty">${esc(st.mkt ? T("当前条件下没有本站的大涨大跌提醒。再点一次热度条上的「市场异动」取消筛选。", "No market-move alerts with the current filters. Tap “Market moves” on the pulse bar again to clear it.")
+                                  : st.hiOnly || st.region !== "all" ? T("当前地区 / 高影响筛选下没有新闻。点「全球」或关掉「只看高影响」看看。", "No news with the current region / high-impact filter. Pick “Global” or turn off “High impact”.")
                                   : st.theme ? T("这个话题在当前条件下没有新闻。点「全部话题」或放宽时间范围看看。", "No news on this topic with the current filters. Pick “All topics” or a longer time range.")
                                   : st.q ? T("没有找到相关的新闻。换个词，或者把时间范围放宽一点。", "Nothing matches. Try another word or a longer time range.")
                                   : moreInAll ? T("这几天没有央行消息；央行消息保留 45 天，点上面“全部”可以查看更早的利率决定。", "No central bank news in this window; central bank items are kept for 45 days — pick “All” above to see earlier decisions.")
@@ -494,7 +523,129 @@ function renderCb() {
   pressSeg("cbKind", st.cbKind);
 }
 
+// ---------- 地缘与政策热度条 ----------
+let PULSE = null, PULSE_PREV = null;
+// end：珀斯日期；只看 end 和它前面 6 天（和「7 天」时间范围同一个窗口）
+function pulseAt(end) {
+  const from = addDays(end, -7), endMs = Date.parse(end), n = { geo: 0, trade: 0, cb: 0, market: 0 }, items = [];
+  let raw = 0;
+  for (const x of NEWS.items) {
+    if (x.kind === "speech") continue;
+    const d = itemDay(x);
+    if (!d || d <= from || d > end) continue;
+    const cats = pulseCats(x);
+    if (!cats.length) continue;
+    for (const c of cats) n[c]++;
+    const age = Math.max(0, (endMs - Date.parse(d)) / 864e5);
+    raw += Math.max(...cats.map(c => PULSE_W[c])) * Math.pow(0.5, age / PULSE_HALF) * (isHighImpact(x) ? 2 : 1);
+    items.push(x);
+  }
+  return { score: Math.max(0, Math.min(100, Math.round(100 * (1 - Math.exp(-raw / PULSE_K))))), n, items };
+}
+const deltaText = d => d === 0 ? T("较昨天持平", "flat vs yesterday")
+  : T(`较昨天 ${d > 0 ? "+" : "−"}${Math.abs(d)}`, `${d > 0 ? "+" : "−"}${Math.abs(d)} vs yesterday`);
+// 热度条上哪个分项是「按下」的：从现在的筛选状态推出来，所以别的按钮改了筛选，这里也跟着变
+function pulseActive() {
+  if (st.mkt) return "market";
+  if (st.tab === "cb") return "cb";
+  return st.tab === "all" && (st.theme === "geo" || st.theme === "trade") ? st.theme : "";
+}
+function renderPulse() {
+  if (!NEWS || !$("geoPulse")) return;
+  const t0 = todayP();
+  PULSE = pulseAt(t0);
+  PULSE_PREV = pulseAt(addDays(t0, -1));
+  const s = PULSE.score, rg = regimeOf(s), dl = s - PULSE_PREV.score;
+  $("geoPulse").dataset.regime = rg[3];
+  $("gpScore").textContent = String(s);
+  $("gpRegime").textContent = T(rg[1], rg[2]);
+  const de = $("gpDelta");
+  de.textContent = deltaText(dl);
+  de.className = "gp-delta" + (dl > 0 ? " up" : dl < 0 ? " down" : "");
+  $("gpMark").style.left = s + "%";
+  const m = $("gpMeter");
+  m.setAttribute("aria-valuenow", String(s));
+  m.setAttribute("aria-valuetext", `${s} / 100 · ${T(rg[1], rg[2])}`);
+  $("newsDigestBtn").disabled = false;
+  renderPulsePills();
+}
+function renderPulsePills() {
+  if (!PULSE) return;
+  const act = pulseActive();
+  $("gpPills").innerHTML = PULSE_KEYS.map(k =>
+    `<button type="button" class="gp-pill p-${k}" data-v="${k}" aria-pressed="${act === k}" title="${esc(nm(PULSE_TIP[k]))}"><span class="gp-dot" aria-hidden="true"></span>${esc(nm(PULSE_NAME[k]))}<b>${PULSE.n[k]}</b></button>`).join("");
+}
+
+// 一键复制时政摘要（Markdown）：热度分、4 个分项、最多 8 条地缘 / 贸易 / 央行头条（高影响在前，再按新到旧）
+const mdText = s => String(s == null ? "" : s).replace(/\s+/g, " ").trim().replace(/([\\`*_[\]<>|#])/g, "\\$1");
+function mdUrl(u) {
+  const s = safeUrl(u); if (!s) return null;
+  try {
+    const a = new URL(s, location.href);
+    if (!/^https?:$/.test(a.protocol)) return null;   // 本机打开（file://）时不放本站链接，免得把电脑里的路径带出去
+    return a.href.replace(/\(/g, "%28").replace(/\)/g, "%29");
+  } catch (e) { return null; }
+}
+const byRecent = (a, b) => (itemDay(b) || "").localeCompare(itemDay(a) || "") || String(b.t || b.k || "").localeCompare(String(a.t || a.k || ""));
+function digestMd() {
+  const t0 = todayP(), s = PULSE.score, rg = regimeOf(s), colon = T("：", ": ");
+  const top = PULSE.items.filter(x => pulseCats(x).some(c => c !== "market"))
+    .sort((a, b) => (isHighImpact(b) ? 1 : 0) - (isHighImpact(a) ? 1 : 0) || byRecent(a, b)).slice(0, 8);
+  const out = [
+    `## ${T("地缘与政策热度", "Geopolitical & Policy Pulse")} · ${t0}${T("（珀斯时间）", " (Perth)")}`,
+    "",
+    `**${s} / 100 · ${T(rg[1], rg[2])}**` + T(`（${deltaText(s - PULSE_PREV.score)}）`, ` (${deltaText(s - PULSE_PREV.score)})`),
+    "",
+    ...PULSE_KEYS.map(k => `- ${nm(PULSE_NAME[k])}${colon}${PULSE.n[k]}`),
+    "",
+    `### ${T("重点头条", "Top headlines")}`,
+    ""
+  ];
+  if (!top.length) out.push(T("_近 7 天没有地缘、贸易或央行头条。_", "_No geopolitical, trade or central bank headlines in the last 7 days._"));
+  top.forEach((x, i) => {
+    const u = mdUrl(x.url), t = mdText(title(x));
+    const head = u ? `[${t}](${u})` : t;
+    const tag = isHighImpact(x) ? T("🔥 高影响 · ", "🔥 HIGH · ") : "";
+    out.push(`${i + 1}. ${tag}${head} — ${mdText(nm(SRC_NAME[x.src] || [x.src, x.src]))} · ${shortDay(itemDay(x))}`);
+  });
+  out.push("", T("_近 7 天、不含官员讲话；本站按关键词自动统计，可能不准，不是投资建议。_",
+    "_Last 7 days, speeches excluded; counted automatically by keywords on this site and may be wrong. Not financial advice._"));
+  const page = mdUrl("news.html");
+  if (page) out.push(page);
+  return out.join("\n") + "\n";
+}
+let digestTimer = 0;
+const digestLabel = () => { const b = $("newsDigestBtn"); b.textContent = T("📋 复制时政摘要", "📋 Copy Digest"); b.classList.remove("is-done", "is-fail"); };
+function digestDone(ok) {
+  const b = $("newsDigestBtn");
+  b.textContent = ok ? T("✓ 已复制", "✓ Copied") : T("复制被拦，请在下面手动选中", "Copy blocked — select below");
+  b.classList.toggle("is-done", ok);
+  b.classList.toggle("is-fail", !ok);
+  clearTimeout(digestTimer);
+  digestTimer = setTimeout(digestLabel, ok ? 2000 : 4000);
+}
+// 剪贴板被拦时：临时文本框 + execCommand；再不行就把摘要留在热度条下面的文本框里，方便手动选中复制
+function digestFallback(md) {
+  const old = $("gpCopybox"); if (old) old.remove();
+  const ta = document.createElement("textarea");
+  ta.id = "gpCopybox"; ta.className = "gp-copybox"; ta.value = md; ta.setAttribute("readonly", "");
+  ta.setAttribute("aria-label", T("时政摘要（Markdown）", "Digest (Markdown)"));
+  $("geoPulse").appendChild(ta);
+  ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+  if (ok) ta.remove(); else { ta.focus(); ta.select(); }
+  digestDone(ok);
+}
+function copyDigest() {
+  if (!PULSE) return;
+  const md = digestMd();
+  const old = $("gpCopybox"); if (old) old.remove();
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(md).then(() => digestDone(true), () => digestFallback(md));
+  else digestFallback(md);
+}
+
 function renderAll() {
+  renderPulsePills();
   renderTabs();
   renderRegions();
   renderThemes();
@@ -506,8 +657,8 @@ function renderAll() {
 
 // ---------- 操作 ----------
 $("tabs").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  st.tab = b.dataset.v; shown = PAGE; save();
+  const b = e.target.closest("button"); if (!b || !TABS.includes(b.dataset.v)) return;
+  st.tab = b.dataset.v; st.mkt = false; shown = PAGE; save();
   history.replaceState(null, "", st.tab === "all" ? location.pathname + location.search : "#" + st.tab);
   renderAll();
 });
@@ -553,10 +704,31 @@ $("calMore").addEventListener("click", () => { calOpen = !calOpen; renderCal(); 
 const pickTheme = e => {
   const b = e.target.closest("button"); if (!b) return;
   const v = b.dataset.v || "";
-  st.theme = v && v === st.theme ? "" : v; shown = PAGE; save(); renderAll();
+  st.theme = v && v === st.theme ? "" : (THEME_KEYS.includes(v) ? v : ""); st.mkt = false; shown = PAGE; save(); renderAll();
 };
 $("themeBar").addEventListener("click", pickTheme);
 $("radarBox").addEventListener("click", pickTheme);
+// 热度条的 4 个分项：一次只按下一个；地缘、贸易 → 话题筛选，央行 → 「央行利率」标签，市场异动 → 只看大涨大跌提醒。
+// 再点一次回到「全部」。按下时时间范围至少放到 7 天，和热度条的统计窗口一致
+$("gpPills").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || !PULSE_KEYS.includes(b.dataset.v)) return;
+  const v = b.dataset.v, off = pulseActive() === v;
+  st.mkt = false;
+  if (off) {
+    if (st.theme === "geo" || st.theme === "trade") st.theme = "";
+    if (st.tab === "cb") st.tab = "all";
+  } else {
+    st.tab = v === "cb" ? "cb" : "all";
+    st.theme = v === "geo" || v === "trade" ? v : "";
+    if (v === "cb") st.cbKind = "all";
+    if (v === "market") st.mkt = true;
+    if (st.range < 7) st.range = 7;
+  }
+  shown = PAGE; save();
+  history.replaceState(null, "", st.tab === "all" ? location.pathname + location.search : "#" + st.tab);
+  renderAll();
+});
+$("newsDigestBtn").addEventListener("click", copyDigest);
 $("more").addEventListener("click", () => { shown += PAGE; renderList(); });
 
 // ---------- 开始 ----------
@@ -569,6 +741,7 @@ $("more").addEventListener("click", () => { shown += PAGE; renderList(); });
   }
   NEWS.items = (NEWS.items || []).filter(x => x && x.title && Array.isArray(x.cat));
   renderStatus();
+  renderPulse();
   renderAll();
   // 央行一栏的数据（读不到也不影响新闻）
   Promise.all([get("data/rates/summary.json").catch(() => null), get("data/fx/calendar.json").catch(() => null),

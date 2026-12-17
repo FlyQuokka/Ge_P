@@ -13,7 +13,7 @@
 <script src="assets/i18n.js?v=2"></script>
 <title data-en="World news">全球新闻</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=11">
 <style>
   :root {
     --page-max: 1280px;
@@ -221,6 +221,79 @@
   .links-card p { margin: 0 0 8px; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
   .links-card a { white-space: nowrap; }
   .disclaim { border-left: 3px solid var(--axis); padding: 2px 0 2px 12px; }
+
+  /* 地缘与政策热度条（#geoPulse）：颜色跟着热度档位变，深浅两种外观都只用全站的颜色变量 */
+  .geo-pulse {
+    --gp-c: var(--muted);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 14px; margin-bottom: 14px;
+    border-left: 3px solid var(--gp-c); min-width: 0;
+  }
+  .geo-pulse[data-regime="calm"] { --gp-c: var(--c-green); }
+  .geo-pulse[data-regime="normal"] { --gp-c: var(--c-blue); }
+  .geo-pulse[data-regime="elev"] { --gp-c: var(--c-amber); }
+  .geo-pulse[data-regime="high"] { --gp-c: var(--c-red); }
+  .gp-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .gp-live { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--gp-c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gp-c) 22%, transparent); }
+  .geo-pulse[data-regime] .gp-live { animation: gp-blink 2.4s ease-in-out infinite; }
+  @keyframes gp-blink { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--gp-c) 6%, transparent); } }
+  .gp-title { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
+  .gp-win { font: 600 10.5px/1.5 var(--mono); color: var(--muted); padding: 0 5px; border: 1px solid var(--border); border-radius: 3px; cursor: help; white-space: nowrap; }
+  .gp-score { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+  .gp-score b { font: 700 24px/1 var(--mono); color: var(--gp-c); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .gp-score small { font: 12px var(--mono); color: var(--muted); }
+  .gp-regime { align-self: center; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 3px; color: var(--gp-c); background: color-mix(in srgb, var(--gp-c) 14%, transparent); }
+  .gp-delta { align-self: center; font: 11.5px var(--mono); color: var(--muted); }
+  .gp-delta.up { color: var(--c-red); }
+  .gp-delta.down { color: var(--c-green); }
+  .gp-meter { flex: 1 1 200px; min-width: 150px; }
+  .gp-track {
+    position: relative; display: block; height: 6px; border-radius: 3px;
+    background: linear-gradient(90deg, var(--c-green) 0%, var(--c-blue) 37%, var(--c-amber) 62%, var(--c-red) 100%);
+  }
+  .gp-track::after {   /* 25 / 50 / 75 分的分档刻度 */
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    background: linear-gradient(90deg, transparent calc(25% - 1px), var(--surface) calc(25% - 1px) calc(25% + 1px), transparent calc(25% + 1px) calc(50% - 1px),
+      var(--surface) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px) calc(75% - 1px), var(--surface) calc(75% - 1px) calc(75% + 1px), transparent calc(75% + 1px));
+  }
+  .gp-track i {
+    position: absolute; z-index: 1; top: -4px; left: 0; width: 4px; height: 14px; border-radius: 2px; transform: translateX(-50%);
+    background: var(--ink); box-shadow: 0 0 0 2px var(--surface); transition: left .5s cubic-bezier(.2, .8, .2, 1);
+  }
+  .gp-scale { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 3px; font-size: 10.5px; color: var(--muted); }
+  .gp-scale span { text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gp-copy {
+    margin-left: auto; font: inherit; font-size: 12.5px; font-weight: 600; height: 30px; padding: 0 12px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap;
+    transition: color .15s, border-color .15s, background-color .15s;
+  }
+  .gp-copy:hover:not(:disabled) { color: var(--tv-blue); border-color: var(--tv-blue); background: color-mix(in srgb, var(--tv-blue) 8%, var(--surface)); }
+  .gp-copy:disabled { opacity: .5; cursor: default; }
+  .gp-copy.is-done { color: var(--tv-up); border-color: var(--tv-up); }
+  .gp-copy.is-fail { color: var(--attn); border-color: var(--attn); }
+  .gp-pills { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; padding-top: 8px; border-top: 1px solid var(--grid); }
+  .gp-pill {
+    --pc: var(--c-blue);
+    display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12.5px; padding: 3px 10px; border-radius: 4px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--ink-2); cursor: pointer; white-space: nowrap;
+    transition: color .15s, border-color .15s, background-color .15s;
+  }
+  .gp-pill.p-geo { --pc: var(--c-red); }
+  .gp-pill.p-trade { --pc: var(--c-amber); }
+  .gp-pill.p-cb { --pc: var(--c-violet); }
+  .gp-pill.p-market { --pc: var(--c-blue); }
+  .gp-pill:hover { color: var(--ink); border-color: var(--pc); }
+  .gp-pill[aria-pressed="true"] { color: var(--ink); border-color: var(--pc); background: color-mix(in srgb, var(--pc) 14%, var(--surface)); font-weight: 600; }
+  .gp-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pc); flex: none; }
+  .gp-pill b { font: 600 12px var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .gp-copybox {
+    flex: 1 1 100%; width: 100%; min-width: 0; min-height: 150px; font: 12px/1.5 var(--mono); color: var(--ink);
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 8px; resize: vertical;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .geo-pulse[data-regime] .gp-live { animation: none; }
+    .gp-track i { transition: none; }
+  }
+
   footer p { font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
   footer a { color: var(--ink-2); }
 
@@ -243,6 +316,13 @@
     .banks th:nth-child(4), .banks td:nth-child(4) { display: none; }
     .cb-kind { display: flex; max-width: 100%; }
     .cb-kind button { flex: 1 1 auto; padding: 5px 7px; }
+    .geo-pulse { gap: 8px 12px; padding: 10px 12px; }
+    .gp-meter { flex-basis: 100%; order: 3; }
+    .gp-copy { order: 2; }
+    .gp-pills { order: 4; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gp-pill { justify-content: flex-start; min-width: 0; }
+    .gp-pill b { margin-left: auto; }
+    .gp-copybox { order: 5; }
   }
 </style>
 </head>
@@ -254,6 +334,25 @@
   <h1 data-en="World news">全球新闻</h1>
   <p class="sub" data-en="Top stories, politics, business and central bank rate decisions from around the world. Only sources that allow reuse are included (Wikipedia's daily news summaries, UN News, the WTO and central banks' own websites), updated automatically every 3 hours. Each entry shows the headline, source, time and a short summary; follow the link for the full story.">世界各地的热点、政治、财经和各国央行的利率决定。只收录允许转载的来源（维基百科每天的要闻、联合国新闻、世贸组织、各国央行官网），每 3 小时自动更新；每条只放标题、来源、时间和简短摘要，点标题看原文。</p>
   <div class="status" id="status"><span data-en="Loading…">正在读取……</span></div>
+
+  <section class="card geo-pulse" id="geoPulse" aria-labelledby="gpTitle">
+    <div class="gp-head">
+      <span class="gp-live" aria-hidden="true"></span>
+      <h2 class="gp-title" id="gpTitle" data-en="Geopolitical &amp; Policy Pulse">地缘与政策热度</h2>
+      <span class="gp-win" title="近 7 天、不含官员讲话；本站按关键词、远近和是否高影响自动加权，可能不准" data-en-title="Last 7 days, speeches excluded; weighted automatically by keywords, recency and high impact — may be wrong" data-en="7D">7 天</span>
+    </div>
+    <div class="gp-score">
+      <b id="gpScore">—</b><small>/100</small>
+      <span class="gp-regime" id="gpRegime">—</span>
+      <span class="gp-delta" id="gpDelta"></span>
+    </div>
+    <div class="gp-meter" id="gpMeter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-labelledby="gpTitle">
+      <span class="gp-track"><i id="gpMark"></i></span>
+      <span class="gp-scale" aria-hidden="true"><span data-en="Calm">平静</span><span data-en="Normal">常规</span><span data-en="Elevated">升温</span><span data-en="High">紧张</span></span>
+    </div>
+    <button type="button" class="gp-copy" id="newsDigestBtn" disabled data-en="📋 Copy Digest">📋 复制时政摘要</button>
+    <div class="gp-pills" id="gpPills" role="group" aria-label="热度分项（点一下筛选新闻）" data-en-aria-label="Pulse breakdown (tap to filter news)"></div>
+  </section>
 
   <div class="news-shell">
   <div class="news-main">
@@ -348,6 +447,6 @@
   </footer>
 </main>
 <script src="assets/apply_lang.js?v=1"></script>
-<script src="assets/pages/news.js?v=5"></script>
+<script src="assets/pages/news.js?v=6"></script>
 </body>
 </html>

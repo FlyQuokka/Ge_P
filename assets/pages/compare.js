@@ -28,10 +28,11 @@ const KEY = "ge_p_compare";
 const HS = [[91, "3 个月", "3 months"], [182, "半年", "6 months"], [365, "1 年", "1 year"], [730, "2 年", "2 years"], [1095, "3 年", "3 years"], [1826, "5 年", "5 years"]];
 const QUICK = [[182, "半年", "6M"], [365, "1年", "1Y"], [730, "2年", "2Y"], [1095, "3年", "3Y"], [1826, "5年", "5Y"], [3652, "10年", "10Y"]];
 const SCALES = [0.67, 0.8, 1, 1.25, 1.5];
-const DEF = { sym: "^GSPC", a: null, b: null, pool: "idx", h: 365, stretch: true, multi: true, amp: false, before: true };
+const DEF = { sym: "^GSPC", a: null, b: null, pool: "idx", h: 365, stretch: true, multi: true, amp: false, before: true, corrW: 60 };
 let st;
 try { st = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { st = Object.assign({}, DEF); }
 if (!HS.some(h => h[0] === st.h)) st.h = DEF.h;
+if (st.corrW !== 60 && st.corrW !== 250) st.corrW = DEF.corrW;   // 相关性矩阵的窗口：60 个或 250 个共同交易日
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 
 // ============================================================
@@ -744,3 +745,213 @@ window.addEventListener("gep:theme", () => { if (RES) renderChart(); });
 
 if (!A) $("loading").textContent = T("计算程序没有加载成功，请刷新页面。", "The calculation script failed to load. Please refresh the page.");
 else init().catch(e => { console.error(e); $("loading").textContent = T("加载失败，请刷新页面。", "Loading failed. Please refresh the page."); });
+
+// ============================================================
+//  跨资产相关性矩阵（2026-12-16 加入）：8 个基准品种每天涨跌的皮尔逊相关系数，在浏览器里现算。
+//  数据：data/stocks/summary.json（股指最近约 300 个收盘价，日期由 assets/tradedays.js 还原）、
+//        data/commodities/oil_daily.csv（布伦特）、fx_daily.csv（欧洲央行汇率）、data/bonds/recent.csv（美债 10 年期收益率）。
+//  每一对单独对齐：只用两边都有数据的日子，在相邻的共同日子之间算对数涨跌（美债用收益率的变化），少于 20 个点显示“—”。
+//  卡片滚到附近才下载（顶部行情条已经下载过的几份会直接用浏览器缓存）；哪份读不到，那一行就显示“—”。
+// ============================================================
+const CORR = [
+  { k: "spx", zh: "标普 500", en: "S&P 500", sz: "标普", se: "S&P", us: true },
+  { k: "ixic", zh: "纳斯达克", en: "NASDAQ", sz: "纳指", se: "Nasdaq", us: true },
+  { k: "sse", zh: "上证指数", en: "SSE Composite", sz: "上证", se: "SSE", asia: true },
+  { k: "hsi", zh: "恒生指数", en: "Hang Seng", sz: "恒生", se: "HSI", asia: true },
+  { k: "brent", zh: "布伦特原油", en: "Brent oil", sz: "布油", se: "Brent" },
+  { k: "audusd", zh: "澳元/美元", en: "AUD/USD", sz: "澳元/美元", se: "AUD/USD" },
+  { k: "audcny", zh: "澳元/人民币", en: "AUD/CNY", sz: "澳元/人民币", se: "AUD/CNY" },
+  { k: "us10", zh: "美债 10 年期", en: "US 10Y yield", sz: "美债10Y", se: "US10Y", yld: true }
+];
+const CORR_MIN = 20;
+const CR = { ser: null, pin: null, mat: null, busy: false };
+const getText = p => fetch(p, { cache: "no-cache" }).then(r => (r.ok ? r.text() : null)).catch(() => null);
+const csvOf = t => (t ? t.trim().split(/\r?\n/).map(l => l.split(",")) : []);
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+const sgn2 = r => (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toFixed(2);
+
+// 每个品种：{ d: 日期（升序）, v: 数值, exact }（只留最近约 15 个月，够算 1 年）
+async function corrLoad() {
+  const [sum, oil, fx, bd] = await Promise.all([getJson(BASE + "summary.json"), getText("data/commodities/oil_daily.csv"),
+    getText("data/commodities/fx_daily.csv"), getText("data/bonds/recent.csv")]);
+  const out = {}, cut = new Date(Date.now() - 460 * 864e5).toISOString().slice(0, 10);
+  const put = (k, pts, exact = true) => {
+    const ok = pts.filter(([d, v]) => ISO.test(d || "") && d >= cut && v != null && isFinite(v)).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    if (ok.length > CORR_MIN) out[k] = { d: ok.map(p => p[0]), v: ok.map(p => p[1]), exact };
+  };
+  const syms = sum && sum.symbols || {};
+  for (const [k, y] of [["spx", "^GSPC"], ["ixic", "^IXIC"], ["sse", "000001.SS"], ["hsi", "^HSI"]]) {
+    const s = syms[y], cd = s && window.GEPDays ? GEPDays.closeDates(s, y) : null;
+    if (cd) put(k, cd.dates.map((d, i) => [d, s.closes[i] > 0 ? s.closes[i] : null]), cd.exact);
+  }
+  const num = v => (v === "" || v == null ? null : Number(v));
+  const o = csvOf(oil);
+  if (o.length) { const c = o[0].indexOf("brent_usd_bbl"); if (c > 0) put("brent", o.slice(1).map(r => [r[0], num(r[c]) > 0 ? num(r[c]) : null])); }
+  const f = csvOf(fx);
+  if (f.length) {
+    const ca = f[0].indexOf("AUD"), cc = f[0].indexOf("CNY"), rows = f.slice(1);
+    if (ca > 0) put("audusd", rows.map(r => [r[0], num(r[ca]) > 0 ? 1 / num(r[ca]) : null]));
+    if (ca > 0 && cc > 0) put("audcny", rows.map(r => [r[0], num(r[ca]) > 0 && num(r[cc]) > 0 ? num(r[cc]) / num(r[ca]) : null]));
+  }
+  const b = csvOf(bd);
+  if (b.length) { const c = b[0].indexOf("US10"); if (c > 0) put("us10", b.slice(1).map(r => [r[0], num(r[c])])); }
+  return out;
+}
+
+// 一对：两边都有数据的日子 → 最近 N + 1 个 → N 个涨跌（股价、汇率、油价用对数涨跌，收益率用变化）→ 皮尔逊相关系数
+function corrPair(A, B, ya, yb, N) {
+  const mb = new Map();
+  B.d.forEach((d, i) => mb.set(d, B.v[i]));
+  const common = [];
+  A.d.forEach((d, i) => { const v = mb.get(d); if (v != null) common.push([d, A.v[i], v]); });
+  const use = common.slice(-(N + 1));
+  const ra = [], rb = [];
+  const ret = (y, p, q) => (y ? q - p : Math.log(q / p));
+  for (let i = 1; i < use.length; i++) { ra.push(ret(ya, use[i - 1][1], use[i][1])); rb.push(ret(yb, use[i - 1][2], use[i][2])); }
+  const n = ra.length;
+  if (n < CORR_MIN) return { r: null, n };
+  let ma = 0, mbv = 0;
+  for (let i = 0; i < n; i++) { ma += ra[i]; mbv += rb[i]; }
+  ma /= n; mbv /= n;
+  let sab = 0, saa = 0, sbb = 0;
+  for (let i = 0; i < n; i++) { const x = ra[i] - ma, y = rb[i] - mbv; sab += x * y; saa += x * x; sbb += y * y; }
+  if (!(saa > 0) || !(sbb > 0)) return { r: null, n };
+  return { r: Math.max(-1, Math.min(1, sab / Math.sqrt(saa * sbb))), n, from: use[0][0], to: use[use.length - 1][0] };
+}
+function corrMatrix(N) {
+  const m = CORR.map(() => CORR.map(() => null));
+  for (let i = 0; i < CORR.length; i++) for (let j = i + 1; j < CORR.length; j++) {
+    const A = CR.ser[CORR[i].k], B = CR.ser[CORR[j].k];
+    const c = A && B ? corrPair(A, B, !!CORR[i].yld, !!CORR[j].yld, N) : { r: null, n: 0 };
+    m[i][j] = m[j][i] = c;
+  }
+  return m;
+}
+// 颜色档：正 = 青绿，负 = 珊瑚红，接近 0 = 中性灰；越强越深
+const corrBin = r => {
+  if (r == null) return "na";
+  const a = Math.abs(r), lv = a >= 0.7 ? 4 : a >= 0.5 ? 3 : a >= 0.3 ? 2 : a >= 0.1 ? 1 : 0;
+  return lv ? (r > 0 ? "p" : "n") + lv : "z";
+};
+// 用白话说这个相关系数是什么意思（美债那一行用的是收益率的变化，另外说明）
+function corrRead(r, yld) {
+  const lab = r >= 0.7 ? T("强同向", "Strong co-movement") : r >= 0.4 ? T("中度同向", "Moderate co-movement") : r >= 0.15 ? T("弱同向", "Weak co-movement")
+    : r > -0.15 ? T("几乎无关", "Nearly independent")
+    : yld ? (r > -0.4 ? T("弱反向", "Weakly opposite") : r > -0.7 ? T("中度反向", "Moderately opposite") : T("强反向", "Strongly opposite"))
+    : r > -0.4 ? T("轻度对冲", "Mild hedge") : r > -0.7 ? T("中度对冲", "Moderate hedge") : T("强对冲", "Strong hedge");
+  let why;
+  if (yld) why = r >= 0.15 ? T("美债收益率上升的日子，它也多半上涨（收益率涨 = 债券价格跌，所以它和债券价格常常反着走）。", "On days US yields rose it usually rose too (yields up = bond prices down, so it tends to move against bond prices).")
+    : r > -0.15 ? T("它和美债收益率每天的变化基本没有关系。", "Its daily moves are largely unrelated to changes in US yields.")
+    : T("美债收益率上升的日子它多半下跌——也就是说它常常和债券价格一起涨跌，债券对它的对冲作用小。", "On days US yields rose it usually fell — so it tends to move with bond prices, and bonds hedge it less.");
+  else why = r >= 0.7 ? T("两者经常同涨同跌，一起持有几乎分散不了风险。", "They tend to rise and fall together — holding both adds little diversification.")
+    : r >= 0.4 ? T("多数日子方向一致，分散风险的作用有限。", "They usually move the same way, so the diversification benefit is limited.")
+    : r >= 0.15 ? T("略有同向的倾向，但大部分涨跌各走各的，有一定分散作用。", "A slight tendency to move together, but mostly independent — some diversification.")
+    : r > -0.15 ? T("每天的涨跌基本互不相干，放在一起分散风险的效果好。", "Their daily moves are largely unrelated — good for diversification.")
+    : r > -0.4 ? T("略有反向的倾向：一个跌的日子另一个常常涨一点，有轻微的对冲作用。", "A slight tendency to move opposite ways — a mild hedge.")
+    : r > -0.7 ? T("经常反向波动，能抵消相当一部分涨跌。", "They often move in opposite directions, offsetting a good part of each other's swings.")
+    : T("几乎总是反向波动，互相抵消大部分涨跌。", "They almost always move opposite ways, offsetting most of each other's swings.");
+  return [lab, why];
+}
+const corrName = i => T(CORR[i].zh, CORR[i].en);
+function corrNoteHtml(i, j) {
+  const c = CR.mat && CR.mat[i][j];
+  if (!c) return "";
+  const pair = `<b>${esc(corrName(i))} × ${esc(corrName(j))}</b>`;
+  if (c.r == null) return pair + " " + esc(T(`两边都有数据的日子只有 ${c.n} 个涨跌（至少要 ${CORR_MIN} 个），不算。`, `Only ${c.n} overlapping daily moves (at least ${CORR_MIN} needed), so it isn't shown.`));
+  const yld = CORR[i].yld || CORR[j].yld, [lab, why] = corrRead(c.r, yld), noise = 1.96 / Math.sqrt(c.n);
+  const extra = [];
+  if (Math.abs(c.r) < noise) extra.push(T(`按 ${c.n} 个点算，|r| 小于约 ${noise.toFixed(2)} 可能只是巧合（统计上和 0 分不开）。`, `With ${c.n} points, |r| below about ${noise.toFixed(2)} could be chance (not statistically different from 0).`));
+  if ((CORR[i].us && CORR[j].asia) || (CORR[i].asia && CORR[j].us)) extra.push(T("亚洲股市收盘时美股还没开盘，同一天的涨跌其实不同步，所以这类组合的相关性会偏低：美股的大涨大跌常常第二天才反映到亚洲。", "Asian markets close before Wall Street opens, so same-day moves aren't simultaneous and this kind of pair understates the link — big US moves often show up in Asia the next day."));
+  if (!CR.ser[CORR[i].k].exact || !CR.ser[CORR[j].k].exact) extra.push(T("股指日期是按工作日估算的，节假日前后有误差。", "Index dates are estimated from weekdays, so holidays add some error."));
+  return `${pair} <span class="corr-r">r = ${sgn2(c.r)}</span> <span class="corr-tag ${corrBin(c.r)}">${esc(lab)}</span>`
+    + `<span class="corr-n">${esc(T(`${c.n} 个共同交易日 · ${GEP.fmt.day(c.from)} – ${GEP.fmt.day(c.to)}`, `${c.n} shared trading days · ${GEP.fmt.day(c.from)} – ${GEP.fmt.day(c.to)}`))}</span>`
+    + `<span class="corr-why">${esc(why)}${extra.length ? " " + esc(extra.join(" ")) : ""}</span>`;
+}
+// 没有选格子时：一句话总结最同步、最独立、最反向的组合
+function corrSummaryHtml() {
+  const all = [];
+  for (let i = 0; i < CORR.length; i++) for (let j = i + 1; j < CORR.length; j++) { const c = CR.mat[i][j]; if (c && c.r != null) all.push({ i, j, r: c.r }); }
+  if (!all.length) return esc(T("数据暂时不够，算不出相关系数。", "Not enough data to work out correlations right now."));
+  const nm = p => `${esc(corrName(p.i))} × ${esc(corrName(p.j))}${T("（", " (")}${sgn2(p.r)}${T("）", ")")}`;
+  const hi = all.reduce((a, b) => (b.r > a.r ? b : a)), lo = all.reduce((a, b) => (b.r < a.r ? b : a)), ind = all.reduce((a, b) => (Math.abs(b.r) < Math.abs(a.r) ? b : a));
+  const parts = [T("最同步：", "Moves most alike: ") + nm(hi), T("最接近互不相关：", "Closest to independent: ") + nm(ind)];
+  if (lo.r <= -0.15) parts.push(T("最反向：", "Most opposite: ") + nm(lo));
+  return `<span class="corr-why">${parts.join(T("；", "; "))}${esc(T("。把鼠标移到格子上或点一下，看每一对的意思。", ". Hover over or tap any cell to see what each pair means."))}</span>`;
+}
+function corrShow(i, j) {
+  const el = $("corrNote");
+  if (!el || !CR.mat) return;
+  el.innerHTML = i == null ? corrSummaryHtml() : corrNoteHtml(i, j);
+  const tb = $("corrWrap").querySelector("table");
+  if (!tb) return;
+  tb.querySelectorAll(".is-hl").forEach(x => x.classList.remove("is-hl"));
+  if (i == null) return;
+  tb.querySelectorAll(`[data-row="${i}"], [data-col="${j}"]`).forEach(x => x.classList.add("is-hl"));
+}
+function corrRender() {
+  const wrap = $("corrWrap");
+  if (!wrap || !CR.ser) return;
+  const N = st.corrW;
+  CR.mat = corrMatrix(N);
+  if (CR.pin && !(CR.mat[CR.pin[0]][CR.pin[1]])) CR.pin = null;
+  $("corrWin").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.w === N)));
+  const head = `<thead><tr><th scope="col" class="corr-corner"><span class="sr-only">${esc(T("品种", "Market"))}</span></th>${CORR.map((s, j) =>
+    `<th scope="col" data-col="${j}" title="${esc(T(s.zh, s.en))}">${esc(T(s.sz, s.se))}</th>`).join("")}</tr></thead>`;
+  const body = CORR.map((s, i) => `<tr><th scope="row" data-row="${i}">${esc(T(s.zh, s.en))}</th>${CORR.map((s2, j) => {
+    if (i === j) return `<td class="corr-diag"><span aria-hidden="true">1.00</span></td>`;
+    const c = CR.mat[i][j], bin = corrBin(c && c.r), pinned = CR.pin && CR.pin[0] === i && CR.pin[1] === j;
+    const label = c && c.r != null ? T(`${s.zh}和${s2.zh}：相关系数 ${sgn2(c.r)}，${c.n} 个共同交易日`, `${s.en} and ${s2.en}: correlation ${sgn2(c.r)}, ${c.n} shared trading days`)
+      : T(`${s.zh}和${s2.zh}：数据不够`, `${s.en} and ${s2.en}: not enough data`);
+    return `<td><button type="button" class="corr-cell ${bin}" data-i="${i}" data-j="${j}" aria-pressed="${!!pinned}" aria-label="${esc(label)}">${c && c.r != null ? sgn2(c.r) : "—"}</button></td>`;
+  }).join("")}</tr>`).join("");
+  wrap.innerHTML = `<table class="corr-tbl"><caption class="sr-only">${esc(T(`跨资产相关系数（最近 ${N} 个共同交易日的每天涨跌）`, `Cross-asset correlations (daily moves over the last ${N} shared trading days)`))}</caption>${head}<tbody>${body}</tbody></table>`;
+  corrShow(CR.pin ? CR.pin[0] : null, CR.pin ? CR.pin[1] : null);
+  corrFoot();
+}
+function corrFoot() {
+  const el = $("corrFoot");
+  if (!el) return;
+  const ends = Object.values(CR.ser).map(s => s.d[s.d.length - 1]).sort();
+  const miss = CORR.filter(s => !CR.ser[s.k]).map(s => T(s.zh, s.en));
+  el.textContent = T(`皮尔逊相关系数：+1 = 每天完全同涨同跌，0 = 互不相关，−1 = 完全反向。用每天的对数涨跌（美债用收益率每天的变化）；每一对只用两边都有收盘价的日子，60 交易日 = 最近 60 个共同交易日，1 年 = 最近 250 个，不足 ${CORR_MIN} 个显示“—”。相关性会随时间变化，过去的不代表以后。`,
+      `Pearson correlation: +1 = always moving together, 0 = unrelated, −1 = always opposite. Uses daily log changes (daily yield changes for US 10Y); each pair uses only days when both have a close — 60D = the last 60 shared trading days, 1Y = the last 250; fewer than ${CORR_MIN} shows “—”. Correlations change over time; the past is no guide to the future.`)
+    + (ends.length ? T(` 数据到 ${GEP.fmt.day(ends[ends.length - 1])}。`, ` Data to ${GEP.fmt.day(ends[ends.length - 1])}.`) : "")
+    + (miss.length ? T(` 暂时读不到：${miss.join("、")}。`, ` Unavailable right now: ${miss.join(", ")}.`) : "");
+}
+(function corrInit() {
+  const card = $("corrCard"), wrap = $("corrWrap"), win = $("corrWin");
+  if (!card || !wrap || !win) return;
+  const start = async () => {
+    if (CR.ser || CR.busy) return;
+    CR.busy = true;
+    try { CR.ser = await corrLoad(); } catch (e) { CR.ser = {}; }
+    CR.busy = false;
+    corrRender();
+  };
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: "400px 0px" });
+    io.observe(card);
+  } else start();
+  win.addEventListener("click", e => {
+    const b = e.target.closest("button[data-w]");
+    if (!b || +b.dataset.w === st.corrW || ![60, 250].includes(+b.dataset.w)) return;
+    st.corrW = +b.dataset.w; save();
+    if (CR.ser) corrRender(); else { win.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); start(); }
+  });
+  win.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.w === st.corrW)));
+  // 鼠标移上去 / 键盘移到格子上：看这一格；点一下：固定这一格（再点取消）；移开：回到固定的那格或总结
+  const cellOf = e => e.target.closest && e.target.closest("button.corr-cell");
+  const back = () => corrShow(CR.pin ? CR.pin[0] : null, CR.pin ? CR.pin[1] : null);
+  wrap.addEventListener("pointerover", e => { const b = cellOf(e); if (b && e.pointerType === "mouse") corrShow(+b.dataset.i, +b.dataset.j); });
+  wrap.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") back(); });
+  wrap.addEventListener("focusin", e => { const b = cellOf(e); if (b) corrShow(+b.dataset.i, +b.dataset.j); });
+  wrap.addEventListener("focusout", e => { if (!wrap.contains(e.relatedTarget)) back(); });
+  wrap.addEventListener("click", e => {
+    const b = cellOf(e);
+    if (!b) return;
+    const i = +b.dataset.i, j = +b.dataset.j, same = CR.pin && CR.pin[0] === i && CR.pin[1] === j;
+    CR.pin = same ? null : [i, j];
+    wrap.querySelectorAll("button.corr-cell").forEach(x => x.setAttribute("aria-pressed", String(!same && x === b)));
+    corrShow(i, j);
+  });
+})();

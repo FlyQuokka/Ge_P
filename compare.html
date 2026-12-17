@@ -16,7 +16,7 @@
 <title data-en="Pattern match">走势对比</title>
 <meta name="description" content="选一段股票或指数的走势，在 1871 年以来的历史里找形状最像的时期，看那些时期之后怎么走，并检验这种对比过去准不准。" data-en-content="Pick a stretch of a stock or index chart, find the most similar periods in history back to 1871, see what happened after them, and check how reliable this kind of comparison has been.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=11">
 <style>
   :root {
     /* 全站共用的颜色在 assets/site.css；这里只放这一页专用的。
@@ -175,6 +175,95 @@
     .verdict { font-size: 15px; }
     .row { gap: 8px 12px; }
   }
+
+  /* ---------- 跨资产相关性矩阵 ---------- */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .corr-wrap {
+    overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 10px;
+    padding-bottom: 2px;
+  }
+  .corr-tbl {
+    width: 100%; min-width: 580px; border-collapse: separate; border-spacing: 4px;
+    font-size: 13px; font-variant-numeric: tabular-nums;
+  }
+  .corr-tbl th {
+    font-weight: 600; color: var(--ink-2); padding: 6px 6px; white-space: nowrap;
+    transition: color .12s;
+  }
+  .corr-tbl thead th { font-size: 12px; text-align: center; color: var(--muted); }
+  .corr-tbl thead th.corr-corner { position: sticky; left: 0; z-index: 2; background: var(--surface); }
+  .corr-tbl tbody th {
+    text-align: left; padding-right: 10px; position: sticky; left: 0; z-index: 1;
+    background: var(--surface);
+  }
+  .corr-tbl th.is-hl { color: var(--ink); font-weight: 700; }
+  .corr-tbl td { padding: 0; text-align: center; }
+  .corr-diag {
+    border-radius: 7px; background: var(--surface-2); color: var(--muted);
+    font-size: 12px; font-weight: 600; height: 36px; line-height: 36px;
+  }
+  .corr-cell {
+    display: block; width: 100%; height: 36px; border: 1px solid transparent; border-radius: 7px;
+    font: inherit; font-size: 12.5px; font-weight: 650; font-variant-numeric: tabular-nums;
+    cursor: pointer; transition: transform .1s ease, border-color .12s ease, box-shadow .12s ease;
+    color: var(--ink); background: var(--surface-2);
+  }
+  .corr-cell:hover { border-color: var(--ink-2); transform: translateY(-1px); }
+  .corr-cell[aria-pressed="true"] { border-color: var(--tv-blue, #2962ff); box-shadow: 0 0 0 2px rgba(41, 98, 255, 0.30); }
+  /* Light mode correlation heatmap colors */
+  .corr-cell.p1, .corr-tag.p1 { background: rgba(8, 153, 129, 0.14); color: #066d5c; }
+  .corr-cell.p2, .corr-tag.p2 { background: rgba(8, 153, 129, 0.28); color: #055245; }
+  .corr-cell.p3, .corr-tag.p3 { background: rgba(8, 153, 129, 0.52); color: #04362e; }
+  .corr-cell.p4, .corr-tag.p4 { background: #089981; color: #ffffff; }
+  .corr-cell.n1, .corr-tag.n1 { background: rgba(242, 54, 69, 0.14); color: #b51f2c; }
+  .corr-cell.n2, .corr-tag.n2 { background: rgba(242, 54, 69, 0.28); color: #8c1620; }
+  .corr-cell.n3, .corr-tag.n3 { background: rgba(242, 54, 69, 0.52); color: #5c0d14; }
+  .corr-cell.n4, .corr-tag.n4 { background: #f23645; color: #ffffff; }
+  .corr-cell.z,  .corr-tag.z  { background: var(--surface-2); color: var(--ink-2); }
+  .corr-cell.na { background: transparent; border: 1px dashed var(--grid); color: var(--muted); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .corr-cell.p1, :root:not([data-theme="light"]) .corr-tag.p1 { background: rgba(38, 166, 154, 0.18); color: #7ce3d6; }
+    :root:not([data-theme="light"]) .corr-cell.p2, :root:not([data-theme="light"]) .corr-tag.p2 { background: rgba(38, 166, 154, 0.34); color: #b2f2ea; }
+    :root:not([data-theme="light"]) .corr-cell.p3, :root:not([data-theme="light"]) .corr-tag.p3 { background: rgba(38, 166, 154, 0.60); color: #ffffff; }
+    :root:not([data-theme="light"]) .corr-cell.p4, :root:not([data-theme="light"]) .corr-tag.p4 { background: #26a69a; color: #ffffff; }
+    :root:not([data-theme="light"]) .corr-cell.n1, :root:not([data-theme="light"]) .corr-tag.n1 { background: rgba(239, 83, 80, 0.18); color: #ffa4a2; }
+    :root:not([data-theme="light"]) .corr-cell.n2, :root:not([data-theme="light"]) .corr-tag.n2 { background: rgba(239, 83, 80, 0.36); color: #ffd1d0; }
+    :root:not([data-theme="light"]) .corr-cell.n3, :root:not([data-theme="light"]) .corr-tag.n3 { background: rgba(239, 83, 80, 0.62); color: #ffffff; }
+    :root:not([data-theme="light"]) .corr-cell.n4, :root:not([data-theme="light"]) .corr-tag.n4 { background: #ef5350; color: #ffffff; }
+  }
+  :root[data-theme="dark"] .corr-cell.p1, :root[data-theme="dark"] .corr-tag.p1 { background: rgba(38, 166, 154, 0.18); color: #7ce3d6; }
+  :root[data-theme="dark"] .corr-cell.p2, :root[data-theme="dark"] .corr-tag.p2 { background: rgba(38, 166, 154, 0.34); color: #b2f2ea; }
+  :root[data-theme="dark"] .corr-cell.p3, :root[data-theme="dark"] .corr-tag.p3 { background: rgba(38, 166, 154, 0.60); color: #ffffff; }
+  :root[data-theme="dark"] .corr-cell.p4, :root[data-theme="dark"] .corr-tag.p4 { background: #26a69a; color: #ffffff; }
+  :root[data-theme="dark"] .corr-cell.n1, :root[data-theme="dark"] .corr-tag.n1 { background: rgba(239, 83, 80, 0.18); color: #ffa4a2; }
+  :root[data-theme="dark"] .corr-cell.n2, :root[data-theme="dark"] .corr-tag.n2 { background: rgba(239, 83, 80, 0.36); color: #ffd1d0; }
+  :root[data-theme="dark"] .corr-cell.n3, :root[data-theme="dark"] .corr-tag.n3 { background: rgba(239, 83, 80, 0.62); color: #ffffff; }
+  :root[data-theme="dark"] .corr-cell.n4, :root[data-theme="dark"] .corr-tag.n4 { background: #ef5350; color: #ffffff; }
+  .corr-legend {
+    display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+    font-size: 12px; color: var(--muted); margin: 4px 0 10px;
+  }
+  .corr-scale {
+    display: inline-block; width: 120px; height: 8px; border-radius: 999px;
+    background: linear-gradient(90deg, #ef5350 0%, var(--surface-2) 50%, #26a69a 100%);
+    border: 1px solid var(--border);
+  }
+  .corr-note {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px;
+    margin: 0 0 10px; padding: 11px 14px; border-radius: var(--radius-sm);
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 13.5px; line-height: 1.6; color: var(--ink);
+  }
+  .corr-r { font-family: var(--mono); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .corr-tag {
+    display: inline-block; font-size: 12px; font-weight: 650; padding: 1px 8px;
+    border-radius: 999px; line-height: 1.5;
+  }
+  .corr-n { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .corr-why { flex: 1 1 100%; color: var(--ink-2); font-size: 13px; }
 </style>
 </head>
 <body>
@@ -263,6 +352,25 @@
     </ul>
   </section>
 
+  <section class="card corr" id="corrCard" aria-labelledby="corrTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="corrTitle" data-en="Cross-asset correlation matrix">跨资产相关性矩阵</h2>
+        <p class="hint" data-en="How closely the daily moves of 8 benchmarks have tracked each other (Pearson correlation, worked out in your browser). Hover over or tap a cell to see what it means.">8 个基准品种每天涨跌的同步程度（皮尔逊相关系数，在你的浏览器里现算）。把鼠标移到格子上或点一下，看它是什么意思。</p>
+      </div>
+      <div class="seg" id="corrWin" role="group" aria-label="时间窗口" data-en-aria-label="Window">
+        <button type="button" data-w="60" aria-pressed="true" data-en="60D">60 交易日</button>
+        <button type="button" data-w="250" aria-pressed="false" data-en="1Y">1 年</button>
+      </div>
+    </div>
+    <div class="corr-wrap" id="corrWrap"><div class="loading" data-en="Loading…">加载中…</div></div>
+    <div class="corr-legend" aria-hidden="true">
+      <span data-en="−1 opposite">−1 反向</span><span class="corr-scale"></span><span data-en="+1 together">+1 同向</span>
+    </div>
+    <p class="corr-note" id="corrNote" aria-live="polite"></p>
+    <p class="note" id="corrFoot"></p>
+  </section>
+
   <section class="card how">
     <details>
       <summary><b data-en="How the comparison works">怎么算的</b></summary>
@@ -310,6 +418,7 @@
 <script src="assets/apply_lang.js?v=1"></script>
 
 <script src="assets/analog.js?v=2"></script>
-<script src="assets/pages/compare.js?v=3"></script>
+<script src="assets/tradedays.js?v=1"></script>
+<script src="assets/pages/compare.js?v=4"></script>
 </body>
 </html>

@@ -14,7 +14,7 @@
 <title data-en="Ge_P Toolbox · House prices, gold, oil, currencies, stocks, home finder, feng shui">Ge_P 工具箱 · 房价 黄金 石油 汇率 股票 找房 风水</title>
 <meta name="description" content="澳洲房价、黄金、石油、汇率、股票、找房助手、风水等常用查询，每天自动更新。" data-en-content="Australian house prices, gold, oil, exchange rates, stocks, a home finder and feng shui — everyday numbers, updated automatically every day.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=11">
 <style>
   body.home { --page-max: 1280px; }
   .home main { padding-top: 4px; }
@@ -207,6 +207,68 @@
     .hm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hm-ch { font-size: 15px; }
   }
+  .hm-ctrls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+  .hm-seg button:disabled { opacity: .38; cursor: not-allowed; }
+  .hm-seg button:disabled:hover { color: var(--muted); }
+  .hm-grid[hidden], .hm-note[hidden], .hc[hidden] { display: none; }
+
+  /* ---------- 归一化走势（热力图卡片的第二个视图，手画 SVG） ---------- */
+  .hc { min-width: 0; }
+  .hc-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+  .hc-pill {
+    --sc: var(--tv-blue);
+    display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px 0 8px; min-width: 0;
+    border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted);
+    font: 600 12px/1 var(--font); white-space: nowrap; cursor: pointer;
+    transition: color .15s, border-color .15s, background-color .15s;
+  }
+  .hc-pill i { width: 9px; height: 9px; border-radius: 50%; flex: none; background: transparent; box-shadow: inset 0 0 0 1.5px var(--sc); }
+  .hc-pill b { font: 600 11.5px var(--mono); font-variant-numeric: tabular-nums; color: var(--muted); }
+  .hc-pill:hover:not(:disabled) { color: var(--ink); border-color: var(--axis); }
+  .hc-pill[aria-pressed="true"] { color: var(--ink); border-color: color-mix(in srgb, var(--sc) 55%, var(--border)); background: color-mix(in srgb, var(--sc) 10%, var(--surface)); }
+  .hc-pill[aria-pressed="true"] i { background: var(--sc); box-shadow: 0 0 0 2px color-mix(in srgb, var(--sc) 28%, transparent); }
+  .hc-pill[aria-pressed="true"] b { color: var(--ink-2); }
+  .hc-pill:disabled { opacity: .45; cursor: not-allowed; }
+  .hc-pill:focus-visible { outline: 2px solid var(--tv-blue); outline-offset: 1px; }
+  .hc-plot { position: relative; height: 300px; min-width: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: crosshair; border-radius: 4px; }
+  .hc-plot:focus { outline: none; }
+  .hc-plot:focus-visible { outline: 2px solid var(--tv-blue); outline-offset: 3px; }
+  .hc-plot svg { display: block; width: 100%; height: 100%; }
+  .hc-empty { display: grid; place-items: center; height: 100%; text-align: center; }
+  .hc-grid { stroke: var(--grid); stroke-width: 1; shape-rendering: crispEdges; }
+  .hc-zero { stroke: var(--axis); stroke-width: 1; stroke-dasharray: 4 3; shape-rendering: crispEdges; }
+  .hc-axisline { stroke: var(--border); stroke-width: 1; shape-rendering: crispEdges; }
+  .hc-ax { font: 500 10.5px var(--mono); font-variant-numeric: tabular-nums; fill: var(--muted); }
+  .hc-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .hc-est { stroke-dasharray: 2 4; stroke-width: 1.6; }
+  .hc-end { stroke: var(--surface); stroke-width: 1.5; }
+  .hc-lead { stroke-width: 1; fill: none; opacity: .7; }
+  .hc-tag text { font: 700 10.5px var(--mono); font-variant-numeric: tabular-nums; }
+  .hc-hair { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 3; shape-rendering: crispEdges; opacity: .75; }
+  .hc-dot { stroke: var(--surface); stroke-width: 2; }
+  .hc-xtag rect, .hc-ytag rect { fill: var(--ink); }
+  .hc-xtag text, .hc-ytag text { fill: var(--page); font: 600 10.5px var(--mono); font-variant-numeric: tabular-nums; }
+  .hc-tip {
+    position: absolute; z-index: 3; pointer-events: none; min-width: 170px; max-width: min(240px, calc(100% - 4px));
+    padding: 7px 9px 6px; border-radius: 6px; background: color-mix(in srgb, var(--surface) 94%, transparent);
+    border: 1px solid var(--border); box-shadow: var(--shadow-2); font-size: 12px; color: var(--ink-2);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  }
+  .hc-tip[hidden] { display: none; }
+  .hc-tip-d { font: 600 11.5px var(--mono); color: var(--ink); padding-bottom: 4px; margin-bottom: 3px; border-bottom: 1px solid var(--grid); }
+  .hc-tip-r { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; align-items: center; gap: 7px; line-height: 1.65; }
+  .hc-tip-r i { width: 8px; height: 8px; border-radius: 2px; }
+  .hc-tip-r span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hc-tip-r b { font: 650 12px var(--mono); font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); }
+  .hc-tip-r b.up { color: var(--tv-up); }
+  .hc-tip-r b.dn { color: var(--tv-down); }
+  .hc-tip-r b.na { color: var(--muted); font-weight: 500; }
+  @media (max-width: 560px) {
+    .hc-plot { height: 240px; }
+    .hc-pill { height: 24px; padding: 0 8px 0 7px; font-size: 11.5px; }
+    .hc-pill b { font-size: 11px; }
+    .hc-tip { min-width: 150px; font-size: 11.5px; }
+  }
 
   /* ---------- 指挥中心：左自选、右新闻 ---------- */
   .cmd-split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; margin-top: 14px; }
@@ -355,10 +417,21 @@
   <section class="panel-box hm" id="assetHeatmap" aria-labelledby="hmTitle">
     <div class="hm-head">
       <h2 id="hmTitle" data-en="Cross-Asset Heatmap">跨资产强弱热力图</h2>
-      <div class="hm-seg" id="hmHorizon" role="group" aria-label="周期" data-en-aria-label="Horizon"></div>
+      <div class="hm-ctrls">
+        <div class="hm-seg" id="hmView" role="group" aria-label="视图" data-en-aria-label="View">
+          <button type="button" data-v="heat" aria-pressed="true" data-en="Heatmap">热力图</button>
+          <button type="button" data-v="cmp" aria-pressed="false" data-en="Compare">归一化走势</button>
+        </div>
+        <div class="hm-seg" id="hmHorizon" role="group" aria-label="周期" data-en-aria-label="Horizon"></div>
+      </div>
     </div>
     <div class="hm-grid" id="hmGrid"><div class="skel" style="height:132px;grid-column:1/-1"></div></div>
-    <p class="hm-note" data-en="Colour depth shows the size of the move · bonds show the yield change in basis points (bp) · Perth prices are monthly · tap a tile for details">颜色越深涨跌越大 · 国债看收益率变化（bp，基点）· 珀斯房价是月度数据 · 点格子看详情</p>
+    <p class="hm-note" id="hmNote" data-en="Colour depth shows the size of the move · bonds show the yield change in basis points (bp) · Perth prices are monthly · tap a tile for details">颜色越深涨跌越大 · 国债看收益率变化（bp，基点）· 珀斯房价是月度数据 · 点格子看详情</p>
+    <div class="hc" id="hmChartWrap" hidden>
+      <div class="hc-pills" id="hcPills" role="group" aria-label="对比的品种（点一下显示或隐藏）" data-en-aria-label="Series to compare (tap to show or hide)"></div>
+      <div class="hc-plot" id="hcPlot" tabindex="0" role="img" aria-label="归一化走势" data-en-aria-label="Normalised comparison"></div>
+      <p class="hm-note" id="hcNote"></p>
+    </div>
   </section>
 
   <div class="cmd-split">
@@ -414,7 +487,8 @@
 <script src="assets/astro.js?v=1"></script>
 <script src="assets/fx.js?v=1"></script>
 <script src="assets/watchlist.js?v=3"></script>
-<script src="assets/pages/index.js?v=7"></script>
+<script src="assets/tradedays.js?v=1"></script>
+<script src="assets/pages/index.js?v=8"></script>
 <script src="assets/backup.js?v=1"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@
 #
 # 读：data/stocks/list.json（股票清单，手动维护；src = 从哪里下载）
 # 写：data/stocks/daily/<代码>.csv   每只一份：date,open,high,low,close,volume（指数从有数据开始，个股从 2010 年开始）
-#     data/stocks/summary.json       全部股票的最新价和最近约 300 个交易日的收盘价（首页、选股扫描、自选股用）
+#     data/stocks/summary.json       全部股票的最新价和最近约 300 个交易日的收盘价（首页、选股扫描、自选股用）；hol = 这段时间里没有收盘价的工作日，网页靠它还原每个收盘价的日期
 #     data/stocks/weekly.json        全部股票每周最后一个收盘价，从有数据开始（走势对比页 compare.html 在全部历史里找相似走势用）
 #     data/stocks/shiller.csv        标普 500 从 1871 年起的月度数据（Robert Shiller 整理，开放数据集 datasets/s-and-p-500，
 #                                    ODC-PDDL 公共领域许可；从 GitHub 下载）。读不到就保留原来的文件
@@ -407,8 +407,23 @@ puts "拆股、送转（这次下载完整历史的那些）：#{splits.join('�
 puts "和已存的数据合并时（新的拆股、送转换算，或来源缺的日子保留已存的）：#{notes.join('；')}" unless notes.empty?
 warn "调整后单日涨跌超过 40%（请检查）：#{jumps.uniq.join('；')}" unless jumps.empty?
 
+# 收盘价对应的日期（2026-12-16 加入）：d0 到 last 之间「没有收盘价的工作日」（节假日、停牌）。
+# 网页（assets/tradedays.js）用 d0、last 和这张表还原 closes 里每个收盘价是哪一天，首页归一化走势和走势对比页的相关性矩阵按日期对齐要用。
+def missing_weekdays(dates)
+  have = dates.to_h { |d| [d, true] }
+  d, last = Date.iso8601(dates.first), Date.iso8601(dates.last)
+  out = []
+  while d <= last
+    out << d.iso8601 unless d.saturday? || d.sunday? || have[d.iso8601]
+    d += 1
+  end
+  out
+rescue ArgumentError, TypeError, NoMethodError   # 日期格式不对：不写这张表（网页会按工作日估算并标“约”），不影响其他数据
+  nil
+end
+
 # summary.json：每只的最新价、前一天收盘价、去年最后一个收盘价（算年初至今）和最近 KEEP 个收盘价（读不到的那几只用原来的文件）
-old_sum = (JSON.parse(File.read("#{DIR}/summary.json"))["symbols"] rescue {}) || {}
+old_sum =(JSON.parse(File.read("#{DIR}/summary.json"))["symbols"] rescue {}) || {}
 out = {}
 LIST.each do |s|
   y = s["y"]
@@ -422,7 +437,7 @@ LIST.each do |s|
     "file" => "#{file_id(y)}.csv", "first" => rows.first[0], "last" => rows.last[0], "n" => rows.size,
     "c" => tail.last[4].to_f, "p" => tail[-2][4].to_f,
     "y0" => prev_year && prev_year[4].to_f,
-    "d0" => tail.first[0], "closes" => tail.map { |r| r[4].to_f },
+    "d0" => tail.first[0], "hol" => missing_weekdays(tail.map(&:first)), "closes" => tail.map { |r| r[4].to_f },
     "vol20" => vols.empty? ? nil : (vols.sum / vols.size.to_f).round
   }.merge(m.compact)
 end
