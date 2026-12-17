@@ -1,100 +1,149 @@
 {
-  "updated": "2026-12-17T16:42:45Z",
+  "updated": "2026-12-17T21:20:51Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 32,
-      "at": "2026-12-17T16:42:45Z",
-      "last_ok": "2026-12-17T16:42:45Z"
+      "n": 35,
+      "at": "2026-12-17T21:20:51Z",
+      "last_ok": "2026-12-17T21:20:51Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 21,
-      "at": "2026-12-17T16:42:45Z",
-      "last_ok": "2026-12-17T16:42:45Z"
+      "at": "2026-12-17T21:20:51Z",
+      "last_ok": "2026-12-17T21:20:51Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-17T16:42:45Z",
-      "last_ok": "2026-12-17T16:42:45Z"
+      "at": "2026-12-17T21:20:51Z",
+      "last_ok": "2026-12-17T21:20:51Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-17T16:42:45Z",
-      "last_ok": "2026-12-17T16:42:45Z"
+      "at": "2026-12-17T21:20:51Z",
+      "last_ok": "2026-12-17T21:20:51Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-17T16:42:45Z",
-      "last_ok": "2026-12-17T16:42:45Z"
+      "at": "2026-12-17T21:20:51Z",
+      "last_ok": "2026-12-17T21:20:51Z"
     },
     "boj": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-17T16:42:45Z",
-      "last_ok": "2026-12-17T16:42:45Z"
+      "at": "2026-12-17T21:20:51Z",
+      "last_ok": "2026-12-17T21:20:51Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-17T16:42:45Z",
-      "last_ok": "2026-12-17T16:42:45Z"
+      "at": "2026-12-17T21:20:51Z",
+      "last_ok": "2026-12-17T21:20:51Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-17T16:42:45Z",
-      "last_ok": "2026-12-17T16:42:45Z"
+      "at": "2026-12-17T21:20:51Z",
+      "last_ok": "2026-12-17T21:20:51Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-17T16:42:45Z",
-      "last_ok": "2026-12-17T16:42:45Z"
+      "at": "2026-12-17T21:20:51Z",
+      "last_ok": "2026-12-17T21:20:51Z"
     },
     "boe": {
       "ok": true,
       "n": 25,
-      "at": "2026-12-17T16:42:45Z",
-      "last_ok": "2026-12-17T16:42:45Z"
+      "at": "2026-12-17T21:20:51Z",
+      "last_ok": "2026-12-17T21:20:51Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-17T16:42:45Z",
-      "last_ok": "2026-12-17T16:42:45Z"
+      "at": "2026-12-17T21:20:51Z",
+      "last_ok": "2026-12-17T21:20:51Z"
     },
     "rbnz": {
       "ok": true,
       "n": 10,
-      "at": "2026-12-17T16:42:45Z",
-      "last_ok": "2026-12-17T16:42:45Z"
+      "at": "2026-12-17T21:20:51Z",
+      "last_ok": "2026-12-17T21:20:51Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-17T16:42:45Z",
-      "last_ok": "2026-12-17T16:42:45Z"
+      "at": "2026-12-17T21:20:51Z",
+      "last_ok": "2026-12-17T21:20:51Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-17T16:42:45Z",
-      "last_ok": "2026-12-17T16:42:45Z"
+      "at": "2026-12-17T21:20:51Z",
+      "last_ok": "2026-12-17T21:20:51Z"
     },
     "wto": {
       "ok": true,
-      "n": 7,
-      "at": "2026-12-17T16:42:45Z",
-      "last_ok": "2026-12-17T16:42:45Z"
+      "n": 8,
+      "at": "2026-12-17T21:20:51Z",
+      "last_ok": "2026-12-17T21:20:51Z"
     }
   },
   "items": [
+    {
+      "id": "we-3ac279cbab8a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-17",
+      "title": "The United States House of Representatives and the United States Senate both vote to override Donald Trump's veto of the Epstein Files Transparency Act II.",
+      "url": "https://www.rte.ie/news/us/2026/1217/1603194-trump-epstein/",
+      "via": [
+        [
+          "RTÉ",
+          "https://www.rte.ie/news/us/2026/1217/1603194-trump-epstein/"
+        ],
+        [
+          "BBC News",
+          "https://www.bbc.co.uk/news/live/cmgqx40vkwwjt"
+        ]
+      ],
+      "topic": "Relationship of Donald Trump and Jeffrey Epstein",
+      "topic_url": "https://en.wikipedia.org/wiki/Relationship_of_Donald_Trump_and_Jeffrey_Epstein",
+      "seen": "2026-12-17T21:20:51Z",
+      "k": "2026-12-17T21:20:51Z"
+    },
+    {
+      "id": "we-3937787e59fd",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-17",
+      "title": "Prime Minister Andy Burnham announces his proposal to replace the 700-year old unelected House of Lords with an elected senate.",
+      "url": "https://www.cnn.com/2026/12/17/uk/britain-house-of-lords-replaced-senate-intl",
+      "via": [
+        [
+          "\"CNN\"",
+          "https://www.cnn.com/2026/12/17/uk/britain-house-of-lords-replaced-senate-intl"
+        ]
+      ],
+      "topic": "Electoral Reform in the United Kingdom",
+      "topic_url": "https://en.wikipedia.org/wiki/Electoral_Reform_in_the_United_Kingdom",
+      "seen": "2026-12-17T21:20:51Z",
+      "k": "2026-12-17T21:20:51Z"
+    },
     {
       "id": "wz-7668f448f658",
       "src": "wiki_zh",
@@ -182,7 +231,7 @@
       "bank": "EA",
       "t": "2026-12-17T14:00:00Z",
       "d": "2026-12-17",
-      "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement",
+      "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
       "url": "https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
       "seen": "2026-12-17T16:42:45Z",
       "k": "2026-12-17T14:00:00Z"
@@ -203,6 +252,21 @@
       "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
       "seen": "2026-12-17T16:42:45Z",
       "k": "2026-12-17T13:15:00Z"
+    },
+    {
+      "id": "un_zh-1adbdf151c37",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-17T12:00:00Z",
+      "d": "2026-12-17",
+      "title": "也门：人权高专警告塔伊兹被围困平民面临灾难性困境",
+      "sum": "联合国人权事务高级专员蒂尔克周四警告说，被困在也门塔伊兹的平民所面临的困境已达到危机临界点。他呼吁冲突各方保护平民，重新开放通往当地的通道，包括商业交通，并确保人道主义救援畅通无阻。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143375",
+      "seen": "2026-12-17T21:20:51Z",
+      "k": "2026-12-17T12:00:00Z"
     },
     {
       "id": "un_en-efe52a3f4d4a",
@@ -229,9 +293,39 @@
       "t": "2026-12-17T12:00:00Z",
       "d": "2026-12-17",
       "title": "Security Council LIVE: From Golan to Gaza, Middle East remains on edge",
-      "sum": "A day after an Israeli strike killed four UN peacekeepers and injured 10 others in the Golan, the Security Council meets on Thursday to discuss the UN force that has watched over the Israel-Syria ceasefire since 1974.…",
+      "sum": "A day after an Israeli strike killed four UN peacekeepers and injured 11 others in the Golan, the Security Council met on Thursday to discuss the UN force that has watched over the Israel-Syria ceasefire since 1974…",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169019",
       "seen": "2026-12-17T16:42:45Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "un_en-0e5d80d0ac1f",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-17T12:00:00Z",
+      "d": "2026-12-17",
+      "title": "South Sudan: UN peacekeeping chief presses for aid access as $1.9 billion appeal launches",
+      "sum": "The UN’s top peacekeeping official has urged South Sudan’s leaders to let humanitarian aid reach people safely and unimpeded, as the UN and partners launched a $1.9 billion appeal for 2027 and new figures showed a sharp…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169023",
+      "seen": "2026-12-17T21:20:51Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "un_en-058e5c74f397",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-17T12:00:00Z",
+      "d": "2026-12-17",
+      "title": "Security Council LIVE: Bringing peacekeepers’ killers to justice",
+      "sum": "Nearly 4,500 UN peacekeepers have lost their lives in service since 1948 – four just on Wednesday due to Israeli fire in the Golan. But bringing those who deliberately target Blue Helmets to justice remains an uphill…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169024",
+      "seen": "2026-12-17T21:20:51Z",
       "k": "2026-12-17T12:00:00Z"
     },
     {
@@ -331,7 +425,7 @@
       "k": "2026-12-17T10:06:06Z"
     },
     {
-      "id": "we-d8f7ca5f4344",
+      "id": "we-935ac4c5edaf",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -339,7 +433,7 @@
       ],
       "sec": "disaster",
       "d": "2026-12-17",
-      "title": "Rescuers locate fifteen more bodies inside the Chinakuri coal mine in Asansol, West Bengal, India, bringing the death toll from the Sunday explosion to 33.",
+      "title": "Rescuers locate fifteen more bodies inside a coal mine in Asansol, West Bengal, India, bringing the death toll from the Sunday explosion to 33.",
       "url": "https://www.aljazeera.com/news/2026/12/17/death-toll-rises-to-33-in-india-coal-mine-explosion",
       "via": [
         [
@@ -473,7 +567,7 @@
           "https://m-en.yna.co.kr/view/AEN20261216002551320"
         ],
         [
-          "Korean Air Newsroom",
+          "Korean Air Newsroom in Korean",
           "https://news.koreanair.com/2026년-12월-17일-통합-대한항공-출범-대한민국-항공산업/"
         ],
         [
@@ -839,6 +933,26 @@
       "k": "2026-12-16T12:00:00Z"
     },
     {
+      "id": "we-f86f9b5782f9",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "arts",
+      "d": "2026-12-16",
+      "title": "Shadow library Anna's Archive announces the end of its operations following an enforcement action.",
+      "url": "https://torrentfreak.com/annas-archive-shuts-down-following-apparent-enforcement-action/",
+      "via": [
+        [
+          "TorrentFreak",
+          "https://torrentfreak.com/annas-archive-shuts-down-following-apparent-enforcement-action/"
+        ]
+      ],
+      "seen": "2026-12-17T21:20:51Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
       "id": "we-bddc055a0142",
       "src": "wiki_en",
       "lang": "en",
@@ -1122,6 +1236,22 @@
       "url": "https://www.bankofengland.co.uk/news/2026/december/statement-announcing-governors-interview",
       "seen": "2026-12-16T12:33:14Z",
       "k": "2026-12-16T10:00:00Z"
+    },
+    {
+      "id": "wto-cc55b274a794",
+      "src": "wto",
+      "lang": "en",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-16T00:00:00Z",
+      "d": "2026-12-16",
+      "title": "Chair takes stock of 2026 work on fisheries subsidies and looks ahead to 2027",
+      "sum": "The chair of the WTO Negotiating Group on Rules (NGR), Ambassador Leslie Ramsammy of Guyana, highlighted WTO members' continued high level of engagement and constructive contributions in the fisheries subsidies…",
+      "url": "https://www.wto.org/english/news_e/news26_e/fish_16dec26_588_e.htm",
+      "seen": "2026-12-17T21:20:51Z",
+      "k": "2026-12-16T00:00:00Z"
     },
     {
       "id": "wto-44a0d12b80c5",
