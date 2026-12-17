@@ -1,100 +1,121 @@
 {
-  "updated": "2026-12-16T21:50:23Z",
+  "updated": "2026-12-17T02:33:49Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 36,
-      "at": "2026-12-16T21:50:23Z",
-      "last_ok": "2026-12-16T21:50:23Z"
+      "n": 27,
+      "at": "2026-12-17T02:33:49Z",
+      "last_ok": "2026-12-17T02:33:49Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 18,
-      "at": "2026-12-16T21:50:23Z",
-      "last_ok": "2026-12-16T21:50:23Z"
+      "n": 16,
+      "at": "2026-12-17T02:33:49Z",
+      "last_ok": "2026-12-17T02:33:49Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-16T21:50:23Z",
-      "last_ok": "2026-12-16T21:50:23Z"
+      "at": "2026-12-17T02:33:49Z",
+      "last_ok": "2026-12-17T02:33:49Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-16T21:50:23Z",
-      "last_ok": "2026-12-16T21:50:23Z"
+      "at": "2026-12-17T02:33:49Z",
+      "last_ok": "2026-12-17T02:33:49Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-16T21:50:23Z",
-      "last_ok": "2026-12-16T21:50:23Z"
+      "at": "2026-12-17T02:33:49Z",
+      "last_ok": "2026-12-17T02:33:49Z"
     },
     "boj": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-16T21:50:23Z",
-      "last_ok": "2026-12-16T21:50:23Z"
+      "at": "2026-12-17T02:33:49Z",
+      "last_ok": "2026-12-17T02:33:49Z"
     },
     "snb": {
       "ok": true,
-      "n": 8,
-      "at": "2026-12-16T21:50:23Z",
-      "last_ok": "2026-12-16T21:50:23Z"
+      "n": 7,
+      "at": "2026-12-17T02:33:49Z",
+      "last_ok": "2026-12-17T02:33:49Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-16T21:50:23Z",
-      "last_ok": "2026-12-16T21:50:23Z"
+      "at": "2026-12-17T02:33:49Z",
+      "last_ok": "2026-12-17T02:33:49Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-16T21:50:23Z",
-      "last_ok": "2026-12-16T21:50:23Z"
+      "at": "2026-12-17T02:33:49Z",
+      "last_ok": "2026-12-17T02:33:49Z"
     },
     "boe": {
       "ok": true,
       "n": 21,
-      "at": "2026-12-16T21:50:23Z",
-      "last_ok": "2026-12-16T21:50:23Z"
+      "at": "2026-12-17T02:33:49Z",
+      "last_ok": "2026-12-17T02:33:49Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-16T21:50:23Z",
-      "last_ok": "2026-12-16T21:50:23Z"
+      "at": "2026-12-17T02:33:49Z",
+      "last_ok": "2026-12-17T02:33:49Z"
     },
     "rbnz": {
       "ok": true,
       "n": 10,
-      "at": "2026-12-16T21:50:23Z",
-      "last_ok": "2026-12-16T21:50:23Z"
+      "at": "2026-12-17T02:33:49Z",
+      "last_ok": "2026-12-17T02:33:49Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-16T21:50:23Z",
-      "last_ok": "2026-12-16T21:50:23Z"
+      "at": "2026-12-17T02:33:49Z",
+      "last_ok": "2026-12-17T02:33:49Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-16T21:50:23Z",
-      "last_ok": "2026-12-16T21:50:23Z"
+      "at": "2026-12-17T02:33:49Z",
+      "last_ok": "2026-12-17T02:33:49Z"
     },
     "wto": {
       "ok": true,
-      "n": 10,
-      "at": "2026-12-16T21:50:23Z",
-      "last_ok": "2026-12-16T21:50:23Z"
+      "n": 6,
+      "at": "2026-12-17T02:33:49Z",
+      "last_ok": "2026-12-17T02:33:49Z"
     }
   },
   "items": [
+    {
+      "id": "we-b2acaf8b27b0",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-17",
+      "title": "Asiana Airlines merges with Korean Air after taking its final flight.",
+      "url": "https://m-en.yna.co.kr/view/AEN20261216002551320",
+      "via": [
+        [
+          "Yonhap",
+          "https://m-en.yna.co.kr/view/AEN20261216002551320"
+        ]
+      ],
+      "seen": "2026-12-17T02:33:49Z",
+      "k": "2026-12-17T02:33:49Z"
+    },
     {
       "id": "we-d6619a45bda9",
       "src": "wiki_en",
@@ -142,29 +163,6 @@
       "k": "2026-12-16T21:50:23Z"
     },
     {
-      "id": "we-9c080ec3e06c",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-16",
-      "title": "Multiple seafarers are killed during an attack on a tanker off Djibouti, near the Strait of Bab al-Mandab, by unknown projectiles.",
-      "url": "https://aje.news/5xvref?update=5252276",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://aje.news/5xvref?update=5252276"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Red Sea crisis",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-16T21:50:23Z",
-      "k": "2026-12-16T21:50:23Z"
-    },
-    {
       "id": "we-7c6ef20fc455",
       "src": "wiki_en",
       "lang": "en",
@@ -185,7 +183,7 @@
       "k": "2026-12-16T21:50:23Z"
     },
     {
-      "id": "we-370cc7ec6e98",
+      "id": "we-68cb36689fe9",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -194,16 +192,20 @@
       ],
       "sec": "conflict",
       "d": "2026-12-16",
-      "title": "Three salvadoran soldiers were killed during a clash with gang militants near Carrefour.",
-      "url": "https://www.aljazeera.com/amp/news/2026/12/16/three-salvadoran-soldiers-killed-in-haiti-amid-anti-gang-offensive",
+      "title": "Four seafarers go missing when a Dominica-flagged tanker sinks off Djibouti, near the Strait of Bab al-Mandab, due to an attack attributed to the Houthis. A search and rescue operation is being coordinated by the Djiboutian Coast Guard.",
+      "url": "https://aje.news/5xvref?update=5252276",
       "via": [
         [
           "Al Jazeera",
-          "https://www.aljazeera.com/amp/news/2026/12/16/three-salvadoran-soldiers-killed-in-haiti-amid-anti-gang-offensive"
+          "https://aje.news/5xvref?update=5252276"
+        ],
+        [
+          "Arab News",
+          "https://www.arabnews.com/world/tanker-sinks-off-djibouti-allegedly-in-houthi-attack-3016747"
         ]
       ],
-      "topic": "Salvadoran military intervention in Haiti",
-      "topic_url": "https://en.wikipedia.org/wiki/Salvadoran_military_intervention_in_Haiti",
+      "topic": "Middle Eastern crisis · Red Sea crisis",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-16T21:50:23Z",
       "k": "2026-12-16T21:50:23Z"
     },
@@ -231,7 +233,7 @@
       "k": "2026-12-16T21:50:23Z"
     },
     {
-      "id": "we-f12441f3542d",
+      "id": "we-addb603038ee",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -240,7 +242,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-16",
-      "title": "Four Nepalese United Nations (UN) peacekeepers are killed and 15 are wounded after an Israeli artillery shell strikes a UN post near Mount Hermon, with Israel claiming the shell inadvertently veered off course.",
+      "title": "Four Nepalese United Nations (UN) peacekeepers are killed and 15 are wounded after an Israeli artillery shell strikes a UN post near Mount Hermon.",
       "url": "https://www.ynetnews.com/article/hyej11xez7g",
       "via": [
         [
@@ -250,29 +252,6 @@
       ],
       "topic": "Middle Eastern crisis · Israeli invasion of Syria",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-16T16:33:59Z",
-      "k": "2026-12-16T16:33:59Z"
-    },
-    {
-      "id": "we-d931fe924258",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-16",
-      "title": "Dominicans vote to elect 21 members of the House of Assembly. Incumbent prime minister Roosevelt Skerrit is running for a sixth consecutive term in office under Labour.",
-      "url": "https://www.reuters.com/world/americas/dominica-heads-polls-skerrit-looks-extend-22-year-premiership-2026-12-16/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/americas/dominica-heads-polls-skerrit-looks-extend-22-year-premiership-2026-12-16/"
-        ]
-      ],
-      "topic": "2026 Dominican general election",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Dominican_general_election",
       "seen": "2026-12-16T16:33:59Z",
       "k": "2026-12-16T16:33:59Z"
     },
@@ -457,6 +436,128 @@
       "k": "2026-12-16T12:33:14Z"
     },
     {
+      "id": "we-637a4f6d36b0",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-16",
+      "title": "Dominicans vote to elect 21 members of the House of Assembly. Incumbent prime minister Roosevelt Skerrit wins a seventh term in office following a sixth consecutive Labour victory.",
+      "url": "https://www.caribbeannationalweekly.com/posts/roosevelt-skerrits-ruling-party-wins-general-election-in-dominica",
+      "via": [
+        [
+          "Caribbean National Weekly",
+          "https://www.caribbeannationalweekly.com/posts/roosevelt-skerrits-ruling-party-wins-general-election-in-dominica"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/world/americas/dominica-heads-polls-skerrit-looks-extend-22-year-premiership-2026-12-16/"
+        ]
+      ],
+      "topic": "2026 Dominican general election",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Dominican_general_election",
+      "seen": "2026-12-17T02:33:49Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "we-2a6ddafa5889",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "health",
+      "d": "2026-12-16",
+      "title": "Kenyan health officials report that at least five people have died and 23 others have been hospitalized after consuming anthrax-contaminated hippopotamus meat, with approximately 1,456 people exposed to the disease.",
+      "url": "https://www.afp.com/en/five-die-kenya-after-eating-anthrax-infected-hippo-meat",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/five-die-kenya-after-eating-anthrax-infected-hippo-meat"
+        ]
+      ],
+      "seen": "2026-12-17T02:33:49Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "un_zh-f68837f886ea",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-16T12:00:00Z",
+      "d": "2026-12-16",
+      "title": "人权高专：必须加强人工智能监管 确保人权和人类控制",
+      "sum": "联合国人权事务高级专员蒂尔克周三在日内瓦举行的人权论坛关于“具有自主行为能力的人工智能”会议上表示，不受监管的人工智能可能加剧不平等和不公正，并带来网络安全、隐私和武器应用等方面的风险。人工智能的发展必须以人权原则为基础。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143372",
+      "seen": "2026-12-17T02:33:49Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "un_zh-772fd13aea42",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-16T12:00:00Z",
+      "d": "2026-12-16",
+      "title": "以色列军方袭击戈兰高地联合国阵地，两名尼泊尔维和人员遇难",
+      "sum": "联合国秘书长古特雷斯在举行其最后一次正式记者会时向记者表示，周三凌晨，两名尼泊尔维和人员在位于以色列与叙利亚边境的一片非军事区戈兰高地的阵地遭到以色列国防军的炮击，不幸遇难。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143373",
+      "seen": "2026-12-17T02:33:49Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "un_zh-510120017e62",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-16T12:00:00Z",
+      "d": "2026-12-16",
+      "title": "卸任记者会古特雷斯强调：战争不能成为常态，《联合国宪章》永不过期",
+      "sum": "联合国秘书长古特雷斯周三在纽约总部举行年终记者会，不出意外的话这也是他以秘书长身份举行的最后一次记者会。他回顾了过去十年的国际形势，指出武装冲突、地缘政治分歧和国际法遭受冲击等问题日益突出，并强调，面对全球挑战，国际合作和多边主义比以往任何时候都更加重要。他重申，战争不能成为常态，《联合国宪章》永不过期。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143370",
+      "seen": "2026-12-17T02:33:49Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "un_zh-2c21a20def3f",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-16T12:00:00Z",
+      "d": "2026-12-16",
+      "title": "蒂尔克敦促加纳总统不要签署反同性恋等性少数群体法案",
+      "sum": "联合国人权事务高级专员蒂尔克周三表示，他对加纳议会于12月14日通过一项严厉的反同性恋、双性恋、跨性别者和性别奇异者法案深感震惊，并敦促加纳总统不要签署该法案。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143374",
+      "seen": "2026-12-17T02:33:49Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "un_zh-05059a7b6e96",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-16T12:00:00Z",
+      "d": "2026-12-16",
+      "title": "联合国：持久和平需要政治领导、全社会参与和国际合作",
+      "sum": "联合国主管政治和建设和平事务副秘书长迪卡洛周三在安理会关于“领导力与伙伴关系：确保和平持久”的公开辩论中表示，持久和平需要国家领导人的政治决心、全社会的参与以及区域和国际伙伴关系。她强调，安理会必须保持团结，持续参与和平进程，推动各方履行承诺。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143371",
+      "seen": "2026-12-17T02:33:49Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
       "id": "un_en-e86688279da3",
       "src": "un_en",
       "lang": "en",
@@ -465,8 +566,8 @@
       ],
       "t": "2026-12-16T12:00:00Z",
       "d": "2026-12-16",
-      "title": "Two Nepalese peacekeepers killed after Israeli military strikes UN position in the Golan",
-      "sum": "Two Nepalese peacekeepers were killed early on Wednesday when their position in the Golan – a demilitarised zone along the Israel-Syria border – was struck by fire from the Israel Defence Forces, UN Secretary-General…",
+      "title": "Four Nepalese peacekeepers killed after Israeli military strikes UN position in the Golan",
+      "sum": "Four Nepalese peacekeepers were killed early on Wednesday when their position in the Golan – a demilitarised zone along the Israel-Syria border – was struck by fire from the Israel Defence Forces.",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169017",
       "seen": "2026-12-16T21:50:23Z",
       "k": "2026-12-16T12:00:00Z"
@@ -514,6 +615,21 @@
       "sum": "War is being normalized and international cooperation is in retreat, Secretary-General António Guterres said on Wednesday, looking back on what he called a “decade of extremes” during his final press conference in New…",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169015",
       "seen": "2026-12-16T21:50:23Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "un_en-65696aa5cec5",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-16T12:00:00Z",
+      "d": "2026-12-16",
+      "title": "Haiti: Over 30,000 displaced in two weeks as violence grips the capital",
+      "sum": "More than 30,000 people have fled violence by gangs and security forces in the Port-au-Prince area since 30 November, according to preliminary UN figures, while thousands more remain stranded in neighbouring Carrefour…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169018",
+      "seen": "2026-12-17T02:33:49Z",
       "k": "2026-12-16T12:00:00Z"
     },
     {
@@ -1114,6 +1230,28 @@
       "topic": "Human rights in Cuba, Cuba–Holy See relations",
       "topic_url": "https://en.wikipedia.org/wiki/Human_rights_in_Cuba",
       "seen": "2026-12-16T21:50:23Z",
+      "k": "2026-12-15T12:00:00Z"
+    },
+    {
+      "id": "we-00ebc3b03163",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-15",
+      "title": "Prosecutors in the U.S. state of Minnesota charge the U.S. Customs and Border Protection officer accused of killing Alex Pretti in Minneapolis.",
+      "url": "https://www.theguardian.com/us-news/2026/dec/15/alex-pretti-jesus-ochoa-charge-murder",
+      "via": [
+        [
+          "The Guardian",
+          "https://www.theguardian.com/us-news/2026/dec/15/alex-pretti-jesus-ochoa-charge-murder"
+        ]
+      ],
+      "topic": "Killing of Alex Pretti",
+      "topic_url": "https://en.wikipedia.org/wiki/Killing_of_Alex_Pretti",
+      "seen": "2026-12-17T02:33:49Z",
       "k": "2026-12-15T12:00:00Z"
     },
     {
@@ -4252,579 +4390,6 @@
       "url": "https://www.bankofengland.co.uk/news/2026/december/first-meeting-of-the-systemic-resilience-council",
       "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-09T15:00:00Z"
-    },
-    {
-      "id": "wz-c9296902e33e",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-09",
-      "title": "马可·切萨（英语：Marco Chiesa）当选瑞士联邦委员会委员。",
-      "url": "https://www.swissinfo.ch/eng/swiss-politics/charismatic-right-winger-marco-chiesa-elected-to-swiss-government/92514202",
-      "via": [
-        [
-          "SWI swissinfo.ch",
-          "https://www.swissinfo.ch/eng/swiss-politics/charismatic-right-winger-marco-chiesa-elected-to-swiss-government/92514202"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "wz-ab504b0b7fbb",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-09",
-      "title": "大韩民国国会内的共同民主党、祖国革新党、进步党、基本所得党、社会民主党等5个左翼政党于当日发起针对尹锡悦提名的大法院长曹喜大的弹劾案。国会拟定于2026年12月10日下午4时对该案进行表决。",
-      "url": "https://news.jkn.co.kr/editions/chinese/post/1153486",
-      "via": [
-        [
-          "财经日报",
-          "https://news.jkn.co.kr/editions/chinese/post/1153486"
-        ],
-        [
-          "china.hani.co.kr",
-          "https://china.hani.co.kr/arti/politics/17801.html"
-        ],
-        [
-          "매일경제",
-          "https://www.mk.co.kr/news/politics/12230866"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "we-e6d8f6c9da27",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-09",
-      "title": "The Federal Court of Australia lifts an injunction blocking the extradition of Australian citizen and former United States Marine Corps pilot Daniel Duggan to the United States over allegations of providing unauthorized training to Chinese military pilots.",
-      "url": "https://www.afp.com/en/australian-court-clears-way-extradition-ex-us-marines-pilot",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/australian-court-clears-way-extradition-ex-us-marines-pilot"
-        ]
-      ],
-      "topic": "Australia–United States relations, Prosecution of Daniel Duggan",
-      "topic_url": "https://en.wikipedia.org/wiki/Australia%E2%80%93United_States_relations",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "we-e69182aceb7a",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-09",
-      "title": "Vice president Ignazio Cassis is elected president to succeed Parmelin.",
-      "url": "https://www.swissinfo.ch/eng/swiss-politics/ignazio-cassis-elected-as-next-swiss-president/92512400",
-      "via": [
-        [
-          "Swissinfo",
-          "https://www.swissinfo.ch/eng/swiss-politics/ignazio-cassis-elected-as-next-swiss-president/92512400"
-        ]
-      ],
-      "topic": "2026 Swiss Federal Council election",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Swiss_Federal_Council_election",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "we-dddce89ea2e2",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-09",
-      "title": "Attacks continue with the National Australia Bank brought offline for five hours.",
-      "url": "https://www.smh.com.au/national/australia-hacks-live-updates-woolworths-australia-post-nab-all-hit-by-cyberattacks-in-same-week-as-nation-s-online-security-crisis-deepens-20261210-p61lb6.html",
-      "via": [
-        [
-          "The Sydney Morning Herald",
-          "https://www.smh.com.au/national/australia-hacks-live-updates-woolworths-australia-post-nab-all-hit-by-cyberattacks-in-same-week-as-nation-s-online-security-crisis-deepens-20261210-p61lb6.html"
-        ]
-      ],
-      "topic": "2026 Australian cyberattacks",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "we-d6d511ac1f91",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-09",
-      "title": "The United States Department of Education revokes the American Bar Association's status as the federally-recognized accrediting organization of law schools in the country.",
-      "url": "https://www.reuters.com/world/american-bar-association-stripped-ability-accredit-law-schools-wsj-reports-2026-12-09/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/american-bar-association-stripped-ability-accredit-law-schools-wsj-reports-2026-12-09/"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "we-d0c0d1354be7",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "finance"
-      ],
-      "sec": "business",
-      "d": "2026-12-09",
-      "title": "Samsung Electronics agrees to purchase American cooling systems manufacturer Modexus Solutions for US$14.5 billion (₩19.1 trillion) to expand its AI infrastructure business, in what would be the largest overseas acquisition by a South Korean company.",
-      "url": "https://www.afp.com/en/samsung-buy-modexus-solutions-145-bln-ai-data-centre-push",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/samsung-buy-modexus-solutions-145-bln-ai-data-centre-push"
-        ]
-      ],
-      "topic": "AI boom",
-      "topic_url": "https://en.wikipedia.org/wiki/AI_boom",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "we-b874abcea81d",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-09",
-      "title": "The Houthis launch a missile attack on the Kingdom Centre skyscraper in Riyadh, Saudi Arabia, damaging it and injuring 13 people.",
-      "url": "https://www.reuters.com/world/middle-east/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness-2026-12-08/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/middle-east/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness-2026-12-08/"
-        ]
-      ],
-      "topic": "Houthi–Saudi conflict, Yemeni civil war",
-      "topic_url": "https://en.wikipedia.org/wiki/Houthi%E2%80%93Saudi_conflict",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "we-a3be1d1ef575",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-09",
-      "title": "The Crown Prosecution Service of England and Wales announces that manosphere influencer Andrew Tate has been charged with four counts of sexual activity with a 15-year-old girl in 2012.",
-      "url": "https://www.bbc.com/news/articles/c6jeqpj7zvwjo",
-      "via": [
-        [
-          "BBC News",
-          "https://www.bbc.com/news/articles/c6jeqpj7zvwjo"
-        ],
-        [
-          "CNN",
-          "https://edition.cnn.com/2026/12/09/uk/andrew-tate-further-charges-uk-intl"
-        ]
-      ],
-      "topic": "Legal affairs of the Tate brothers",
-      "topic_url": "https://en.wikipedia.org/wiki/Legal_affairs_of_the_Tate_brothers",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "we-8905b1039604",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-09",
-      "title": "The Philippines' Sandiganbayan appellate court orders the arrest of senator Loren Legarda, her son, representative Leandro Leviste, and former energy secretary Alfonso Cusi on plunder charges involving alleged irregularities in government-awarded solar energy contracts worth ₱35.8 billion (US$557 million).",
-      "url": "https://www.reuters.com/world/asia-pacific/philippine-court-orders-senators-arrest-ahead-duterte-impeachment-verdict-2026-12-09/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/asia-pacific/philippine-court-orders-senators-arrest-ahead-duterte-impeachment-verdict-2026-12-09/"
-        ]
-      ],
-      "topic": "Corruption in the Philippines",
-      "topic_url": "https://en.wikipedia.org/wiki/Corruption_in_the_Philippines",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "we-86f53ee525ea",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-09",
-      "title": "The departmental headquarters of the Justicialist Party in Rosario, Argentina, is targeted in an arson attack involving an improvised incendiary device which damaged its entrance doors but resulted in no injuries.",
-      "url": "https://www.clarin.com/videos/ataque-incendiario-quemaron-puerta-pj-rosario_3_bIVgpwQa3o.html",
-      "via": [
-        [
-          "Diario El Clarín in Spanish",
-          "https://www.clarin.com/videos/ataque-incendiario-quemaron-puerta-pj-rosario_3_bIVgpwQa3o.html"
-        ]
-      ],
-      "topic": "Crime in Argentina",
-      "topic_url": "https://en.wikipedia.org/wiki/Crime_in_Argentina",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "we-8178d64cc5f8",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-09",
-      "title": "Israeli forces rearrest Palestinian legislator and Popular Front for the Liberation of Palestine member Khalida Jarrar in Ramallah, West Bank, following her release from Israeli custody in January 2025 under a Gaza ceasefire agreement.",
-      "url": "https://www.rfi.fr/en/international-news/20261209-israel-re-arrests-prominent-palestinian-leftist-academic",
-      "via": [
-        [
-          "AFP via RFI",
-          "https://www.rfi.fr/en/international-news/20261209-israel-re-arrests-prominent-palestinian-leftist-academic"
-        ]
-      ],
-      "topic": "Palestinians in Israeli custody",
-      "topic_url": "https://en.wikipedia.org/wiki/Palestinians_in_Israeli_custody",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "we-531b06eb89b0",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-09",
-      "title": "One person is killed and another injured in an attempted drone attack on the helicopter of Colombian president Abelardo de la Espriella in Pasto, Nariño Department. The president is unharmed.",
-      "url": "https://www.reuters.com/world/americas/colombia-president-says-he-was-target-attack-which-killed-one-person-2026-12-09",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/americas/colombia-president-says-he-was-target-attack-which-killed-one-person-2026-12-09"
-        ]
-      ],
-      "topic": "Colombian conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Colombian_conflict",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "we-4fa1311cff1d",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-09",
-      "title": "At least eleven people are killed and widespread power outages are reported due to violent storms in Asunción, Paraguay.",
-      "url": "https://apnews.com/article/paraguay-asuncion-storms-el-nino-extreme-weather-power-outage-alliana-a8c49ac0373811f0172a8c92c8662159",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/paraguay-asuncion-storms-el-nino-extreme-weather-power-outage-alliana-a8c49ac0373811f0172a8c92c8662159"
-        ]
-      ],
-      "topic": "2026–2027 El Niño event",
-      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "we-4517383bfc1d",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-09",
-      "title": "The United Federal Assembly of Switzerland elects CoS member Marco Chiesa as a Federal Councillor, replacing president Guy Parmelin, who is retiring from his seat at the end of the year.",
-      "url": "https://www.reuters.com/world/swiss-elect-marco-chiesa-new-right-winger-federal-cabinet-2026-12-09/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/swiss-elect-marco-chiesa-new-right-winger-federal-cabinet-2026-12-09/"
-        ],
-        [
-          "Swissinfo",
-          "https://www.swissinfo.ch/eng/swiss-politics/swiss-parliament-elects-marco-chiesa-to-federal-council/92511081"
-        ]
-      ],
-      "topic": "2026 Swiss Federal Council election",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Swiss_Federal_Council_election",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "we-3788914c98d3",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-09",
-      "title": "Indonesian president Prabowo Subianto directs security forces to prevent further ethnic violence in Papua following riots triggered by an attack on Papuan students in Kendari, Southeast Sulawesi. The military evacuates more than 5,100 people from Wamena, Jayawijaya Regency.",
-      "url": "https://www.france24.com/en/live-news/20261209-indonesia-orders-forces-to-prevent-wider-violence-in-papua",
-      "via": [
-        [
-          "AFP via France 24",
-          "https://www.france24.com/en/live-news/20261209-indonesia-orders-forces-to-prevent-wider-violence-in-papua"
-        ]
-      ],
-      "topic": "2026 Papua riots",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Papua_riots",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "we-23787efaed54",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-09",
-      "title": "Three police officers are injured in a brick and stone throwing attack by Chhatra League and Awami League supporters during an arrest raid in Kanaighat Upazila, Sylhet District, Bangladesh.",
-      "url": "https://www.tbsnews.net/bangladesh/3-police-injured-attack-during-operation-arrest-chhatra-league-leader-sylhet-1628866",
-      "via": [
-        [
-          "The Business Standard",
-          "https://www.tbsnews.net/bangladesh/3-police-injured-attack-during-operation-arrest-chhatra-league-leader-sylhet-1628866"
-        ]
-      ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "un_zh-90ddb373badb",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-09T12:00:00Z",
-      "d": "2026-12-09",
-      "title": "世卫组织报告：全球疟疾防治进展放缓，疾病演变带来新挑战",
-      "sum": "世界卫生组织周三发布的《2026年世界疟疾报告》指出，尽管全球疟疾防治工作已挽救大量生命，但冲突、极端天气、生物威胁以及持续存在的资金缺口正威胁着已有成果，全球疟疾防治进展放缓。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143334",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "un_zh-83f32713d1c7",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-09T12:00:00Z",
-      "d": "2026-12-09",
-      "title": "安理会审议刚果（金）局势：东部冲突持续，埃博拉疫情应对受阻",
-      "sum": "联合国秘书长刚果民主共和国（刚果（金））问题特别代表兼联刚稳定团团长斯旺周三在安理会通报时表示，尽管非洲联盟、卡塔尔和美国持续推动外交斡旋，刚果（金）东部敌对行动仍未停止，平民伤亡和人道主义危机持续加剧。与此同时，世界卫生组织总干事谭德塞在会议上指出，安全局势不稳已成为遏制埃博拉疫情传播的最大障碍，呼吁冲突各方至少达成为期六个月的停火。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143331",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "un_zh-7c5b30327fa9",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-09T12:00:00Z",
-      "d": "2026-12-09",
-      "title": "好莱坞明星马特·达蒙加入联合国筹集水资源资金的行动",
-      "sum": "当好莱坞明星马特·达蒙在赞比亚农村遇到一位梦想成为护士的女学生时，他仿佛回到了自己14岁那年。周三，他在阿布扎比举行的联合国水事会议上表示，如果她那偏远的家附近没有一口井，她就不可能来到教室上课。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143329",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "un_zh-7b8bf5ea159e",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-09T12:00:00Z",
-      "d": "2026-12-09",
-      "title": "联合国报告：乌克兰平民伤亡人数创2022年以来新高",
-      "sum": "联合国人权事务高级专员办事处周三发布报告指出，过去六个月，乌克兰平民伤亡人数达到2022年初以来的最高水平。针对民用基础设施的袭击加剧，对能源设施的大规模打击导致乌克兰部分地区在冬季来临前就出现长期停电。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143333",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "un_zh-4581ffe6ec53",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-09T12:00:00Z",
-      "d": "2026-12-09",
-      "title": "人权高专警告：世界范围内冲突加剧、自由受限",
-      "sum": "联合国人权事务高级专员蒂尔克周三表示，从冒着生命危险运送救援物资的苏丹年轻人，到幸免于暗杀未遂的墨西哥土著广播记者，在基本自由面临日益加剧的威胁之际，人权活动家们正展现出非凡的勇气。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143330",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "un_zh-23c8118c213a",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-09T12:00:00Z",
-      "d": "2026-12-09",
-      "title": "联合国三大机构负责人呼吁保护海员免受武装冲突影响",
-      "sum": "国际劳工组织总干事洪博、国际海事组织秘书长多明格斯和联合国人权事务高级专员蒂尔克周三发表联合声明，对霍尔木兹海峡、红海和黑海等地区商船及船员持续遭受袭击表示关切，呼吁各国采取措施，保护海员的安全、人权和劳动权利。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143332",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "un_en-e97dcdc809d9",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-09T12:00:00Z",
-      "d": "2026-12-09",
-      "title": "World News in Brief: $2 billion appeal for Myanmar, Blue Nile displacement doubles in Sudan, pregnant women at risk in Yemen",
-      "sum": "The UN and partners launched a $2 billion appeal to provide life-saving assistance and protection to 11.1 million people in Myanmar in 2027.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168971",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "un_en-d1e70aa4c8af",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-09T12:00:00Z",
-      "d": "2026-12-09",
-      "title": "UN rights chief warns of worsening conflicts, shrinking freedoms",
-      "sum": "From Sudanese youngsters risking their lives to deliver aid to an Indigenous radio journalist in Mexico who survived an assassination attempt, human rights activists are showing extraordinary courage amid growing…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168967",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "un_en-a972d7d997e4",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-09T12:00:00Z",
-      "d": "2026-12-09",
-      "title": "Humanitarian truce needed in DRC to contain Ebola, WHO warns",
-      "sum": "At a UN Security Council meeting on Wednesday, the head of the World Health Organization called for a six-month humanitarian truce in the Democratic Republic of Congo (DRC) to allow health teams to contain the deadly…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168970",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "un_en-a0d5b4d95c76",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-09T12:00:00Z",
-      "d": "2026-12-09",
-      "title": "Civilian harm in Ukraine at highest level since early 2022, new report finds",
-      "sum": "Civilians had gathered in an underground school in Komyshuvakha, a frontline settlement in Ukraine’s Zaporizhzhia region, to collect humanitarian aid on 2 November when Russian aerial glide bombs struck, collapsing the…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168969",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "un_en-37744dcccb06",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-09T12:00:00Z",
-      "d": "2026-12-09",
-      "title": "Security Council LIVE: Continued fighting in DR Congo impacts Ebola response",
-      "sum": "The UN Security Council met on Wednesday to discuss the situation in the Democratic Republic of the Congo (DRC) against the backdrop of the country’s worst Ebola outbreak, with nearly 13,000 cases and more than 6,000…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168966",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-09T12:00:00Z"
-    },
-    {
-      "id": "mkt-day-6477ecb47640",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-09",
-      "title": "市场一览（12 月 9 日收盘）：标普 500 7,258（+0.0%）；纳斯达克 24,063（+0.2%）；欧洲斯托克 50 6,210（+0.6%）；上证指数 3,635（−0.1%）；恒生指数 22,443（−0.5%）；日经 225 59,355（−1.1%）；KOSPI 5,261（−1.3%）；黄金 $3,766（−0.4%）；布伦特原油 $101.36（+6.5%）；澳元 0.6591 美元（+0.20%）；美元 / 人民币 6.6744；美国 10 年期国债 4.92%（−9 基点）",
-      "title_en": "Markets at the close (9 Dec): S&P 500 7,258 (+0.0%); Nasdaq 24,063 (+0.2%); Euro Stoxx 50 6,210 (+0.6%); Shanghai Composite 3,635 (−0.1%); Hang Seng 22,443 (−0.5%); Nikkei 225 59,355 (−1.1%); KOSPI 5,261 (−1.3%); gold $3,766 (−0.4%); Brent $101.36 (+6.5%); AUD/USD 0.6591 (+0.20%); USD/CNY 6.6744; US 10-year yield 4.92% (−9 bp)",
-      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
-      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
-      "url": "stocks.html",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-09T12:00:00Z"
     },
     {
       "id": "rbnz-d77b9e7d4530",
