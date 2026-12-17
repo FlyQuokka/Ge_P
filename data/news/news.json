@@ -1,100 +1,268 @@
 {
-  "updated": "2026-12-17T02:33:49Z",
+  "updated": "2026-12-17T10:06:06Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 27,
-      "at": "2026-12-17T02:33:49Z",
-      "last_ok": "2026-12-17T02:33:49Z"
+      "n": 31,
+      "at": "2026-12-17T10:06:06Z",
+      "last_ok": "2026-12-17T10:06:06Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 16,
-      "at": "2026-12-17T02:33:49Z",
-      "last_ok": "2026-12-17T02:33:49Z"
+      "n": 17,
+      "at": "2026-12-17T10:06:06Z",
+      "last_ok": "2026-12-17T10:06:06Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-17T02:33:49Z",
-      "last_ok": "2026-12-17T02:33:49Z"
+      "at": "2026-12-17T10:06:06Z",
+      "last_ok": "2026-12-17T10:06:06Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-17T02:33:49Z",
-      "last_ok": "2026-12-17T02:33:49Z"
+      "at": "2026-12-17T10:06:06Z",
+      "last_ok": "2026-12-17T10:06:06Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-17T02:33:49Z",
-      "last_ok": "2026-12-17T02:33:49Z"
+      "at": "2026-12-17T10:06:06Z",
+      "last_ok": "2026-12-17T10:06:06Z"
     },
     "boj": {
-      "ok": true,
+      "ok": false,
       "n": 5,
-      "at": "2026-12-17T02:33:49Z",
-      "last_ok": "2026-12-17T02:33:49Z"
+      "at": "2026-12-17T10:06:06Z",
+      "last_ok": "2026-12-17T02:33:49Z",
+      "err": "没有读到任何条目（格式可能变了）"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-17T02:33:49Z",
-      "last_ok": "2026-12-17T02:33:49Z"
+      "at": "2026-12-17T10:06:06Z",
+      "last_ok": "2026-12-17T10:06:06Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-17T02:33:49Z",
-      "last_ok": "2026-12-17T02:33:49Z"
+      "at": "2026-12-17T10:06:06Z",
+      "last_ok": "2026-12-17T10:06:06Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-17T02:33:49Z",
-      "last_ok": "2026-12-17T02:33:49Z"
+      "at": "2026-12-17T10:06:06Z",
+      "last_ok": "2026-12-17T10:06:06Z"
     },
     "boe": {
       "ok": true,
       "n": 21,
-      "at": "2026-12-17T02:33:49Z",
-      "last_ok": "2026-12-17T02:33:49Z"
+      "at": "2026-12-17T10:06:06Z",
+      "last_ok": "2026-12-17T10:06:06Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-17T02:33:49Z",
-      "last_ok": "2026-12-17T02:33:49Z"
+      "at": "2026-12-17T10:06:06Z",
+      "last_ok": "2026-12-17T10:06:06Z"
     },
     "rbnz": {
       "ok": true,
       "n": 10,
-      "at": "2026-12-17T02:33:49Z",
-      "last_ok": "2026-12-17T02:33:49Z"
+      "at": "2026-12-17T10:06:06Z",
+      "last_ok": "2026-12-17T10:06:06Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-17T02:33:49Z",
-      "last_ok": "2026-12-17T02:33:49Z"
+      "at": "2026-12-17T10:06:06Z",
+      "last_ok": "2026-12-17T10:06:06Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-17T02:33:49Z",
-      "last_ok": "2026-12-17T02:33:49Z"
+      "at": "2026-12-17T10:06:06Z",
+      "last_ok": "2026-12-17T10:06:06Z"
     },
     "wto": {
       "ok": true,
       "n": 6,
-      "at": "2026-12-17T02:33:49Z",
-      "last_ok": "2026-12-17T02:33:49Z"
+      "at": "2026-12-17T10:06:06Z",
+      "last_ok": "2026-12-17T10:06:06Z"
     }
   },
   "items": [
+    {
+      "id": "wz-576070f148a9",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-17",
+      "title": "韩亚航空正式并入大韩航空，结束了其38年营运历史。",
+      "url": "https://world.kbs.co.kr/service/news_view.htm?lang=c&Seq_Code=91574",
+      "via": [
+        [
+          "KBS World Chinese",
+          "https://world.kbs.co.kr/service/news_view.htm?lang=c&Seq_Code=91574"
+        ]
+      ],
+      "seen": "2026-12-17T10:06:06Z",
+      "k": "2026-12-17T10:06:06Z"
+    },
+    {
+      "id": "we-f539b0cf47fb",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-17",
+      "title": "Vice President of the Philippines Sara Duterte is convicted for betrayal of public trust and culpable violation of the Constitution of the Philippines, removed from her position, and perpetually disqualified from holding public office.",
+      "url": "https://www.rappler.com/philippines/vice-president-sara-duterte-convicted-impeachment-trial/",
+      "via": [
+        [
+          "Rappler",
+          "https://www.rappler.com/philippines/vice-president-sara-duterte-convicted-impeachment-trial/"
+        ]
+      ],
+      "topic": "Impeachment trial of Sara Duterte",
+      "topic_url": "https://en.wikipedia.org/wiki/Impeachment_trial_of_Sara_Duterte",
+      "seen": "2026-12-17T10:06:06Z",
+      "k": "2026-12-17T10:06:06Z"
+    },
+    {
+      "id": "we-d8f7ca5f4344",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-17",
+      "title": "Rescuers locate fifteen more bodies inside the Chinakuri coal mine in Asansol, West Bengal, India, bringing the death toll from the Sunday explosion to 33.",
+      "url": "https://www.aljazeera.com/news/2026/12/17/death-toll-rises-to-33-in-india-coal-mine-explosion",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/17/death-toll-rises-to-33-in-india-coal-mine-explosion"
+        ]
+      ],
+      "seen": "2026-12-17T10:06:06Z",
+      "k": "2026-12-17T10:06:06Z"
+    },
+    {
+      "id": "bis-e751f69d882a",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-17",
+      "title": "Eddie Yue: Welcoming remarks - Establishment Ceremony of the International Chamber of Commerce",
+      "sum": "Welcoming by Mr Eddie Yue, Chief Executive of the Hong Kong Monetary Authority, at the Establishment Ceremony of the International Chamber of Commerce (ICC) Global Trade Finance Hub, Hong Kong, 15 December 2026.",
+      "url": "https://www.bis.org/speeches/20261217-welcoming-remarks-establishment-ceremony-international-chamber-commerce",
+      "seen": "2026-12-17T10:06:06Z",
+      "k": "2026-12-17T10:06:06Z"
+    },
+    {
+      "id": "bis-dbc8509eff5c",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-17",
+      "title": "Tiff Macklem: Financial stability in the age of AI",
+      "sum": "Remarks by Mr Tiff Macklem, Governor of the Bank of Canada, to the Greater Vancouver Board of Trade, Vancouver, British Columbia, 15 December 2026.",
+      "url": "https://www.bis.org/speeches/20261217-financial-stability-age-ai",
+      "seen": "2026-12-17T10:06:06Z",
+      "k": "2026-12-17T10:06:06Z"
+    },
+    {
+      "id": "bis-d1505f3a70df",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-17",
+      "title": "Emmanuel Moulin: 60 years of the IEOM",
+      "sum": "Speech by Mr Emmanuel Moulin, Governor of the Bank of France, at Citéco, Paris, 14 December 2026.",
+      "url": "https://www.bis.org/speeches/20261217-60-years-ieom",
+      "seen": "2026-12-17T10:06:06Z",
+      "k": "2026-12-17T10:06:06Z"
+    },
+    {
+      "id": "bis-955edbd287c5",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-17",
+      "title": "Michelle W Bowman: Introductory remarks - Financial Stability Board outreach event on the Consultation Report for Regulatory and Supervisory Modernisation",
+      "sum": "Introductory remarks (via pre-recorded video) by Ms Michelle W Bowman, Vice Chair for Supervision of the Board of Governors of the Federal Reserve System, at the Financial Stability Board virtual outreach event on the…",
+      "url": "https://www.bis.org/speeches/20261217-introductory-remarks-financial-stability-board-outreach-event-consultation-report-regulatory-and-supervisory",
+      "seen": "2026-12-17T10:06:06Z",
+      "k": "2026-12-17T10:06:06Z"
+    },
+    {
+      "id": "bis-74d5ded2e61e",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-17",
+      "title": "Michelle W Bowman: Cross currents in the US economy and outlook for monetary policy",
+      "sum": "Speech by Ms Michelle W Bowman, Vice Chair for Supervision of the Board of Governors of the Federal Reserve System, at Yale CEO Summit \"Balancing innovation with ideals and integrity: evolution and revolution with…",
+      "url": "https://www.bis.org/speeches/20261217-cross-currents-us-economy-and-outlook-monetary-policy",
+      "seen": "2026-12-17T10:06:06Z",
+      "k": "2026-12-17T10:06:06Z"
+    },
+    {
+      "id": "bis-5371dd1376e4",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-17",
+      "title": "John C. Williams: Undiscovered country",
+      "sum": "Remarks by Mr John C Williams, President and Chief Executive Officer of the Federal Reserve Bank of New York, at the GIC College of Central Bankers Symposium, New York City, 15 December 2026.",
+      "url": "https://www.bis.org/speeches/20261217-undiscovered-country",
+      "seen": "2026-12-17T10:06:06Z",
+      "k": "2026-12-17T10:06:06Z"
+    },
+    {
+      "id": "bis-3d3eeebecd75",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-17",
+      "title": "Holta Zaçaj: Address - 12th meeting of the National Payment System Committee",
+      "sum": "Address by Ms Holta Zaçaj, Deputy Governor of the Bank of Albania, to the 12th meeting of the National Payment System Committee, Tirana, 15 December 2026.",
+      "url": "https://www.bis.org/speeches/20261217-address-12th-meeting-national-payment-system-committee",
+      "seen": "2026-12-17T10:06:06Z",
+      "k": "2026-12-17T10:06:06Z"
+    },
     {
       "id": "we-b2acaf8b27b0",
       "src": "wiki_en",
@@ -111,6 +279,14 @@
         [
           "Yonhap",
           "https://m-en.yna.co.kr/view/AEN20261216002551320"
+        ],
+        [
+          "Korean Air Newsroom",
+          "https://news.koreanair.com/2026년-12월-17일-통합-대한항공-출범-대한민국-항공산업/"
+        ],
+        [
+          "NHK",
+          "https://www3.nhk.or.jp/nhkworld/news/20261217de92778/"
         ]
       ],
       "seen": "2026-12-17T02:33:49Z",
@@ -436,6 +612,28 @@
       "k": "2026-12-16T12:33:14Z"
     },
     {
+      "id": "we-bddc055a0142",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "sports",
+      "d": "2026-12-16",
+      "title": "In association football, French club Paris Saint-Germain win their second consecutive FIFA Intercontinental Cup after defeating South African club Mamelodi Sundowns 2–0 in the final at the Ahmad bin Ali Stadium in Al Rayyan, Qatar.",
+      "url": "https://www.bbc.com/sport/football/live/crz9d77wkvyxt",
+      "via": [
+        [
+          "BBC",
+          "https://www.bbc.com/sport/football/live/crz9d77wkvyxt"
+        ]
+      ],
+      "topic": "2026 FIFA Intercontinental Cup",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_FIFA_Intercontinental_Cup",
+      "seen": "2026-12-17T10:06:06Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
       "id": "we-637a4f6d36b0",
       "src": "wiki_en",
       "lang": "en",
@@ -460,6 +658,26 @@
       "topic": "2026 Dominican general election",
       "topic_url": "https://en.wikipedia.org/wiki/2026_Dominican_general_election",
       "seen": "2026-12-17T02:33:49Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "we-3b1029056037",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-16",
+      "title": "Italy bans social media accounts for those younger than 13, and those aged 13 and 14 must use accounts linked to their parents to access social media. Within nine months, social media companies must implement age verification to continue operating in Italy.",
+      "url": "https://www.straitstimes.com/world/europe/italy-joins-global-crackdown-on-childrens-social-media-use",
+      "via": [
+        [
+          "Reuters via The Straits Times",
+          "https://www.straitstimes.com/world/europe/italy-joins-global-crackdown-on-childrens-social-media-use"
+        ]
+      ],
+      "seen": "2026-12-17T10:06:06Z",
       "k": "2026-12-16T12:00:00Z"
     },
     {
