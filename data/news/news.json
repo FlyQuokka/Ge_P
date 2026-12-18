@@ -1,100 +1,145 @@
 {
-  "updated": "2026-12-18T00:49:19Z",
+  "updated": "2026-12-18T05:33:55Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
       "n": 32,
-      "at": "2026-12-18T00:49:19Z",
-      "last_ok": "2026-12-18T00:49:19Z"
+      "at": "2026-12-18T05:33:55Z",
+      "last_ok": "2026-12-18T05:33:55Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 17,
-      "at": "2026-12-18T00:49:19Z",
-      "last_ok": "2026-12-18T00:49:19Z"
+      "at": "2026-12-18T05:33:55Z",
+      "last_ok": "2026-12-18T05:33:55Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-18T00:49:19Z",
-      "last_ok": "2026-12-18T00:49:19Z"
+      "at": "2026-12-18T05:33:55Z",
+      "last_ok": "2026-12-18T05:33:55Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-18T00:49:19Z",
-      "last_ok": "2026-12-18T00:49:19Z"
+      "at": "2026-12-18T05:33:55Z",
+      "last_ok": "2026-12-18T05:33:55Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-18T00:49:19Z",
-      "last_ok": "2026-12-18T00:49:19Z"
+      "at": "2026-12-18T05:33:55Z",
+      "last_ok": "2026-12-18T05:33:55Z"
     },
     "boj": {
       "ok": true,
-      "n": 5,
-      "at": "2026-12-18T00:49:19Z",
-      "last_ok": "2026-12-18T00:49:19Z"
+      "n": 8,
+      "at": "2026-12-18T05:33:55Z",
+      "last_ok": "2026-12-18T05:33:55Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-18T00:49:19Z",
-      "last_ok": "2026-12-18T00:49:19Z"
+      "at": "2026-12-18T05:33:55Z",
+      "last_ok": "2026-12-18T05:33:55Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-18T00:49:19Z",
-      "last_ok": "2026-12-18T00:49:19Z"
+      "at": "2026-12-18T05:33:55Z",
+      "last_ok": "2026-12-18T05:33:55Z"
     },
     "site": {
       "ok": true,
-      "n": 8,
-      "at": "2026-12-18T00:49:19Z",
-      "last_ok": "2026-12-18T00:49:19Z"
+      "n": 14,
+      "at": "2026-12-18T05:33:55Z",
+      "last_ok": "2026-12-18T05:33:55Z"
     },
     "boe": {
       "ok": true,
       "n": 25,
-      "at": "2026-12-18T00:49:19Z",
-      "last_ok": "2026-12-18T00:49:19Z"
+      "at": "2026-12-18T05:33:55Z",
+      "last_ok": "2026-12-18T05:33:55Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-18T00:49:19Z",
-      "last_ok": "2026-12-18T00:49:19Z"
+      "at": "2026-12-18T05:33:55Z",
+      "last_ok": "2026-12-18T05:33:55Z"
     },
     "rbnz": {
       "ok": true,
       "n": 11,
-      "at": "2026-12-18T00:49:19Z",
-      "last_ok": "2026-12-18T00:49:19Z"
+      "at": "2026-12-18T05:33:55Z",
+      "last_ok": "2026-12-18T05:33:55Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-18T00:49:19Z",
-      "last_ok": "2026-12-18T00:49:19Z"
+      "at": "2026-12-18T05:33:55Z",
+      "last_ok": "2026-12-18T05:33:55Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-18T00:49:19Z",
-      "last_ok": "2026-12-18T00:49:19Z"
+      "at": "2026-12-18T05:33:55Z",
+      "last_ok": "2026-12-18T05:33:55Z"
     },
     "wto": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-18T00:49:19Z",
-      "last_ok": "2026-12-18T00:49:19Z"
+      "at": "2026-12-18T05:33:55Z",
+      "last_ok": "2026-12-18T05:33:55Z"
     }
   },
   "items": [
+    {
+      "id": "boj-6aa769397af8",
+      "src": "boj",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "JP",
+      "t": "2026-12-18T03:40:00Z",
+      "d": "2026-12-18",
+      "title": "Change in the Guideline for Money Market Operations",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+      "seen": "2026-12-18T05:33:55Z",
+      "k": "2026-12-18T03:40:00Z"
+    },
+    {
+      "id": "boj-afde1c16b3e4",
+      "src": "boj",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "JP",
+      "t": "2026-12-18T03:08:00Z",
+      "d": "2026-12-18",
+      "title": "Amendment to \"Principal Terms and Conditions of Complementary Deposit Facility\"",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261218a.pdf",
+      "seen": "2026-12-18T05:33:55Z",
+      "k": "2026-12-18T03:08:00Z"
+    },
+    {
+      "id": "boj-77532f49e9c8",
+      "src": "boj",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "JP",
+      "t": "2026-12-18T02:53:00Z",
+      "d": "2026-12-18",
+      "title": "(Reference) Change in the Guideline for Money Market Operations (December 2026 MPM)",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
+      "seen": "2026-12-18T05:33:55Z",
+      "k": "2026-12-18T02:53:00Z"
+    },
     {
       "id": "we-4cb5750bcd0a",
       "src": "wiki_en",
@@ -106,43 +151,41 @@
       "sec": "politics",
       "d": "2026-12-17",
       "title": "British prime minister Andy Burnham announces his proposal to replace the 700-year old unelected House of Lords with an elected senate.",
-      "url": "https://www.cnn.com/2026/12/17/uk/britain-house-of-lords-replaced-senate-intl",
+      "url": "https://www.bbc.com/news/articles/c50mddrpy3j4o",
       "via": [
+        [
+          "BBC News",
+          "https://www.bbc.com/news/articles/c50mddrpy3j4o"
+        ],
         [
           "CNN",
           "https://www.cnn.com/2026/12/17/uk/britain-house-of-lords-replaced-senate-intl"
         ]
       ],
-      "topic": "Electoral reform in the United Kingdom",
+      "topic": "Electoral reform in the United Kingdom · Proposed replacement of the House of Lords",
       "topic_url": "https://en.wikipedia.org/wiki/Electoral_reform_in_the_United_Kingdom",
       "seen": "2026-12-17T21:20:51Z",
       "k": "2026-12-17T21:20:51Z"
     },
     {
-      "id": "we-3ac279cbab8a",
-      "src": "wiki_en",
-      "lang": "en",
+      "id": "wz-934f862f2977",
+      "src": "wiki_zh",
+      "lang": "zh",
       "cat": [
-        "hot"
+        "hot",
+        "politics"
       ],
-      "sec": "law",
       "d": "2026-12-17",
-      "title": "The United States House of Representatives and the United States Senate both vote to override Donald Trump's veto of the Epstein Files Transparency Act II.",
-      "url": "https://www.rte.ie/news/us/2026/1217/1603194-trump-epstein/",
+      "title": "英国首相安迪·伯纳姆提出废除现行英国上议院，改为民选的参议院。",
+      "url": "https://www.bbc.com/news/live/c6n4e8gd77yrt",
       "via": [
         [
-          "RTÉ",
-          "https://www.rte.ie/news/us/2026/1217/1603194-trump-epstein/"
-        ],
-        [
           "BBC News",
-          "https://www.bbc.co.uk/news/live/cmgqx40vkwwjt"
+          "https://www.bbc.com/news/live/c6n4e8gd77yrt"
         ]
       ],
-      "topic": "Relationship of Donald Trump and Jeffrey Epstein",
-      "topic_url": "https://en.wikipedia.org/wiki/Relationship_of_Donald_Trump_and_Jeffrey_Epstein",
-      "seen": "2026-12-17T21:20:51Z",
-      "k": "2026-12-17T21:20:51Z"
+      "seen": "2026-12-17T16:42:45Z",
+      "k": "2026-12-17T16:42:45Z"
     },
     {
       "id": "wz-7668f448f658",
@@ -159,26 +202,6 @@
         [
           "bbc.co.uk",
           "https://www.bbc.co.uk/news/live/cq4gny03l7xxt?at_campaign=Social_Flow&at_medium=social&at_format=link&at_ptr_name=twitter&at_link_id=99F6A8F4-F9F8-11F1-9C08-FF3CA091D2F3&at_bbc_team=editorial&at_link_origin=BBCBreaking&at_campaign_type=owned&at_link_type=web_link"
-        ]
-      ],
-      "seen": "2026-12-17T16:42:45Z",
-      "k": "2026-12-17T16:42:45Z"
-    },
-    {
-      "id": "wz-13b23c3c1827",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-17",
-      "title": "英国总理安迪·伯纳姆提出废除现行英国上议院，改为民选的参议院。",
-      "url": "https://www.bbc.com/news/live/c6n4e8gd77yrt",
-      "via": [
-        [
-          "BBC News",
-          "https://www.bbc.com/news/live/c6n4e8gd77yrt"
         ]
       ],
       "seen": "2026-12-17T16:42:45Z",
@@ -254,28 +277,6 @@
       "k": "2026-12-17T13:15:00Z"
     },
     {
-      "id": "we-fb50c054dc05",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-17",
-      "title": "A landslide caused by heavy rain kills at least thirteen people and injures twelve others in Huancavelica, Peru, according to the National Institute of Civil Defence.",
-      "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/17/at-least-13-dead-in-peru-landslide-triggered-by-heavy-rains-in-andean-region",
-      "via": [
-        [
-          "Internazionale",
-          "https://www.internazionale.it/ultime-notizie-reuters/2026/12/17/at-least-13-dead-in-peru-landslide-triggered-by-heavy-rains-in-andean-region"
-        ]
-      ],
-      "topic": "2026–2027 El Niño event",
-      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
-      "seen": "2026-12-18T00:49:19Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
       "id": "we-e9e1aef2ae40",
       "src": "wiki_en",
       "lang": "en",
@@ -289,7 +290,7 @@
       "url": "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
       "via": [
         [
-          "Al Jazeera",
+          "Al Jazeera and AFP",
           "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war"
         ]
       ],
@@ -316,6 +317,28 @@
           "https://apnews.com/article/nigeria-electricity-power-grid-collapse-blackout-622ef37ceca68c456f36c0c2e4c375ec"
         ]
       ],
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "we-cdce0829682a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-17",
+      "title": "The Woolwich Crown Court in the United Kingdom sentences two Iranian men to four and nine years in prison respectively after convicting them of spying on Iran International journalists in London to assist the Islamic Revolutionary Guard Corps.",
+      "url": "https://apnews.com/article/britain-iran-spying-tehran-sepahvand-manesh-journalists-50ed14bae827a5213a9731840204b694",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/britain-iran-spying-tehran-sepahvand-manesh-journalists-50ed14bae827a5213a9731840204b694"
+        ]
+      ],
+      "topic": "Iran–United Kingdom relations",
+      "topic_url": "https://en.wikipedia.org/wiki/Iran%E2%80%93United_Kingdom_relations",
       "seen": "2026-12-18T00:49:19Z",
       "k": "2026-12-17T12:00:00Z"
     },
@@ -377,7 +400,7 @@
       "url": "https://www.iranintl.com/en/202612178860",
       "via": [
         [
-          "Iran International",
+          "AFP via Iran International",
           "https://www.iranintl.com/en/202612178860"
         ]
       ],
@@ -385,25 +408,46 @@
       "k": "2026-12-17T12:00:00Z"
     },
     {
-      "id": "we-a5ba629f337e",
+      "id": "we-93ec2d8b2939",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-17",
+      "title": "Gemma Arias-Vasquez becomes the first woman chief minister of Gibraltar after the resignation of Fabian Picardo.",
+      "url": "https://www.euronews.com/2026/12/17/gemma-arias-vasquez-becomes-gibraltars-first-female-chief-minister",
+      "via": [
+        [
+          "Euronews",
+          "https://www.euronews.com/2026/12/17/gemma-arias-vasquez-becomes-gibraltars-first-female-chief-minister"
+        ]
+      ],
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "we-59d8a6179954",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
         "hot"
       ],
-      "sec": "law",
+      "sec": "disaster",
       "d": "2026-12-17",
-      "title": "The Woolwich Crown Court sentences two Iranian men to four and nine years in prison respectively after convicting them of spying on Iran International journalists in London to assist the Islamic Revolutionary Guard Corps.",
-      "url": "https://apnews.com/article/britain-iran-spying-tehran-sepahvand-manesh-journalists-50ed14bae827a5213a9731840204b694",
+      "title": "Nineteen people are killed, including eight children, and 12 more injured during a landslide caused by heavy rain in Huancavelica, Peru.",
+      "url": "https://www.reuters.com/business/environment/least-13-dead-peru-landslide-triggered-by-heavy-rains-andean-region-2026-12-17/",
       "via": [
         [
-          "AP",
-          "https://apnews.com/article/britain-iran-spying-tehran-sepahvand-manesh-journalists-50ed14bae827a5213a9731840204b694"
+          "Reuters",
+          "https://www.reuters.com/business/environment/least-13-dead-peru-landslide-triggered-by-heavy-rains-andean-region-2026-12-17/"
         ]
       ],
-      "topic": "Iran–United Kingdom relations",
-      "topic_url": "https://en.wikipedia.org/wiki/Iran%E2%80%93United_Kingdom_relations",
-      "seen": "2026-12-18T00:49:19Z",
+      "topic": "2026–2027 El Niño event",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-18T05:33:55Z",
       "k": "2026-12-17T12:00:00Z"
     },
     {
@@ -430,26 +474,29 @@
       "k": "2026-12-17T12:00:00Z"
     },
     {
-      "id": "we-25df62314819",
+      "id": "we-244f414c5d8c",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
-        "hot",
-        "politics"
+        "hot"
       ],
-      "sec": "conflict",
+      "sec": "law",
       "d": "2026-12-17",
-      "title": "The presidency of Djibouti announces that seven people are missing after the attack the previous day on the tanker Lilac, and that Djibouti's navy and coast guard are conducting a search and rescue operation with the assistance of French forces in the country.",
-      "url": "https://apnews.com/article/djibouti-saudi-oil-tanker-lilac-sinking-gulf-of-aden-bab-el-mandeb-red-sea-c2cf5500fe2f465c4c482bcc134e4cfc",
+      "title": "The United States Congress votes to override president Donald Trump's veto of the Epstein Files Transparency Act II.",
+      "url": "https://www.bbc.com/news/articles/cqj9mmre7v1mo",
       "via": [
         [
-          "AP",
-          "https://apnews.com/article/djibouti-saudi-oil-tanker-lilac-sinking-gulf-of-aden-bab-el-mandeb-red-sea-c2cf5500fe2f465c4c482bcc134e4cfc"
+          "BBC News",
+          "https://www.bbc.com/news/articles/cqj9mmre7v1mo"
+        ],
+        [
+          "The Guardian",
+          "https://www.theguardian.com/us-news/2026/dec/17/trump-veto-epstein-files-bills"
         ]
       ],
-      "topic": "Middle Eastern crisis · Red Sea crisis",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-18T00:49:19Z",
+      "topic": "Relationship of Donald Trump and Jeffrey Epstein",
+      "topic_url": "https://en.wikipedia.org/wiki/Relationship_of_Donald_Trump_and_Jeffrey_Epstein",
+      "seen": "2026-12-18T05:33:55Z",
       "k": "2026-12-17T12:00:00Z"
     },
     {
@@ -476,23 +523,25 @@
       "k": "2026-12-17T12:00:00Z"
     },
     {
-      "id": "we-12e39635f97d",
+      "id": "we-073c193ac66b",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
         "hot",
         "politics"
       ],
-      "sec": "politics",
+      "sec": "conflict",
       "d": "2026-12-17",
-      "title": "Gemma Arias-Vasquez becomes the first woman Chief Minister of Gibraltar after the resignation of Fabian Picardo.",
-      "url": "https://www.euronews.com/2026/12/17/gemma-arias-vasquez-becomes-gibraltars-first-female-chief-minister",
+      "title": "Djiboutian president Ismaïl Omar Guelleh announces that seven people are missing after the attack the previous day on the tanker Lilac, and that Djibouti's navy and coast guard are conducting a search and rescue operation with the assistance of French forces in the country.",
+      "url": "https://apnews.com/article/djibouti-saudi-oil-tanker-lilac-sinking-gulf-of-aden-bab-el-mandeb-red-sea-c2cf5500fe2f465c4c482bcc134e4cfc",
       "via": [
         [
-          "Euronews",
-          "https://www.euronews.com/2026/12/17/gemma-arias-vasquez-becomes-gibraltars-first-female-chief-minister"
+          "AP",
+          "https://apnews.com/article/djibouti-saudi-oil-tanker-lilac-sinking-gulf-of-aden-bab-el-mandeb-red-sea-c2cf5500fe2f465c4c482bcc134e4cfc"
         ]
       ],
+      "topic": "Middle Eastern crisis · Red Sea crisis, Djibouti–France relations",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-18T00:49:19Z",
       "k": "2026-12-17T12:00:00Z"
     },
@@ -509,6 +558,36 @@
       "sum": "联合国秘书长古特雷斯周四强烈谴责前一天发生在戈兰分离区的一起袭击事件。联合国脱离接触观察员部队一处阵地遭到炮击，造成四名尼泊尔维和人员遇难、另有十一人受伤。",
       "url": "https://news.un.org/feed/view/zh/story/2026/12/1143376",
       "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "un_zh-ae0dbdd50ccd",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-17T12:00:00Z",
+      "d": "2026-12-17",
+      "title": "安理会呼吁加强追究侵害维和人员罪行责任",
+      "sum": "安理会周四举行会议，讨论追究侵害联合国维和人员罪行的责任问题。联合国政治和建设和平事务部助理秘书长什佩哈尔通报说，自1948年以来，已有1098名维和人员因恶意行为丧生，至少3299人受伤。她呼吁加强政治接触、国家司法能力和国际合作，推动肇事者受到追究。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143380",
+      "seen": "2026-12-18T05:33:55Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "un_zh-914408cafbfa",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-17T12:00:00Z",
+      "d": "2026-12-17",
+      "title": "安理会向即将离任的古特雷斯致敬",
+      "sum": "安理会周四举行会议，向即将结束任期的联合国秘书长古特雷斯致敬。会议由安理会12月轮值主席、利比里亚外交部长尼安蒂主持。安理会以鼓掌方式一致通过决议，确认古特雷斯对国际和平、安全与发展的贡献，赞赏他为解决国际问题、应对人道主义需求和促进人权所作的努力。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143379",
+      "seen": "2026-12-18T05:33:55Z",
       "k": "2026-12-17T12:00:00Z"
     },
     {
@@ -602,6 +681,98 @@
       "k": "2026-12-17T12:00:00Z"
     },
     {
+      "id": "mkt-ec3ddeb0c43d",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-17",
+      "title": "恒生指数创一年新低，收 21,873",
+      "title_en": "Hang Seng hits a 52-week low, closing at 21,873",
+      "url": "stocks.html?s=%5EHSI",
+      "seen": "2026-12-18T05:33:55Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "mkt-day-6cb52715db2f",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-17",
+      "title": "市场一览（12 月 17 日收盘）：标普 500 7,197（+3.2%）；纳斯达克 24,420（+4.1%）；欧洲斯托克 50 6,051（+1.7%）；上证指数 3,616（−0.2%）；恒生指数 21,873（−0.4%）；日经 225 59,766（+3.0%）；KOSPI 5,154（+2.3%）；黄金 $3,676（+1.4%）；布伦特原油 $83.33（−1.1%）；澳元 0.6440 美元（+0.62%）；美元 / 人民币 6.7051；美国 10 年期国债 4.99%（+9 基点）",
+      "title_en": "Markets at the close (17 Dec): S&P 500 7,197 (+3.2%); Nasdaq 24,420 (+4.1%); Euro Stoxx 50 6,051 (+1.7%); Shanghai Composite 3,616 (−0.2%); Hang Seng 21,873 (−0.4%); Nikkei 225 59,766 (+3.0%); KOSPI 5,154 (+2.3%); gold $3,676 (+1.4%); Brent $83.33 (−1.1%); AUD/USD 0.6440 (+0.62%); USD/CNY 6.7051; US 10-year yield 4.99% (+9 bp)",
+      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
+      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
+      "url": "stocks.html",
+      "seen": "2026-12-18T05:33:55Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "mkt-87129a060e97",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-17",
+      "title": "日经 225大涨 3.0%，收 59,766",
+      "title_en": "Nikkei 225 jumps 3.0%, closing at 59,766",
+      "url": "stocks.html?s=%5EN225",
+      "seen": "2026-12-18T05:33:55Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "mkt-520d459415b0",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-17",
+      "title": "KOSPI大涨 2.3%，收 5,154",
+      "title_en": "KOSPI jumps 2.3%, closing at 5,154",
+      "url": "stocks.html?s=%5EKS11",
+      "seen": "2026-12-18T05:33:55Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "mkt-389d68e68ede",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-17",
+      "title": "标普 500大涨 3.2%，收 7,197",
+      "title_en": "S&P 500 jumps 3.2%, closing at 7,197",
+      "url": "stocks.html?s=%5EGSPC",
+      "seen": "2026-12-18T05:33:55Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "mkt-141871bad177",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-17",
+      "title": "纳斯达克大涨 4.1%，收 24,420",
+      "title_en": "Nasdaq jumps 4.1%, closing at 24,420",
+      "url": "stocks.html?s=%5EIXIC",
+      "seen": "2026-12-18T05:33:55Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
       "id": "boe-9f1bd03f87df",
       "src": "boe",
       "lang": "en",
@@ -687,33 +858,6 @@
       "k": "2026-12-17T10:06:06Z"
     },
     {
-      "id": "we-f539b0cf47fb",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-17",
-      "title": "Vice President of the Philippines Sara Duterte is convicted for betrayal of public trust and culpable violation of the Constitution of the Philippines, removed from her position, and perpetually disqualified from holding public office.",
-      "url": "https://www.afp.com/en/senate-votes-oust-philippine-vp-duterte-office",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/senate-votes-oust-philippine-vp-duterte-office"
-        ],
-        [
-          "Rappler",
-          "https://www.rappler.com/philippines/vice-president-sara-duterte-convicted-impeachment-trial/"
-        ]
-      ],
-      "topic": "Impeachment trial of Sara Duterte",
-      "topic_url": "https://en.wikipedia.org/wiki/Impeachment_trial_of_Sara_Duterte",
-      "seen": "2026-12-17T10:06:06Z",
-      "k": "2026-12-17T10:06:06Z"
-    },
-    {
       "id": "we-935ac4c5edaf",
       "src": "wiki_en",
       "lang": "en",
@@ -730,6 +874,33 @@
           "https://www.aljazeera.com/news/2026/12/17/death-toll-rises-to-33-in-india-coal-mine-explosion"
         ]
       ],
+      "seen": "2026-12-17T10:06:06Z",
+      "k": "2026-12-17T10:06:06Z"
+    },
+    {
+      "id": "we-6bd98cc6297e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-17",
+      "title": "The Philippine Senate votes 15–4–1 to convict vice president Sara Duterte for betrayal of public trust and culpable violation of the constitution, removing her from the position, and perpetually disqualifying her from holding public office.",
+      "url": "https://www.afp.com/en/senate-votes-oust-philippine-vp-duterte-office",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/senate-votes-oust-philippine-vp-duterte-office"
+        ],
+        [
+          "Rappler",
+          "https://www.rappler.com/philippines/vice-president-sara-duterte-convicted-impeachment-trial/"
+        ]
+      ],
+      "topic": "Impeachment trial of Sara Duterte",
+      "topic_url": "https://en.wikipedia.org/wiki/Impeachment_trial_of_Sara_Duterte",
       "seen": "2026-12-17T10:06:06Z",
       "k": "2026-12-17T10:06:06Z"
     },
@@ -849,19 +1020,15 @@
       "sec": "business",
       "d": "2026-12-17",
       "title": "South Korean airline Asiana Airlines merges with Korean Air after taking its final flight.",
-      "url": "https://m-en.yna.co.kr/view/AEN20261216002551320",
+      "url": "https://www3.nhk.or.jp/nhkworld/news/20261217de92778/",
       "via": [
-        [
-          "Yonhap",
-          "https://m-en.yna.co.kr/view/AEN20261216002551320"
-        ],
-        [
-          "Korean Air Newsroom in Korean",
-          "https://news.koreanair.com/2026년-12월-17일-통합-대한항공-출범-대한민국-항공산업/"
-        ],
         [
           "NHK",
           "https://www3.nhk.or.jp/nhkworld/news/20261217de92778/"
+        ],
+        [
+          "Yonhap",
+          "https://en.yna.co.kr/view/AEN20261216002551320"
         ]
       ],
       "seen": "2026-12-17T02:33:49Z",
@@ -4356,6 +4523,46 @@
       "k": "2026-12-11T00:00:00Z"
     },
     {
+      "id": "rate-df04613c9e6d",
+      "src": "site",
+      "kind": "rate",
+      "lang": "both",
+      "cat": [
+        "cb",
+        "finance"
+      ],
+      "bank": "HK",
+      "dec": true,
+      "d": "2026-12-10",
+      "title": "香港金管局加息 25 个基点：基本利率 4.25% → 4.50%",
+      "title_en": "Hong Kong Monetary Authority raises the base rate by 25 basis points: 4.25% → 4.50%",
+      "sum": "日期是新利率生效的那天（公布一般早一两天）。数据：国际清算银行 BIS 等，见利率页。",
+      "sum_en": "The date is when the new rate took effect (usually a day or two after the announcement). Data: BIS and others, see the interest rates page.",
+      "url": "rates.html",
+      "seen": "2026-12-18T05:33:55Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "rate-a66296407370",
+      "src": "site",
+      "kind": "rate",
+      "lang": "both",
+      "cat": [
+        "cb",
+        "finance"
+      ],
+      "bank": "CA",
+      "dec": true,
+      "d": "2026-12-10",
+      "title": "加拿大央行加息 25 个基点：隔夜利率目标 2.50% → 2.75%",
+      "title_en": "Bank of Canada raises the overnight rate target by 25 basis points: 2.50% → 2.75%",
+      "sum": "日期是新利率生效的那天（公布一般早一两天）。数据：国际清算银行 BIS 等，见利率页。",
+      "sum_en": "The date is when the new rate took effect (usually a day or two after the announcement). Data: BIS and others, see the interest rates page.",
+      "url": "rates.html",
+      "seen": "2026-12-18T05:33:55Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
       "id": "rate-8c9fdbd9bdb5",
       "src": "site",
       "kind": "rate",
@@ -4373,6 +4580,26 @@
       "sum_en": "The date is when the new rate took effect (usually a day or two after the announcement). Data: BIS and others, see the interest rates page.",
       "url": "rates.html",
       "seen": "2026-12-12T01:57:16Z",
+      "k": "2026-12-10T12:00:00Z"
+    },
+    {
+      "id": "rate-85b125a18a22",
+      "src": "site",
+      "kind": "rate",
+      "lang": "both",
+      "cat": [
+        "cb",
+        "finance"
+      ],
+      "bank": "NZ",
+      "dec": true,
+      "d": "2026-12-10",
+      "title": "新西兰储备银行加息 25 个基点：官方现金利率 2.75% → 3.00%",
+      "title_en": "Reserve Bank of New Zealand raises the official cash rate by 25 basis points: 2.75% → 3.00%",
+      "sum": "日期是新利率生效的那天（公布一般早一两天）。数据：国际清算银行 BIS 等，见利率页。",
+      "sum_en": "The date is when the new rate took effect (usually a day or two after the announcement). Data: BIS and others, see the interest rates page.",
+      "url": "rates.html",
+      "seen": "2026-12-18T05:33:55Z",
       "k": "2026-12-10T12:00:00Z"
     },
     {
