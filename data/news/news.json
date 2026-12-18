@@ -1,100 +1,160 @@
 {
-  "updated": "2026-12-18T19:01:12Z",
+  "updated": "2026-12-18T22:53:25Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 41,
-      "at": "2026-12-18T19:01:12Z",
-      "last_ok": "2026-12-18T19:01:12Z"
+      "n": 42,
+      "at": "2026-12-18T22:53:25Z",
+      "last_ok": "2026-12-18T22:53:25Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 23,
-      "at": "2026-12-18T19:01:12Z",
-      "last_ok": "2026-12-18T19:01:12Z"
+      "n": 26,
+      "at": "2026-12-18T22:53:25Z",
+      "last_ok": "2026-12-18T22:53:25Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-18T19:01:12Z",
-      "last_ok": "2026-12-18T19:01:12Z"
+      "at": "2026-12-18T22:53:25Z",
+      "last_ok": "2026-12-18T22:53:25Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-18T19:01:12Z",
-      "last_ok": "2026-12-18T19:01:12Z"
+      "at": "2026-12-18T22:53:25Z",
+      "last_ok": "2026-12-18T22:53:25Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-18T19:01:12Z",
-      "last_ok": "2026-12-18T19:01:12Z"
+      "at": "2026-12-18T22:53:25Z",
+      "last_ok": "2026-12-18T22:53:25Z"
     },
     "boj": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-18T19:01:12Z",
-      "last_ok": "2026-12-18T19:01:12Z"
+      "at": "2026-12-18T22:53:25Z",
+      "last_ok": "2026-12-18T22:53:25Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-18T19:01:12Z",
-      "last_ok": "2026-12-18T19:01:12Z"
+      "at": "2026-12-18T22:53:25Z",
+      "last_ok": "2026-12-18T22:53:25Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-18T19:01:12Z",
-      "last_ok": "2026-12-18T19:01:12Z"
+      "at": "2026-12-18T22:53:25Z",
+      "last_ok": "2026-12-18T22:53:25Z"
     },
     "site": {
       "ok": true,
       "n": 14,
-      "at": "2026-12-18T19:01:12Z",
-      "last_ok": "2026-12-18T19:01:12Z"
+      "at": "2026-12-18T22:53:25Z",
+      "last_ok": "2026-12-18T22:53:25Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-18T19:01:12Z",
-      "last_ok": "2026-12-18T19:01:12Z"
+      "at": "2026-12-18T22:53:25Z",
+      "last_ok": "2026-12-18T22:53:25Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-18T19:01:12Z",
-      "last_ok": "2026-12-18T19:01:12Z"
+      "at": "2026-12-18T22:53:25Z",
+      "last_ok": "2026-12-18T22:53:25Z"
     },
     "rbnz": {
       "ok": true,
       "n": 11,
-      "at": "2026-12-18T19:01:12Z",
-      "last_ok": "2026-12-18T19:01:12Z"
+      "at": "2026-12-18T22:53:25Z",
+      "last_ok": "2026-12-18T22:53:25Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-18T19:01:12Z",
-      "last_ok": "2026-12-18T19:01:12Z"
+      "at": "2026-12-18T22:53:25Z",
+      "last_ok": "2026-12-18T22:53:25Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-18T19:01:12Z",
-      "last_ok": "2026-12-18T19:01:12Z"
+      "at": "2026-12-18T22:53:25Z",
+      "last_ok": "2026-12-18T22:53:25Z"
     },
     "wto": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-18T19:01:12Z",
-      "last_ok": "2026-12-18T19:01:12Z"
+      "at": "2026-12-18T22:53:25Z",
+      "last_ok": "2026-12-18T22:53:25Z"
     }
   },
   "items": [
+    {
+      "id": "wz-74228ce0296e",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-18",
+      "title": "中国国务院食安办对黑龙江哈尔滨屠宰销售濒死猪肉事件查处挂牌督办。",
+      "url": "https://www.samr.gov.cn/xw/zj/art/2026/art_882f17f251fd4735bb3e1b0fcf76bcf2.html",
+      "via": [
+        [
+          "www.samr.gov.cn",
+          "https://www.samr.gov.cn/xw/zj/art/2026/art_882f17f251fd4735bb3e1b0fcf76bcf2.html"
+        ]
+      ],
+      "seen": "2026-12-18T22:53:25Z",
+      "k": "2026-12-18T22:53:25Z"
+    },
+    {
+      "id": "wz-13b0b7fa4ce0",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-18",
+      "title": "色丹岛附近发生里氏7.4地震。",
+      "url": "https://www.nippon.com/ja/articles/-/59224",
+      "via": [
+        [
+          "nippon.com",
+          "https://www.nippon.com/ja/articles/-/59224"
+        ]
+      ],
+      "seen": "2026-12-18T22:53:25Z",
+      "k": "2026-12-18T22:53:25Z"
+    },
+    {
+      "id": "we-5708f39f4ed1",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-18",
+      "title": "Luigi Mangione is sentenced to over 35 years in United States federal prison for the stalking and murder of UnitedHealthcare CEO Brian Thompson in 2024. Mangione remains subject to additional charges related to the shooting brought by the state of New York.",
+      "url": "https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/"
+        ]
+      ],
+      "topic": "Killing of Brian Thompson",
+      "topic_url": "https://en.wikipedia.org/wiki/Killing_of_Brian_Thompson",
+      "seen": "2026-12-18T22:53:25Z",
+      "k": "2026-12-18T22:53:25Z"
+    },
     {
       "id": "we-b3f68c53aa84",
       "src": "wiki_en",
@@ -112,11 +172,13 @@
           "https://www.reuters.com/world/four-dead-32-survivors-migrant-shipwreck-off-italys-lampedusa-ansa-says-2026-12-18/"
         ]
       ],
+      "topic": "Mediterranean Sea migrant smuggling",
+      "topic_url": "https://en.wikipedia.org/wiki/Mediterranean_Sea_migrant_smuggling",
       "seen": "2026-12-18T19:01:12Z",
       "k": "2026-12-18T19:01:12Z"
     },
     {
-      "id": "we-5438c679833f",
+      "id": "we-5463c6f43dbe",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -124,7 +186,7 @@
       ],
       "sec": "law",
       "d": "2026-12-18",
-      "title": "The neo-Nazi Maniac Murder Cult is designated as a foreign terrorist organization by the United States Department of State",
+      "title": "The neo-Nazi Maniac Murder Cult is designated as a foreign terrorist organization by the U.S. Department of State.",
       "url": "https://www.reuters.com/legal/government/us-designates-maniac-murder-cult-terrorist-organization-2026-12-18/",
       "via": [
         [
@@ -132,6 +194,8 @@
           "https://www.reuters.com/legal/government/us-designates-maniac-murder-cult-terrorist-organization-2026-12-18/"
         ]
       ],
+      "topic": "Neo-Nazism in Ukraine",
+      "topic_url": "https://en.wikipedia.org/wiki/Neo-Nazism_in_Ukraine",
       "seen": "2026-12-18T19:01:12Z",
       "k": "2026-12-18T19:01:12Z"
     },
@@ -253,6 +317,21 @@
       "k": "2026-12-18T12:00:00Z"
     },
     {
+      "id": "un_en-d1188c4fcc12",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-18T12:00:00Z",
+      "d": "2026-12-18",
+      "title": "Guterres urges continued UN reform as he presents final UN80 progress report",
+      "sum": "As he prepares to leave office, Secretary-General António Guterres urged Member States on Friday to sustain efforts to make the United Nations more effective, warning that the Organization cannot afford to let…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169031",
+      "seen": "2026-12-18T22:53:25Z",
+      "k": "2026-12-18T12:00:00Z"
+    },
+    {
       "id": "un_en-322b73e613d4",
       "src": "un_en",
       "lang": "en",
@@ -265,6 +344,21 @@
       "sum": "From people fleeing war to those moving in search of work, migrants are facing increasingly restrictive policies and growing hostility around the world, the UN migration chief warned on Friday.",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169025",
       "seen": "2026-12-18T19:01:12Z",
+      "k": "2026-12-18T12:00:00Z"
+    },
+    {
+      "id": "un_en-11edabb3cee6",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-18T12:00:00Z",
+      "d": "2026-12-18",
+      "title": "Internet Governance Forum closes with call for inclusive, accountable AI",
+      "sum": "With artificial intelligence transforming the digital landscape while billions of people remain offline, the Internet Governance Forum concluded in Nairobi on Friday with calls for more inclusive, accountable and…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169032",
+      "seen": "2026-12-18T22:53:25Z",
       "k": "2026-12-18T12:00:00Z"
     },
     {
@@ -600,6 +694,29 @@
       "k": "2026-12-17T12:00:00Z"
     },
     {
+      "id": "we-dad1e410f10e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-17",
+      "title": "A drone attack against a military outpost in Yumbo, Valle del Cauca Department, Colombia, kills one soldier and wounds three.",
+      "url": "https://www.semana.com/nacion/cali/articulo/atentado-terrorista-contra-vehiculo-del-ejercito-en-yumbo-valle-del-cauca/202615/",
+      "via": [
+        [
+          "Semana in Spanish",
+          "https://www.semana.com/nacion/cali/articulo/atentado-terrorista-contra-vehiculo-del-ejercito-en-yumbo-valle-del-cauca/202615/"
+        ]
+      ],
+      "topic": "Colombian conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Colombian_conflict",
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
       "id": "we-d61c95ff2520",
       "src": "wiki_en",
       "lang": "en",
@@ -731,29 +848,6 @@
       "k": "2026-12-17T12:00:00Z"
     },
     {
-      "id": "we-b7817d581299",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-17",
-      "title": "A drone attack against a military outpost in Yumbo, Valle del Cauca Department, Colombia, leaves one soldier dead and three more wounded.",
-      "url": "https://www.semana.com/nacion/cali/articulo/atentado-terrorista-contra-vehiculo-del-ejercito-en-yumbo-valle-del-cauca/202615/",
-      "via": [
-        [
-          "Revista Semana",
-          "https://www.semana.com/nacion/cali/articulo/atentado-terrorista-contra-vehiculo-del-ejercito-en-yumbo-valle-del-cauca/202615/"
-        ]
-      ],
-      "topic": "Colombian conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Colombian_conflict",
-      "seen": "2026-12-18T00:49:19Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
       "id": "we-93ec2d8b2939",
       "src": "wiki_en",
       "lang": "en",
@@ -794,6 +888,29 @@
       "topic": "2026–2027 El Niño event",
       "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
       "seen": "2026-12-18T05:33:55Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "we-4ead35f273fe",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-17",
+      "title": "Djiboutian president Ismaïl Omar Guelleh announces that seven people are missing after the attack the previous day on the tanker Lilac, and that the navy and coast guard are conducting a search and rescue operation with the assistance of French forces in the country.",
+      "url": "https://apnews.com/article/djibouti-saudi-oil-tanker-lilac-sinking-gulf-of-aden-bab-el-mandeb-red-sea-c2cf5500fe2f465c4c482bcc134e4cfc",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/djibouti-saudi-oil-tanker-lilac-sinking-gulf-of-aden-bab-el-mandeb-red-sea-c2cf5500fe2f465c4c482bcc134e4cfc"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Red Sea crisis, Djibouti–France relations",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-18T00:49:19Z",
       "k": "2026-12-17T12:00:00Z"
     },
     {
@@ -843,29 +960,6 @@
       "topic": "Relationship of Donald Trump and Jeffrey Epstein",
       "topic_url": "https://en.wikipedia.org/wiki/Relationship_of_Donald_Trump_and_Jeffrey_Epstein",
       "seen": "2026-12-18T05:33:55Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "we-073c193ac66b",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-17",
-      "title": "Djiboutian president Ismaïl Omar Guelleh announces that seven people are missing after the attack the previous day on the tanker Lilac, and that Djibouti's navy and coast guard are conducting a search and rescue operation with the assistance of French forces in the country.",
-      "url": "https://apnews.com/article/djibouti-saudi-oil-tanker-lilac-sinking-gulf-of-aden-bab-el-mandeb-red-sea-c2cf5500fe2f465c4c482bcc134e4cfc",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/djibouti-saudi-oil-tanker-lilac-sinking-gulf-of-aden-bab-el-mandeb-red-sea-c2cf5500fe2f465c4c482bcc134e4cfc"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Red Sea crisis, Djibouti–France relations",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-18T00:49:19Z",
       "k": "2026-12-17T12:00:00Z"
     },
     {
@@ -1203,7 +1297,7 @@
       "k": "2026-12-17T10:06:06Z"
     },
     {
-      "id": "we-6bd98cc6297e",
+      "id": "we-182c7c88c61c",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -1212,7 +1306,7 @@
       ],
       "sec": "politics",
       "d": "2026-12-17",
-      "title": "The Philippine Senate votes 15–4–1 to convict vice president Sara Duterte for betrayal of public trust and culpable violation of the constitution, removing her from the position, and perpetually disqualifying her from holding public office.",
+      "title": "The Philippine Senate votes 15–4 with one abstention to convict vice president Sara Duterte for betrayal of public trust and culpable violation of the constitution, removing her from the position, and perpetually disqualifying her from holding public office.",
       "url": "https://www.afp.com/en/senate-votes-oust-philippine-vp-duterte-office",
       "via": [
         [
@@ -1738,6 +1832,26 @@
         ]
       ],
       "seen": "2026-12-18T19:01:12Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "wz-5187c828bf90",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "d": "2026-12-16",
+      "title": "台日签署“台日经济架构协议”。",
+      "url": "https://www.cna.com.tw/news/aipl/202612160299.aspx",
+      "via": [
+        [
+          "中央社 CNA",
+          "https://www.cna.com.tw/news/aipl/202612160299.aspx"
+        ]
+      ],
+      "seen": "2026-12-18T22:53:25Z",
       "k": "2026-12-16T12:00:00Z"
     },
     {
@@ -3740,7 +3854,7 @@
       "k": "2026-12-13T13:35:49Z"
     },
     {
-      "id": "wz-64a3c0b5ff05",
+      "id": "wz-b0f10b02dd72",
       "src": "wiki_zh",
       "lang": "zh",
       "cat": [
@@ -3748,15 +3862,19 @@
         "politics"
       ],
       "d": "2026-12-13",
-      "title": "德涅斯特河沿岸举行总统选举（英语：2026 Transnistrian presidential election），仅有的两名候选人分别是副总理维塔利·涅亚古（英语：Vitali Neagu）和议员瓦迪姆·克拉夫丘克（俄语：Кравчук, Вадим Викторович）。",
-      "url": "https://www.kommersant.ru/doc/9165199",
+      "title": "德涅斯特河沿岸举行2026年德涅斯特河沿岸总统选举（英语：2026 Transnistrian presidential election），仅有的两名候选人分别是副总理维塔利·涅亚古（英语：Vitali Neagu）和议员瓦迪姆·克拉夫丘克（俄语：Кравчук, Вадим Викторович），维塔利·尼亚古（英语：Vitali Neagu）当选。",
+      "url": "https://www.rbc.ru/politics/14/12/2026/6b1f9c44976af4f86a780f55",
       "via": [
+        [
+          "РБК",
+          "https://www.rbc.ru/politics/14/12/2026/6b1f9c44976af4f86a780f55"
+        ],
         [
           "Коммерсантъ",
           "https://www.kommersant.ru/doc/9165199"
         ]
       ],
-      "seen": "2026-12-18T14:01:47Z",
+      "seen": "2026-12-16T12:33:14Z",
       "k": "2026-12-13T12:00:00Z"
     },
     {
@@ -4064,26 +4182,6 @@
       "k": "2026-12-12T12:00:00Z"
     },
     {
-      "id": "wz-0be6889edb7a",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-12",
-      "title": "德涅斯特河沿岸举行2026年德涅斯特河沿岸总统选举（英语：2026 Transnistrian presidential election），维塔利·尼亚古（英语：Vitali Neagu）当选。",
-      "url": "https://www.rbc.ru/politics/14/12/2026/6b1f9c44976af4f86a780f55",
-      "via": [
-        [
-          "РБК",
-          "https://www.rbc.ru/politics/14/12/2026/6b1f9c44976af4f86a780f55"
-        ]
-      ],
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-12T12:00:00Z"
-    },
-    {
       "id": "we-b252dbb7bc10",
       "src": "wiki_en",
       "lang": "en",
@@ -4316,6 +4414,26 @@
         ]
       ],
       "seen": "2026-12-13T13:35:49Z",
+      "k": "2026-12-11T12:00:00Z"
+    },
+    {
+      "id": "wz-c37b5301992b",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "d": "2026-12-11",
+      "title": "中国万科一笔债券展期一年议案未获通过，而增加30个工作日宽限期议案获通过。",
+      "url": "https://www.cls.cn/detail/2560751",
+      "via": [
+        [
+          "www.cls.cn",
+          "https://www.cls.cn/detail/2560751"
+        ]
+      ],
+      "seen": "2026-12-18T22:53:25Z",
       "k": "2026-12-11T12:00:00Z"
     },
     {
