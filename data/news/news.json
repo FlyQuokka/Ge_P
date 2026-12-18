@@ -1,100 +1,123 @@
 {
-  "updated": "2026-12-17T21:20:51Z",
+  "updated": "2026-12-18T00:49:19Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 35,
-      "at": "2026-12-17T21:20:51Z",
-      "last_ok": "2026-12-17T21:20:51Z"
+      "n": 32,
+      "at": "2026-12-18T00:49:19Z",
+      "last_ok": "2026-12-18T00:49:19Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 21,
-      "at": "2026-12-17T21:20:51Z",
-      "last_ok": "2026-12-17T21:20:51Z"
+      "n": 17,
+      "at": "2026-12-18T00:49:19Z",
+      "last_ok": "2026-12-18T00:49:19Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-17T21:20:51Z",
-      "last_ok": "2026-12-17T21:20:51Z"
+      "at": "2026-12-18T00:49:19Z",
+      "last_ok": "2026-12-18T00:49:19Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-17T21:20:51Z",
-      "last_ok": "2026-12-17T21:20:51Z"
+      "at": "2026-12-18T00:49:19Z",
+      "last_ok": "2026-12-18T00:49:19Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-17T21:20:51Z",
-      "last_ok": "2026-12-17T21:20:51Z"
+      "at": "2026-12-18T00:49:19Z",
+      "last_ok": "2026-12-18T00:49:19Z"
     },
     "boj": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-17T21:20:51Z",
-      "last_ok": "2026-12-17T21:20:51Z"
+      "at": "2026-12-18T00:49:19Z",
+      "last_ok": "2026-12-18T00:49:19Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-17T21:20:51Z",
-      "last_ok": "2026-12-17T21:20:51Z"
+      "at": "2026-12-18T00:49:19Z",
+      "last_ok": "2026-12-18T00:49:19Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-17T21:20:51Z",
-      "last_ok": "2026-12-17T21:20:51Z"
+      "at": "2026-12-18T00:49:19Z",
+      "last_ok": "2026-12-18T00:49:19Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-17T21:20:51Z",
-      "last_ok": "2026-12-17T21:20:51Z"
+      "at": "2026-12-18T00:49:19Z",
+      "last_ok": "2026-12-18T00:49:19Z"
     },
     "boe": {
       "ok": true,
       "n": 25,
-      "at": "2026-12-17T21:20:51Z",
-      "last_ok": "2026-12-17T21:20:51Z"
+      "at": "2026-12-18T00:49:19Z",
+      "last_ok": "2026-12-18T00:49:19Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-17T21:20:51Z",
-      "last_ok": "2026-12-17T21:20:51Z"
+      "at": "2026-12-18T00:49:19Z",
+      "last_ok": "2026-12-18T00:49:19Z"
     },
     "rbnz": {
       "ok": true,
-      "n": 10,
-      "at": "2026-12-17T21:20:51Z",
-      "last_ok": "2026-12-17T21:20:51Z"
+      "n": 11,
+      "at": "2026-12-18T00:49:19Z",
+      "last_ok": "2026-12-18T00:49:19Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-17T21:20:51Z",
-      "last_ok": "2026-12-17T21:20:51Z"
+      "at": "2026-12-18T00:49:19Z",
+      "last_ok": "2026-12-18T00:49:19Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-17T21:20:51Z",
-      "last_ok": "2026-12-17T21:20:51Z"
+      "at": "2026-12-18T00:49:19Z",
+      "last_ok": "2026-12-18T00:49:19Z"
     },
     "wto": {
       "ok": true,
-      "n": 8,
-      "at": "2026-12-17T21:20:51Z",
-      "last_ok": "2026-12-17T21:20:51Z"
+      "n": 7,
+      "at": "2026-12-18T00:49:19Z",
+      "last_ok": "2026-12-18T00:49:19Z"
     }
   },
   "items": [
+    {
+      "id": "we-4cb5750bcd0a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-17",
+      "title": "British prime minister Andy Burnham announces his proposal to replace the 700-year old unelected House of Lords with an elected senate.",
+      "url": "https://www.cnn.com/2026/12/17/uk/britain-house-of-lords-replaced-senate-intl",
+      "via": [
+        [
+          "CNN",
+          "https://www.cnn.com/2026/12/17/uk/britain-house-of-lords-replaced-senate-intl"
+        ]
+      ],
+      "topic": "Electoral reform in the United Kingdom",
+      "topic_url": "https://en.wikipedia.org/wiki/Electoral_reform_in_the_United_Kingdom",
+      "seen": "2026-12-17T21:20:51Z",
+      "k": "2026-12-17T21:20:51Z"
+    },
     {
       "id": "we-3ac279cbab8a",
       "src": "wiki_en",
@@ -118,29 +141,6 @@
       ],
       "topic": "Relationship of Donald Trump and Jeffrey Epstein",
       "topic_url": "https://en.wikipedia.org/wiki/Relationship_of_Donald_Trump_and_Jeffrey_Epstein",
-      "seen": "2026-12-17T21:20:51Z",
-      "k": "2026-12-17T21:20:51Z"
-    },
-    {
-      "id": "we-3937787e59fd",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-17",
-      "title": "Prime Minister Andy Burnham announces his proposal to replace the 700-year old unelected House of Lords with an elected senate.",
-      "url": "https://www.cnn.com/2026/12/17/uk/britain-house-of-lords-replaced-senate-intl",
-      "via": [
-        [
-          "\"CNN\"",
-          "https://www.cnn.com/2026/12/17/uk/britain-house-of-lords-replaced-senate-intl"
-        ]
-      ],
-      "topic": "Electoral Reform in the United Kingdom",
-      "topic_url": "https://en.wikipedia.org/wiki/Electoral_Reform_in_the_United_Kingdom",
       "seen": "2026-12-17T21:20:51Z",
       "k": "2026-12-17T21:20:51Z"
     },
@@ -254,6 +254,264 @@
       "k": "2026-12-17T13:15:00Z"
     },
     {
+      "id": "we-fb50c054dc05",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-17",
+      "title": "A landslide caused by heavy rain kills at least thirteen people and injures twelve others in Huancavelica, Peru, according to the National Institute of Civil Defence.",
+      "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/17/at-least-13-dead-in-peru-landslide-triggered-by-heavy-rains-in-andean-region",
+      "via": [
+        [
+          "Internazionale",
+          "https://www.internazionale.it/ultime-notizie-reuters/2026/12/17/at-least-13-dead-in-peru-landslide-triggered-by-heavy-rains-in-andean-region"
+        ]
+      ],
+      "topic": "2026–2027 El Niño event",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "we-e9e1aef2ae40",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-17",
+      "title": "Iran attacks at least eight tankers in 24 hours, the most in a single day since the start of the war.",
+      "url": "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · 2026 Iran war · 2026 Strait of Hormuz crisis",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "we-e1cef828a3b6",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-17",
+      "title": "Nigeria experiences a major widespread power outage across the country following the failure of the national power grid.",
+      "url": "https://apnews.com/article/nigeria-electricity-power-grid-collapse-blackout-622ef37ceca68c456f36c0c2e4c375ec",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/nigeria-electricity-power-grid-collapse-blackout-622ef37ceca68c456f36c0c2e4c375ec"
+        ]
+      ],
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "we-ca86af4c9913",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-17",
+      "title": "At least 18 Palestinians are killed and over 160,000 refugee tents are damaged in flooding caused by winter storms in the Gaza Strip.",
+      "url": "https://www.aa.com.tr/en/middle-east/-gaza-storms-kill-at-least-18-palestinians-affect-over-500-000-displaced-people-officials/4162680",
+      "via": [
+        [
+          "AA",
+          "https://www.aa.com.tr/en/middle-east/-gaza-storms-kill-at-least-18-palestinians-affect-over-500-000-displaced-people-officials/4162680"
+        ]
+      ],
+      "topic": "Gaza humanitarian crisis",
+      "topic_url": "https://en.wikipedia.org/wiki/Gaza_humanitarian_crisis",
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "we-c05b0b994622",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-17",
+      "title": "Protests are held by residents in Taiz, Yemen, against the government's failure to break the siege of the city by the Houthis.",
+      "url": "https://www.thenationalnews.com/news/mena/2026/12/17/protests-in-yemens-taiz-as-un-warns-of-humanitarian-catastrophe/",
+      "via": [
+        [
+          "The National",
+          "https://www.thenationalnews.com/news/mena/2026/12/17/protests-in-yemens-taiz-as-un-warns-of-humanitarian-catastrophe/"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "we-b7f543c39af0",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-17",
+      "title": "The Iraqi Counter Terrorism Service seizes 181 drones and other military equipment at a warehouse in Baghdad, Iraq, amid a crackdown on Kata'ib Hezbollah and other Iran-backed Iraqi militias.",
+      "url": "https://www.iranintl.com/en/202612178860",
+      "via": [
+        [
+          "Iran International",
+          "https://www.iranintl.com/en/202612178860"
+        ]
+      ],
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "we-a5ba629f337e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-17",
+      "title": "The Woolwich Crown Court sentences two Iranian men to four and nine years in prison respectively after convicting them of spying on Iran International journalists in London to assist the Islamic Revolutionary Guard Corps.",
+      "url": "https://apnews.com/article/britain-iran-spying-tehran-sepahvand-manesh-journalists-50ed14bae827a5213a9731840204b694",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/britain-iran-spying-tehran-sepahvand-manesh-journalists-50ed14bae827a5213a9731840204b694"
+        ]
+      ],
+      "topic": "Iran–United Kingdom relations",
+      "topic_url": "https://en.wikipedia.org/wiki/Iran%E2%80%93United_Kingdom_relations",
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "we-3ed13ecc9bb1",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-17",
+      "title": "The Malian military announces it rescued 18 Chinese mining workers after they were abducted by an unidentified armed group from two Chinese-owned mining sites in the Bougouni Region.",
+      "url": "https://apnews.com/article/mali-chinese-hostages-armed-group-violence-0f057efa1ad9cc556b13ec84d82989c6",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/mali-chinese-hostages-armed-group-violence-0f057efa1ad9cc556b13ec84d82989c6"
+        ]
+      ],
+      "topic": "War in the Sahel, China–Mali relations",
+      "topic_url": "https://en.wikipedia.org/wiki/War_in_the_Sahel",
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "we-25df62314819",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-17",
+      "title": "The presidency of Djibouti announces that seven people are missing after the attack the previous day on the tanker Lilac, and that Djibouti's navy and coast guard are conducting a search and rescue operation with the assistance of French forces in the country.",
+      "url": "https://apnews.com/article/djibouti-saudi-oil-tanker-lilac-sinking-gulf-of-aden-bab-el-mandeb-red-sea-c2cf5500fe2f465c4c482bcc134e4cfc",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/djibouti-saudi-oil-tanker-lilac-sinking-gulf-of-aden-bab-el-mandeb-red-sea-c2cf5500fe2f465c4c482bcc134e4cfc"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Red Sea crisis",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "we-167482739d91",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-17",
+      "title": "A drone attack against a military outpost in Yumbo, Valle del Cauca Department, left one soldier killed and three more wounded.",
+      "url": "https://www.semana.com/nacion/cali/articulo/atentado-terrorista-contra-vehiculo-del-ejercito-en-yumbo-valle-del-cauca/202615/",
+      "via": [
+        [
+          "Revista Semana",
+          "https://www.semana.com/nacion/cali/articulo/atentado-terrorista-contra-vehiculo-del-ejercito-en-yumbo-valle-del-cauca/202615/"
+        ]
+      ],
+      "topic": "Colombian conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Colombian_conflict",
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "we-12e39635f97d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-17",
+      "title": "Gemma Arias-Vasquez becomes the first woman Chief Minister of Gibraltar after the resignation of Fabian Picardo.",
+      "url": "https://www.euronews.com/2026/12/17/gemma-arias-vasquez-becomes-gibraltars-first-female-chief-minister",
+      "via": [
+        [
+          "Euronews",
+          "https://www.euronews.com/2026/12/17/gemma-arias-vasquez-becomes-gibraltars-first-female-chief-minister"
+        ]
+      ],
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "un_zh-e76786a122f9",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-17T12:00:00Z",
+      "d": "2026-12-17",
+      "title": "戈兰联合国阵地遭炮击致四名尼泊尔维和人员遇难 安理会及秘书长要求彻查",
+      "sum": "联合国秘书长古特雷斯周四强烈谴责前一天发生在戈兰分离区的一起袭击事件。联合国脱离接触观察员部队一处阵地遭到炮击，造成四名尼泊尔维和人员遇难、另有十一人受伤。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143376",
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
       "id": "un_zh-1adbdf151c37",
       "src": "un_zh",
       "lang": "zh",
@@ -266,6 +524,21 @@
       "sum": "联合国人权事务高级专员蒂尔克周四警告说，被困在也门塔伊兹的平民所面临的困境已达到危机临界点。他呼吁冲突各方保护平民，重新开放通往当地的通道，包括商业交通，并确保人道主义救援畅通无阻。",
       "url": "https://news.un.org/feed/view/zh/story/2026/12/1143375",
       "seen": "2026-12-17T21:20:51Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "un_zh-182035ebfaa9",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-17T12:00:00Z",
+      "d": "2026-12-17",
+      "title": "安理会聚焦巴以局势：定居点扩张与加沙人道危机引发各方关切",
+      "sum": "安理会周四举行会议，审议秘书长关于第2334号决议执行情况的季度报告。联合国助理秘书长希阿里在通报中指出，约旦河西岸包括东耶路撒冷在内的地区局势持续恶化，定居点扩张和定居者暴力不断加剧；加沙地带虽然已实施停火，但人道主义局势依然严峻。巴勒斯坦、以色列以及美国、英国、法国、俄罗斯和中国代表分别阐述了各自立场。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143377",
+      "seen": "2026-12-18T00:49:19Z",
       "k": "2026-12-17T12:00:00Z"
     },
     {
@@ -377,6 +650,22 @@
       "url": "https://www.bankofengland.co.uk/news/2026/december/mpc-dates-for-2028",
       "seen": "2026-12-17T16:42:45Z",
       "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "rbnz-b2f686f24a0c",
+      "src": "rbnz",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "NZ",
+      "t": "2026-12-17T11:00:00Z",
+      "d": "2026-12-17",
+      "title": "First Deposit Takers Act enforcement action reinforces importance of DCS disclosure",
+      "sum": "The Reserve Bank of New Zealand – Te Pūtea Matua (RBNZ) welcomes the Auckland District Court’s decision in relation to Westpac New Zealand Limited’s breach of Depositor Compensation Scheme (DCS) disclosure requirements.",
+      "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/first-deposit-takers-act-enforcement-action",
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T11:00:00Z"
     },
     {
       "id": "wz-576070f148a9",
@@ -641,6 +930,37 @@
       "k": "2026-12-16T21:50:23Z"
     },
     {
+      "id": "we-a338e5c5c232",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-16",
+      "title": "Seven seafarers go missing when a Dominica-flagged tanker sinks off Djibouti, near the Strait of Bab al-Mandab, due to an attack attributed to the Houthis. A search and rescue operation is being coordinated by the Djiboutian Coast Guard.",
+      "url": "https://aje.news/5xvref?update=5252276",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://aje.news/5xvref?update=5252276"
+        ],
+        [
+          "Arab News",
+          "https://www.arabnews.com/world/tanker-sinks-off-djibouti-allegedly-in-houthi-attack-3016747"
+        ],
+        [
+          "AP",
+          "https://apnews.com/article/djibouti-saudi-oil-tanker-lilac-sinking-gulf-of-aden-bab-el-mandeb-red-sea-c2cf5500fe2f465c4c482bcc134e4cfc"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Red Sea crisis",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-16T21:50:23Z",
+      "k": "2026-12-16T21:50:23Z"
+    },
+    {
       "id": "we-7c6ef20fc455",
       "src": "wiki_en",
       "lang": "en",
@@ -657,33 +977,6 @@
           "https://apnews.com/article/zimbabwe-mine-collapse-death-toll-rises-8d445854dc8bd03bdad37d6d7dcca7f1"
         ]
       ],
-      "seen": "2026-12-16T21:50:23Z",
-      "k": "2026-12-16T21:50:23Z"
-    },
-    {
-      "id": "we-68cb36689fe9",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-16",
-      "title": "Four seafarers go missing when a Dominica-flagged tanker sinks off Djibouti, near the Strait of Bab al-Mandab, due to an attack attributed to the Houthis. A search and rescue operation is being coordinated by the Djiboutian Coast Guard.",
-      "url": "https://aje.news/5xvref?update=5252276",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://aje.news/5xvref?update=5252276"
-        ],
-        [
-          "Arab News",
-          "https://www.arabnews.com/world/tanker-sinks-off-djibouti-allegedly-in-houthi-attack-3016747"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Red Sea crisis",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-16T21:50:23Z",
       "k": "2026-12-16T21:50:23Z"
     },
@@ -4063,557 +4356,6 @@
       "k": "2026-12-11T00:00:00Z"
     },
     {
-      "id": "wz-ce29da276499",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-10",
-      "title": "乌兹别克斯坦国际象棋棋手贾沃希尔·辛达罗夫击败印度棋手，卫冕冠军多马拉朱·古凯什，赢得2026年国际象棋世界冠军赛冠军。",
-      "url": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-13",
-      "via": [
-        [
-          "Chess.com",
-          "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-13"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "wz-50c14b49e4e6",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-10",
-      "title": "《侠盗猎车手VI》在2026年游戏大奖上获得包括年度游戏在内的八大奖项，为当届最大赢家。",
-      "url": "https://www.nytimes.com/2026/12/10/arts/game-awards-winners-list-nominees.html",
-      "via": [
-        [
-          "NYTimes",
-          "https://www.nytimes.com/2026/12/10/arts/game-awards-winners-list-nominees.html"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "wz-4bc7d477a2ec",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-10",
-      "title": "大韩民国国会以169票赞成、4票反对、3票弃权、4票无效通过了针对大法院长曹喜大的弹劾案。此举为韩国宪政史上首次通过针对大法院长的弹劾案。",
-      "url": "https://m-cn.yna.co.kr/view/ACK20261210005500881",
-      "via": [
-        [
-          "韩联社",
-          "https://m-cn.yna.co.kr/view/ACK20261210005500881"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "wz-1ba6adda69e3",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-10",
-      "title": "正直党领袖加迪·艾森科特在议会选举过后成功组建联合政府，就任以色列总理。",
-      "url": "https://apnews.com/live/israel-parliament-netanyahu-eisenkot-government-news-updates-12-10-2026",
-      "via": [
-        [
-          "apnews.com",
-          "https://apnews.com/live/israel-parliament-netanyahu-eisenkot-government-news-updates-12-10-2026"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "we-fde3e0b18777",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-10",
-      "title": "The South Korean National Assembly votes 169–4 to impeach the Chief Justice of the Supreme Court Cho Hee-dae due to various allegations such as failure to safeguard judicial independence during the 2024 martial law crisis and alleged irregularities regarding the handling of an election law case against then-presidential candidate and incumbent president Lee Jae Myung.",
-      "url": "https://www.rfi.fr/en/international-news/20261210-south-korea-lawmakers-impeach-chief-justice-in-historic-first",
-      "via": [
-        [
-          "AFP via RFI",
-          "https://www.rfi.fr/en/international-news/20261210-south-korea-lawmakers-impeach-chief-justice-in-historic-first"
-        ],
-        [
-          "The Korea Herald",
-          "https://www.koreaherald.com/article/10966022"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "we-fd6d171bf432",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-10",
-      "title": "A Jubodal leader is shot dead, while several vehicles and four houses belonging to Bangladesh Jamaat-e-Islami leaders are looted and set on fire in Ishwardi Upazila, Pabna District, Bangladesh, following a gunfight over the local sand business between Bangladesh Nationalist Party, Jamaat-e-Islami, and Awami League-backed groups.",
-      "url": "https://observerbd.com/news/612590",
-      "via": [
-        [
-          "The Daily Observer",
-          "https://observerbd.com/news/612590"
-        ]
-      ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "we-f7a7aaa3060a",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-10",
-      "title": "Canadian prime minister Mark Carney announces the establishment of Canada's first foreign intelligence service, expanding the Canadian Security Intelligence Service's mandate to gather intelligence abroad on geopolitical and economic matters and reduce dependence on the United States' Central Intelligence Agency.",
-      "url": "https://www.afp.com/en/canada-launch-foreign-intel-service-carney-says",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/canada-launch-foreign-intel-service-carney-says"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "we-c555e9673bbe",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "sports",
-      "d": "2026-12-10",
-      "title": "In chess, Javokhir Sindarov defeats Gukesh Dommaraju to win the World Chess Championship with the score 7½-5½, becoming the 19th undisputed chess world champion.",
-      "url": "https://timesofindia.indiatimes.com/sports/chess/d-gukesh-dethroned-javokhir-sindarov-seals-world-championship-crown-with-draw/articleshow/136635465.cms",
-      "via": [
-        [
-          "The Times of India",
-          "https://timesofindia.indiatimes.com/sports/chess/d-gukesh-dethroned-javokhir-sindarov-seals-world-championship-crown-with-draw/articleshow/136635465.cms"
-        ]
-      ],
-      "topic": "World Chess Championship 2026",
-      "topic_url": "https://en.wikipedia.org/wiki/World_Chess_Championship_2026",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "we-b5eeca2982c0",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "intl",
-      "d": "2026-12-10",
-      "title": "British home secretary Shabana Mahmood bans Eritrean nationals from entering the UK after the Eritrean government refused to take back failed asylum seekers.",
-      "url": "https://www.bbc.co.uk/news/articles/cw772ynrdl03o",
-      "via": [
-        [
-          "BBC News",
-          "https://www.bbc.co.uk/news/articles/cw772ynrdl03o"
-        ],
-        [
-          "CNN",
-          "https://edition.cnn.com/2026/12/10/africa/uk-bans-visitors-from-eritrea-intl"
-        ]
-      ],
-      "topic": "Eritrea–United Kingdom relations, English Channel illegal migrant crossings",
-      "topic_url": "https://en.wikipedia.org/wiki/Eritrea%E2%80%93United_Kingdom_relations",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "we-b072e7949f2d",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "arts",
-      "d": "2026-12-10",
-      "title": "The Game Awards takes place at the Peacock Theater in Los Angeles, California, United States, with Rockstar Games' Grand Theft Auto VI winning eight awards, including Game of the Year, from nine nominations.",
-      "url": "https://www.bbc.com/news/articles/cwz0k2rrz3g3o",
-      "via": [
-        [
-          "BBC News",
-          "https://www.bbc.com/news/articles/cwz0k2rrz3g3o"
-        ]
-      ],
-      "topic": "The Game Awards 2026",
-      "topic_url": "https://en.wikipedia.org/wiki/The_Game_Awards_2026",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "we-a3341289b0b8",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "arts",
-      "d": "2026-12-10",
-      "title": "Ethel Caterham dies at age 117, making American woman Naomi Whitehead the oldest living person.",
-      "url": "https://english.alarabiya.net/News/world/2026/12/12/world-s-oldest-person-ethel-caterham-dies-at-117",
-      "via": [
-        [
-          "Al Arabiya",
-          "https://english.alarabiya.net/News/world/2026/12/12/world-s-oldest-person-ethel-caterham-dies-at-117"
-        ],
-        [
-          "CBS News",
-          "https://www.cbsnews.com/pittsburgh/news/mercer-county-woman-named-oldest-living-person-on-earth/"
-        ]
-      ],
-      "seen": "2026-12-12T15:08:22Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "we-5583496b5809",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-10",
-      "title": "The Knesset votes 58–50 with 11 abstentions to confirm Gadi Eisenkot as prime minister of Israel, ousting Benjamin Netanyahu.",
-      "url": "https://www.theguardian.com/world/live/2026/dec/10/israel-gadi-eisenkot-benjamin-netanyahu-knesset-vote-latest-news-updates/",
-      "via": [
-        [
-          "The Guardian",
-          "https://www.theguardian.com/world/live/2026/dec/10/israel-gadi-eisenkot-benjamin-netanyahu-knesset-vote-latest-news-updates/"
-        ]
-      ],
-      "topic": "2026 Israeli legislative election",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Israeli_legislative_election",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "we-3b851afb0470",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "health",
-      "d": "2026-12-10",
-      "title": "The Brazilian state of Mato Grosso establishes the 45000 ha jaguar wildlife reserve in the Pantanal wetlands, connecting existing protected areas to form a 3.5-million-hectare wildlife corridor between Bolivia and Brazil.",
-      "url": "https://www.afp.com/en/new-brazil-jaguar-reserve-secures-key-wildlife-corridor-bolivia",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/new-brazil-jaguar-reserve-secures-key-wildlife-corridor-bolivia"
-        ],
-        [
-          "Reuters",
-          "https://www.reuters.com/world/new-giant-reserve-unveiled-protect-jaguar-habitat-brazil-2026-12-10/"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "we-0307d29f30aa",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-10",
-      "title": "Three Palestinians are killed, including a child, and 40 more are rescued after two structures collapse in Gaza City amid heavy rains.",
-      "url": "https://aje.news/kmds9h?update=5230940",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://aje.news/kmds9h?update=5230940"
-        ]
-      ],
-      "topic": "Gaza humanitarian crisis",
-      "topic_url": "https://en.wikipedia.org/wiki/Gaza_humanitarian_crisis",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "un_zh-ee01f492e745",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-10T12:00:00Z",
-      "d": "2026-12-10",
-      "title": "联合国机构警告：南苏丹870万人面临严重粮食不安全",
-      "sum": "联合国粮食及农业组织、联合国儿童基金会和世界粮食计划署今天发布联合警告称，南苏丹约870万人正面临严重粮食不安全，占分析人口的58%。如果不立即扩大人道主义援助和基本服务，2027年饥饿和儿童营养不良状况将进一步恶化。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143339",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "un_zh-d8e95386cf20",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-10T12:00:00Z",
-      "d": "2026-12-10",
-      "title": "【专题报道】“她已离去”，生前衣物仍在替她发声——联合国特别展览呼吁关注针对妇女的暴力",
-      "sum": "在全球开展为期16天的“联合起来制止侵害妇女的暴力行为”宣传活动之际，纽约联合国总部举办了一场名为“她已离去”的特别展览。 展览展出的是被伴侣或丈夫杀害的女性生前穿过的衣服，希望通过这些衣物唤起社会对性别暴力问题的关注，推动公众采取行动，共同制止针对妇女的暴力行为。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143335",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "un_zh-80917bdec7c0",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-10T12:00:00Z",
-      "d": "2026-12-10",
-      "title": "印度打击人口贩运先驱荣获国际移民组织首届“十字路口”奖",
-      "sum": "印度打击人口贩运先驱哈西娜·卡尔比赫荣获国际移民组织首届“十字路口”奖。三十多年来，她通过推动政府、执法部门和民间社会合作，帮助南亚和东南亚地区约7.4万名人口贩运和剥削幸存者重建生活。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143341",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "un_zh-4f439a5cb44d",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-10T12:00:00Z",
-      "d": "2026-12-10",
-      "title": "联合国水事会议闭幕，呼吁付诸行动而非空谈",
-      "sum": "对于本周齐聚阿布扎比的大多数部长而言，水资源短缺不过是政策文件中的一行文字。但对佩米·马约迪纳来说，这是她从小就面对的现实——而她的家乡至今仍在与之抗争。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143338",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "un_zh-49dee9c9600a",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-10T12:00:00Z",
-      "d": "2026-12-10",
-      "title": "安理会审议阿富汗问题：妇女权利受限，人道主义需求持续加剧",
-      "sum": "联合国秘书长阿富汗问题特别代表兼联阿援助团团长法蒂玛、联合国妇女署助理秘书长兼副执行主任马迪，以及联合国主管人道主义事务副秘书长兼紧急救济协调员弗莱彻周四向安理会通报阿富汗局势，重点介绍了妇女和女童权利、人道主义危机、人口回流及安全等方面的挑战。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143337",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "un_zh-30d4c002e987",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-10T12:00:00Z",
-      "d": "2026-12-10",
-      "title": "缅甸罂粟种植面积创21年来新高",
-      "sum": "联合国毒品和犯罪问题办公室最新发布的鸦片调查报告指出，尽管武装冲突影响了农民的生产活动，缅甸罂粟种植面积仍达到21年来的最高水平，而鸦片产量基本保持稳定。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143336",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "un_zh-23000955478b",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-10T12:00:00Z",
-      "d": "2026-12-10",
-      "title": "联合国警告：随着新风险的出现，预防种族灭绝需要加大投入",
-      "sum": "联合国预防灭绝种族问题特别顾问周四警告说，在全球紧张局势加剧、技术快速变革以及国际法律秩序面临挑战的背景下，国际社会必须加大对预防种族灭绝工作的投入。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143340",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "un_en-f390f8f47f96",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-10T12:00:00Z",
-      "d": "2026-12-10",
-      "title": "Security Council LIVE: Afghanistan in the spotlight",
-      "sum": "Amid sporadic deadly violence, soaring opium production, growing hunger and rising calls for the Taliban to end discriminatory restrictions against women and girls, the UN Security Council focused on Afghanistan on…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168975",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "un_en-db54a02d752f",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-10T12:00:00Z",
-      "d": "2026-12-10",
-      "title": "‘The issue is political’: UN ready to help move critical goods across Black Sea, says UNOPS chief",
-      "sum": "The UN can put in place a mechanism to allow grain, fertilizer and other critical commodities to move across the Black Sea, but only if the parties have the political will, the head of the UN Office for Project Services…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168983",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "un_en-6d0e1f86f956",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-10T12:00:00Z",
-      "d": "2026-12-10",
-      "title": "‘Stand with children’: UNICEF launches $7.63 billion appeal for 2027",
-      "sum": "The UN child rights agency, UNICEF, is seeking $7.63 billion to deliver lifesaving assistance to 73 million children worldwide next year.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168972",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "un_en-6997c784aecd",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-10T12:00:00Z",
-      "d": "2026-12-10",
-      "title": "South Sudan: Record 8.7 million face severe hunger as famine risk looms in five counties",
-      "sum": "A record 8.7 million people in South Sudan are projected to face high levels of acute food insecurity during next year’s lean season, after dry spells and conflict wrecked this year’s harvest, three UN agencies warned…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168980",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "un_en-6404e4102949",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-10T12:00:00Z",
-      "d": "2026-12-10",
-      "title": "Genocide prevention needs greater investment as new risks emerge, UN adviser warns",
-      "sum": "The international community must invest more in preventing genocide amid rising global tensions, rapid technological change and challenges to the international legal order, the UN’s Special Adviser on the Prevention of…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168982",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "un_en-375dde1780c6",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-10T12:00:00Z",
-      "d": "2026-12-10",
-      "title": "‘You can be anyone you want to be’: Forced to marry at 14, Malawian woman reclaims her future",
-      "sum": "Thabisa Msakwiza was just 14 when her childhood was suddenly upended. Pregnant by a fellow student, the Malawian schoolgirl was swiftly forced into marriage – and instead of staying in school as planned, she became a…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168960",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "un_en-2af3f264848a",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-10T12:00:00Z",
-      "d": "2026-12-10",
-      "title": "World News in Brief: Deadly floods in Gaza, human rights under attack, famine risk in Yemen",
-      "sum": "More people in Gaza are being killed, injured and displaced as heavy rain continues to batter the territory, where many are living in unsafe conditions amid severely damaged infrastructure. The warning issued on…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168981",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "un_en-059e4e4e06de",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-10T12:00:00Z",
-      "d": "2026-12-10",
-      "title": "‘A minister of water without water’: UN conference closes with call for action, not just talk",
-      "sum": "For most of the ministers in Abu Dhabi this week, water scarcity is a line in a policy paper. For Pemmy Majodina, it is something she grew up with – and her home village still lives with it.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168977",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "un_en-001415a64991",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-10T12:00:00Z",
-      "d": "2026-12-10",
-      "title": "Myanmar: Families turn to opium cultivation as poverty and displacement deepen",
-      "sum": "Opium poppy cultivation in Myanmar rose by nine per cent to 58,100 hectares in 2026. Cultivation in northern Shan State increased by 48 per cent. Buying food is the main reason farmers give for growing opium.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168973",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
       "id": "rate-8c9fdbd9bdb5",
       "src": "site",
       "kind": "rate",
@@ -4631,216 +4373,6 @@
       "sum_en": "The date is when the new rate took effect (usually a day or two after the announcement). Data: BIS and others, see the interest rates page.",
       "url": "rates.html",
       "seen": "2026-12-12T01:57:16Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "bis-ff9359f77ee4",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Philip R Lane: The euro yield curve - 2026 versus 2019",
-      "sum": "Guest lecture by Philip R Lane, Member of the Executive Board of the European Central Bank, at the Frankfurt School of Finance & Management, Frankfurt am Main, 2 December 2026.",
-      "url": "https://www.bis.org/speeches/20261210-euro-yield-curve-2026-versus-2019",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "bis-feb0f24dd275",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Vasileios Madouros: Credit (and equity) where it’s due? The evolving financing landscape for Irish businesses",
-      "sum": "Speech by Mr Vasileios Madouros, Deputy Governor of the Central Bank of Ireland, at a Dublin Chamber event, Dublin, 1 December 2026.",
-      "url": "https://www.bis.org/speeches/20261210-credit-and-equity-where-its-due-evolving-financing-landscape-irish-businesses",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "bis-ac137b7efac3",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Claudia Buch: Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
-      "sum": "Introductory statement by Prof Claudia Buch, Chair of the Supervisory Board of the European Central Bank, at the Hearing of the Committee on Economic and Monetary Affairs of the European Parliament, Brussels, 1 December…",
-      "url": "https://www.bis.org/speeches/20261210-hearing-committee-economic-and-monetary-affairs-european-parliament",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "bis-a1c3d9d1539e",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Erik Thedéen: Can central banks say too much?",
-      "sum": "Speech by Mr Erik Thedéen, Governor of the Sveriges Riksbank, at the Sveriges Riksbank, Stockholm, 1 December 2026.",
-      "url": "https://www.bis.org/speeches/20261210-can-central-banks-say-too-much",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "bis-958a33be833b",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Denis Beau: Third-party risk in the digital age - lessons learned from DORA and future challenges",
-      "sum": "Speech by Mr Denis Beau, First Deputy Governor of the Bank of France and Delegated Chairman of the Prudential Supervision and Resolution Authority (ACPR), at the European Supervisory Authorities Joint Conference “The…",
-      "url": "https://www.bis.org/speeches/20261210-third-party-risk-digital-age-lessons-learned-dora-and-future-challenges",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "bis-7ef696aafe88",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Christine Lagarde: Why financial literacy matters for Europe’s future",
-      "sum": "Keynote speech by Ms Christine Lagarde, President of the European Central Bank, at EMERGE Europe 2026, hosted by the Financial Health Network, Amsterdam, 2 December 2026.",
-      "url": "https://www.bis.org/speeches/20261210-why-financial-literacy-matters-europes-future",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "bis-6ab923b6bbca",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Kazuo Ueda: Japan's economy and monetary policy",
-      "sum": "Speech by Mr Kazuo Ueda, Governor of the Bank of Japan, at a meeting with business leaders, Nagoya, 30 November 2026.",
-      "url": "https://www.bis.org/speeches/20261210-japans-economy-and-monetary-policy",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "bis-62a5ae3855dd",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Rosanna Costa: Presentation of the Financial Stability Report Second Half 2026",
-      "sum": "Presentation by Ms Rosanna Costa, Governor of the Central Bank of Chile, of Central Bank of Chile's Financial Stability Report Second Half 2026 before the Finance Commission of the Honorable Senate of the Republic…",
-      "url": "https://www.bis.org/speeches/20261210-presentation-financial-stability-report-second-half-2026",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "bis-397caa9224c9",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Chandranath Amarasekara: Paving the way for Sri Lanka’s knowledge economy",
-      "sum": "Address by Dr Chandranath Amarasekara, Senior Deputy Governor of the Central Bank of Sri Lanka, at the Sri Lankan Economic Association Annual International Conference, Colombo, 21 November 2026.",
-      "url": "https://www.bis.org/speeches/20261210-paving-way-sri-lankas-knowledge-economy",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "bis-29b0b9a36def",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Gent Sejko: Statement - European Central Bank General Council Seminar",
-      "sum": "Statement by Mr Gent Sejko, Governor of the Bank of Albania, at the European Central Bank General Council Seminar, Frankfurt am Main, 26 November 2026.",
-      "url": "https://www.bis.org/speeches/20261210-statement-european-central-bank-general-council-seminar",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "bis-238ab5d0716c",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Denis Beau: Artificial Intelligence - opportunity, trust and digital sovereignty",
-      "sum": "Keynote address by Mr Denis Beau, First Deputy Governor of the Bank of France, at the Central Bank Data Collaboration Group Annual Conference, Paris, 1 December 2026.",
-      "url": "https://www.bis.org/speeches/20261210-artificial-intelligence-opportunity-trust-and-digital-sovereignty",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "bis-1054fd80a0cb",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Boris Vujčić: Effective macroprudential policy in an uncertain world",
-      "sum": "Speech by Mr Boris Vujčić, Vice-President of the European Central Bank, at the ECB Conference on Financial Stability and Macroprudential Policy 2026, Frankfurt am Main, 2 December 2026.",
-      "url": "https://www.bis.org/speeches/20261210-effective-macroprudential-policy-uncertain-world",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "bis-0d75b36db7ea",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Gent Sejko: Advancing intelligent economies through AI, digital transformation, and sustainable innovation",
-      "sum": "Greeting address by Mr Gent Sejko, Governor of the Bank of Albania, at the ICEBIT (International Conference on Education, Business, Islamic and Technology) 2026 “Advancing intelligent economies through AI, digital…",
-      "url": "https://www.bis.org/speeches/20261210-advancing-intelligent-economies-through-ai-digital-transformation-and-sustainable-innovation",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-10T12:00:00Z"
-    },
-    {
-      "id": "bis-0d459f4cba6e",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-10",
-      "title": "Howard Lee: Opening remarks - Inaugural Macro-Finance Conference",
-      "sum": "Opening remarks by Mr Howard Lee, Deputy Chief Executive of the Hong Kong Monetary Authority, at the Inaugural Macro-Finance Conference, organised by the Hong Kong University of Science and Technology and the Institute…",
-      "url": "https://www.bis.org/speeches/20261210-opening-remarks-inaugural-macro-finance-conference",
-      "seen": "2026-12-12T00:00:00Z",
       "k": "2026-12-10T12:00:00Z"
     },
     {
@@ -4906,22 +4438,6 @@
       "url": "https://www.rba.gov.au/media-releases/2026/mr-26-35.html",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-12-10T05:45:00Z"
-    },
-    {
-      "id": "wto-2d0e799a5a5b",
-      "src": "wto",
-      "lang": "en",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-10T00:00:00Z",
-      "d": "2026-12-10",
-      "title": "WTO Secretariat launches new web portal for annual compilation of key WTO decisions, reports",
-      "sum": "A new web portal has been launched by the WTO Secretariat to bring together annual compilations of key WTO decisions and reports. Published under the title of Basic Instruments and Selected Documents (BISD), each…",
-      "url": "https://www.wto.org/english/news_e/news26_e/publ_10dec26_582_e.htm",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-10T00:00:00Z"
     },
     {
       "id": "fed-df5e436ca74d",
@@ -5812,22 +5328,6 @@
       "url": "https://www.bankofengland.co.uk/news/2026/november/regulators-explore-credit-union-reforms-to-support-growth-innovation-and-better-outcomes-for-members",
       "seen": "2026-12-15T04:25:37Z",
       "k": "2026-11-03T10:00:00Z"
-    },
-    {
-      "id": "rbnz-8a9c597ee595",
-      "src": "rbnz",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "bank": "NZ",
-      "t": "2026-11-02T11:00:00Z",
-      "d": "2026-11-02",
-      "title": "RBNZ registers Revolut as a bank in New Zealand",
-      "sum": "The Reserve Bank of New Zealand – Te Pūtea Matua has today announced that it has registered Revolut Bank New Zealand Limited (Revolut NZ) to provide banking services in New Zealand.",
-      "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/11/rbnz-registers-revolut-as-a-bank-in-new-zealand",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-11-02T11:00:00Z"
     }
   ]
 }
