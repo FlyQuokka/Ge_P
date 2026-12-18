@@ -1,100 +1,168 @@
 {
-  "updated": "2026-12-18T05:33:55Z",
+  "updated": "2026-12-18T14:01:47Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 32,
-      "at": "2026-12-18T05:33:55Z",
-      "last_ok": "2026-12-18T05:33:55Z"
+      "n": 38,
+      "at": "2026-12-18T14:01:47Z",
+      "last_ok": "2026-12-18T14:01:47Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 17,
-      "at": "2026-12-18T05:33:55Z",
-      "last_ok": "2026-12-18T05:33:55Z"
+      "n": 19,
+      "at": "2026-12-18T14:01:47Z",
+      "last_ok": "2026-12-18T14:01:47Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-18T05:33:55Z",
-      "last_ok": "2026-12-18T05:33:55Z"
+      "at": "2026-12-18T14:01:47Z",
+      "last_ok": "2026-12-18T14:01:47Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-18T05:33:55Z",
-      "last_ok": "2026-12-18T05:33:55Z"
+      "at": "2026-12-18T14:01:47Z",
+      "last_ok": "2026-12-18T14:01:47Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-18T05:33:55Z",
-      "last_ok": "2026-12-18T05:33:55Z"
+      "at": "2026-12-18T14:01:47Z",
+      "last_ok": "2026-12-18T14:01:47Z"
     },
     "boj": {
       "ok": true,
-      "n": 8,
-      "at": "2026-12-18T05:33:55Z",
-      "last_ok": "2026-12-18T05:33:55Z"
+      "n": 7,
+      "at": "2026-12-18T14:01:47Z",
+      "last_ok": "2026-12-18T14:01:47Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-18T05:33:55Z",
-      "last_ok": "2026-12-18T05:33:55Z"
+      "at": "2026-12-18T14:01:47Z",
+      "last_ok": "2026-12-18T14:01:47Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-18T05:33:55Z",
-      "last_ok": "2026-12-18T05:33:55Z"
+      "at": "2026-12-18T14:01:47Z",
+      "last_ok": "2026-12-18T14:01:47Z"
     },
     "site": {
       "ok": true,
       "n": 14,
-      "at": "2026-12-18T05:33:55Z",
-      "last_ok": "2026-12-18T05:33:55Z"
+      "at": "2026-12-18T14:01:47Z",
+      "last_ok": "2026-12-18T14:01:47Z"
     },
     "boe": {
       "ok": true,
-      "n": 25,
-      "at": "2026-12-18T05:33:55Z",
-      "last_ok": "2026-12-18T05:33:55Z"
+      "n": 26,
+      "at": "2026-12-18T14:01:47Z",
+      "last_ok": "2026-12-18T14:01:47Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-18T05:33:55Z",
-      "last_ok": "2026-12-18T05:33:55Z"
+      "at": "2026-12-18T14:01:47Z",
+      "last_ok": "2026-12-18T14:01:47Z"
     },
     "rbnz": {
       "ok": true,
       "n": 11,
-      "at": "2026-12-18T05:33:55Z",
-      "last_ok": "2026-12-18T05:33:55Z"
+      "at": "2026-12-18T14:01:47Z",
+      "last_ok": "2026-12-18T14:01:47Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-18T05:33:55Z",
-      "last_ok": "2026-12-18T05:33:55Z"
+      "at": "2026-12-18T14:01:47Z",
+      "last_ok": "2026-12-18T14:01:47Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-18T05:33:55Z",
-      "last_ok": "2026-12-18T05:33:55Z"
+      "at": "2026-12-18T14:01:47Z",
+      "last_ok": "2026-12-18T14:01:47Z"
     },
     "wto": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-18T05:33:55Z",
-      "last_ok": "2026-12-18T05:33:55Z"
+      "at": "2026-12-18T14:01:47Z",
+      "last_ok": "2026-12-18T14:01:47Z"
     }
   },
   "items": [
+    {
+      "id": "we-41206115be2b",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-18",
+      "title": "Rescuers locate six more bodies inside a coal mine in Asansol, West Bengal, India, bringing the death toll from the Sunday explosion to 42.",
+      "url": "https://www.aljazeera.com/news/2026/12/18/death-toll-from-india-coal-mine-explosion-rises-to-42",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/18/death-toll-from-india-coal-mine-explosion-rises-to-42"
+        ]
+      ],
+      "topic": "2026 Kulti coal mine disaster",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Kulti_coal_mine_disaster",
+      "seen": "2026-12-18T14:01:47Z",
+      "k": "2026-12-18T14:01:47Z"
+    },
+    {
+      "id": "bis-fd3d6c21c2e0",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-18",
+      "title": "Emmanuel Moulin: Monetary policy in the age of AI and supply shocks",
+      "sum": "Speech by Mr Emmanuel Moulin, Governor of the Bank of France, at the CEPR (Centre for Economic Policy Research) Paris Symposium, Paris, 7 December 2026.",
+      "url": "https://www.bis.org/speeches/20261218-monetary-policy-age-ai-and-supply-shocks",
+      "seen": "2026-12-18T14:01:47Z",
+      "k": "2026-12-18T14:01:47Z"
+    },
+    {
+      "id": "boe-31a0f67b9a2d",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-12-18T10:00:00Z",
+      "d": "2026-12-18",
+      "title": "PRA, FCA and Lloyd’s implement coordinated approach to appointments for the Lloyd’s market",
+      "sum": "The Prudential Regulation Authority (PRA), Financial Conduct Authority (FCA) and the Society of Lloyd’s (Lloyd’s) have agreed to take forward a new approach for senior management function appointments at Lloyd’s…",
+      "url": "https://www.bankofengland.co.uk/news/2026/december/pra-fca-and-lloyds-implement-coordinated-approach-to-appointments-for-the-lloyds-market",
+      "seen": "2026-12-18T14:01:47Z",
+      "k": "2026-12-18T10:00:00Z"
+    },
+    {
+      "id": "ecb-f181092cdbaf",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-18T09:00:00Z",
+      "d": "2026-12-18",
+      "title": "ECB wage tracker at 2.7% in 2027",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
+      "seen": "2026-12-18T14:01:47Z",
+      "k": "2026-12-18T09:00:00Z"
+    },
     {
       "id": "boj-6aa769397af8",
       "src": "boj",
@@ -277,7 +345,27 @@
       "k": "2026-12-17T13:15:00Z"
     },
     {
-      "id": "we-e9e1aef2ae40",
+      "id": "wz-8f54d1c96990",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-17",
+      "title": "杰玛·阿里亚斯-瓦斯克斯（英语：Gemma Arias-Vasquez）任直布罗陀首席部长。",
+      "url": "https://www.euronews.com/2026/12/17/gemma-arias-vasquez-becomes-gibraltars-first-female-chief-minister",
+      "via": [
+        [
+          "euronews",
+          "https://www.euronews.com/2026/12/17/gemma-arias-vasquez-becomes-gibraltars-first-female-chief-minister"
+        ]
+      ],
+      "seen": "2026-12-18T14:01:47Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "we-fa1f34ee39b2",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -286,21 +374,44 @@
       ],
       "sec": "conflict",
       "d": "2026-12-17",
-      "title": "Iran attacks at least eight tankers in 24 hours, the most in a single day since the start of the war.",
-      "url": "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
+      "title": "At least 30 people, including seven with gunshot wounds, are injured when Awami League supporters clash with security forces while marching toward a police station in Zajira Upazila, Shariatpur District, Bangladesh, amid exchanges of gunfire and more than 100 crude bomb explosions.",
+      "url": "https://www.nationalheraldindia.com/international/bangladesh-30-injured-in-clashes-between-awami-league-security-forces",
       "via": [
         [
-          "Al Jazeera and AFP",
-          "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war"
+          "National Herald",
+          "https://www.nationalheraldindia.com/international/bangladesh-30-injured-in-clashes-between-awami-league-security-forces"
         ]
       ],
-      "topic": "Middle Eastern crisis · 2026 Iran war · 2026 Strait of Hormuz crisis",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-18T00:49:19Z",
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-18T14:01:47Z",
       "k": "2026-12-17T12:00:00Z"
     },
     {
-      "id": "we-e1cef828a3b6",
+      "id": "we-ef15ed6eaab4",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "intl",
+      "d": "2026-12-17",
+      "title": "A U.S. official says some Cuban leaders have asked the United States for help to leave the country amid an ongoing blockade, deepening economic crisis in the country, nationwide blackouts and the threat by the U.S. government of a military invasion.",
+      "url": "https://www.france24.com/en/live-news/20261217-some-cuba-leaders-have-asked-us-for-help-to-leave-country-us-official",
+      "via": [
+        [
+          "AFP via France 24",
+          "https://www.france24.com/en/live-news/20261217-some-cuba-leaders-have-asked-us-for-help-to-leave-country-us-official"
+        ]
+      ],
+      "topic": "Cuba–United States relations · 2026 United States fuel blockade on Cuba",
+      "topic_url": "https://en.wikipedia.org/wiki/Cuba%E2%80%93United_States_relations",
+      "seen": "2026-12-18T14:01:47Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "we-d61c95ff2520",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -309,7 +420,7 @@
       ],
       "sec": "business",
       "d": "2026-12-17",
-      "title": "Nigeria experiences a major widespread power outage across the country following the failure of the national power grid.",
+      "title": "Nigeria experiences a major widespread power outage across the country following the failure of its national power grid.",
       "url": "https://apnews.com/article/nigeria-electricity-power-grid-collapse-blackout-622ef37ceca68c456f36c0c2e4c375ec",
       "via": [
         [
@@ -365,6 +476,29 @@
       "k": "2026-12-17T12:00:00Z"
     },
     {
+      "id": "we-c1f7a8d371a2",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-17",
+      "title": "Iran attacks at least eight tankers transiting the Strait of Hormuz in the past 24 hours, the most in a single day since the start of the war.",
+      "url": "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
+      "via": [
+        [
+          "Al Jazeera and AFP",
+          "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · 2026 Iran war · 2026 Strait of Hormuz crisis",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
       "id": "we-c05b0b994622",
       "src": "wiki_en",
       "lang": "en",
@@ -404,6 +538,29 @@
           "https://www.iranintl.com/en/202612178860"
         ]
       ],
+      "seen": "2026-12-18T00:49:19Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "we-b7817d581299",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-17",
+      "title": "A drone attack against a military outpost in Yumbo, Valle del Cauca Department, Colombia, leaves one soldier dead and three more wounded.",
+      "url": "https://www.semana.com/nacion/cali/articulo/atentado-terrorista-contra-vehiculo-del-ejercito-en-yumbo-valle-del-cauca/202615/",
+      "via": [
+        [
+          "Revista Semana",
+          "https://www.semana.com/nacion/cali/articulo/atentado-terrorista-contra-vehiculo-del-ejercito-en-yumbo-valle-del-cauca/202615/"
+        ]
+      ],
+      "topic": "Colombian conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Colombian_conflict",
       "seen": "2026-12-18T00:49:19Z",
       "k": "2026-12-17T12:00:00Z"
     },
@@ -497,29 +654,6 @@
       "topic": "Relationship of Donald Trump and Jeffrey Epstein",
       "topic_url": "https://en.wikipedia.org/wiki/Relationship_of_Donald_Trump_and_Jeffrey_Epstein",
       "seen": "2026-12-18T05:33:55Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "we-167482739d91",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-17",
-      "title": "A drone attack against a military outpost in Yumbo, Valle del Cauca Department, left one soldier killed and three more wounded.",
-      "url": "https://www.semana.com/nacion/cali/articulo/atentado-terrorista-contra-vehiculo-del-ejercito-en-yumbo-valle-del-cauca/202615/",
-      "via": [
-        [
-          "Revista Semana",
-          "https://www.semana.com/nacion/cali/articulo/atentado-terrorista-contra-vehiculo-del-ejercito-en-yumbo-valle-del-cauca/202615/"
-        ]
-      ],
-      "topic": "Colombian conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Colombian_conflict",
-      "seen": "2026-12-18T00:49:19Z",
       "k": "2026-12-17T12:00:00Z"
     },
     {
@@ -874,6 +1008,8 @@
           "https://www.aljazeera.com/news/2026/12/17/death-toll-rises-to-33-in-india-coal-mine-explosion"
         ]
       ],
+      "topic": "2026 Kulti coal mine disaster",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Kulti_coal_mine_disaster",
       "seen": "2026-12-17T10:06:06Z",
       "k": "2026-12-17T10:06:06Z"
     },
@@ -1031,6 +1167,8 @@
           "https://en.yna.co.kr/view/AEN20261216002551320"
         ]
       ],
+      "topic": "Merger of Korean Air and Asiana Airlines",
+      "topic_url": "https://en.wikipedia.org/wiki/Merger_of_Korean_Air_and_Asiana_Airlines",
       "seen": "2026-12-17T02:33:49Z",
       "k": "2026-12-17T02:33:49Z"
     },
@@ -1171,7 +1309,7 @@
       "k": "2026-12-16T21:50:23Z"
     },
     {
-      "id": "we-7901356fe597",
+      "id": "we-bf0e163c01f7",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -1180,7 +1318,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-16",
-      "title": "Four Nepalese United Nations (UN) peacekeepers are killed and 15 others are wounded after an Israeli artillery shell strikes a UN post near Mount Hermon.",
+      "title": "Four Nepalese United Nations (UN) peacekeepers are killed and 15 others are wounded after an Israeli artillery shell strikes a UN post near Mount Hermon, with Israel claiming the shell inadvertently veered off course.",
       "url": "https://www.ynetnews.com/article/hyej11xez7g",
       "via": [
         [
@@ -1256,6 +1394,8 @@
           "https://www.aljazeera.com/news/2026/12/16/india-coal-mine-blast-death-toll-rises-to-18"
         ]
       ],
+      "topic": "2026 Kulti coal mine disaster",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Kulti_coal_mine_disaster",
       "seen": "2026-12-16T16:33:59Z",
       "k": "2026-12-16T16:33:59Z"
     },
@@ -1435,6 +1575,52 @@
       "k": "2026-12-16T12:00:00Z"
     },
     {
+      "id": "we-9c5522595ec0",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-16",
+      "title": "At least five police personnel are injured and four vehicles are vandalized in clashes between Awami League supporters and security forces in Shibganj Upazila, Chapainawabganj District, Bangladesh, with police firing tear gas to disperse them.",
+      "url": "https://unb.com.bd/category/Bangladesh/five-joint-force-members-injured-in-attack-by-al-activists-in-chapainawabganj/202967",
+      "via": [
+        [
+          "UNB",
+          "https://unb.com.bd/category/Bangladesh/five-joint-force-members-injured-in-attack-by-al-activists-in-chapainawabganj/202967"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-18T14:01:47Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "we-6e287a64d893",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-16",
+      "title": "At least three people are injured in clashes between two rival factions of the Bangladesh Jatiotabadi Mohila Dal during Victory Day observances in Gournadi Upazila, Barishal District.",
+      "url": "https://www.tbsnews.net/bangladesh/three-women-injured-two-mohila-dal-factions-clash-victory-day-event-barishal-1635371",
+      "via": [
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/bangladesh/three-women-injured-two-mohila-dal-factions-clash-victory-day-event-barishal-1635371"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-18T14:01:47Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
       "id": "we-637a4f6d36b0",
       "src": "wiki_en",
       "lang": "en",
@@ -1459,6 +1645,29 @@
       "topic": "2026 Dominican general election",
       "topic_url": "https://en.wikipedia.org/wiki/2026_Dominican_general_election",
       "seen": "2026-12-17T02:33:49Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "we-5411fb5e3e4c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-16",
+      "title": "At least 10 people are injured in a clash between two rival factions of the Bangladesh Nationalist Party in Feni Sadar Upazila, Feni District.",
+      "url": "https://www.jagonews24.com/en/politics/news/99641",
+      "via": [
+        [
+          "Jago News 24",
+          "https://www.jagonews24.com/en/politics/news/99641"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-18T14:01:47Z",
       "k": "2026-12-16T12:00:00Z"
     },
     {
@@ -3301,6 +3510,26 @@
       "topic_url": "https://en.wikipedia.org/wiki/2026_Bari%C4%8D_explosions",
       "seen": "2026-12-13T13:35:49Z",
       "k": "2026-12-13T13:35:49Z"
+    },
+    {
+      "id": "wz-64a3c0b5ff05",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-13",
+      "title": "德涅斯特河沿岸举行总统选举（英语：2026 Transnistrian presidential election），仅有的两名候选人分别是副总理维塔利·涅亚古（英语：Vitali Neagu）和议员瓦迪姆·克拉夫丘克（俄语：Кравчук, Вадим Викторович）。",
+      "url": "https://www.kommersant.ru/doc/9165199",
+      "via": [
+        [
+          "Коммерсантъ",
+          "https://www.kommersant.ru/doc/9165199"
+        ]
+      ],
+      "seen": "2026-12-18T14:01:47Z",
+      "k": "2026-12-13T12:00:00Z"
     },
     {
       "id": "we-8c4647567ecc",
