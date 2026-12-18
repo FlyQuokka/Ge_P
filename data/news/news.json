@@ -1,100 +1,190 @@
 {
-  "updated": "2026-12-18T14:01:47Z",
+  "updated": "2026-12-18T19:01:12Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 38,
-      "at": "2026-12-18T14:01:47Z",
-      "last_ok": "2026-12-18T14:01:47Z"
+      "n": 41,
+      "at": "2026-12-18T19:01:12Z",
+      "last_ok": "2026-12-18T19:01:12Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 19,
-      "at": "2026-12-18T14:01:47Z",
-      "last_ok": "2026-12-18T14:01:47Z"
+      "n": 23,
+      "at": "2026-12-18T19:01:12Z",
+      "last_ok": "2026-12-18T19:01:12Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-18T14:01:47Z",
-      "last_ok": "2026-12-18T14:01:47Z"
+      "at": "2026-12-18T19:01:12Z",
+      "last_ok": "2026-12-18T19:01:12Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-18T14:01:47Z",
-      "last_ok": "2026-12-18T14:01:47Z"
+      "at": "2026-12-18T19:01:12Z",
+      "last_ok": "2026-12-18T19:01:12Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-18T14:01:47Z",
-      "last_ok": "2026-12-18T14:01:47Z"
+      "at": "2026-12-18T19:01:12Z",
+      "last_ok": "2026-12-18T19:01:12Z"
     },
     "boj": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-18T14:01:47Z",
-      "last_ok": "2026-12-18T14:01:47Z"
+      "at": "2026-12-18T19:01:12Z",
+      "last_ok": "2026-12-18T19:01:12Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-18T14:01:47Z",
-      "last_ok": "2026-12-18T14:01:47Z"
+      "at": "2026-12-18T19:01:12Z",
+      "last_ok": "2026-12-18T19:01:12Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-18T14:01:47Z",
-      "last_ok": "2026-12-18T14:01:47Z"
+      "at": "2026-12-18T19:01:12Z",
+      "last_ok": "2026-12-18T19:01:12Z"
     },
     "site": {
       "ok": true,
       "n": 14,
-      "at": "2026-12-18T14:01:47Z",
-      "last_ok": "2026-12-18T14:01:47Z"
+      "at": "2026-12-18T19:01:12Z",
+      "last_ok": "2026-12-18T19:01:12Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-18T14:01:47Z",
-      "last_ok": "2026-12-18T14:01:47Z"
+      "at": "2026-12-18T19:01:12Z",
+      "last_ok": "2026-12-18T19:01:12Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-18T14:01:47Z",
-      "last_ok": "2026-12-18T14:01:47Z"
+      "at": "2026-12-18T19:01:12Z",
+      "last_ok": "2026-12-18T19:01:12Z"
     },
     "rbnz": {
       "ok": true,
       "n": 11,
-      "at": "2026-12-18T14:01:47Z",
-      "last_ok": "2026-12-18T14:01:47Z"
+      "at": "2026-12-18T19:01:12Z",
+      "last_ok": "2026-12-18T19:01:12Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-18T14:01:47Z",
-      "last_ok": "2026-12-18T14:01:47Z"
+      "at": "2026-12-18T19:01:12Z",
+      "last_ok": "2026-12-18T19:01:12Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-18T14:01:47Z",
-      "last_ok": "2026-12-18T14:01:47Z"
+      "at": "2026-12-18T19:01:12Z",
+      "last_ok": "2026-12-18T19:01:12Z"
     },
     "wto": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-18T14:01:47Z",
-      "last_ok": "2026-12-18T14:01:47Z"
+      "at": "2026-12-18T19:01:12Z",
+      "last_ok": "2026-12-18T19:01:12Z"
     }
   },
   "items": [
+    {
+      "id": "we-b3f68c53aa84",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-18",
+      "title": "A boat carrying 49 African migrants from Libya strikes rocks off Lampedusa, Italy, killing 15 people, including seven children. Thirty-two people survive, four of whom require hospitalization, while two remain missing.",
+      "url": "https://www.reuters.com/world/four-dead-32-survivors-migrant-shipwreck-off-italys-lampedusa-ansa-says-2026-12-18/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/four-dead-32-survivors-migrant-shipwreck-off-italys-lampedusa-ansa-says-2026-12-18/"
+        ]
+      ],
+      "seen": "2026-12-18T19:01:12Z",
+      "k": "2026-12-18T19:01:12Z"
+    },
+    {
+      "id": "we-5438c679833f",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-18",
+      "title": "The neo-Nazi Maniac Murder Cult is designated as a foreign terrorist organization by the United States Department of State",
+      "url": "https://www.reuters.com/legal/government/us-designates-maniac-murder-cult-terrorist-organization-2026-12-18/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/legal/government/us-designates-maniac-murder-cult-terrorist-organization-2026-12-18/"
+        ]
+      ],
+      "seen": "2026-12-18T19:01:12Z",
+      "k": "2026-12-18T19:01:12Z"
+    },
+    {
+      "id": "we-2aab1b95fcad",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-18",
+      "title": "Two people are killed and ten more injured in a mass shooting near a mosque in Zirkuh County, Iran. The perpetrator is arrested.",
+      "url": "https://english.aawsat.com/world/5354145-gunman-kills-2-attack-near-mosque-iran",
+      "via": [
+        [
+          "Asharq Al-Awsat",
+          "https://english.aawsat.com/world/5354145-gunman-kills-2-attack-near-mosque-iran"
+        ]
+      ],
+      "seen": "2026-12-18T19:01:12Z",
+      "k": "2026-12-18T19:01:12Z"
+    },
+    {
+      "id": "bis-abd7a8c1bbcf",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-18",
+      "title": "Emmanuel Moulin: The trading room at the Bank of France is 100 years old – “100 years at the heart of the markets, building trust”",
+      "sum": "Speech by Mr Emmanuel Moulin, Governor of the Bank of France, at the Golden Gallery to celebrate the centenary of the trading room at the Bank of France, Paris, 3 December 2026.",
+      "url": "https://www.bis.org/speeches/20261218-trading-room-bank-france-100-years-old-100-years-heart-markets-building-trust",
+      "seen": "2026-12-18T19:01:12Z",
+      "k": "2026-12-18T19:01:12Z"
+    },
+    {
+      "id": "bis-2c355988e412",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-18",
+      "title": "Ida Wolden Bache: We have kept the policy rate unchanged",
+      "sum": "Introductory statement by Ms Ida Wolden Bache, Governor of Norges Bank (Central Bank of Norway), at the press conference following Norway's announcement of the policy rate, Oslo, 17 December 2026.",
+      "url": "https://www.bis.org/speeches/20261218-we-have-kept-policy-rate-unchanged",
+      "seen": "2026-12-18T19:01:12Z",
+      "k": "2026-12-18T19:01:12Z"
+    },
     {
       "id": "we-41206115be2b",
       "src": "wiki_en",
@@ -131,6 +221,66 @@
       "url": "https://www.bis.org/speeches/20261218-monetary-policy-age-ai-and-supply-shocks",
       "seen": "2026-12-18T14:01:47Z",
       "k": "2026-12-18T14:01:47Z"
+    },
+    {
+      "id": "ecb-8eb9f3a15f66",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-18T14:00:00Z",
+      "d": "2026-12-18",
+      "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+      "url": "https://www.ecb.europa.eu/press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
+      "seen": "2026-12-18T19:01:12Z",
+      "k": "2026-12-18T14:00:00Z"
+    },
+    {
+      "id": "un_zh-cb6fb7b1d647",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-18T12:00:00Z",
+      "d": "2026-12-18",
+      "title": "【子午播报】2026年12月18日",
+      "sum": "纽约时间零点，北京时间13点，欢迎收看《联合国子午播报》。本期节目您将看到，古特雷斯离任在即，联大和安理会向其表达致敬；古特雷斯在最后一次新闻发布会上警告，战争不能成为常态；子午聚焦：联合国落户纽约，凭啥？",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143381",
+      "seen": "2026-12-18T19:01:12Z",
+      "k": "2026-12-18T12:00:00Z"
+    },
+    {
+      "id": "un_en-322b73e613d4",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-18T12:00:00Z",
+      "d": "2026-12-18",
+      "title": "Anti-migrant sentiment growing worldwide: IOM chief",
+      "sum": "From people fleeing war to those moving in search of work, migrants are facing increasingly restrictive policies and growing hostility around the world, the UN migration chief warned on Friday.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169025",
+      "seen": "2026-12-18T19:01:12Z",
+      "k": "2026-12-18T12:00:00Z"
+    },
+    {
+      "id": "un_en-0b0feb42e54e",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-18T12:00:00Z",
+      "d": "2026-12-18",
+      "title": "Afghanistan: ‘More and more children are going to die’ as clinics close",
+      "sum": "More children in Afghanistan will die as funding cuts force health centres to close, the UN Children’s Fund (UNICEF) warned on Friday, even after a record one million received treatment for acute malnutrition this year.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169027",
+      "seen": "2026-12-18T19:01:12Z",
+      "k": "2026-12-18T12:00:00Z"
     },
     {
       "id": "boe-31a0f67b9a2d",
@@ -209,7 +359,7 @@
       "k": "2026-12-18T02:53:00Z"
     },
     {
-      "id": "we-4cb5750bcd0a",
+      "id": "we-bfd14a79736f",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -218,7 +368,7 @@
       ],
       "sec": "politics",
       "d": "2026-12-17",
-      "title": "British prime minister Andy Burnham announces his proposal to replace the 700-year old unelected House of Lords with an elected senate.",
+      "title": "British prime minister Andy Burnham announces his proposal to replace the 700-year-old unelected House of Lords with an elected senate.",
       "url": "https://www.bbc.com/news/articles/c50mddrpy3j4o",
       "via": [
         [
@@ -345,6 +495,25 @@
       "k": "2026-12-17T13:15:00Z"
     },
     {
+      "id": "wz-fb3306999838",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-17",
+      "title": "中国乌鲁木齐市确诊3例中东呼吸综合征病例。",
+      "url": "https://www.news.cn/local/20261218/c267bac2a95741d99bda1964f1a50ee4/c.html",
+      "via": [
+        [
+          "www.news.cn",
+          "https://www.news.cn/local/20261218/c267bac2a95741d99bda1964f1a50ee4/c.html"
+        ]
+      ],
+      "seen": "2026-12-18T19:01:12Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
       "id": "wz-8f54d1c96990",
       "src": "wiki_zh",
       "lang": "zh",
@@ -362,6 +531,26 @@
         ]
       ],
       "seen": "2026-12-18T14:01:47Z",
+      "k": "2026-12-17T12:00:00Z"
+    },
+    {
+      "id": "wz-6dfcbbaa8ebe",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-17",
+      "title": "美国参众两院以多数推翻了唐纳德·特朗普总统对一项法案的否决，该法案要求公开更多杰弗里·爱泼斯坦相关档案。",
+      "url": "https://www.bbc.com/zhongwen/articles/ck9q8832wzpro/simp",
+      "via": [
+        [
+          "BBC News 中文",
+          "https://www.bbc.com/zhongwen/articles/ck9q8832wzpro/simp"
+        ]
+      ],
+      "seen": "2026-12-18T19:01:12Z",
       "k": "2026-12-17T12:00:00Z"
     },
     {
@@ -1530,6 +1719,25 @@
         ]
       ],
       "seen": "2026-12-17T16:42:45Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "wz-b6ac2de88930",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-16",
+      "title": "一名曾任职三星电子、后转赴长鑫存储工作的韩国工程师遭安徽省合肥市法院以“间谍罪”判处监禁8年及罚款10万元人民币。",
+      "url": "https://udn.com/news/story/6812/9944701",
+      "via": [
+        [
+          "联合新闻网",
+          "https://udn.com/news/story/6812/9944701"
+        ]
+      ],
+      "seen": "2026-12-18T19:01:12Z",
       "k": "2026-12-16T12:00:00Z"
     },
     {
@@ -2843,6 +3051,26 @@
         ]
       ],
       "seen": "2026-12-17T16:42:45Z",
+      "k": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "wz-da3ac5de96f8",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-14",
+      "title": "韩国总统李在明任命韩俊镐任行政安全部长。韩曾在2011年称新加坡是华裔、马来裔、印度裔等世界上最脏的人种共同生活的国家引发争议。",
+      "url": "http://cnnews.chosun.com/client/news/viw.asp?cate=C01&mcate=M1001&nNewsNumb=20261265856&nidx=",
+      "via": [
+        [
+          "朝鲜日报中文版",
+          "http://cnnews.chosun.com/client/news/viw.asp?cate=C01&mcate=M1001&nNewsNumb=20261265856&nidx="
+        ]
+      ],
+      "seen": "2026-12-18T19:01:12Z",
       "k": "2026-12-14T12:00:00Z"
     },
     {
