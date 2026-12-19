@@ -1,100 +1,138 @@
 {
-  "updated": "2026-12-19T14:21:05Z",
+  "updated": "2026-12-19T18:37:08Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 29,
-      "at": "2026-12-19T14:21:05Z",
-      "last_ok": "2026-12-19T14:21:05Z"
+      "n": 30,
+      "at": "2026-12-19T18:37:08Z",
+      "last_ok": "2026-12-19T18:37:08Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 24,
-      "at": "2026-12-19T14:21:05Z",
-      "last_ok": "2026-12-19T14:21:05Z"
+      "at": "2026-12-19T18:37:08Z",
+      "last_ok": "2026-12-19T18:37:08Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-19T14:21:05Z",
-      "last_ok": "2026-12-19T14:21:05Z"
+      "at": "2026-12-19T18:37:08Z",
+      "last_ok": "2026-12-19T18:37:08Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-19T14:21:05Z",
-      "last_ok": "2026-12-19T14:21:05Z"
+      "at": "2026-12-19T18:37:08Z",
+      "last_ok": "2026-12-19T18:37:08Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-19T14:21:05Z",
-      "last_ok": "2026-12-19T14:21:05Z"
+      "at": "2026-12-19T18:37:08Z",
+      "last_ok": "2026-12-19T18:37:08Z"
     },
     "boj": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-19T14:21:05Z",
-      "last_ok": "2026-12-19T14:21:05Z"
+      "at": "2026-12-19T18:37:08Z",
+      "last_ok": "2026-12-19T18:37:08Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-19T14:21:05Z",
-      "last_ok": "2026-12-19T14:21:05Z"
+      "at": "2026-12-19T18:37:08Z",
+      "last_ok": "2026-12-19T18:37:08Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-19T14:21:05Z",
-      "last_ok": "2026-12-19T14:21:05Z"
+      "at": "2026-12-19T18:37:08Z",
+      "last_ok": "2026-12-19T18:37:08Z"
     },
     "site": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-19T14:21:05Z",
-      "last_ok": "2026-12-19T14:21:05Z"
+      "at": "2026-12-19T18:37:08Z",
+      "last_ok": "2026-12-19T18:37:08Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-19T14:21:05Z",
-      "last_ok": "2026-12-19T14:21:05Z"
+      "at": "2026-12-19T18:37:08Z",
+      "last_ok": "2026-12-19T18:37:08Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-19T14:21:05Z",
-      "last_ok": "2026-12-19T14:21:05Z"
+      "at": "2026-12-19T18:37:08Z",
+      "last_ok": "2026-12-19T18:37:08Z"
     },
     "rbnz": {
       "ok": true,
       "n": 11,
-      "at": "2026-12-19T14:21:05Z",
-      "last_ok": "2026-12-19T14:21:05Z"
+      "at": "2026-12-19T18:37:08Z",
+      "last_ok": "2026-12-19T18:37:08Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-19T14:21:05Z",
-      "last_ok": "2026-12-19T14:21:05Z"
+      "at": "2026-12-19T18:37:08Z",
+      "last_ok": "2026-12-19T18:37:08Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-19T14:21:05Z",
-      "last_ok": "2026-12-19T14:21:05Z"
+      "at": "2026-12-19T18:37:08Z",
+      "last_ok": "2026-12-19T18:37:08Z"
     },
     "wto": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-19T14:21:05Z",
-      "last_ok": "2026-12-19T14:21:05Z"
+      "at": "2026-12-19T18:37:08Z",
+      "last_ok": "2026-12-19T18:37:08Z"
     }
   },
   "items": [
+    {
+      "id": "we-6d4cfbaba77f",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-19",
+      "title": "Ukrainian drones attack the Rostvertol military helicopter manufacturing plant in Rostov-on-Don, Russia.",
+      "url": "https://www.kyivpost.com/post/93429",
+      "via": [
+        [
+          "Kyiv Post",
+          "https://www.kyivpost.com/post/93429"
+        ]
+      ],
+      "topic": "Russo-Ukrainian war",
+      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
+      "seen": "2026-12-19T18:37:08Z",
+      "k": "2026-12-19T18:37:08Z"
+    },
+    {
+      "id": "un_en-e9e4a574636f",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-19T12:00:00Z",
+      "d": "2026-12-19",
+      "title": "Deepfakes: When proving the truth becomes harder than creating a lie",
+      "sum": "A schoolgirl in a sexually explicit photograph she never took. Parents watching a video of a kidnapping that never happened. A foreign minister apparently speaking words he never uttered. Welcome to the world of…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169022",
+      "seen": "2026-12-19T18:37:08Z",
+      "k": "2026-12-19T12:00:00Z"
+    },
     {
       "id": "wz-13b0b7fa4ce0",
       "src": "wiki_zh",
@@ -507,6 +545,36 @@
       "sum": "As he prepares to leave office, Secretary-General António Guterres urged Member States on Friday to sustain efforts to make the United Nations more effective, warning that the Organization cannot afford to let…",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169031",
       "seen": "2026-12-18T22:53:25Z",
+      "k": "2026-12-18T12:00:00Z"
+    },
+    {
+      "id": "un_en-aa3605cad125",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-18T12:00:00Z",
+      "d": "2026-12-18",
+      "title": "Newborn dies from extreme cold as storms batter displacement sites in Gaza",
+      "sum": "The UN aid coordination office (OCHA) on Friday reported the death of an 11-day-old baby, who passed away from exposure to extreme cold in Gaza on 10 December – the second such child death so far this winter.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169035",
+      "seen": "2026-12-19T18:37:08Z",
+      "k": "2026-12-18T12:00:00Z"
+    },
+    {
+      "id": "un_en-63e8d607258f",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-18T12:00:00Z",
+      "d": "2026-12-18",
+      "title": "Lebanon warns of ‘vacuum we must avoid’ as UN peacekeepers prepare to leave",
+      "sum": "UN peacekeepers will be allowed to keep clearing explosives and supporting the Lebanese Navy as they leave southern Lebanon over the coming year, after the Security Council voted on Friday to shape the final phase of a…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169034",
+      "seen": "2026-12-19T18:37:08Z",
       "k": "2026-12-18T12:00:00Z"
     },
     {
