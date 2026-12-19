@@ -1,97 +1,97 @@
 {
-  "updated": "2026-12-19T05:18:46Z",
+  "updated": "2026-12-19T08:08:11Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 27,
-      "at": "2026-12-19T05:18:46Z",
-      "last_ok": "2026-12-19T05:18:46Z"
+      "n": 29,
+      "at": "2026-12-19T08:08:11Z",
+      "last_ok": "2026-12-19T08:08:11Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 23,
-      "at": "2026-12-19T05:18:46Z",
-      "last_ok": "2026-12-19T05:18:46Z"
+      "n": 24,
+      "at": "2026-12-19T08:08:11Z",
+      "last_ok": "2026-12-19T08:08:11Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-19T05:18:46Z",
-      "last_ok": "2026-12-19T05:18:46Z"
+      "at": "2026-12-19T08:08:11Z",
+      "last_ok": "2026-12-19T08:08:11Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-19T05:18:46Z",
-      "last_ok": "2026-12-19T05:18:46Z"
+      "at": "2026-12-19T08:08:11Z",
+      "last_ok": "2026-12-19T08:08:11Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-19T05:18:46Z",
-      "last_ok": "2026-12-19T05:18:46Z"
+      "at": "2026-12-19T08:08:11Z",
+      "last_ok": "2026-12-19T08:08:11Z"
     },
     "boj": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-19T05:18:46Z",
-      "last_ok": "2026-12-19T05:18:46Z"
+      "at": "2026-12-19T08:08:11Z",
+      "last_ok": "2026-12-19T08:08:11Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-19T05:18:46Z",
-      "last_ok": "2026-12-19T05:18:46Z"
+      "at": "2026-12-19T08:08:11Z",
+      "last_ok": "2026-12-19T08:08:11Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-19T05:18:46Z",
-      "last_ok": "2026-12-19T05:18:46Z"
+      "at": "2026-12-19T08:08:11Z",
+      "last_ok": "2026-12-19T08:08:11Z"
     },
     "site": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-19T05:18:46Z",
-      "last_ok": "2026-12-19T05:18:46Z"
+      "at": "2026-12-19T08:08:11Z",
+      "last_ok": "2026-12-19T08:08:11Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-19T05:18:46Z",
-      "last_ok": "2026-12-19T05:18:46Z"
+      "at": "2026-12-19T08:08:11Z",
+      "last_ok": "2026-12-19T08:08:11Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-19T05:18:46Z",
-      "last_ok": "2026-12-19T05:18:46Z"
+      "at": "2026-12-19T08:08:11Z",
+      "last_ok": "2026-12-19T08:08:11Z"
     },
     "rbnz": {
       "ok": true,
       "n": 11,
-      "at": "2026-12-19T05:18:46Z",
-      "last_ok": "2026-12-19T05:18:46Z"
+      "at": "2026-12-19T08:08:11Z",
+      "last_ok": "2026-12-19T08:08:11Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-19T05:18:46Z",
-      "last_ok": "2026-12-19T05:18:46Z"
+      "at": "2026-12-19T08:08:11Z",
+      "last_ok": "2026-12-19T08:08:11Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-19T05:18:46Z",
-      "last_ok": "2026-12-19T05:18:46Z"
+      "at": "2026-12-19T08:08:11Z",
+      "last_ok": "2026-12-19T08:08:11Z"
     },
     "wto": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-19T05:18:46Z",
-      "last_ok": "2026-12-19T05:18:46Z"
+      "at": "2026-12-19T08:08:11Z",
+      "last_ok": "2026-12-19T08:08:11Z"
     }
   },
   "items": [
@@ -282,6 +282,25 @@
       "k": "2026-12-18T14:00:00Z"
     },
     {
+      "id": "wz-146523203bb1",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-18",
+      "title": "2024年在纽约曼哈顿枪杀联合健康保险执行长布莱恩·汤普森的嫌犯路易吉·曼焦内被美国联邦法院判处35年零5个月监禁。",
+      "url": "https://news.cnr.cn/sq/20261219/t20261219_527909321.shtml",
+      "via": [
+        [
+          "央视新闻客户端",
+          "https://news.cnr.cn/sq/20261219/t20261219_527909321.shtml"
+        ]
+      ],
+      "seen": "2026-12-19T08:08:11Z",
+      "k": "2026-12-18T12:00:00Z"
+    },
+    {
       "id": "we-d8db95838051",
       "src": "wiki_en",
       "lang": "en",
@@ -328,6 +347,26 @@
       "k": "2026-12-18T12:00:00Z"
     },
     {
+      "id": "we-9639b0d3f20e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "health",
+      "d": "2026-12-18",
+      "title": "China reports its first cases of MERS in 11 years including one death.",
+      "url": "https://www.channelnewsasia.com/east-asia/china-mers-cases-fatality-xinjiang-6725646",
+      "via": [
+        [
+          "CNA",
+          "https://www.channelnewsasia.com/east-asia/china-mers-cases-fatality-xinjiang-6725646"
+        ]
+      ],
+      "seen": "2026-12-19T08:08:11Z",
+      "k": "2026-12-18T12:00:00Z"
+    },
+    {
       "id": "we-940f871ba6db",
       "src": "wiki_en",
       "lang": "en",
@@ -345,6 +384,28 @@
         ]
       ],
       "seen": "2026-12-19T02:19:48Z",
+      "k": "2026-12-18T12:00:00Z"
+    },
+    {
+      "id": "we-75fc79f886c6",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "sports",
+      "d": "2026-12-18",
+      "title": "Vancouver Whitecaps FC win their first Major League Soccer championship by defeating the New England Revolution 1–0 at BC Place in Vancouver, Canada.",
+      "url": "https://www.theguardian.com/football/2026/dec/18/mls-cup-vancovuer-whitecaps-new-england-revolution",
+      "via": [
+        [
+          "The Guardian",
+          "https://www.theguardian.com/football/2026/dec/18/mls-cup-vancovuer-whitecaps-new-england-revolution"
+        ]
+      ],
+      "topic": "MLS Cup 2026",
+      "topic_url": "https://en.wikipedia.org/wiki/MLS_Cup_2026",
+      "seen": "2026-12-19T08:08:11Z",
       "k": "2026-12-18T12:00:00Z"
     },
     {
