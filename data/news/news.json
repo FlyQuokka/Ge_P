@@ -1,97 +1,97 @@
 {
-  "updated": "2026-12-18T22:53:25Z",
+  "updated": "2026-12-19T02:19:48Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 42,
-      "at": "2026-12-18T22:53:25Z",
-      "last_ok": "2026-12-18T22:53:25Z"
+      "n": 26,
+      "at": "2026-12-19T02:19:48Z",
+      "last_ok": "2026-12-19T02:19:48Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 26,
-      "at": "2026-12-18T22:53:25Z",
-      "last_ok": "2026-12-18T22:53:25Z"
+      "n": 23,
+      "at": "2026-12-19T02:19:48Z",
+      "last_ok": "2026-12-19T02:19:48Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-18T22:53:25Z",
-      "last_ok": "2026-12-18T22:53:25Z"
+      "at": "2026-12-19T02:19:48Z",
+      "last_ok": "2026-12-19T02:19:48Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-18T22:53:25Z",
-      "last_ok": "2026-12-18T22:53:25Z"
+      "at": "2026-12-19T02:19:48Z",
+      "last_ok": "2026-12-19T02:19:48Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-18T22:53:25Z",
-      "last_ok": "2026-12-18T22:53:25Z"
+      "at": "2026-12-19T02:19:48Z",
+      "last_ok": "2026-12-19T02:19:48Z"
     },
     "boj": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-18T22:53:25Z",
-      "last_ok": "2026-12-18T22:53:25Z"
+      "at": "2026-12-19T02:19:48Z",
+      "last_ok": "2026-12-19T02:19:48Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-18T22:53:25Z",
-      "last_ok": "2026-12-18T22:53:25Z"
+      "at": "2026-12-19T02:19:48Z",
+      "last_ok": "2026-12-19T02:19:48Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-18T22:53:25Z",
-      "last_ok": "2026-12-18T22:53:25Z"
+      "at": "2026-12-19T02:19:48Z",
+      "last_ok": "2026-12-19T02:19:48Z"
     },
     "site": {
       "ok": true,
       "n": 14,
-      "at": "2026-12-18T22:53:25Z",
-      "last_ok": "2026-12-18T22:53:25Z"
+      "at": "2026-12-19T02:19:48Z",
+      "last_ok": "2026-12-19T02:19:48Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-18T22:53:25Z",
-      "last_ok": "2026-12-18T22:53:25Z"
+      "at": "2026-12-19T02:19:48Z",
+      "last_ok": "2026-12-19T02:19:48Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-18T22:53:25Z",
-      "last_ok": "2026-12-18T22:53:25Z"
+      "at": "2026-12-19T02:19:48Z",
+      "last_ok": "2026-12-19T02:19:48Z"
     },
     "rbnz": {
       "ok": true,
       "n": 11,
-      "at": "2026-12-18T22:53:25Z",
-      "last_ok": "2026-12-18T22:53:25Z"
+      "at": "2026-12-19T02:19:48Z",
+      "last_ok": "2026-12-19T02:19:48Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-18T22:53:25Z",
-      "last_ok": "2026-12-18T22:53:25Z"
+      "at": "2026-12-19T02:19:48Z",
+      "last_ok": "2026-12-19T02:19:48Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-18T22:53:25Z",
-      "last_ok": "2026-12-18T22:53:25Z"
+      "at": "2026-12-19T02:19:48Z",
+      "last_ok": "2026-12-19T02:19:48Z"
     },
     "wto": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-18T22:53:25Z",
-      "last_ok": "2026-12-18T22:53:25Z"
+      "at": "2026-12-19T02:19:48Z",
+      "last_ok": "2026-12-19T02:19:48Z"
     }
   },
   "items": [
@@ -200,26 +200,6 @@
       "k": "2026-12-18T19:01:12Z"
     },
     {
-      "id": "we-2aab1b95fcad",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-18",
-      "title": "Two people are killed and ten more injured in a mass shooting near a mosque in Zirkuh County, Iran. The perpetrator is arrested.",
-      "url": "https://english.aawsat.com/world/5354145-gunman-kills-2-attack-near-mosque-iran",
-      "via": [
-        [
-          "Asharq Al-Awsat",
-          "https://english.aawsat.com/world/5354145-gunman-kills-2-attack-near-mosque-iran"
-        ]
-      ],
-      "seen": "2026-12-18T19:01:12Z",
-      "k": "2026-12-18T19:01:12Z"
-    },
-    {
       "id": "bis-abd7a8c1bbcf",
       "src": "bis",
       "lang": "en",
@@ -300,6 +280,72 @@
       "url": "https://www.ecb.europa.eu/press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
       "seen": "2026-12-18T19:01:12Z",
       "k": "2026-12-18T14:00:00Z"
+    },
+    {
+      "id": "we-d8db95838051",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-18",
+      "title": "The Houthis attack a power station in Jazan Province, Saudi Arabia.",
+      "url": "https://english.alarabiya.net/News/middle-east/2026/12/18/houthis-attacked-power-distribution-station-in-jazan-saudiled-coalition-says",
+      "via": [
+        [
+          "Al Arabiya",
+          "https://english.alarabiya.net/News/middle-east/2026/12/18/houthis-attacked-power-distribution-station-in-jazan-saudiled-coalition-says"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-19T02:19:48Z",
+      "k": "2026-12-18T12:00:00Z"
+    },
+    {
+      "id": "we-b2bb846bd3df",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-18",
+      "title": "The United Nations Security Council approves a plan for the gradual withdrawal of the United Nations Interim Force in Lebanon during 2027, which allows the peacekeepers to continue to assist Lebanon's military in the meantime.",
+      "url": "https://apnews.com/article/unifil-peacekeeping-force-lebanon-humanitarian-israel-border-762e1fe6b3b99f9b93eb2a7f7686ba4a",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/unifil-peacekeeping-force-lebanon-humanitarian-israel-border-762e1fe6b3b99f9b93eb2a7f7686ba4a"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · 2026 Lebanon war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-19T02:19:48Z",
+      "k": "2026-12-18T12:00:00Z"
+    },
+    {
+      "id": "we-940f871ba6db",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-18",
+      "title": "Four people are killed and nine more injured in a mass shooting near a mosque in Zirkuh County, Iran. The perpetrator is arrested.",
+      "url": "https://www.reuters.com/world/asia-pacific/iran-investigates-shooting-that-killed-four-friday-prayers-2026-12-18/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/asia-pacific/iran-investigates-shooting-that-killed-four-friday-prayers-2026-12-18/"
+        ]
+      ],
+      "seen": "2026-12-19T02:19:48Z",
+      "k": "2026-12-18T12:00:00Z"
     },
     {
       "id": "un_zh-cb6fb7b1d647",
@@ -4398,628 +4444,6 @@
       "k": "2026-12-11T16:45:00Z"
     },
     {
-      "id": "wz-da593809c747",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-11",
-      "title": "美国威斯康星州密尔沃基的伊斯兰达瓦中心发生枪击案，造成1死1伤，伤者开枪将施袭者击毙。",
-      "url": "https://www.bbc.com/news/articles/cjy5xd7173v7o",
-      "via": [
-        [
-          "bbc.com",
-          "https://www.bbc.com/news/articles/cjy5xd7173v7o"
-        ]
-      ],
-      "seen": "2026-12-13T13:35:49Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "wz-c37b5301992b",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "finance"
-      ],
-      "d": "2026-12-11",
-      "title": "中国万科一笔债券展期一年议案未获通过，而增加30个工作日宽限期议案获通过。",
-      "url": "https://www.cls.cn/detail/2560751",
-      "via": [
-        [
-          "www.cls.cn",
-          "https://www.cls.cn/detail/2560751"
-        ]
-      ],
-      "seen": "2026-12-18T22:53:25Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "wz-8b6a7c020d0c",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-11",
-      "title": "安迪·阿姆兰·苏莱曼（英语：Andi Amran Sulaiman）任印尼副总统。",
-      "url": "https://www.npr.org/2026/12/11/g-s1-158877/indonesia-elects-new-vice-president-as-authorities-probe-alleged-plot",
-      "via": [
-        [
-          "npr.org",
-          "https://www.npr.org/2026/12/11/g-s1-158877/indonesia-elects-new-vice-president-as-authorities-probe-alleged-plot"
-        ]
-      ],
-      "seen": "2026-12-12T15:08:22Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "we-f9820dfe459e",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-11",
-      "title": "Indonesian agricultural minister Andi Amran Sulaiman is elected as vice president by the People's Consultative Assembly.",
-      "url": "https://apnews.com/article/indonesia-prabowo-widodo-parliament-raka-943d5190d8b067e78798542813d91e45",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/indonesia-prabowo-widodo-parliament-raka-943d5190d8b067e78798542813d91e45"
-        ]
-      ],
-      "topic": "2026 Indonesian vice-presidential election",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Indonesian_vice-presidential_election",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "we-e2cbcfa6b7d2",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "sports",
-      "d": "2026-12-11",
-      "title": "In figure skating, American skater Ilia Malinin wins his fourth consecutive ISU Grand Prix Final men's singles title in Chongqing, China, with 298.23 points, equalling compatriot Nathan Chen's record of ten consecutive Grand Prix victories.",
-      "url": "https://www.afp.com/en/malinin-reprises-signature-quad-axel-win-isu-grand-prix-final",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/malinin-reprises-signature-quad-axel-win-isu-grand-prix-final"
-        ]
-      ],
-      "topic": "2026–27 ISU Grand Prix of Figure Skating · 2026–27 Grand Prix of Figure Skating Final",
-      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_ISU_Grand_Prix_of_Figure_Skating",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "we-93bbe9bef44e",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-11",
-      "title": "Russian strikes on two buses kill 25 people in Zaporizhzhia, Ukraine.",
-      "url": "https://www.bbc.com/news/articles/cm782y0v445do",
-      "via": [
-        [
-          "BBC News",
-          "https://www.bbc.com/news/articles/cm782y0v445do"
-        ]
-      ],
-      "topic": "Russo-Ukrainian war · Zaporizhzhia strikes",
-      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "we-9183d07ddb14",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-11",
-      "title": "A car bomb in Kyiv, Ukraine, explodes and kills four people, including three high ranking officers in the Ukrainian Army.",
-      "url": "https://www.bbc.com/news/videos/cqp86rd69d7ko",
-      "via": [
-        [
-          "BBC News",
-          "https://www.bbc.com/news/videos/cqp86rd69d7ko"
-        ]
-      ],
-      "topic": "Russo-Ukrainian war",
-      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "we-56f464564443",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-11",
-      "title": "The United States military launches an airstrike on a small boat allegedly linked to drug smuggling in the Pacific Ocean, killing the two people on board.",
-      "url": "https://apnews.com/article/drug-traffickers-trump-military-strikes-boat-smuggling-171e6c11ec4aa4860a022bc265879d5f",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/drug-traffickers-trump-military-strikes-boat-smuggling-171e6c11ec4aa4860a022bc265879d5f"
-        ]
-      ],
-      "topic": "Operation Southern Spear · United States strikes on alleged drug traffickers during Operation Southern Spear",
-      "topic_url": "https://en.wikipedia.org/wiki/Operation_Southern_Spear",
-      "seen": "2026-12-12T15:08:22Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "we-516271bb3ca5",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "health",
-      "d": "2026-12-11",
-      "title": "The Peruvian health ministry reports 154,415 dengue cases and 193 deaths in 2026, more than triple the 2025 figures. The government plans to declare a public health emergency.",
-      "url": "https://www.afp.com/en/peru-dengue-deaths-surge-amid-el-nino-fueled-heat-and-rain",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/peru-dengue-deaths-surge-amid-el-nino-fueled-heat-and-rain"
-        ]
-      ],
-      "seen": "2026-12-12T15:08:22Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "we-4ee900d583bb",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "sports",
-      "d": "2026-12-11",
-      "title": "The Wrestling Federation of India suspends wrestler Vinesh Phogat, who led protests against its leadership in 2023, for six months over disciplinary matters, including her failure to meet weight requirements at the 2024 Summer Olympics.",
-      "url": "https://www.france24.com/en/live-news/20261211-indian-wrestler-who-spearheaded-protests-banned-for-six-months",
-      "via": [
-        [
-          "AFP via France 24",
-          "https://www.france24.com/en/live-news/20261211-indian-wrestler-who-spearheaded-protests-banned-for-six-months"
-        ]
-      ],
-      "topic": "2023 Indian wrestlers' protest",
-      "topic_url": "https://en.wikipedia.org/wiki/2023_Indian_wrestlers%27_protest",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "we-0a3666b4a2c8",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-11",
-      "title": "A neo-Nazi opens fire at an Islamic center in Milwaukee, Wisconsin, United States, killing a 21-year-old man and injuring another person. The perpetrator, a 19-year-old man, is shot dead by an armed civilian.",
-      "url": "https://www.aljazeera.com/news/2026/12/11/police-responding-to-reported-shooting-at-milwaukee-islamic-centre",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/11/police-responding-to-reported-shooting-at-milwaukee-islamic-centre"
-        ]
-      ],
-      "topic": "2026 Milwaukee Islamic Dawa Center shooting",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Milwaukee_Islamic_Dawa_Center_shooting",
-      "seen": "2026-12-12T15:08:22Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "we-088bd1ae783b",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-11",
-      "title": "Israeli attacks kill eight people and injure 18 others in Gaza.",
-      "url": "https://aje.news/vryjwf?update=5235178",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://aje.news/vryjwf?update=5235178"
-        ]
-      ],
-      "topic": "Gaza war",
-      "topic_url": "https://en.wikipedia.org/wiki/Gaza_war",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "we-085939631b1a",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-11",
-      "title": "Australian hardware chain Bunnings announces 70,000 customers' records have been hacked.",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/10/tony-burke-warns-of-new-era-of-cyber-attacks-as-woolworths-online-shopping-outage-enters-third-day",
-      "via": [
-        [
-          "The Guardian",
-          "https://www.theguardian.com/australia-news/2026/dec/10/tony-burke-warns-of-new-era-of-cyber-attacks-as-woolworths-online-shopping-outage-enters-third-day"
-        ]
-      ],
-      "topic": "2026 Australian cyberattacks",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "we-0447c5c87652",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-11",
-      "title": "A Somali Armed Forces helicopter crashes near Baidoa, South West State, Somalia, killing thirteen people.",
-      "url": "https://www.reuters.com/world/africa/thirteen-people-die-somalia-after-helicopter-crash-defence-ministry-says-2026-12-11/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/africa/thirteen-people-die-somalia-after-helicopter-crash-defence-ministry-says-2026-12-11/"
-        ]
-      ],
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "un_zh-c356aa1aece3",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-11T12:00:00Z",
-      "d": "2026-12-11",
-      "title": "联合国官员：叙利亚政治过渡和重建仍面临重大挑战",
-      "sum": "联合国高级官员周五向安理会通报叙利亚局势时表示，阿萨德政权倒台两年来，叙利亚在政治过渡、国际关系恢复和难民返乡方面取得进展，但政治包容、安全保障、司法问责和经济复苏仍面临重大挑战。目前，该国有超过1560万人需要人道主义援助。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143347",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "un_zh-adca7a50f631",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-11T12:00:00Z",
-      "d": "2026-12-11",
-      "title": "联合国警告：苏丹冲突外溢加剧中非地区安全风险",
-      "sum": "联合国秘书长中非问题特别代表兼联合国中部非洲区域办事处主任苏埃夫周五向安理会通报中非局势时警告，苏丹冲突正在加剧中非地区的安全和人道主义压力，乍得和中非共和国尤其面临跨境袭击、难民涌入和社区紧张局势等挑战。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143344",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "un_zh-a7eea8f31f1f",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-11T12:00:00Z",
-      "d": "2026-12-11",
-      "title": "世卫组织：高收入国家人均公共卫生支出是低收入国家的300多倍",
-      "sum": "世界卫生组织最新报告指出，全球公共卫生资金差距持续扩大，正危及全民健康覆盖的进程。2024年，高收入国家政府人均卫生支出平均为2814美元，而低收入国家仅为9美元，两者相差超过300倍。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143345",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "un_zh-65a162998042",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-11T12:00:00Z",
-      "d": "2026-12-11",
-      "title": "【子午播报】2026年12月11日",
-      "sum": "纽约时间零点，北京时间13点，欢迎收看《联合国子午播报》。本期节目您将看到，古特雷斯表示，安理会“瘫痪”导致下一任秘书长人选久拖未决；八十年前的今天，联合国儿童基金会成立；二十美元，在联合国市集能淘到什么礼物？挑战开始！",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143342",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "un_zh-629e379edbb6",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-11T12:00:00Z",
-      "d": "2026-12-11",
-      "title": "【世界进行时】2026年12月11日",
-      "sum": "本期要点：安理会审议伊朗核问题，中俄与美英法德立场分歧明显；联合国敦促缅甸落实国际法院裁决，追究针对罗兴亚人的种族灭绝责任；古特雷斯：安理会陷于“瘫痪”，联合国新秘书长人选久拖未决；伊朗抗议活动一周年：人权高专对镇压加剧、死刑激增和经济困境表示关切；刚果（金）东部冲突升级，两名援助人员遇害冲击埃博拉防控；联合国发起370亿美元2027年人道主义援助募捐呼吁；2026年前九个月全球国际游客抵达量增长1.3%。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143349",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "un_zh-4ec065e5cc79",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-11T12:00:00Z",
-      "d": "2026-12-11",
-      "title": "难民署：资金短缺加剧，数百万人将面临严冬考验",
-      "sum": "联合国难民署周五表示，乌克兰、叙利亚、阿富汗和黎巴嫩境内的数百万难民和境内流离失所者，包括许多返乡家庭，将不得不在受损房屋、帐篷和临时庇护所中度过又一个寒冬。严重的资金短缺正在削弱为他们提供冬季保护的能力。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143346",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "un_zh-12040ea93011",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-11T12:00:00Z",
-      "d": "2026-12-11",
-      "title": "古特雷斯：塞浦路斯问题谈判进程取得进展 希土双方同意增设新过境点",
-      "sum": "联合国秘书长古特雷斯周四表示，塞浦路斯希族塞人和土族塞人社区领导人已就增设四个过境点达成协议，并同意在三个月内汇报谈判进展。这是双方在建立信任措施方面取得的一项重要进展。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143343",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "un_en-f93a781746e1",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-11T12:00:00Z",
-      "d": "2026-12-11",
-      "title": "Ukraine: WHO delivers trauma kits amid spike in casualties",
-      "sum": "Amid a spike in Russian attacks on civilians in Ukraine, the UN World Health Organization (WHO) began delivering more than 1,100 emergency surgery kits on Friday to key medical facilities to treat injured patients…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168984",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "un_en-bfb29d3d6045",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-11T12:00:00Z",
-      "d": "2026-12-11",
-      "title": "‘The world can change’: Children take centre stage as UNICEF turns 80",
-      "sum": "Why can some children go to school while others cannot? Why do some children have plenty to eat while others go hungry? Why do children have to suffer because of wars they are powerless to stop? These are the questions…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168992",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "un_en-80ba893bfda8",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-11T12:00:00Z",
-      "d": "2026-12-11",
-      "title": "World News in Brief: Violence escalates in Haiti, three-digit global health spending inequality, human rights experts under attack",
-      "sum": "Escalating armed violence in Haiti’s capital, Port-au-Prince, and the neighbouring commune of Carrefour is forcing thousands to flee their homes, while leaving others trapped without access to essential services, the UN…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168993",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "un_en-7cb75d14ab51",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-11T12:00:00Z",
-      "d": "2026-12-11",
-      "title": "Security Council LIVE: Syria’s fragile progress",
-      "sum": "Syria continues to grapple with peace, humanitarian needs and a fragile security landscape two years after the fall of the Bashar Al-Assad regime following more than a decade of war. The Security Council heard the…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168990",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "un_en-6b10887188ba",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-11T12:00:00Z",
-      "d": "2026-12-11",
-      "title": "DR Congo: Ebola cases top 13,000 as fighting hampers response",
-      "sum": "Fighting and artillery fire near a displacement camp in the eastern Democratic Republic of the Congo (DRC) are hampering efforts to contain an Ebola outbreak that has surpassed 13,000 confirmed cases.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168991",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "un_en-4bb6754c5269",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-11T12:00:00Z",
-      "d": "2026-12-11",
-      "title": "Security Council LIVE: Armed violence wreaking havoc in Central Africa",
-      "sum": "The UN Security Council heard on Friday the latest updates on efforts to tackle the scourge of the Lord’s Resistance Army (LRA) and other armed groups that have been spreading terror and lawlessness in Central Africa.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168985",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "mkt-fe61884eb794",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-11",
-      "title": "金价大跌 2.8%，每盎司 $3,660",
-      "title_en": "Gold falls 2.8% to $3,660 an ounce",
-      "url": "commodities.html",
-      "seen": "2026-12-12T01:57:16Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "mkt-day-ffdf96f41eb2",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-11",
-      "title": "市场一览（12 月 11 日收盘）：标普 500 7,066（+0.3%）；纳斯达克 23,588（+1.1%）；欧洲斯托克 50 6,075（−0.7%）；上证指数 3,633（+0.1%）；恒生指数 22,332（+0.5%）；日经 225 58,684（+1.9%）；KOSPI 5,131（+1.3%）；黄金 $3,712（+1.4%）；布伦特原油 $101.36（+6.5%）；澳元 0.6533 美元（−0.77%）；美元 / 人民币 6.6806；美国 10 年期国债 4.88%（−5 基点）",
-      "title_en": "Markets at the close (11 Dec): S&P 500 7,066 (+0.3%); Nasdaq 23,588 (+1.1%); Euro Stoxx 50 6,075 (−0.7%); Shanghai Composite 3,633 (+0.1%); Hang Seng 22,332 (+0.5%); Nikkei 225 58,684 (+1.9%); KOSPI 5,131 (+1.3%); gold $3,712 (+1.4%); Brent $101.36 (+6.5%); AUD/USD 0.6533 (−0.77%); USD/CNY 6.6806; US 10-year yield 4.88% (−5 bp)",
-      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
-      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
-      "url": "stocks.html",
-      "seen": "2026-12-12T01:57:16Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "mkt-4175388255a9",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-11",
-      "title": "KOSPI大跌 5.4%，收 5,064",
-      "title_en": "KOSPI falls 5.4%, closing at 5,064",
-      "url": "stocks.html?s=%5EKS11",
-      "seen": "2026-12-13T13:35:49Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "mkt-077663e1163f",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-11",
-      "title": "日经 225大跌 3.8%，收 57,565",
-      "title_en": "Nikkei 225 falls 3.8%, closing at 57,565",
-      "url": "stocks.html?s=%5EN225",
-      "seen": "2026-12-12T01:57:16Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "bis-d7a42def6fb6",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-11",
-      "title": "Denis Beau: Innovation in payments and finance",
-      "sum": "Speech by Mr Denis Beau, First Deputy Governor of the Bank of France at ENSICAEN (École nationale supérieure d'ingénieurs de Caen), Caen, 27 November 2026.",
-      "url": "https://www.bis.org/speeches/20261211-innovation-payments-and-finance",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "bis-8358cbd17ffb",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-11",
-      "title": "Boris Vujčić: The AI opportunity for the euro area and the European Central Bank",
-      "sum": "Speech by Mr Boris Vujčić, Vice-President of the European Central Bank, at the Adopt AI International Summit, Paris, 4 December 2026.",
-      "url": "https://www.bis.org/speeches/20261211-ai-opportunity-euro-area-and-european-central-bank",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "bis-7790bb201879",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-11",
-      "title": "Denis Beau: Closing remarks - “The quantum transition”",
-      "sum": "Closing remarks by Mr Denis Beau, First Deputy Governor of the Bank of France and Delegated Chairman of the Prudential Supervision and Resolution Authority (ACPR), at the “The quantum transition”, Paris, 27 November…",
-      "url": "https://www.bis.org/speeches/20261211-closing-remarks-quantum-transition",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
-      "id": "bis-6f2535cefbec",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-11",
-      "title": "Gent Sejko: Launch of IPSA, Albania’s instant payments system",
-      "sum": "Address by Mr Gent Sejko, Governor of the Bank of Albania, at the launch ceremony of the IPSA Instant Payments System, Tirana, 3 December 2026.",
-      "url": "https://www.bis.org/speeches/20261211-launch-ipsa-albanias-instant-payments-system",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-12-11T12:00:00Z"
-    },
-    {
       "id": "boe-f72773eb4736",
       "src": "boe",
       "lang": "en",
@@ -5064,38 +4488,6 @@
       "url": "https://www.boj.or.jp/en/mopo/diet/d_report/hanki26b.htm",
       "seen": "2026-12-13T06:07:03Z",
       "k": "2026-12-11T05:00:00Z"
-    },
-    {
-      "id": "wto-ce565394553f",
-      "src": "wto",
-      "lang": "en",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-11T00:00:00Z",
-      "d": "2026-12-11",
-      "title": "Members address WTO reform, ongoing negotiations at year-end General Council",
-      "sum": "WTO members reviewed progress on WTO reform and ongoing negotiations at the final General Council meeting of 2026, held on 11 and 14-15 December. Members broadly supported moving towards more focused, results-oriented…",
-      "url": "https://www.wto.org/english/news_e/news26_e/gc_11dec26_586_e.htm",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-11T00:00:00Z"
-    },
-    {
-      "id": "wto-76a21c41376b",
-      "src": "wto",
-      "lang": "en",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-11T00:00:00Z",
-      "d": "2026-12-11",
-      "title": "Barometer signals resilient goods trade through the end of 2026",
-      "sum": "Global goods trade is expected to remain resilient through the fourth quarter of 2026 according to the WTO Goods Trade Barometer released on 11 December. Merchandise trade volumes should be supported by rising export…",
-      "url": "https://www.wto.org/english/news_e/news26_e/wtoi_11dec26_584_e.htm",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-11T00:00:00Z"
     },
     {
       "id": "rate-df04613c9e6d",
@@ -6114,22 +5506,6 @@
       "url": "rates.html",
       "seen": "2026-12-12T00:00:00Z",
       "k": "2026-11-04T12:00:00Z"
-    },
-    {
-      "id": "boe-b12ce0cca21b",
-      "src": "boe",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "bank": "GB",
-      "t": "2026-11-03T10:00:00Z",
-      "d": "2026-11-03",
-      "title": "Regulators explore credit union reforms to support growth, innovation and better outcomes for members",
-      "sum": "Credit unions could benefit from several ideas put forward today by the Prudential Regulation Authority and Financial Conduct Authority aimed at helping the sector grow, innovate and meet the changing needs of their…",
-      "url": "https://www.bankofengland.co.uk/news/2026/november/regulators-explore-credit-union-reforms-to-support-growth-innovation-and-better-outcomes-for-members",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-11-03T10:00:00Z"
     }
   ]
 }
