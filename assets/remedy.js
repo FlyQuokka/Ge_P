@@ -115,13 +115,16 @@
     qisha:     [["冲、急、不服输", "impulsive; hates losing"], ["三思而后行，学会和人合作", "think twice and learn to work with others"]],
     pojun:     [["爱变、破旧立新，花钱快", "restless; spends fast"], ["做事有始有终，先存后花", "finish what you start; save before spending"]]
   };
-  // 四煞：[意思, 怎么做]
+  // 六煞（含地空、地劫；兼容旧盘四煞）：[意思, 怎么做]
   const SHA_TIP = {
     qingyang: [["刚烈冲动，容易碰撞", "impulsive clashes"], ["遇事缓一缓再回应；开车、运动、用刀具注意安全", "pause before reacting; take care driving, in sport and with knives"]],
     tuoluo:   [["拖延、纠缠", "delays and entanglements"], ["定截止日期，事情一件件了结；家里少堆杂物", "set deadlines and close things one by one; less clutter"]],
     huoxing:  [["突然的火气", "sudden temper"], ["生气时先离开现场；注意用火用电", "step away when angry; take care with fire and electrics"]],
-    lingxing: [["闷在心里的急躁", "simmering frustration"], ["有事说出来；给自己安静、整齐的空间", "say what bothers you; keep a calm, tidy space"]]
+    lingxing: [["闷在心里的急躁", "simmering frustration"], ["有事说出来；给自己安静、整齐的空间", "say what bothers you; keep a calm, tidy space"]],
+    dikong:   [["念头飘忽、计划易落空或有虚耗", "scattered plans, feeling empty or unproductive loss"], ["把想法写下来落实到小步骤；少做凭感觉的投资", "write plans into small concrete steps; avoid gut-feel speculation"]],
+    dijie:    [["突然破耗、半路起波折或精力耗散", "sudden drains, mid-way disruptions or energy leaks"], ["留足应急金和缓冲时间；大额决定放慢一天", "keep an emergency buffer of cash and time; sleep on big spends"]]
   };
+  const shaTipOf = s => SHA_TIP[s.id] || [["容易有摩擦或波折", "friction or setbacks"], ["放慢节奏，留出余地", "slow down and keep margin"]];
   // 某一宫没有主星（空宫）或主星落陷：这方面没定型 / 力量弱，怎么主动经营
   const AREA_TIP = {
     ming: ["选对环境和朋友很重要；可塑性大，适应力强", "your surroundings and friends shape you a lot — choose them well"],
@@ -147,12 +150,26 @@
   const starN = s => T(s.zh, s.en.split(" (")[0]);
   const starIdN = id => { const i = ZW.MAJOR_INFO[id] || ZW.MINOR_INFO[id]; return i ? T(i[0], i[1].split(" (")[0]) : id; };
   const majorsN = list => list.map(starN).join(SEP());
-  const elDirs = e => [0, 1, 2, 3, 4, 5, 6, 7].filter(d => F.DIR_EL[d] === e).map(F.dirName).join(SEP());
+  const elDirs = (e, flip = false) => [0, 1, 2, 3, 4, 5, 6, 7].filter(d => F.DIR_EL[flip ? F.mirror(d) : d] === e).map(F.dirName).join(SEP());
+  const elMonthPair = (ask, e, shMode, localLat) => {
+    const trop = localLat != null && isFinite(localLat) && Math.abs(localLat) < 23.5;
+    if (ask && typeof ask.elMonth === "function") {
+      const r = ask.elMonth(e, { flip: shMode === "flip" || shMode === "season", south: localLat != null && localLat < 0, tropical: trop });
+      return r ? [r.zh, r.en] : ["", ""];
+    }
+    return ask && ask.EL_MONTH ? ask.EL_MONTH[e] : ["", ""];
+  };
+  const favScoreOf = (a, e) => (a.fav.includes(e) ? 1 : (a.fav2 || []).includes(e) ? 0.5 : a.avoid.includes(e) ? -1 : 0);
 
   // ---------- 八字 ----------
-  function baziPart(ch) {
+  function baziPart(ch, opts = {}) {
     const a = ch.an, P = ch.b.pillars, d = a.dmEl;
-    const fv = e => (a.fav.includes(e) ? 1 : a.avoid.includes(e) ? -1 : 0);
+    const flipDirs = !!opts.flip;
+    const lat = ch.place && isFinite(ch.place.lat) ? ch.place.lat : null;
+    const isTrop = a.season === "tropical" || (lat != null && Math.abs(lat) < 23.5);
+    const shSeason = ch.sh === "flip" || (!!a.localSeason && !isTrop);
+    const monthMode = isTrop ? "tropical" : shSeason ? "flip" : "std";
+    const fv = e => favScoreOf(a, e);
     const share = a.score.map(v => v / a.total);
     // 八个字（三柱时六个字）：天干 + 地支本身的五行
     const POS = { year: ["年", "year"], month: ["月", "month"], day: ["日", "day"], hour: ["时", "hour"] };
@@ -164,7 +181,12 @@
       cnt[be]++; where[be].push(T(`${POS[k][0]}支${CAL.BRANCHES[p.branch]}`, `${POS[k][1]} branch ${CAL.BRANCHES_PY[p.branch]}`));
     }
     const cards = [];
-    const favTxt = T(`喜用 ${els(a.fav)}，忌 ${els(a.avoid)}`, `favourable ${els(a.fav)}, unfavourable ${els(a.avoid)}`);
+    const favTxt = T(`喜用 ${els(a.fav)}${(a.fav2 || []).length ? `（次喜 ${els(a.fav2)}）` : ""}，忌 ${els(a.avoid)}`,
+                     `favourable ${els(a.fav)}${(a.fav2 || []).length ? ` (secondary ${els(a.fav2)})` : ""}, unfavourable ${els(a.avoid)}`);
+    const threePillarNote = ch.noTime
+      ? T("（只有三柱 6 个字、没有时柱：月令双倍权重会把比例拉得更极端，强弱与十神占比仅供参考）",
+          " (3 pillars / 6 characters, no birth hour: double weight on the month branch exaggerates ratios — treat strength and ten-god shares as rough)")
+      : "";
 
     // ① 五行多少
     const missing = [0, 1, 2, 3, 4].filter(e => cnt[e] === 0);
@@ -172,46 +194,51 @@
     const heavy = [0, 1, 2, 3, 4].filter(e => share[e] >= 0.3);
     const tips = [];
     for (const e of [...missing, ...weak]) {
-      const what = missing.includes(e) ? T(`八个字里没有${el(e)}`, `No ${el(e)} among the characters`) : T(`${el(e)}偏少`, `${el(e)} is low`);
+      const what = missing.includes(e) ? T(`${keys.length * 2} 个字里没有${el(e)}`, `No ${el(e)} among the ${keys.length * 2} characters`) : T(`${el(e)}偏少`, `${el(e)} is low`);
       const hidden = missing.includes(e) && a.score[e] > 0 ? T("（藏干里有一点）", " (a little in the hidden stems)") : "";
-      tips.push(fv(e) > 0 ? T(`${what}${hidden}，而${el(e)}是你的喜用神：要补，方法见「补${el(e)}」卡片`, `${what}${hidden}, and ${el(e)} is favourable for you: add it — see the "Adding ${el(e)}" card`)
+      tips.push(fv(e) > 0 ? T(`${what}${hidden}，而${el(e)}是你的${fv(e) >= 1 ? "喜用神" : "次喜五行"}：可以补，方法见「补${el(e)}」卡片`, `${what}${hidden}, and ${el(e)} is ${fv(e) >= 1 ? "favourable" : "secondarily favourable"} for you: add it — see the "Adding ${el(e)}" card`)
         : fv(e) < 0 ? T(`${what}${hidden}，但${el(e)}是你的忌神：缺了反而不是坏事，不用特意补`, `${what}${hidden}, but ${el(e)} is unfavourable for you: missing it is no loss, so don't add it`)
         : T(`${what}${hidden}，${el(e)}对你不喜不忌：有空可以稍微补一点，不是重点`, `${what}${hidden}; ${el(e)} is neutral for you — a little is fine, but it's not the priority`));
     }
     for (const e of heavy) {
       tips.push(fv(e) < 0 ? T(`${el(e)}太多（占 ${pct(share[e])}），又是忌神：少用${el(e)}的颜色和东西，用喜用的${els(a.fav)}来平衡`, `${el(e)} is heavy (${pct(share[e])}) and unfavourable: use less of its colours and objects, and balance it with ${els(a.fav)}`)
-        : fv(e) > 0 ? T(`${el(e)}虽然多（占 ${pct(share[e])}），但对你是喜用，不用压`, `${el(e)} is heavy (${pct(share[e])}) but favourable — no need to hold it back`)
+        : fv(e) > 0 ? T(`${el(e)}虽然多（占 ${pct(share[e])}），但对你是${fv(e) >= 1 ? "喜用" : "次喜"}，不用压`, `${el(e)} is heavy (${pct(share[e])}) but ${fv(e) >= 1 ? "favourable" : "secondarily favourable"} — no need to hold it back`)
         : T(`${el(e)}偏多（占 ${pct(share[e])}），不是忌神，平时不用特别避开`, `${el(e)} is on the heavy side (${pct(share[e])}) but not unfavourable — no need to avoid it`));
     }
     tips.push(T("传统的看法：缺什么不一定补什么，要看喜用神——补喜用、少碰忌神。", "The traditional view: you don't simply add whatever is missing — you add the favourable elements and ease off the unfavourable ones."));
     const head = [...missing.map(e => T(`缺${el(e)}`, `no ${el(e)}`)), ...weak.map(e => T(`${el(e)}少`, `low ${el(e)}`)), ...heavy.map(e => T(`${el(e)}多`, `heavy ${el(e)}`))];
     cards.push({
+      id: "el-balance",
       kind: missing.length || weak.length || heavy.length ? "fix" : "info",
       tag: T("五行多少", "Element balance"),
       title: head.length ? head.join(SEP()) : T("五行比较齐全", "All five elements present"),
       short: head.length ? head.join(SEP()) : T("五行齐全", "elements even"),
-      basis: T(`八字 ${keys.length * 2} 个字（天干 + 地支）：${[0, 1, 2, 3, 4].map(e => `${el(e)} ${cnt[e]}`).join("、")}；连藏干算的五行分数：${[0, 1, 2, 3, 4].map(e => `${el(e)} ${pct(share[e])}`).join("、")}；${favTxt}`,
-               `the ${keys.length * 2} characters (stems + branches): ${[0, 1, 2, 3, 4].map(e => `${el(e)} ${cnt[e]}`).join(", ")}; element scores incl. hidden stems: ${[0, 1, 2, 3, 4].map(e => `${el(e)} ${pct(share[e])}`).join(", ")}; ${favTxt}`),
+      basis: T(`八字 ${keys.length * 2} 个字（天干 + 地支）：${[0, 1, 2, 3, 4].map(e => `${el(e)} ${cnt[e]}`).join("、")}；连藏干算的五行分数：${[0, 1, 2, 3, 4].map(e => `${el(e)} ${pct(share[e])}`).join("、")}；${favTxt}${threePillarNote}`,
+               `the ${keys.length * 2} characters (stems + branches): ${[0, 1, 2, 3, 4].map(e => `${el(e)} ${cnt[e]}`).join(", ")}; element scores incl. hidden stems: ${[0, 1, 2, 3, 4].map(e => `${el(e)} ${pct(share[e])}`).join(", ")}; ${favTxt}${threePillarNote}`),
       tips
     });
 
     // ② 补喜用（每个喜用五行一张）
     const strengthTxt = { strong: T("身强，需要泄耗", "strong, so it needs draining"), weak: T("身弱，需要帮扶", "weak, so it needs support"), balanced: T("中和，补最少的", "balanced, so add what's least") }[a.strength];
+    const dirTag = flipDirs ? T("（已按南半球南北对调）", " (mirrored N–S for southern hemisphere)") : "";
+    const monthNote = isTrop ? T("（热带无明显四季寒暖，月份参考北半球干支月令）", " (tropical: no strong winter/summer swing; months follow standard branch calendar)")
+      : shSeason ? T("（已按南半球季节对调参考月份）", " (months mirrored for southern-hemisphere seasons)") : "";
     for (const e of a.fav) {
-      const r = CAL.relOf(d, e), ask = A();
+      const r = CAL.relOf(d, e), ask = A(), mp = elMonthPair(ask, e, monthMode, lat);
       cards.push({
+        id: "add-" + e,
         kind: "fix", tag: T("补喜用", "Add favourable"),
         title: T(`补${el(e)}：日常怎么做`, `Adding ${el(e)}: day to day`), short: T(`补${el(e)}`, `add ${el(e)}`),
         basis: T(`${el(e)}是你的喜用神：日主${CAL.STEMS[a.dm]}${el(d)}${strengthTxt}，${el(e)}对你是${CAL.REL[r]}`,
                  `${el(e)} is favourable: your Day Master ${CAL.STEMS_PY[a.dm]} ${el(d)} is ${strengthTxt}, and ${el(e)} is its ${CAL.REL_EN[r]}`),
         tips: [
           T(`颜色：衣服、包、手机壳、床单多用${ask.EL_COLOR[e][0]}`, `Colours: wear and use ${ask.EL_COLOR[e][1]}`),
-          T(`方位：${elDirs(e)}——坐、睡、办公朝这些方向，出门发展也可以优先这些方向`, `Directions: ${elDirs(e)} — sit, sleep and work facing them; also good directions to grow towards`),
+          T(`方位：${elDirs(e, flipDirs)}${dirTag}——坐、睡、办公朝这些方向，出门发展也可以优先这些方向`, `Directions: ${elDirs(e, flipDirs)}${dirTag} — sit, sleep and work facing them; also good directions to grow towards`),
           T(`作息：${EL_TIME[e][0]}`, `Routine: ${lc(EL_TIME[e][1])}`),
           T(`饮食：${EL_FOOD[e][0]}`, `Food: ${lc(EL_FOOD[e][1])}`),
           T(`运动和习惯：${EL_HABIT[e].map(x => x[0]).join("；")}`, `Exercise and habits: ${EL_HABIT[e].map(x => lc(x[1])).join("; ")}`),
           T(`家里、办公桌：${ask.EL_ITEM[e][0]}（用家里已有的就行，不用特意去买）`, `At home or work: ${ask.EL_ITEM[e][1]} (use what you already have — no need to buy anything)`),
-          T(`适合发力的月份：${ask.EL_MONTH[e][0]}`, `Months to push ahead: ${ask.EL_MONTH[e][1]}`),
+          T(`适合发力的月份：${mp[0]}${monthNote}`, `Months to push ahead: ${mp[1]}${monthNote}`),
           T(`行业：${ask.EL_WORK[e][0].split("、").slice(0, 5).join("、")}`, `Fields of work: ${ask.EL_WORK[e][1].split(", ").slice(0, 5).join(", ")}`)
         ]
       });
@@ -221,20 +248,36 @@
     {
       const ask = A();
       cards.push({
+        id: "avoid",
         kind: "fix", tag: T("少碰忌神", "Ease off"),
         title: T(`${els(a.avoid)}：少碰一点`, `${els(a.avoid)}: ease off`), short: T(`少碰${els(a.avoid)}`, `less ${els(a.avoid)}`),
         basis: T(`${els(a.avoid)}是你的忌神`, `${els(a.avoid)} ${a.avoid.length > 1 ? "are" : "is"} unfavourable for your chart`),
         tips: [
           T(`颜色：少用大面积的${a.avoid.map(e => ask.EL_COLOR[e][0]).join("；")}（不用扔东西，平时少用就行）`, `Colours: less of ${a.avoid.map(e => ask.EL_COLOR[e][1]).join("; ")} in large amounts (no need to throw anything out)`),
           ...a.avoid.map(e => t2(EL_AVOID[e])),
-          T(`${a.avoid.map(e => ask.EL_MONTH[e][0]).join("；")}是忌神当令的月份：大事多想一步，不硬冲`, `${a.avoid.map(e => ask.EL_MONTH[e][1]).join("; ")} are when the unfavourable elements are strong: think big moves through and don't force things`),
+          T(`${a.avoid.map(e => elMonthPair(ask, e, monthMode, lat)[0]).join("；")}${monthNote}是忌神当令的月份：大事多想一步，不硬冲`,
+            `${a.avoid.map(e => elMonthPair(ask, e, monthMode, lat)[1]).join("; ")}${monthNote} are when the unfavourable elements are strong: think big moves through and don't force things`),
           T(`身体：传统上对应${a.avoid.map(e => ask.EL_BODY[e][0]).join("；")}，平时多留意（不是医疗意见）`, `Body: traditionally linked to ${a.avoid.map(e => ask.EL_BODY[e][1]).join("; ")} — keep an eye on these (not medical advice)`)
         ]
       });
     }
 
-    // ④ 调候（冬天出生偏冷、夏天出生偏燥）
-    if (a.tiaohou != null) {
+    // ④ 调候（冬天出生偏冷、夏天出生偏燥；热带地区不套用温带冬夏保暖）
+    if (isTrop) {
+      cards.push({
+        id: "climate",
+        kind: "info", tag: T("调候", "Climate balance"),
+        title: T("生在热带：不按冬夏硬套寒暖", "Born in the tropics: no winter/summer flip"),
+        short: T("热带平衡", "tropical balance"),
+        basis: T(`出生地纬度约 ${lat != null ? Math.abs(lat).toFixed(1) + "°" : "< 23.5°"}（热带），全年偏暖湿，没有北半球或南温带那样冬冷夏热的变化`,
+                 `birthplace latitude is ${lat != null ? Math.abs(lat).toFixed(1) + "°" : "< 23.5°"} (tropical) — warm year-round without temperate winter/summer swings`),
+        tips: [
+          T("保持室内通风与适度除湿，避免潮闷久坐", "Keep rooms aired and moderately dry — avoid stagnant humidity"),
+          T("多补水、作息规律，湿热季节注意防晒与休息", "Stay hydrated and keep regular hours; pace yourself in hot, humid months"),
+          T("颜色与方位照喜用神走即可，不用按“冬寒补火”硬套保暖", "Follow your favourable elements for colours and directions rather than forcing winter-warmth advice")
+        ]
+      });
+    } else if (a.tiaohou != null) {
       const winter = a.season === "winter", mb = P.month.branch;
       const tips = winter
         ? [["多晒太阳（注意防晒），冬天也到户外动一动", "Get sunlight (with sun protection) and move outdoors even in winter"], ["保暖，尤其是手脚和腰", "Stay warm, especially hands, feet and lower back"], ["喝温热的，少吃冰的", "Warm drinks; less icy food"], ["家里用暖光、暖色", "Warm light and warm colours at home"]]
@@ -242,6 +285,7 @@
       const t = tips.map(t2);
       if (a.tiaohouConflict) t.push(T(`不过${el(a.tiaohou)}在你的盘里也是忌神：身体上${winter ? "保暖" : "降温"}就好，颜色、方向还是按喜用来`, `But ${el(a.tiaohou)} is also unfavourable in your chart: ${winter ? "keep your body warm" : "keep your body cool"}, but follow the favourable elements for colours and directions`));
       cards.push({
+        id: "climate",
         kind: "fix", tag: T("调候", "Climate balance"),
         title: a.localSeason
           ? (winter ? T("生在当地的冬天：天冷，要暖", "Born in the local winter: wants warmth") : T("生在当地的夏天：天热，要润", "Born in the local summer: wants cooling and moisture"))
@@ -270,29 +314,31 @@
         tips: [["保持现在的节奏，不用大改", "Keep your current rhythm — no big changes needed"], ["平时补一点最少的五行（就是上面的喜用）", "Add a little of the weakest elements (your favourable ones above)"], ["大运、流年走到忌神时，再加强补", "Step it up when luck pillars or years bring unfavourable elements"]]
       };
       cards.push({
+        id: "strength",
         kind: card.kind, tag: T("身强身弱", "Day Master strength"), title: card.title, short: card.short,
-        basis: T(`同我（比劫）+ 生我（印星）的力量占 ${supp}${a.deLing ? "，得令（生在帮自己的月份）" : "，不得令（生在不帮自己的月份）"}；55% 以上算身强、45% 以下算身弱`,
-                 `Companion + Resource make up ${supp}${a.deLing ? ", and you were born in a supporting month" : ", and you were born in a month that doesn't support you"}; 55%+ counts as strong, 45% or less as weak`),
+        basis: T(`同我（比劫）+ 生我（印星）的力量占 ${supp}${a.deLing ? "，得令（生在帮自己的月份）" : "，不得令（生在不帮自己的月份）"}；55% 以上算身强、45% 以下算身弱${threePillarNote}`,
+                 `Companion + Resource make up ${supp}${a.deLing ? ", and you were born in a supporting month" : ", and you were born in a month that doesn't support you"}; 55%+ counts as strong, 45% or less as weak${threePillarNote}`),
         tips: card.tips.map(t2)
       });
     }
 
-    // ⑥ 十神短板：少的（不是忌神）、太重的（不是喜用），最多 3 张
+    // ⑥ 十神短板：少的（不是忌神）、太重的（不是喜用或次喜），最多 3 张
     const relShare = a.byRel.map(v => v / a.total), tenCards = [];
     for (let r = 0; r < 5; r++) {
       const e = (d + r) % 5, s = relShare[r];
       const lack = s < 0.08 && fv(e) >= 0, much = s >= 0.35 && fv(e) <= 0;
       if (!lack && !much) continue;
       const [tz, te, tl] = TEN[r][lack ? 0 : 1];
-      const w = where[e].length ? T(`（${where[e].join("、")}）`, ` (${where[e].join(", ")})`) : lack ? (a.score[e] > 0 ? T("（八个字里没有，只在藏干里有一点）", " (none among the characters, a little in the hidden stems)") : T("（连藏干里也没有）", " (none at all, not even hidden)")) : "";
+      const w = where[e].length ? T(`（${where[e].join("、")}）`, ` (${where[e].join(", ")})`) : lack ? (a.score[e] > 0 ? T(`（${keys.length * 2} 个字里没有，只在藏干里有一点）`, ` (none among the ${keys.length * 2} characters, a little in the hidden stems)`) : T("（连藏干里也没有）", " (none at all, not even hidden)")) : "";
       const tips = tl.map(t2);
-      if (lack && fv(e) > 0) tips.push(T(`${el(e)}正好是你的喜用神：照「补${el(e)}」卡片做，一举两得`, `${el(e)} is also favourable for you: the "Adding ${el(e)}" card helps here too`));
+      if (lack && fv(e) >= 1) tips.push(T(`${el(e)}正好是你的喜用神：照「补${el(e)}」卡片做，一举两得`, `${el(e)} is also favourable for you: the "Adding ${el(e)}" card helps here too`));
       tenCards.push({
         sev: lack ? 0.08 - s : s - 0.35,
         card: {
+          id: "ten-" + r,
           kind: "fix", tag: T("十神", "Ten gods"), title: T(`${CAL.REL[r]}${lack ? "少" : "太重"}：${tz}`, `${lack ? "Little" : "Heavy"} ${CAL.REL_EN[r]}: ${te}`),
           short: T(`${CAL.REL[r]}${lack ? "少" : "重"}`, `${lack ? "little" : "heavy"} ${CAL.REL_EN[r]}`),
-          basis: T(`${REL_FULL[r][0]}；属${el(e)}，在你的八字里占 ${pct(s)}${w}`, `${REL_FULL[r][1]}; ${el(e)}, ${pct(s)} of your chart${w}`),
+          basis: T(`${REL_FULL[r][0]}；属${el(e)}，在你的八字里占 ${pct(s)}${w}${threePillarNote}`, `${REL_FULL[r][1]}; ${el(e)}, ${pct(s)} of your chart${w}${threePillarNote}`),
           tips
         }
       });
@@ -314,6 +360,7 @@
       if (js) tips.push(T(`${ji.starName}化忌：${js[0][0]}——${js[1][0]}`, `${nm(ji.starName)} Ji: ${js[0][1]} — ${lc(js[1][1])}`));
       tips.push(T(`化忌也冲对面的${palN(oc)}（${oc.palaceDesc}）：这方面也一起留意`, `Ji also pushes against the opposite ${palN(oc)} (${oc.palaceDesc}): keep an eye on that too`));
       cards.push({
+        id: "zw-ji",
         kind: "fix", tag: T("生年化忌", "Natal Ji"), title: T(`化忌在${palN(jc)}：${jp[0][0]}`, `Ji in the ${palN(jc)}: ${jp[0][1]}`), short: T(`化忌在${palN(jc)}`, `Ji in ${palN(jc)}`),
         basis: T(`生年四化：${ji.starName}化忌，落在${palN(jc)}（${brN(jc)}，管${jc.palaceDesc}）。化忌所在的宫，传统上是这辈子要多用心的“功课”`,
                  `natal transformations: ${nm(ji.starName)} turns Ji in the ${palN(jc)} (${brN(jc)}, ${jc.palaceDesc}). Tradition treats the Ji palace as a lifelong lesson`),
@@ -329,6 +376,7 @@
       if (xian.length) tips.push(T(`${majorsN(xian)}落陷：长处发挥得少、短处更明显，更要靠后天修`, `${majorsN(xian)} ${xian.length > 1 ? "are" : "is"} weak (Xian) here: the strengths show less and the blind spots more, so work on them`));
       if (eff.borrowed) tips.push(T(`命宫没有主星：${t2(AREA_TIP.ming)}`, `No major star in the Ming palace: ${t2(AREA_TIP.ming)}`));
       cards.push({
+        id: "zw-ming",
         kind: "fix", tag: T("命宫主星", "Ming palace stars"), title: T(`命宫${majorsN(eff.list)}：性格上的短处`, `Ming palace ${majorsN(eff.list)}: blind spots`), short: T(`命宫${majorsN(eff.list)}`, `Ming ${majorsN(eff.list)}`),
         basis: T(`命宫在${brN(mg)}，主星${majorsN(eff.list)}${eff.borrowed ? "（命宫没有主星，借对宫）" : ""}；亮度：${eff.list.map(s => starN(s) + (ZW.BRIGHT_LABEL[s.bright] || [""])[0]).join("、")}`,
                  `Ming palace in ${brN(mg)}, stars ${majorsN(eff.list)}${eff.borrowed ? " (empty, so borrowed from the opposite palace)" : ""}; brightness: ${eff.list.map(s => `${starN(s)} ${(ZW.BRIGHT_LABEL[s.bright] || ["", ""])[1]}`).join(", ")}`),
@@ -342,10 +390,11 @@
       .sort((x, y) => y.sha.length - x.sha.length || (y.c.isMing ? 1 : 0) - (x.c.isMing ? 1 : 0)).slice(0, 3);
     for (const { c, sha } of shaCells) {
       cards.push({
+        id: "zw-sha-" + c.palaceId,
         kind: "fix", tag: T("煞星", "Malefic stars"), title: T(`${palN(c)}见${sha.map(s => s.zh).join("、")}`, `${sha.map(s => s.en).join(", ")} in the ${palN(c)}`), short: T(`${palN(c)}见煞`, `malefics in ${palN(c)}`),
         basis: T(`${palN(c)}（${brN(c)}，管${c.palaceDesc}）里有煞星${sha.map(s => s.zh).join("、")}`, `the ${palN(c)} (${brN(c)}, ${c.palaceDesc}) holds ${sha.map(s => s.en).join(", ")}`),
         tips: [T(`“${c.palaceDesc}”方面容易有冲突或波折，多一分小心`, `Expect more friction or setbacks in ${c.palaceDesc} — take a little extra care`),
-               ...sha.map(s => T(`${s.zh}：${SHA_TIP[s.id][0][0]}——${SHA_TIP[s.id][1][0]}`, `${s.en}: ${SHA_TIP[s.id][0][1]} — ${SHA_TIP[s.id][1][1]}`))]
+               ...sha.map(s => { const st = shaTipOf(s); return T(`${s.zh}：${st[0][0]}——${st[1][0]}`, `${s.en}: ${st[0][1]} — ${st[1][1]}`); })]
       });
     }
 
@@ -353,6 +402,7 @@
     const empty = cells.filter(c => !c.majors.length && !c.isMing);
     if (empty.length) {
       cards.push({
+        id: "zw-empty",
         kind: "info", tag: T("空宫", "Empty palaces"), title: T(`没有主星的宫：${empty.map(palN).join("、")}`, `Palaces without a major star: ${empty.map(palN).join(", ")}`),
         short: T(`空宫 ${empty.length} 个`, `${empty.length} empty`),
         basis: T("这几宫里没有十四主星，传统上借对宫的主星来看", "no major star sits in these palaces; tradition reads them through the opposite palace"),
@@ -361,25 +411,29 @@
       });
     }
 
-    // ⑤ 关键宫主星落陷（命宫的写在命宫卡片里）
-    const xianRows = KEY_PALACES.filter(p => p !== "ming").map(p => zw.byPalace[p]).map(c => ({ c, xs: c.majors.filter(s => s.bright === "X") })).filter(x => x.xs.length);
+    // ⑤ 关键宫主星落陷（含空宫借对宫弱星；命宫的写在命宫卡片里）
+    const xianRows = KEY_PALACES.filter(p => p !== "ming").map(p => zw.byPalace[p]).map(c => {
+      const em = zw.effectiveMajors(c);
+      return { c, borrowed: em.borrowed, xs: em.list.filter(s => s.bright === "X") };
+    }).filter(x => x.xs.length);
     if (xianRows.length) {
       cards.push({
+        id: "zw-xian",
         kind: "fix", tag: T("主星落陷", "Weak stars"), title: T(`主星落陷：${xianRows.map(x => palN(x.c)).join("、")}`, `Weak (Xian) stars: ${xianRows.map(x => palN(x.c)).join(", ")}`),
         short: T(`落陷 ${xianRows.length} 宫`, `${xianRows.length} weak`),
-        basis: T("星的亮度分庙、旺、得、利、平、陷；“陷”是这颗星的力量发挥不出来", "star brightness runs from Miao (peak) to Xian (weak); Xian means the star can't show its strength"),
-        tips: xianRows.map(({ c, xs }) => T(`${palN(c)}的${majorsN(xs)}落陷：“${c.palaceDesc}”方面先天力量弱，要靠后天多用心——${AREA_TIP[c.palaceId][0]}`,
-                                            `${majorsN(xs)} weak in the ${palN(c)}: ${c.palaceDesc} takes more effort; ${AREA_TIP[c.palaceId][1]}`))
+        basis: T("星的亮度分庙、旺、得、利、平、陷；“陷”是这颗星的力量发挥不出来（空宫借对宫时一并参看）", "star brightness runs from Miao (peak) to Xian (weak); Xian means the star can't show its strength (borrowed stars included for empty palaces)"),
+        tips: xianRows.map(({ c, borrowed, xs }) => T(`${palN(c)}${borrowed ? "（借对宫）" : ""}的${majorsN(xs)}落陷：“${c.palaceDesc}”方面先天力量弱，要靠后天多用心——${AREA_TIP[c.palaceId][0]}`,
+                                            `${majorsN(xs)} weak in the ${palN(c)}${borrowed ? " (borrowed)" : ""}: ${c.palaceDesc} takes more effort; ${AREA_TIP[c.palaceId][1]}`))
       });
     }
     return cards;
   }
 
   // ---------- 用长补短、这十年 ----------
-  function plusPart(ch) {
+  function plusPart(ch, ms = Date.now()) {
     const a = ch.an, d = a.dmEl, zw = ch.zw, cards = [];
-    const fv = e => (a.fav.includes(e) ? 1 : a.avoid.includes(e) ? -1 : 0);
-    const fn = x => (x > 0 ? T("喜用", "favourable") : x < 0 ? T("忌神", "unfavourable") : T("平", "neutral"));
+    const fv = e => favScoreOf(a, e);
+    const fn = x => (x >= 1 ? T("喜用", "favourable") : x > 0 ? T("次喜", "secondarily favourable") : x < 0 ? T("忌神", "unfavourable") : T("平", "neutral"));
 
     // ① 盘里的强项
     const rels = a.fav.map(e => CAL.relOf(d, e));
@@ -405,15 +459,16 @@
       }
     }
     cards.push({
+      id: "strengths",
       kind: "good", tag: T("用长补短", "Use your strengths"), title: T("盘里的强项：可以借力的地方", "Strengths in your chart to lean on"), short: T("强项", "strengths"),
       basis: zw ? T("八字的喜用神对应的十神；紫微的化禄、化权、化科、禄存、天魁天钺、左辅右弼落在哪一宫", "the ten gods behind your favourable elements; where Zi Wei's Lu, Quan, Ke, Lu Cun, Tian Kui / Tian Yue and Zuo Fu / You Bi fall")
                 : T("八字的喜用神对应的十神", "the ten gods behind your favourable elements"),
       tips: good
     });
 
-    // ② 这十年：八字大运 + 紫微大限
+    // ② 这十年：八字大运（按节）+ 紫微大限（按农历年虚岁，与 fortune.js / ask.js 一致）
     const tips = [], basis = [];
-    const dy = ch.luck && ch.luck.at(Date.now());
+    const dy = ch.luck && ch.luck.at(ms);
     if (dy) {
       const se = CAL.stemEl(dy.p.stem), be = CAL.BRANCH_EL[dy.p.branch], f = (fv(se) + fv(be)) / 2;
       const y1 = new Date(dy.from).getFullYear(), y2 = new Date(dy.to).getFullYear();
@@ -430,51 +485,59 @@
                     `Next luck pillar ${CAL.gzText(nx.p)} (from ${new Date(nx.from).getFullYear()}): ${g > 0 ? "leans favourable" : g < 0 ? "leans unfavourable — build a cushion beforehand" : "about even"}`));
       }
     }
-    const dc = zw && zw.cells.find(c => c.inDaxian);
+    const tzName = ch.place && ch.place.tz;
+    const Lnow = zw ? F.lunarOn(new Date(ms), tzName) : null;
+    const ageNow = Lnow ? Lnow.year - zw.lunarYear + 1 : null;
+    const dc = zw && ageNow != null ? (zw.cells.find(c => ageNow >= c.daxian[0] && ageNow <= c.daxian[1]) || null) : null;
     if (dc) {
-      basis.push(T(`紫微大限在${palN(dc)}（虚岁 ${dc.daxian[0]}–${dc.daxian[1]}，宫干${dc.stemZh}）`, `Zi Wei decade in the ${palN(dc)} (ages ${dc.daxian[0]}–${dc.daxian[1]}, palace stem ${dc.stemPy})`));
+      basis.push(T(`紫微大限在${palN(dc)}（虚岁 ${dc.daxian[0]}–${dc.daxian[1]}，当前虚岁 ${ageNow}，按农历年计，宫干${dc.stemZh}）`, `Zi Wei decade in the ${palN(dc)} (ages ${dc.daxian[0]}–${dc.daxian[1]}, current lunar age ${ageNow}, palace stem ${dc.stemPy})`));
       tips.push(T(`紫微大限走到${palN(dc)}：这十年“${dc.palaceDesc}”的事是重点`, `Your Zi Wei decade is in the ${palN(dc)}: ${dc.palaceDesc} is this decade's theme`));
       const jiIn = [...dc.majors, ...dc.minors].filter(s => s.hua && s.hua.key === "ji"), shaIn = dc.minors.filter(s => s.kind === "warn");
       const helpIn = dc.minors.filter(s => ["lucun", "tiankui", "tianyue", "zuofu", "youbi"].includes(s.id)).concat([...dc.majors, ...dc.minors].filter(s => s.hua && s.hua.key === "lu"));
       if (jiIn.length) tips.push(T(`这一宫有生年化忌（${jiIn.map(s => s.zh).join("、")}）：这十年这方面更要用心`, `This palace holds the natal Ji (${jiIn.map(starN).join(", ")}): give this area extra care this decade`));
       if (shaIn.length) tips.push(T(`这一宫有煞星${shaIn.map(s => s.zh).join("、")}：多一分小心`, `This palace holds ${shaIn.map(s => s.en).join(", ")}: take a little extra care`));
       if (helpIn.length) tips.push(T(`这一宫有${[...new Set(helpIn.map(s => s.zh))].join("、")}：可以借力`, `This palace holds ${[...new Set(helpIn.map(starN))].join(", ")}: help is at hand`));
-      // 大限四化：宫干起四化，看化禄、化忌进哪一宫
-      const hua = ZW.SIHUA[dc.stem], where = id => zw.majorPos[id] != null ? zw.majorPos[id] : zw.minorPos[id];
+      // 大限四化：按所选四化派别起四化，看化禄、化忌进哪一宫
+      const sihuaTab = (ZW.SIHUA_SCHOOLS && ZW.SIHUA_SCHOOLS[zw.sihuaSchool]) || ZW.SIHUA;
+      const hua = sihuaTab[dc.stem], where = id => zw.majorPos[id] != null ? zw.majorPos[id] : zw.minorPos[id];
       const lb = where(hua[0]), jb = where(hua[3]);
       if (lb != null) tips.push(T(`大限化禄（${starIdN(hua[0])}）进${palN(zw.cells[lb])}：这十年的机会多在“${zw.cells[lb].palaceDesc}”`, `Decade Lu (${starIdN(hua[0])}) enters the ${palN(zw.cells[lb])}: this decade's openings lie in ${zw.cells[lb].palaceDesc}`));
       if (jb != null) tips.push(T(`大限化忌（${starIdN(hua[3])}）进${palN(zw.cells[jb])}：这十年“${zw.cells[jb].palaceDesc}”方面多留心`, `Decade Ji (${starIdN(hua[3])}) enters the ${palN(zw.cells[jb])}: watch ${zw.cells[jb].palaceDesc} this decade`));
     }
     if (!dy && !ch.gender) tips.push(T("在第 1 步选了性别，才能排大运和紫微大限。", "Choose a gender in step 1 to see the luck pillars and Zi Wei decades."));
-    if (tips.length) cards.push({ kind: "info", tag: T("这十年", "This decade"), title: T("这十年的重点", "This decade's focus"), short: T("这十年", "this decade"), basis: basis.join(T("；", "; ")), tips });
+    if (tips.length) cards.push({ id: "decade", kind: "info", tag: T("这十年", "This decade"), title: T("这十年的重点", "This decade's focus"), short: T("这十年", "this decade"), basis: basis.join(T("；", "; ")), tips });
     return cards;
   }
 
-  // ---------- 每天先做的几件事（从上面各张卡片里挑最容易做到的） ----------
+  // ---------- 每天先做的几件事（按稳定 id 选取，不依赖文案字符串） ----------
   function dailyList(ch, bz, zwCards) {
     const a = ch.an, f0 = a.fav[0], ask = A(), out = [];
     const src = (sys, what) => T(`${sys} · ${what}`, `${sys} · ${what}`);
     const BZ = T("八字", "BaZi"), ZWN = T("紫微", "Zi Wei");
     out.push({ text: t2(EL_HABIT[f0][0]), src: src(BZ, T(`补${el(f0)}`, `add ${el(f0)}`)) });
     out.push({ text: T(`每天穿戴或随身用一点${ask.EL_COLOR[f0][0].split("、")[0]}`, `Wear or carry a little ${ask.EL_COLOR[f0][1].split(", ")[0]} each day`), src: src(BZ, T(`补${el(f0)}`, `add ${el(f0)}`)) });
-    const th = bz.find(c => c.tag === T("调候", "Climate balance"));
+    const th = bz.find(c => c.id === "climate");
     out.push(th ? { text: th.tips[0], src: src(BZ, T("调候", "climate")) } : { text: t2(EL_TIME[f0]).split(T("：", ": "))[0], src: src(BZ, T(`补${el(f0)}`, `add ${el(f0)}`)) });
-    const ten = bz.find(c => c.tag === T("十神", "Ten gods")) || bz.find(c => c.tag === T("身强身弱", "Day Master strength") && c.kind === "fix");
+    const ten = bz.find(c => c.id && c.id.startsWith("ten-")) || bz.find(c => c.id === "strength" && c.kind === "fix");
     if (ten) out.push({ text: ten.tips[0], src: src(BZ, ten.short) });
     if (zwCards) {
-      const ji = zwCards.find(c => c.tag === T("生年化忌", "Natal Ji"));
+      const ji = zwCards.find(c => c.id === "zw-ji");
       if (ji) out.push({ text: ji.tips[0], src: src(ZWN, ji.short) });
-      const mg = zwCards.find(c => c.tag === T("命宫主星", "Ming palace stars"));
+      const mg = zwCards.find(c => c.id === "zw-ming");
       const s = ch.zw.effectiveMajors(ch.zw.byPalace.ming).list.find(x => STAR_WEAK[x.id]);
       if (mg && s) { const fx = t2(STAR_WEAK[s.id][1]); out.push({ text: fx.charAt(0).toUpperCase() + fx.slice(1), src: src(ZWN, mg.short) }); }
     }
     return out.slice(0, 6);
   }
 
-  function build(ch) {
-    const bazi = baziPart(ch), ziwei = ziweiPart(ch), plus = plusPart(ch);
+  function build(ch, ms = Date.now(), opts = {}) {
+    const bazi = baziPart(ch, opts), ziwei = ziweiPart(ch), plus = plusPart(ch, ms);
+    const southFlipMonth = !!(ch.zw && ch.zw.southFlipMonth);
+    const southNote = ch.sh === "flip"
+      ? T("月柱对调模式同时把紫微斗数的出生月也加了六个月（命宫、身宫和辅弼位置随之改变）。", "Flip-month mode also shifts the Zi Wei birth month by six months (moving Ming, Body, Zuo Fu and You Bi).")
+      : null;
     // south：南半球出生时，三种算法各自的喜用和调候（页面上说明用的是哪一种、别的算法差在哪里）
-    return { bazi, ziwei, plus, daily: dailyList(ch, bazi, ziwei), south: ch.shAlt ? { sh: ch.sh, alts: ch.shAlt } : null };
+    return { bazi, ziwei, plus, daily: dailyList(ch, bazi, ziwei), south: ch.shAlt ? { sh: ch.sh, alts: ch.shAlt, southFlipMonth, note: southNote } : null };
   }
 
   window.GEPRemedy = { build, EL_TIME, EL_FOOD, EL_HABIT, EL_AVOID, TEN, JI_PAL, JI_STAR, STAR_WEAK, SHA_TIP, AREA_TIP };

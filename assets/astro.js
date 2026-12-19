@@ -34,6 +34,20 @@
   }
   // J2000 → 某天：黄经总岁差（度）
   const precession = t => (5029.0966 * t + 1.11113 * t * t) / 3600;
+  // J2000 黄道直角坐标 (x, y, z) → 某天的平黄道、平春分点：黄经、黄纬（度）。Meeus 第 21 章式 21.5–21.7（起始历元 J2000，T = 0）：
+  //   η = 两个黄道的夹角，Π = 交线的黄经，p = 黄经总岁差。黄纬高的天体（冥王星轨道倾角 17°、水星 7°）
+  //   用三维旋转比直接给黄经加 p 准（1800–2100 年差十几角秒）；黄纬为 0 时两者完全一样
+  function precessEcliptic(x, y, z, t) {
+    const s = 1 / 3600, t2 = t * t, t3 = t2 * t;
+    const eta = (47.0029 * t - 0.03302 * t2 + 0.000060 * t3) * s;
+    const Pi = 174.876384 + (-869.8089 * t + 0.03536 * t2) * s;
+    const p = (5029.0966 * t + 1.11113 * t2 - 0.000006 * t3) * s;
+    const ce = cos(eta), se = sin(eta), cP = cos(Pi), sP = sin(Pi);
+    const u = sP * x - cP * y;                  // r·cosβ0·sin(Π − λ0)
+    const A = ce * u - se * z, B = cP * x + sP * y, C = ce * z + se * u;
+    const r = Math.hypot(x, y, z) || 1;
+    return { lon: norm(p + Pi - Math.atan2(A, B) * DEG), lat: Math.asin(Math.max(-1, Math.min(1, C / r))) * DEG, r };
+  }
 
   // ---------- 月亮（Meeus 第 47 章）----------
   // 每项 [D, M, M′, F, 系数（10⁻⁶ 度）]
@@ -105,14 +119,15 @@
             (co * sO + so * cO * cI) * xp + (-so * sO + co * cO * cI) * yp,
             so * sI * xp + co * sI * yp];
   }
-  function planetLongitude(name, jde) {   // 地心黄经（J2000 → 当天平春分点，没加章动），含光行时
+  // 地心黄经、黄纬、距离（J2000 → 当天平黄道、平春分点，三维岁差旋转，没加章动），含光行时
+  function planetEcliptic(name, jde) {
     const t = cent(jde), E = helio("earth", t);
     let P = helio(name, t);
     const d0 = Math.hypot(P[0] - E[0], P[1] - E[1], P[2] - E[2]);
     P = helio(name, cent(jde - 0.0057755183 * d0));
-    const x = P[0] - E[0], y = P[1] - E[1];
-    return norm(Math.atan2(y, x) * DEG + precession(t));
+    return precessEcliptic(P[0] - E[0], P[1] - E[1], P[2] - E[2], t);
   }
+  const planetLongitude = (name, jde) => planetEcliptic(name, jde).lon;   // 地心黄经（当天平春分点，没加章动）
 
   // ---------- 某个时刻所有天体的视黄经（当天真春分点）----------
   const BODY_ORDER = ["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"];
@@ -136,14 +151,28 @@
   }
 
   // ---------- 上升点、天顶、宫位 ----------
+  // 格林尼治平恒星时（度，IAU 1982），jd 为世界时
+  const gmstDeg = jd => { const t = cent(jd); return norm(280.46061837 + 360.98564736629 * (jd - 2451545) + 0.000387933 * t * t - t * t * t / 38710000); };
+  // highLatWarning：|纬度| ≥ 58°（例如北欧、阿拉斯加）时上升点一天里走得很不均匀，宫位制容易失真
   function angles(ms, lat, lng) {
-    const jd = jdUT(ms), jde = jdeOf(ms), nu = nutation(jde), t = cent(jd);
-    const gmst = norm(280.46061837 + 360.98564736629 * (jd - 2451545) + 0.000387933 * t * t - t * t * t / 38710000);
+    const jd = jdUT(ms), jde = jdeOf(ms), nu = nutation(jde);
+    const gmst = gmstDeg(jd);
     const ramc = norm(gmst + nu.dpsi * cos(nu.eps) + lng), eps = nu.eps;
     const mc = norm(Math.atan2(sin(ramc), cos(ramc) * cos(eps)) * DEG);
     const asc = norm(Math.atan2(cos(ramc), -(sin(ramc) * cos(eps) + Math.tan(lat * RAD) * sin(eps))) * DEG);
-    return { ramc, mc, asc, eps, lat };
+    return { ramc, mc, asc, eps, lat, highLatWarning: lat != null && Math.abs(lat) >= 58 };
   }
+  // 太阳的地平高度（度）：视黄经 → 赤经赤纬，再用当地视恒星时和纬度（南半球纬度是负数，公式照样成立）；缺经纬度返回 null
+  function sunAltitude(ms, lat, lng) {
+    if (!(typeof lat === "number" && Number.isFinite(lat) && typeof lng === "number" && Number.isFinite(lng))) return null;
+    const jd = jdUT(ms), jde = jdeOf(ms), nu = nutation(jde), eps = nu.eps, lam = CAL.sunLongitude(jde);
+    const ra = norm(Math.atan2(cos(eps) * sin(lam), cos(lam)) * DEG), dec = Math.asin(sin(eps) * sin(lam)) * DEG;
+    const lst = norm(gmstDeg(jd) + nu.dpsi * cos(eps) + lng);
+    const s = sin(lat) * sin(dec) + cos(lat) * cos(dec) * cos(lst - ra);
+    return Math.asin(Math.max(-1, Math.min(1, s))) * DEG;
+  }
+  // 日生 / 夜生（占星的 sect）：太阳在地平线以上 = "day"
+  const sectOf = alt => alt == null ? null : alt > 0 ? "day" : "night";
   const raToLon = (ra, eps) => norm(Math.atan2(sin(ra), cos(ra) * cos(eps)) * DEG);
   // 普拉西度制：11、12 宫按上半弧的 1/3、2/3，2、3 宫按下半弧；极圈内求不出来时返回 null
   function placidus(a) {
@@ -172,10 +201,27 @@
     return [...c, ...c.map(v => v + 180)].map(norm);
   }
   const wholeSign = a => Array.from({ length: 12 }, (_, i) => norm(Math.floor(a.asc / 30) * 30 + i * 30));
+  // 宫头必须按黄经顺序一圈排下来：每一宫宽度在 0°–180° 之间，加起来正好 360°
+  function cuspsMonotonic(c) {
+    if (!Array.isArray(c) || c.length !== 12 || c.some(v => !Number.isFinite(v))) return false;
+    let sum = 0;
+    for (let i = 0; i < 12; i++) {
+      const w = norm(c[(i + 1) % 12] - c[i]);
+      if (w <= 0 || w >= 180) return false;
+      sum += w;
+    }
+    return Math.abs(sum - 360) < 1e-6;
+  }
+  // 普拉西度制求不出来（极圈内）或求出来的宫头顺序不对（高纬度时可能），改用波菲利制：fallback = true
   function houses(a, system = "placidus") {
-    if (system === "whole") return { system: "whole", cusps: wholeSign(a) };
-    if (system === "placidus") { const p = placidus(a); if (p) return { system: "placidus", cusps: p }; }
-    return { system: "porphyry", cusps: porphyry(a), fallback: system === "placidus" };
+    const highLatWarning = !!(a && a.lat != null && Math.abs(a.lat) >= 58);
+    if (system === "whole") return { system: "whole", cusps: wholeSign(a), highLatWarning };
+    if (system === "placidus") {
+      const p = placidus(a);
+      if (p && cuspsMonotonic(p)) return { system: "placidus", cusps: p, highLatWarning };
+      return { system: "porphyry", cusps: porphyry(a), fallback: true, fallbackReason: "polar_or_nonmono", highLatWarning };
+    }
+    return { system: "porphyry", cusps: porphyry(a), fallback: false, highLatWarning };
   }
   function houseOf(lon, cusps) {   // 1–12
     for (let i = 0; i < 12; i++) {
@@ -240,7 +286,8 @@
     const ra = 201.29824, dec = -11.16133, e = 23.4392911;
     return norm(Math.atan2(sin(ra) * cos(e) + Math.tan(dec * RAD) * sin(e), cos(ra)) * DEG);
   })();
-  const jiaoStart = jde => norm(SPICA_LON2000 + precession(cent(jde)));   // 角宿起点（当天黄经）
+  // 角宿起点（当天黄经）：岁差 + 章动，和 lonAt() 的视黄经（当天真春分点）同一个参照系（以前少了章动，差约 17″）
+  const jiaoStart = jde => norm(SPICA_LON2000 + precession(cent(jde)) + nutation(jde).dpsi);
   function xiuOf(lon, jde) {
     const q = norm(lon - jiaoStart(jde)) * XIU_TOTAL / 360;
     let i = 27; while (i > 0 && XIU_START[i] > q) i--;
@@ -303,18 +350,20 @@
       const g = gongOf(lon, jde, sidereal), x = xiuOf(lon, jde), b = p.bodies[k];
       bodies[k] = { lon, gong: g, xiu: x, retro: k === "luohou" || k === "jidu" ? true : !!(b && b.retro), dignity: dignityOf(k, g.branch) };
     }
-    let ming = null, shen = null;
+    let ming = null, shen = null, sunAlt = null;
     if (lat != null && lng != null) {
       const a = angles(ms, lat, lng), g = gongOf(a.asc, jde, sidereal), x = xiuOf(a.asc, jde);
       ming = { lon: a.asc, gong: g, xiu: x, lord: GONG_LORD[g.branch], duLord: RULER_BODY[x.ruler] };
+      sunAlt = sunAltitude(ms, lat, lng);
     }
     const mg = bodies.moon.gong;
     shen = { branch: mg.branch, lord: GONG_LORD[mg.branch] };   // 身宫：太阴所在的宫
     const houseOfBranch = br => ming ? ((ming.gong.branch - br + 12) % 12) : null;   // 0 = 命宫
-    return { jde, sidereal, newLuoJi: !!opt.newLuoJi, bodies, ming, shen, houseOfBranch };
+    return { jde, sidereal, newLuoJi: !!opt.newLuoJi, bodies, ming, shen, houseOfBranch, sunAlt, sect: sectOf(sunAlt) };
   }
 
   // ---------- 本命盘 ----------
+  // 有经纬度时多给 sunAlt（出生时太阳的地平高度）和 sect（"day" 日生 / "night" 夜生）
   function natal(ms, lat, lng, system = "placidus") {
     const p = positions(ms), a = lat != null && lng != null ? angles(ms, lat, lng) : null;
     const h = a ? houses(a, system) : null;
@@ -322,12 +371,13 @@
     for (const n of BODY_ORDER) pts[n] = p.bodies[n].lon;
     pts.node = p.bodies.trueNode.lon;
     if (a) { pts.asc = a.asc; pts.mc = a.mc; }
-    return { ms, pos: p, angles: a, houses: h, pts, aspects: natalAspects(pts) };
+    const sunAlt = a ? sunAltitude(ms, lat, lng) : null;
+    return { ms, pos: p, angles: a, houses: h, pts, aspects: natalAspects(pts), sunAlt, sect: sectOf(sunAlt) };
   }
 
   window.GEPAstro = {
-    norm, angDiff, jdUT, jdeOf, nutation, precession, moonLongitude, lunarNode, lunarApogee, planetLongitude, positions,
-    angles, houses, houseOf, SIGNS, SIGNS_EN, SIGN_GLYPH, signOf, signName, degText, posText, BODY_ORDER, BODY_NAMES, bodyName, glyph,
+    norm, angDiff, jdUT, jdeOf, nutation, precession, precessEcliptic, moonLongitude, lunarNode, lunarApogee, planetLongitude, planetEcliptic, positions,
+    angles, houses, houseOf, sunAltitude, sectOf, SIGNS, SIGNS_EN, SIGN_GLYPH, signOf, signName, degText, posText, BODY_ORDER, BODY_NAMES, bodyName, glyph,
     ASPECTS, aspectBetween, natalAspects, natal,
     XIU, XIU_TOTAL, XIU_START, SPICA_LON2000, jiaoStart, xiuOf, ziqiLongitude, gongOf, signToBranch, GONG_NAMES, GONG_LORD,
     QZ_HOUSES, QZ_BODIES, RULER_BODY, DIGNITY, dignityOf, qizheng

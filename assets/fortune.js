@@ -76,7 +76,9 @@
   }
 
   // ---------- 排盘 ----------
-  // opt = { solar（真太阳时）, zi（"23" / "0"）, sidereal（七政四余恒星制）, newLuoJi, houseSys }
+  // opt = { solar（真太阳时）, zi（"23" / "0"）, sidereal（七政四余恒星制）, newLuoJi, houseSys, sh（南半球算法）, sihuaSchool（紫微四化派别，默认 "sanhe"） }
+  // 结果多给：dstInfo（出生时是不是夏令时、钟点有没有落在拨钟的重复 / 空档）、hourEdge（离最近的时辰交界几分钟，按排时柱用的时间）、
+  //   climateZone（出生地气候带）、noHourRange（不知道时辰时，十二个时辰逐个排的强弱、喜用神变化）
   function buildChart(m, opt = {}) {
     if (!m) return { error: T("请先填出生资料", "Enter birth details first") };
     if (!m.date) return { error: T("请填出生日期", "Enter the birth date") };
@@ -88,30 +90,57 @@
     const b0 = CAL.bazi({ y, m: mo, d, h: hh, mi, tz: pl.tz, lng: pl.lng, trueSolar: opt.solar !== false && pl.lng != null, zi: opt.zi || "23", noHour: m.noTime });
     // 南半球出生：按 opt.sh 选的算法（不对调 / 月柱对调 / 只按当地季节看冷暖）。月柱对调时整页都用对调后的四柱（大运也跟着），
     // b.pillarsStd 留着原来的四柱；shAlt 是三种算法各自的分析，给页面并排列出来
-    const sc = CAL.southChart(b0, pl.south, opt.sh);
+    const sc = CAL.southChart(b0, pl.south, opt.sh, { lat: pl.lat });
     const b = sc.sh === "flip" ? { ...b0, pillars: sc.pillars, pillarsStd: b0.pillars } : b0;
     const an = sc.an;
     let zw = null, zwLunar = b.lunar;
     if (!m.noTime) {
-      const zd = new Date(b.solarMs + (b.lateZi && opt.zi !== "0" ? DAY : 0));
-      zwLunar = CAL.lunarFromDate(zd.getUTCFullYear(), zd.getUTCMonth() + 1, zd.getUTCDate());
-      zw = ZW.computeChart({ lunar: zwLunar, hourBranch: b.pillars.hour.branch, gender: m.gender, southFlipMonth: sc.sh === "flip" });
+      // 紫微用日柱那一天的农历（真太阳时、23 点换日都算进去）：calendar.js 的 solarLunar；旧版 calendar.js 没有时照原来的算法
+      if (b0.solarLunar) zwLunar = b0.solarLunar;
+      else {
+        const zd = new Date(b.solarMs + (b.lateZi && opt.zi !== "0" ? DAY : 0));
+        zwLunar = CAL.lunarFromDate(zd.getUTCFullYear(), zd.getUTCMonth() + 1, zd.getUTCDate());
+      }
+      zw = ZW.computeChart({ lunar: zwLunar, hourBranch: b.pillars.hour.branch, gender: m.gender, southFlipMonth: sc.sh === "flip",
+                             sihuaSchool: opt.sihuaSchool || "sanhe", tz: pl.tz });
     }
     const hasAngles = !m.noTime && pl.lat != null && pl.lng != null;
     const natal = AS.natal(b.utc, hasAngles ? pl.lat : null, hasAngles ? pl.lng : null, opt.houseSys || "placidus");
     const qz = AS.qizheng(b.utc, hasAngles ? pl.lat : null, hasAngles ? pl.lng : null, { sidereal: opt.sidereal !== false, newLuoJi: !!opt.newLuoJi });
     const gy = new Date(b.utc + b.offMin * 60000).getUTCFullYear();
     const baziYear = b.utc < CAL.termMs(gy, 315) ? gy - 1 : gy;
+    // 离最近的时辰交界（1、3、5……23 点，按排时柱用的时间：真太阳时或钟表时间）几分钟；出生时间常是约的，太近就提醒
+    let hourEdge = null;
+    if (!m.noTime && Number.isFinite(b0.solarMs)) {
+      const mins = mod(b0.solarMs, DAY) / 60000, r = mod(mins - 60, 120);
+      hourEdge = Math.round(Math.min(r, 120 - r));
+    }
+    const climateZone = BIRTH.climateZone ? BIRTH.climateZone(pl.lat) : CAL.climateZone ? CAL.climateZone(pl.lat) : null;
+    const noHourRange = m.noTime && CAL.analyzeHourRange
+      ? CAL.analyzeHourRange(b0, { lat: pl.lat, pillars: sc.pillars, localSeason: sc.sh === "season" }) : null;
     return { m, place: pl, opt, b, an, sh: sc.sh, shAlt: sc.alts, zw, zwLunar, natal, qz, hasAngles, baziYear,
-             kua: kuaOf(baziYear, m.gender), luck: luckPillars(b, m.gender), gender: m.gender, noTime: !!m.noTime };
+             kua: kuaOf(baziYear, m.gender), luck: luckPillars(b, m.gender), gender: m.gender, noTime: !!m.noTime,
+             dstInfo: b0.dstInfo || null, hourEdge, climateZone, noHourRange };
   }
 
   // ---------- 某一天（当地时间中午）的干支 ----------
   const localTz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e) { return "UTC"; } };
-  function pillarsOn(dt) {   // dt = 本地 Date
-    return CAL.bazi({ y: dt.getFullYear(), m: dt.getMonth() + 1, d: dt.getDate(), h: 12, mi: 0, tz: localTz(), trueSolar: false }).pillars;
+  // dt 这一刻在时区 tz 的日期 [年, 月, 日]。不传 tz = 浏览器本地日期（和以前完全一样）；时区写错时也退回本地日期
+  function ymdIn(dt, tz) {
+    if (tz) {
+      try { const z = new Date(dt.getTime() + CAL.tzOffsetMin(tz, dt.getTime()) * 60000); return [z.getUTCFullYear(), z.getUTCMonth() + 1, z.getUTCDate()]; }
+      catch (e) { /* 退回本地日期 */ }
+    }
+    return [dt.getFullYear(), dt.getMonth() + 1, dt.getDate()];
   }
-  const lunarOn = dt => CAL.lunarFromDate(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+  // 某一天（那个地方的中午）的四柱。dt = Date；tz 可不传（= 浏览器所在时区）。传了 tz：日期按 dt 在 tz 的日期，中午也按 tz
+  function pillarsOn(dt, tz) {
+    const [y, m, d] = ymdIn(dt, tz);
+    let zone = tz || localTz();
+    if (tz) { try { CAL.tzOffsetMin(tz, dt.getTime()); } catch (e) { zone = localTz(); } }
+    return CAL.bazi({ y, m, d, h: 12, mi: 0, tz: zone, trueSolar: false }).pillars;
+  }
+  const lunarOn = (dt, tz) => { const [y, m, d] = ymdIn(dt, tz); return CAL.lunarFromDate(y, m, d); };
 
   // 话题打分的小工具
   const mkTopics = () => Object.fromEntries(TOPICS.map(k => [k, { v: 0, why: [] }]));
@@ -216,25 +245,29 @@
     }
     return v;
   }
-  function zwPeriod(ch, dt, level) {
+  function zwPeriod(ch, dt, level, tz) {
     const zw = ch.zw; if (!zw) return null;
-    const L = lunarOn(dt), ys = mod(L.year - 4, 10), yb = mod(L.year - 4, 12);
+    const L = lunarOn(dt, tz), ys = mod(L.year - 4, 10), yb = mod(L.year - 4, 12);
+    // 四化表跟本命盘选的派别（默认三合派）
+    const SH = (ZW.SIHUA_SCHOOLS && zw.sihuaSchool && ZW.SIHUA_SCHOOLS[zw.sihuaSchool]) || ZW.SIHUA;
     let ming = yb, stem = ys;
     if (level !== "year") {
       const douJun = mod(yb - (zw.effMonth - 1) + zw.hourBranch, 12);   // 斗君：流年太岁宫起正月，逆数到生月，再顺数到生时
-      const mMing = mod(douJun + L.month - 1, 12), mStem = ((ys % 5) * 2 + 2 + L.month - 1) % 10;
+      // 闰月和 ziwei.js 的本命盘同一个规则：十五日及以前算本月，十六日起算下月
+      const effM = L.leap && L.day > 15 ? (L.month % 12) + 1 : L.month;
+      const mMing = mod(douJun + effM - 1, 12), mStem = ((ys % 5) * 2 + 2 + effM - 1) % 10;
       ming = mMing; stem = mStem;
-      if (level === "day") { ming = mod(mMing + L.day - 1, 12); stem = pillarsOn(dt).day.stem; }
+      if (level === "day") { ming = mod(mMing + L.day - 1, 12); stem = pillarsOn(dt, tz).day.stem; }
     }
     const where = sid => zw.majorPos[sid] != null ? zw.majorPos[sid] : zw.minorPos[sid];
-    const starNm = sid => T((ZW.MAJOR_INFO[sid] || ZW.MINOR_INFO[sid])[0], (ZW.MAJOR_INFO[sid] || ZW.MINOR_INFO[sid])[1].split(" (")[0]);
-    const hua = ZW.SIHUA[stem].map((sid, i) => [["lu", "quan", "ke", "ji"][i], where(sid), starNm(sid)]);
+    const starNm = sid => { const info = ZW.MAJOR_INFO[sid] || ZW.MINOR_INFO[sid] || [sid, sid]; return T(info[0], info[1].split(" (")[0]); };
+    const hua = SH[stem].map((sid, i) => [["lu", "quan", "ke", "ji"][i], where(sid), starNm(sid)]);
     // 大限（流年才看）：大限宫干的四化
     let dx = null, dxHua = [];
     if (level === "year" && ch.gender) {
       const age = L.year - zw.lunarYear + 1;
       dx = zw.cells.find(c => age >= c.daxian[0] && age <= c.daxian[1]) || null;
-      if (dx) dxHua = ZW.SIHUA[dx.stem].map((sid, i) => [["lu", "quan", "ke", "ji"][i], where(sid), starNm(sid)]);
+      if (dx) dxHua = SH[dx.stem].map((sid, i) => [["lu", "quan", "ke", "ji"][i], where(sid), starNm(sid)]);
     }
     const o = mkTopics(), LV = { year: T("流年", "Year"), month: T("流月", "Month"), day: T("流日", "Day") }[level];
     for (const k of TOPICS) {
@@ -321,6 +354,9 @@
         else o.overall.why.push({ v: 0, text: txt });
       }
     }
+    // 10 分钟后的位置（只在相位很准、要说"正在靠近 / 刚过"时才算，按取样时刻缓存；步长短，月亮一天走 13° 也不会跨过精确点）
+    const nextPos = [];
+    const posLater = si => nextPos[si] || (nextPos[si] = AS.positions(samples[si] + 600000).bodies);
     for (let si = 0; si < samples.length; si++) {
       const pos = posList[si], later = si > 0 ? T("（之后）", " (later)") : "";
       for (const mover of cfg.movers) for (const tg of cfg.targets) {
@@ -333,8 +369,15 @@
         const key = mover + tg + hit.id; if (seenA[key]) continue; seenA[key] = true;
         const nature = W_NATURE[mover], val = hit.id === "conj" ? nature[0] : hit.id === "sext" || hit.id === "trine" ? nature[1] : nature[2];
         const adj = (tg === "saturn" || tg === "mars") && val > 0 && hit.id !== "trine" && hit.id !== "sext" ? -0.2 : 0;
-        const txt = T(`行运${AS.bodyName(mover)}${hit.name}本命${AS.bodyName(tg)}${later}`, `Transiting ${AS.bodyName(mover)} ${hit.name} natal ${AS.bodyName(tg)}${later}`);
-        for (const [k, f] of W_POINT_TOPIC[tg] || []) add(o, k, (val + adj) * f * (samples.length > 1 ? 0.7 : 1), txt);
+        // 越接近精确相位分量越重：容许度边上只算 35%，正中算 100%（以前不论远近都一样）
+        const off = Math.abs(d - hit.ang), wOrb = Math.max(0.35, Math.min(1, 1 - off / (orb * 1.25)));
+        let exact = "";
+        if (off <= 0.5) {
+          const d2 = Math.abs(AS.angDiff(posLater(si)[mover].lon, nat.pts[tg])), applying = Math.abs(d2 - hit.ang) < off;
+          exact = T(`（几乎精确，差 ${off.toFixed(1)}°，${applying ? "正在靠近" : "刚过"}）`, ` (near-exact, ${off.toFixed(1)}° off, ${applying ? "applying" : "separating"})`);
+        }
+        const txt = T(`行运${AS.bodyName(mover)}${hit.name}本命${AS.bodyName(tg)}${exact}${later}`, `Transiting ${AS.bodyName(mover)} ${hit.name} natal ${AS.bodyName(tg)}${exact}${later}`);
+        for (const [k, f] of W_POINT_TOPIC[tg] || []) add(o, k, (val + adj) * f * wOrb * (samples.length > 1 ? 0.7 : 1), txt);
       }
     }
     // 内行星逆行（月、日）：水星 = 合同文书，金星 = 感情和花钱，火星 = 冲劲变慢、事情返工
@@ -393,11 +436,19 @@
   // ---------- 择日：某个月里适合搬家、入宅、签约的日子（个人化的简单择日）----------
   const JIANCHU = [["建", "Establish"], ["除", "Remove"], ["满", "Full"], ["平", "Balance"], ["定", "Stable"], ["执", "Initiate"],
                    ["破", "Destruction"], ["危", "Danger"], ["成", "Success"], ["收", "Receive"], ["开", "Open"], ["闭", "Close"]];
-  function pickDays(ch, year, month) {
+  // 天乙贵人（按日干）：甲戊庚牛羊、乙己鼠猴、丙丁猪鸡、壬癸兔蛇、六辛逢马虎；禄神（建禄）：甲寅乙卯、丙戊巳、丁己午、庚申辛酉、壬亥癸子
+  const TIANYI = [[1, 7], [0, 8], [11, 9], [11, 9], [1, 7], [0, 8], [1, 7], [6, 2], [3, 5], [3, 5]];
+  const LUSHEN = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0];
+  // tz 可不传（= 浏览器所在时区，和以前一样）；传了就按那个时区的日期和中午排
+  function pickDays(ch, year, month, tz) {
     const n = new Date(year, month, 0).getDate(), out = [], nat = ch.b.pillars, a = ch.an;
-    const fv = e => a.fav.includes(e) ? 1 : a.avoid.includes(e) ? -1 : 0;
+    const fv = e => a.fav.includes(e) ? 1 : (a.fav2 || []).includes(e) ? 0.5 : a.avoid.includes(e) ? -1 : 0;
+    const dmStem = nat.day.stem, xk = Array.isArray(a.xunkong) ? a.xunkong : [];
+    let useTz = null;
+    if (tz) { try { CAL.tzOffsetMin(tz, Date.now()); useTz = tz; } catch (e) { useTz = null; } }
     for (let d = 1; d <= n; d++) {
-      const dt = new Date(year, month - 1, d, 12), P = pillarsOn(dt), db = P.day.branch, jc = mod(db - P.month.branch, 12);
+      const dt = useTz ? new Date(CAL.localToUtc(year, month, d, 12, 0, useTz)) : new Date(year, month - 1, d, 12);
+      const P = pillarsOn(dt, useTz || undefined), db = P.day.branch, jc = mod(db - P.month.branch, 12);
       const good = [], bad = [];
       let score = 0, avoid = false;
       if (chong(db, P.year.branch)) { avoid = true; bad.push(T("岁破日", "year-breaker day")); }
@@ -411,16 +462,24 @@
       if (ef > 0.2) { score += ef; good.push(T("当天五行是你的喜用", "the day's elements suit you")); }
       if (ef < -0.2) { score += ef * 0.7; bad.push(T("当天五行是你的忌神", "the day's elements don't suit you")); }
       if (he6(db, nat.day.branch) || sanhe(db, nat.day.branch)) { score += 0.4; good.push(T("和你的日支相合", "combines with your day branch")); }
+      // 神煞小加减：天乙贵人、禄神、驿马（利搬迁出行）加一点；日支落在你的旬空（空亡）减一点
+      if (TIANYI[dmStem].includes(db)) { score += 0.3; good.push(T("天乙贵人日", "Heavenly Noble day")); }
+      if (LUSHEN[dmStem] === db) { score += 0.3; good.push(T("禄神日", "Prosperity (Lu) day")); }
+      if (db === YIMA[nat.year.branch % 4] || db === YIMA[nat.day.branch % 4]) { score += 0.2; good.push(T("驿马日（利搬迁、出行）", "Travelling Horse day (good for moving and travel)")); }
+      if (xk.includes(db)) { score -= 0.3; bad.push(T("日支落在你的旬空（空亡）：事情容易落空，重要的事多确认", "the day branch is in your Void (Xun Kong): plans may fall through — double-check")); }
       if (ch.zw) {
-        const zp = zwPeriod(ch, dt, "day"), hv = zp.topics.home.v;
+        const zp = zwPeriod(ch, dt, "day", useTz || undefined), hv = zp.topics.home.v;
         if (hv >= 0.6) { score += 0.5; good.push(T("紫微流日田宅宫好", "Zi Wei daily property palace is good")); }
         if (hv <= -0.6) { score -= 0.5; bad.push(T("紫微流日田宅宫见忌、煞", "Zi Wei daily property palace is afflicted")); }
       }
-      out.push({ date: dt, d, P, jc, jcName: T(JIANCHU[jc][0], JIANCHU[jc][1]), score, avoid, good, bad });
+      // 水星逆行：每天单独看（以前只看 15 号，月初、月底开始或结束的逆行会漏掉）
+      const mercuryRetro = !!AS.positions(dt.getTime()).bodies.mercury.retro;
+      if (mercuryRetro) { score -= 0.2; bad.push(T("水星逆行：签约多核对条款", "Mercury retrograde: read contracts twice")); }
+      out.push({ date: dt, d, P, jc, jcName: T(JIANCHU[jc][0], JIANCHU[jc][1]), score, avoid, good, bad, mercuryRetro });
     }
-    const merc = AS.positions(new Date(year, month - 1, 15).getTime()).bodies.mercury.retro;
+    const mercuryRetroDays = out.filter(x => x.mercuryRetro).map(x => x.d), mercuryRetroAny = mercuryRetroDays.length > 0;
     return { days: out, best: out.filter(x => !x.avoid && x.score >= 1).sort((p, q) => q.score - p.score).slice(0, 6).sort((p, q) => p.d - q.d),
-             avoid: out.filter(x => x.avoid), mercuryRetro: merc };
+             avoid: out.filter(x => x.avoid), mercuryRetro: mercuryRetroAny, mercuryRetroAny, mercuryRetroDays };
   }
 
   // ---------- 个人有利方位（八宅、八字、紫微），不对调 / 南北对调 ----------
@@ -433,13 +492,15 @@
       const cd = flip ? mirror(d) : d, cells = {};
       const r = kuaRole(ch.kua, cd);
       cells.bazhai = r >= 0 ? { v: KUA_ROLE[r][2], text: T(KUA_ROLE[r][0], KUA_ROLE[r][1]) } : null;
-      const el = DIR_EL[cd], f = an.fav.includes(el) ? 1 : an.avoid.includes(el) ? -1 : 0;
-      cells.bazi = { v: f, text: T(`${CAL.elName(el)}${f > 0 ? "（喜）" : f < 0 ? "（忌）" : ""}`, `${CAL.elName(el)}${f > 0 ? " (fav.)" : f < 0 ? " (avoid)" : ""}`) };
+      // 喜用 1、次喜（fav2）0.5、忌 −1，和 baziPeriod 一样
+      const el = DIR_EL[cd], f = an.fav.includes(el) ? 1 : (an.fav2 || []).includes(el) ? 0.5 : an.avoid.includes(el) ? -1 : 0;
+      cells.bazi = { v: f, text: T(`${CAL.elName(el)}${f >= 1 ? "（喜）" : f > 0 ? "（次喜）" : f < 0 ? "（忌）" : ""}`, `${CAL.elName(el)}${f >= 1 ? " (fav.)" : f > 0 ? " (2nd fav.)" : f < 0 ? " (avoid)" : ""}`) };
       if (zd) {
         const tags = [];
         let v = 0;
         if (zd.wealthDirs.includes(d)) { v += 0.8; tags.push(T("财禄", "wealth")); }
         else if (zd.favDirs.includes(d)) { v += 0.5; tags.push(T("吉方", "supportive")); }
+        else if ((zd.helperDirs || []).includes(d)) { v += 0.25; tags.push(T("贵人辅助", "helpers")); }
         if (zd.studyDirs.includes(d)) { v += 0.2; tags.push(T("文昌", "study")); }
         if (zd.jiDir === d) { v -= 1; tags.push(T("化忌", "Ji")); }
         cells.ziwei = { v, text: tags.join(" · ") || "—" };
@@ -478,11 +539,14 @@
       parts.bazhai = v;
     }
     const an = ch.an;   // 人的八字不随房子对调（见 directions）
-    const fv = e => an.fav.includes(e) ? 1 : an.avoid.includes(e) ? -1 : 0;
-    const sv = fv(DIR_EL[cs]) * 1.2, fvv = fv(DIR_EL[cf]) * 0.6;
+    // 喜用 1、次喜（fav2）0.5、忌 −1，和 baziPeriod 一样
+    const fv = e => an.fav.includes(e) ? 1 : (an.fav2 || []).includes(e) ? 0.5 : an.avoid.includes(e) ? -1 : 0;
+    const fS = fv(DIR_EL[cs]), fF = fv(DIR_EL[cf]);
+    const sv = fS * 1.2, fvv = fF * 0.6;
+    const word = (f, zh, en) => f >= 1 ? T("是喜用", "is favourable") : f > 0 ? T("是次喜", "is mildly favourable") : f < 0 ? T("是忌神", "is unfavourable") : T(zh, en);
     parts.bazi = sv + fvv;
-    notes.push({ v: sv, text: T(`坐方五行${CAL.elName(DIR_EL[cs])}${sv > 0 ? "是喜用" : sv < 0 ? "是忌神" : "对八字中性"}`, `Sitting element ${CAL.elName(DIR_EL[cs])} ${sv > 0 ? "is favourable" : sv < 0 ? "is unfavourable" : "is neutral"} for BaZi`) });
-    if (fvv) notes.push({ v: fvv, text: T(`向方五行${CAL.elName(DIR_EL[cf])}${fvv > 0 ? "是喜用" : "是忌神"}`, `Facing element ${CAL.elName(DIR_EL[cf])} ${fvv > 0 ? "is favourable" : "is unfavourable"}`) });
+    notes.push({ v: sv, text: T(`坐方五行${CAL.elName(DIR_EL[cs])}${word(fS, "对八字中性", "is neutral")}`, `Sitting element ${CAL.elName(DIR_EL[cs])} ${word(fS, "对八字中性", "is neutral")} for BaZi`) });
+    if (fvv) notes.push({ v: fvv, text: T(`向方五行${CAL.elName(DIR_EL[cf])}${word(fF, "", "")}`, `Facing element ${CAL.elName(DIR_EL[cf])} ${word(fF, "", "")}`) });
     const zw = ch.zw;
     if (zw) {
       const zm = ZW.matchHouse(zw, { faceDir, sitDir, flip });
@@ -540,6 +604,8 @@
     return out.sort((x, y) => x.orb - y.orb);
   }
   // 最近一次太阳回归（太阳回到出生时的黄经；每年生日前后）
+  // 一致性：本命盘的太阳 = AS.positions → AS.lonAt("sun") = CAL.sunLongitude(AS.jdeOf(ms))（已含章动和光行差，不再另加 dpsi）；
+  //   AS.jdeOf 和 CAL.sunLongitudeAt 用同一个 ΔT 表和同一个年份换算，所以这里求出的回归时刻和出生时的太阳黄经是同一个参照系
   function solarReturn(birthMs, sunLon, nowMs) {
     const Y = 365.2422 * DAY, lonAt = ms => CAL.sunLongitude(AS.jdeOf(ms));
     const solve = k => { let ms = birthMs + k * Y; for (let i = 0; i < 5; i++) ms += AS.angDiff(sunLon, lonAt(ms)) / 0.98565 * DAY; return ms; };
@@ -569,24 +635,35 @@
     // ② 八字：冷暖（调候）
     if (hasB) {
       const wb = warmth(bp.lat), wr = warmth(rp.lat), d = Math.sign(wr - wb);
-      out.warmB = wb; out.warmR = wr;
+      const tropB = Math.abs(bp.lat) < 23.5, tropR = Math.abs(rp.lat) < 23.5;
+      out.warmB = wb; out.warmR = wr; out.tropicalB = tropB; out.tropicalR = tropR;
       const needWarm = a.tiaohou === 1 || a.fav.includes(1), needCool = a.tiaohou === 4 || a.fav.includes(4);
       let v = 0;
       if (d) { if (needWarm) v += d; if (needCool) v -= d; if (a.avoid.includes(1)) v -= d * 0.5; if (a.avoid.includes(4)) v += d * 0.5; }
       v = Math.max(-1, Math.min(1, v));
       const need = needWarm && !needCool ? T("你的八字需要暖（火）", "your chart wants warmth (Fire)") : needCool && !needWarm ? T("你的八字需要润、降温（水）", "your chart wants cooling (Water)") : T("你的八字对冷暖要求不明显", "your chart has no strong need for heat or cold");
+      // 热带没有温带那种冬夏：两地都在热带就直说；一边在热带，提醒冷暖只按纬度粗看；出生地热带而调候被跳过，也说明
+      const tropNote = tropB && tropR ? T("（两地都在热带，四季不明显）", " (both places are tropical, with little seasonal change)")
+        : tropB || tropR ? T(`（${tropB ? "出生地" : "居住地"}在热带，没有温带的冬夏，冷暖只按纬度粗看）`, ` (${tropB ? "your birthplace" : "your home"} is tropical — no temperate winter or summer, so warmth is judged by latitude only)`) : "";
+      const skipNote = a.localSeasonSkipped === "tropical" ? T("；出生地在热带，“按当地季节调候”没有用", "; born in the tropics, so the local-season climate rule was not applied") : "";
       out.items.push({ key: "climate", v,
-        text: !d ? T(`两地冷暖差不多（${warmName(wb)}）：调候没有明显变化`, `Similar climate (${warmName(wb)}): no real change for the climate balance`)
+        text: (!d ? T(`两地冷暖差不多（${warmName(wb)}）：调候没有明显变化`, `Similar climate (${warmName(wb)}): no real change for the climate balance`)
           : T(`出生地${warmName(wb)}，居住地${warmName(wr)}（${d > 0 ? "更暖" : "更冷"}）；${need}，${v > 0 ? "所以换到这里是帮你" : v < 0 ? "所以这里的气候不太帮你" : "影响不大"}`,
-              `Birthplace ${warmName(wb)}, home ${warmName(wr)} (${d > 0 ? "warmer" : "cooler"}); ${need}, ${v > 0 ? "so the move helps" : v < 0 ? "so this climate doesn't help much" : "so little effect"}`) });
+              `Birthplace ${warmName(wb)}, home ${warmName(wr)} (${d > 0 ? "warmer" : "cooler"}); ${need}, ${v > 0 ? "so the move helps" : v < 0 ? "so this climate doesn't help much" : "so little effect"}`)) + tropNote + skipNote });
     }
-    // ③ 南半球流月对调（只对住在南半球的人列出来；主看不对调）
-    if (rp.lat < 0) {
-      const now = new Date(nowMs);
+    // ③ 南半球流月对调（只对住在南半球温带的人列出来；主看不对调）。热带（例如达尔文）没有冬夏可对调：monthsTropical = true，不列
+    if (rp.lat < 0 && Math.abs(rp.lat) < 23.5) out.monthsTropical = true;
+    else if (rp.lat < 0) {
+      // 按居住地时区算“这个月”和每月 15 日中午（浏览器时区和居住地不同时也不会差一个月）
+      const [Y0, M0] = ymdIn(new Date(nowMs), rp.tz);
+      let useTz = null;
+      if (rp.tz) { try { CAL.tzOffsetMin(rp.tz, nowMs); useTz = rp.tz; } catch (e) { useTz = null; } }
       out.months = Array.from({ length: 12 }, (_, i) => {
-        const dt = new Date(now.getFullYear(), now.getMonth() + i, 15, 12), P = pillarsOn(dt), fm = flipMonth(P.year, P.month);
+        const yy = Y0 + Math.floor((M0 - 1 + i) / 12), mm = ((M0 - 1 + i) % 12) + 1;
+        const dt = useTz ? new Date(CAL.localToUtc(yy, mm, 15, 12, 0, useTz)) : new Date(yy, mm - 1, 15, 12);
+        const P = pillarsOn(dt, useTz || undefined), fm = flipMonth(P.year, P.month);
         const tStd = baziPeriod(ch, P.month, "month", dt.getTime()).topics.overall, tFlip = baziPeriod(ch, fm, "month", dt.getTime()).topics.overall;
-        return { dt, std: P.month, flip: fm, season: seasonAt(dt.getMonth() + 1, rp.lat), vStd: tStd.v, vFlip: tFlip.v, tStd, tFlip };
+        return { dt, std: P.month, flip: fm, season: seasonAt(mm, rp.lat), vStd: tStd.v, vFlip: tFlip.v, tStd, tFlip };
       });
     }
     // ④ 紫微：迁移宫（在外地、离乡发展顺不顺）

@@ -48,17 +48,27 @@
      "四柱照常排，冷暖（调候）按月支的季节。大多数命理师这样算。",
      "Pillars as usual; warmth and cold (climate balance) judged by the month branch. What most practitioners do."],
     ["flip", "月柱对调", "Flip the month pillar",
-     "南北半球季节相反，所以月支换成对冲的地支（例如午月换成子月），月干重排；年、日、时柱不变。大运从新的月柱排，紫微斗数的出生月也加六个月。",
-     "Seasons are reversed in the south, so the month branch swaps with its opposite (e.g. a Wu month becomes Zi) and the month stem is redone; year, day and hour stay. Luck pillars run from the new month, and Zi Wei moves the birth month by six."],
+     "南北半球季节相反，所以月支换成对冲的地支（例如午月换成子月），月干重排；年、日、时柱不变。大运从新的月柱排，紫微斗数的出生月也加六个月。热带地区（例如达尔文约南纬 12°、雅加达约南纬 6°）没有温带那种冬夏颠倒，对调的理由弱很多。",
+     "Seasons are reversed in the south, so the month branch swaps with its opposite (e.g. a Wu month becomes Zi) and the month stem is redone; year, day and hour stay. Luck pillars run from the new month, and Zi Wei moves the birth month by six. Tropical places (e.g. Darwin −12°, Jakarta −6°) have no temperate winter/summer to reverse, so the case for flipping is much weaker there."],
     ["season", "只按当地季节看冷暖", "Local season for warmth only",
-     "四柱不变；只有看冷暖（调候）时按出生地真实的季节。例如在澳洲 7 月出生是冬天，调候要火，而不是按午月的夏天要水。",
-     "Pillars unchanged; only the climate balance follows the real local season. Born in July in Australia is winter, so it needs Fire, not the Water a Wu (summer) month would suggest."]
+     "四柱不变；只有看冷暖（调候）时按出生地真实的季节。例如在澳洲 7 月出生是冬天，调候要火，而不是按午月的夏天要水。热带地区（例如达尔文约南纬 12°、雅加达约南纬 6°）没有温带的冬夏，只分干季、雨季，所以不按冬夏对调看冷暖。",
+     "Pillars unchanged; only the climate balance follows the real local season. Born in July in Australia is winter, so it needs Fire, not the Water a Wu (summer) month would suggest. Tropical places (e.g. Darwin −12°, Jakarta −6°) have no temperate winter or summer (just wet and dry seasons), so warmth is not swapped there."]
   ];
   const SOUTH_IDS = SOUTH.map(x => x[0]);
   const southName = id => { const x = SOUTH.find(y => y[0] === id) || SOUTH[0]; return T(x[1], x[2]); };
   const southDesc = id => { const x = SOUTH.find(y => y[0] === id) || SOUTH[0]; return T(x[3], x[4]); };
   const DISTRICTS = () => window.GEP_CN_DISTRICTS || {};
   const num = v => (v === "" || v == null ? NaN : parseFloat(v));
+
+  // 气候带（只按纬度粗分，没算海拔、洋流）：|纬度| < 23.5° 热带，≥ 60° 极地，≥ 50° 高纬，其余温带；纬度不详返回 null
+  // 热带没有温带那种冬夏（例如达尔文 −12°、雅加达 −6°），南半球"按当地季节看冷暖"在热带不适用
+  function climateZone(lat) {
+    const v = typeof lat === "number" ? lat : num(lat);
+    if (!Number.isFinite(v)) return null;
+    const a = Math.abs(v);
+    return a < 23.5 ? "tropical" : a >= 60 ? "polar" : a >= 50 ? "high" : "temperate";
+  }
+  const isTropical = lat => climateZone(lat) === "tropical";
 
   function emptyMember(role = "self", name = "") {
     return { name, role, gender: "", date: "", time: "", noTime: false, place: "", off: "", lng: "", clat: "", south: false,
@@ -102,18 +112,21 @@
       if (!isFinite(off)) return { error: T("请填出生地的时区（例如中国是 +8）", "Enter the birthplace's UTC offset (e.g. +8 for China)") };
       const h = Math.trunc(off), mi = Math.round(Math.abs(off - h) * 60);
       const tz = `UTC${off < 0 ? "-" : "+"}${Math.abs(h)}${mi ? ":" + String(mi).padStart(2, "0") : ""}`;
-      return { tz, lng: isFinite(lng) ? lng : null, lat: isFinite(lat) ? lat : null, south: isFinite(lat) ? lat < 0 : !!m.south,
-               label: m.plabel || T("其他地方", "elsewhere"), src: "custom" };
+      const cl = isFinite(lat) ? lat : null;
+      return { tz, lng: isFinite(lng) ? lng : null, lat: cl, south: isFinite(lat) ? lat < 0 : !!m.south,
+               label: m.plabel || T("其他地方", "elsewhere"), src: "custom", zone: climateZone(cl) };
     }
     const p = placeById(m.place);
     if (!p) return { error: T("出生地不在列表里，请重新选", "Birthplace not found — choose again") };
     const city = T(p[0], p[1]), plng = num(m.plng), plat = num(m.plat);
-    if (isFinite(plng) && plng >= -180 && plng <= 180)
-      return { tz: p[2], lng: plng, lat: isFinite(plat) ? plat : p[5], south: isFinite(plat) ? plat < 0 : p[4],
-               label: m.plabel ? `${city} · ${m.plabel}` : city, src: "precise" };
+    if (isFinite(plng) && plng >= -180 && plng <= 180) {
+      const lat = isFinite(plat) ? plat : p[5];
+      return { tz: p[2], lng: plng, lat, south: isFinite(plat) ? plat < 0 : p[4],
+               label: m.plabel ? `${city} · ${m.plabel}` : city, src: "precise", zone: climateZone(lat) };
+    }
     const ds = DISTRICTS()[p[0]], d = ds && m.dist !== "" && m.dist != null ? ds[Number(m.dist)] : null;
-    if (d) return { tz: p[2], lng: d[2], lat: p[5], south: p[4], label: `${city} · ${T(d[0], d[1])}`, src: "district" };
-    return { tz: p[2], lng: p[3], lat: p[5], south: p[4], label: city, src: "city" };
+    if (d) return { tz: p[2], lng: d[2], lat: p[5], south: p[4], label: `${city} · ${T(d[0], d[1])}`, src: "district", zone: climateZone(p[5]) };
+    return { tz: p[2], lng: p[3], lat: p[5], south: p[4], label: city, src: "city", zone: climateZone(p[5]) };
   }
 
   // 按地名查经纬度（OpenStreetMap Nominatim）：只发送地名，不发送出生日期时间
@@ -125,5 +138,6 @@
     return arr.map(x => ({ name: x.display_name, lat: +x.lat, lng: +x.lon })).filter(x => isFinite(x.lng) && isFinite(x.lat));
   }
 
-  window.GEPBirth = { STORE, PLACES, placeById, emptyMember, normalizeMember, load, save, clear, resolve, geocode, SOUTH, SOUTH_IDS, southName, southDesc };
+  window.GEPBirth = { STORE, PLACES, placeById, emptyMember, normalizeMember, load, save, clear, resolve, geocode, SOUTH, SOUTH_IDS, southName, southDesc,
+                      climateZone, isTropical };
 })();

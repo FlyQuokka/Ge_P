@@ -229,6 +229,34 @@
     if (off2 !== off) t = guess - off2 * 60000;
     return t;
   }
+  // 同上，但多给夏令时信息（澳洲新州 / 维州 / 南澳 / 塔州、新西兰、欧美，以及中国 1986–1991 年的夏令时）：
+  //   status："ok" 正常；"ambiguous" 秋天拨回一小时，这个钟点出现两次；"nonexistent" 春天拨快一小时，这个钟点根本不存在
+  //   utc 永远和 localToUtc() 一样（旧盘不变）；altUtc / altOffMin 是另一种读法（重复的另一次，或按拨钟后时区读）
+  //   offMin 是 utc 那一刻实际用的时差；stdOffMin = 这一年 1 月、7 月两个时差里小的那个（南北半球都成立），isDst = offMin ≠ stdOffMin
+  // 检验方法：把候选的世界时用浏览器时区库（formatToParts）换回当地钟表时间，看能不能对回 y-mo-d h:mi（容许 1 分钟内，
+  //   照顾 1900 年前带秒的地方平时）；切换前后两个时差都对得上 = 重复，都对不上 = 不存在
+  function localToUtcInfo(y, mo, d, h, mi, tz) {
+    const guess = Date.UTC(y, mo - 1, d, h, mi || 0);
+    const utc = localToUtc(y, mo, d, h, mi || 0, tz);
+    const offMin = tzOffsetMin(tz, utc);
+    const H3 = 3 * 3600000;
+    const offBefore = tzOffsetMin(tz, utc - H3), offAfter = tzOffsetMin(tz, utc + H3);
+    const fits = t => Math.abs(t + tzOffsetMin(tz, t) * 60000 - guess) < 60000;
+    let status = "ok", altUtc = null, altOffMin = null;
+    if (offBefore !== offAfter) {
+      const tB = guess - offBefore * 60000, tA = guess - offAfter * 60000;
+      const okB = fits(tB), okA = fits(tA);
+      if (okB && okA) status = "ambiguous";
+      else if (!okB && !okA) status = "nonexistent";
+      if (status !== "ok") {
+        altUtc = Math.abs(utc - tB) < 1000 ? tA : tB;
+        altOffMin = tzOffsetMin(tz, altUtc);
+      }
+    }
+    const stdOffMin = Math.min(tzOffsetMin(tz, Date.UTC(y, 0, 15, 12)), tzOffsetMin(tz, Date.UTC(y, 6, 15, 12)));
+    return { utc, offMin, stdOffMin, isDst: offMin !== stdOffMin, dstMin: offMin - stdOffMin, status, altUtc, altOffMin,
+             offBefore, offAfter, shiftMin: offAfter - offBefore };
+  }
 
   // 均时差（分钟）：真太阳时 = 平太阳时 + 均时差（NOAA 太阳计算器的公式）
   function equationOfTime(jd) {
@@ -255,8 +283,10 @@
   //       noHour（不知道几点出生：只排三柱） }
   function bazi(b) {
     const h = b.noHour ? 12 : b.h, mi = b.noHour ? 0 : (b.mi || 0);
-    const utc = localToUtc(b.y, b.m, b.d, h, mi, b.tz);
-    const offMin = tzOffsetMin(b.tz, utc);
+    // dstInfo：这个钟点当时是不是夏令时、有没有落在拨钟的重复 / 空档里（utc 和以前的 localToUtc 完全一样）
+    const dstInfo = localToUtcInfo(b.y, b.m, b.d, h, mi, b.tz);
+    const utc = dstInfo.utc;
+    const offMin = dstInfo.offMin;
     const jd = jdFromMs(utc);
     // 排日柱、时柱用的时间：钟表时间，或真太阳时（经度 × 4 分钟 + 均时差）
     let solarMs = utc + offMin * 60000, solarNote = null;
@@ -294,11 +324,16 @@
     let prevJie = termMs(gy, jieDeg); if (prevJie > utc) prevJie = termMs(gy - 1, jieDeg);
     let nextJie = termMs(gy, nextDeg); if (nextJie <= utc) nextJie = termMs(gy + 1, nextDeg);
     const nearMin = Math.min(utc - prevJie, nextJie - utc) / 60000;
+    // lunar 按出生地钟表上的日期（和以前一样）；solarLunar 按日柱那一天（真太阳时、23 点换日都算进去），
+    // 两者不同（例如 23 点后出生、或真太阳时跨过半夜）时 lateZiLunarDiff = true，紫微斗数应该用 solarLunar
+    const lunar = lunarFromJdn(jdnFromLocalMs(utc + offMin * 60000));
+    const solarLunar = lunarFromJdn(jdn);
+    const lateZiLunarDiff = solarLunar.year !== lunar.year || solarLunar.month !== lunar.month || solarLunar.day !== lunar.day || solarLunar.leap !== lunar.leap;
     return {
       pillars: { year, month, day, hour }, utc, offMin, solarMs, solarNote, sunLon: lon, k, lateZi,
       prevJie: { name: termName(jieDeg), ms: prevJie }, nextJie: { name: termName(nextDeg), ms: nextJie },
       nearTerm: nearMin < 120 ? Math.round(nearMin) : null,
-      lunar: lunarFromJdn(jdnFromLocalMs(utc + offMin * 60000)),
+      lunar, solarLunar, lateZiLunarDiff, dstInfo,
       // 南半球"月令对调"一派：季节相反，月支换成对冲的地支（寅↔申等），月干按五虎遁重排；年、日、时柱不变
       flipped: (() => {
         const k2 = (k + 6) % 12, st = ((year.stem % 5) * 2 + 2 + k2) % 10;
@@ -333,9 +368,73 @@
   const REL = ["比劫", "食伤", "财星", "官杀", "印星"];
   const REL_EN = ["Companion", "Output", "Wealth", "Power", "Resource"];
 
+  // 气候带（和 birth.js 的 climateZone 一样，只按纬度粗分）：热带 < 23.5°，极地 ≥ 60°，高纬 ≥ 50°，其余温带；纬度不详 = null
+  function climateZone(lat) {
+    const v = typeof lat === "number" ? lat : (lat === "" || lat == null ? NaN : parseFloat(lat));
+    if (!Number.isFinite(v)) return null;
+    const a = Math.abs(v);
+    return a < 23.5 ? "tropical" : a >= 60 ? "polar" : a >= 50 ? "high" : "temperate";
+  }
+
+  // 旬空（空亡）：这一柱所在的那一旬（10 个干支）轮不到的两个地支。甲子旬空戌亥、甲戌旬空申酉、甲申旬空午未……
+  // 公式：(10 − 天干 + 地支) mod 12 和它的下一个。pillar 可以是 { stem, branch }，也可以是六十甲子序号
+  function xunkongOf(pillar) {
+    const p = typeof pillar === "number" ? gz(pillar) : pillar;
+    if (!p || !Number.isInteger(p.stem) || !Number.isInteger(p.branch)) return null;
+    const b1 = (((10 - p.stem + p.branch) % 12) + 12) % 12;
+    return [b1, (b1 + 1) % 12];
+  }
+
+  // 人元司令分野（《渊海子平》《子平真诠》通行的月令分日用事）：每个月支从“节”那天起，[天干, 天数]，合计 30 天。
+  // 第一段是上个月留下的余气，最后一段是本气。只作参考资料，不改原来的五行分数和强弱（见 analyze 的 siquan / refined）
+  const SIQUAN = [
+    [[8, 10], [9, 20]],          // 子：壬 10、癸 20
+    [[9, 9], [7, 3], [5, 18]],   // 丑：癸 9、辛 3、己 18
+    [[4, 7], [2, 7], [0, 16]],   // 寅：戊 7、丙 7、甲 16
+    [[0, 10], [1, 20]],          // 卯：甲 10、乙 20
+    [[1, 9], [9, 3], [4, 18]],   // 辰：乙 9、癸 3、戊 18
+    [[4, 5], [6, 9], [2, 16]],   // 巳：戊 5、庚 9、丙 16
+    [[2, 10], [5, 9], [3, 11]],  // 午：丙 10、己 9、丁 11
+    [[3, 9], [1, 3], [5, 18]],   // 未：丁 9、乙 3、己 18
+    [[4, 10], [8, 3], [6, 17]],  // 申：戊 10、壬 3、庚 17
+    [[6, 10], [7, 20]],          // 酉：庚 10、辛 20
+    [[7, 9], [3, 3], [4, 18]],   // 戌：辛 9、丁 3、戊 18
+    [[4, 7], [0, 5], [8, 18]]    // 亥：戊 7、甲 5、壬 18
+  ];
+  const SIQUAN_ROLE = { residual: ["余气", "residual qi"], middle: ["中气", "middle qi"], main: ["本气", "main qi"] };
+  // progress = 在这个月里走了多少（0..1，按太阳黄经从“节”算起）
+  function siquanOf(branch, progress) {
+    const segs = SIQUAN[branch];
+    if (!segs || !Number.isFinite(progress)) return null;
+    const pr = Math.min(Math.max(progress, 0), 0.999999), day = pr * 30;
+    let idx = segs.length - 1, from = 0;
+    for (let i = 0, acc = 0; i < segs.length; i++) {
+      if (day < acc + segs[i][1]) { idx = i; from = acc; break; }
+      acc += segs[i][1];
+    }
+    if (idx === segs.length - 1) from = 30 - segs[idx][1];
+    const [stem, days] = segs[idx], el = stemEl(stem), dayNo = Math.floor(day) + 1;
+    const role = idx === segs.length - 1 ? "main" : idx === 0 ? "residual" : "middle";
+    return {
+      stem, el, pct: Math.round(pr * 100), progress: pr, day: dayNo, from: from + 1, to: from + days, role, isMain: role === "main",
+      segments: segs.map(([s, n]) => ({ stem: s, el: stemEl(s), days: n })),
+      label: T(`${STEMS[stem]}${ELEMENTS[el]}司令（${BRANCHES[branch]}月第 ${dayNo} 天前后，${SIQUAN_ROLE[role][0]}，管第 ${from + 1}–${from + days} 天）`,
+               `${STEMS_PY[stem]} ${STEMS[stem]} (${ELEMENTS_EN[el]}) in command — about day ${dayNo} of the ${BRANCHES_PY[branch]} month (${SIQUAN_ROLE[role][1]}, days ${from + 1}–${from + days})`)
+    };
+  }
+
+  const PILLAR_KEYS = ["year", "month", "day", "hour"];
+  const KEY_NAME = { year: ["年", "year"], month: ["月", "month"], day: ["日", "day"], hour: ["时", "hour"] };
+  const STEM_HE_EL = [2, 3, 4, 0, 1];                 // 天干五合（按较小的天干）：甲己土、乙庚金、丙辛水、丁壬木、戊癸火
+  const HE6_EL = { 0: 2, 2: 0, 3: 1, 4: 3, 5: 4, 6: 2 };   // 六合（按较小的地支）：子丑土、寅亥木、卯戌火、辰酉金、巳申水、午未土（也有说火）
+  const SANHE_EL = [4, 3, 1, 0];                      // 三合局（地支 % 4）：申子辰水、巳酉丑金、寅午戌火、亥卯未木
+
   // o.localSeason = true：南半球出生、按出生地当地真实的季节看寒暖（月支是冬天的月份，当地其实是夏天）。
   //   只改"生在哪个季节"和调候，四柱、强弱、喜用神都不变（陈益峰等人的说法，见 CONTEXT.md）
+  //   o.lat（出生地纬度，可不填）：热带（|纬度| < 23.5°）没有温带的冬夏，localSeason 时不对调，也不调候（season = "tropical"）
+  // o.sunLon（出生时太阳黄经，度）或 o.dayInTerm（节后第几天，0..30）：算人元司令（siquan），只作附加资料
   function analyze(p, o = {}) {
+    o = o || {};
     const dm = p.day.stem, d = stemEl(dm);
     const score = [0, 0, 0, 0, 0];
     const parts = [];
@@ -371,31 +470,157 @@
     const mb = p.month.branch;
     let season = [11, 0, 1].includes(mb) ? "winter" : [5, 6, 7].includes(mb) ? "summer" :
                  [2, 3, 4].includes(mb) ? "spring" : "autumn";
-    if (o.localSeason) season = { winter: "summer", summer: "winter", spring: "autumn", autumn: "spring" }[season];
-    const tiaohou = season === "winter" ? 1 : season === "summer" ? 4 : null;
+    const zone = climateZone(o.lat), tropical = zone === "tropical";
+    let tiaohou, localSeasonSkipped = null, seasonNote = null;
+    if (o.localSeason && tropical) {
+      // 热带出生（例如达尔文、雅加达）：没有温带那种冬夏，不能把月支的冬天对调成“当地夏天”再去调候；四柱、强弱、喜用神照常
+      const latV = typeof o.lat === "number" ? o.lat : parseFloat(o.lat);
+      const SZ = { winter: "冬", summer: "夏", spring: "春", autumn: "秋" };
+      seasonNote = T(`出生地在热带（纬度约 ${Math.abs(latV).toFixed(1)}°${latV < 0 ? "S" : "N"}），没有温带那种冬夏，只分干季、雨季：“按当地季节看冷暖”在这里不适用，不把月支的${SZ[season]}季对调，也不另外调候；四柱、强弱、喜用神照常按月支。`,
+                     `Born in the tropics (about ${Math.abs(latV).toFixed(1)}°${latV < 0 ? "S" : "N"}): there is no temperate winter or summer, only wet and dry seasons, so the “local season” rule does not apply — the month branch’s ${season} is not swapped and no climate adjustment is made; pillars, strength and favourable elements follow the month branch as usual.`);
+      season = "tropical"; localSeasonSkipped = "tropical"; tiaohou = null;
+    } else {
+      if (o.localSeason) season = { winter: "summer", summer: "winter", spring: "autumn", autumn: "spring" }[season];
+      tiaohou = season === "winter" ? 1 : season === "summer" ? 4 : null;
+    }
+
+    // ---- 以下都是附加资料：不改上面的 score / share / strength / fav / avoid（旧页面的结论不变）----
+    const present = PILLAR_KEYS.filter(k => p[k]);
+    // 人元司令：出生时月令里正在当令的那个藏干（按节后走了多少；同一个月支，早、中、晚出生的司令不同）
+    let progress = null;
+    if (Number.isFinite(o.dayInTerm)) progress = Math.min(Math.max(o.dayInTerm, 0), 30) / 30;
+    else if (Number.isFinite(o.sunLon)) progress = (norm(o.sunLon - 315) % 30) / 30;
+    const siquan = progress == null ? null : siquanOf(mb, progress);
+    // 细算（只作参考）：司令的那个五行再加 1 分，看强弱会不会变
+    let refined = null;
+    if (siquan) {
+      const rs = score.slice(); rs[siquan.el] += 1;
+      const rt = rs.reduce((a, b) => a + b, 0), rSup = rs[d] + rs[(d + 4) % 5], rShare = rSup / rt;
+      refined = { score: rs, total: rt, share: rShare, strength: rShare >= 0.55 ? "strong" : rShare <= 0.45 ? "weak" : "balanced",
+                  bonusEl: siquan.el, supportsDm: siquan.el === d || (siquan.el + 1) % 5 === d };
+      refined.changed = refined.strength !== strength;
+    }
+    // 旬空（按日柱；也给年柱的），以及原局哪几柱的地支落空
+    const xunkong = xunkongOf(p.day), xunkongYear = xunkongOf(p.year);
+    const xunkongHits = present.filter(k => k !== "day" && xunkong.includes(p[k].branch));
+    // 通根：地支藏干里有没有和日主同五行的（dmBranches），以及生我的（resourceBranches）
+    const rootList = [], resList = [];
+    for (const k of present) {
+      const hs = HIDDEN[p[k].branch];
+      const iR = hs.findIndex(s => stemEl(s) === d), iS = hs.findIndex(s => stemEl(s) === (d + 4) % 5);
+      if (iR >= 0) rootList.push({ key: k, branch: p[k].branch, stem: hs[iR], main: iR === 0 });
+      if (iS >= 0) resList.push({ key: k, branch: p[k].branch, stem: hs[iS], main: iS === 0 });
+    }
+    const roots = { dmBranches: rootList.length, mainRoots: rootList.filter(r => r.main).length, keys: rootList.map(r => r.key), list: rootList,
+                    resourceBranches: resList.length, resourceList: resList };
+    // 透干：年、月、时干各自在哪几支有根；月令藏干透出了哪几个（看格局用）
+    const heav = ["year", "month", "hour"].filter(k => p[k]);
+    const revealed = {
+      month: HIDDEN[mb].filter(s => heav.some(k => p[k].stem === s)),
+      stems: heav.map(k => ({ key: k, stem: p[k].stem, el: stemEl(p[k].stem),
+                              rootedIn: present.filter(j => HIDDEN[p[j].branch].some(s => stemEl(s) === stemEl(p[k].stem))) }))
+    };
+    // 天干五合（相差 5：甲己、乙庚、丙辛、丁壬、戊癸）
+    const stemCombos = [];
+    for (let i = 0; i < present.length; i++) for (let j = i + 1; j < present.length; j++) {
+      const ka = present[i], kb = present[j], sa = p[ka].stem, sb = p[kb].stem;
+      if (Math.abs(sa - sb) !== 5) continue;
+      const el = STEM_HE_EL[Math.min(sa, sb)];
+      stemCombos.push({ a: ka, b: kb, stems: [sa, sb], el, adjacent: PILLAR_KEYS.indexOf(kb) - PILLAR_KEYS.indexOf(ka) === 1, withDm: ka === "day" || kb === "day",
+                        label: T(`${KEY_NAME[ka][0]}干${STEMS[sa]}合${KEY_NAME[kb][0]}干${STEMS[sb]}（合${ELEMENTS[el]}）`,
+                                 `${KEY_NAME[ka][1]} stem ${STEMS_PY[sa]} combines with ${KEY_NAME[kb][1]} stem ${STEMS_PY[sb]} (${ELEMENTS_EN[el]})`) });
+    }
+    // 地支六冲、六合、三合（两两出现的半合；三个都在 = 三合局）
+    const branchRelations = [];
+    for (let i = 0; i < present.length; i++) for (let j = i + 1; j < present.length; j++) {
+      const ka = present[i], kb = present[j], x = p[ka].branch, y = p[kb].branch;
+      const nm = (zh, en, el) => ({ a: ka, b: kb, branches: [x, y], el,
+        label: T(`${KEY_NAME[ka][0]}支${BRANCHES[x]}${zh}${KEY_NAME[kb][0]}支${BRANCHES[y]}${el != null ? `（${ELEMENTS[el]}）` : ""}`,
+                 `${KEY_NAME[ka][1]} ${BRANCHES_PY[x]} ${en} ${KEY_NAME[kb][1]} ${BRANCHES_PY[y]}${el != null ? ` (${ELEMENTS_EN[el]})` : ""}`) });
+      if ((((x - y) % 12) + 12) % 12 === 6) branchRelations.push({ type: "chong", ...nm("冲", "clashes", null) });
+      if ((x + y) % 12 === 1) branchRelations.push({ type: "he6", ...nm("合", "combines with", HE6_EL[Math.min(x, y)]) });
+      if (x !== y && x % 4 === y % 4) branchRelations.push({ type: "sanhe", ...nm("半合", "half-combines with", SANHE_EL[x % 4]) });
+    }
+    const brSet = new Set(present.map(k => p[k].branch));
+    const sanheFull = [0, 1, 2, 3].filter(g => [g, g + 4, g + 8].every(x => brSet.has(x))).map(g => ({ el: SANHE_EL[g], branches: [g, g + 4, g + 8] }));
+    // 极端格局提示（只提示，喜忌仍按主流扶抑法）
+    let specialPattern = null, specialNote = null;
+    if (share <= 0.16 && !deLing && roots.dmBranches === 0) {
+      specialPattern = "cong_candidate";
+      specialNote = T("日主极弱、不得令、地支里也没有同五行的根：传统“从格”一派可能把喜忌反过来看（顺从盘里最旺的五行）。这里仍按主流的扶抑法给喜用和忌神，只作提示，重要决定请找专业命理师核对。",
+                      "Day Master extremely weak, out of season and with no same-element root: the traditional ‘follow’ (cong) school may reverse the favourable and unfavourable elements (going with the strongest element). The mainstream support/restrain reading is kept here — advisory only; have a practitioner check before big decisions.");
+    } else if (share >= 0.85) {
+      specialPattern = "zhuanwang_candidate";
+      specialNote = T("日主极旺（同我、生我占 85% 以上）：传统“专旺格”一派可能认为宜顺其旺势、不宜克泄。这里仍按主流（身强喜克泄耗）给喜用和忌神，只作提示。",
+                      "Day Master overwhelmingly strong (support ≥ 85%): the traditional ‘dominant’ (zhuanwang) school may prefer to follow that strength rather than drain it. The mainstream reading (strong → favour output, wealth and power) is kept — advisory only.");
+    }
     return { dm, dmEl: d, score, total, byRel, share, strength, deLing, fav: fav.slice(0, 2), fav2: fav.slice(2),
-             avoid, tiaohou, season, localSeason: !!o.localSeason, tiaohouConflict: tiaohou != null && avoid.includes(tiaohou) };
+             avoid, tiaohou, season, localSeason: !!o.localSeason, tiaohouConflict: tiaohou != null && avoid.includes(tiaohou),
+             climateZone: zone, tropical, localSeasonSkipped, seasonNote, noHour: !p.hour,
+             siquan, refined, xunkong, xunkongYear, xunkongHits, roots, revealed, stemCombos, branchRelations, sanheFull, specialPattern, specialNote };
+  }
+
+  // ---------- 不知道出生时辰：十二个时辰逐个排，看强弱、喜用神会不会变 ----------
+  // b = bazi() 的结果；opts = { lat, pillars（用哪套年月日柱，默认 b.pillars；月柱对调时传 b.flipped）, localSeason, sunLon }
+  // 子时按早子时（0–1 点，同一天）排，时干按五鼠遁
+  function analyzeHourRange(b, opts = {}) {
+    if (!b || !b.pillars) return null;
+    opts = opts || {};
+    const base = opts.pillars || b.pillars, ds = base.day.stem;
+    const o = { localSeason: !!opts.localSeason, lat: opts.lat, sunLon: Number.isFinite(opts.sunLon) ? opts.sunLon : b.sunLon };
+    const hours = [];
+    for (let hb = 0; hb < 12; hb++) {
+      const hour = gz(gzIndex(((ds % 5) * 2 + hb) % 10, hb));
+      const a = analyze({ year: base.year, month: base.month, day: base.day, hour }, o);
+      hours.push({ branch: hb, pillar: hour, share: a.share, strength: a.strength, fav: a.fav, fav2: a.fav2, avoid: a.avoid,
+                   tiaohou: a.tiaohou, specialPattern: a.specialPattern });
+    }
+    const strengthCounts = { strong: 0, balanced: 0, weak: 0 };
+    hours.forEach(h => { strengthCounts[h.strength]++; });
+    const kinds = Object.keys(strengthCounts).filter(k => strengthCounts[k] > 0);
+    const stableStrength = kinds.length === 1 ? kinds[0] : null;
+    const favKey = h => [...h.fav].sort().join(",");
+    const favStable = hours.every(h => favKey(h) === favKey(hours[0]));
+    const shares = hours.map(h => h.share), minShare = Math.min(...shares), maxShare = Math.max(...shares);
+    const favCommon = [0, 1, 2, 3, 4].filter(e => hours.every(h => h.fav.includes(e)));
+    const avoidCommon = [0, 1, 2, 3, 4].filter(e => hours.every(h => h.avoid.includes(e)));
+    const pct = v => Math.round(v * 100), c = strengthCounts;
+    const SN = { strong: ["身强", "strong"], balanced: ["中和", "balanced"], weak: ["身弱", "weak"] };
+    const els = list => list.map(elName).join(T("、", " and "));
+    const swingSummary = T(
+      `十二个时辰逐个排：身强 ${c.strong} 个、中和 ${c.balanced} 个、身弱 ${c.weak} 个，日主（同我、生我）占 ${pct(minShare)}%–${pct(maxShare)}%。` +
+      (stableStrength ? `不管几点出生都是${SN[stableStrength][0]}；` : "强弱随出生时辰变化；") +
+      (favStable ? `喜用神都是${els(hours[0].fav)}。` : favCommon.length ? `喜用神有变化，但每个时辰都喜${els(favCommon)}。` : "喜用神随时辰变化，结论只作参考。"),
+      `All 12 double-hours: ${c.strong} strong, ${c.balanced} balanced, ${c.weak} weak; support ranges ${pct(minShare)}%–${pct(maxShare)}%. ` +
+      (stableStrength ? `The Day Master is ${SN[stableStrength][1]} whatever the hour; ` : "Strength depends on the birth hour; ") +
+      (favStable ? `favourable elements are always ${els(hours[0].fav)}.` : favCommon.length ? `favourable elements vary, but every hour favours ${els(favCommon)}.` : "favourable elements vary with the hour — treat them as tentative.")
+    );
+    return { noHour: !!b.noHour, actual: b.pillars.hour ? b.pillars.hour.branch : null, hours, strengthCounts, stableStrength, favStable,
+             favCommon, avoidCommon, minShare, maxShare, swingSummary };
   }
 
   // ---------- 南半球出生：三种算法 ----------
   // none   不对调（主流，默认）：四柱照排，调候按月支
   // flip   月柱对调：月支换成对冲的地支（寅↔申、子↔午…），月干按五虎遁重排；年、日、时柱不变；大运从新的月柱排
-  // season 只按当地季节调候：四柱不变，寒暖按出生地真实的季节判断
+  // season 只按当地季节调候：四柱不变，寒暖按出生地真实的季节判断（热带出生不对调，见 analyze）
   // 北半球出生的人永远按 none。返回这个人实际用的四柱和分析；south 时也返回三种算法各自的分析，给页面并排列出来
+  // opts = { lat（出生地纬度，可不填）}；太阳黄经取 b.sunLon（算人元司令）。不传 opts 和以前一样
   const SOUTH_METHODS = ["none", "flip", "season"];
-  function southChart(b, south, method) {
+  function southChart(b, south, method, opts = {}) {
     const sh = south && SOUTH_METHODS.includes(method) ? method : "none";
     const pillars = sh === "flip" ? b.flipped : b.pillars;
-    const an = analyze(pillars, { localSeason: sh === "season" });
-    const alts = south ? { none: analyze(b.pillars), flip: analyze(b.flipped), season: analyze(b.pillars, { localSeason: true }) } : null;
+    const base = { lat: (opts || {}).lat, sunLon: b.sunLon };
+    const an = analyze(pillars, { ...base, localSeason: sh === "season" });
+    const alts = south ? { none: analyze(b.pillars, base), flip: analyze(b.flipped, base), season: analyze(b.pillars, { ...base, localSeason: true }) } : null;
     return { sh, pillars, an, alts };
   }
 
   window.GEPCal = {
     STEMS, BRANCHES, STEMS_PY, BRANCHES_PY, ZODIAC, ZODIAC_EN, TERMS, TERMS_EN, ELEMENTS, ELEMENTS_EN, HIDDEN, BRANCH_EL,
     norm, jdFromMs, msFromJd, deltaT, sunLongitude, sunLongitudeAt, termJd, termMs, termName, newMoonJde, newMoonJd,
-    sui, lunarFromJdn, lunarFromDate, lunarText, newYearDate, leapMonthOf, tzOffsetMin, localToUtc, equationOfTime,
+    sui, lunarFromJdn, lunarFromDate, lunarText, newYearDate, leapMonthOf, tzOffsetMin, localToUtc, localToUtcInfo, equationOfTime,
     gz, gzIndex, gzText, bazi, analyze, southChart, SOUTH_METHODS, tenGod, tenName, relOf, REL, REL_EN, elName, stemEl,
+    climateZone, xunkongOf, analyzeHourRange, SIQUAN, siquanOf,
     zodiac: b => T(ZODIAC[b], ZODIAC_EN[b]),
     // 农历年的地支（梅花易数起卦用：子 = 1 … 亥 = 12）
     yearBranch: lunarYear => (((lunarYear - 4) % 12) + 12) % 12

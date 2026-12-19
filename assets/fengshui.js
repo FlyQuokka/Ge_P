@@ -58,18 +58,25 @@
   // 正向 / 兼向 / 空亡（常见的说法；不同流派的度数不一样）
   const ZHENG_MAX = 3;     // 离本山正中 3° 以内 = 正向（用下卦）；超过 3° = 兼向（用替卦）
   const VOID_EDGE = 1.5;   // 离两山交界 1.5° 以内 = 空亡（交界在两卦之间 = 大空亡，同一卦里 = 小空亡）
+  // marginToNext = 离最近一条分界（3° 正向 / 兼向、6° 兼向 / 空亡、7.5° 两山交界）还有几度；sensitivity = 量偏一点会不会换判断
+  // （< 1.5° 高、< 2.5° 中、其余低）。手机罗盘常见误差 ±2–5°，"high" 时页面应提醒多量几次（2026-12-19 加）
   function lineInfo(deg) {
     const m = mountainAt(deg);
     const off = ((norm(deg) - m.center + 540) % 360) - 180;   // -7.5 … +7.5，正数 = 偏向顺时针下一山
     const nb = MOUNTAINS[(m.index + (off >= 0 ? 1 : 23)) % 24];
-    if (Math.abs(off) <= ZHENG_MAX) return { kind: "正向", offset: off, text: T("正" + m.name, "centred on " + mName(m)) };
-    if (7.5 - Math.abs(off) <= VOID_EDGE) {
+    const a = Math.abs(off), voidAt = 7.5 - VOID_EDGE;
+    const margin = a <= ZHENG_MAX ? ZHENG_MAX - a : a < voidAt ? Math.min(a - ZHENG_MAX, voidAt - a) : Math.min(a - voidAt, 7.5 - a);
+    const marginToNext = Math.round(Math.max(0, margin) * 100) / 100;
+    const sensitivity = marginToNext < 1.5 ? "high" : marginToNext < 2.5 ? "medium" : "low";
+    const extra = { offset: off, marginToNext, sensitivity };
+    if (a <= ZHENG_MAX) return { kind: "正向", ...extra, text: T("正" + m.name, "centred on " + mName(m)) };
+    if (7.5 - a <= VOID_EDGE) {
       const big = nb.trigram !== m.trigram;
-      return { kind: big ? "大空亡" : "小空亡", offset: off, neighbor: nb,
+      return { kind: big ? "大空亡" : "小空亡", ...extra, neighbor: nb,
                text: T(`${m.name}、${nb.name}交界（${big ? "大空亡，出卦" : "小空亡"}）`,
                        `on the line between ${mName(m)} and ${mName(nb)} (${big ? "major void line, between two trigrams" : "minor void line"})`) };
     }
-    return { kind: "兼向", offset: off, neighbor: nb, text: T(`${m.name}兼${nb.name}`, `${mName(m)} leaning towards ${mName(nb)}`) };
+    return { kind: "兼向", ...extra, neighbor: nb, text: T(`${m.name}兼${nb.name}`, `${mName(m)} leaning towards ${mName(nb)}`) };
   }
 
   // ---------- 磁偏角：世界地磁模型 WMM2025（2025–2029 年有效；NOAA / BGS 公开发布） ----------
@@ -113,9 +120,9 @@
   };
   // 返回某地某时的地磁三个分量（X 北、Y 东、Z 下，nT）和磁偏角 D（度，东偏为正）
   // 算法和 NOAA 官方 C 程序（MAG_PcupLow、MAG_Summation）一样，用 WMM2025 的官方测试值核对过
-  function geomag(lat, lng, date = new Date(), heightKm = 0) {
+  // 核心计算：t = 十进制年份，只返回 X、Y、Z（nT）
+  function geomagXYZ(t, lat, lng, heightKm) {
     const N = 12, size = (N + 1) * (N + 2) / 2, rad = Math.PI / 180;
-    const t = typeof date === "number" ? date : decimalYear(date);
     const dt = t - WMM_EPOCH;
     const g = new Float64Array(size), h = new Float64Array(size);
     for (const [n, m, gnm, hnm, gd, hd] of WMM_COEF) {
@@ -171,10 +178,24 @@
     // 转回大地坐标
     const psi = phig - phi;
     const X = bx * Math.cos(psi) - bz * Math.sin(psi), Z = bx * Math.sin(psi) + bz * Math.cos(psi), Y = by;
-    return { X, Y, Z, D: Math.atan2(Y, X) / rad, I: Math.atan2(Z, Math.hypot(X, Y)) / rad, year: t,
+    return { X, Y, Z };
+  }
+  const toDecYear = date => (typeof date === "number" ? date : decimalYear(date || new Date()));
+  // 返回 X、Y、Z、D（磁偏角）、I（磁倾角）、H（水平强度 nT）、F（总强度 nT）、dDeclPerYear（磁偏角每年变化，度/年）、
+  // compassReliable（H ≥ 5000 nT 且 |I| < 82°：指南针读数可信；靠近磁极时水平分量太弱，罗盘会乱转）
+  function geomag(lat, lng, date = new Date(), heightKm = 0) {
+    const t = toDecYear(date);
+    const { X, Y, Z } = geomagXYZ(t, lat, lng, heightKm);
+    const H = Math.hypot(X, Y), F = Math.hypot(X, Y, Z);
+    const D = Math.atan2(Y, X) / RAD, I = Math.atan2(Z, H) / RAD;
+    const nx = geomagXYZ(t + 1, lat, lng, heightKm);
+    const dRaw = ((Math.atan2(nx.Y, nx.X) / RAD - D + 540) % 360) - 180;
+    return { X, Y, Z, H, F, D, I, dDeclPerYear: Math.round(dRaw * 1000) / 1000, dDeclPerYearRaw: dRaw,
+             compassReliable: H >= 5000 && Math.abs(I) < 82, year: t,
              valid: t >= WMM_EPOCH && t < WMM_EPOCH + 5 };
   }
-  const declination = (lat, lng, date) => geomag(lat, lng, date).D;
+  // 只要磁偏角时不算年变化（找房页、反向选房一次要算几百个区）
+  const declination = (lat, lng, date) => { const g = geomagXYZ(toDecYear(date), lat, lng, 0); return Math.atan2(g.Y, g.X) / RAD; };
 
   // ---------- 坐向：房子正面朝向的地图方位角（真北 = 0°，顺时针）→ 罗盘上的坐向 ----------
   function compass(trueDeg, lat, lng, date = new Date()) {
@@ -195,8 +216,10 @@
 
   // ---------- 罗盘图（SVG）：外圈二十四山、中圈八卦、内圈八方；facing = 罗盘读数时标出坐和向 ----------
   // 上方是北（和地图一样）。颜色用页面的 CSS 变量，深色模式自动跟着变。
-  function luopanSvg({ size = 160, facing = null, title = T("罗盘：二十四山、八卦、八方", "Compass: 24 mountains, eight trigrams, eight directions") } = {}) {
+  // decl（可选，磁偏角，东偏为正）：罗盘是磁北朝上；不为 0 时加一条虚线标出真北（在罗盘上 −decl 的位置）和一行小字
+  function luopanSvg({ size = 160, facing = null, decl = null, title = T("罗盘：二十四山、八卦、八方", "Compass: 24 mountains, eight trigrams, eight directions") } = {}) {
     const C = 100, R0 = 97, R1 = 75, R2 = 51, R3 = 30;
+    const showDecl = decl != null && isFinite(decl) && Math.abs(decl) >= 0.05;
     const pt = (deg, r) => [C + r * Math.sin(deg * Math.PI / 180), C - r * Math.cos(deg * Math.PI / 180)];
     const f = v => v.toFixed(2);
     const line = (deg, r1, r2, style) => { const [x1, y1] = pt(deg, r1), [x2, y2] = pt(deg, r2); return `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" style="${style}"/>`; };
@@ -205,12 +228,15 @@
       return `<path d="M${f(a[0])} ${f(a[1])}A${r2} ${r2} 0 0 1 ${f(b[0])} ${f(b[1])}L${f(c[0])} ${f(c[1])}A${r1} ${r1} 0 0 0 ${f(d[0])} ${f(d[1])}Z" style="${style}"/>`;
     };
     const thin = "stroke:var(--grid);stroke-width:1", ring = "fill:none;stroke:var(--axis);stroke-width:1";
-    let s = `<svg class="luopan" viewBox="0 0 200 200" width="${size}" height="${size}" role="img" aria-label="${title}">`;
+    // 有磁偏角说明时四周多留 14 单位放真北标记和小字（图的实际大小不变）
+    const vb = showDecl ? "-14 -14 228 228" : "0 0 200 200";
+    let s = `<svg class="luopan" viewBox="${vb}" width="${size}" height="${size}" role="img" aria-label="${title}">`;
     s += `<circle cx="${C}" cy="${C}" r="${R0}" style="fill:var(--surface);stroke:var(--axis);stroke-width:1.4"/>`;
     if (facing != null) {
       const fm = mountainAt(facing), sm = mountainAt(facing + 180);
       s += sector(fm.center - 7.5, fm.center + 7.5, R1, R0, "fill:var(--c-red-bg)");
-      s += sector(sm.center - 7.5, sm.center + 7.5, R1, R0, "fill:rgba(127,127,120,0.14)");
+      // 坐方：跟着页面文字颜色走（深色模式也看得清），不再写死暖灰
+      s += sector(sm.center - 7.5, sm.center + 7.5, R1, R0, "fill:var(--ink-2, currentColor);fill-opacity:0.13");
     }
     for (const r of [R1, R2, R3]) s += `<circle cx="${C}" cy="${C}" r="${r}" style="${ring}"/>`;
     for (let i = 0; i < 24; i++) s += line(i * 15 + 7.5, R1, R0, thin);
@@ -245,6 +271,17 @@
       s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:var(--c-red);stroke-width:2"/>`;
       s += `<path d="M${f(hx)} ${f(hy)}L${f(lx)} ${f(ly)}L${f(rx)} ${f(ry)}Z" style="fill:var(--c-red)"/>`;
     }
+    // 真北标记（虚线）：罗盘读数 = 真方位 − 磁偏角，所以真北在罗盘上的 −decl 处；红色指针是磁北
+    if (showDecl) {
+      const tn = -decl;
+      const [x1, y1] = pt(tn, R3 - 2), [x2, y2] = pt(tn, R0 + 9);
+      const [ax, ay] = pt(tn, R0 + 12), [bx, by] = pt(tn - 2.6, R0 + 5), [cx2, cy2] = pt(tn + 2.6, R0 + 5);
+      s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:3 2.5"/>`;
+      s += `<path d="M${f(ax)} ${f(ay)}L${f(bx)} ${f(by)}L${f(cx2)} ${f(cy2)}Z" style="fill:none;stroke:var(--muted);stroke-width:1"/>`;
+      const dAbs = Math.abs(decl).toFixed(1), east = decl > 0;
+      const lbl = T(`磁偏角 ${dAbs}° ${east ? "东" : "西"} · 虚线 = 真北`, `Decl. ${dAbs}°${east ? "E" : "W"} · dashed = true N`);
+      s += `<text x="-11" y="209" text-anchor="start" dominant-baseline="central" style="fill:var(--muted);font-size:8.5px;font-weight:600">${lbl}</text>`;
+    }
     s += `<path d="M${C} ${C - 22}L${C + 4.6} ${C}L${C - 4.6} ${C}Z" style="fill:var(--c-red)"/>`;
     s += `<path d="M${C} ${C + 22}L${C + 4.6} ${C}L${C - 4.6} ${C}Z" style="fill:var(--axis)"/>`;
     s += `<circle cx="${C}" cy="${C}" r="3" style="fill:var(--surface);stroke:var(--ink-2);stroke-width:1.2"/>`;
@@ -255,57 +292,70 @@
   // ---------- 地图叠图专用：全透明红线二十四山大太极罗盘（无任何白底遮挡，0°–350° 刻度 + 二十四山 + 八宫分界线） ----------
   // rotate = 相对地图正北顺时针旋转的度数（选磁北罗盘时传入当地磁偏角 decl，选真北时传 0）
   // lines = 盘内的放射线："palace" 只画八宫分界；"mountain" 再加二十四山分界（虚线）；"center" 再加每山正中线（点线）
-  function mapLuopanSvg({ size = 320, rotate = 0, opacity = 0.92, lines = "mountain" } = {}) {
+  // halo（默认开）：红线底下先画两层很淡的衬边（一层深色、一层白色），压在深色海面、树林航拍图上也看得清；halo: false 时和以前一样
+  function mapLuopanSvg({ size = 320, rotate = 0, opacity = 0.92, lines = "mountain", halo = true } = {}) {
     const C = 200, R_OUT = 176, R_M_OUT = 165, R_M_IN = 132;
     const pt = (deg, r) => [C + r * Math.sin(deg * RAD), C - r * Math.cos(deg * RAD)];
     const f = v => v.toFixed(2);
-    const col = LUO_COLOR;
-    let s = `<svg class="map-luopan" viewBox="0 0 400 400" width="${size}" height="${size}" style="opacity:${f(opacity)}" aria-hidden="true"><g transform="rotate(${f(rotate)} ${C} ${C})">`;
-    for (const [r, w] of [[R_OUT, 1.35], [R_M_OUT, 1.25], [R_M_IN, 1.25]]) {
-      s += `<circle cx="${C}" cy="${C}" r="${r}" style="fill:none;stroke:${col};stroke-width:${w}"/>`;
-    }
-    // 0°–359° 刻度与每 10° 度数标尺（全透明无白底）
-    for (let d = 0; d < 360; d++) {
-      const is10 = d % 10 === 0, is5 = d % 5 === 0;
-      const r2 = is10 ? R_OUT : is5 ? R_M_OUT + 8 : R_M_OUT + 5;
-      const [x1, y1] = pt(d, R_M_OUT), [x2, y2] = pt(d, r2);
-      s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:${is10 ? 1.3 : is5 ? 0.9 : 0.55}"/>`;
-      if (is10) {
-        s += `<text x="${C}" y="${C - 187}" text-anchor="middle" dominant-baseline="central" transform="rotate(${d} ${C} ${C})" style="fill:${col};font-size:11px;font-weight:700">${d}</text>`;
+    const KAI = "font-family:'STKaiti','Kaiti SC','Songti SC','Noto Serif CJK SC',serif;";
+    // 画一层：col = 颜色，dw = 线宽加多少（衬边层 > 0），isHalo = 衬边层（字只描边、不画 1° 小刻度）
+    const layer = (col, dw, isHalo) => {
+      const ln = (x1, y1, x2, y2, w, extra = "") =>
+        `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:${f(w + dw)}${isHalo ? ";stroke-linecap:round" : ""}${extra}"/>`;
+      const txtStyle = base => isHalo ? `${base}fill:none;stroke:${col};stroke-width:${f(dw * 1.1 + 0.6)};stroke-linejoin:round` : `${base}fill:${col}`;
+      let s = "";
+      for (const [r, w] of [[R_OUT, 1.35], [R_M_OUT, 1.25], [R_M_IN, 1.25]]) {
+        s += `<circle cx="${C}" cy="${C}" r="${r}" style="fill:none;stroke:${col};stroke-width:${f(w + dw)}"/>`;
       }
-    }
-    // 二十四山分格线与汉字（顺着圆周放射排布，全透明红字，底下区名一目了然）
-    for (let i = 0; i < 24; i++) {
-      const [x1, y1] = pt(i * 15 + 7.5, R_M_IN), [x2, y2] = pt(i * 15 + 7.5, R_M_OUT);
-      s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:1.1"/>`;
-    }
-    for (const m of MOUNTAINS) {
+      // 0°–359° 刻度与每 10° 度数标尺（全透明无白底）
+      for (let d = 0; d < 360; d++) {
+        const is10 = d % 10 === 0, is5 = d % 5 === 0;
+        if (isHalo && !is5) continue;
+        const r2 = is10 ? R_OUT : is5 ? R_M_OUT + 8 : R_M_OUT + 5;
+        const [x1, y1] = pt(d, R_M_OUT), [x2, y2] = pt(d, r2);
+        s += ln(x1, y1, x2, y2, is10 ? 1.3 : is5 ? 0.9 : 0.55);
+        if (is10) {
+          s += `<text x="${C}" y="${C - 187}" text-anchor="middle" dominant-baseline="central" transform="rotate(${d} ${C} ${C})" style="${txtStyle("font-size:11px;font-weight:700;")}">${d}</text>`;
+        }
+      }
+      // 二十四山分格线与汉字（顺着圆周放射排布，全透明红字，底下区名一目了然）
+      for (let i = 0; i < 24; i++) {
+        const [x1, y1] = pt(i * 15 + 7.5, R_M_IN), [x2, y2] = pt(i * 15 + 7.5, R_M_OUT);
+        s += ln(x1, y1, x2, y2, 1.1);
+      }
       const rm = (R_M_OUT + R_M_IN) / 2;
-      s += `<text x="${C}" y="${f(C - rm)}" text-anchor="middle" dominant-baseline="central" transform="rotate(${m.center} ${C} ${C})" style="fill:${col};font-family:'STKaiti','Kaiti SC','Songti SC','Noto Serif CJK SC',serif;font-size:20px;font-weight:700">${m.name}</text>`;
-    }
-    // 二十四山分界线（虚线，从圆心附近直通二十四山内圈；和八宫分界重合的三条留给下面的实线）
-    if (lines === "mountain" || lines === "center") {
-      for (let i = 0; i < 24; i++) {
-        if (i % 3 === 1) continue;
-        const [x1, y1] = pt(i * 15 + 7.5, 10), [x2, y2] = pt(i * 15 + 7.5, R_M_IN);
-        s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:1.15;stroke-dasharray:5 3"/>`;
+      for (const m of MOUNTAINS) {
+        s += `<text x="${C}" y="${f(C - rm)}" text-anchor="middle" dominant-baseline="central" transform="rotate(${m.center} ${C} ${C})" style="${txtStyle(KAI + "font-size:20px;font-weight:700;")}">${m.name}</text>`;
       }
-    }
-    // 每山正中线（点线，例如午 180°、丙 165°、丁 195°），看"正向 / 兼向"用
-    if (lines === "center") {
-      for (let i = 0; i < 24; i++) {
-        const [x1, y1] = pt(i * 15, 10), [x2, y2] = pt(i * 15, R_M_IN);
-        s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:1.05;stroke-dasharray:1.4 3"/>`;
+      // 二十四山分界线（虚线，从圆心附近直通二十四山内圈；和八宫分界重合的三条留给下面的实线）
+      if (lines === "mountain" || lines === "center") {
+        for (let i = 0; i < 24; i++) {
+          if (i % 3 === 1) continue;
+          const [x1, y1] = pt(i * 15 + 7.5, 10), [x2, y2] = pt(i * 15 + 7.5, R_M_IN);
+          s += ln(x1, y1, x2, y2, 1.15, ";stroke-dasharray:5 3");
+        }
       }
-    }
-    // 八宫内放射分界线（实线，从圆心直通二十四山内圈）
-    for (let i = 0; i < 8; i++) {
-      const [x2, y2] = pt(i * 45 + 22.5, R_M_IN);
-      s += `<line x1="${C}" y1="${C}" x2="${f(x2)}" y2="${f(y2)}" style="stroke:${col};stroke-width:1.5"/>`;
-    }
-    // 正北 0° 醒目小三角与圆心十字准星
-    s += `<path d="M${C} ${C - R_OUT - 3}L${C - 4} ${C - R_OUT + 4}L${C + 4} ${C - R_OUT + 4}Z" style="fill:${col}"/>`;
-    s += `<circle cx="${C}" cy="${C}" r="3.6" style="fill:${col}"/>`;
+      // 每山正中线（点线，例如午 180°、丙 165°、丁 195°），看"正向 / 兼向"用
+      if (lines === "center") {
+        for (let i = 0; i < 24; i++) {
+          const [x1, y1] = pt(i * 15, 10), [x2, y2] = pt(i * 15, R_M_IN);
+          s += ln(x1, y1, x2, y2, 1.05, ";stroke-dasharray:1.4 3");
+        }
+      }
+      // 八宫内放射分界线（实线，从圆心直通二十四山内圈）
+      for (let i = 0; i < 8; i++) {
+        const [x2, y2] = pt(i * 45 + 22.5, R_M_IN);
+        s += ln(C, C, x2, y2, 1.5);
+      }
+      // 正北 0° 醒目小三角与圆心十字准星
+      const tri = `M${C} ${C - R_OUT - 3}L${C - 4} ${C - R_OUT + 4}L${C + 4} ${C - R_OUT + 4}Z`;
+      s += isHalo ? `<path d="${tri}" style="fill:none;stroke:${col};stroke-width:${f(dw)};stroke-linejoin:round"/>` : `<path d="${tri}" style="fill:${col}"/>`;
+      s += isHalo ? `<circle cx="${C}" cy="${C}" r="3.6" style="fill:none;stroke:${col};stroke-width:${f(dw)}"/>` : `<circle cx="${C}" cy="${C}" r="3.6" style="fill:${col}"/>`;
+      return s;
+    };
+    let s = `<svg class="map-luopan" viewBox="0 0 400 400" width="${size}" height="${size}" style="opacity:${f(opacity)}" aria-hidden="true"><g transform="rotate(${f(rotate)} ${C} ${C})">`;
+    if (halo) s += `<g class="luo-halo">${layer("rgba(0,0,0,0.24)", 3, true)}${layer("rgba(255,255,255,0.58)", 1.7, true)}</g>`;
+    s += layer(LUO_COLOR, 0, false);
     return s + "</g></svg>";
   }
 
@@ -866,7 +916,52 @@
   // 5 = 2026-12-08 核对后：寺庙和教堂分开算；环岛、匝道照旧算剪刀煞，用户 2026-12-09 定的；
   // 6 = 2026-12-09 现代城市风水：天斩煞、镰刀煞 / 高架、穿心煞（隧道）、以楼为山、高楼逼压、门前公园、施工动土；隧道里的路和铁路不再当地面的路算；
   // 7 = 2026-12-12 校准：天斩煞顶点无关前口/防穿楼/窄缝比例、双幅高架镰刀煞与电车共线去重、教堂不升级重扣、高楼逼压最小距离、多边形公园面积
-  const SCORE_VERSION = 7;
+  // 8 = 2026-12-19：全家八字紫微按角色加权（不再第一个人占 3/4）、双幅高架 / 有情路取最近的一条、房子对调不再连带对调八字月令
+  const SCORE_VERSION = 8;
+  // 全家加权（和 reverse_hunt.js 的 ROLE_WEIGHT 一样）：本人 1、配偶 0.88、孩子 0.75、其他 0.68；没写角色按 0.75
+  const ROLE_WEIGHT = { self: 1.0, spouse: 0.88, child: 0.75, other: 0.68 };
+  // 南北对调只对调房子的罗盘；家人的八字 / 紫微默认用不对调的（std）。只有 member.useChartFlip（或 ctx.useChartFlip）为真时，
+  // 对调那一栏才用 member.flip / member.zwFlip（例如想同时试「月令也南北对调」）。北半球出生的人 flip 和 std 一样，结果不变
+  const memberPv = (m, flip, useCF = false) => {
+    if (!m) return null;
+    const cf = m.useChartFlip != null ? !!m.useChartFlip : !!useCF;
+    return flip && cf ? (m.flip || m.std) : (m.std || null);
+  };
+  const memberZw = (m, flip, useCF = false) => {
+    if (!m) return null;
+    const cf = m.useChartFlip != null ? !!m.useChartFlip : !!useCF;
+    return flip && cf ? (m.zwFlip || m.zwStd) : (m.zwStd || null);
+  };
+  // 日照提示（不计分）：南半球温带北向客厅冬天进阳光、少潮湿，西向夏天下午晒；热带以遮阳、穿堂风为主；北半球温带南向冬天进阳光
+  // facingTrue（可选）= 房子正面的真北方位角，太阳按真北算，不按罗盘
+  function solarAdvice(lat, facingTrue = null) {
+    if (lat == null || !isFinite(lat)) return null;
+    const zone = lat <= -23.5 ? "sh-temperate" : lat >= 23.5 ? "nh-temperate" : "tropical";
+    const subtropical = zone !== "tropical" && Math.abs(lat) < 30;
+    let text;
+    if (zone === "sh-temperate") text = T("南半球温带：北向的客厅、主要房间冬天进阳光最多，也比较不潮；西向的窗夏天下午晒得厉害，最好有遮阳（外百叶、深屋檐、落叶树）；南向的房间冬天偏冷偏潮。" +
+                                         (subtropical ? "这里偏亚热带，夏天的遮阳和穿堂风也一样重要。" : ""),
+                                         "Southern temperate: north-facing living areas get the most winter sun and stay drier; west-facing windows take harsh summer afternoon heat, so shade them (external blinds, deep eaves, deciduous trees); south-facing rooms run cold and damp in winter." +
+                                         (subtropical ? " This area is subtropical, so summer shade and cross-ventilation matter just as much." : ""));
+    else if (zone === "nh-temperate") text = T("北半球温带：南向的客厅、主要房间冬天进阳光最多；西向夏天下午晒，宜遮阳；北向房间偏冷。" + (subtropical ? "这里偏亚热带，夏天的遮阳和通风也一样重要。" : ""),
+                                               "Northern temperate: south-facing living areas get the most winter sun; west-facing windows take summer afternoon heat, so shade them; north-facing rooms run cool." +
+                                               (subtropical ? " This area is subtropical, so summer shade and ventilation matter just as much." : ""));
+    else text = T("热带：太阳一年里大部分时间接近头顶，朝南朝北差别不大；遮阳（深屋檐、阳台）、穿堂风和防潮比冬天的阳光更要紧，西晒照样要挡。",
+                  "Tropical: the sun is close to overhead most of the year, so north versus south matters little; shade (deep eaves, verandas), cross-ventilation and keeping damp out matter more than winter sun, and west sun still needs blocking.");
+    let facingText = "", facingTag = null;
+    if (facingTrue != null && isFinite(facingTrue)) {
+      const fi = Math.floor(norm(facingTrue + 22.5) / 45);   // 0 北 … 6 西（真北）
+      const sunSide = zone === "sh-temperate" ? 0 : zone === "nh-temperate" ? 4 : null;
+      if (fi === 6 || fi === 5 || fi === 7) { facingTag = "west-heat"; facingText = T("正面偏西：夏天下午的太阳直晒正面，正面的窗要遮阳。", "The front faces west-ish: summer afternoon sun hits it directly, so shade the front windows."); }
+      if (sunSide != null) {
+        const off = Math.min(Math.abs(fi - sunSide), 8 - Math.abs(fi - sunSide));
+        if (off === 0) { facingTag = "winter-sun"; facingText = T("正面朝向冬天的太阳那边：前面的房间冬天阳光足。", "The front faces the winter sun: front rooms get good winter light."); }
+        else if (off === 4) { facingTag = facingTag || "winter-shade"; facingText = (facingText ? facingText + " " : "") + T("正面背着冬天的太阳：主要起居空间最好放到后面（向阳那边）。", "The front faces away from the winter sun: put the main living areas at the back (the sunny side) if you can."); }
+      } else if (!facingTag) { facingTag = "tropical"; facingText = T("看朝向时多留意遮阳和能不能形成穿堂风。", "When checking the facing, look mainly at shade and whether breezes can cross the home."); }
+    }
+    return { zone, subtropical, lat: Math.round(lat * 100) / 100, facingTrue: facingTrue != null && isFinite(facingTrue) ? Math.round(norm(facingTrue) * 10) / 10 : null,
+             text, facingText, facingTag, pts: 0, scoring: false };
+  }
   const relPos = (b, facing) => { const r = norm(b - facing); return r <= 45 || r >= 315 ? "front" : r >= 135 && r <= 225 ? "back" : r < 180 ? "right" : "left"; };
   const REL_TEXT = { front: ["前方", "in front"], back: ["后方", "behind"], left: ["左边（青龙方）", "on the left (Green Dragon side)"],
                      right: ["右边（白虎方）", "on the right (White Tiger side)"] };
@@ -985,32 +1080,26 @@
       }
     }
     // 反弓 / 环抱 / 有情路（离房子 60 米以内的弯路）
-    let gentleAdded = false;
+    // 有情路只算一处：先收集所有候选，再取离房子最近的那条（2026-12-19 起；以前取 OpenStreetMap 先返回的那条，结果看返回顺序）
+    let gentleBest = null;
     for (const r of d.roads) {
       if (isTunnel(r) || isElevated(r)) continue;   // 隧道不算；高架的弯在下面按「镰刀煞」另算
       const c = curveAt(r.pts, 60, 35);
       if (!c) {
         // 有情路（EF-13）：安静住宅小路 40 米内温和内抱弯（10°–20°），气缓而聚
-        if (!gentleAdded && r.cls === 1) {
+        if (r.cls === 1) {
           const n = nearestOnLine(r.pts);
           if (n && n.d <= 40 && n.i + 1 < r.pts.length && r.pts[n.i + 1]) {
             const A = walk(r.pts, n.i, n.t, -35), B = walk(r.pts, n.i, n.t, 35);
             if (A && B) {
-              const P = [n.x, n.y], d1 = unit(P[0] - A[0], P[1] - A[1]), d2 = unit(B[0] - P[0], B[1] - P[1]);
+              const Q = [n.x, n.y], d1 = unit(Q[0] - A[0], Q[1] - A[1]), d2 = unit(B[0] - Q[0], B[1] - Q[1]);
               const turn = signedAngle(d1, d2);
               const absT = Math.abs(turn);
               if (absT >= 10 && absT < 20) {
                 const avg = unit(d1[0] + d2[0], d1[1] + d2[1]);
-                const side = avg[0] * (0 - P[1]) - avg[1] * (0 - P[0]);
-                if ((side > 0) === (turn > 0)) {
-                  gentleAdded = true;
-                  const nm = r.name || T("门前的路", "the street");
-                  add({ id: "gentle:" + r.id, cat: "road", kind: "youqing", level: "good", pts: 2, good: true, bearing: bearingXY(n.x, n.y), dist: n.d,
-                    title: T(`有情路：${nm} 温和弯向房子`, `Gentle winding street: ${nm}`),
-                    detail: T(`安静住宅小路在门前柔和弯曲（约 ${Math.round(absT)}°，离房子约 ${Math.round(n.d)} 米），车速自然放缓、来气不急，宜保持临街面通透。`,
-                              `The quiet residential street curves gently inward (about ${Math.round(absT)}°, ${Math.round(n.d)} m away), softening traffic and allowing qi to arrive smoothly.`),
-                    geo: [[toLL(n.x, n.y)]] });
-                }
+                const side = avg[0] * (0 - Q[1]) - avg[1] * (0 - Q[0]);
+                if ((side > 0) === (turn > 0) && (!gentleBest || n.d < gentleBest.n.d || (n.d === gentleBest.n.d && absT > gentleBest.absT)))
+                  gentleBest = { r, n, absT };
               }
             }
           }
@@ -1035,6 +1124,14 @@
                     (severe ? `This close it is a severe harm: the score is capped at ${SEVERE_CAP} (and may affect resale liquidity). ` : "") + `Fixes: wall, dense hedge and blackout curtains.`),
           geo: [[toLL(c.x, c.y)]] });
       }
+    }
+    if (gentleBest) {
+      const { r, n, absT } = gentleBest, nm = r.name || T("门前的路", "the street");
+      add({ id: "gentle:" + r.id, cat: "road", kind: "youqing", level: "good", pts: 2, good: true, bearing: bearingXY(n.x, n.y), dist: n.d,
+        title: T(`有情路：${nm} 温和弯向房子`, `Gentle winding street: ${nm}`),
+        detail: T(`安静住宅小路在门前柔和弯曲（约 ${Math.round(absT)}°，离房子约 ${Math.round(n.d)} 米），车速自然放缓、来气不急，宜保持临街面通透。`,
+                  `The quiet residential street curves gently inward (about ${Math.round(absT)}°, ${Math.round(n.d)} m away), softening traffic and allowing qi to arrive smoothly.`),
+        geo: [[toLL(n.x, n.y)]] });
     }
     // 剪刀煞（EF-08）：两条路以锐角（< 75°，经典共识 < 90°、< 60° 最重）交汇成 Y/X 型尖口，房子夹在锐角楔形内
     let bestScissor = null;
@@ -1162,16 +1259,21 @@
 
     // ----- 现代城市风水（2026-12-09 加入，用户：「结合现代理论」）：高架（镰刀煞 / 拦腰煞）、隧道（穿心煞） -----
     // 镰刀煞：高架路的大弧形外侧对着房子（像镰刀的刀口）；现代说法里比地面的反弓路更重，和高架同高的楼层最受影响
-    const sickleRoads = new Set();
+    // 双幅分离高架（同路名 / 同编号）只算一次：先收集每条路的所有车道，再取离房子最近（最重）的那一幅
+    // （2026-12-19 起；以前取 OpenStreetMap 先返回的那一幅，远的那幅先来就会少算、不算重煞）
+    const sickleBest = new Map();
     for (const r of d.roads) {
       if (!isElevated(r)) continue;
-      const key = r.name || r.tags.ref || r.id;
-      if (sickleRoads.has(key)) continue;   // 双幅分离高架同路名不重复扣分
       const c = curveAt(r.pts, 120, 50);
       if (!c || c.inside) continue;
+      const key = r.name || r.tags.ref || r.id;
+      const o = sickleBest.get(key);
+      if (!o || c.d < o.c.d) sickleBest.set(key, { r, c });
+    }
+    const sickleRoads = new Set(sickleBest.keys());
+    for (const { r, c } of [...sickleBest.values()].sort((a, b2) => a.c.d - b2.c.d)) {
       const b = bearingXY(c.x, c.y), rel = relPos(b, facing), sev = c.d <= 60;
       const nm = r.name || r.tags.ref || T("高架路", "the elevated road");
-      sickleRoads.add(key);
       add({ id: "sickle:" + r.id, cat: "road", kind: "liandao", level: "bad", pts: rel === "front" ? -8 : -6, sha: true, severe: sev, bearing: b, dist: c.d,
         title: T(`镰刀煞：高架 ${nm} 弯背向房子`, `Sickle sha: elevated ${nm} curves away from the home`),
         detail: T(`高架路 / 桥在约 ${Math.round(c.d)} 米处转弯约 ${Math.round(c.turn)}°，弧形的外侧对着房子，像镰刀的刀口（现代城市风水叫“镰刀煞”，比地面的反弓路更重；和高架差不多高的楼层最受影响）。车声、灰尘和夜里的车灯也直接对着这边。` +
@@ -1524,6 +1626,10 @@
   // ============================================================
   // ctx = { lat, lng, facing（真北方位）, year（建成 / 大修年份）, ring, osm, elev, person, date, replace }
   //   person（可以不填）= { std: { fav, avoid }（八字喜用、忌神的五行序号）, flip: { fav, avoid }（南半球月令对调后的；出生在北半球时和 std 一样） }
+  //   people（可以不填）= [{ name, role, std, flip, zwStd, zwFlip, useChartFlip }]：全家；对调那一栏默认仍用 std / zwStd（2026-12-19 起），
+  //     useChartFlip（每人或 ctx.useChartFlip）为真时才用 flip / zwFlip
+  //   familyWeight（可以不填）= "balanced"（默认，按角色加权）/ "equal"（每人一样）/ "lead"（以前的：第一个人 50% + 全家平均 50%）
+  //   返回值多了 solarNote（日照提示，不计分）和 familyWeight
   function evaluate(ctx) {
     const date = ctx.date || new Date();
     const cp = compass(ctx.facing, ctx.lat, ctx.lng, date);
@@ -1545,6 +1651,10 @@
     }
     const dirWaters = [...waterByDir.values()];
     const farNote = it => it.w < 1 ? T(`（${fmtDist(it.dist)}，按距离打折）`, ` (${fmtDist(it.dist)} away, reduced for distance)`) : "";
+    // 全家合分方式：ctx.familyWeight = "balanced"（默认，按角色）/ "equal" / "lead"
+    const familyWeightMode = ctx.familyWeight === "equal" || ctx.familyWeight === "lead" ? ctx.familyWeight : "balanced";
+    // 日照提示：只给信息、不计分（太阳按真北，所以用 ctx.facing 而不是罗盘读数）
+    const solarNote = solarAdvice(ctx.lat, ctx.facing);
     const methods = {};
     for (const flip of [false, true]) {
       const mag = flip ? flipDeg(cp.magnetic) : cp.magnetic;
@@ -1646,7 +1756,7 @@
       // 7. 八字 + 紫微斗数（支持单人 ctx.person 或全家多人 ctx.people）
       let personNotes = null, familyResults = null, familyPts = 0;
       const peopleList = Array.isArray(ctx.people) && ctx.people.length ? ctx.people
-        : (ctx.person ? [{ name: T("本人", "You"), role: "self", std: ctx.person.std, flip: ctx.person.flip }] : null);
+        : (ctx.person ? [{ name: T("本人", "You"), role: "self", std: ctx.person.std, flip: ctx.person.flip, useChartFlip: ctx.person.useChartFlip }] : null);
       if (peopleList && peopleList.length) {
         personNotes = [];
         familyResults = [];
@@ -1654,8 +1764,9 @@
         const actualFaceDir = dirIndex(cp.magnetic), actualSitDir = dirIndex(cp.magnetic + 180);
         const ZW = window.GEPZiwei;
         peopleList.forEach((member, idx) => {
-          const pv = flip ? (member.flip || member.std) : member.std;
-          if (!pv) return;
+          // 房子南北对调 ≠ 八字月令对调：默认都用 std，只有明确要求（useChartFlip）才用 flip
+          const pv = memberPv(member, flip, ctx.useChartFlip);
+          if (!pv || !Array.isArray(pv.fav) || !Array.isArray(pv.avoid)) return;
           const mNotes = [];
           let baziPts = 0;
           const prefix = peopleList.length > 1 ? `${member.name}：` : "";
@@ -1679,7 +1790,7 @@
           pn("p-period", pEl, 2, 2, `当运旺星${starName(nowPer)}`, `Period star ${starName(nowPer)}`);
 
           let ziweiPts = 0;
-          const zwChart = flip ? (member.zwFlip || member.zwStd) : member.zwStd;
+          const zwChart = memberZw(member, flip, ctx.useChartFlip);
           if (ZW && zwChart) {
             const zm = ZW.matchHouse(zwChart, { faceDir: actualFaceDir, sitDir: actualSitDir, flip });
             ziweiPts = zm.pts;
@@ -1695,8 +1806,17 @@
           familyPts = familyResults[0].totalPts;
           for (const n of familyResults[0].notes) notes.push(n);
         } else if (familyResults.length > 1) {
-          const avgAll = familyResults.reduce((s, r) => s + r.totalPts, 0) / familyResults.length;
-          familyPts = Math.max(-10, Math.min(12, Math.round(familyResults[0].totalPts * 0.5 + avgAll * 0.5)));
+          // 全家合分（2026-12-19 起）：默认 "balanced" 按角色加权（和反向选房一样）；"equal" 每人一样；
+          // "lead" = 以前的算法（第一个人 50% + 全家平均 50%，两人时第一个人实际占 75%）
+          if (familyWeightMode === "lead") {
+            const avgAll = familyResults.reduce((s, r) => s + r.totalPts, 0) / familyResults.length;
+            familyPts = Math.max(-10, Math.min(12, Math.round(familyResults[0].totalPts * 0.5 + avgAll * 0.5)));
+          } else {
+            const ws = familyResults.map(r => familyWeightMode === "equal" ? 1 : (ROLE_WEIGHT[r.role] || 0.75));
+            const wSum = ws.reduce((a, b) => a + b, 0) || 1;
+            familyPts = Math.max(-10, Math.min(12, Math.round(familyResults.reduce((s, r, i) => s + r.totalPts * ws[i], 0) / wSum)));
+            familyResults.forEach((r, i) => { r.weight = Math.round(ws[i] / wSum * 1000) / 1000; });
+          }
           for (const r of familyResults) {
             const lvl = r.totalPts >= 3 ? "good" : r.totalPts <= -3 ? "warn" : "info";
             const summaryText = T(
@@ -1718,10 +1838,13 @@
       const cap = severe.length ? { max: SEVERE_CAP, before: score, applied: score > SEVERE_CAP,
                                     items: severe.map(it => ({ id: it.id, title: it.title, dist: it.dist, dir: it.dir })) } : null;
       if (cap && cap.applied) score = SEVERE_CAP;
-      methods[flip ? "flip" : "std"] = { flip, mag, chart: ch, view: v, notes, mhItems, zhai, score, parts, cap, personNotes, familyResults };
+      methods[flip ? "flip" : "std"] = { flip, mag, chart: ch, view: v, notes, mhItems, zhai, score, parts, cap, personNotes, familyResults,
+                                         familyWeight: familyResults && familyResults.length > 1 ? familyWeightMode : null };
     }
     // period = 起盘用的元运（建成那一运），nowPeriod = 现在的元运（看星的旺衰、零神正神、房间用法时用它）
-    return { compass: cp, period: per, nowPeriod: nowPer, fsYear: yr, annual: ann, form, methods, date, yearKnown };
+    // solarNote：日照提示（不计分，pts 恒为 0）；form.solarNote 也放一份，方便只拿 form 的地方用
+    form.solarNote = solarNote;
+    return { compass: cp, period: per, nowPeriod: nowPer, fsYear: yr, annual: ann, form, methods, date, yearKnown, solarNote, familyWeight: familyWeightMode };
   }
 
   // 各方位适合做什么 & 适合哪位家人（按某一套方法的盘）：卧室、书房看山星；大门、客厅看向星；凶星的方位放厕所、储物
@@ -1739,9 +1862,9 @@
     if (Array.isArray(peopleList) && peopleList.length && dirIdx != null) {
       let sumP = 0;
       for (const m of peopleList) {
-        const pv = flip ? (m.flip || m.std) : m.std;
+        const pv = memberPv(m, flip);   // 和 evaluate 一样：房子对调不连带对调八字（除非 m.useChartFlip）
         if (!pv) continue;
-        const zw = flip ? (m.zwFlip || m.zwStd) : m.zwStd;
+        const zw = memberZw(m, flip);
         const zd = zw ? (flip ? zw.dirsFlip : zw.dirsStd) : null;
         const baziFav = pv.fav.includes(triEl), baziAvoid = pv.avoid.includes(triEl);
         const zwFav = zd ? zd.favDirs.includes(dirIdx) : false;
@@ -1896,6 +2019,8 @@
   window.FengShui = {
     version: "0.5",
     scoreVersion: SCORE_VERSION, SEVERE_CAP, waterWeight,   // 分数规则的版本（找房页存着的结果不一样就重查）、重煞封顶、水按距离打折
+    ROLE_WEIGHT, memberPv, memberZw, solarAdvice,           // 全家角色权重、家人八字 / 紫微取哪一套（默认 std）、日照提示（不计分）
+    ZHENG_MAX, VOID_EDGE, relPos,
     ready: true,   // 找房页面会显示「风水」一行和地图图层
     TRIGRAMS, TRIGRAM_ORDER, MOUNTAINS, DIR8, DIR8_EN, ELEMENTS, ELEMENTS_EN,
     norm, dir8, dirIndex, dirName, mountainAt, mName, tName, elName, lineInfo, geomag, declination, compass, bearing, luopanSvg, mapLuopanSvg, LUO_COLOR,

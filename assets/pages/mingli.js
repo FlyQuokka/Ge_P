@@ -17,7 +17,7 @@ const WEEK = en ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : ["日", "�
 // ============================================================
 //  设置和出生资料
 // ============================================================
-const st = { active: 0, sidereal: true, newLuoJi: false, houseSys: "placidus", per: "year", pick: "", dirFlip: false, dayMonth: 0, res: { place: "" } };
+const st = { active: 0, sidereal: true, newLuoJi: false, houseSys: "placidus", sihuaSchool: "sanhe", per: "year", pick: "", dirFlip: false, dayMonth: 0, res: { place: "" } };
 try { Object.assign(st, JSON.parse(localStorage.getItem(STORE) || "{}")); } catch (e) {}
 const saveSt = () => { try { localStorage.setItem(STORE, JSON.stringify(st)); } catch (e) {} };
 
@@ -192,7 +192,7 @@ function run() {
   const m = cur();
   const filled = m.date && (m.time || m.noTime) && m.place;
   if (!filled) { $("results").hidden = true; $("formErr").hidden = true; return; }
-  const ch = F.buildChart(m, { solar: data.solar !== false, zi: data.zi, sh: data.sh, sidereal: st.sidereal, newLuoJi: st.newLuoJi, houseSys: st.houseSys });
+  const ch = F.buildChart(m, { solar: data.solar !== false, zi: data.zi, sh: data.sh, sidereal: st.sidereal, newLuoJi: st.newLuoJi, houseSys: st.houseSys, sihuaSchool: st.sihuaSchool || "sanhe" });
   if (ch.error) { $("formErr").textContent = ch.error; $("formErr").hidden = false; $("results").hidden = true; return; }
   $("formErr").hidden = true;
   chart = ch;
@@ -355,12 +355,33 @@ function renderSummary(periods) {
     lines.push(`<li><b>${name}</b>${T("：", ": ")}${bits.join(T("；", "; "))}</li>`);
   }
   const notes = noteBits(ch);
+  const precisionTags = [];
+  if (ch.dstInfo && ch.dstInfo.status === "ambiguous") precisionTags.push(`<span class="pill conf">⚠ ${T(`夏令时回拨重时：出现过两次（差 1 小时，另一时刻 UTC 偏移 ${ch.dstInfo.altOffMin}m）`, `DST fall-back ambiguous hour: occurred twice (1h apart, alt offset ${ch.dstInfo.altOffMin}m)`)}</span>`);
+  else if (ch.dstInfo && ch.dstInfo.status === "nonexistent") precisionTags.push(`<span class="pill conf">⚠ ${T("夏令时拨快跳时：当地钟表跳过该时间，请核对出生记录", "DST spring-forward skipped hour: wall-clock time did not exist locally")}</span>`);
+  else if (ch.dstInfo && ch.dstInfo.isDst) precisionTags.push(`<span class="pill">${T(`夏令时生效（UTC${ch.dstInfo.offMin >= 0 ? "+" : ""}${(ch.dstInfo.offMin / 60).toFixed(ch.dstInfo.offMin % 60 ? 1 : 0)}，已换算）`, `DST active (UTC${ch.dstInfo.offMin >= 0 ? "+" : ""}${(ch.dstInfo.offMin / 60).toFixed(ch.dstInfo.offMin % 60 ? 1 : 0)}, adjusted)`)}</span>`);
+  if (ch.hourEdge != null && ch.hourEdge <= 20) precisionTags.push(`<span class="pill bad">⏱ ${T(`距换时辰仅约 ${Math.round(ch.hourEdge)} 分钟`, `${Math.round(ch.hourEdge)} min from next double-hour`)}</span>`);
+  if (ch.climateZone === "tropical") precisionTags.push(`<span class="pill">${T("热带纬度（无冬夏翻转）", "Tropical latitude")}</span>`);
+  if (ch.zw && ch.zw.leapSplit) precisionTags.push(`<span class="pill">${esc(T(`闰月分界：按${ch.zw.leapSplit.splitUsed === "next" ? "下月" : "本月"}`, `Leap month: ${ch.zw.leapSplit.splitUsed}`))}</span>`);
+  if (ch.qz && ch.qz.sect) precisionTags.push(`<span class="pill">${ch.qz.sect === "day" ? T("昼生盘", "Day chart") : T("夜生盘", "Night chart")}</span>`);
+  if (ch.noHourRange) precisionTags.push(`<span class="pill">${esc(T(`无时辰强弱区间：${Math.round(ch.noHourRange.minShare * 100)}–${Math.round(ch.noHourRange.maxShare * 100)}%（${ch.noHourRange.favStable ? "喜用稳定" : "喜用随出生时辰会变"}）`, `No-hour range: ${Math.round(ch.noHourRange.minShare * 100)}–${Math.round(ch.noHourRange.maxShare * 100)}% (${ch.noHourRange.favStable ? "fav. stable" : "varies by hour"})`))}</span>`);
+  if (ch.natal && ch.natal.houses && ch.natal.houses.highLatWarning) precisionTags.push(`<span class="pill bad">${T("高纬度宫位畸变提醒", "High-latitude house warning")}</span>`);
+  const schoolChips = [
+    data.solar !== false ? T("真太阳时", "True solar") : T("钟表时", "Clock time"),
+    data.zi === "0" ? T("0 点换日", "00:00 day roll") : T("23 点换日", "23:00 day roll"),
+    st.houseSys === "whole" ? T("整宫制", "Whole sign") : (ch.natal.houses && ch.natal.houses.fallback ? T("波菲利制（回退）", "Porphyry (fallback)") : T("普拉西度制", "Placidus")),
+    st.sidereal ? T("七政恒星制", "QZ Sidereal") : T("七政回归制", "QZ Tropical"),
+    T(`紫微四化：${{ sanhe: "三合", zhongzhou: "中州", quanshu: "全书" }[st.sihuaSchool || "sanhe"]}`, `ZW Sihua: ${st.sihuaSchool || "sanhe"}`)
+  ];
+  const nearJieMs = ch.b.nearTerm != null && ch.b.prevJie && ch.b.nextJie
+    ? (Math.abs(ch.b.utc - ch.b.prevJie.ms) < Math.abs(ch.b.nextJie.ms - ch.b.utc) ? ch.b.prevJie.ms : ch.b.nextJie.ms) : null;
+  const nearJieStr = nearJieMs ? new Date(nearJieMs).toISOString().slice(0, 16).replace("T", " ") + " UTC" : "";
   $("cSummary").innerHTML = `<h2>${esc(ch.m.name || defaultName(ch.m.role))} · ${T("命盘总览", "Chart overview")}</h2>
-    <p class="hint" style="margin:2px 0 10px">${esc(ch.m.date)} ${ch.m.noTime ? T("（时间不详）", "(time unknown)") : esc(ch.m.time)} · ${esc(ch.place.label)}${ch.b.solarNote ? T(` · 真太阳时 ${new Date(ch.b.solarMs).toISOString().slice(11, 16)}`, ` · true solar time ${new Date(ch.b.solarMs).toISOString().slice(11, 16)}`) : ""}
+    <p class="hint" style="margin:2px 0 8px">${esc(ch.m.date)} ${ch.m.noTime ? T("（时间不详）", "(time unknown)") : esc(ch.m.time)} · ${esc(ch.place.label)}${ch.b.solarNote ? T(` · 真太阳时 ${new Date(ch.b.solarMs).toISOString().slice(11, 16)}`, ` · true solar time ${new Date(ch.b.solarMs).toISOString().slice(11, 16)}`) : ""}
       · ${T(`农历${ch.zwLunar.year}年${CAL.lunarText(ch.zwLunar)}，属${CAL.zodiac(P.year.branch)}`, `${CAL.lunarText(ch.zwLunar)}, ${CAL.zodiac(P.year.branch)}`)}</p>
+    <div class="pill-strip">${schoolChips.map(s => `<span class="pill">${esc(s)}</span>`).join("")}${precisionTags.join("")}</div>
     ${notes.map(n => `<p class="error" style="font-size:13px;margin:4px 0">${esc(n)}</p>`).join("")}
     ${ch.shAlt ? `<p class="hint" style="font-size:13px;margin:4px 0">${esc(southLine(ch))}</p>` : ""}
-    ${ch.b.nearTerm != null ? `<p class="error" style="font-size:13px;margin:4px 0">${T(`出生时间离节气交接只有约 ${ch.b.nearTerm} 分钟，月柱可能不同，请核对出生时间。`, `Born only about ${ch.b.nearTerm} min from a solar-term change — the month pillar may differ; please check the time.`)}</p>` : ""}
+    ${ch.b.nearTerm != null ? `<p class="error" style="font-size:13px;margin:4px 0">${T(`出生时间离节气交接${nearJieStr ? `（${nearJieStr}）` : ""}只有约 ${ch.b.nearTerm} 分钟，月柱/年柱可能不同，请核对出生时间。`, `Born only ~${ch.b.nearTerm} min from a solar-term boundary${nearJieStr ? ` (${nearJieStr})` : ""} — the month/year pillar may differ.`)}</p>` : ""}
     <div class="sum-grid">${cards.join("")}</div>
     <h3>${T("通俗结论（只列几种方法一起指向、或说法相反的话题）", "Plain summary (only topics where methods agree or clash)")}</h3>
     <ul class="bullets">${lines.join("")}</ul>
@@ -407,7 +428,7 @@ function southLine(ch) {
 function southTable(ch) {
   if (!ch.shAlt) return "";
   const A = ch.shAlt, orig = (ch.b.pillarsStd || ch.b.pillars).month, flipM = ch.b.flipped.month;
-  const SEASON = { winter: T("冬", "winter"), summer: T("夏", "summer"), spring: T("春", "spring"), autumn: T("秋", "autumn") };
+  const SEASON = { winter: T("冬", "winter"), summer: T("夏", "summer"), spring: T("春", "spring"), autumn: T("秋", "autumn"), tropical: T("热带（无明显冬夏）", "tropical (no winter/summer)") };
   const row = k => {
     const a = A[k], mp = k === "flip" ? flipM : orig;
     return `<tr class="${k === ch.sh ? "now" : ""}"><td><b>${esc(B.southName(k))}</b>${k === ch.sh ? `<br><small>${T("正在用", "in use")}</small>` : ""}</td>
@@ -634,10 +655,10 @@ function renderHome() {
     <h3>${T("搬家、入宅、签约的日子", "Days for moving in or signing")}</h3>
     <div class="seg-row"><div class="seg" id="monSeg" role="group" aria-label="${T("月份", "Month")}">
       ${[0, 1, 2].map(i => { const d = new Date(now.getFullYear(), now.getMonth() + i, 1); return `<button type="button" data-v="${i}">${en ? GEP.fmt.monthName(d.getMonth() + 1) + " " + d.getFullYear() : `${d.getMonth() + 1} 月`}</button>`; }).join("")}</div>
-      ${pk.mercuryRetro ? `<span class="hint">${T("这个月水星逆行：签合同多核对条款。", "Mercury is retrograde this month: read contracts twice.")}</span>` : ""}</div>
+      ${pk.mercuryRetroAny ? `<span class="hint">${T(`本月有 ${pk.mercuryRetroDays.length} 天处于水星逆行：签合同多核对条款。`, `Mercury is retrograde on ${pk.mercuryRetroDays.length} day(s) this month: read contracts twice.`)}</span>` : ""}</div>
     ${pk.best.length ? `<div class="days">${pk.best.map(dayCard).join("")}</div>` : `<p class="hint">${T("这个月没有特别合适的日子，可以看下个月。", "No standout days this month — try the next one.")}</p>`}
-    <p class="hint" style="margin-top:6px">${T(`避开：${pk.avoid.map(x => `${x.d} 日`).join("、") || "无"}（岁破、月破、冲生肖或冲日柱）。按建除十二神、你的喜用五行、日支相合和紫微流日田宅宫挑选；黄历上其他神煞没有算进来，重要日子可以再找专业择日核对。`,
-      `Avoid: ${pk.avoid.map(x => x.d).join(", ") || "none"} (year/month breaker, or clashing your zodiac or day pillar). Picked by the 12 day officers, your favourable elements, day-branch harmony and the Zi Wei daily property palace; other almanac spirits aren't included — check important dates with a professional.`)}</p>
+    <p class="hint" style="margin-top:6px">${T(`避开：${pk.avoid.map(x => `${x.d} 日`).join("、") || "无"}（岁破、月破、冲生肖或冲日柱）。按建除十二神、你的喜用/次喜五行、日支相合、旬空、天乙贵人/禄神/驿马、逐日水逆和紫微流日田宅宫挑选；重要日子可以再找专业择日核对。`,
+      `Avoid: ${pk.avoid.map(x => x.d).join(", ") || "none"} (year/month breaker, or clashing your zodiac or day pillar). Scored using the 12 day officers, primary/secondary favourable elements, day-branch harmony, Xunkong empty branches, Tianyi/Lucun/Yima, daily Mercury retrograde and the Zi Wei daily property palace — check important dates with a professional.`)}</p>
     <h3>${T("找房页的候选房源 × 这个人", "Home finder candidates × this person")}</h3>
     ${hhHtml}
     <p class="hint" style="margin-top:8px">${T("想看某一间房的飞星、峦头和全家分房：点“风水详情”。风水页用同一份出生资料（勾选“记住”时）。", "For flying stars, surroundings and room-by-room advice for a home, open 'Feng shui details'. The Feng shui page uses the same birth details (when 'Remember' is ticked).")}
@@ -1364,9 +1385,14 @@ function renderBazi() {
     ${table}
     <div class="lists2" style="margin-top:12px"><div>
       <p style="font-size:14px;margin:0 0 8px">${T(`日主 <b>${CAL.STEMS[a.dm]}${CAL.elName(a.dmEl)}</b>，${strength}（同我、生我的力量占 ${Math.round(a.share * 100)}%${a.deLing ? "，得令" : "，不得令"}）`,
-        `Day Master <b>${CAL.STEMS_PY[a.dm]} ${CAL.elName(a.dmEl)}</b>, ${strength} (support ${Math.round(a.share * 100)}%${a.deLing ? ", in season" : ", out of season"})`)}</p>${bars}
-      <p style="font-size:14px;margin:10px 0 0">${T(`喜用：<b>${a.fav.map(CAL.elName).join("、")}</b>；忌：${a.avoid.map(CAL.elName).join("、")}`, `Favourable: <b>${a.fav.map(CAL.elName).join(", ")}</b>; avoid: ${a.avoid.map(CAL.elName).join(", ")}`)}
-        ${a.tiaohou != null ? `<br><span class="hint">${T(`调候：${a.localSeason ? "按出生地当地的季节，" : ""}生在${a.season === "winter" ? "冬" : "夏"}季，需要${CAL.elName(a.tiaohou)}${a.tiaohouConflict ? "（和喜用神有冲突，两者兼顾）" : ""}`, `Climate: ${a.localSeason ? "by the local season, " : ""}born in ${a.season}, needs ${CAL.elName(a.tiaohou)}${a.tiaohouConflict ? " (conflicts with the favourable elements — balance both)" : ""}`)}</span>` : ""}</p>
+        `Day Master <b>${CAL.STEMS_PY[a.dm]} ${CAL.elName(a.dmEl)}</b>, ${strength} (support ${Math.round(a.share * 100)}%${a.deLing ? ", in season" : ", out of season"})`)}</p>
+      <div class="dm-meter" title="${esc(T(`同我+生我占比 ${Math.round(a.share * 100)}%（45–55% 为中和带）`, `Support share ${Math.round(a.share * 100)}% (45–55% balanced band)`))}"><i style="width:${Math.max(4, Math.min(100, a.share * 100)).toFixed(1)}%"></i><span class="mk" style="left:45%"></span><span class="mk" style="left:55%"></span></div>
+      ${bars}
+      <p style="font-size:14px;margin:10px 0 0">${T(`喜用：<b>${a.fav.map(CAL.elName).join("、")}</b>${a.fav2 && a.fav2.length ? `（次喜 ${a.fav2.map(CAL.elName).join("、")}）` : ""}；忌：${a.avoid.map(CAL.elName).join("、")}`, `Favourable: <b>${a.fav.map(CAL.elName).join(", ")}</b>${a.fav2 && a.fav2.length ? ` (secondary ${a.fav2.map(CAL.elName).join(", ")})` : ""}; avoid: ${a.avoid.map(CAL.elName).join(", ")}`)}
+        ${a.xunkong ? `<br><span class="hint">${T(`日柱旬空：${a.xunkong.map(b => CAL.BRANCHES[b]).join("、")}`, `Day-pillar Xunkong (empty branches): ${a.xunkong.map(b => CAL.BRANCHES_PY[b]).join(", ")}`)}</span>` : ""}
+        ${a.siquan ? `<br><span class="hint">${esc(a.siquan.label)}</span>` : ""}
+        ${a.specialPattern ? `<br><span class="error" style="font-size:12.5px">⚠ ${esc(a.specialPattern.note || a.specialPattern)}</span>` : ""}
+        ${a.tiaohou != null ? `<br><span class="hint">${T(`调候：${a.localSeason ? "按出生地当地的季节，" : ""}生在${a.season === "winter" ? "冬" : "夏"}季，需要${CAL.elName(a.tiaohou)}${a.tiaohouConflict ? "（和喜用神有冲突，两者兼顾）" : ""}`, `Climate: ${a.localSeason ? "by the local season, " : ""}born in ${a.season}, needs ${CAL.elName(a.tiaohou)}${a.tiaohouConflict ? " (conflicts with the favourable elements — balance both)" : ""}`)}</span>` : a.localSeasonSkipped === "tropical" ? `<br><span class="hint">${esc(a.seasonNote || T("热带地区无明显冬夏寒暖翻转，不做温带调候。", "Tropical latitude — no temperate winter/summer climate flip."))}</span>` : ""}</p>
       ${southTable(ch)}
     </div><div><div style="font-weight:650;font-size:14px;margin-bottom:6px">${T("大运（十年一步）", "10-year luck pillars")}</div>${luck}</div></div>
     <h3>${T("未来十年流年", "The next ten years")}</h3>${yearRows}
@@ -1404,10 +1430,17 @@ function renderZiwei(yp) {
     <div style="font-size:12.5px;border-top:1px dashed var(--grid);padding-top:5px">${esc(zw.tianzhaiSummary)}</div>
     <div class="hint" style="font-size:11.5px">${T("红框 = 命宫，绿框 = 田宅宫；虚线框“年禄 / 年忌”= 今年流年四化；右下角数字是十年大限的虚岁。", "Red = Ming, green = Property; dashed 'Y' badges are this year's transformations; bottom-right numbers are decade ages.")}</div></div>`;
   const cells = [cellHtml(5), cellHtml(6), cellHtml(7), cellHtml(8), cellHtml(4), mid, cellHtml(9), cellHtml(3), cellHtml(10), cellHtml(2), cellHtml(1), cellHtml(0), cellHtml(11)];
-  $("cZiwei").innerHTML = `<h2>${T("紫微斗数", "Zi Wei Dou Shu")}<small>${T("农历正月初一换年；闰月十五以前作本月", "year from Lunar New Year; leap months split on the 15th")}</small></h2>
+  $("cZiwei").innerHTML = `<h2>${T("紫微斗数", "Zi Wei Dou Shu")}<small>${T("农历正月初一换年；含六煞（羊陀火铃空劫）与红鸾天喜", "year from Lunar New Year; 6 malefics incl. Dikong/Dijie")}</small></h2>
+    <div class="seg-row" style="margin:6px 0"><div class="seg" id="zwSchool" role="group" aria-label="${esc(T("四化派别", "Sihua school"))}">
+      <button type="button" data-v="sanhe">${T("三合/北派（默认）", "Sanhe (default)")}</button>
+      <button type="button" data-v="zhongzhou">${T("中州派（庚阳武府同）", "Zhongzhou")}</button>
+      <button type="button" data-v="quanshu">${T("全书派（庚阳武同阴）", "Quanshu")}</button></div>
+      ${zw.leapSplit ? `<span class="hint">⚠ ${esc(zw.leapSplit.note)}</span>` : ""}</div>
     <div class="zw-wrap"><div class="zw-board">${cells.join("")}</div></div>
     ${!ch.gender ? `<p class="hint" style="margin-top:6px">${T("没选性别：大限按顺行示意，流年大限四化不算。", "No gender: decade ages assume forward order, and decade transformations are skipped.")}</p>` : ""}
-    <p class="hint" style="margin-top:6px">${T("戊、庚、壬年的四化各派略有不同，这里和风水页用同一套。", "Schools differ slightly on the transformations for Wu, Geng and Ren years; this page uses the same table as the Feng shui page.")}</p>`;
+    <p class="hint" style="margin-top:6px">${T("戊、庚、壬年的四化各派不同，上方可切换对比；三合派为全站默认表。", "Schools differ on Wu, Geng and Ren year transformations — switch above to compare.")}</p>`;
+  seg($("zwSchool"), st.sihuaSchool || "sanhe");
+  onSeg($("zwSchool"), v => { st.sihuaSchool = v; saveSt(); run(); });
 }
 
 // ---------- 七政四余 ----------
@@ -1461,37 +1494,56 @@ const SIGN_TRAITS = [["主动、直接、敢闯", "bold, direct, pioneering"], [
   ["有耐心、重目标、负责任", "patient, ambitious, responsible"], ["独立、理性、有新想法", "independent, rational, inventive"], ["体贴、想象力强、随缘", "empathetic, imaginative, flowing"]];
 const ELEM = [["火", "Fire"], ["土", "Earth"], ["风", "Air"], ["水", "Water"]], MODE = [["本位", "Cardinal"], ["固定", "Fixed"], ["变动", "Mutable"]];
 function wheelSvg(nat) {
-  const S = 360, C = S / 2, R1 = 172, R2 = 146, R3 = 118, R4 = 64;
+  const S = 360, C = S / 2, R1 = 172, R2 = 146, R3 = 122, R4 = 66;
   const asc = nat.pts.asc != null ? nat.pts.asc : 0;
   const ang = lon => (180 + (lon - asc)) * Math.PI / 180;
   const xy = (lon, r) => [C + r * Math.cos(ang(lon)), C - r * Math.sin(ang(lon))];
   const f = v => v.toFixed(1);
-  let s = `<svg class="wheel" viewBox="-18 -18 ${S + 36} ${S + 36}" role="img" aria-label="${esc(T("西洋星盘", "Western birth chart wheel"))}">`;
-  s += `<circle cx="${C}" cy="${C}" r="${R1}" fill="none" stroke="var(--axis)"/><circle cx="${C}" cy="${C}" r="${R2}" fill="none" stroke="var(--axis)"/><circle cx="${C}" cy="${C}" r="${R4}" fill="none" stroke="var(--grid)"/>`;
+  const EL_FILL = ["rgba(242,54,69,0.10)", "rgba(178,94,0,0.09)", "rgba(41,98,255,0.09)", "rgba(8,153,129,0.10)"];
+  const ASP_COL = { conj: "var(--info)", sext: "var(--good)", trine: "var(--good)", square: "var(--bad)", opp: "var(--bad)" };
+  let s = `<svg class="wheel" viewBox="-20 -20 ${S + 40} ${S + 40}" role="img" aria-label="${esc(T("西洋星盘", "Western birth chart wheel"))}">`;
   for (let i = 0; i < 12; i++) {
-    const [x1, y1] = xy(i * 30, R2), [x2, y2] = xy(i * 30, R1), [tx, ty] = xy(i * 30 + 15, (R1 + R2) / 2);
-    s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="var(--axis)"/>`;
-    s += `<text x="${f(tx)}" y="${f(ty)}" text-anchor="middle" dominant-baseline="central" font-size="15" fill="var(--ink-2)" class="glyph">${AS.SIGN_GLYPH[i]}</text>`;
+    const [x1, y1] = xy(i * 30, R1), [x2, y2] = xy((i + 1) * 30, R1);
+    const [x3, y3] = xy((i + 1) * 30, R2), [x4, y4] = xy(i * 30, R2);
+    s += `<path d="M${f(x1)} ${f(y1)} A${R1} ${R1} 0 0 0 ${f(x2)} ${f(y2)} L${f(x3)} ${f(y3)} A${R2} ${R2} 0 0 1 ${f(x4)} ${f(y4)} Z" fill="${EL_FILL[i % 4]}"/>`;
+  }
+  s += `<circle cx="${C}" cy="${C}" r="${R1}" fill="none" stroke="var(--axis)" stroke-width="1.2"/><circle cx="${C}" cy="${C}" r="${R2}" fill="none" stroke="var(--axis)"/><circle cx="${C}" cy="${C}" r="${R4}" fill="none" stroke="var(--grid)" stroke-width="1.1"/>`;
+  for (let d = 0; d < 360; d += 5) {
+    const len = d % 30 === 0 ? R1 - R2 : d % 10 === 0 ? 5 : 3;
+    const [x1, y1] = xy(d, R2), [x2, y2] = xy(d, d % 30 === 0 ? R1 : R2 - len);
+    s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${d % 30 === 0 ? "var(--axis)" : "var(--grid)"}" stroke-width="${d % 30 === 0 ? 1 : 0.7}"/>`;
+  }
+  for (let i = 0; i < 12; i++) {
+    const [tx, ty] = xy(i * 30 + 15, (R1 + R2) / 2);
+    s += `<text x="${f(tx)}" y="${f(ty)}" text-anchor="middle" dominant-baseline="central" font-size="14.5" fill="var(--ink-2)" class="glyph">${AS.SIGN_GLYPH[i]}</text>`;
   }
   if (nat.houses) nat.houses.cusps.forEach((c, i) => {
     const [x1, y1] = xy(c, R4), [x2, y2] = xy(c, R2), axis = i % 3 === 0;
-    s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${axis ? "var(--ink-2)" : "var(--grid)"}" stroke-width="${axis ? 1.6 : 1}"/>`;
-    const mid = c + AS.angDiff(nat.houses.cusps[(i + 1) % 12], c) / 2 + (AS.angDiff(nat.houses.cusps[(i + 1) % 12], c) < 0 ? 180 : 0);
-    const [hx, hy] = xy(mid, R4 + 11);
+    s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${axis ? "var(--ink-2)" : "var(--grid)"}" stroke-width="${axis ? 1.5 : 0.9}"${axis ? "" : ' stroke-dasharray="3 3"'}/>`;
+    const span = AS.angDiff(nat.houses.cusps[(i + 1) % 12], c);
+    const mid = c + (span < 0 ? span + 360 : span) / 2;
+    const [hx, hy] = xy(mid, R4 + 10);
     s += `<text x="${f(hx)}" y="${f(hy)}" text-anchor="middle" dominant-baseline="central" font-size="9.5" fill="var(--muted)">${i + 1}</text>`;
   });
-  // 行星：按黄经排开，太挤时往外 / 往里错开
-  const list = AS.BODY_ORDER.map(n => ({ n, lon: nat.pts[n] })).sort((a, b) => a.lon - b.lon);
-  let lastLon = -99, lvl = 0;
+  const aspList = (nat.aspects || []).filter(x => x.a !== "node" && x.b !== "node" && nat.pts[x.a] != null && nat.pts[x.b] != null).slice(0, 18);
+  for (const x of aspList) {
+    const [x1, y1] = xy(nat.pts[x.a], R4 - 2), [x2, y2] = xy(nat.pts[x.b], R4 - 2);
+    const op = Math.max(0.24, Math.min(0.92, 1 - x.orb / 9)).toFixed(2);
+    const dash = x.id === "sext" ? ' stroke-dasharray="3 2"' : "";
+    s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${ASP_COL[x.id] || "var(--muted)"}" stroke-opacity="${op}" stroke-width="${x.orb < 2 ? 1.7 : 1.1}"${dash}><title>${esc(AS.bodyName(x.a) + " " + x.name + " " + AS.bodyName(x.b) + " (" + x.orb.toFixed(1) + "°)")}</title></line>`;
+  }
+  const placed = [];
+  const list = AS.BODY_ORDER.map(n => ({ n, lon: nat.pts[n], retro: !!(nat.pos && nat.pos.bodies[n] && nat.pos.bodies[n].retro) })).sort((a, b) => a.lon - b.lon);
   for (const p of list) {
-    lvl = AS.angDiff(p.lon, lastLon) < 7 && AS.angDiff(p.lon, lastLon) >= 0 ? (lvl + 1) % 3 : 0;
-    lastLon = p.lon;
-    const r = R3 - lvl * 17, [x, y] = xy(p.lon, r), [mx, my] = xy(p.lon, R2), [mx2, my2] = xy(p.lon, R2 - 6);
-    s += `<line x1="${f(mx)}" y1="${f(my)}" x2="${f(mx2)}" y2="${f(my2)}" stroke="var(--ink)" stroke-width="1.4"/>`;
-    s += `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="central" font-size="15" fill="var(--ink)" class="glyph"><title>${esc(AS.bodyName(p.n) + " " + AS.posText(p.lon))}</title>${AS.glyph(p.n)}</text>`;
+    let lvl = 0;
+    while (lvl < 4 && placed.some(q => q.lvl === lvl && Math.abs(AS.angDiff(p.lon, q.lon)) < 8.5)) lvl++;
+    placed.push({ ...p, lvl });
+    const r = R3 - Math.min(lvl, 3) * 14.5, [x, y] = xy(p.lon, r), [mx, my] = xy(p.lon, R2), [mx2, my2] = xy(p.lon, R2 - 6);
+    s += `<line x1="${f(mx)}" y1="${f(my)}" x2="${f(mx2)}" y2="${f(my2)}" stroke="var(--ink)" stroke-width="1.3"/>`;
+    s += `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="central" font-size="14" fill="var(--ink)" class="glyph"><title>${esc(AS.bodyName(p.n) + " " + AS.posText(p.lon) + (p.retro ? " ℞" : ""))}</title>${AS.glyph(p.n)}${p.retro ? '<tspan font-size="8" dy="-4" fill="var(--warn)">℞</tspan>' : ""}</text>`;
   }
   if (nat.pts.asc != null) {
-    const [ax, ay] = xy(asc, R1 + 2), [mx, my] = xy(nat.pts.mc, R1 + 2);
+    const [ax, ay] = xy(asc, R1 + 3), [mx, my] = xy(nat.pts.mc, R1 + 3);
     s += `<text x="${f(ax - 4)}" y="${f(ay)}" text-anchor="end" dominant-baseline="central" font-size="10.5" font-weight="700" fill="var(--c-red)">AC</text>`;
     s += `<text x="${f(mx)}" y="${f(my - 5)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--c-red)">MC</text>`;
   }

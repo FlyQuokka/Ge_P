@@ -48,8 +48,18 @@
   const ymdKey = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
   const posAt = ms => cacheGet(POS, ms, () => AS.positions(ms).bodies);
   const qzAt = (ms, sid, nl) => cacheGet(QZC, `${ms}|${sid ? 1 : 0}${nl ? 1 : 0}`, () => AS.qizheng(ms, null, null, { sidereal: sid, newLuoJi: nl }).bodies);
-  const pilAt = dt => cacheGet(PIL, ymdKey(dt), () => F.pillarsOn(dt));
-  const lunAt = dt => cacheGet(LUN, ymdKey(dt), () => F.lunarOn(dt));
+  // 时区（Wave 2B）：干支、农历按“那个地方那一天的中午”取，时区默认用命盘的出生地（ch.place.tz），写错 / 没有时退回浏览器时区。
+  //   用户写的日期 = dt 在浏览器里的年月日；有时区时换成那个时区同一天的中午再查（不会因为时差跨到前一天 / 后一天）
+  const TZOK = new Map();
+  const tzOk = tz => {
+    if (!tz) return null;
+    if (!TZOK.has(tz)) { let ok = tz; try { CAL.tzOffsetMin(tz, Date.now()); } catch (e) { ok = null; } TZOK.set(tz, ok); }
+    return TZOK.get(tz);
+  };
+  const chTz = (ch, v) => tzOk((v && v.tz) || (ch && ch.place && ch.place.tz) || null);
+  const noonIn = (dt, tz) => (tz && CAL.localToUtc ? new Date(CAL.localToUtc(dt.getFullYear(), dt.getMonth() + 1, dt.getDate(), 12, 0, tz)) : dt);
+  const pilAt = (dt, tz) => cacheGet(PIL, `${ymdKey(dt)}|${tz || ""}`, () => (tz ? F.pillarsOn(noonIn(dt, tz), tz) : F.pillarsOn(dt)));
+  const lunAt = (dt, tz) => cacheGet(LUN, `${ymdKey(dt)}|${tz || ""}`, () => (tz ? F.lunarOn(noonIn(dt, tz), tz) : F.lunarOn(dt)));
 
   // ============================================================
   //  一、各方法的“应期”信号：某个时间（流年 / 流月）对某类事有多少“引动”
@@ -65,7 +75,7 @@
 
   // ---------- 八字 ----------
   function sigBazi(ch, dt, type, level, v = {}) {
-    const P0 = pilAt(dt), nat = ch.b.pillars, dm = nat.day.stem, g = ch.gender, a = ch.an;
+    const P0 = pilAt(dt, chTz(ch, v)), nat = ch.b.pillars, dm = nat.day.stem, g = ch.gender, a = ch.an;
     const P = level === "year" ? P0.year : v.flipMonth ? F.flipMonth(P0.year, P0.month) : P0.month;
     const out = [], push = (w, zh, en) => out.push({ w, text: T(zh, en) });
     const LVn = level === "year" ? T(`流年${P.name}`, `Year ${CAL.gzText(P)}`) : T(`流月${P.name}${v.flipMonth ? "（对调后）" : ""}`, `Month ${CAL.gzText(P)}${v.flipMonth ? " (flipped)" : ""}`);
@@ -184,27 +194,30 @@
     move: [["tianzhai", 1], ["qianyi", 0.7]], relocate: [["qianyi", 1], ["tianzhai", 0.6]], buyhome: [["tianzhai", 1], ["caibo", 0.5]],
     job: [["guanlu", 1], ["qianyi", 0.4]], promo: [["guanlu", 1]], jobloss: [["guanlu", 1]], study: [["guanlu", 1], ["fumu", 0.5]],
     health: [["jie", 1], ["ming", 0.5]], gain: [["caibo", 1]], loss: [["caibo", 1]], other: [["ming", 1]] };
-  function zwFlow(ch, dt, level) {
-    const zw = ch.zw, L = lunAt(dt), ys = mod(L.year - 4, 10), yb = mod(L.year - 4, 12);
-    let ming = yb, stem = ys;
+  // 和 Wave 1 的 ziwei.js / fortune.js 同步：闰月十五日及以前算本月、十六日起算下月；四化表跟本命盘选的派别；农历按时区 tz 取
+  function zwFlow(ch, dt, level, tz) {
+    const zw = ch.zw, L = lunAt(dt, tz === undefined ? chTz(ch) : tzOk(tz)), ys = mod(L.year - 4, 10), yb = mod(L.year - 4, 12);
+    const sihuaTab = (ZW.SIHUA_SCHOOLS && ZW.SIHUA_SCHOOLS[zw.sihuaSchool]) || ZW.SIHUA;
+    let ming = yb, stem = ys, effM = null;
     if (level === "month") {
       const douJun = mod(yb - (zw.effMonth - 1) + zw.hourBranch, 12);
-      ming = mod(douJun + L.month - 1, 12); stem = ((ys % 5) * 2 + 2 + L.month - 1) % 10;
+      effM = L.leap && L.day > 15 ? (L.month % 12) + 1 : L.month;
+      ming = mod(douJun + effM - 1, 12); stem = ((ys % 5) * 2 + 2 + effM - 1) % 10;
     }
     const where = sid => (zw.majorPos[sid] != null ? zw.majorPos[sid] : zw.minorPos[sid]);
-    const nm = sid => { const i = ZW.MAJOR_INFO[sid] || ZW.MINOR_INFO[sid]; return T(i[0], i[1].split(" (")[0]); };
-    const hua = ZW.SIHUA[stem].map((sid, i) => [["lu", "quan", "ke", "ji"][i], where(sid), nm(sid)]);
+    const nm = sid => { const i = ZW.MAJOR_INFO[sid] || ZW.MINOR_INFO[sid] || [sid, sid]; return T(i[0], i[1].split(" (")[0]); };
+    const hua = sihuaTab[stem].map((sid, i) => [["lu", "quan", "ke", "ji"][i], where(sid), nm(sid)]);
     let dx = null, dxHua = [];
     if (level === "year" && ch.gender) {
-      const age = L.year - zw.lunarYear + 1;
+      const age = L.year - zw.lunarYear + 1;   // 虚岁按农历新年算（和 fortune.js、remedy.js 一样）
       dx = zw.cells.find(c => age >= c.daxian[0] && age <= c.daxian[1]) || null;
-      if (dx) dxHua = ZW.SIHUA[dx.stem].map((sid, i) => [["lu", "quan", "ke", "ji"][i], where(sid), nm(sid)]);
+      if (dx) dxHua = sihuaTab[dx.stem].map((sid, i) => [["lu", "quan", "ke", "ji"][i], where(sid), nm(sid)]);
     }
-    return { L, yb, ming, stem, hua, dx, dxHua };
+    return { L, yb, ming, stem, effM, hua, dx, dxHua, school: zw.sihuaSchool || "sanhe" };
   }
-  function sigZiwei(ch, dt, type, level) {
+  function sigZiwei(ch, dt, type, level, v = {}) {
     const zw = ch.zw; if (!zw) return null;
-    const fl = zwFlow(ch, dt, level), out = [], push = (w, zh, en) => out.push({ w, text: T(zh, en) });
+    const fl = zwFlow(ch, dt, level, chTz(ch, v)), out = [], push = (w, zh, en) => out.push({ w, text: T(zh, en) });
     const LV = level === "year" ? T("流年", "yearly ") : T("流月", "monthly ");
     for (const [pid, kw] of ZW_KEYS[type]) {
       const idx = PIDX[pid], nb = zw.byPalace[pid].branch, fb = mod(fl.ming - idx, 12);
@@ -220,24 +233,35 @@
         for (const [k, b, star] of fl.dxHua) if (b === nb) push(0.4 * kw, `大限${star}化${HUA_ZH[k]}进本命${pz}`, `Decade ${star} ${HUA_EN[k]} enters your natal ${pe} palace`);
       }
     }
-    const hl = HONGLUAN(fl.yb), tx = TIANXI(fl.yb), nyb = mod(zw.lunarYear - 4, 12);
-    const fq = mod(fl.ming - 2, 12), zn = mod(fl.ming - 3, 12), qy = mod(fl.ming - 6, 12);
-    const at = (b, own, other, zhO, enO) => (b === own ? T(`${LV}命宫`, `the ${LV}Ming palace`) : T(`${LV}${zhO}`, `the ${LV}${enO} palace`));
+    // 流年红鸾、天喜、天马（按流年地支起）：只在流年看，和【本命】的夫妻 / 命 / 子女 / 迁移宫比。
+    //   以前和流年命宫、流年夫妻宫比：流年命宫 = 流年地支 yb，红鸾 = 3 − yb、天喜 = 9 − yb、流年夫妻宫 = yb − 2，
+    //   “红鸾在流年命宫”要 2·yb ≡ 3 (mod 12)，“在流年夫妻宫”要 2·yb ≡ 5……都没有整数解，这几条永远不会出现；天马同理。
+    //   流月不再挂“流年红鸾”之类的名字（那是整年的星，不是流月的）；流月只看“流月命宫走到本命红鸾 / 天喜 / 天马”
+    const nyb = mod(zw.lunarYear - 4, 12), BP = zw.byPalace;
+    if (level === "year") {
+      const yStar = (b, places, base, zhS, enS, zhWhat, enWhat) => {
+        const p = places.find(x => x[0] === b); if (!p) return;
+        push(base * p[3], `流年${zhS}（按流年地支${BZ(fl.yb)}起）在${BZ(b)}，落在本命${p[1]}：${zhWhat}`,
+          `The year's ${enS} (counted from the year branch) sits in ${CAL.BRANCHES_PY[b]}, your natal ${p[2]} palace: ${enWhat}`);
+      };
+      const hl = HONGLUAN(fl.yb), tx = TIANXI(fl.yb), ma = YIMA[fl.yb % 4];
+      const FQ = [BP.fuqi.branch, "夫妻宫", "Spouse", 1], MG = [BP.ming.branch, "命宫", "Ming", 0.8];
+      const ZN = [BP.zinv.branch, "子女宫", "Children", 1], QY = [BP.qianyi.branch, "迁移宫", "Travel", 1];
+      if (type === "marry" || type === "romance") {
+        yStar(hl, [FQ, MG], 1, "红鸾", "Hong Luan", "主婚恋喜事", "romance and weddings");
+        yStar(tx, [FQ, MG], 0.8, "天喜", "Tian Xi", "主喜事", "celebrations");
+      }
+      if (type === "child") {
+        yStar(tx, [ZN, MG], 0.6, "天喜", "Tian Xi", "主添丁", "a new arrival");
+        yStar(hl, [ZN, MG], 0.4, "红鸾", "Hong Luan", "喜事", "happy news");
+      }
+      if (MOVES.has(type)) yStar(ma, [QY, MG], 0.8, "天马", "Tian Ma", "主走动、迁徙", "travel and moves");
+    }
     if (type === "marry" || type === "romance") {
-      if (hl === fl.ming || hl === fq) push(1, `流年红鸾在${at(hl, fl.ming, fq, "夫妻宫", "Spouse")}（${BZ(hl)}）：主婚恋喜事`, `The year's Hong Luan sits in ${at(hl, fl.ming, fq, "夫妻宫", "Spouse")}`);
-      if (tx === fl.ming || tx === fq) push(0.8, `流年天喜在${at(tx, fl.ming, fq, "夫妻宫", "Spouse")}（${BZ(tx)}）：主喜事`, `The year's Tian Xi sits in ${at(tx, fl.ming, fq, "夫妻宫", "Spouse")}`);
       if (fl.ming === HONGLUAN(nyb)) push(0.6, `${LV}命宫走到本命红鸾（${BZ(fl.ming)}）`, `The ${LV}Ming palace reaches your natal Hong Luan`);
       if (fl.ming === TIANXI(nyb)) push(0.5, `${LV}命宫走到本命天喜（${BZ(fl.ming)}）`, `The ${LV}Ming palace reaches your natal Tian Xi`);
     }
-    if (type === "child") {
-      if (tx === fl.ming || tx === zn) push(0.6, `流年天喜在${at(tx, fl.ming, zn, "子女宫", "Children")}：主添丁`, `The year's Tian Xi sits in ${at(tx, fl.ming, zn, "子女宫", "Children")}`);
-      if (hl === fl.ming || hl === zn) push(0.4, `流年红鸾在${at(hl, fl.ming, zn, "子女宫", "Children")}`, `The year's Hong Luan sits in ${at(hl, fl.ming, zn, "子女宫", "Children")}`);
-    }
-    if (MOVES.has(type)) {
-      const ma = YIMA[fl.yb % 4];
-      if (ma === fl.ming || ma === qy) push(0.8, `流年天马在${at(ma, fl.ming, qy, "迁移宫", "Travel")}（${BZ(ma)}）：主走动、迁徙`, `The year's Tian Ma sits in ${at(ma, fl.ming, qy, "迁移宫", "Travel")}`);
-      if (zw.minorPos.tianma === fl.ming) push(0.5, `${LV}命宫走到本命天马（${BZ(fl.ming)}）`, `The ${LV}Ming palace reaches your natal Tian Ma`);
-    }
+    if (MOVES.has(type) && zw.minorPos.tianma === fl.ming) push(0.5, `${LV}命宫走到本命天马（${BZ(fl.ming)}）`, `The ${LV}Ming palace reaches your natal Tian Ma`);
     return out;
   }
 
@@ -246,6 +270,9 @@
     move: [[3, 1], [8, 0.8]], relocate: [[8, 1], [3, 0.6], [0, 0.3]], buyhome: [[3, 1], [1, 0.5]], job: [[9, 1], [8, 0.3]], promo: [[9, 1], [0, 0.3]],
     jobloss: [[9, 1], [3, 0.3]], study: [[9, 1], [8, 0.4]], health: [[7, 1], [0, 0.6]], gain: [[1, 1], [9, 0.3]], loss: [[1, 1], [7, 0.3]],
     other: [[0, 1], [9, 0.3], [6, 0.3], [3, 0.3]] };
+  // 流月不算太阳（Wave 2B）：太阳每年同一天走到同一宫、和本命点成同一个相位，前后 ±12 个月里第 k 个月和第 k±12 个月一模一样——
+  //   这是季节的周期，不是这个人的“应期”，留着只会让每年同一个月份显得特别强（七政、西洋都一样）
+  const SEASONAL_SKIP = { month: new Set(["sun"]) };
   const QZ_W = { year: { jupiter: 1, saturn: 0.9, luohou: 0.7, jidu: 0.7, ziqi: 0.6, yuebei: 0.5 }, month: { venus: 0.8, mars: 0.8, sun: 0.6, mercury: 0.4 } };
   const QZ_MULT = { marry: { ziqi: 1.4, venus: 1.4, yuebei: 1.1 }, romance: { venus: 1.4, yuebei: 1.3, ziqi: 1.2 }, breakup: { saturn: 1.2, luohou: 1.2, jidu: 1.2, mars: 1.2 },
     child: { jupiter: 1.3, ziqi: 1.2, venus: 1.1 }, health: { saturn: 1.3, mars: 1.3, luohou: 1.2, jidu: 1.2 }, gain: { jupiter: 1.3, venus: 1.2, ziqi: 1.2 },
@@ -255,6 +282,7 @@
     const o = v.qzOpt || { sidereal: ch.opt.sidereal !== false, newLuoJi: !!ch.opt.newLuoJi };
     const bodies = qzAt(dt.getTime(), o.sidereal !== false, !!o.newLuoJi), out = [];
     for (const [body, w] of Object.entries(QZ_W[level])) {
+      if (SEASONAL_SKIP[level] && SEASONAL_SKIP[level].has(body)) continue;
       const br = bodies[body].gong.branch, h = nat.houseOfBranch(br), kw = (QZ_KEYS[type].find(x => x[0] === h) || [0, 0])[1];
       if (!kw) continue;
       const hn = AS.QZ_HOUSES[h], m = (QZ_MULT[type] || {})[body] || 1;
@@ -290,6 +318,7 @@
     if (pts.asc != null) { pts.dsc = AS.norm(pts.asc + 180); pts.ic = AS.norm(pts.mc + 180); }
     const orb = level === "year" ? 2.5 : 2;
     for (const [mv, w0] of Object.entries(W_MOV[level])) {
+      if (SEASONAL_SKIP[level] && SEASONAL_SKIP[level].has(mv)) continue;   // 流月的太阳：过宫和对本命点的相位每 12 个月重复一次
       const w = w0 * ((W_MULT[type] || {})[mv] || 1), lon = pos[mv].lon;
       if (nat.houses) {
         const h = AS.houseOf(lon, nat.houses.cusps), kw = cfg.h[h];
@@ -309,17 +338,56 @@
   const SIG = { bazi: sigBazi, ziwei: sigZiwei, qizheng: sigQz, west: sigWest };
   const sumW = list => r6(list.reduce((s, x) => s + x.w, 0));
 
+  // ---------- 多时刻取样（Wave 2B，和 fortune.js 的 qzPeriod / westPeriod 一个思路）----------
+  // 行星一年、一个月里会走动，只看一个时刻会漏掉这段时间里来过又走的行运。只有七政、西洋要取样；
+  //   八字（流年 / 流月干支）、紫微（流年 / 流月命宫）按那一天就够了——在月初取样反而会混进上一个节气月。
+  //   流年：只知道哪一年的事（锚在 7 月 1 日）取 4 个时刻（约 2 月中、5 月中、8 月中、11 月中）；知道月 / 日的取那天和前后 120 天
+  //   流月：那天和前后 10 天（只知道哪个月的事锚在 15 日，正好是 5 / 15 / 25 日）
+  //   每条信号按出现在几个时刻里打折：全部时刻都有 = 原分，只在 1 个时刻出现 ≈ 0.6–0.7 倍（同一条只算一次）
+  const SAMPLE_SYS = new Set(["qizheng", "west"]);
+  const sampleOffsets = (level, prec) => (level === "year" ? (prec === "year" ? [-135, -45, 45, 135] : [-120, 0, 120]) : [-10, 0, 10]);
+  function sigSampled(sys, ch, d, type, level, v, prec) {
+    const fn = SIG[sys];
+    if (!SAMPLE_SYS.has(sys)) return fn(ch, d, type, level, v);
+    const offs = sampleOffsets(level, prec), seen = new Map();
+    for (const off of offs) {
+      const list = fn(ch, off ? new Date(d.getTime() + off * DAY) : d, type, level, v);
+      if (list == null) return null;
+      for (const x of list) {
+        const s = seen.get(x.text);
+        if (s) { s.n++; s.w = Math.max(s.w, x.w); } else seen.set(x.text, { w: x.w, n: 1, text: x.text });
+      }
+    }
+    const N = offs.length;
+    return [...seen.values()].map(s => ({ w: r6(s.w * (0.6 + 0.4 * s.n / N)), frac: s.n / N,
+      text: s.n < N ? s.text + T(`（${N} 个取样时刻里有 ${s.n} 个）`, ` (${s.n} of ${N} sample dates)`) : s.text }));
+  }
+
+  // ---------- 方法之间不独立（Wave 2B）----------
+  // 八字和紫微都按农历 / 六十甲子循环走（同一年两者常一起“动”），七政和西洋用同一套星历、同一个上升点：
+  //   p0（碰运气命中的机会）和合起来的概率只是粗略参考，不是严格独立的统计检验
+  const CORR_GROUPS = [["bazi", "ziwei"], ["qizheng", "west"]];
+  const CORR_OF = { bazi: "ziwei", ziwei: "bazi", qizheng: "west", west: "qizheng" };
+  const corrCaveat = () => T("提醒：p0 和合起来的概率只是粗略参考，不是严格的独立检验——八字和紫微都按农历、六十甲子循环走（同一年两者常一起变），七政四余和西洋占星用同一套星历、同一个上升点；同一件事被几种方法一起“命中”，不等于几份互相独立的证据。",
+    "Caution: p0 and the combined odds are rough indicators, not strict independent tests — BaZi and Zi Wei both run on the lunar / sexagenary cycle (their signals tend to move together), and the Seven Governors and Western astrology share the same ephemeris and Ascendant; one event 'hit' by several methods is not several independent pieces of evidence.");
+
   // ============================================================
   //  二、一件事：在前后 11 年、前后 25 个月里排第几（百分位），碰运气也能“命中”的机会
   // ============================================================
   const HIT = 0.7;   // 百分位平均 ≥ 0.7 算命中（大约是排在前三成）
-  function evDate(date) {
+  // 只写了年份：锚在那年 7 月 1 日（不变，保证结果可重复）。写的是今年（now 所在的年）时多给 ambiguous: true——
+  //   今年的 7 月 1 日可能还没到，这时不能拿它判断“已经发生 / 还没发生”（parse() 改按句子里有没有“打算、准备”来分）
+  function evDate(date, now) {
     const [y, m, d] = String(date || "").split("-").map(Number);
     if (!y) return null;
-    return { dt: new Date(y, (m || 7) - 1, d || (m ? 15 : 1), 12), prec: d ? "day" : m ? "month" : "year" };
+    const prec = d ? "day" : m ? "month" : "year", ny = (now instanceof Date ? now : new Date()).getFullYear();
+    return { dt: new Date(y, (m || 7) - 1, d || (m ? 15 : 1), 12), prec, ambiguous: prec === "year" && y === ny };
   }
-  const shiftY = (dt, k) => (k ? new Date(dt.getFullYear() + k, dt.getMonth(), Math.min(dt.getDate(), 28), 12) : dt);
-  const shiftM = (dt, k) => (k ? new Date(dt.getFullYear(), dt.getMonth() + k, Math.min(dt.getDate(), 28), 12) : dt);
+  // 挪年 / 挪月时保留几号：目标月份没有那一天（例如 31 日挪到 4 月、2 月 29 日挪到平年）时取那个月的最后一天（以前一律压到 28 日）
+  const daysIn = (y, m0) => new Date(y, m0 + 1, 0).getDate();
+  const atDay = (y, m0, day) => new Date(y, m0, Math.min(day, daysIn(y, m0)), 12);
+  const shiftY = (dt, k) => (k ? atDay(dt.getFullYear() + k, dt.getMonth(), dt.getDate()) : dt);
+  const shiftM = (dt, k) => { if (!k) return dt; const t = new Date(dt.getFullYear(), dt.getMonth() + k, 1, 12); return atDay(t.getFullYear(), t.getMonth(), dt.getDate()); };
   function pctOf(vals, i) {
     const x = vals[i]; let lt = 0, eq = 0;
     vals.forEach((v, j) => { if (j === i) return; if (v < x - 1e-9) lt++; else if (Math.abs(v - x) <= 1e-9) eq++; });
@@ -329,12 +397,13 @@
   const tiesOf = (vals, i) => vals.filter(v => Math.abs(v - vals[i]) <= 1e-9).length;
   // ch：命盘；sys：方法；type：事件类型；e = { dt, prec }；v：设置（七政宫制、西洋用哪里的宫位、流月对调……）
   function fitTest(ch, sys, type, e, v = {}) {
-    const fn = SIG[sys], born = ch.b.utc + 120 * DAY;
+    if (!SIG[sys]) return null;
+    const born = ch.b.utc + 120 * DAY, vOf = d => (typeof v === "function" ? v(d) : v);
     const ys = [];
     for (let k = -5; k <= 5; k++) {
       const d = shiftY(e.dt, k);
       if (k && d.getTime() < born) continue;
-      const list = fn(ch, d, type, "year", typeof v === "function" ? v(d) : v);
+      const list = sigSampled(sys, ch, d, type, "year", vOf(d), e.prec);
       if (list == null) return null;
       ys.push({ k, d, s: sumW(list), list });
     }
@@ -345,7 +414,8 @@
       for (let k = -12; k <= 12; k++) {
         const d = shiftM(e.dt, k);
         if (k && d.getTime() < born) continue;
-        const list = fn(ch, d, type, "month", typeof v === "function" ? v(d) : v);
+        const list = sigSampled(sys, ch, d, type, "month", vOf(d), e.prec);
+        if (list == null) return null;
         ms.push({ k, d, s: sumW(list), list });
       }
       vM = ms.map(x => x.s); iM = ms.findIndex(x => x.k === 0);
@@ -358,7 +428,9 @@
     else { let c = 0; for (const a of pYs) for (const b of pMs) if ((a + b) / 2 >= HIT - 1e-9) c++; p0 = c / (pYs.length * pMs.length); }
     return { fit, pY, pM, p0, hit: fit >= HIT - 1e-9, rankY: rankOf(vY, iY), tieY: tiesOf(vY, iY), nY: vY.length, yFrom: ys[0].d.getFullYear(), yTo: ys[ys.length - 1].d.getFullYear(),
              rankM: vM ? rankOf(vM, iM) : null, tieM: vM ? tiesOf(vM, iM) : 0, nM: vM ? vM.length : 0, sY: vY[iY], sM: vM ? vM[iM] : null,
-             sigY: ys[iY].list, sigM: ms ? ms[iM].list : [] };
+             sigY: ys[iY].list, sigM: ms ? ms[iM].list : [],
+             samples: SAMPLE_SYS.has(sys) ? { year: sampleOffsets("year", e.prec).length, month: e.prec !== "year" ? sampleOffsets("month", e.prec).length : 0 } : null,
+             p0Rough: true, corrWith: CORR_OF[sys] || null, ambiguous: !!e.ambiguous };
   }
   // 至少命中 k 次的机会（每次机会不同的二项分布）
   function tailProb(ps, k) {
@@ -411,6 +483,18 @@
     }
     const all = results.flatMap(r => SYSTEMS.map(s => r.sys[s]).filter(Boolean));
     out.all = { n: all.length, hits: all.filter(r => r.hit).length, expect: all.reduce((a, r) => a + r.p0, 0), tail: all.length ? tailProb(all.map(r => r.p0), all.filter(r => r.hit).length) : 1 };
+    // 偏保守的另一种合法：每件事里互相相关的两种方法（八字 + 紫微、七政 + 西洋）合成一次试验——
+    //   两种的平均百分位 ≥ HIT 算命中，碰运气的机会取两者 p0 的平均。只是粗略校正，页面上和 caveat 一起显示
+    const grp = [];
+    for (const r of results) for (const g of CORR_GROUPS) {
+      const xs = g.map(s => r.sys[s]).filter(Boolean);
+      if (!xs.length) continue;
+      const fit = xs.reduce((a, x) => a + x.fit, 0) / xs.length, p0 = xs.reduce((a, x) => a + x.p0, 0) / xs.length;
+      grp.push({ hit: fit >= HIT - 1e-9, p0 });
+    }
+    const gHits = grp.filter(x => x.hit).length;
+    Object.assign(out.all, { rough: true, caveat: corrCaveat(), corrGroups: CORR_GROUPS, nEff: grp.length, hitsEff: gHits,
+                             expectEff: grp.reduce((a, x) => a + x.p0, 0), tailGrouped: grp.length ? tailProb(grp.map(x => x.p0), gHits) : 1 });
     return out;
   }
   // 往后预测时各方法的权重：过去命中多的方法权重大（事件少于 3 件时一样大）
@@ -451,8 +535,13 @@
     if (ch.natal && ch.natal.houses && ch.place.lat != null) {
       const pl = ch.place, ms = ch.natal.ms, curSys = ch.opt.houseSys || "placidus";
       const np = AS.natal(ms, pl.lat, pl.lng, "placidus"), nw = AS.natal(ms, pl.lat, pl.lng, "whole");
-      out.push({ id: "wHouse", sys: "west", title: T("西洋：宫位用普拉西度制还是整宫制", "Western: Placidus or whole-sign houses"), rows: variantRows(ctx, "west", [
-        { label: T("普拉西度制", "Placidus"), cur: curSys === "placidus", v: () => ({ westNat: np }) },
+      // 极圈附近普拉西度制求不出来时 astro.js 自动改用波菲利制（houses.system = "porphyry"、fallback = true）：照实标出来
+      const nh = np.houses || {}, porph = nh.system === "porphyry";
+      const pLabel = porph ? T("普拉西度制 → 实际用波菲利制", "Placidus → Porphyry used") : T("普拉西度制", "Placidus");
+      const pSub = porph ? T("出生地纬度太高，普拉西度制求不出（或宫头顺序不对），自动改用波菲利制", "Placidus can't be solved at this latitude (or the cusps come out of order), so Porphyry is used instead") : "";
+      out.push({ id: "wHouse", sys: "west", title: porph ? T("西洋：宫位用普拉西度制（这里实际是波菲利制）还是整宫制", "Western: Placidus (Porphyry here) or whole-sign houses") : T("西洋：宫位用普拉西度制还是整宫制", "Western: Placidus or whole-sign houses"),
+        houseSystem: nh.system || "placidus", houseFallback: !!nh.fallback, rows: variantRows(ctx, "west", [
+        { label: pLabel, sub: pSub, cur: curSys === "placidus", v: () => ({ westNat: np }) },
         { label: T("整宫制（上升星座 = 第 1 宫）", "Whole sign (rising sign = house 1)"), cur: curSys === "whole", v: () => ({ westNat: nw }) }]) });
       if (ctx.timeline.length) {
         const relCache = new Map();
@@ -462,13 +551,23 @@
           { label: T("当时住的地方", "Where you lived then"), v: rel }]) });
       }
     }
-    // 八字：住在南半球时流月要不要对调
-    const southEv = ev => { const x = ctx.livedAt(ev.dt.getTime() - 1); return x ? x.p.lat < 0 : ch.place.lat != null && ch.place.lat < 0; };
-    if (ctx.events.some(ev => ev.prec !== "year" && southEv(ev))) {
-      out.push({ id: "bzFlip", sys: "bazi", title: T("八字：住在南半球时，流月要不要对调", "BaZi: flip the month pillar while living in the south?"), rows: variantRows(ctx, "bazi", [
+    // 八字：住在南半球时流月要不要对调。只有温带南半球（纬度 ≤ −23.5°）才有和北半球相反的冬夏；
+    //   热带（达尔文 −12°、雅加达 −6° 这类）只分干季、雨季，不算“冬夏颠倒”，不对调，另外给 notes 说明
+    const latEv = ev => { const x = ctx.livedAt(ev.dt.getTime() - 1); const lat = x ? x.p.lat : ch.place.lat; return lat == null || lat === "" ? null : Number(lat); };
+    const southEv = ev => { const lat = latEv(ev); return Number.isFinite(lat) && lat < 0 && Math.abs(lat) >= 23.5; };
+    const tropEv = ev => { const lat = latEv(ev); return Number.isFinite(lat) && lat < 0 && Math.abs(lat) < 23.5; };
+    const monthEvs = ctx.events.filter(ev => ev.prec !== "year"), notes = [];
+    const nTrop = monthEvs.filter(tropEv).length;
+    if (nTrop) notes.push({ id: "southTropical", tropical: true, text: T(`有 ${nTrop} 件事发生时住在南半球的热带（纬度不到 23.5°）：那里没有和北半球相反的冬夏，这几件在两种设置里都不对调`,
+      `${nTrop} event${nTrop > 1 ? "s" : ""} happened while living in the southern tropics (under 23.5° latitude): there's no reversed winter / summer there, so ${nTrop > 1 ? "they stay" : "it stays"} unflipped in both settings`) });
+    if (monthEvs.some(southEv)) {
+      if (ch.sh === "flip") notes.push({ id: "natalFlipped", text: T("你的本命盘已经按「月柱对调」排过（第 1 步选的南半球算法）：这里比较的只是流月要不要也跟着对调",
+        "Your natal chart already uses the month-pillar flip (the southern method chosen in step 1): this only compares whether the flowing months should flip too") });
+      out.push({ id: "bzFlip", sys: "bazi", title: T("八字：住在南半球时，流月要不要对调", "BaZi: flip the month pillar while living in the south?"), notes: notes.slice(), natalFlipped: ch.sh === "flip", rows: variantRows(ctx, "bazi", [
         { label: T("不对调（主流）", "No flip (standard)"), cur: true, v: () => ({}) },
-        { label: T("在南半球时对调", "Flip while in the south"), v: ev => (southEv(ev) ? { flipMonth: true } : {}) }]) });
+        { label: T("在南半球（温带）时对调", "Flip while in the (temperate) south"), v: ev => (southEv(ev) ? { flipMonth: true } : {}) }]) });
     }
+    out.notes = notes;   // 数组上的附加属性：Wave 3 页面可以显示；forEach / map 不受影响
     return out;
   }
   // 出生时间：前后 1、2 小时各排一张盘，看哪个和这些事对得最好（“定时辰”）
@@ -476,13 +575,40 @@
     const ch = ctx.ch, m = ch.m;
     if (ch.noTime || !m.time || ctx.events.length < 2) return null;
     const [y, mo, d] = m.date.split("-").map(Number), [hh, mi] = m.time.split(":").map(Number);
+    const p2 = n => String(n).padStart(2, "0"), tz = tzOk(ch.place && ch.place.tz), base = ch.b && Number.isFinite(ch.b.utc) ? ch.b.utc : null;
+    const fmt = t => ({ date: `${t.getUTCFullYear()}-${p2(t.getUTCMonth() + 1)}-${p2(t.getUTCDate())}`, time: `${p2(t.getUTCHours())}:${p2(t.getUTCMinutes())}` });
+    // 前后挪 1、2 小时：先挪真正的时刻（出生的世界时），再按出生地时区换回当地钟表时间——
+    //   以前直接在钟表时间上加减，遇到拨钟那天会落进不存在的钟点（春天拨快）或重复的钟点（秋天拨回）
+    const wall = shift => {
+      if (tz && base != null) {
+        try {
+          const u = base + shift * 60000, off = CAL.tzOffsetMin(tz, u), w = fmt(new Date(u + off * 60000));
+          let dst = null;
+          if (CAL.localToUtcInfo) {
+            const [wy, wm, wd] = w.date.split("-").map(Number), [wh, wmi] = w.time.split(":").map(Number), info = CAL.localToUtcInfo(wy, wm, wd, wh, wmi, tz);
+            // readsAs：页面重新排盘时，这个钟表时间会被读成哪一刻；重复的钟点可能读成另一次（差 1 小时），要提醒
+            dst = { isDst: !!info.isDst, offMin: off, stdOffMin: info.stdOffMin, status: info.status, mismatch: Math.abs(info.utc - u) >= 60000 };
+          }
+          return { ...w, dst };
+        } catch (e) { /* 时区算不了：退回旧算法 */ }
+      }
+      return { ...fmt(new Date(Date.UTC(y, mo - 1, d, hh, mi) + shift * 60000)), dst: null };
+    };
+    const dstNote = x => {
+      if (!x) return "";
+      if (x.mismatch || x.status === "ambiguous") return T("这个钟点在拨回夏令时那天出现两次：重新排盘可能读成另一次（差 1 小时）", "This clock time happens twice on the day DST ends: the chart may read it as the other occurrence (1 hour apart)");
+      if (x.status === "nonexistent") return T("这个钟点在拨快夏令时那天不存在", "This clock time doesn't exist on the day DST starts");
+      return x.isDst ? T("当时是夏令时", "daylight saving time was in effect") : "";
+    };
     const rows = [];
     for (const shift of [-120, -60, 0, 60, 120]) {
-      let c2 = ch;
+      let c2 = ch, w = null;
       if (shift) {
-        const t = new Date(Date.UTC(y, mo - 1, d, hh, mi) + shift * 60000), p2 = n => String(n).padStart(2, "0");
-        c2 = F.buildChart({ ...m, date: `${t.getUTCFullYear()}-${p2(t.getUTCMonth() + 1)}-${p2(t.getUTCDate())}`, time: `${p2(t.getUTCHours())}:${p2(t.getUTCMinutes())}` }, ch.opt);
+        w = wall(shift);
+        c2 = F.buildChart({ ...m, date: w.date, time: w.time }, ch.opt);
         if (c2.error) continue;
+      } else if (tz && base != null && CAL.localToUtcInfo) {
+        try { const info = CAL.localToUtcInfo(y, mo, d, hh, mi, tz); w = { dst: { isDst: !!info.isDst, offMin: info.offMin, stdOffMin: info.stdOffMin, status: info.status, mismatch: false } }; } catch (e) { w = null; }
       }
       let hits = 0, n = 0, fit = 0;
       const per = {};
@@ -492,7 +618,8 @@
         per[s] = { hits: h, n: k };
       }
       rows.push({ shift, time: c2.m.time, date: c2.m.date, hourBranch: c2.b.pillars.hour ? c2.b.pillars.hour.branch : null,
-                  asc: c2.natal.pts.asc != null ? AS.signOf(c2.natal.pts.asc) : null, zwMing: c2.zw ? c2.zw.byPalace.ming.branch : null, hits, n, meanFit: n ? fit / n : null, per, cur: !shift });
+                  asc: c2.natal.pts.asc != null ? AS.signOf(c2.natal.pts.asc) : null, zwMing: c2.zw ? c2.zw.byPalace.ming.branch : null, hits, n, meanFit: n ? fit / n : null, per, cur: !shift,
+                  dst: w ? w.dst : null, dstNote: dstNote(w && w.dst) });
     }
     return rows;
   }
@@ -543,6 +670,24 @@
   const EL_NUM = ["3、8", "2、7", "5、0", "4、9", "1、6"];
   const EL_MONTH = [["寅卯月（约公历 2、3 月）", "Yin and Mao months (about Feb–Mar)"], ["巳午月（约公历 5、6 月）", "Si and Wu months (about May–Jun)"], ["辰戌丑未月（约公历 4、7、10、1 月）", "Chen, Xu, Chou, Wei months (about Apr, Jul, Oct, Jan)"],
     ["申酉月（约公历 8、9 月）", "Shen and You months (about Aug–Sep)"], ["亥子月（约公历 11、12 月）", "Hai and Zi months (about Nov–Dec)"]];
+  // 南半球「月柱对调」时（第 1 步选 flip）：五行当令的公历月份差半年（土月的四个月对调后还是那四个月）
+  const EL_MONTH_FLIP = [["木当令的月份（对调后约公历 8、9 月）", "Wood months (flipped: about Aug–Sep)"], ["火当令的月份（对调后约公历 11、12 月）", "Fire months (flipped: about Nov–Dec)"],
+    ["土当令的月份（对调后约公历 10、1、4、7 月）", "Earth months (flipped: about Oct, Jan, Apr, Jul)"], ["金当令的月份（对调后约公历 2、3 月）", "Metal months (flipped: about Feb–Mar)"],
+    ["水当令的月份（对调后约公历 5、6 月）", "Water months (flipped: about May–Jun)"]];
+  // 五行月份的显示（Wave 2B）：o = { flip（月柱对调）, south（住在 / 生在南半球）, tropical（热带）, lat }
+  //   flip：换成对调后的月份；south 不对调：月份照旧（节气月北南半球是同一个公历月），但说明“火旺”说的是月支五行，
+  //   不是当地天气（5、6 月在澳洲是秋冬）；热带：没有冬夏，月份只按月支五行
+  function elMonth(e, o = {}) {
+    const lat = o.lat == null || o.lat === "" ? NaN : Number(o.lat), tropical = !!o.tropical || (Number.isFinite(lat) && Math.abs(lat) < 23.5);
+    const south = !!o.south || (Number.isFinite(lat) && lat < 0), flip = !!o.flip;
+    const row = (flip ? EL_MONTH_FLIP : EL_MONTH)[e];
+    let note = "";
+    if (flip) note = T("按南半球「月柱对调」算：五行当令的月份和北半球差半年", "Using the southern month-pillar flip: the element months shift by half a year");
+    else if (tropical) note = T("热带没有明显的冬夏：这些月份只按节气月（月支）的五行，不代表当地冷热", "The tropics have no real winter or summer: these months follow the month branch's element, not local weather");
+    else if (south) note = T("月份按节气（月支）的五行，南北半球是同一个公历月；但南半球这时的季节和北半球相反（例如 5、6 月在澳洲是秋冬），“火旺”指月支五行，不是当地天气",
+      "The months follow the solar-term month branch, which falls in the same calendar months in both hemispheres; but the southern seasons are reversed (May–Jun is late autumn / early winter in Australia), so 'Fire months' means the branch's element, not local weather");
+    return { zh: row[0], en: row[1], text: T(row[0], row[1]), note, flip, south, tropical };
+  }
   const EL_BODY = [["肝胆、筋骨", "liver, tendons"], ["心、血液循环、眼睛", "heart, circulation, eyes"], ["脾胃、消化", "stomach and digestion"], ["肺、呼吸、皮肤", "lungs, breathing, skin"], ["肾、泌尿、骨骼", "kidneys, bladder, bones"]];
   const ACT = {
     career: { good: ["争取升职、谈薪、跳槽、提方案", "go for a promotion, pay talk, a job move or a pitch"], bad: ["守住现有的位置，少和上司硬碰，换工作先找好下家", "hold your position, avoid head-on clashes with bosses, line up the next job before leaving"] },
@@ -622,8 +767,11 @@
     else if (A.an.avoid.includes(eb)) push("bazi", -0.6, `对方日主属${CAL.elName(eb)}，是你的忌神`, `Your partner's Day Master (${CAL.elName(eb)}) is unfavourable for you`);
     if (Bc.an.fav.includes(ea)) push("bazi", 0.8, `你的日主属${CAL.elName(ea)}，正是对方的喜用`, `Your Day Master (${CAL.elName(ea)}) is favourable for your partner`);
     else if (Bc.an.avoid.includes(ea)) push("bazi", -0.6, `你的日主属${CAL.elName(ea)}，是对方的忌神`, `Your Day Master (${CAL.elName(ea)}) is unfavourable for your partner`);
-    const spEl = A.gender === "M" ? (ea + 2) % 5 : A.gender === "F" ? (ea + 3) % 5 : null;
+    // 配偶星两边都看（男命财为妻、女命官为夫）：对方日主是不是你的配偶星五行，你的日主是不是对方的
+    const spOf = (g, e) => (g === "M" ? (e + 2) % 5 : g === "F" ? (e + 3) % 5 : null);
+    const spEl = spOf(A.gender, ea), spElB = spOf(Bc.gender, eb);
     if (spEl != null && spEl === eb) push("bazi", 0.4, `对方日主属${CAL.elName(eb)}，正是你命里配偶星的五行`, `Your partner's Day Master is the element of your spouse star`);
+    if (spElB != null && spElB === ea) push("bazi", 0.4, `你的日主属${CAL.elName(ea)}，正是对方命里配偶星的五行`, `Your Day Master is the element of your partner's spouse star`);
     // 紫微：你的夫妻宫主星和对方命宫主星对不对得上（“夫妻宫看配偶的样子”）
     if (A.zw && Bc.zw) {
       const sp = A.zw.effectiveMajors(A.zw.byPalace.fuqi).list.map(s => s.id), bm = Bc.zw.effectiveMajors(Bc.zw.byPalace.ming).list.map(s => s.id);
@@ -656,7 +804,13 @@
       }
     }
     const res = {};
-    for (const s of SYSTEMS) { const raw = parts[s].reduce((a, w) => a + w.v, 0); res[s] = parts[s].length ? { v: Math.max(-2, Math.min(2, raw)), why: parts[s] } : null; }
+    // 总分封顶在 ±2：被截掉的部分单列一行（cap: true），让列出来的各行加起来正好等于总分
+    for (const s of SYSTEMS) {
+      if (!parts[s].length) { res[s] = null; continue; }
+      const raw = r6(parts[s].reduce((a, w) => a + w.v, 0)), v = Math.max(-2, Math.min(2, raw)), why = parts[s].slice();
+      if (Math.abs(raw - v) > 1e-9) why.push({ v: r6(v - raw), cap: true, text: T(`总分封顶在 ${v > 0 ? "+2" : "−2"}：原来合计 ${raw > 0 ? "+" : "−"}${Math.abs(raw).toFixed(1)}，多出的部分不计`, `Capped at ${v > 0 ? "+2" : "−2"}: the raw total was ${raw > 0 ? "+" : "−"}${Math.abs(raw).toFixed(1)}, the excess isn't counted`) });
+      res[s] = { v, raw, capped: Math.abs(raw - v) > 1e-9, why };
+    }
     return res;
   }
 
@@ -757,11 +911,25 @@
   function findTime(s) {
     let m = s.match(/(\d{1,2})\s*:\s*(\d{2})\s*(am|pm)?/i);
     let h, mi = 0, approx = false;
-    if (m) { h = +m[1]; mi = +m[2]; if (m[3]) { if (/pm/i.test(m[3]) && h < 12) h += 12; if (/am/i.test(m[3]) && h === 12) h = 0; } }
+    if (m) {
+      h = +m[1]; mi = +m[2];
+      if (m[3]) { if (/pm/i.test(m[3]) && h < 12) h += 12; if (/am/i.test(m[3]) && h === 12) h = 0; }
+      else {   // “半夜 12:00”“下午 3:30”：前面的中文时段也算
+        const pre = s.slice(Math.max(0, m.index - 4), m.index);
+        if (/(凌晨|半夜|夜里)\s*$/.test(pre) && h === 12) h = 0;
+        else if (/(下午|傍晚|晚上)\s*$/.test(pre) && h < 12 && !(/晚上\s*$/.test(pre) && h <= 3)) h += 12;
+        else if (/晚上\s*$/.test(pre) && h === 12) h = 0;
+      }
+    }
     else if ((m = s.match(/(凌晨|早上|早晨|上午|中午|下午|傍晚|晚上|夜里|半夜)?\s*(\d{1,2})\s*[点时](?:\s*(\d{1,2})\s*分?|\s*(半))?/))) {
       h = +m[2]; mi = m[3] ? +m[3] : m[4] ? 30 : 0;
-      if (/下午|傍晚|晚上|夜里/.test(m[1] || "") && h < 12) h += 12;
-      if (/中午/.test(m[1] || "") && h < 5) h += 12;
+      const pre = m[1] || "";
+      // 凌晨 / 半夜 12 点 = 0 点；夜里、晚上 12 点也是半夜 0 点；夜里 1–4 点、晚上 1–3 点是凌晨，不加 12
+      if (/凌晨|半夜/.test(pre)) { if (h === 12) h = 0; }
+      else if (/夜里/.test(pre)) { if (h === 12) h = 0; else if (h > 4 && h < 12) h += 12; }
+      else if (/晚上/.test(pre)) { if (h === 12) h = 0; else if (h > 3 && h < 12) h += 12; }
+      else if (/下午|傍晚/.test(pre) && h < 12) h += 12;
+      else if (/中午/.test(pre) && h < 5) h += 12;
     } else if ((m = s.match(/(\d{1,2})\s*(am|pm)\b/i))) { h = +m[1]; if (/pm/i.test(m[2]) && h < 12) h += 12; if (/am/i.test(m[2]) && h === 12) h = 0; }
     else if ((m = s.match(/([子丑寅卯辰巳午未申酉戌亥])时/))) { h = (CAL.BRANCHES.indexOf(m[1]) * 2) % 24; approx = true; }
     if (h == null || h > 23 || mi > 59) return null;
@@ -787,6 +955,10 @@
   }
   // 拆句：句号、分号、问号、换行分开；一句里有几个日期、几件事时再按逗号拆
   const INTENT = /考虑|打算|准备要?|计划|想要?|正在等|在等|等待|还在等|还没(下|批|拿到|出)|thinking (about|of)|planning|plan to|want to|waiting (for|on)/i;   // 打算、在等：当问题
+  // 先去掉含“想 / 准备 / 计划 / 打算 / 考虑”但不是打算的词（没想到、理想、计划生育、准备好了、考虑到……），再看 INTENT，
+  //   免得“没想到 2019 年离婚了”被当成问题。不用后行断言（旧 Safari 不支持，整个脚本会报错）
+  const INTENT_FALSE = /没想到|想不到|想起|想念|想必|想法|想是|理想|思想|感想|梦想|幻想|回想|计划生育|计划经济|准备好了|准备了|准备工作|计划好了|打算好了|考虑到|考虑过|family planning|didn'?t want to|never wanted to/gi;
+  const isIntent = s => INTENT.test(String(s || "").replace(INTENT_FALSE, " "));
   const CONTRACT = /签(订|了)?.{0,4}(合同|约|租约)|signed (the |a )?(contract|lease)/i;
   function segments(text) {
     const out = [];
@@ -798,7 +970,7 @@
       let cur = null;
       // 一句里几件事：带日期的分句各算一件；“签合同”跟着前面那件事；打算 / 在等的话（问题）和已经发生的事分开
       for (const { c, join } of clauses) {
-        const n = normText(c), hasDate = findDates(n).length > 0, hasKw = KW.some(([, re]) => re.test(n)), q = Q_MARK.test(n) || INTENT.test(n);
+        const n = normText(c), hasDate = findDates(n).length > 0, hasKw = KW.some(([, re]) => re.test(n)), q = Q_MARK.test(n) || isIntent(n);
         const split = cur && !(CONTRACT.test(n) && !hasKw) && ((hasDate && (cur.hasDate || hasKw)) || q !== cur.q);
         if (split) { out.push(cur.text); cur = null; }
         if (!cur) cur = { text: c, hasDate, hasKw, q };
@@ -814,7 +986,9 @@
     let prev = opt.prev || null;   // 上一个住处的经纬度（出生地或上一次搬去的地方）
     for (const raw of segments(String(text || "").slice(0, 4000))) {
       const s = normText(raw), dates = findDates(s, now);
-      const isQ = Q_MARK.test(s) || (INTENT.test(s) && !dates.some(d => evDate(d.date).dt <= now));
+      // 只写了“今年”（没有月份）：锚点 7 月 1 日可能还没到，分不出已经发生还是打算——不拿它判断，交给句子里的“打算、准备”
+      const isPast = d => { const x = evDate(d.date, now); return !!x && !x.ambiguous && x.dt <= now; };
+      const isQ = Q_MARK.test(s) || (isIntent(s) && !dates.some(isPast));
       const role = ROLE_RE.find(([, , re]) => re.test(s));
       // 家人的出生资料：称呼 + 出生 + 完整日期
       if (!isQ && role && BIRTH_RE.test(s) && dates.some(d => d.d)) {
@@ -853,19 +1027,21 @@
       if (pf) prev = { lat: pf.lat, lng: pf.lng };
       if (type === "move" && pa && prev && F.geoLeg(pa.lat, pa.lng, prev.lat, prev.lng).km > 150) type = "relocate";
       if (pa) prev = { lat: pa.lat, lng: pa.lng };
-      const d = dates[0], future = evDate(d.date).dt > now;
+      const d = dates[0], ed = evDate(d.date, now), future = !ed.ambiguous && ed.dt > now;
       if (future) {   // 写的是以后的打算：当作问题（那段时间适不适合）
         items.push({ kind: "ask", id: uid(), text: raw.trim().slice(0, 200), types: [type], topics: [], q: "whether", range: d.m ? { from: fmtDate(d.y, d.m), to: fmtDate(d.y, d.m) } : { from: fmtDate(d.y, 1), to: fmtDate(d.y, 12) } });
         continue;
       }
-      items.push({ kind: "event", id: uid(), type, date: d.date, place: MOVES.has(type) && pl ? pl.id : "", note: raw.trim().slice(0, 200), approx: !!(d.approx || d.rel || d.noYear), raw });
+      items.push({ kind: "event", id: uid(), type, date: d.date, place: MOVES.has(type) && pl ? pl.id : "", note: raw.trim().slice(0, 200), approx: !!(d.approx || d.rel || d.noYear), ambiguous: !!ed.ambiguous, raw });
     }
     return items;
   }
 
   window.GEPAsk = {
-    TYPES, TYPE, typeName, LOVE, MOVES, HIT, HOUSE_SHORT, EL_COLOR, EL_WORK, EL_ITEM, EL_NUM, EL_MONTH, EL_BODY, ACT, TAOHUA, HONGLUAN, TIANXI,
+    TYPES, TYPE, typeName, LOVE, MOVES, HIT, HOUSE_SHORT, EL_COLOR, EL_WORK, EL_ITEM, EL_NUM, EL_MONTH, EL_MONTH_FLIP, elMonth, EL_BODY, ACT, TAOHUA, HONGLUAN, TIANXI,
     evDate, fitTest, makeCtx, analyzeEvent, infer, weightsFrom, variants, birthTimeRows, windows, rangeCheck, monthlyPlan, partnerGuide, workGuide,
-    synastry, counterEl, parse, findDates, findTime, findPlace, segments, placeObj, periodOf, uid, tailProb
+    synastry, counterEl, parse, findDates, findTime, findPlace, segments, placeObj, periodOf, uid, tailProb,
+    // Wave 2B
+    zwFlow, sampleOffsets, CORR_GROUPS, corrCaveat, isIntent
   };
 })();

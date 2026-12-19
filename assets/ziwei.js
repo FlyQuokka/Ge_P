@@ -1,4 +1,4 @@
-// 紫微斗数模块（风水页面用：排十二宫命盘、十四主星、六吉四煞、禄存天马、生年四化，以及「紫微阳宅」人宅方位合参）
+// 紫微斗数模块（风水页面用：排十二宫命盘、十四主星、六吉六煞、禄存天马、红鸾天喜、生年四化（可选派别），以及「紫微阳宅」人宅方位合参）
 // 放置位置：仓库里的 assets/ziwei.js（依赖 assets/calendar.js 的农历与干支）
 //
 // 全部在浏览器本地计算，出生资料不会发送到任何地方。
@@ -119,10 +119,16 @@
     qingyang: ["擎羊", "Qing Yang", "warn", "刚烈碰撞、忌尖角动土"],
     tuoluo:   ["陀罗", "Tuo Luo",   "warn", "拖延纠缠、忌杂乱潮暗"],
     huoxing:  ["火星", "Huo Xing",  "warn", "突发火气、注意炉灶电器"],
-    lingxing: ["铃星", "Ling Xing", "warn", "暗火焦躁、宜安静收纳"]
+    lingxing: ["铃星", "Ling Xing", "warn", "暗火焦躁、宜安静收纳"],
+    // 六煞的另外两颗（擎羊、陀罗、火星、铃星、地空、地劫）：亥宫起子时，地劫顺数、地空逆数到生时
+    dikong:   ["地空", "Di Kong",   "warn", "想法落空、忌投机冒进"],
+    dijie:    ["地劫", "Di Jie",    "warn", "破耗劫财、守成为上"],
+    // 桃花喜庆星：红鸾卯宫起子年逆数到生年，天喜在红鸾对宫
+    hongluan: ["红鸾", "Hong Luan", "good", "婚恋喜庆、人缘桃花"],
+    tianxi:   ["天喜", "Tian Xi",   "good", "喜事添丁、心情愉快"]
   };
 
-  // 十干四化：[化禄, 化权, 化科, 化忌]
+  // 十干四化：[化禄, 化权, 化科, 化忌]（三合派 / 通行本，默认）
   const SIHUA = [
     ["lianzhen", "pojun",    "wuqu",     "taiyang"],   // 甲
     ["tianji",   "tianliang","ziwei",    "taiyin"],    // 乙
@@ -135,6 +141,17 @@
     ["tianliang","ziwei",    "zuofu",    "wuqu"],      // 壬
     ["pojun",    "jumen",    "taiyin",   "tanlang"]    // 癸
   ];
+  // 各派四化表（只有戊、庚、壬三干有分歧；派名和对应的表按本站的选项，各书归属说法不一）：
+  //   sanhe     默认（上面的 SIHUA）：戊贪阴弼机、庚阳武阴同、壬梁紫左武
+  //   zhongzhou 戊贪阴阳机（太阳化科）、庚阳武府同（天府化科）、壬梁紫府武（天府化科）
+  //   quanshu   庚阳武同阴（天同化科、太阴化忌）
+  const withRows = rows => SIHUA.map((r, i) => (rows[i] ? rows[i].slice() : r.slice()));
+  const SIHUA_SCHOOLS = {
+    sanhe: SIHUA,
+    zhongzhou: withRows({ 4: ["tanlang", "taiyin", "taiyang", "tianji"], 6: ["taiyang", "wuqu", "tianfu", "tiantong"], 8: ["tianliang", "ziwei", "tianfu", "wuqu"] }),
+    quanshu: withRows({ 6: ["taiyang", "wuqu", "tiantong", "taiyin"] })
+  };
+  const SIHUA_SCHOOL_NAMES = { sanhe: ["三合派（通行）", "San He (common)"], zhongzhou: ["中州派", "Zhong Zhou"], quanshu: ["全书派", "Quan Shu"] };
   const HUA_NAMES = [
     ["lu",   "禄", "Lu (prosperity)"],
     ["quan", "权", "Quan (authority)"],
@@ -158,11 +175,16 @@
 
   const mod12 = n => ((n % 12) + 12) % 12;
 
-  // 排紫微命盘：输入 { lunar: { year, month, day, leap }, hourBranch（0..11）, gender（"M" | "F" | ""）, southFlipMonth（布尔，可选） }
-  function computeChart({ lunar, hourBranch, gender = "", southFlipMonth = false, currentYear = new Date().getFullYear() }) {
+  // 排紫微命盘：输入 { lunar: { year, month, day, leap }, hourBranch（0..11）, gender（"M" | "F" | ""）, southFlipMonth（布尔，可选）,
+  //   sihuaSchool（"sanhe" 默认 / "zhongzhou" / "quanshu"，见 SIHUA_SCHOOLS）, tz（算虚岁用的时区，可选）, nowLunarYear（直接指定今年的农历年，可选） }
+  function computeChart(args) {
+    const { lunar, hourBranch, gender = "", southFlipMonth = false, currentYear = new Date().getFullYear(),
+            sihuaSchool = "sanhe", tz: timeZone = null, nowLunarYear: nowLY = null } = args || {};
     if (!lunar || hourBranch == null || hourBranch < 0) return null;
+    const school = Object.prototype.hasOwnProperty.call(SIHUA_SCHOOLS, sihuaSchool) ? sihuaSchool : "sanhe";
     // 闰月：15 日及以前按本月，16 日起按下月（超过 12 则进 1）
-    let effMonth = lunar.leap && lunar.day > 15 ? (lunar.month % 12) + 1 : lunar.month;
+    const baseEffMonth = lunar.leap && lunar.day > 15 ? (lunar.month % 12) + 1 : lunar.month;
+    let effMonth = baseEffMonth;
     if (southFlipMonth) effMonth = ((effMonth - 1 + 6) % 12) + 1;
 
     const yStem = (((lunar.year - 4) % 10) + 10) % 10;
@@ -199,7 +221,7 @@
       pojun: mod12(tf + 10)
     };
 
-    // 辅佐与四煞星落宫
+    // 辅佐、六煞、红鸾天喜落宫
     const lucun = LUCUN_BRANCH[yStem];
     const [kui, yue] = KUI_YUE[yStem];
     const [huo0, ling0] = HUO_LING_START[yBranch % 4];
@@ -215,24 +237,41 @@
       qingyang: mod12(lucun + 1),
       tuoluo: mod12(lucun - 1),
       huoxing: mod12(huo0 + hourBranch),
-      lingxing: mod12(ling0 + hourBranch)
+      lingxing: mod12(ling0 + hourBranch),
+      dikong: mod12(11 - hourBranch),
+      dijie: mod12(11 + hourBranch),
+      hongluan: mod12(3 - yBranch),
+      tianxi: mod12(9 - yBranch)
     };
 
-    // 生年四化
-    const huaIds = SIHUA[yStem];   // [禄, 权, 科, 忌] 对应的星 id
+    // 生年四化（按选的派别；默认三合派，和以前一样）
+    const huaIds = SIHUA_SCHOOLS[school][yStem];   // [禄, 权, 科, 忌] 对应的星 id
     const starHua = {};
     huaIds.forEach((sid, idx) => { starHua[sid] = HUA_NAMES[idx]; });
 
     // 顺逆大限（阳男阴女顺行，阴男阳女逆行）
     const yangYear = yStem % 2 === 0;
     const forward = gender === "M" ? yangYear : gender === "F" ? !yangYear : true;
-    // 虚岁按农历年算（春节前还是上一个农历年）；没有 calendar.js 时退回用公历年
+    // 虚岁按农历年算（春节前还是上一个农历年）；没有 calendar.js 时退回用公历年。
+    // 传了 tz：按那个时区的“今天”算（春节前后跨时区不会差一天）；传了 nowLunarYear：直接用
     let nowLunarYear = currentYear;
-    if (window.GEPCal && arguments[0].currentYear == null) {
-      const d = new Date();
-      nowLunarYear = window.GEPCal.lunarFromDate(d.getFullYear(), d.getMonth() + 1, d.getDate()).year;
+    if (Number.isFinite(nowLY)) nowLunarYear = nowLY;
+    else if (window.GEPCal && (args || {}).currentYear == null) {
+      let y = null, m = null, dd = null;
+      if (timeZone && window.GEPCal.tzOffsetMin) {
+        try {
+          const now = Date.now(), z = new Date(now + window.GEPCal.tzOffsetMin(timeZone, now) * 60000);
+          y = z.getUTCFullYear(); m = z.getUTCMonth() + 1; dd = z.getUTCDate();
+        } catch (e) { y = null; }
+      }
+      if (y == null) { const d = new Date(); y = d.getFullYear(); m = d.getMonth() + 1; dd = d.getDate(); }
+      nowLunarYear = window.GEPCal.lunarFromDate(y, m, dd).year;
     }
     const nominalAge = Math.max(1, nowLunarYear - lunar.year + 1);   // 虚岁
+    // 闰月出生：各派分法不同（本站按十五日及以前算本月、十六日起算下月），给页面提示用
+    const leapSplit = lunar.leap ? { month: lunar.month, day: lunar.day, splitUsed: lunar.day > 15 ? "next" : "current", effMonth: baseEffMonth,
+      note: T(`闰${lunar.month}月${lunar.day}日出生：本站按“十五日及以前算本月、十六日起算下月”排，这次算作${lunar.day > 15 ? "下个月" : "本月"}（${baseEffMonth} 月）；也有派别整个闰月都算本月或都算下月，命宫、身宫可能不同。`,
+              `Born on day ${lunar.day} of leap month ${lunar.month}: this site counts days 1–15 as that month and day 16 on as the next, so it uses month ${baseEffMonth}${lunar.day > 15 ? " (the next month)" : ""}; some schools treat the whole leap month as one or the other, which can move the Ming and Body palaces.`) } : null;
 
     // 组装 12 个地支宫位（下标 0=子 … 11=亥）
     const cells = Array.from({ length: 12 }, (_, b) => {
@@ -248,7 +287,7 @@
           hua: h ? { key: h[0], zh: h[1], en: h[2], text: T("化" + h[1], h[2]) } : null
         };
       });
-      const minors = Object.entries(minorPos).filter(([, pb]) => pb === b).map(([id]) => {
+      const minors = Object.entries(minorPos).filter(([id, pb]) => pb === b && MINOR_INFO[id]).map(([id]) => {
         const info = MINOR_INFO[id], h = starHua[id] || null;
         return {
           id, zh: info[0], en: info[1], name: T(info[0], info[1]), kind: info[2],
@@ -279,8 +318,8 @@
     HUA_NAMES.forEach(([key], idx) => {
       const sid = huaIds[idx];
       const b = majorPos[sid] != null ? majorPos[sid] : minorPos[sid];
-      huaWhere[key] = { starId: sid, starName: T((MAJOR_INFO[sid] || MINOR_INFO[sid])[0], (MAJOR_INFO[sid] || MINOR_INFO[sid])[1]),
-                        branch: b, cell: cells[b], dir8: BRANCH_DIR8[b] };
+      const info = MAJOR_INFO[sid] || MINOR_INFO[sid] || [sid, sid];
+      huaWhere[key] = { starId: sid, starName: T(info[0], info[1]), branch: b, cell: cells[b], dir8: BRANCH_DIR8[b] };
     });
 
     // 田宅宫与命宫概要解读（给非专业人士看懂的白话 + 专业星曜依据）
@@ -317,32 +356,53 @@
         `Property palace in ${tz.branchPy} (${tzMaj.borrowed ? "borrowing " : ""}${names}): balanced home luck — focus on a bright, regular layout and quiet surroundings.`
       );
     }
+    // 地空、地劫在田宅宫：置业忌投机、借贷过度（补在上面那句后面）
+    const tzKongJie = tzSha.filter(s => s.id === "dikong" || s.id === "dijie");
+    if (tzKongJie.length) {
+      tianzhaiSummary += T(`另见${tzKongJie.map(s => s.zh).join("、")}：买房量力而行，不炒房、不过度借贷。`,
+                           ` ${tzKongJie.map(s => s.en).join(" and ")} here too: buy within your means — avoid speculation and over-borrowing.`);
+    }
 
     // 个人紫微吉方、文昌方、财位、避忌方（按八方序号 0..7，未镜像的本盘地支方向）
     const dirMap = flip => d => (flip ? (12 - d) % 8 : d);
+    // 以前 favDirs 把 8 个宫 / 星合在一起，常常 8 个方位占 6–7 个，等于没有分别。现在分两层：
+    //   coreFavDirs（= favDirs）：命宫、田宅、财帛、化禄、禄存 —— 真正的“紫微吉方”
+    //   helperDirs：福德、天魁、天钺 —— 辅助（贵人、安宁），分数低一档
+    //   dirScores：8 个方位各自的分数（命 / 田宅 / 财帛 / 化禄 1 分，禄存 0.8，福德 / 魁 / 钺 0.4，文昌位 0.3，化忌 −1.5），给页面细分显示
+    //   neutralDirs：上面都不沾、也不是化忌的方位
     function dirsFor(flip = false) {
       const map = dirMap(flip);
-      const favDirs = [...new Set([
-        mg.dir8, tz.dir8, byPalace.caibo.dir8, byPalace.fude.dir8,
-        huaWhere.lu.dir8, BRANCH_DIR8[lucun], BRANCH_DIR8[kui], BRANCH_DIR8[yue]
-      ].map(map))];
+      const uniq = list => [...new Set(list.filter(d => d != null).map(map))];
+      const coreFavDirs = uniq([mg.dir8, tz.dir8, byPalace.caibo.dir8, huaWhere.lu.dir8, BRANCH_DIR8[lucun]]);
+      const helperDirs = uniq([byPalace.fude.dir8, BRANCH_DIR8[kui], BRANCH_DIR8[yue]]);
+      const favDirs = coreFavDirs.slice();
       // 文昌、文曲本身化忌（辛年文昌忌、己年文曲忌）时，它的方位不当读书位用
-      const studyDirs = [...new Set([
+      const studyDirs = uniq([
         starHua.wenchang && starHua.wenchang[0] === "ji" ? null : BRANCH_DIR8[minorPos.wenchang],
         starHua.wenqu && starHua.wenqu[0] === "ji" ? null : BRANCH_DIR8[minorPos.wenqu],
         huaWhere.ke.dir8
-      ].filter(d => d != null).map(map))];
-      const wealthDirs = [...new Set([
-        byPalace.caibo.dir8, tz.dir8, huaWhere.lu.dir8, BRANCH_DIR8[lucun]
-      ].map(map))];
+      ]);
+      const wealthDirs = uniq([byPalace.caibo.dir8, tz.dir8, huaWhere.lu.dir8, BRANCH_DIR8[lucun]]);
       const jiDir = map(huaWhere.ji.dir8);
       // 同一个方位既是财禄 / 吉方又是化忌方（两个地支合成一个方位，常有这种情况）：标出来，读的时候算"吉凶参半"
-      const mixedDirs = [...new Set([...favDirs, ...wealthDirs, ...studyDirs])].filter(d => d === jiDir);
-      return { favDirs, studyDirs, wealthDirs, avoidDirs: [jiDir], jiDir, mixedDirs };
+      const mixedDirs = [...new Set([...favDirs, ...wealthDirs, ...studyDirs, ...helperDirs])].filter(d => d === jiDir);
+      // 每个方位的分数（同一个方位有几个来源就累加；方位按 flip 换算后再加）
+      const dirScores = [0, 0, 0, 0, 0, 0, 0, 0];
+      const addScore = (d8, v) => { if (d8 != null) dirScores[map(d8)] += v; };
+      [mg.dir8, tz.dir8, byPalace.caibo.dir8, huaWhere.lu.dir8].forEach(d8 => addScore(d8, 1));
+      addScore(BRANCH_DIR8[lucun], 0.8);
+      [byPalace.fude.dir8, BRANCH_DIR8[kui], BRANCH_DIR8[yue]].forEach(d8 => addScore(d8, 0.4));
+      studyDirs.forEach(d => { dirScores[d] += 0.3; });   // studyDirs 已经换算过方位
+      dirScores[jiDir] -= 1.5;
+      for (let i = 0; i < 8; i++) dirScores[i] = Math.round(dirScores[i] * 10) / 10;
+      const neutralDirs = [0, 1, 2, 3, 4, 5, 6, 7].filter(d => d !== jiDir && !coreFavDirs.includes(d) && !helperDirs.includes(d) && !studyDirs.includes(d));
+      return { favDirs, coreFavDirs, helperDirs, studyDirs, wealthDirs, avoidDirs: [jiDir], jiDir, mixedDirs, neutralDirs, dirScores };
     }
 
     return {
       lunarYear: lunar.year, effMonth, lunarDay: lunar.day, hourBranch, gender, southFlipMonth,
+      sihuaSchool: school, sihuaSchoolName: T(SIHUA_SCHOOL_NAMES[school][0], SIHUA_SCHOOL_NAMES[school][1]),
+      leapSplit, nominalAge, nowLunarYear,
       yearGz: STEMS[yStem] + BRANCHES[yBranch],
       // 英文页的写法：拼音 + 汉字（和八字盘一样，例如 Ji-Hai 己亥）
       yearGzEn: window.GEPCal ? `${window.GEPCal.STEMS_PY[yStem]}-${window.GEPCal.BRANCHES_PY[yBranch]} ${STEMS[yStem]}${BRANCHES[yBranch]}` : STEMS[yStem] + BRANCHES[yBranch],
@@ -369,17 +429,23 @@
     const dName = i => T(DIR_ZH[i], DIR_EN[i]);
 
     const jiStar = zw.huaWhere.ji.starName;
-    const faceGood = d.wealthDirs.includes(faceDir) ? "wealth" : d.favDirs.includes(faceDir) ? "fav" : null;
+    // 先看核心吉方（coreFavDirs = favDirs），再看辅助方（福德、魁钺）；都不沾的方位算中性
+    const core = d.coreFavDirs || d.favDirs, helper = d.helperDirs || [];
+    const faceGood = d.wealthDirs.includes(faceDir) ? "wealth" : core.includes(faceDir) ? "fav" : helper.includes(faceDir) ? "helper" : null;
+    const GOOD_ZH = { wealth: "财禄 / 田宅", fav: "命宫吉", helper: "福德贵人" }, GOOD_EN = { wealth: "wealth/property", fav: "supportive", helper: "helper (well-being / patrons)" };
     if (faceGood && d.jiDir === faceDir) {
       // 禄忌同方：吉方和化忌方是同一个方位，不能同时说"正好引动财禄"又说"落在化忌方"，合成一条"吉凶参半"
-      notes.push({ level: "info", pts: 0, text: T(`向首朝${dName(faceDir)}：既是紫微${faceGood === "wealth" ? "财禄 / 田宅" : "命福贵人"}方，也是生年化忌方（${jiStar}化忌），吉凶参半；入户玄关保持整洁明亮`,
-        `Facing ${dName(faceDir)} is both a Zi Wei ${faceGood === "wealth" ? "wealth/property" : "supportive"} sector and your Hua Ji sector (${jiStar}) — mixed; keep the entrance bright and tidy`) });
+      notes.push({ level: "info", pts: 0, text: T(`向首朝${dName(faceDir)}：既是紫微${GOOD_ZH[faceGood]}方，也是生年化忌方（${jiStar}化忌），吉凶参半；入户玄关保持整洁明亮`,
+        `Facing ${dName(faceDir)} is both a Zi Wei ${GOOD_EN[faceGood]} sector and your Hua Ji sector (${jiStar}) — mixed; keep the entrance bright and tidy`) });
     } else if (faceGood === "wealth") {
       pts += 3;
       notes.push({ level: "good", pts: 3, text: T(`向首朝${dName(faceDir)}，正好引动紫微财禄/田宅吉位，利进财置业`, `Facing ${dName(faceDir)} activates your Zi Wei wealth/property sector`) });
     } else if (faceGood === "fav") {
       pts += 2;
-      notes.push({ level: "good", pts: 2, text: T(`向首朝${dName(faceDir)}，合紫微命福贵人方，出入顺遂`, `Facing ${dName(faceDir)} aligns with your Zi Wei supportive sector`) });
+      notes.push({ level: "good", pts: 2, text: T(`向首朝${dName(faceDir)}，合紫微命宫吉方，出入顺遂`, `Facing ${dName(faceDir)} aligns with your Zi Wei supportive sector`) });
+    } else if (faceGood === "helper") {
+      pts += 1;
+      notes.push({ level: "good", pts: 1, text: T(`向首朝${dName(faceDir)}，是紫微福德 / 贵人辅助方，小吉`, `Facing ${dName(faceDir)} is a Zi Wei helper sector (well-being / patrons) — mildly good`) });
     } else if (d.jiDir === faceDir) {
       pts -= 3;
       notes.push({ level: "warn", pts: -3, text: T(`向首朝${dName(faceDir)}落在生年化忌方（${jiStar}化忌）：入户玄关宜保持整洁明亮、少堆杂物`, `Facing ${dName(faceDir)} sits in your Hua Ji sector (${jiStar}): keep the entrance bright and clutter-free`) });
@@ -403,7 +469,7 @@
   }
 
   window.GEPZiwei = {
-    PALACES, MAJOR_INFO, MINOR_INFO, BRIGHT_LABEL, BRANCH_DIR8, SIHUA, HUA_NAMES,
+    PALACES, MAJOR_INFO, MINOR_INFO, BRIGHT_LABEL, BRANCH_DIR8, SIHUA, SIHUA_SCHOOLS, SIHUA_SCHOOL_NAMES, HUA_NAMES,
     bureauOf, ziweiBranch, computeChart, matchHouse
   };
 })();

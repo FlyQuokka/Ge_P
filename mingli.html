@@ -17,12 +17,12 @@
 <style>
   :root {
     /* 全站共用的颜色在 assets/site.css；这里只放这一页专用的（和风水页一样） */
-    --good: #089981; --warn: #b25e00; --bad: #f23645; --info: #2962ff;
+    --good: #089981; --warn: #b25e00; --bad: #f23645; --info: #2962ff; --on-status: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --good: #26a69a; --warn: #fbbf24; --bad: #ef5350; --info: #4c8dff; }
+    :root:not([data-theme="light"]) { --good: #26a69a; --warn: #fbbf24; --bad: #ef5350; --info: #4c8dff; --on-status: #131722; }
   }
-  :root[data-theme="dark"] { --good: #26a69a; --warn: #fbbf24; --bad: #ef5350; --info: #4c8dff; }
+  :root[data-theme="dark"] { --good: #26a69a; --warn: #fbbf24; --bad: #ef5350; --info: #4c8dff; --on-status: #131722; }
 
   h3 { font-size: 15px; margin: 18px 0 8px; }
   [hidden] { display: none !important; }
@@ -37,17 +37,21 @@
   .row { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: start; }
   .row > .lbl { color: var(--ink-2); font-size: 14px; padding-top: 6px; }
   .ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
-  input, select { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); min-width: 0; }
+  input, select { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); min-width: 0; max-width: 100%; }
   input[type="checkbox"] { padding: 0; }
   .btn { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink);
          cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .btn:hover { border-color: var(--ink-2); }
   .btn.small { font-size: 13px; padding: 4px 10px; }
   .btn[disabled] { opacity: .5; pointer-events: none; }
-  .note-box { font-size: 13px; color: var(--ink-2); background: var(--page); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; line-height: 1.6; }
+  .note-box { font-size: 13px; color: var(--ink-2); background: var(--surface-2, var(--page)); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; line-height: 1.6; }
+  .pill-strip { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 10px; }
+  .dm-meter { position: relative; height: 8px; border-radius: 99px; background: var(--grid); margin: 0 0 10px; max-width: 420px; overflow: visible; }
+  .dm-meter i { display: block; height: 100%; border-radius: 99px; background: var(--tv-blue, #2962ff); }
+  .dm-meter .mk { position: absolute; top: -2px; bottom: -2px; width: 1.5px; background: var(--ink-2); opacity: 0.55; }
   .mtabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
-  .mtabs button { font: inherit; font-size: 13.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--page); color: var(--ink-2); cursor: pointer; }
-  .mtabs button[aria-selected="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .mtabs button { font: inherit; font-size: 13.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2, var(--page)); color: var(--ink-2); cursor: pointer; }
+  .mtabs button[aria-selected="true"] { background: var(--tv-blue, #2962ff); color: #fff; border-color: var(--tv-blue, #2962ff); }
   .mtabs button.add { border-style: dashed; font-weight: 500; }
   .geo-list { display: grid; gap: 6px; margin-top: 6px; width: 100%; }
   .geo-list .g { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 13px; border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; }
@@ -87,7 +91,9 @@
   .frow.head { color: var(--muted); font-size: 12.5px; padding: 6px 0; }
   .frow .tn { font-weight: 650; font-size: 14px; }
   .frow .sl { display: none; }
-  .seg-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .seg-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 100%; }
+  .seg-row .seg { flex-wrap: wrap; max-width: 100%; }
+  .seg-row .seg button { white-space: normal; }
   .ctx { font-size: 13.5px; color: var(--ink-2); margin: 10px 0 0; line-height: 1.6; }
   details.sys { border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; margin-top: 8px; background: var(--page); }
   details.sys summary { cursor: pointer; font-weight: 650; font-size: 14px; }
@@ -97,7 +103,7 @@
 
   /* 总览 */
   .sum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-  .sum-card { border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; background: var(--page); font-size: 13.5px; line-height: 1.6; }
+  .sum-card { border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; background: var(--surface-2, var(--page)); font-size: 13.5px; line-height: 1.6; }
   .sum-card .h { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
   .sum-card .big { font-size: 17px; font-weight: 700; line-height: 1.35; }
   .bullets { margin: 8px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.7; }
@@ -130,7 +136,8 @@
   .bar .val { color: var(--ink-2); font-size: 12.5px; white-space: nowrap; }
   .tag { display: inline-block; font-size: 11.5px; border-radius: 999px; padding: 0 7px; border: 1px solid var(--border); color: var(--ink-2); margin-left: 4px; }
   .tag.fav { border-color: var(--good); color: var(--good); } .tag.avoid { border-color: var(--warn); color: var(--warn); }
-  .lists2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .lists2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; }
+  table.t td, table.t th { padding: 6px 6px; }
   .lists2 > *, .wheel-wrap > *, .sum-grid > *, .frow > * { min-width: 0; }
 
   /* 十二宫方盘（紫微、七政四余共用） */
@@ -144,8 +151,8 @@
   .zw-maj small { font-weight: 500; font-size: 11px; color: var(--muted); }
   .zw-min { display: flex; flex-wrap: wrap; gap: 2px 5px; font-size: 11.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.35; }
   .zw-min .sha { color: var(--warn); }
-  .hua { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 0 4px; border-radius: 4px; margin-left: 2px; color: #fff; vertical-align: 1px; }
-  .hua-lu { background: #1a7f37; } .hua-quan { background: #2a62c9; } .hua-ke { background: #0f8a94; } .hua-ji { background: #c9302c; }
+  .hua { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 0 4px; border-radius: 4px; margin-left: 2px; color: var(--on-status); vertical-align: 1px; }
+  .hua-lu { background: var(--good); } .hua-quan { background: var(--info); } .hua-ke { background: var(--c-teal); } .hua-ji { background: var(--bad); }
   .hua.ln { outline: 1.5px dashed currentColor; outline-offset: -1px; background: transparent; }
   .hua-lu.ln { color: var(--good); } .hua-quan.ln { color: var(--info); } .hua-ke.ln { color: var(--c-teal); } .hua-ji.ln { color: var(--bad); }
   .zw-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; border-top: 1px dashed var(--grid); padding-top: 4px; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
@@ -351,15 +358,15 @@
   </footer>
 </main>
 <script src="assets/apply_lang.js?v=1"></script>
-<script src="assets/calendar.js?v=2"></script>
+<script src="assets/calendar.js?v=3"></script>
 <script src="assets/cn_districts.js?v=1"></script>
-<script src="assets/birth.js?v=3"></script>
-<script src="assets/ziwei.js?v=3"></script>
-<script src="assets/fengshui.js?v=17"></script>
-<script src="assets/astro.js?v=1"></script>
-<script src="assets/fortune.js?v=5"></script>
-<script src="assets/ask.js?v=4"></script>
-<script src="assets/remedy.js?v=2"></script>
-<script src="assets/pages/mingli.js?v=2"></script>
+<script src="assets/birth.js?v=4"></script>
+<script src="assets/ziwei.js?v=4"></script>
+<script src="assets/fengshui.js?v=18"></script>
+<script src="assets/astro.js?v=2"></script>
+<script src="assets/fortune.js?v=6"></script>
+<script src="assets/ask.js?v=5"></script>
+<script src="assets/remedy.js?v=4"></script>
+<script src="assets/pages/mingli.js?v=3"></script>
 </body>
 </html>

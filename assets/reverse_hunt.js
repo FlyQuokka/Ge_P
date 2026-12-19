@@ -16,14 +16,16 @@
   const en = () => !!(window.GEP && window.GEP.en);
   const T = (zh, eng) => (en() ? eng : zh);
 
-  // 六大州首府「城市太极立极点」（传统风水研究城市格局常用的市政厅 / 原点坐标）
+  // 八大州/领地首府「城市太极立极点」（传统风水研究城市格局常用的市政厅 / 原点坐标）
   const CITY_CENTERS = [
     { id: "perth",     state: "WA",  zh: "珀斯（珀斯市政厅 Perth Town Hall）",       en: "Perth (Perth Town Hall)",         shortZh: "珀斯市政厅",     shortEn: "Perth Town Hall",     lat: -31.9554, lng: 115.8605, defaultKm: 30 },
     { id: "sydney",    state: "NSW", zh: "悉尼（悉尼市政厅 Sydney Town Hall）",       en: "Sydney (Sydney Town Hall)",       shortZh: "悉尼市政厅",     shortEn: "Sydney Town Hall",    lat: -33.8732, lng: 151.2061, defaultKm: 35 },
     { id: "melbourne", state: "VIC", zh: "墨尔本（墨尔本市政厅 Melbourne Town Hall）", en: "Melbourne (Melbourne Town Hall)", shortZh: "墨尔本市政厅",   shortEn: "Melbourne Town Hall", lat: -37.8150, lng: 144.9665, defaultKm: 35 },
     { id: "brisbane",  state: "QLD", zh: "布里斯班（市政厅 Brisbane City Hall）",     en: "Brisbane (Brisbane City Hall)",   shortZh: "布里斯班市政厅", shortEn: "Brisbane City Hall",  lat: -27.4689, lng: 153.0235, defaultKm: 30 },
     { id: "adelaide",  state: "SA",  zh: "阿德莱德（市政厅 Adelaide Town Hall）",     en: "Adelaide (Adelaide Town Hall)",   shortZh: "阿德莱德市政厅", shortEn: "Adelaide Town Hall",  lat: -34.9258, lng: 138.6001, defaultKm: 25 },
-    { id: "hobart",    state: "TAS", zh: "霍巴特（市政厅 Hobart Town Hall）",         en: "Hobart (Hobart Town Hall)",       shortZh: "霍巴特市政厅",   shortEn: "Hobart Town Hall",    lat: -42.8826, lng: 147.3302, defaultKm: 20 }
+    { id: "hobart",    state: "TAS", zh: "霍巴特（市政厅 Hobart Town Hall）",         en: "Hobart (Hobart Town Hall)",       shortZh: "霍巴特市政厅",   shortEn: "Hobart Town Hall",    lat: -42.8826, lng: 147.3302, defaultKm: 20 },
+    { id: "canberra",  state: "ACT", zh: "堪培拉（市中心 Civic / City Hill）",       en: "Canberra (Civic / City Hill)",    shortZh: "堪培拉市中心",   shortEn: "Canberra Civic",      lat: -35.2809, lng: 149.1300, defaultKm: 20 },
+    { id: "darwin",    state: "NT",  zh: "达尔文（达尔文市政厅 Civic Centre，热带）",  en: "Darwin (Civic Centre, tropical)", shortZh: "达尔文市政厅",   shortEn: "Darwin Civic Centre", lat: -12.4634, lng: 130.8456, defaultKm: 20 }
   ];
 
   // 河图尾数五行：1/6 水(4)，2/7 火(1)，3/8 木(0)，4/9 金(3)，5/0 土(2)
@@ -32,17 +34,33 @@
   const ROLE_WEIGHT = { self: 1.0, spouse: 0.88, child: 0.75, other: 0.68 };
 
   const distKm = (lat1, lng1, lat2, lng2) => {
-    const dy = (lat2 - lat1) * 110.54;
-    const dx = (lng2 - lng1) * 111.32 * Math.cos(((lat1 + lat2) / 2) * Math.PI / 180);
-    return Math.hypot(dx, dy);
+    const r = Math.PI / 180;
+    const dLat = (lat2 - lat1) * r, dLng = (lng2 - lng1) * r;
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(dLng / 2) ** 2;
+    return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a)));
+  };
+  // 解析门牌号的主街道数字："1/15" 或 "Unit 2, 15" -> 15（单双号看门牌号，不看单元号）
+  const parseStreetNum = raw => {
+    const s = String(raw == null ? "" : raw).trim().toUpperCase();
+    const slash = s.match(/^[A-Z0-9-]+\s*\/\s*(\d+)/);
+    if (slash) return parseInt(slash[1], 10);
+    const m = s.match(/(\d+)/);
+    return m ? parseInt(m[1], 10) : NaN;
+  };
+  const climateNoteOf = lat => {
+    if (!isFinite(lat)) return null;
+    if (Math.abs(lat) < 23.5) return T("热带地区（如达尔文）：全年偏暖湿，选房更重通风与遮阳，而非冬夏保暖翻转。", "Tropical latitude (e.g. Darwin): prioritise cross-ventilation and shading over temperate N/S winter sun.");
+    if (lat < 0) return T("南半球温带：采光面朝北利于冬季日照、西向午后偏晒，南北对调派另供对比参考。", "Southern temperate: north-facing rooms get winter sun; west-facing takes harsh summer afternoon heat.");
+    return T("北半球温带：采光面朝南利于冬季日照、西向午后偏晒。", "Northern temperate: south-facing rooms get winter sun; west-facing takes harsh summer afternoon heat.");
   };
 
   // ---------- 汇总全家人的方位喜忌、最佳房屋坐向与旺运门牌尾数 ----------
   // main：以哪一种为主（"std" 不对调 / "flip" 南北对调），主看的占 2/3，和页面上的结果总览一样
-  function buildFamilyProfile(people, period, main = "std") {
+  function buildFamilyProfile(people, period, main = "std", opts = {}) {
     const FS = window.FengShui, ZW = window.GEPZiwei;
-    // period = 房子的盘（选「八运、七运」= 没大修的旧房子）；星的好坏、零神正神按现在的元运看（2026-12-07 起，和 fengshui.js 的 evaluate 一样）
+    // period = 房子的盘（选「八运、七运」= 没大修的旧房子）；星的好坏、零神正神按现在的元运看（和 fengshui.js 的 evaluate 一样）
     const nowP = FS.nowPeriod ? FS.nowPeriod() : period, oldChart = period !== nowP;
+    const replaceMode = opts.replace == null ? "auto" : opts.replace;
     const hasPeople = Array.isArray(people) && people.length > 0;
     const weights = hasPeople ? people.map(p => ROLE_WEIGHT[p.role] || 0.75) : [1];
     const wSum = weights.reduce((a, b) => a + b, 0);
@@ -60,17 +78,23 @@
       if (hasPeople) {
         people.forEach((m, idx) => {
           const w = weights[idx] / wSum;
-          const pv = flip ? (m.flip || m.std) : m.std;
-          const zw = flip ? (m.zwFlip || m.zwStd) : m.zwStd;
+          // 房子南北对调 ≠ 出生月令对调；只有明确传了 useChartFlip 才切到 flip 命盘
+          const useCF = !!m.useChartFlip;
+          const pv = (flip && useCF) ? (m.flip || m.std) : m.std;
+          const zw = (flip && useCF) ? (m.zwFlip || m.zwStd) : m.zwStd;
           const zd = zw ? (flip ? zw.dirsFlip : zw.dirsStd) : null;
           let mPts = 0;
           const tags = [];
 
           if (pv) {
-            if (pv.fav.includes(triEl)) { mPts += 20; tags.push(T(`合八字喜${FS.elName(triEl)}`, `matches BaZi ${FS.elName(triEl)}`)); }
-            else if (pv.fav2 && pv.fav2.includes(triEl)) { mPts += 8; tags.push(T(`合八字次喜${FS.elName(triEl)}`, `suits secondary ${FS.elName(triEl)}`)); }
-            else if (pv.avoid.includes(triEl)) { mPts -= 16; tags.push(T(`逢八字忌${FS.elName(triEl)}`, `hits avoided ${FS.elName(triEl)}`)); }
-            if (pv.tiaohou === triEl) { mPts += 5; }
+            const isFav = pv.fav.includes(triEl);
+            const isFav2 = !isFav && pv.fav2 && pv.fav2.includes(triEl);
+            const isAvoid = pv.avoid.includes(triEl);
+            if (isFav) { mPts += 20; tags.push(T(`合八字喜${FS.elName(triEl)}`, `matches BaZi ${FS.elName(triEl)}`)); }
+            else if (isFav2) { mPts += 8; tags.push(T(`合八字次喜${FS.elName(triEl)}`, `suits secondary ${FS.elName(triEl)}`)); }
+            else if (isAvoid) { mPts -= 16; tags.push(T(`逢八字忌${FS.elName(triEl)}`, `hits avoided ${FS.elName(triEl)}`)); }
+            // 调候不与 fav 重复加分；与 avoid 冲突时保留提示不逆加
+            if (pv.tiaohou === triEl && !isFav && !isAvoid) { mPts += 5; }
           }
           if (zd) {
             if (zd.wealthDirs.includes(dirIdx)) { mPts += 9; tags.push(T("紫微财禄/田宅位", "Zi Wei wealth/property")); }
@@ -122,23 +146,25 @@
       const mag = i * 15; // 向首度数
       const evalOne = flip => {
         const m = flip ? FS.flipDeg(mag) : mag;
-        const ch = FS.chart(m, period, { replace: false });
+        const ch = FS.chart(m, period, { replace: replaceMode });
         let p = 0;
         const tags = [];
-        if (oldChart) {
-          // 旧盘：建成那一运的格局（旺山旺向等）已过运，不算分；改看现在的元运下，向首的向星、坐山的山星好不好（和 evaluate 一样的分）
-          const fs = ch.palaces[ch.facePalace].fac, ms = ch.palaces[ch.sitPalace].mtn;
-          const fst = FS.starState(fs, nowP), mst = FS.starState(ms, nowP);
-          p += (FS.STATE[fst].pts + 1) + (FS.STATE[mst].pts + 1);
-          if (fst === "wang") tags.push(T(`向首向星${FS.starName(fs)}当运`, `prosperous ${FS.starName(fs)} facing star in front`));
-          if (mst === "wang") tags.push(T(`坐山山星${FS.starName(ms)}当运`, `prosperous ${FS.starName(ms)} mountain star behind`));
+        // 统一按现运评向首向星与坐山山星（消除旧盘与现运盘之间的得分断层），并计入合十与三般卦
+        const fsStar = ch.palaces[ch.facePalace].fac, msStar = ch.palaces[ch.sitPalace].mtn;
+        const fst = FS.starState(fsStar, nowP), mst = FS.starState(msStar, nowP);
+        p += (FS.STATE[fst].pts + 1) + (FS.STATE[mst].pts + 1);
+        if (fst === "wang") tags.push(T(`向首向星${FS.starName(fsStar)}当运`, `prosperous ${FS.starName(fsStar)} facing star in front`));
+        if (mst === "wang") tags.push(T(`坐山山星${FS.starName(msStar)}当运`, `prosperous ${FS.starName(msStar)} mountain star behind`));
+        if (!oldChart) {
+          if (ch.kinds.includes("wsw")) { p += 10; tags.push(T("旺山旺向", "prosperous front & back")); }
+          else if (ch.kinds.includes("sxdx")) { p += 4; tags.push(T("双星到向", "double stars in front")); }
+          else if (ch.kinds.includes("sxdz")) { p += 2; tags.push(T("双星到坐", "double stars at back")); }
+          else if (ch.kinds.includes("ssxs")) { p -= 10; tags.push(T("上山下水", "reversed stars")); }
         }
-        else if (ch.kinds.includes("wsw")) { p += 18; tags.push(T("旺山旺向", "prosperous front & back")); }
-        else if (ch.kinds.includes("sxdx")) { p += 7; tags.push(T("双星到向", "double stars in front")); }
-        else if (ch.kinds.includes("sxdz")) { p += 5; tags.push(T("双星到坐", "double stars at back")); }
-        else if (ch.kinds.includes("ssxs")) { p -= 18; tags.push(T("上山下水", "reversed stars")); }
-        // 伏吟 / 反吟（fengshui.js 的 kinds 是 fy_m、fy_f、fany_m、fany_f）
-        if (ch.kinds.some(k => k.startsWith("fy_") || k.startsWith("fany_"))) p -= 7;
+        if (ch.kinds.includes("hs_m") || ch.kinds.includes("hs_f")) { p += 5; tags.push(T("合十", "sum-to-ten")); }
+        if (ch.kinds.includes("sbg_fm") || ch.kinds.includes("sbg_lz")) { p += 5; tags.push(T("三般卦", "string-of-three")); }
+        const fPen = ch.kinds.some(k => k.startsWith("fy_") || k.startsWith("fany_")) ? (ch.kinds.includes("wsw") && !oldChart ? -3 : -5) : 0;
+        p += fPen;
 
         const zhaiTri = FS.PALACE_TRIGRAM[ch.sitPalace], faceTri = FS.PALACE_TRIGRAM[ch.facePalace];
         const zEl = FS.TRIGRAMS[zhaiTri].el, fEl = FS.TRIGRAMS[faceTri].el;
@@ -147,13 +173,14 @@
         if (hasPeople) {
           people.forEach((mem, idx) => {
             const w = weights[idx] / wSum;
-            const pv = flip ? (mem.flip || mem.std) : mem.std;
+            const useCF = !!mem.useChartFlip;
+            const pv = (flip && useCF) ? (mem.flip || mem.std) : mem.std;
             let mp = 0;
             if (pv) {
-              if (pv.fav.includes(zEl)) mp += 9; else if (pv.avoid.includes(zEl)) mp -= 8;
-              if (pv.fav.includes(fEl)) mp += 6; else if (pv.avoid.includes(fEl)) mp -= 5;
+              if (pv.fav.includes(zEl)) mp += 9; else if (pv.fav2 && pv.fav2.includes(zEl)) mp += 4; else if (pv.avoid.includes(zEl)) mp -= 8;
+              if (pv.fav.includes(fEl)) mp += 6; else if (pv.fav2 && pv.fav2.includes(fEl)) mp += 2.5; else if (pv.avoid.includes(fEl)) mp -= 5;
             }
-            const zw = flip ? (mem.zwFlip || mem.zwStd) : mem.zwStd;
+            const zw = (flip && useCF) ? (mem.zwFlip || mem.zwStd) : mem.zwStd;
             if (ZW && zw) mp += ZW.matchHouse(zw, { faceDir: actualFaceDir, sitDir: actualSitDir, flip }).pts * 1.5;
             p += mp * w;
           });
@@ -201,6 +228,7 @@
       hasPeople,
       period,
       nowPeriod: nowP,
+      replace: replaceMode,
       main: flipMain ? "flip" : "std",
       sectors,
       rankedSectors,
@@ -214,28 +242,31 @@
   }
 
   // ---------- 第 1 级：全城扫描各区（Suburb） ----------
-  function rankSuburbs({ suburbs, state, centerLat, centerLng, maxDistKm = 35, people, period, main = "std" }) {
+  function rankSuburbs({ suburbs, state, centerLat, centerLng, maxDistKm = 35, people, period, main = "std", date = new Date(), replace = "auto" }) {
     const FS = window.FengShui;
-    const profile = buildFamilyProfile(people, period, main);
-    const decl = FS.declination(centerLat, centerLng);
+    const profile = buildFamilyProfile(people, period, main, { replace });
+    const centerDecl = FS.declination(centerLat, centerLng, date);
     const scored = [];
 
     for (const s of suburbs) {
       if (state && s.state !== state) continue;
       if (!s.bbox || s.bbox.length < 4) continue;
-      if (/\bairport\b/i.test(s.n)) continue;   // 机场区（如 Perth Airport）没有住宅
+      if (/\bairport\b/i.test(s.n)) continue;
       const lng = (s.bbox[0] + s.bbox[2]) / 2, lat = (s.bbox[1] + s.bbox[3]) / 2;
       const km = distKm(centerLat, centerLng, lat, lng);
       if (maxDistKm > 0 && km > maxDistKm) continue;
 
       const isCenter = km < 0.9;
+      // 逐区算真实磁偏角（全州范围内磁偏角可差 5° 以上，不能拿市政厅一点通吃全州）
+      const subDecl = FS.declination(lat, lng, date);
       const trueBrg = isCenter ? 0 : FS.bearing([centerLng, centerLat], [lng, lat]);
-      const magBrg = FS.norm(trueBrg - decl);
+      const magBrg = FS.norm(trueBrg - subDecl);
       const dIdx = FS.dirIndex(magBrg);
+      const sectorOffset = Math.abs(((magBrg - dIdx * 45 + 540) % 360) - 180);
+      const sectorMargin = +(22.5 - sectorOffset).toFixed(1);
       const mtn = FS.mountainAt(magBrg);
       const sec = profile.sectors[dIdx];
 
-      // 宜居圈微调：距市政中心 2–22 公里的成熟生活圈在同分时略微优先于 35+ 公里远郊
       const distBonus = isCenter ? 0 : (km >= 2 && km <= 18 ? 2 : km <= 28 ? 1 : -1);
       const stdScore = isCenter ? 68 : Math.min(99, sec.stdScore + distBonus);
       const flipScore = isCenter ? 68 : Math.min(99, sec.flipScore + distBonus);
@@ -250,8 +281,10 @@
         lng,
         km: +km.toFixed(1),
         isCenter,
+        decl: +subDecl.toFixed(2),
         trueBrg: +trueBrg.toFixed(1),
         magBrg: +magBrg.toFixed(1),
+        sectorMargin,
         dir: dIdx,
         dirName: isCenter ? T("中宫（市中心核心）", "Centre (CBD core)") : sec.dirName,
         trigramName: isCenter ? T("中宫", "Centre") : sec.trigramName,
@@ -265,12 +298,11 @@
       });
     }
 
-    // 排序：总分高优先；同分时优先距中心适中（4–16 km）的成熟区
     scored.sort((a, b) => (b.score - a.score) || (Math.abs(a.km - 9) - Math.abs(b.km - 9)));
-    return { profile, decl, centerLat, centerLng, list: scored };
+    return { profile, decl: centerDecl, centerLat, centerLng, solarNote: climateNoteOf(centerLat), list: scored };
   }
 
-  // 按整个区的边界框（限制最大半径约 2.2 km，外扩 300 m 兼顾区界外的大路/铁路/河湖/嫌恶设施）一次性高速拉取全区街道与周边要素
+  // 按整个区的边界框（限制最大半径约 2.2 km，外扩 900 m 兼顾区界外的大路/铁路/河湖/嫌恶设施）拉取全区街道与周边要素
   const OVERPASS_URLS = [
     "https://overpass.openstreetmap.fr/api/interpreter",
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
@@ -282,31 +314,42 @@
     const maxDLat = 2200 / 110540, maxDLng = 2200 / (111320 * Math.cos(cLat * Math.PI / 180));
     const s = Math.max(bbox[1], cLat - maxDLat), n = Math.min(bbox[3], cLat + maxDLat);
     const w = Math.max(bbox[0], cLng - maxDLng), e = Math.min(bbox[2], cLng + maxDLng);
-    const pLat = 320 / 110540, pLng = 320 / (111320 * Math.cos(cLat * Math.PI / 180));
+    const bboxTruncated = s > bbox[1] || n < bbox[3] || w > bbox[0] || e < bbox[2];
+    const pLat = 900 / 110540, pLng = 900 / (111320 * Math.cos(cLat * Math.PI / 180));
     const bb = [s, w, n, e].map(v => v.toFixed(5)).join(",");
     const bbPad = [s - pLat, w - pLng, n + pLat, e + pLng].map(v => v.toFixed(5)).join(",");
-    const q = `[out:json][timeout:20];(` +
-      `way(${bb})[highway~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street)$"];` +
-      `way(${bbPad})[highway~"^(motorway|trunk|primary)$"];` +
+    const q = `[out:json][timeout:25];(` +
+      `way(${bb})[highway~"^(motorway|trunk|primary|secondary|tertiary|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link|unclassified|residential|living_street)$"];` +
+      `way(${bbPad})[highway~"^(motorway|trunk|primary|motorway_link|trunk_link|primary_link)$"];` +
       `way(${bbPad})[railway~"^(rail|light_rail|subway|tram)$"];` +
       `way(${bbPad})[waterway~"^(river|canal|stream)$"];` +
       `nwr(${bbPad})[natural=water][water!~"^(harbour|sea|strait|bay|sound)$"];` +
       `way(${bbPad})[natural=coastline];` +
       `nwr(${bbPad})[amenity~"^(hospital|grave_yard|crematorium|funeral_hall|mortuary|prison|place_of_worship|police|fire_station|fuel|waste_transfer_station)$"];` +
       `nwr(${bbPad})[healthcare=hospital];` +
-      `nwr(${bbPad})[landuse~"^(cemetery|landfill)$"];` +
+      `nwr(${bbPad})[shop=funeral_directors];` +
+      `nwr(${bbPad})[landuse~"^(cemetery|landfill|industrial|construction)$"];` +
+      `nwr(${bbPad})[man_made~"^(mast|communications_tower|wastewater_plant|works|chimney)$"];` +
       `nwr(${bbPad})[power~"^(substation|plant)$"];` +
       `way(${bbPad})[power=line];` +
+      `way(${bb})[building=construction];` +
+      `way(${bb})[building]["building:levels"];` +
+      `way(${bb})[building][height];` +
+      `nwr(${bbPad})[leisure~"^(park|nature_reserve)$"];` +
+      `nwr(${bbPad})[landuse~"^(recreation_ground|village_green)$"];` +
       `);out body geom(${bbPad});`;
     let lastErr = null;
     for (const url of OVERPASS_URLS) {
-      const ac = new AbortController(), tid = setTimeout(() => ac.abort(), 16000);
+      const ac = new AbortController(), tid = setTimeout(() => ac.abort(), 22000);
       try {
         const res = await fetch(url, { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "Content-Type": "application/x-www-form-urlencoded" }, signal: ac.signal });
         clearTimeout(tid);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
-        if (json && Array.isArray(json.elements)) return { elements: json.elements, server: new URL(url).hostname };
+        if (json && Array.isArray(json.elements) && !(json.remark && /error|timed out/i.test(json.remark))) {
+          return { elements: json.elements, server: new URL(url).hostname, bboxTruncated };
+        }
+        lastErr = new Error((json && json.remark) || "partial overpass response");
       } catch (err) {
         clearTimeout(tid);
         lastErr = err;
@@ -370,12 +413,12 @@
   }, 0);
 
   // ---------- 第 2 级：区内筛好街 + 峦头避煞 ----------
-  async function scanSuburbStreets({ subEntry, people, period, profile }) {
+  async function scanSuburbStreets({ subEntry, people, period, profile, main = "std", replace = "auto", date = new Date() }) {
     const FS = window.FengShui, Addr = window.GEPAddr;
-    const prof = profile || buildFamilyProfile(people, period);
+    const prof = profile || buildFamilyProfile(people, period, main, { replace });
     const b = subEntry.bbox;
     const cLng = (b[0] + b[2]) / 2, cLat = (b[1] + b[3]) / 2;
-    const decl = FS.declination(cLat, cLng);
+    const decl = FS.declination(cLat, cLng, date);
 
     // 区界和区里有门牌的路（州政府）与路网、地形一起查；roads：数组 = 整区路名单，null = 这个州没有（南澳），undefined = 这次没查到。
     // 州政府服务最多等 25 秒（新州的路名单一般要 13 秒左右），等不到就当这次没查到，走下面的退路，不让整页卡住
@@ -532,9 +575,13 @@
       }
       if (minRail < 90) { formDelta -= 7; cautions.push(T(`靠近铁路/轻轨（约 ${Math.round(minRail)} 米）`, `Near railway/light rail (~${Math.round(minRail)} m)`)); }
 
-      // 周边嫌恶设施
+      // 周边嫌恶设施：按折线/面最近点计算，避免长条高压线/大墓地质心偏远导致漏检
       for (const bp of badPois) {
-        const d = Math.hypot(bp.x - cx, bp.y - cy);
+        let d = Infinity;
+        for (const p of (bp.parts || [])) {
+          const n = FS.nearestOnLine(p, cx, cy);
+          if (n && n.d < d) d = n.d;
+        }
         if (d <= bp.def.r[1]) {
           const pen = d <= bp.def.r[0] ? 9 : 4;
           formDelta -= pen;
@@ -542,22 +589,28 @@
         }
       }
 
-      // 周边水体（60–550 米有河湖水景，且不紧贴割脚）
+      // 周边水体（35–500 米见水，按 fengshui.js 的 waterWeight 打折；现运五运无零神方）
       let bestWater = null;
       for (const w of waters) {
+        const wt = w.tags || {};
+        const wk = wt.natural === "coastline" ? "sea" : (wt.waterway === "stream" ? "creek" : "river");
         for (const p of w.parts) {
           const n = FS.nearestOnLine(p, cx, cy);
-          if (n && (!bestWater || n.d < bestWater.d)) bestWater = { ...n, name: w.name || T("水系/河岸", "waterway") };
+          if (n && (!bestWater || n.d < bestWater.d)) bestWater = { ...n, k: wk, name: w.name || T("水系/河岸", "waterway") };
         }
       }
       if (bestWater && bestWater.d >= 35 && bestWater.d <= 500) {
-        const wBrg = FS.norm(Math.atan2(bestWater.x - cx, bestWater.y - cy) * 180 / Math.PI - decl);
-        const wDir = FS.dirIndex(wBrg);
-        const lingPal = 10 - (prof.nowPeriod || period);   // 零神按现在的元运
-        const isLing = FS.DIR_PALACE[prof.main === "flip" ? FS.mirrorDir(wDir) : wDir] === lingPal;
-        formDelta += isLing ? 6 : 3;
-        pros.push(T(`${FS.dirName(wDir)}约 ${Math.round(bestWater.d)} 米见水（${bestWater.name}${isLing ? " · 合零神催财水" : ""}）`,
-                    `Water (${bestWater.name}) ~${Math.round(bestWater.d)} m to the ${FS.dirName(wDir)}${isLing ? " — zero-spirit wealth sector" : ""}`));
+        const ww = FS.waterWeight ? FS.waterWeight(bestWater.d, bestWater.k) : 1;
+        if (ww > 0) {
+          const wBrg = FS.norm(Math.atan2(bestWater.x - cx, bestWater.y - cy) * 180 / Math.PI - decl);
+          const wDir = FS.dirIndex(wBrg);
+          const nowPer = prof.nowPeriod || period;
+          const lingPal = nowPer !== 5 ? 10 - nowPer : null;
+          const isLing = lingPal != null && FS.DIR_PALACE[prof.main === "flip" ? FS.mirrorDir(wDir) : wDir] === lingPal;
+          formDelta += Math.round((isLing ? 6 : 3) * ww);
+          pros.push(T(`${FS.dirName(wDir)}约 ${Math.round(bestWater.d)} 米见水（${bestWater.name}${isLing ? " · 合零神催财水" : ""}）`,
+                      `Water (${bestWater.name}) ~${Math.round(bestWater.d)} m to the ${FS.dirName(wDir)}${isLing ? " — zero-spirit wealth sector" : ""}`));
+        }
       }
 
       pros.unshift(oriPro(bestOri, false));
@@ -603,12 +656,11 @@
     // 本区每个门牌的真实朝向，和第 3 级同一个算法：门牌点 → 整条街路中线上最近的点；按单双号分两侧（和第 3 级一样）。
     // 离路中线 1.5 米内的分不清朝哪边，不算；没有门牌号的不算。同一个号有几个点的（塔州常见：Sandy Bay 的 Rose Court 13 号有 3 个点）
     // 只算第一个，和第 3 级一样，不然多点的那几户会把「主要朝向」带偏
-    const angGap = (a, b) => Math.abs(((a - b) % 360 + 540) % 360 - 180);
     const parityFaces = (st, pts) => {
       const odd = [], even = [], seen = new Set();
       for (const [lat, lng, num] of pts) {
         const key = String(num == null ? "" : num).trim().toUpperCase();
-        const n = parseInt(key, 10);
+        const n = parseStreetNum(key);
         if (!(n > 0) || seen.has(key)) continue;
         seen.add(key);
         if (!nearStretch(st, lat, lng)) continue;
@@ -620,11 +672,10 @@
       }
       return { odd, even };
     };
-    // 一侧房子最多的那个朝向（和第 3 级「主要朝向」同一个算法：24 山里出现最多的）
     const mainOri = faces => {
       const counts = new Map();
       for (const f of faces) { const i = Math.floor(FS.norm(f - decl + 7.5) / 15) % 24; counts.set(i, (counts.get(i) || 0) + 1); }
-      return prof.orientations[[...counts.entries()].sort((p, q) => (q[1] - p[1]) || (p[0] - q[0]))[0][0]];   // 一样多时取 24 山序号小的（第 3 级同一个规则）
+      return prof.orientations[[...counts.entries()].sort((p, q) => (q[1] - p[1]) || (prof.orientations[q[0]].score - prof.orientations[p[0]].score))[0][0]];
     };
     // 地址服务卡住时不一直等：一批 4 条全部出错就停，整个核对最多 25 秒
     let checks = 0;
@@ -674,6 +725,8 @@
       decl,
       osmElements: elements,
       osmServer: osmRes ? osmRes.server : "",
+      bboxTruncated: !!(osmRes && osmRes.bboxTruncated),
+      solarNote: climateNoteOf(cLat),
       elevData,
       byBoundary: !!bound,                 // true = 按州政府区界切；false = 区界没查到，退回外接矩形 + 门牌路名单
       byRoadList: !!roadList && !roadList.partial,
@@ -684,96 +737,107 @@
   }
 
   // ---------- 第 3 级：街道精筛具体门牌号（真实政府地址库 + 区分马路两侧朝向 + 逐号排路冲 + 门牌数理） ----------
-  async function scanStreetNumbers({ subEntry, streetObj, suburbScan, people, period, profile }) {
+  async function scanStreetNumbers({ subEntry, streetObj, suburbScan, people, period, profile, main = "std", replace = "auto" }) {
     const FS = window.FengShui, Addr = window.GEPAddr;
-    const prof = profile || buildFamilyProfile(people, period);
-    // 按第 2 级对上的州政府路名查（2026-12-10 起），只查这个区的门牌
+    const prof = profile || buildFamilyProfile(people, period, main, { replace });
+    // 按第 2 级对上的州政府路名查，只查这个区的门牌
     const allAddrs = await Addr.listStreetAddresses(subEntry, streetObj.name, streetObj.road || null);
     if (!allAddrs.length) return { street: streetObj, numbers: [], oddSummary: null, evenSummary: null, empty: true };
 
     const P = FS.projector(suburbScan.centerLat, suburbScan.centerLng);
-    // 只评第 2 级评过的那一段（区内的住宅街部分）旁边 80 米内的门牌：同一条路车多的大路段（secondary 以上）、
-    // 或超出这次查的路网范围的那一段，第 2 级没有评，离这一段又远，朝向会算错（2026-12-10 起；以前整条路的门牌都评）
     const nearSeg = item => {
       const [hx, hy] = P(item.lat, item.lng);
       return streetObj.segments.some(seg => { const n = FS.nearestOnLine(seg, hx, hy); return n && n.d <= 80; });
     };
     const addrs = allAddrs.filter(nearSeg);
     const otherCount = allAddrs.length - addrs.length;
-    // 本区的门牌都不在这一段旁边（第 2 级前 8 名已经核对过，一般不会出现）：不拿远处的门牌硬算朝向
     if (!addrs.length) return { street: streetObj, numbers: [], oddSummary: null, evenSummary: null, empty: true, otherCount };
-    // 门牌梅花用“数 + 时”起卦，时辰用现在的（和风水页 ④ 选“门牌号”时一样）；换个时辰卦可能不同，这是梅花本来的做法，不是错误
+    const truncated = addrs.length > 140;
     const now = new Date();
     const hb = Math.floor((now.getHours() + 1) / 2) % 12;
+    const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+    const SEV_CAP = FS.SEVERE_CAP || 44;
+    let elevSkippedCount = 0;
 
-    // 对街上每个真实门牌算：房屋点→最近道路中心线的真实朝向、正向飞星与全家八字紫微配合、门牌梅花 + 河图尾数、以及丁字路冲/反弓排查
+    // 对街上每个真实门牌算：房屋点→最近道路中心线的真实朝向、正向飞星与全家八字紫微配合、门牌梅花 + 河图尾数、以及全量峦头重煞排查
     const evaluated = addrs.slice(0, 140).map(item => {
       const [hx, hy] = P(item.lat, item.lng);
-      // 门前的路用整条街（含区外的部分；区边上的房子离区外那一段可能更近）
       let bestRoadPt = null;
       for (const seg of (streetObj.fullSegments || streetObj.segments)) {
         const n = FS.nearestOnLine(seg, hx, hy);
         if (n && (!bestRoadPt || n.d < bestRoadPt.d)) bestRoadPt = n;
       }
-      // 站在屋里朝门前马路看出去的真北方位角
-      let faceTrue = streetObj.bestOri.magDeg + suburbScan.decl;
+      let faceTrue = FS.norm(streetObj.bestOri.magDeg + suburbScan.decl);
       if (bestRoadPt && bestRoadPt.d > 1.5) {
         faceTrue = FS.norm(Math.atan2(bestRoadPt.x - hx, bestRoadPt.y - hy) * 180 / Math.PI);
       }
       const mag = FS.norm(faceTrue - suburbScan.decl);
+      const lineInfo = FS.lineInfo(mag);
       const oriIdx = Math.floor(FS.norm(mag + 7.5) / 15) % 24;
       const ori = prof.orientations[oriIdx];
 
-      // 局部峦头精检（直接复用已加载的该区 OSM 数据，毫秒级查这一个门牌有没有正对丁字路口路冲或反弓！）
+      // 不把区中心高程格网套用到 300 米外的具体门牌（否则会误判坡向/靠山/低洼），只对区中心附近 300 米内复用
+      const distCenterM = Math.hypot(hx, hy);
+      const useElev = suburbScan.elevData && distCenterM <= 300 ? suburbScan.elevData : null;
+      if (suburbScan.elevData && !useElev) elevSkippedCount++;
+
       const form = FS.analyzeForm({
         lat: item.lat, lng: item.lng, facing: faceTrue,
-        ring: item.ring || null, osm: suburbScan.osmElements, elev: suburbScan.elevData, decl: suburbScan.decl
+        ring: item.ring || null, osm: suburbScan.osmElements, elev: useElev, decl: suburbScan.decl
       });
-      const roadSha = form.items.filter(x => x.cat === "road" && (x.level === "bad" || x.level === "warn"));
-      const poiSha = form.items.filter(x => x.cat === "poi" && (x.level === "bad" || x.level === "warn"));
-      const formPts = Math.max(-20, Math.min(12, form.items.reduce((s, x) => s + (x.pts || 0), 0)));
+      const shaItems = form.items.filter(x => (x.cat === "road" || x.cat === "poi" || x.cat === "water" || x.cat === "terrain") && (x.level === "bad" || x.level === "warn"));
+      const severeItems = form.items.filter(x => x.severe);
+      const formPts = Math.max(-40, Math.min(25, form.items.reduce((s, x) => s + (x.pts || 0), 0)));
+      const voidPen = lineInfo && lineInfo.kind !== "正向" && lineInfo.kind !== "兼向" ? -6 : 0;
 
-      // 门牌数理：河图尾数五行 + 梅花门牌起卦体用（门牌数 + 现在的时辰，见上面的 hb）
+      // 门牌数理：河图尾数五行 + 梅花门牌起卦体用（标注当前钟表时间）
       const lastDigit = item.numInt % 10;
       const digEl = DIGIT_EL[lastDigit];
       const digitBonus = prof.hasPeople ? (prof.elScores[digEl] > 1 ? 3 : prof.elScores[digEl] < -1 ? -2 : 0) : 0;
       const mh = FS.castByNumber(item.numInt, null, hb);
       const mhBonus = mh.verdict === "good" ? 3 : mh.verdict === "bad" ? -3 : mh.verdict === "mixed" ? -1 : 1;
 
-      const totalScore = Math.max(15, Math.min(99, Math.round(ori.score + formPts * 0.65 + digitBonus + mhBonus)));
+      const rawScore = Math.max(15, Math.min(99, Math.round(ori.score + formPts * 0.65 + voidPen + digitBonus + mhBonus)));
+      const capped = severeItems.length > 0 && rawScore > SEV_CAP;
+      const totalScore = capped ? SEV_CAP : rawScore;
       const notes = [];
       notes.push(T(`朝向约 ${Math.round(faceTrue)}°（${ori.shortLabel}，向${FS.dirName(ori.faceDir)}）`, `Faces ~${Math.round(faceTrue)}° (${ori.shortLabel}, ${FS.dirName(ori.faceDir)})`));
+      if (voidPen) notes.push(T(`⚠ 朝向落${lineInfo.kind}（${lineInfo.text}）`, `⚠ Facing on void line (${lineInfo.text})`));
       if (ori.isWsw) notes.push(T("旺山旺向", "Prosperous chart"));
       if (digitBonus > 0) notes.push(T(`尾数 ${lastDigit} 属${FS.elName(digEl)}合喜用`, `Ends in ${lastDigit} (${FS.elName(digEl)}, fav.)`));
-      if (mh.verdict === "good") notes.push(T(`门牌卦「${mh.ben.label}」体用相生吉`, `Number hexagram ${mh.ben.label} auspicious`));
-      for (const rs of roadSha) notes.push(`⚠ ${rs.title}`);
-      for (const ps of poiSha) notes.push(`⚠ ${ps.title}`);
+      else if (digitBonus < 0) notes.push(T(`尾数 ${lastDigit} 属${FS.elName(digEl)}偏忌`, `Ends in ${lastDigit} (${FS.elName(digEl)}, avoid)`));
+      if (mh.verdict === "good") notes.push(T(`门牌卦「${mh.ben.label}」体用相生吉（按 ${hhmm}）`, `Number hexagram ${mh.ben.label} auspicious (${hhmm})`));
+      else if (mh.verdict === "bad") notes.push(T(`门牌卦「${mh.ben.label}」体用受克偏凶（按 ${hhmm}）`, `Number hexagram ${mh.ben.label} challenging (${hhmm})`));
+      else if (mh.verdict === "mixed") notes.push(T(`门牌卦「${mh.ben.label}」耗泄偏平（按 ${hhmm}）`, `Number hexagram ${mh.ben.label} draining/mixed (${hhmm})`));
+      if (capped) notes.push(T(`⚠ 有重煞，按峦头优先封顶 ${SEV_CAP} 分（原 ${rawScore}）`, `⚠ Severe harm — capped at ${SEV_CAP} (was ${rawScore})`));
+      for (const sh of shaItems) notes.push(`⚠ ${sh.title}`);
 
       return {
         ...item,
         isOdd: item.numInt % 2 === 1,
         faceTrue: +faceTrue.toFixed(1),
         mag: +mag.toFixed(1),
+        lineInfo,
         ori,
-        hasSha: roadSha.length > 0 || poiSha.length > 0,
-        shaTitles: [...roadSha, ...poiSha].map(x => x.title),
+        hasSha: shaItems.length > 0,
+        severeCap: capped ? SEV_CAP : null,
+        shaTitles: shaItems.map(x => x.title),
         digitBonus,
         digElName: FS.elName(digEl),
         mhVerdict: mh.verdict,
         mhName: mh.ben.label,
+        mhTime: hhmm,
         score: totalScore,
         notes
       };
     });
 
-    // 归纳单号侧 vs 双号侧的平均表现，帮用户一眼看懂整条街哪一侧更好
     const summarizeSide = list => {
       if (!list.length) return null;
       const avg = Math.round(list.reduce((s, x) => s + x.score, 0) / list.length);
-      // 众数朝向
       const counts = new Map();
       for (const x of list) counts.set(x.ori.index, (counts.get(x.ori.index) || 0) + 1);
-      const topOriIdx = [...counts.entries()].sort((a, b) => (b[1] - a[1]) || (a[0] - b[0]))[0][0];   // 一样多时取 24 山序号小的（第 2 级同一个规则）
+      const topOriIdx = [...counts.entries()].sort((a, b) => (b[1] - a[1]) || (prof.orientations[b[0]].score - prof.orientations[a[0]].score))[0][0];
       return { count: list.length, avgScore: avg, mainOri: prof.orientations[topOriIdx] };
     };
     const oddList = evaluated.filter(x => x.isOdd), evenList = evaluated.filter(x => !x.isOdd);
@@ -785,7 +849,10 @@
     return {
       street: streetObj,
       totalCount: evaluated.length,
-      otherCount,                        // 同一条路、同一个区里，不在评的这一段旁边、没有评的门牌数
+      truncated,
+      otherCount,
+      elevSkippedCount,
+      solarNote: suburbScan.solarNote || climateNoteOf(suburbScan.centerLat),
       oddSummary,
       evenSummary,
       recommended: ranked.filter(x => !x.hasSha).slice(0, 10),

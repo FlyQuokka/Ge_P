@@ -579,12 +579,16 @@ function updateFacingUI() {
   let html = "";
   if (has && st.lat != null) {
     const cp = FS.compass(t, st.lat, st.lng), flip = FS.compass(FS.norm(180 - cp.magnetic + cp.declination), st.lat, st.lng);
+    const gm = FS.geomag(st.lat, st.lng);
     const kind = { "正向": T("正向", "centred"), "兼向": T("兼向", "leaning"), "大空亡": T("大空亡", "major void line"), "小空亡": T("小空亡", "minor void line") }[cp.line.kind];
-    $("luopan").innerHTML = FS.luopanSvg({ size: 200, facing: cp.magnetic });
-    html = `<div><b>${esc(cp.label)}</b> · ${esc(kind + par(cp.line.text))}</div>
-      <div>${T(`地图方位 ${r1(t)}°（${FS.dir8(t)}），罗盘读数 ${r1(cp.magnetic)}°；磁偏角 ${cp.declination >= 0 ? "东偏" : "西偏"} ${r1(Math.abs(cp.declination))}°`,
-                `Map bearing ${r1(t)}° (${FS.dir8(t)}), luopan reading ${r1(cp.magnetic)}°; magnetic declination ${r1(Math.abs(cp.declination))}° ${cp.declination >= 0 ? "east" : "west"}`)}</div>
+    const marginTxt = cp.line.marginToNext != null ? T(` · 距边界 ${cp.line.marginToNext.toFixed(1)}°${cp.line.sensitivity === "high" ? "（偏敏感）" : ""}`, ` · ${cp.line.marginToNext.toFixed(1)}° to edge${cp.line.sensitivity === "high" ? " (sensitive)" : ""}`) : "";
+    const dRate = gm.dDeclPerYear != null ? T(`（每年约 ${gm.dDeclPerYear >= 0 ? "+" : ""}${gm.dDeclPerYear.toFixed(2)}°）`, ` (${gm.dDeclPerYear >= 0 ? "+" : ""}${gm.dDeclPerYear.toFixed(2)}°/yr)`) : "";
+    $("luopan").innerHTML = FS.luopanSvg({ size: 200, facing: cp.magnetic, decl: cp.declination });
+    html = `<div><b>${esc(cp.label)}</b> · ${esc(kind + par(cp.line.text))}${esc(marginTxt)}</div>
+      <div>${T(`地图方位 ${r1(t)}°（${FS.dir8(t)}），罗盘读数 ${r1(cp.magnetic)}°；磁偏角 ${cp.declination >= 0 ? "东偏" : "西偏"} ${r1(Math.abs(cp.declination))}°${dRate}`,
+                `Map bearing ${r1(t)}° (${FS.dir8(t)}), luopan reading ${r1(cp.magnetic)}°; magnetic declination ${r1(Math.abs(cp.declination))}° ${cp.declination >= 0 ? "east" : "west"}${dRate}`)}</div>
       <div class="flipline">${T(`南北对调后：${flip.label}（对调派的读法）`, `Flipped north–south: ${flip.label} (the flipping school's reading)`)}</div>` +
+      (gm.compassReliable === false ? `<div class="error">${T("⚠ 该纬度地磁水平分量偏弱，实体指南针读数不可靠，建议以航拍/测绘真北为准。", "⚠ Weak horizontal geomagnetic field here — physical compasses are unreliable; prefer surveyed true north.")}</div>` : "") +
       (cp.line.kind.includes("空亡") ? `<div class="error">${T("朝向落在空亡线上：气不纯，飞星盘也不准。最好用罗盘实地再量一次。", "The facing is on a void line: the chart is unreliable. Measure it again on site with a compass.")}</div>` : "");
   } else {
     $("luopan").innerHTML = FS.luopanSvg({ size: 200 });
@@ -1453,11 +1457,12 @@ function renderSummary(ev, family) {
       ${tile(T("南北对调", "Flipped") + roleTag("flip"), F.score, mainKey() === "flip" ? "main" : "", T("坐向、九宫、青龙白虎南北对调", "orientation, palaces and sides flipped"))}
       ${tile(T("综合", "Combined"), avg, "", T(`${methodName(mainKey())}占 2/3、${methodName(otherKey())}占 1/3`, `${methodName(mainKey()).toLowerCase()} 2/3, ${methodName(otherKey()).toLowerCase()} 1/3`))}
     </div>
-    <div class="main-pick"><span>${T("房子在南半球，以哪一种为主：", "In the southern hemisphere, which reading leads:")}</span>
+    <div class="main-pick"><span>${st.lat != null && st.lat >= 0 ? T("房子在北半球，以哪一种为主（通常不对调）：", "In the northern hemisphere, which reading leads (normally standard):") : T("房子在南半球，以哪一种为主：", "In the southern hemisphere, which reading leads:")}</span>
       <div class="seg" id="mainSeg" role="group" aria-label="${esc(T("以哪一种为主", "Which reading leads"))}">
         <button type="button" data-v="std" aria-pressed="${mainKey() === "std"}">${T("不对调（多数人用）", "Standard (most common)")}</button>
         <button type="button" data-v="flip" aria-pressed="${mainKey() === "flip"}">${T("南北对调", "Flipped")}</button></div>
       <span class="hint">${T("换了以后，综合分、白话结论和最适合睡的方位跟着换；两种都照样算。", "Switching changes the combined score, the takeaway and the best bedroom directions; both are still worked out.")}</span></div>
+    ${ev.solarNote ? `<div class="note-box" style="margin:8px 0 4px"><b>${T("日照与通风（不计分）：", "Sun & ventilation (non-scoring): ")}</b>${esc(ev.solarNote.text)}${ev.solarNote.facingText ? ` ${esc(ev.solarNote.facingText)}` : ""}</div>` : ""}
     <div class="plain-box">
       <h3>${T("通俗结论（先看这里）", "Plain-English takeaway")}<small>${T("不需要懂术语，直接看重点与做法；专业排盘细节在下方各栏", "Key points in everyday language; full practitioner charts follow below")}</small></h3>
       <ul class="plain-list">${plainBullets.map(b => `<li>${b}</li>`).join("")}</ul>
@@ -1807,7 +1812,7 @@ function renderBazi(ev, family) {
       <tr><th>${T("十神", "Ten gods")}</th>${cols.map(([k]) => `<td class="ten">${pp[k] ? tenOf(k, pp[k]) : "—"}</td>`).join("")}</tr>
       <tr><th>${T("干支", "Pillar")}</th>${cols.map(([k]) => `<td class="gz${k === "day" ? " dm" : ""}">${pp[k] ? esc(pp[k].name) + (en ? `<div class="hid">${CAL.STEMS_PY[pp[k].stem]}-${CAL.BRANCHES_PY[pp[k].branch]}</div>` : "") : "?"}</td>`).join("")}</tr>
       <tr><th>${T("五行", "Elements")}</th>${cols.map(([k]) => `<td class="hid">${pp[k] ? esc(CAL.elName(CAL.stemEl(pp[k].stem)) + " " + CAL.elName(CAL.BRANCH_EL[pp[k].branch])) : ""}</td>`).join("")}</tr>
-      <tr><th>${T("藏干", "Hidden stems")}</th>${cols.map(([k]) => `<td class="hid">${pp[k] ? CAL.HIDDEN[pp[k].branch].map(s => esc(CAL.STEMS[s]) + (en ? " " + esc(CAL.elName(CAL.stemEl(s))) : `<span style="font-size:10.5px">${esc(CAL.tenName(CAL.tenGod(dm, s)))}</span>`)).join("<br>") : ""}</td>`).join("")}</tr>
+      <tr><th>${T("藏干", "Hidden stems")}</th>${cols.map(([k]) => `<td class="hid">${pp[k] ? CAL.HIDDEN[pp[k].branch].map(s => esc(CAL.STEMS[s]) + " " + `<span style="font-size:10.5px">${esc(CAL.tenName(CAL.tenGod(dm, s)))}</span>`).join("<br>") : ""}</td>`).join("")}</tr>
     </table></div>`;
   const bars = a => {
     const max = Math.max(...a.score);
@@ -2014,7 +2019,7 @@ function resolveRevOrigin() {
   if (val === "luopan") {
     ensureLuoCenter();
     const s = stateOf(st.luoLat, st.luoLng);
-    return { state: s === "NT" ? "WA" : s, lat: st.luoLat, lng: st.luoLng, label: st.luoLabel || T("地图罗盘中心", "Compass centre") };
+    return { state: s, lat: st.luoLat, lng: st.luoLng, label: st.luoLabel || T("地图罗盘中心", "Compass centre") };
   }
   const c = REV.CITY_CENTERS.find(x => x.id === val) || REV.CITY_CENTERS[0];
   return { state: c.state, lat: c.lat, lng: c.lng, label: T(c.shortZh, c.shortEn) };
@@ -2029,7 +2034,7 @@ async function runReverseStage1(scrollToIt) {
     const family = computeFamily();
     const orig = resolveRevOrigin();
     const maxDistKm = Number($("revRadius").value) || 0;
-    const period = Number($("revPeriod").value) || 9;
+    const period = Number($("revPeriod").value) || FS.nowPeriod();
     const res = REV.rankSuburbs({
       suburbs: idx.all, state: orig.state, centerLat: orig.lat, centerLng: orig.lng,
       maxDistKm, people: family.peopleForEval, period, main: mainKey()
@@ -2135,7 +2140,7 @@ async function runReverseStage2(subEntry, subIdx = -1) {
     // 直接输入区名跳进第 2 级（subIdx < 0）时，按当前八字表单与元运重算全家画像，不沿用旧的 stage1 缓存
     const direct = subIdx < 0 || !revState.stage1;
     const family = direct ? computeFamily() : revState.stage1.family;
-    const period = Number($("revPeriod").value) || (revState.stage1 && revState.stage1.period) || 9;
+    const period = Number($("revPeriod").value) || (revState.stage1 && revState.stage1.period) || FS.nowPeriod();
     const profile = direct ? REV.buildFamilyProfile(family.peopleForEval, period, mainKey()) : revState.stage1.profile;
     if (direct) {
       const orig = resolveRevOrigin();
@@ -2260,7 +2265,7 @@ function renderReverseStage3() {
   </div>`).join("");
 
   const avoidHtml = s3.avoidList.length
-    ? `<p class="hint" style="margin-top:10px;color:var(--warn)"><b>${T("同街需留意的门牌（检出疑似路冲/反弓或近距离嫌恶设施，实地看房请多核对）：", "Numbers on this street to inspect carefully (mapped road-rush, curve or nearby facility): ")}</b>${s3.avoidList.map(x => `#${esc(x.num)}（${esc(x.shaTitles.join("、"))}）`).join(en ? ", " : "；")}</p>`
+    ? `<p class="hint" style="margin-top:10px;color:var(--warn)"><b>${T("同街需留意的门牌（检出疑似路冲/反弓或近距离嫌恶设施，实地看房请多核对）：", "Numbers on this street to inspect carefully (mapped road-rush, curve or nearby facility): ")}</b>${s3.avoidList.map(x => `#${esc(x.num)}（${esc(x.shaTitles.join(en ? ", " : "、"))}）`).join(en ? ", " : "；")}</p>`
     : `<p class="hint" style="margin-top:10px">${T("这条街已检出的门牌均未发现明显的丁字路口路冲。", "No obvious T-junction road-rush detected among the mapped numbers on this street.")}</p>`;
 
   box.innerHTML = `<div class="rev-stage">

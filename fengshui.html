@@ -54,14 +54,15 @@
     display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
   }
   .btn:hover { border-color: var(--ink-2); }
-  .btn.primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .btn.primary { background: var(--tv-blue, #2962ff); color: #fff; border-color: var(--tv-blue, #2962ff); }
+  .btn.primary:hover { filter: brightness(1.08); }
   .btn.small { font-size: 13px; padding: 4px 10px; }
   .btn.big { font-size: 16px; padding: 10px 22px; font-weight: 600; }
   .btn[disabled] { opacity: 0.5; pointer-events: none; }
   .results-list { display: grid; gap: 6px; margin-top: 10px; }
   .results-list:empty { display: none; }
   .result { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
-  .note-box { font-size: 13px; color: var(--ink-2); background: var(--page); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .note-box { font-size: 13px; color: var(--ink-2); background: var(--surface-2, var(--page)); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
   .note-box b { color: var(--ink); }
 
   /* 地图 */
@@ -92,14 +93,14 @@
 
   /* 结果 */
   .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 6px 0 14px; }
-  .tile { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--page); }
+  .tile { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--surface-2, var(--page)); }
   .tile .t { font-size: 13px; color: var(--ink-2); }
   .tile .num { font-size: 34px; font-weight: 750; letter-spacing: -0.02em; line-height: 1.15; }
   .tile .num small { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 3px; }
   .tile .v { font-size: 13px; font-weight: 600; }
   .tile.main { border-color: var(--ink-2); }
   .meter { height: 6px; border-radius: 99px; background: var(--grid); margin-top: 8px; overflow: hidden; }
-  .meter i { display: block; height: 100%; border-radius: 99px; background: var(--c-red); }
+  .meter i { display: block; height: 100%; border-radius: 99px; background: var(--tv-blue, #2962ff); }
   table.cmp { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   table.cmp th, table.cmp td { text-align: left; padding: 7px 8px; border-top: 1px solid var(--grid); vertical-align: top; }
   table.cmp th { color: var(--ink-2); font-weight: 600; white-space: nowrap; }
@@ -132,12 +133,12 @@
   .chart-h { font-size: 14px; font-weight: 650; margin-bottom: 6px; }
   .chart-h small { display: block; font-weight: 500; color: var(--muted); font-size: 12.5px; }
   .fsgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-  .pal { border: 1px solid var(--border); border-radius: 9px; padding: 5px 7px 6px; background: var(--surface); position: relative; min-height: 82px; }
+  .pal { border: 1px solid var(--border); border-radius: 9px; padding: 5px 7px 6px; background: var(--surface); position: relative; min-height: 82px; display: flex; flex-direction: column; justify-content: space-between; }
   .pal .dn { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 4px; }
   .pal .dn b { color: var(--c-red); font-weight: 700; }
   .pal .ss { display: flex; justify-content: space-between; font-size: 22px; font-weight: 750; line-height: 1.2; margin-top: 2px; }
-  .pal .bs { text-align: center; font-size: 14px; color: var(--ink-2); font-weight: 600; margin-top: -2px; }
-  .pal .yr { position: absolute; right: 6px; bottom: 4px; font-size: 11px; color: var(--muted); }
+  .pal .bs { text-align: center; font-size: 13.5px; color: var(--ink-2); font-weight: 600; }
+  .pal .yr { font-size: 11px; color: var(--muted); text-align: right; margin-top: 1px; }
   .pal.face { border-color: var(--c-red); box-shadow: inset 0 0 0 1px var(--c-red); }
   .pal.sit { border-color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--ink-2); }
   .pal.center { background: var(--page); }
@@ -155,7 +156,8 @@
   table.pillars .hid { font-size: 12px; color: var(--muted); }
   table.pillars .dm { color: var(--c-red); }
   .bars { display: grid; gap: 6px; max-width: 420px; }
-  .bar { display: grid; grid-template-columns: 34px 1fr 74px; gap: 8px; align-items: center; font-size: 13px; }
+  .bar { display: grid; grid-template-columns: 50px 1fr 78px; gap: 8px; align-items: center; font-size: 13px; }
+  select { max-width: 100%; }
   .bar .track { height: 10px; background: var(--grid); border-radius: 4px; overflow: hidden; }
   .bar .track i { display: block; height: 100%; background: var(--c-red); border-radius: 0 4px 4px 0; }
   .bar .val { color: var(--ink-2); font-size: 12.5px; white-space: nowrap; }
@@ -180,7 +182,7 @@
   /* 成员切换与紫微斗数十二宫方盘 */
   .mtabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 10px; }
   .mtabs button { font: inherit; font-size: 13.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--page); color: var(--ink-2); cursor: pointer; }
-  .mtabs button[aria-selected="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .mtabs button[aria-selected="true"] { background: var(--tv-blue, #2962ff); color: #fff; border-color: var(--tv-blue, #2962ff); }
   .fam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 8px; }
   .fam-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--page); font-size: 13px; line-height: 1.55; }
   .fam-card .fh { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 4px; }
@@ -194,8 +196,8 @@
   .zw-maj small { font-weight: 500; font-size: 11px; color: var(--muted); }
   .zw-min { display: flex; flex-wrap: wrap; gap: 2px 5px; font-size: 11.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.35; }
   .zw-min .sha { color: var(--warn); }
-  .hua { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 0 4px; border-radius: 4px; margin-left: 2px; color: #fff; vertical-align: 1px; }
-  .hua-lu { background: #1a7f37; } .hua-quan { background: #2a62c9; } .hua-ke { background: #0f8a94; } .hua-ji { background: #c9302c; }
+  .hua { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 0 4px; border-radius: 4px; margin-left: 2px; color: var(--on-status); vertical-align: 1px; }
+  .hua-lu { background: var(--good); } .hua-quan { background: var(--info); } .hua-ke { background: var(--c-teal); } .hua-ji { background: var(--bad); }
   .zw-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; border-top: 1px dashed var(--grid); padding-top: 4px; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
   .zw-pname { font-weight: 700; color: var(--ink-2); }
   .zw-cell.is-ming .zw-pname { color: var(--c-red); }
@@ -211,10 +213,10 @@
   /* 地图大太极二十四山透明罗盘与控制栏 */
   .luo-ring-mk { pointer-events: none !important; background: transparent !important; border: 0 !important; }
   .luo-ring-mk svg { display: block; }
-  .luo-hub { width: 28px; height: 28px; border-radius: 50%; background: transparent; border: 1.8px dashed #a3160d;
-             display: grid; place-items: center; cursor: grab; }
+  .luo-hub { width: 28px; height: 28px; border-radius: 50%; background: transparent; border: 1.8px dashed var(--c-red);
+             box-shadow: 0 0 0 1.5px rgba(255,255,255,0.65); display: grid; place-items: center; cursor: grab; }
   .luo-hub:active { cursor: grabbing; }
-  .luo-hub i { width: 7px; height: 7px; border-radius: 50%; background: #a3160d; display: block; }
+  .luo-hub i { width: 7px; height: 7px; border-radius: 50%; background: var(--c-red); box-shadow: 0 0 0 1.5px #fff; display: block; }
   .luo-panel { margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: 10px; background: var(--page); display: grid; gap: 8px; font-size: 13px; }
   .luo-presets { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
   /* 手机上“磁北/真北”两个按钮太长：允许按钮里的字换行，盘面设置不撑出屏幕 */
@@ -226,7 +228,7 @@
   .btn[data-set-pt] { text-align: left; }
 
   /* 反向 AI 选房（三级漏斗） */
-  .rev-jump { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--c-red-bg); border: 1px solid rgba(200, 64, 42, 0.25);
+  .rev-jump { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--c-blue-bg, var(--c-red-bg)); border: 1px solid var(--border);
               display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; font-size: 13.5px; }
   .rev-stage { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--grid); }
   .rev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(265px, 100%), 1fr)); gap: 10px; margin-top: 10px; }
@@ -234,7 +236,7 @@
   .rev-card.active { border-color: var(--c-red); box-shadow: inset 0 0 0 1px var(--c-red); background: var(--surface); }
   .rev-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
   .rev-top b { font-size: 15px; color: var(--ink); }
-  .rev-score { font-size: 15px; font-weight: 760; color: var(--c-red); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rev-score { font-size: 15px; font-weight: 760; color: var(--tv-blue, #2962ff); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .rev-meta { color: var(--muted); font-size: 12px; }
   .rev-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
   .side-cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 8px 0 10px; }
@@ -257,7 +259,7 @@
   .fp-bar { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; min-width: 0; max-width: 100%; }
   .fp-drop { border: 1.5px dashed var(--axis); border-radius: 10px; padding: 6px; background: var(--surface); min-width: 0; max-width: 100%; overflow: hidden; }
   .fp-drop.over { border-color: var(--c-red); background: var(--c-red-bg); }
-  .fp-canvas { width: 100%; max-width: 100%; display: block; border-radius: 8px; touch-action: none; cursor: crosshair; background: #f4f3ee; }
+  .fp-canvas { width: 100%; max-width: 100%; display: block; border-radius: 8px; touch-action: none; cursor: crosshair; background: var(--surface-2, var(--page)); }
   .fp-readout { font-size: 13px; line-height: 1.65; color: var(--ink-2); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; min-width: 0; word-break: break-word; }
   .dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 10px; margin-top: 8px; }
   .dual-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; background: var(--page); font-size: 13.5px; line-height: 1.6; }
@@ -657,14 +659,14 @@
 <script src="assets/apply_lang.js?v=1"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="assets/calendar.js?v=2"></script>
+<script src="assets/calendar.js?v=3"></script>
 <script src="assets/cn_districts.js?v=1"></script>
-<script src="assets/birth.js?v=3"></script>
-<script src="assets/ziwei.js?v=3"></script>
-<script src="assets/fengshui.js?v=17"></script>
+<script src="assets/birth.js?v=4"></script>
+<script src="assets/ziwei.js?v=4"></script>
+<script src="assets/fengshui.js?v=18"></script>
 <script src="assets/au_address.js?v=9"></script>
-<script src="assets/reverse_hunt.js?v=9"></script>
-<script src="assets/floorplan.js?v=8"></script>
-<script src="assets/pages/fengshui.js?v=2"></script>
+<script src="assets/reverse_hunt.js?v=10"></script>
+<script src="assets/floorplan.js?v=10"></script>
+<script src="assets/pages/fengshui.js?v=3"></script>
 </body>
 </html>
