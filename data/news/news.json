@@ -1,100 +1,147 @@
 {
-  "updated": "2026-12-19T18:37:08Z",
+  "updated": "2026-12-19T22:18:39Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 30,
-      "at": "2026-12-19T18:37:08Z",
-      "last_ok": "2026-12-19T18:37:08Z"
+      "n": 36,
+      "at": "2026-12-19T22:18:39Z",
+      "last_ok": "2026-12-19T22:18:39Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 24,
-      "at": "2026-12-19T18:37:08Z",
-      "last_ok": "2026-12-19T18:37:08Z"
+      "at": "2026-12-19T22:18:39Z",
+      "last_ok": "2026-12-19T22:18:39Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-19T18:37:08Z",
-      "last_ok": "2026-12-19T18:37:08Z"
+      "at": "2026-12-19T22:18:39Z",
+      "last_ok": "2026-12-19T22:18:39Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-19T18:37:08Z",
-      "last_ok": "2026-12-19T18:37:08Z"
+      "at": "2026-12-19T22:18:39Z",
+      "last_ok": "2026-12-19T22:18:39Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-19T18:37:08Z",
-      "last_ok": "2026-12-19T18:37:08Z"
+      "at": "2026-12-19T22:18:39Z",
+      "last_ok": "2026-12-19T22:18:39Z"
     },
     "boj": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-19T18:37:08Z",
-      "last_ok": "2026-12-19T18:37:08Z"
+      "at": "2026-12-19T22:18:39Z",
+      "last_ok": "2026-12-19T22:18:39Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-19T18:37:08Z",
-      "last_ok": "2026-12-19T18:37:08Z"
+      "at": "2026-12-19T22:18:39Z",
+      "last_ok": "2026-12-19T22:18:39Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-19T18:37:08Z",
-      "last_ok": "2026-12-19T18:37:08Z"
+      "at": "2026-12-19T22:18:39Z",
+      "last_ok": "2026-12-19T22:18:39Z"
     },
     "site": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-19T18:37:08Z",
-      "last_ok": "2026-12-19T18:37:08Z"
+      "at": "2026-12-19T22:18:39Z",
+      "last_ok": "2026-12-19T22:18:39Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-19T18:37:08Z",
-      "last_ok": "2026-12-19T18:37:08Z"
+      "at": "2026-12-19T22:18:39Z",
+      "last_ok": "2026-12-19T22:18:39Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-19T18:37:08Z",
-      "last_ok": "2026-12-19T18:37:08Z"
+      "at": "2026-12-19T22:18:39Z",
+      "last_ok": "2026-12-19T22:18:39Z"
     },
     "rbnz": {
       "ok": true,
       "n": 11,
-      "at": "2026-12-19T18:37:08Z",
-      "last_ok": "2026-12-19T18:37:08Z"
+      "at": "2026-12-19T22:18:39Z",
+      "last_ok": "2026-12-19T22:18:39Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-19T18:37:08Z",
-      "last_ok": "2026-12-19T18:37:08Z"
+      "at": "2026-12-19T22:18:39Z",
+      "last_ok": "2026-12-19T22:18:39Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-19T18:37:08Z",
-      "last_ok": "2026-12-19T18:37:08Z"
+      "at": "2026-12-19T22:18:39Z",
+      "last_ok": "2026-12-19T22:18:39Z"
     },
     "wto": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-19T18:37:08Z",
-      "last_ok": "2026-12-19T18:37:08Z"
+      "at": "2026-12-19T22:18:39Z",
+      "last_ok": "2026-12-19T22:18:39Z"
     }
   },
   "items": [
+    {
+      "id": "we-59425cd14e3c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-19",
+      "title": "The Israeli attacks resulted in the deaths of eight Palestinians, including a girl and a man, who died from wounds sustained the previous night, and resulted in an Israeli strike targeting a police station in Khan Younis, resulting in the death of three Palestinians and injuries to others.",
+      "url": "https://aa.com.tr/en/middle-east/israeli-attacks-kill-8-palestinians-including-girl-injure-at-least-8-others-in-gaza/4164386",
+      "via": [
+        [
+          "Anadolu Agency",
+          "https://aa.com.tr/en/middle-east/israeli-attacks-kill-8-palestinians-including-girl-injure-at-least-8-others-in-gaza/4164386"
+        ],
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/19/israeli-air-attack-on-central-gaza-kills-mother-and-her-teenage-daughter"
+        ]
+      ],
+      "topic": "Gaza war",
+      "topic_url": "https://en.wikipedia.org/wiki/Gaza_war",
+      "seen": "2026-12-19T22:18:39Z",
+      "k": "2026-12-19T22:18:39Z"
+    },
+    {
+      "id": "we-4b7b55bb9650",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-19",
+      "title": "French Interior Minister Laurent Nuñez announced this, the arrest of 662 people and the firing of tear gas to contain cost-of-living protests involving about 73,000 protesters in Paris and other cities such as Lyon and Marseille, amid the deployment of 70,000 security personnel.",
+      "url": "https://www.reuters.com/world/europe/french-cities-ramp-up-defences-concern-new-unrest-could-disrupt-christmas-2026-12-19/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/europe/french-cities-ramp-up-defences-concern-new-unrest-could-disrupt-christmas-2026-12-19/"
+        ]
+      ],
+      "seen": "2026-12-19T22:18:39Z",
+      "k": "2026-12-19T22:18:39Z"
+    },
     {
       "id": "we-6d4cfbaba77f",
       "src": "wiki_en",
@@ -113,7 +160,7 @@
           "https://www.kyivpost.com/post/93429"
         ]
       ],
-      "topic": "Russo-Ukrainian war",
+      "topic": "Russo-Ukrainian war · Ukrainian drone strikes against Russia during the Russian invasion of Ukraine",
       "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
       "seen": "2026-12-19T18:37:08Z",
       "k": "2026-12-19T18:37:08Z"
@@ -320,6 +367,26 @@
       "k": "2026-12-18T12:00:00Z"
     },
     {
+      "id": "we-f5fb3519d9f8",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "health",
+      "d": "2026-12-18",
+      "title": "China reports its first cases of MERS in 11 years, including one death.",
+      "url": "https://www.channelnewsasia.com/east-asia/china-mers-cases-fatality-xinjiang-6725646",
+      "via": [
+        [
+          "CNA",
+          "https://www.channelnewsasia.com/east-asia/china-mers-cases-fatality-xinjiang-6725646"
+        ]
+      ],
+      "seen": "2026-12-19T08:08:11Z",
+      "k": "2026-12-18T12:00:00Z"
+    },
+    {
       "id": "we-d8db95838051",
       "src": "wiki_en",
       "lang": "en",
@@ -366,23 +433,47 @@
       "k": "2026-12-18T12:00:00Z"
     },
     {
-      "id": "we-9639b0d3f20e",
+      "id": "we-a9e896a50713",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
         "hot"
       ],
-      "sec": "health",
+      "sec": "sports",
       "d": "2026-12-18",
-      "title": "China reports its first cases of MERS in 11 years including one death.",
-      "url": "https://www.channelnewsasia.com/east-asia/china-mers-cases-fatality-xinjiang-6725646",
+      "title": "In association football, Vancouver Whitecaps FC wins their first Major League Soccer championship after defeating the New England Revolution 1–0 at BC Place in Vancouver, Canada.",
+      "url": "https://www.theguardian.com/football/2026/dec/18/mls-cup-vancovuer-whitecaps-new-england-revolution",
       "via": [
         [
-          "CNA",
-          "https://www.channelnewsasia.com/east-asia/china-mers-cases-fatality-xinjiang-6725646"
+          "The Guardian",
+          "https://www.theguardian.com/football/2026/dec/18/mls-cup-vancovuer-whitecaps-new-england-revolution"
         ]
       ],
+      "topic": "MLS Cup 2026",
+      "topic_url": "https://en.wikipedia.org/wiki/MLS_Cup_2026",
       "seen": "2026-12-19T08:08:11Z",
+      "k": "2026-12-18T12:00:00Z"
+    },
+    {
+      "id": "we-a6a43831aee9",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-18",
+      "title": "A Chilean court sentences seven firefighters and forestry workers to between 21 to 38 years in prison for deadly arson and criminal conspiracy after they started wildfires that killed 138 people near Viña del Mar in 2024.",
+      "url": "https://www.aljazeera.com/news/2026/12/19/chile-firefighters-forestry-workers-get-long-jail-terms-for-fatal-arson",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/19/chile-firefighters-forestry-workers-get-long-jail-terms-for-fatal-arson"
+        ]
+      ],
+      "topic": "2024 Chilean wildfires",
+      "topic_url": "https://en.wikipedia.org/wiki/2024_Chilean_wildfires",
+      "seen": "2026-12-19T22:18:39Z",
       "k": "2026-12-18T12:00:00Z"
     },
     {
@@ -406,25 +497,66 @@
       "k": "2026-12-18T12:00:00Z"
     },
     {
-      "id": "we-75fc79f886c6",
+      "id": "we-5b83b6d66cfc",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
         "hot"
       ],
-      "sec": "sports",
+      "sec": "law",
       "d": "2026-12-18",
-      "title": "Vancouver Whitecaps FC win their first Major League Soccer championship by defeating the New England Revolution 1–0 at BC Place in Vancouver, Canada.",
-      "url": "https://www.theguardian.com/football/2026/dec/18/mls-cup-vancovuer-whitecaps-new-england-revolution",
+      "title": "A jury in the Manhattan federal court convicts U.S. soldier Gannon Ken Van Dyke of wire fraud for using insider knowledge to bet on the ousting of former Venezuelan president Nicolás Maduro and win over $400,000 on Polymarket. Van Dyke was acquitted of charges of four other charges related to fraud.",
+      "url": "https://www.reuters.com/legal/government/us-soldier-convicted-trial-over-polymarket-bets-maduros-ouster-2026-12-18/",
       "via": [
         [
-          "The Guardian",
-          "https://www.theguardian.com/football/2026/dec/18/mls-cup-vancovuer-whitecaps-new-england-revolution"
+          "Reuters",
+          "https://www.reuters.com/legal/government/us-soldier-convicted-trial-over-polymarket-bets-maduros-ouster-2026-12-18/"
         ]
       ],
-      "topic": "MLS Cup 2026",
-      "topic_url": "https://en.wikipedia.org/wiki/MLS_Cup_2026",
-      "seen": "2026-12-19T08:08:11Z",
+      "topic": "2026 United States intervention in Venezuela",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_United_States_intervention_in_Venezuela",
+      "seen": "2026-12-19T22:18:39Z",
+      "k": "2026-12-18T12:00:00Z"
+    },
+    {
+      "id": "we-460b29416970",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-18",
+      "title": "Unidentified drones attack three merchant ships in the Black Sea off the coast of Sulina, Romania, leaving one ship on fire and its captain still missing. The ships departed from Turkey and were headed to ports on the Danube river.",
+      "url": "https://www.aljazeera.com/news/2026/12/18/drones-hit-three-ships-off-romania-leaving-one-captain-missing",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/18/drones-hit-three-ships-off-romania-leaving-one-captain-missing"
+        ]
+      ],
+      "seen": "2026-12-19T22:18:39Z",
+      "k": "2026-12-18T12:00:00Z"
+    },
+    {
+      "id": "we-1a651fca3a30",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-18",
+      "title": "The death toll from a mudslide in Huancavelica, Peru, two days ago increases to 21, with eleven people still missing.",
+      "url": "https://www.aljazeera.com/news/2026/12/19/death-toll-from-mudslide-in-peruvian-andes-rises-to-21",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/19/death-toll-from-mudslide-in-peruvian-andes-rises-to-21"
+        ]
+      ],
+      "seen": "2026-12-19T22:18:39Z",
       "k": "2026-12-18T12:00:00Z"
     },
     {
