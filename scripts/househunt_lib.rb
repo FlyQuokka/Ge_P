@@ -70,8 +70,8 @@ def get_json(url, tries: 3, waits: RETRY_WAITS)
     rescue JSON::ParserError
       { "error" => { "message" => "回来的不是 JSON（#{text[0, 60].gsub(/\s+/, " ")}…）" } }
     end
-    return j unless j.is_a?(Hash) && j["error"]
-    e = j["error"].is_a?(Hash) ? j["error"] : { "message" => j["error"].to_s }
+    return j unless j.is_a?(Hash) && (j["error"] || j["status"] == "error")
+    e = j["error"].is_a?(Hash) ? j["error"] : { "message" => j["error"] || Array(j["messages"]).join("；") }
     msg = [e["message"], *Array(e["details"])].map(&:to_s).reject(&:empty?).join("；")
     msg = "没有说明原因，多半是查询太慢" if msg.empty?
     msg = "错误 #{e["code"]}：#{msg}" if e["code"]

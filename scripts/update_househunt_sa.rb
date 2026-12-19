@@ -28,21 +28,103 @@ def sa_package(id)
 end
 
 # ---------- 1. 南澳所有区（suburb）：名称、邮编、范围，以及区里面的一个点 ----------
+SUBURBS_ZIP   = "https://www.dptiapps.com.au/dataportal/Suburbs_geojson.zip"
+SUBURBS_ENTRY = "Suburbs_GDA94.geojson"
 SA_SUBURBS = []
-step("南澳区域名单") do
+
+# zip 文件里某一项的位置（只读文件最后一小段的目录，不下载整个文件）
+def zip_entry(url, name)
+  uri = URI(url)
+  Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 30, read_timeout: 120) do |http|
+    tail = http.get(uri.request_uri, "Range" => "bytes=-65536").body.b
+    tail.rindex([0x06054b50].pack("V")) or raise "看不懂 zip 的目录：#{url}"
+    pos = tail.index([0x02014b50].pack("V")) or raise "看不懂 zip 的目录：#{url}"
+    while pos && tail[pos, 4] == [0x02014b50].pack("V")
+      csize, nl, el, cl, off = tail[pos + 20, 4].unpack1("V"), tail[pos + 28, 2].unpack1("v"), tail[pos + 30, 2].unpack1("v"),
+                               tail[pos + 32, 2].unpack1("v"), tail[pos + 42, 4].unpack1("V")
+      if tail[pos + 46, nl] == name
+        head = http.get(uri.request_uri, "Range" => "bytes=#{off}-#{off + 63}").body.b
+        raise "zip 的格式变了：#{url}" unless head[0, 4] == [0x04034b50].pack("V") && head[8, 2].unpack1("v") == 8
+        start = off + 30 + head[26, 2].unpack1("v") + head[28, 2].unpack1("v")
+        return [start, csize]
+      end
+      pos += 46 + nl + el + cl
+    end
+    raise "zip 里没有 #{name}"
+  end
+end
+
+# 按 HTTP Range 边下载边解压 GeoJSON Feature（只读 zip 里指定的那个文件，不落盘整个压缩包）
+def stream_zip_features(url, entry_name)
+  start, csize = zip_entry(url, entry_name)
+  uri = URI(url)
+  z = Zlib::Inflate.new(-Zlib::MAX_WBITS)
+  buf = +"".b
+  Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 30, read_timeout: 600) do |http|
+    req = Net::HTTP::Get.new(uri)
+    req["Range"] = "bytes=#{start}-#{start + csize - 1}"
+    http.request(req) do |res|
+      raise "下载失败（#{res.code}）：#{url}" unless res.code == "206"
+      res.read_body do |chunk|
+        buf << z.inflate(chunk)
+        while (i = buf.index("\n"))
+          line = buf.slice!(0, i + 1)
+          yield line.force_encoding("UTF-8") if line.start_with?('{ "type": "Feature"')
+        end
+      end
+    end
+  end
+  yield buf.force_encoding("UTF-8") if buf.start_with?('{ "type": "Feature"')
+  z.close
+end
+
+def add_sa_suburb(suburb, postcode, rings)
+  name = title_case(suburb.to_s.strip)
+  pc = postcode.to_s.strip
+  return if name.empty? || rings.nil? || rings.empty?
+  pts = rings.flatten(1)
+  return if pts.empty?
+  xs = pts.map(&:first)
+  ys = pts.map(&:last)
+  SA_SUBURBS << { "n" => name, "p" => pc, "bbox" => [xs.min, ys.min, xs.max, ys.max].map { |v| v.round(4) },
+                  "pt" => interior_point(rings) }
+end
+
+def load_sa_suburbs_from_arcgis
+  # 先快速探测 Location SA 是否在线，宕机时立刻切到 Data.SA 官方 zip，避免白等几分钟重试
+  get_json("#{SA_BASE}/1/query?where=1%3D1&returnCountOnly=true&f=json", tries: 1, waits: [])
   arc_all("#{SA_BASE}/1", where: "1=1", outFields: "suburb,postcode", returnGeometry: true, outSR: 4326,
           maxAllowableOffset: 0.001, orderByFields: "objectid").each do |f|
     rings = (f["geometry"] || {})["rings"] or next
-    pts = rings.flatten(1)
-    xs = pts.map(&:first)
-    ys = pts.map(&:last)
-    SA_SUBURBS << { "n" => title_case(f["attributes"]["suburb"].to_s.strip), "p" => f["attributes"]["postcode"].to_s.strip,
-                    "bbox" => [xs.min, ys.min, xs.max, ys.max].map { |v| v.round(4) }, "pt" => interior_point(rings) }
+    add_sa_suburb(f.dig("attributes", "suburb"), f.dig("attributes", "postcode"), rings)
+  end
+end
+
+def load_sa_suburbs_from_zip
+  stream_zip_features(SUBURBS_ZIP, SUBURBS_ENTRY) do |line|
+    f = JSON.parse(line.strip.chomp(","))
+    g = f["geometry"] or next
+    polys = g["type"] == "MultiPolygon" ? g["coordinates"] : g["type"] == "Polygon" ? [g["coordinates"]] : []
+    rings = polys.flatten(1).select { |r| r.size >= 4 }
+    add_sa_suburb(f.dig("properties", "suburb"), f.dig("properties", "postcode"), rings)
+  end
+end
+
+step("南澳区域名单") do
+  src = "Location SA"
+  begin
+    load_sa_suburbs_from_arcgis
+    raise "区太少（#{SA_SUBURBS.size}）" if SA_SUBURBS.size < 1500
+  rescue StandardError => e
+    warn "  Location SA 读取失败（#{e.message}），改用 Data.SA 官方 Suburbs_geojson.zip"
+    SA_SUBURBS.clear
+    src = "Data.SA Suburbs_geojson.zip"
+    load_sa_suburbs_from_zip
   end
   list = SA_SUBURBS.uniq { |s| [s["n"], s["p"]] }.sort_by { |s| [s["n"], s["p"]] }
   raise "区太少（#{list.size}）" if list.size < 1500
   File.write("#{SA_DIR}/suburbs.json", "[\n" + list.map { |s| s.reject { |k, _| k == "pt" }.to_json }.join(",\n") + "\n]\n")
-  puts "南澳区域名单：#{list.size} 个"
+  puts "南澳区域名单：#{list.size} 个（来源：#{src}）"
 end
 
 # 数据目录里一个数据集的资源，按名字里的年份取最新的（例如 "...2025EY.zip"、"...sites 2023"）
@@ -133,28 +215,6 @@ SA_OVERLAYS = {
   "Coastal Flooding" => ["CF", 0.00005], "Coastal Areas" => ["COA", 0.0001]
 }
 OVERLAY_MAX_DAYS = 7
-
-# zip 文件里某一项的位置（只读文件最后一小段的目录，不下载整个文件）
-def zip_entry(url, name)
-  uri = URI(url)
-  Net::HTTP.start(uri.host, uri.port, use_ssl: true, read_timeout: 120) do |http|
-    tail = http.get(uri.request_uri, "Range" => "bytes=-65536").body.b
-    e = tail.rindex([0x06054b50].pack("V")) or raise "看不懂覆盖区 zip 的目录"
-    pos = tail.index([0x02014b50].pack("V")) or raise "看不懂覆盖区 zip 的目录"
-    while pos && tail[pos, 4] == [0x02014b50].pack("V")
-      csize, nl, el, cl, off = tail[pos + 20, 4].unpack1("V"), tail[pos + 28, 2].unpack1("v"), tail[pos + 30, 2].unpack1("v"),
-                               tail[pos + 32, 2].unpack1("v"), tail[pos + 42, 4].unpack1("V")
-      if tail[pos + 46, nl] == name
-        head = http.get(uri.request_uri, "Range" => "bytes=#{off}-#{off + 63}").body.b
-        raise "覆盖区 zip 的格式变了" unless head[0, 4] == [0x04034b50].pack("V") && head[8, 2].unpack1("v") == 8
-        start = off + 30 + head[26, 2].unpack1("v") + head[28, 2].unpack1("v")
-        return [start, csize]
-      end
-      pos += 46 + nl + el + cl
-    end
-    raise "覆盖区 zip 里没有 #{name}"
-  end
-end
 
 # 边下载边解压，每一行是一个覆盖区（GeoJSON Feature），只留下要用的
 def stream_overlays(url, start, csize)

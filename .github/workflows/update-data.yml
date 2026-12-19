@@ -235,8 +235,11 @@ jobs:
           git add data
           if ! git diff --cached --quiet; then
             git commit -m "Update house price data"
-            git pull --rebase origin main
-            git push
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              if [ "$i" -eq 3 ]; then exit 1; fi
+              sleep 5
+            done
           fi
 
       # 某个数据源连续失败 3 天时，让这次运行显示为红色 ✗（GitHub 会发邮件提醒）
