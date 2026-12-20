@@ -38,7 +38,7 @@ const placeById = id => { const [g, i] = String(id).split(":").map(Number); retu
 const st = { lat: null, lng: null, label: "", address: "", ring: null, region: null, facing: null, facingAuto: false, degMode: "true",
              year: "", mhHow: "time", mhNum: "", mhAt: "", basemap: "street",
              luoOn: false, luoLat: null, luoLng: null, luoCityId: "", luoLabel: "", luoNorth: "mag", luoLines: "mountain", luoSize: 320, luoAlpha: 0.88, hhId: null, hhNo: null,
-             main: "std",
+             main: "std", familyWeight: "balanced", useChartFlip: false,
              propType: "house", aptBasis: "balcony", aptBldgDeg: null, aptBldgRoad: "", aptBalconyDeg: null, aptDoorDir: "", aptDoorDeg: null, aptFloor: "" };   // main：房子以哪一种为主（std 不对调 / flip 南北对调）；propType：house / villa / apt
 let langSwap = null;
 function load() {
@@ -1125,6 +1125,11 @@ function setupBirth() {
     });
   });
 
+  // 全家合分方式、对调栏是否连带对调南半球家人的月令：存在 st（房子的设置），不放进出生资料
+  $("bFamilyWeight").value = ["balanced", "equal", "lead"].includes(st.familyWeight) ? st.familyWeight : "balanced";
+  $("bUseChartFlip").checked = !!st.useChartFlip;
+  $("bFamilyWeight").addEventListener("change", e => { st.familyWeight = e.target.value; save(); if (lastRun) scheduleRun(); });
+  $("bUseChartFlip").addEventListener("change", e => { st.useChartFlip = e.target.checked; save(); if (lastRun) scheduleRun(); });
   for (const id of ["bSolar", "bZi", "bSh", "bRemember"]) {
     $(id).addEventListener("change", () => {
       saveBirth();
@@ -1204,20 +1209,28 @@ function computeFamily() {
       const spreadMin = lngInfo && lngInfo.src === "city" && lngInfo.spread ? lngInfo.spread * 4 : 0;
       if (dist < Math.max(6, spreadMin + 1)) hourEdge = { dist: Math.round(dist * 10) / 10, spreadMin: Math.round(spreadMin * 10) / 10, src: lngInfo ? lngInfo.src : "custom" };
     }
-    // 南半球出生：按第 3 步选的算法（不对调 / 月柱对调 / 只按当地季节看冷暖）。房子"南北对调"那一栏只对调房子，
-    // 人的八字、紫微两栏一样（以前对调一栏会同时对调月令，没法单独选）
-    const sc = CAL.southChart(b, south, f.sh);
+    // 南半球出生：按第 3 步选的算法（不对调 / 月柱对调 / 只按当地季节看冷暖）。房子"南北对调"那一栏默认只对调房子，
+    // 人的八字、紫微两栏一样；勾了「对调栏也对调家人月令」（st.useChartFlip）才在对调那一栏用月柱对调的八字和紫微
+    // 纬度传给 southChart：热带出生（例如达尔文）不按冬夏对调看冷暖
+    const birthLat = (window.GEPBirth.resolve(m) || {}).lat;
+    const tropical = window.GEPBirth.isTropical(birthLat);
+    const sc = CAL.southChart(b, south, f.sh, { lat: birthLat });
     const std = sc.an;
-    let zwStd = null, zwLunar = b.lunar;
+    const useCF = !!st.useChartFlip;
+    // 对调用的八字：南半球、非热带才对调月柱；没勾时和以前一样等于 std（反向选房等处也读 flip，保持不变）
+    const flipAn = useCF && south && !tropical && sc.alts ? sc.alts.flip : std;
+    let zwStd = null, zwFlip = null, zwLunar = b.lunar;
     if (!m.noTime && ZW && b.pillars.hour) {
       const zwDate = new Date(b.solarMs + (b.lateZi && f.zi !== "0" ? 86400000 : 0));
       zwLunar = CAL.lunarFromDate(zwDate.getUTCFullYear(), zwDate.getUTCMonth() + 1, zwDate.getUTCDate());
       zwStd = ZW.computeChart({ lunar: zwLunar, hourBranch: b.pillars.hour.branch, gender: m.gender, southFlipMonth: sc.sh === "flip" });
+      zwFlip = useCF && south && !tropical && sc.sh !== "flip"
+        ? ZW.computeChart({ lunar: zwLunar, hourBranch: b.pillars.hour.branch, gender: m.gender, southFlipMonth: true }) : zwStd;
     }
-    const item = { ...b, pillars: sc.pillars, pillarsStd: b.pillars, sh: sc.sh, alts: sc.alts, zwLunar, std, zwStd, zwFlip: zwStd, south, placeName, tz, lng, hourEdge,
+    const item = { ...b, pillars: sc.pillars, pillarsStd: b.pillars, sh: sc.sh, alts: sc.alts, zwLunar, std, zwStd, zwFlip, south, placeName, tz, lng, hourEdge,
                    name: label, role: m.role, gender: m.gender, input: m, memberIdx: idx };
     list.push(item);
-    peopleForEval.push({ name: label, role: m.role, std, flip: std, zwStd, zwFlip: zwStd });
+    peopleForEval.push({ name: label, role: m.role, std, flip: flipAn, zwStd, zwFlip, useChartFlip: useCF });
   });
   return { list, peopleForEval, warnings };
 }
@@ -1282,7 +1295,8 @@ async function run(scroll) {
   const family = computeFamily();
   const mh = computeMeihua();
   const evalCtx = { lat: st.lat, lng: st.lng, facing: trueFacing(), year: isFinite(year) && year > 1800 ? year : null,
-                    ring: st.ring, osm: osmData ? osmData.elements : null, elev: elevData, people: family.peopleForEval };
+                    ring: st.ring, osm: osmData ? osmData.elements : null, elev: elevData, people: family.peopleForEval,
+                    familyWeight: st.familyWeight || "balanced", useChartFlip: !!st.useChartFlip };
   const ev = FS.evaluate(evalCtx);
   lastRun = { ev, family, mh, year: isFinite(year) && year > 1800 ? year : null, evalCtx };
   const warn = [];
@@ -1431,9 +1445,16 @@ function renderSummary(ev, family) {
     const label = family && family.list.length > 1
       ? T(`全家八字 + 紫微（${family.list.length}人）`, `Family BaZi & Zi Wei (${family.list.length})`)
       : T("八字 + 紫微配合", "Fit with BaZi & Zi Wei");
+    const fw = S.familyWeight || F.familyWeight;
+    const fwNote = fw ? ({ balanced: T("全家合分：按角色加权", "Family score: weighted by role"), equal: T("全家合分：每人等权", "Family score: equal weight"),
+                           lead: T("全家合分：第一人 50% + 全家平均 50%", "Family score: first person 50% + family average 50%") })[fw] : "";
+    const shNote = !southers.length ? ""
+      : st.useChartFlip ? T(`南半球出生的家人：不对调栏按「${window.GEPBirth.southName(southers[0].sh)}」，南北对调栏也对调月令与紫微月（热带出生不对调；第 3 步可以改）`,
+                            `Southern-born members: standard column uses "${window.GEPBirth.southName(southers[0].sh)}"; the flipped column also flips their month pillar and Zi Wei month (not for tropical births; change in step 3)`)
+      : T(`南半球出生的家人八字按「${window.GEPBirth.southName(southers[0].sh)}」算，两栏一样（第 3 步可以换）`,
+          `Southern-born members' BaZi uses "${window.GEPBirth.southName(southers[0].sh)}" in both columns (change it in step 3)`);
     row(label, `<span class="pts">${signed(a)}</span>`, `<span class="pts">${signed(b)}</span>`, Math.sign(a) === Math.sign(b),
-        southers.length ? T(`南半球出生的家人八字按「${window.GEPBirth.southName(southers[0].sh)}」算，两栏一样（第 3 步可以换）`,
-                             `Southern-born members' BaZi uses "${window.GEPBirth.southName(southers[0].sh)}" in both columns (change it in step 3)`) : "");
+        [fwNote, shNote].filter(Boolean).join(T("；", "; ")));
   }
   row(T("峦头（两种一样）", "Landforms (same for both)"), `<span class="pts">${signed(S.parts.form)}</span>`, `<span class="pts">${signed(F.parts.form)}</span>`, true);
   if (S.cap || F.cap) {
@@ -1502,6 +1523,16 @@ function renderApartment(ev, family) {
 
   let html = `<h2>${T("平面公寓 / Unit 专项诊断", "Apartment &amp; Unit Specialist Diagnosis")}</h2>
     <p class="hint">${T(`当前主盘立向基准：<b>${basisLabel}</b>（主看“${methodName(mainKey())}”）。`, `Current main-chart basis: <b>${basisLabel}</b> (${methodName(mainKey()).toLowerCase()} leading).`)}</p>`;
+  // 户型图标点的精度提示（st.fpInterior 在「同步到第 2 步」时从户型图工作台存下来）
+  const fi = st.fpInterior;
+  if (fi) {
+    const badges = [];
+    if (fi.distBasis === "unit") badges.push(`<span class="tag fav">${T("比例基准：按单元轮廓", "Scale: unit bounds")}</span>`);
+    else if (fi.distBasis === "image") badges.push(`<span class="tag avoid">${T("比例基准：按整图（图边留白多时室内距离偏小，仅供参考；尽量把户型图裁到本户再上传）", "Scale: whole image (wide margins shrink room distances — crop the plan to the unit before uploading)")}</span>`);
+    if (fi.doorInwardWarning === true) badges.push(`<span class="tag bad">${T("⚠ 门开向箭头疑似朝屋里，请拖回「户内朝外」", "⚠ Door arrow appears to point inward — drag it outward")}</span>`);
+    if (fi.doorBalconyAngle != null && isFinite(fi.doorBalconyAngle)) badges.push(`<span class="tag">${T(`门阳夹角 ${Math.round(fi.doorBalconyAngle)}°`, `Door–balcony angle ${Math.round(fi.doorBalconyAngle)}°`)}</span>`);
+    if (badges.length) html += `<div class="prec-badges" role="note" aria-label="${esc(T("户型图标点精度", "Floorplan pin precision"))}">${badges.join("")}</div>`;
+  }
 
   const items = [];
   if (diag.doorPalace) {
@@ -1739,7 +1770,7 @@ function renderZiweiBoard(zw, bz) {
 // 南半球出生：三种算法（不对调 / 月柱对调 / 只按当地季节看冷暖）各自的月柱、调候、喜用、有利方位，标出正在用的那一种
 function southCompare(bz) {
   const A = bz.alts, B = window.GEPBirth, orig = bz.pillarsStd.month, flipM = bz.flipped.month;
-  const SEASON = { spring: T("春", "spring"), summer: T("夏", "summer"), autumn: T("秋", "autumn"), winter: T("冬", "winter") };
+  const SEASON = { spring: T("春", "spring"), summer: T("夏", "summer"), autumn: T("秋", "autumn"), winter: T("冬", "winter"), tropical: T("热带", "tropical") };
   const DIRS = mainKey() === "flip" ? [[2, 1], [0], [3, 7], [6, 5], [4]] : [[2, 3], [4], [1, 5], [6, 7], [0]];
   const dirs = els => [...new Set(els.flatMap(e => DIRS[e]))].map(FS.dirName).join(T("、", ", "));
   const row = k => {
@@ -1773,7 +1804,7 @@ function renderBazi(ev, family) {
   const DIRS_STD = [[2, 3], [4], [1, 5], [6, 7], [0]], DIRS_FLIP = [[2, 1], [0], [3, 7], [6, 5], [4]];
   const dirsOf = (els, table) => [...new Set(els.flatMap(e => table[e]))].map(FS.dirName).join(en ? ", " : "、");
   const strength = a => ({ strong: T("身强", "strong"), weak: T("身弱", "weak"), balanced: T("中和", "balanced") })[a.strength];
-  const SEASON = { spring: T("春", "spring"), summer: T("夏", "summer"), autumn: T("秋", "autumn"), winter: T("冬", "winter") };
+  const SEASON = { spring: T("春", "spring"), summer: T("夏", "summer"), autumn: T("秋", "autumn"), winter: T("冬", "winter"), tropical: T("热带", "the tropics") };
 
   // 全家总览卡片（多人或单人都清晰呈现每个人的核心结论）
   const S = ev.methods.std, F = ev.methods.flip;
@@ -1820,7 +1851,7 @@ function renderBazi(ev, family) {
       <span class="val">${r1(v)}${a.fav.includes(e) ? `<span class="tag fav">${T("喜", "fav.")}</span>` : a.avoid.includes(e) ? `<span class="tag avoid">${T("忌", "avoid")}</span>` : ""}</span></div>`).join("")}</div>`;
   };
   const analysis = (a, title) => `<div><div class="group-h">${title}</div>
-      <p style="margin:4px 0 8px;font-size:14px">${T(`日主 <b>${CAL.STEMS[a.dm]}${CAL.elName(a.dmEl)}</b>，${strength(a)}（同我、生我的力量占 ${Math.round(a.share * 100)}%${a.deLing ? "，得令" : "，不得令"}），生在${SEASON[a.season]}季。`,
+      <p style="margin:4px 0 8px;font-size:14px">${T(`日主 <b>${CAL.STEMS[a.dm]}${CAL.elName(a.dmEl)}</b>，${strength(a)}（同我、生我的力量占 ${Math.round(a.share * 100)}%${a.deLing ? "，得令" : "，不得令"}），生在${a.season === "tropical" ? "热带（无冬夏）" : SEASON[a.season] + "季"}。`,
         `Day Master <b>${CAL.STEMS_PY[a.dm]} ${CAL.STEMS[a.dm]} (${CAL.elName(a.dmEl)})</b>, ${strength(a)} (support ${Math.round(a.share * 100)}%${a.deLing ? ", in season" : ", out of season"}), born in ${SEASON[a.season]}.`)}</p>
       ${bars(a)}
       <p style="margin:10px 0 0;font-size:14px">${T(`喜用神：<b>${a.fav.map(CAL.elName).join("、")}</b>${a.fav2.length ? "（次喜 " + a.fav2.map(CAL.elName).join("、") + "）" : ""}；忌：${a.avoid.map(CAL.elName).join("、")}`,

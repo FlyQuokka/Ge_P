@@ -163,6 +163,10 @@
   .bar .val { color: var(--ink-2); font-size: 12.5px; white-space: nowrap; }
   .tag { display: inline-block; font-size: 11.5px; border-radius: 999px; padding: 0 7px; border: 1px solid var(--border); color: var(--ink-2); margin-left: 4px; }
   .tag.fav { border-color: var(--good); color: var(--good); } .tag.avoid { border-color: var(--warn); color: var(--warn); }
+  .tag.bad { border-color: var(--bad); color: var(--bad); font-weight: 600; }
+  /* 公寓卡片：户型图标点精度提示（长句在手机上换行，不撑出屏幕） */
+  .prec-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; max-width: 100%; }
+  .prec-badges .tag { margin-left: 0; padding: 2px 9px; line-height: 1.45; white-space: normal; background: var(--surface); }
 
   /* 多人家庭成员表单 */
   .members { display: grid; gap: 10px; }
@@ -418,7 +422,7 @@
       <div class="form">
         <div class="row"><span class="lbl" data-en="Facing basis">公寓立向基准</span>
           <div class="ctl">
-            <div class="seg" id="aptBasisSeg" role="group">
+            <div class="seg" id="aptBasisSeg" role="group" aria-label="公寓立向基准" data-en-aria-label="Apartment facing basis">
               <button type="button" data-v="balcony" aria-pressed="true" data-en="Balcony / main windows (standard)">以阳台 / 主采光面立向（推荐）</button>
               <button type="button" data-v="door" aria-pressed="false" data-en="Front door (traditional)">以入户门开向立向</button>
               <button type="button" data-v="building" aria-pressed="false" data-en="Whole building entrance">以整栋大楼正门立向</button>
@@ -464,7 +468,7 @@
             <div class="ctl"><input id="degIn" class="deg-in" type="text" inputmode="decimal" aria-label="朝向度数" data-en-aria-label="Facing in degrees"><span>°</span>
               <input id="degRange" class="deg" type="range" min="0" max="359.5" step="0.5" value="0" aria-label="朝向" data-en-aria-label="Facing"></div></div>
           <div class="row"><span class="lbl" data-en="Measured as">这个度数是</span>
-            <div class="ctl"><div class="seg" id="degMode" role="group">
+            <div class="ctl"><div class="seg" id="degMode" role="group" aria-label="度数按真北还是磁北" data-en-aria-label="Degrees measured from true or magnetic north">
               <button type="button" data-v="true" aria-pressed="true" data-en="True north">真北（地图、手机）</button>
               <button type="button" data-v="mag" aria-pressed="false" data-en="Magnetic">磁北（罗盘）</button></div></div></div>
           <div class="row"><span class="lbl"></span>
@@ -542,14 +546,23 @@
       <div class="row"><span class="lbl" data-en="Options">计算方式</span>
         <div class="ctl" style="display:grid;gap:6px;justify-items:start">
           <label class="check"><input id="bSolar" type="checkbox" checked><span data-en="Use true solar time (corrects for each birthplace's longitude)">用真太阳时（按各自出生地经度校正）</span></label>
-          <select id="bZi">
+          <select id="bZi" aria-label="几点换日" data-en-aria-label="When the day changes">
             <option value="23" data-en="Day changes at 23:00 (most common)">23 点换日（子初换日，最常用）</option>
             <option value="0" data-en="Day changes at midnight (late Zi hour)">0 点换日（夜子时）</option>
           </select></div></div>
+      <div class="row"><span class="lbl" data-en="Family score">全家合分</span>
+        <div class="ctl" style="display:grid;gap:4px;justify-items:start">
+          <select id="bFamilyWeight" aria-label="全家合分方式" data-en-aria-label="How to combine the family score">
+            <option value="balanced" data-en="Balanced by role">按角色加权</option>
+            <option value="equal" data-en="Equal weight">每人等权</option>
+            <option value="lead" data-en="Lead 50% + family 50%">第一人 50% + 全家平均 50%</option>
+          </select>
+          <span class="hint" data-en="Only matters with two or more people. By role: me 1, partner 0.88, child 0.75, elder 0.68.">填了两人以上才起作用。按角色：本人 1、配偶 0.88、孩子 0.75、长辈 0.68。</span></div></div>
       <div class="row" id="bShRow" hidden><span class="lbl" data-en="Born in the south">南半球出生</span>
         <div class="ctl" style="display:grid;gap:4px;justify-items:start">
           <select id="bSh" aria-label="南半球出生的八字怎么算" data-en-aria-label="How to read a southern-hemisphere birth"></select>
-          <span class="hint" id="bShNote" style="max-width:640px"></span></div></div>
+          <span class="hint" id="bShNote" style="max-width:640px"></span>
+          <label class="check" style="max-width:640px;align-items:flex-start"><input id="bUseChartFlip" type="checkbox" style="margin-top:3px;flex:none" aria-label="南北对调栏同步对调南半球家人的月令与紫微月" data-en-aria-label="Also flip southern-hemisphere BaZi and Zi Wei month in the flipped column"><span data-en="In the house's 'Flipped' column, also flip southern-born members' BaZi month and Zi Wei month (not for tropical births)">房子「南北对调」那一栏，同步对调南半球家人的月令与紫微月（热带出生不对调）</span></label></div></div>
       <div class="row"><span class="lbl"></span>
         <div class="ctl"><label class="check"><input id="bRemember" type="checkbox"><span data-en="Remember on this device">在这台设备上记住</span></label>
           <button class="btn small" id="bClear" type="button" data-en="Clear all birth details">清除出生资料</button></div></div>
@@ -565,7 +578,7 @@
     <h2><span class="step">4</span><span data-en="Meihua casting">梅花起卦</span></h2>
     <div class="form" style="margin-top:10px">
       <div class="row"><span class="lbl" data-en="Cast by">起卦方法</span>
-        <div class="ctl"><div class="seg" id="mhHow" role="group">
+        <div class="ctl"><div class="seg" id="mhHow" role="group" aria-label="起卦方法" data-en-aria-label="Casting method">
           <button type="button" data-v="time" aria-pressed="true" data-en="Now">现在的时间</button>
           <button type="button" data-v="number" aria-pressed="false" data-en="House number">门牌号</button>
           <button type="button" data-v="at" aria-pressed="false" data-en="Chosen time">指定时间</button></div></div></div>
@@ -667,6 +680,6 @@
 <script src="assets/au_address.js?v=9"></script>
 <script src="assets/reverse_hunt.js?v=10"></script>
 <script src="assets/floorplan.js?v=10"></script>
-<script src="assets/pages/fengshui.js?v=3"></script>
+<script src="assets/pages/fengshui.js?v=4"></script>
 </body>
 </html>
