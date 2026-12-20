@@ -1,100 +1,214 @@
 {
-  "updated": "2026-12-20T13:32:04Z",
+  "updated": "2026-12-20T18:36:27Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 24,
-      "at": "2026-12-20T13:32:04Z",
-      "last_ok": "2026-12-20T13:32:04Z"
+      "n": 30,
+      "at": "2026-12-20T18:36:27Z",
+      "last_ok": "2026-12-20T18:36:27Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 21,
-      "at": "2026-12-20T13:32:04Z",
-      "last_ok": "2026-12-20T13:32:04Z"
+      "at": "2026-12-20T18:36:27Z",
+      "last_ok": "2026-12-20T18:36:27Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-20T13:32:04Z",
-      "last_ok": "2026-12-20T13:32:04Z"
+      "at": "2026-12-20T18:36:27Z",
+      "last_ok": "2026-12-20T18:36:27Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-20T13:32:04Z",
-      "last_ok": "2026-12-20T13:32:04Z"
+      "at": "2026-12-20T18:36:27Z",
+      "last_ok": "2026-12-20T18:36:27Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-20T13:32:04Z",
-      "last_ok": "2026-12-20T13:32:04Z"
+      "at": "2026-12-20T18:36:27Z",
+      "last_ok": "2026-12-20T18:36:27Z"
     },
     "boj": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-20T13:32:04Z",
-      "last_ok": "2026-12-20T13:32:04Z"
+      "at": "2026-12-20T18:36:27Z",
+      "last_ok": "2026-12-20T18:36:27Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-20T13:32:04Z",
-      "last_ok": "2026-12-20T13:32:04Z"
+      "at": "2026-12-20T18:36:27Z",
+      "last_ok": "2026-12-20T18:36:27Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-20T13:32:04Z",
-      "last_ok": "2026-12-20T13:32:04Z"
+      "at": "2026-12-20T18:36:27Z",
+      "last_ok": "2026-12-20T18:36:27Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-20T13:32:04Z",
-      "last_ok": "2026-12-20T13:32:04Z"
+      "at": "2026-12-20T18:36:27Z",
+      "last_ok": "2026-12-20T18:36:27Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-20T13:32:04Z",
-      "last_ok": "2026-12-20T13:32:04Z"
+      "at": "2026-12-20T18:36:27Z",
+      "last_ok": "2026-12-20T18:36:27Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-20T13:32:04Z",
-      "last_ok": "2026-12-20T13:32:04Z"
+      "at": "2026-12-20T18:36:27Z",
+      "last_ok": "2026-12-20T18:36:27Z"
     },
     "rbnz": {
       "ok": true,
       "n": 10,
-      "at": "2026-12-20T13:32:04Z",
-      "last_ok": "2026-12-20T13:32:04Z"
+      "at": "2026-12-20T18:36:27Z",
+      "last_ok": "2026-12-20T18:36:27Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-20T13:32:04Z",
-      "last_ok": "2026-12-20T13:32:04Z"
+      "at": "2026-12-20T18:36:27Z",
+      "last_ok": "2026-12-20T18:36:27Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-20T13:32:04Z",
-      "last_ok": "2026-12-20T13:32:04Z"
+      "at": "2026-12-20T18:36:27Z",
+      "last_ok": "2026-12-20T18:36:27Z"
     },
     "wto": {
       "ok": true,
       "n": 6,
-      "at": "2026-12-20T13:32:04Z",
-      "last_ok": "2026-12-20T13:32:04Z"
+      "at": "2026-12-20T18:36:27Z",
+      "last_ok": "2026-12-20T18:36:27Z"
     }
   },
   "items": [
+    {
+      "id": "we-d379ee9c7235",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-20",
+      "title": "Three people are killed and nine others are injured in a three car collision on Autostrada A4 near Brescia, Lombardy, Italy.",
+      "url": "https://milano.repubblica.it/en/news/2026/12/20/news/brescia_van_crashes_into_stationary_lorry_on_the_a4_three_dead_and_nine_injured-425812360/",
+      "via": [
+        [
+          "La Reppublica",
+          "https://milano.repubblica.it/en/news/2026/12/20/news/brescia_van_crashes_into_stationary_lorry_on_the_a4_three_dead_and_nine_injured-425812360/"
+        ]
+      ],
+      "seen": "2026-12-20T18:36:27Z",
+      "k": "2026-12-20T18:36:27Z"
+    },
+    {
+      "id": "we-5f02170d1c34",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-20",
+      "title": "Two people are killed and several other are injured in a shooting shortly after an Hezbollah-organized anti-government protest in Beirut, Lebanon. A suspect is arrested by the Lebanese Armed Forces.",
+      "url": "https://www.al-monitor.com/originals/2026/12/two-killed-after-hezbollah-stages-largest-anti-government-rally-yet-beirut",
+      "via": [
+        [
+          "Al-Monitor",
+          "https://www.al-monitor.com/originals/2026/12/two-killed-after-hezbollah-stages-largest-anti-government-rally-yet-beirut"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · 2026 Lebanon war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-20T18:36:27Z",
+      "k": "2026-12-20T18:36:27Z"
+    },
+    {
+      "id": "we-57790deedea2",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-20",
+      "title": "Nine people are killed and a firefighter is injured in a fire at a warehouse in Surat, Gujarat, India.",
+      "url": "https://www.tribuneindia.com/news/india/9-dead-after-fire-breaks-out-at-furniture-warehouse-in-gujarats-surat/",
+      "via": [
+        [
+          "The Tribune",
+          "https://www.tribuneindia.com/news/india/9-dead-after-fire-breaks-out-at-furniture-warehouse-in-gujarats-surat/"
+        ]
+      ],
+      "seen": "2026-12-20T18:36:27Z",
+      "k": "2026-12-20T18:36:27Z"
+    },
+    {
+      "id": "we-3d43a37b5d82",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-20",
+      "title": "Two people are killed in a car bombing in Safadasht, Tehran province, Iran. Iranian and Israeli media have described the bombing as a targeted assassination of researchers related to the nuclear program of Iran.",
+      "url": "https://today.lorientlejour.com/article/1558351/2-killed-in-vehicle-explosion-near-irans-capital.html",
+      "via": [
+        [
+          "AFP via L'Orient Today",
+          "https://today.lorientlejour.com/article/1558351/2-killed-in-vehicle-explosion-near-irans-capital.html"
+        ],
+        [
+          "The Jerusalem Post",
+          "https://www.jpost.com/middle-east/iran-news/article-918762"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · 2026 Iran war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-20T18:36:27Z",
+      "k": "2026-12-20T18:36:27Z"
+    },
+    {
+      "id": "we-04a92590fbae",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-20",
+      "title": "Jordan executes nine prisoners convicted of terrorism offenses. They include the perpetrator of a stabbing at the Sri Lankan embassy in Amman that killed one security officer in November, the three perpetrators of a church shooting in Hamoud that killed ten people in October, and two perpetrators in a 2016 attack in Al-Karak that killed ten.",
+      "url": "https://english.aawsat.com/arab-world/5354754-jordan-hangs-nine-convicted-terrorism-offenses",
+      "via": [
+        [
+          "Asharq Al-Awsat",
+          "https://english.aawsat.com/arab-world/5354754-jordan-hangs-nine-convicted-terrorism-offenses"
+        ]
+      ],
+      "topic": "Capital punishment in Jordan",
+      "topic_url": "https://en.wikipedia.org/wiki/Capital_punishment_in_Jordan",
+      "seen": "2026-12-20T18:36:27Z",
+      "k": "2026-12-20T18:36:27Z"
+    },
     {
       "id": "we-63071a0aa765",
       "src": "wiki_en",
@@ -119,27 +233,19 @@
       "k": "2026-12-20T13:32:04Z"
     },
     {
-      "id": "we-176715b1e489",
-      "src": "wiki_en",
+      "id": "un_en-e1ff6c3f9e19",
+      "src": "un_en",
       "lang": "en",
       "cat": [
-        "hot",
         "politics"
       ],
-      "sec": "conflict",
+      "t": "2026-12-20T12:00:00Z",
       "d": "2026-12-20",
-      "title": "US intelligence believes Russia's military intelligence service, the GRU was behind the deadly explosions at the Serbian explosives factory in Barič according to a New York Times report.",
-      "url": "https://www.rferl.org/amp/serbia-explosives-russia-involvement-gru-intelligence/33924187.html",
-      "via": [
-        [
-          "rferl.org",
-          "https://www.rferl.org/amp/serbia-explosives-russia-involvement-gru-intelligence/33924187.html"
-        ]
-      ],
-      "topic": "Terrorism in Serbia · 2026 Barič explosions",
-      "topic_url": "https://en.wikipedia.org/wiki/Terrorism_in_Serbia",
-      "seen": "2026-12-20T13:32:04Z",
-      "k": "2026-12-20T13:32:04Z"
+      "title": "The courage to speak out and defend human rights",
+      "sum": "Empathy is what drives Marcela de Jesús Natalia, whose greatest aspiration is for a fair and inclusive society.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169026",
+      "seen": "2026-12-20T18:36:27Z",
+      "k": "2026-12-20T12:00:00Z"
     },
     {
       "id": "we-f02bc41dced8",
@@ -228,6 +334,29 @@
         ]
       ],
       "seen": "2026-12-20T01:08:01Z",
+      "k": "2026-12-19T12:00:00Z"
+    },
+    {
+      "id": "we-c38f7339fbfc",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-19",
+      "title": "US intelligence believes Russia's military intelligence service, the GRU, was behind the deadly explosions at the Serbian explosives factory in Barič according to a New York Times report.",
+      "url": "https://www.nytimes.com/2026/12/19/world/europe/serbia-factory-explosion-russia-spies-us.html?eafs_enabled=false",
+      "via": [
+        [
+          "The New York Times",
+          "https://www.nytimes.com/2026/12/19/world/europe/serbia-factory-explosion-russia-spies-us.html?eafs_enabled=false"
+        ]
+      ],
+      "topic": "Terrorism in Serbia · 2026 Barič explosions",
+      "topic_url": "https://en.wikipedia.org/wiki/Terrorism_in_Serbia",
+      "seen": "2026-12-20T18:36:27Z",
       "k": "2026-12-19T12:00:00Z"
     },
     {
@@ -377,6 +506,32 @@
       "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-20T05:05:41Z",
+      "k": "2026-12-19T12:00:00Z"
+    },
+    {
+      "id": "we-207f4c5b1b81",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-19",
+      "title": "The death toll from the explosion in a coal mine in Asansol, West Bengal, India, rises to 50, while around eight others are ‌missing. State chief minister Suvendu Adhikari announces that six of ten individuals accused, including the managing director of the private company operating the mine, have been arrested.",
+      "url": "https://www.reuters.com/world/india/hopes-fade-survivors-india-coal-mine-blast-with-42-dead-2026-12-19/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/india/hopes-fade-survivors-india-coal-mine-blast-with-42-dead-2026-12-19/"
+        ],
+        [
+          "The Times of India",
+          "https://timesofindia.indiatimes.com/india/missing-cctv-registers-found-cm-suvendu-adhikari-gives-update-as-6-held-in-chinakuri-blast-34-of-42-bodies-out/amp_articleshow/136879282.cms"
+        ]
+      ],
+      "topic": "2026 Kulti coal mine disaster",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Kulti_coal_mine_disaster",
+      "seen": "2026-12-20T18:36:27Z",
       "k": "2026-12-19T12:00:00Z"
     },
     {
