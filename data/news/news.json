@@ -1,102 +1,102 @@
 {
-  "updated": "2026-12-19T22:18:39Z",
+  "updated": "2026-12-20T01:08:01Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 36,
-      "at": "2026-12-19T22:18:39Z",
-      "last_ok": "2026-12-19T22:18:39Z"
+      "n": 17,
+      "at": "2026-12-20T01:08:01Z",
+      "last_ok": "2026-12-20T01:08:01Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 24,
-      "at": "2026-12-19T22:18:39Z",
-      "last_ok": "2026-12-19T22:18:39Z"
+      "n": 21,
+      "at": "2026-12-20T01:08:01Z",
+      "last_ok": "2026-12-20T01:08:01Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-19T22:18:39Z",
-      "last_ok": "2026-12-19T22:18:39Z"
+      "at": "2026-12-20T01:08:01Z",
+      "last_ok": "2026-12-20T01:08:01Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-19T22:18:39Z",
-      "last_ok": "2026-12-19T22:18:39Z"
+      "at": "2026-12-20T01:08:01Z",
+      "last_ok": "2026-12-20T01:08:01Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-19T22:18:39Z",
-      "last_ok": "2026-12-19T22:18:39Z"
+      "at": "2026-12-20T01:08:01Z",
+      "last_ok": "2026-12-20T01:08:01Z"
     },
     "boj": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-19T22:18:39Z",
-      "last_ok": "2026-12-19T22:18:39Z"
+      "at": "2026-12-20T01:08:01Z",
+      "last_ok": "2026-12-20T01:08:01Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-19T22:18:39Z",
-      "last_ok": "2026-12-19T22:18:39Z"
+      "at": "2026-12-20T01:08:01Z",
+      "last_ok": "2026-12-20T01:08:01Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-19T22:18:39Z",
-      "last_ok": "2026-12-19T22:18:39Z"
+      "at": "2026-12-20T01:08:01Z",
+      "last_ok": "2026-12-20T01:08:01Z"
     },
     "site": {
       "ok": true,
-      "n": 9,
-      "at": "2026-12-19T22:18:39Z",
-      "last_ok": "2026-12-19T22:18:39Z"
+      "n": 8,
+      "at": "2026-12-20T01:08:01Z",
+      "last_ok": "2026-12-20T01:08:01Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-19T22:18:39Z",
-      "last_ok": "2026-12-19T22:18:39Z"
+      "at": "2026-12-20T01:08:01Z",
+      "last_ok": "2026-12-20T01:08:01Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-19T22:18:39Z",
-      "last_ok": "2026-12-19T22:18:39Z"
+      "at": "2026-12-20T01:08:01Z",
+      "last_ok": "2026-12-20T01:08:01Z"
     },
     "rbnz": {
       "ok": true,
-      "n": 11,
-      "at": "2026-12-19T22:18:39Z",
-      "last_ok": "2026-12-19T22:18:39Z"
+      "n": 10,
+      "at": "2026-12-20T01:08:01Z",
+      "last_ok": "2026-12-20T01:08:01Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-19T22:18:39Z",
-      "last_ok": "2026-12-19T22:18:39Z"
+      "at": "2026-12-20T01:08:01Z",
+      "last_ok": "2026-12-20T01:08:01Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-19T22:18:39Z",
-      "last_ok": "2026-12-19T22:18:39Z"
+      "at": "2026-12-20T01:08:01Z",
+      "last_ok": "2026-12-20T01:08:01Z"
     },
     "wto": {
       "ok": true,
-      "n": 7,
-      "at": "2026-12-19T22:18:39Z",
-      "last_ok": "2026-12-19T22:18:39Z"
+      "n": 6,
+      "at": "2026-12-20T01:08:01Z",
+      "last_ok": "2026-12-20T01:08:01Z"
     }
   },
   "items": [
     {
-      "id": "we-59425cd14e3c",
+      "id": "we-f02bc41dced8",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -105,7 +105,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-19",
-      "title": "The Israeli attacks resulted in the deaths of eight Palestinians, including a girl and a man, who died from wounds sustained the previous night, and resulted in an Israeli strike targeting a police station in Khan Younis, resulting in the death of three Palestinians and injuries to others.",
+      "title": "Israeli attacks result in the deaths of eight Palestinians, including a girl and a man who died from wounds sustained the previous night, and three killed in an Israeli strike on a police station in Khan Younis.",
       "url": "https://aa.com.tr/en/middle-east/israeli-attacks-kill-8-palestinians-including-girl-injure-at-least-8-others-in-gaza/4164386",
       "via": [
         [
@@ -123,7 +123,7 @@
       "k": "2026-12-19T22:18:39Z"
     },
     {
-      "id": "we-4b7b55bb9650",
+      "id": "we-6c31b5212284",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -131,7 +131,7 @@
       ],
       "sec": "law",
       "d": "2026-12-19",
-      "title": "French Interior Minister Laurent Nuñez announced this, the arrest of 662 people and the firing of tear gas to contain cost-of-living protests involving about 73,000 protesters in Paris and other cities such as Lyon and Marseille, amid the deployment of 70,000 security personnel.",
+      "title": "French Interior Minister Laurent Nuñez announces the arrest of 662 people and authorizes the use of tear gas to contain cost-of-living protests involving about 73,000 protesters in Paris and other cities such as Lyon and Marseille, amid the deployment of 70,000 security personnel.",
       "url": "https://www.reuters.com/world/europe/french-cities-ramp-up-defences-concern-new-unrest-could-disrupt-christmas-2026-12-19/",
       "via": [
         [
@@ -164,6 +164,72 @@
       "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
       "seen": "2026-12-19T18:37:08Z",
       "k": "2026-12-19T18:37:08Z"
+    },
+    {
+      "id": "wz-d1af3e304c79",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-19",
+      "title": "罗马尼亚对俄罗斯在黑海发动的对三艘商船发动的无人机袭击发表谴责，发动袭击的三架无人机其中之一在罗马尼亚领空内被击落。",
+      "url": "https://www.dw.com/en/romania-says-russia-is-targeting-ships-in-black-sea-drone-attacks/a-80266664",
+      "via": [
+        [
+          "dw.com",
+          "https://www.dw.com/en/romania-says-russia-is-targeting-ships-in-black-sea-drone-attacks/a-80266664"
+        ]
+      ],
+      "seen": "2026-12-20T01:08:01Z",
+      "k": "2026-12-19T12:00:00Z"
+    },
+    {
+      "id": "wz-582656154cf2",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-19",
+      "title": "法国多地爆发对生活成本过高导致的示威游行，已有超过600人被捕。",
+      "url": "https://www.rfi.fr/cn/%E6%B3%95%E5%9B%BD/20261219-%E6%B3%95%E5%9B%BD%E5%A4%9A%E5%9C%B0%E5%86%8D%E5%BA%A6%E7%88%86%E5%8F%91%E6%8A%97%E8%AE%AE%E7%94%9F%E6%B4%BB%E6%88%90%E6%9C%AC%E9%AB%98%E6%B6%A8%E7%A4%BA%E5%A8%81%E6%B4%BB%E5%8A%A8-662%E4%BA%BA%E8%A2%AB%E6%8D%95-%E5%86%85%E6%94%BF%E9%83%A8%E7%A7%B0%E5%AE%89%E4%BF%9D%E9%83%A8%E7%BD%B2%E6%88%90%E6%95%88%E6%98%BE%E8%91%97",
+      "via": [
+        [
+          "RFI - 法国国际广播电台",
+          "https://www.rfi.fr/cn/%E6%B3%95%E5%9B%BD/20261219-%E6%B3%95%E5%9B%BD%E5%A4%9A%E5%9C%B0%E5%86%8D%E5%BA%A6%E7%88%86%E5%8F%91%E6%8A%97%E8%AE%AE%E7%94%9F%E6%B4%BB%E6%88%90%E6%9C%AC%E9%AB%98%E6%B6%A8%E7%A4%BA%E5%A8%81%E6%B4%BB%E5%8A%A8-662%E4%BA%BA%E8%A2%AB%E6%8D%95-%E5%86%85%E6%94%BF%E9%83%A8%E7%A7%B0%E5%AE%89%E4%BF%9D%E9%83%A8%E7%BD%B2%E6%88%90%E6%95%88%E6%98%BE%E8%91%97"
+        ]
+      ],
+      "seen": "2026-12-20T01:08:01Z",
+      "k": "2026-12-19T12:00:00Z"
+    },
+    {
+      "id": "we-760133f07a55",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-19",
+      "title": "At least seven people are killed and at least 62 others are injured in clashes between Awami League supporters and security forces in Muksudpur Upazila, Gopalganj District, and Rajoir Upazila, Madaripur District, Bangladesh.",
+      "url": "https://www.tbsnews.net/bangladesh/death-toll-rises-7-al-activists-law-enforcers-clash-gopalganj-madaripur-1637221",
+      "via": [
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/bangladesh/death-toll-rises-7-al-activists-law-enforcers-clash-gopalganj-madaripur-1637221"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/world/asia-pacific/five-people-killed-scores-hurt-bangladesh-clashes-ap-reports-2026-12-19/"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-20T01:08:01Z",
+      "k": "2026-12-19T12:00:00Z"
     },
     {
       "id": "un_en-e9e4a574636f",
@@ -4473,350 +4539,6 @@
       "k": "2026-12-13T12:00:00Z"
     },
     {
-      "id": "we-96c8c1438fe9",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-12",
-      "title": "A series of explosions at the Prva Iskra munitions factory in Barič, Belgrade, Serbia, kills at least 11 people, wounds over 1,600 others, and causes damage to several nearby buildings.",
-      "url": "https://apnews.com/article/serbia-explosion-arms-factory-baric-e6940789caa2282d1989085cf315694d",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/serbia-explosion-arms-factory-baric-e6940789caa2282d1989085cf315694d"
-        ]
-      ],
-      "topic": "2026 Barič explosions",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bari%C4%8D_explosions",
-      "seen": "2026-12-12T15:08:22Z",
-      "k": "2026-12-12T15:08:22Z"
-    },
-    {
-      "id": "we-89ee1fa2f595",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-12",
-      "title": "Israeli attacks across the Gaza Strip kill at least six Palestinians, including a pregnant woman and her husband in al-Mawasi, Khan Younis, and several in Jabalia.",
-      "url": "https://www.aljazeera.com/news/2026/12/12/pregnant-woman-and-husband-among-five-killed-in-israeli-attacks-on-gaza",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/12/pregnant-woman-and-husband-among-five-killed-in-israeli-attacks-on-gaza"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Gaza war",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-12T15:08:22Z",
-      "k": "2026-12-12T15:08:22Z"
-    },
-    {
-      "id": "wz-e5f769c93b50",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-12",
-      "title": "塞尔维亚贝尔格莱德郊外巴里奇的兵工厂发生大爆炸。",
-      "url": "https://www.dw.com/zh/%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%82%B8%E8%8D%AF%E5%8E%82%E7%88%86%E7%82%B8-%E8%87%B3%E5%B0%9111%E6%AD%BB-%E9%80%BE1600%E4%BA%BA%E4%BC%A4/a-80209004",
-      "via": [
-        [
-          "dw.com",
-          "https://www.dw.com/zh/%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%82%B8%E8%8D%AF%E5%8E%82%E7%88%86%E7%82%B8-%E8%87%B3%E5%B0%9111%E6%AD%BB-%E9%80%BE1600%E4%BA%BA%E4%BC%A4/a-80209004"
-        ]
-      ],
-      "seen": "2026-12-13T06:07:03Z",
-      "k": "2026-12-12T12:00:00Z"
-    },
-    {
-      "id": "wz-9dca8453f6cb",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-12",
-      "title": "非营利组织美国华人联盟将2026年12月12日定为“全美梁杰财纪念日”，号召各地分会及社区团体联合举行集会，提出社区团结、公共安全、尊严及司法问责等诉求。",
-      "url": "https://asamnews.com/2026/12/11/jacky-liang-rallies-december-12-safety-dignity/",
-      "via": [
-        [
-          "AsAmNews",
-          "https://asamnews.com/2026/12/11/jacky-liang-rallies-december-12-safety-dignity/"
-        ]
-      ],
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-12T12:00:00Z"
-    },
-    {
-      "id": "wz-632e4a395f56",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-12",
-      "title": "美国路易斯安那州两个众议院选区的决选结果出炉，皆由共和党人当选，2026年美国选举正式结束。",
-      "url": "https://www.wbrz.com/news/voters-head-to-the-polls-as-louisiana-s-dec-12-runoff-elections-kick-off/",
-      "via": [
-        [
-          "WBRZ",
-          "https://www.wbrz.com/news/voters-head-to-the-polls-as-louisiana-s-dec-12-runoff-elections-kick-off/"
-        ]
-      ],
-      "seen": "2026-12-13T22:21:50Z",
-      "k": "2026-12-12T12:00:00Z"
-    },
-    {
-      "id": "wz-37cd46e4608d",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-12",
-      "title": "比利时总理巴尔特·德韦弗辞职。",
-      "url": "https://www.bbc.com/news/articles/c9772g3v4ng6o",
-      "via": [
-        [
-          "bbc.com",
-          "https://www.bbc.com/news/articles/c9772g3v4ng6o"
-        ]
-      ],
-      "seen": "2026-12-13T22:21:50Z",
-      "k": "2026-12-12T12:00:00Z"
-    },
-    {
-      "id": "wz-114c794c75eb",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-12",
-      "title": "流亡比利时的加泰罗尼亚州政府前主席卡莱斯·普吉德蒙回国。",
-      "url": "https://www.nikkei.com/article/DGXZQOCB122BJ0S6A211C2000000/",
-      "via": [
-        [
-          "日本経済新闻",
-          "https://www.nikkei.com/article/DGXZQOCB122BJ0S6A211C2000000/"
-        ]
-      ],
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-12T12:00:00Z"
-    },
-    {
-      "id": "we-b252dbb7bc10",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-12",
-      "title": "At least nine people are injured when a 14-vehicle collision causes a fire in the Carlin Tunnel in Elko County, Nevada, United States. State governor Joe Lombardo subsequently declares a state of emergency due to the blockage of the I-80 and US 93 highways.",
-      "url": "https://www.2news.com/news/local/gov-lombardo-declares-state-of-emergency-after-carlin-tunnel-crash-westbound-80-reopens/article_1699c5fa-df15-427d-ac59-b6c267f8473b.html",
-      "via": [
-        [
-          "KVTN",
-          "https://www.2news.com/news/local/gov-lombardo-declares-state-of-emergency-after-carlin-tunnel-crash-westbound-80-reopens/article_1699c5fa-df15-427d-ac59-b6c267f8473b.html"
-        ],
-        [
-          "Elko Daily Free Press",
-          "https://elkodaily.com/news/local/article_e5a3f018-3f85-401e-a1d2-10425bffbcb1.html"
-        ]
-      ],
-      "seen": "2026-12-13T06:07:03Z",
-      "k": "2026-12-12T12:00:00Z"
-    },
-    {
-      "id": "we-acc789f2657a",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-12",
-      "title": "King Philippe accepts the resignation of Belgian prime minister Bart De Wever following budget negotiations failure. De Wever assumes a caretaker position until a new prime minister is appointed.",
-      "url": "https://apnews.com/article/belgium-prime-minister-resigns-budget-economy-7387c2c0395712eb8b83150719cc2684",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/belgium-prime-minister-resigns-budget-economy-7387c2c0395712eb8b83150719cc2684"
-        ]
-      ],
-      "seen": "2026-12-13T06:07:03Z",
-      "k": "2026-12-12T12:00:00Z"
-    },
-    {
-      "id": "we-916c05fc0994",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-12",
-      "title": "The Bangladesh Air Force shoots down an unidentified flying object at an altitude of 22,000 feet inside Bangladeshi airspace.",
-      "url": "https://www.daily-sun.com/bangladesh/914449/air-force-downs-unidentified-flying-object-ispr",
-      "via": [
-        [
-          "Daily Sun",
-          "https://www.daily-sun.com/bangladesh/914449/air-force-downs-unidentified-flying-object-ispr"
-        ]
-      ],
-      "seen": "2026-12-13T06:07:03Z",
-      "k": "2026-12-12T12:00:00Z"
-    },
-    {
-      "id": "we-7145f47f89da",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-12",
-      "title": "The Iranian Islamic Revolutionary Guard Corps says that a supertanker carrying more than two million barrels of crude oil struck a naval mine and caught fire in the southern Strait of Hormuz after taking an unauthorized route, leaving the vessel abandoned with heavy engine room damage.",
-      "url": "https://www.dawn.com/news/2050884/supertanker-with-2m-barrel-oil-explodes-in-hormuz",
-      "via": [
-        [
-          "Dawn",
-          "https://www.dawn.com/news/2050884/supertanker-with-2m-barrel-oil-explodes-in-hormuz"
-        ],
-        [
-          "Middle East Monitor",
-          "https://www.middleeastmonitor.com/20261212-supertanker-catches-fire-after-striking-naval-mine-in-hormuz-irans-irgc"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · 2026 Iran war · 2026 Strait of Hormuz crisis",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-13T06:07:03Z",
-      "k": "2026-12-12T12:00:00Z"
-    },
-    {
-      "id": "we-652a6c539994",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "sports",
-      "d": "2026-12-12",
-      "title": "In college football, Ohio State Buckeyes wide receiver Jeremiah Smith wins the 2026 Heisman Trophy.",
-      "url": "https://www.espn.com/college-football/story/_/id/50765428/ohio-state-wr-jeremiah-smith-adds-heisman-trophy-resume",
-      "via": [
-        [
-          "ESPN",
-          "https://www.espn.com/college-football/story/_/id/50765428/ohio-state-wr-jeremiah-smith-adds-heisman-trophy-resume"
-        ]
-      ],
-      "seen": "2026-12-13T22:21:50Z",
-      "k": "2026-12-12T12:00:00Z"
-    },
-    {
-      "id": "we-4f040a7fc157",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-12",
-      "title": "One child is killed and two civilians are injured after bomb-like objects explode at five locations in Faridpur District, Bangladesh, with locals alleging that a low-flying helicopter dropped unidentified objects in the area.",
-      "url": "https://www.dhakatribune.com/bangladesh/nation/427370/child-killed-two-injured-in-faridpur-explosions?hl=en-US",
-      "via": [
-        [
-          "Dhaka Tribune",
-          "https://www.dhakatribune.com/bangladesh/nation/427370/child-killed-two-injured-in-faridpur-explosions?hl=en-US"
-        ]
-      ],
-      "seen": "2026-12-13T06:07:03Z",
-      "k": "2026-12-12T12:00:00Z"
-    },
-    {
-      "id": "we-1d606a38de6b",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "sports",
-      "d": "2026-12-12",
-      "title": "In figure skating, Japanese skater Mao Shimada wins her first senior ISU Grand Prix Final women's singles title in Chongqing, China, with a personal best of 247.42 points, ahead of compatriots Ami Nakai and Mone Chiba.",
-      "url": "https://www.afp.com/en/teenager-shimada-shines-win-isu-grand-prix-final-gold",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/teenager-shimada-shines-win-isu-grand-prix-final-gold"
-        ]
-      ],
-      "topic": "2026–27 ISU Grand Prix of Figure Skating · 2026–27 Grand Prix of Figure Skating Final",
-      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_ISU_Grand_Prix_of_Figure_Skating",
-      "seen": "2026-12-13T06:07:03Z",
-      "k": "2026-12-12T12:00:00Z"
-    },
-    {
-      "id": "un_zh-67eb37d26122",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-12T12:00:00Z",
-      "d": "2026-12-12",
-      "title": "【专题报道 | 前方视野】人工智能介入核武器决策：人类能否守住核战争的最后防线？",
-      "sum": "据报道，2026年春季，美国与伊朗发生军事冲突期间，一名美国情报分析人员使用人工智能聊天机器人处理六份信号情报。人工智能随后给出了一个令人震惊的结论：一艘船正在通过霍尔木兹海峡，船上载有与伊朗核武器计划有关的部件。这一错误情报险些导致美国军方采取行动。当错误最终被发现时，美方的军事飞机已经升空。这一事件促使人们重新审视一个重要问题：如果人工智能在情报分析中出现错误，是否可能导致军事误判和冲突升级、甚至引发核战争？本期《前方视野》就让我们…",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143351",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-12T12:00:00Z"
-    },
-    {
-      "id": "un_en-78c542f4cb95",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-12T12:00:00Z",
-      "d": "2026-12-12",
-      "title": "‘More than a seat at the table’: Young people push for influence at first UN Youth Townhall",
-      "sum": "More than 47,000 people applied to attend the first-ever UN Youth Townhall in Germany. For those who made it, the message was clear: young people want more than an invitation to speak. They want a say in shaping the…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168994",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-12T12:00:00Z"
-    },
-    {
-      "id": "un_en-0c6ebfd92e0c",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-12T12:00:00Z",
-      "d": "2026-12-12",
-      "title": "Bringing war-torn Gaza’s historic Firas Market back to life",
-      "sum": "Palestinians of all ages are eagerly anticipating the re-opening of Gaza City’s historic Firas Market, which turned into a waste and debris dump during the devastating two-year-long Hamas-Israel war.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168987",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-12T12:00:00Z"
-    },
-    {
       "id": "snb-db1f34bdbbdb",
       "src": "snb",
       "lang": "en",
@@ -5858,42 +5580,6 @@
       "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/11/reserve-bank-files-dcs-disclosure-charge-against-westpac-new-zealand-limited",
       "seen": "2026-12-15T04:25:37Z",
       "k": "2026-11-05T11:00:00Z"
-    },
-    {
-      "id": "boe-e8d32c587300",
-      "src": "boe",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "bank": "GB",
-      "t": "2026-11-04T14:51:45Z",
-      "d": "2026-11-04",
-      "title": "Summary of the RTGS CHAPS Industry Forum - 13 October 2026",
-      "sum": "The second meeting of the RTGS CHAPS Industry Forum",
-      "url": "https://www.bankofengland.co.uk/minutes/2026/october/rtgs-chaps-industry-forum-13-october-2026",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-11-04T14:51:45Z"
-    },
-    {
-      "id": "rate-e31cf7f6cdd0",
-      "src": "site",
-      "kind": "rate",
-      "lang": "both",
-      "cat": [
-        "cb",
-        "finance"
-      ],
-      "bank": "AU",
-      "dec": true,
-      "d": "2026-11-04",
-      "title": "澳洲储备银行加息 25 个基点：现金利率 4.60% → 4.85%",
-      "title_en": "Reserve Bank of Australia raises the cash rate by 25 basis points: 4.60% → 4.85%",
-      "sum": "日期是新利率生效的那天（公布一般早一两天）。数据：国际清算银行 BIS 等，见利率页。",
-      "sum_en": "The date is when the new rate took effect (usually a day or two after the announcement). Data: BIS and others, see the interest rates page.",
-      "url": "rates.html",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-11-04T12:00:00Z"
     }
   ]
 }
