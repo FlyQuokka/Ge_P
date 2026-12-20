@@ -954,9 +954,10 @@ function renderMemberList() {
             <div data-m-geo-res style="justify-self:stretch;max-width:640px"></div>
             <span class="hint" data-m-lng-readout>${esc(lngReadout(m))}</span>
           </div></div>
-        <div class="row" data-m-custom${m.place === "custom" ? "" : " hidden"}><span class="lbl">${T("时区和经度", "Time zone & lng")}</span>
-          <div class="ctl"><span>UTC</span><input type="text" inputmode="decimal" data-m-field="off" style="width:86px" placeholder="+8" value="${esc(m.off ?? "")}">
-            <span>${T("经度", "Lng")}</span><input type="text" inputmode="decimal" data-m-field="lng" style="width:96px" placeholder="116.4" value="${esc(m.lng ?? "")}">
+        <div class="row" data-m-custom${m.place === "custom" ? "" : " hidden"}><span class="lbl">${T("时区和经纬度", "Time zone & lng/lat")}</span>
+          <div class="ctl"><span>UTC</span><input type="text" inputmode="decimal" data-m-field="off" style="width:86px" placeholder="+8" value="${esc(m.off ?? "")}" aria-label="${esc(T("出生地时区（UTC 时差）", "Birthplace UTC offset"))}">
+            <span>${T("经度", "Lng")}</span><input type="text" inputmode="decimal" data-m-field="lng" style="width:96px" placeholder="116.4" value="${esc(m.lng ?? "")}" aria-label="${esc(T("出生地经度", "Birthplace longitude"))}">
+            <span>${T("纬度", "Lat")}</span><input type="text" inputmode="decimal" data-m-field="clat" style="width:86px" placeholder="-31.95" value="${esc(m.clat ?? "")}" aria-label="${esc(T("出生地纬度（可选，填了按它判断南北半球和热带）", "Birthplace latitude (optional; sets hemisphere and tropical check)"))}">
             <label class="check"><input type="checkbox" data-m-field="south"${m.south ? " checked" : ""}><span>${T("在南半球", "Southern hemisphere")}</span></label></div></div>
       </div>
     </div>`;
@@ -1017,7 +1018,7 @@ function setupBirth() {
     const f = el.dataset.mField;
     if (!f) return;
     if (el.type === "checkbox") m[f] = el.checked;
-    else if (f === "plng" || f === "off" || f === "lng") {
+    else if (f === "plng" || f === "off" || f === "lng" || f === "clat") {
       const cleaned = String(el.value ?? "").trim().replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[。．]/g, ".").replace(/[＋]/g, "+").replace(/[－—]/g, "-").replace(/[,，\s]+/g, "");
       m[f] = cleaned;
       if (document.activeElement !== el) el.value = cleaned;
@@ -1155,7 +1156,7 @@ function readBirthForm() {
 // 这位家人是不是在南半球出生（和 computeFamily 的判断一样）
 function memberSouth(m) {
   if (!m || !m.place) return false;
-  if (m.place === "custom") return !!m.south;
+  if (m.place === "custom") { const lat = parseFloat(m.clat); return isFinite(lat) ? lat < 0 : !!m.south; }
   const p = placeById(m.place);
   return !!(p && p[4]);
 }
@@ -1190,7 +1191,9 @@ function computeFamily() {
       }
       const h = Math.trunc(off), miOff = Math.round(Math.abs(off - h) * 60);
       tz = `UTC${off < 0 ? "-" : "+"}${Math.abs(h)}${miOff ? ":" + String(miOff).padStart(2, "0") : ""}`;
-      lng = isFinite(parseFloat(m.lng)) ? parseFloat(m.lng) : null; south = !!m.south; placeName = T("其他地方", "elsewhere");
+      // 南北半球：填了有效纬度就按纬度判断，否则看「在南半球」勾选（和 birth.js resolve 一样）
+      const clat = parseFloat(m.clat);
+      lng = isFinite(parseFloat(m.lng)) ? parseFloat(m.lng) : null; south = isFinite(clat) ? clat < 0 : !!m.south; placeName = T("其他地方", "elsewhere");
     } else {
       const p = placeById(m.place);
       if (!p) return;
@@ -1227,7 +1230,7 @@ function computeFamily() {
       zwFlip = useCF && south && !tropical && sc.sh !== "flip"
         ? ZW.computeChart({ lunar: zwLunar, hourBranch: b.pillars.hour.branch, gender: m.gender, southFlipMonth: true }) : zwStd;
     }
-    const item = { ...b, pillars: sc.pillars, pillarsStd: b.pillars, sh: sc.sh, alts: sc.alts, zwLunar, std, zwStd, zwFlip, south, placeName, tz, lng, hourEdge,
+    const item = { ...b, pillars: sc.pillars, pillarsStd: b.pillars, sh: sc.sh, alts: sc.alts, zwLunar, std, flip: flipAn, zwStd, zwFlip, south, tropical, placeName, tz, lng, hourEdge,
                    name: label, role: m.role, gender: m.gender, input: m, memberIdx: idx };
     list.push(item);
     peopleForEval.push({ name: label, role: m.role, std, flip: flipAn, zwStd, zwFlip, useChartFlip: useCF });
@@ -1531,7 +1534,8 @@ function renderApartment(ev, family) {
     else if (fi.distBasis === "image") badges.push(`<span class="tag avoid">${T("比例基准：按整图（图边留白多时室内距离偏小，仅供参考；尽量把户型图裁到本户再上传）", "Scale: whole image (wide margins shrink room distances — crop the plan to the unit before uploading)")}</span>`);
     if (fi.doorInwardWarning === true) badges.push(`<span class="tag bad">${T("⚠ 门开向箭头疑似朝屋里，请拖回「户内朝外」", "⚠ Door arrow appears to point inward — drag it outward")}</span>`);
     if (fi.doorBalconyAngle != null && isFinite(fi.doorBalconyAngle)) badges.push(`<span class="tag">${T(`门阳夹角 ${Math.round(fi.doorBalconyAngle)}°`, `Door–balcony angle ${Math.round(fi.doorBalconyAngle)}°`)}</span>`);
-    if (badges.length) html += `<div class="prec-badges" role="note" aria-label="${esc(T("户型图标点精度", "Floorplan pin precision"))}">${badges.join("")}</div>`;
+    if (badges.length) html += `<div class="prec-badges" role="note" aria-label="${esc(T("户型图标点精度", "Floorplan pin precision"))}">${badges.join("")}</div>
+      <p class="hint" style="margin:2px 0 0;font-size:12px">${T("按最近一次「同步」记录：在户型图里拖动标点后，要再点一次同步才会更新。", "From the last Sync — after dragging pins on the floorplan, click Sync again to update these.")}</p>`;
   }
 
   const items = [];
@@ -1813,17 +1817,22 @@ function renderBazi(ev, family) {
     const fr = F.familyResults && F.familyResults[idx];
     const mr = mainKey() === "flip" ? fr : sr, or = mainKey() === "flip" ? sr : fr;   // 主看的、参考的
     const roleLabel = ROLE_LABELS[m.role] ? T(ROLE_LABELS[m.role][0], ROLE_LABELS[m.role][1]) : "";
-    const zwLine = m.zwStd
-      ? `<div style="margin-top:4px;color:var(--ink-2)"><b>${T("紫微：", "Zi Wei: ")}</b>${esc(m.zwStd.tianzhaiSummary)}</div>`
+    // 主看「南北对调」且勾了「对调栏也对调家人月令」时，卡片按月柱对调后的八字 / 紫微（第 3 步已选月柱对调的不再重复对调）
+    const useFlipMain = mainKey() === "flip" && !!st.useChartFlip && !!m.flip && m.flip !== m.std && m.sh !== "flip";
+    const mainAn = useFlipMain ? m.flip : m.std;
+    const mainZw = useFlipMain && m.zwFlip ? m.zwFlip : m.zwStd;
+    const flipNote = useFlipMain ? T("（月令已对调）", " (month flipped)") : "";
+    const zwLine = mainZw
+      ? `<div style="margin-top:4px;color:var(--ink-2)"><b>${T("紫微：", "Zi Wei: ")}</b>${esc(mainZw.tianzhaiSummary)}</div>`
       : `<div class="hint" style="margin-top:4px">${T("未填出生时间，仅按八字三柱合参", "No birth hour — 3-pillar BaZi only")}</div>`;
     return `<div class="fam-card">
       <div class="fh"><b>${esc(m.name)}</b><span class="pts">${esc(roleLabel)}</span></div>
-      <div>${T(`八字日主 <b>${CAL.STEMS[m.std.dm]}${CAL.elName(m.std.dmEl)}</b>（${strength(m.std)}）· 喜 <b>${m.std.fav.map(CAL.elName).join("、")}</b>`,
-               `Day Master <b>${CAL.STEMS_PY[m.std.dm]} (${CAL.elName(m.std.dmEl)}, ${strength(m.std)})</b> · fav. <b>${m.std.fav.map(CAL.elName).join(", ")}</b>`)}</div>
+      <div>${T(`八字日主 <b>${CAL.STEMS[mainAn.dm]}${CAL.elName(mainAn.dmEl)}</b>（${strength(mainAn)}）· 喜 <b>${mainAn.fav.map(CAL.elName).join("、")}</b>`,
+               `Day Master <b>${CAL.STEMS_PY[mainAn.dm]} (${CAL.elName(mainAn.dmEl)}, ${strength(mainAn)})</b> · fav. <b>${mainAn.fav.map(CAL.elName).join(", ")}</b>`)}${flipNote}</div>
       ${zwLine}
-      <div class="hint" style="margin-top:4px">${T("出生地：", "Born: ")}${esc(m.placeName)}${m.pillars.hour ? ` · ${T("时柱", "hour")} ${esc(CAL.gzText(m.pillars.hour))}` : ""}${m.south ? ` · ${T("八字按", "BaZi: ")}${esc(window.GEPBirth.southName(m.sh))}` : ""}</div>
+      <div class="hint" style="margin-top:4px">${T("出生地：", "Born: ")}${esc(m.placeName || "")}${m.pillars.hour ? ` · ${T("时柱", "hour")} ${esc(CAL.gzText(m.pillars.hour))}` : ""}${m.south ? ` · ${T("八字按", "BaZi: ")}${esc(window.GEPBirth.southName(m.sh))}` : ""}</div>
       ${m.hourEdge ? `<div class="error" style="font-size:12.5px;margin-top:3px">${T(`⚠ 离时辰交界约 ${m.hourEdge.dist} 分钟${m.hourEdge.src === "city" && m.hourEdge.spreadMin ? "，建议选到区县" : "，请核对出生时间"}`, `⚠ ${m.hourEdge.dist} min from an hour boundary${m.hourEdge.src === "city" && m.hourEdge.spreadMin ? " — pick the district" : " — double-check the time"}`)}</div>` : ""}
-      <div class="hint" style="margin-top:5px">${T(`有利方位（主看）：${dirsOf(m.std.fav, mainKey() === "flip" ? DIRS_FLIP : DIRS_STD)}`, `Helpful directions (main): ${dirsOf(m.std.fav, mainKey() === "flip" ? DIRS_FLIP : DIRS_STD)}`)}${mr ? ` · ${T("人宅配合", "fit")} <b>${signed(mr.totalPts)}</b>${or ? `${T(`（${methodName(otherKey())} `, ` (${methodName(otherKey()).toLowerCase()} `)}${signed(or.totalPts)}${T("）", ")")}` : ""}` : ""}</div>
+      <div class="hint" style="margin-top:5px">${T(`有利方位（主看）：${dirsOf(mainAn.fav, mainKey() === "flip" ? DIRS_FLIP : DIRS_STD)}`, `Helpful directions (main): ${dirsOf(mainAn.fav, mainKey() === "flip" ? DIRS_FLIP : DIRS_STD)}`)}${mr ? ` · ${T("人宅配合", "fit")} <b>${signed(mr.totalPts)}</b>${or ? `${T(`（${methodName(otherKey())} `, ` (${methodName(otherKey()).toLowerCase()} `)}${signed(or.totalPts)}${T("）", ")")}` : ""}` : ""}</div>
       <div style="margin-top:6px"><a href="mingli.html?m=${m.memberIdx}">${T("看这个人的命理和运势 →", "This person's birth chart & outlook →")}</a>${$("bRemember").checked ? "" : `<span class="hint">${T("（先勾选上面的“在这台设备上记住”，命理页才能带过去）", " (tick 'Remember on this device' above so the Birth chart page gets these details)")}</span>`}</div>
     </div>`;
   }).join("");
@@ -1850,14 +1859,21 @@ function renderBazi(ev, family) {
     return `<div class="bars">${a.score.map((v, e) => `<div class="bar"><span>${esc(CAL.elName(e))}</span><div class="track"><i style="width:${(v / max * 100).toFixed(1)}%"></i></div>
       <span class="val">${r1(v)}${a.fav.includes(e) ? `<span class="tag fav">${T("喜", "fav.")}</span>` : a.avoid.includes(e) ? `<span class="tag avoid">${T("忌", "avoid")}</span>` : ""}</span></div>`).join("")}</div>`;
   };
-  const analysis = (a, title) => `<div><div class="group-h">${title}</div>
+  // flipA：勾了「对调栏也对调家人月令」时南北对调那一栏用的八字（月柱对调）；没勾或一样时就是 a
+  const analysis = (a, title, flipA = a) => {
+    const fa = flipA || a, favDiff = fa !== a && [...fa.fav].sort().join() !== [...a.fav].sort().join();
+    const flipLbl = fa === a ? T("南北对调", "flipped")
+      : favDiff ? T(`南北对调（月令也对调，喜${fa.fav.map(CAL.elName).join("、")}）`, `flipped (month flipped too, fav. ${fa.fav.map(CAL.elName).join(", ")})`)
+      : T("南北对调（月令也对调）", "flipped (month flipped too)");
+    return `<div><div class="group-h">${title}</div>
       <p style="margin:4px 0 8px;font-size:14px">${T(`日主 <b>${CAL.STEMS[a.dm]}${CAL.elName(a.dmEl)}</b>，${strength(a)}（同我、生我的力量占 ${Math.round(a.share * 100)}%${a.deLing ? "，得令" : "，不得令"}），生在${a.season === "tropical" ? "热带（无冬夏）" : SEASON[a.season] + "季"}。`,
         `Day Master <b>${CAL.STEMS_PY[a.dm]} ${CAL.STEMS[a.dm]} (${CAL.elName(a.dmEl)})</b>, ${strength(a)} (support ${Math.round(a.share * 100)}%${a.deLing ? ", in season" : ", out of season"}), born in ${SEASON[a.season]}.`)}</p>
       ${bars(a)}
       <p style="margin:10px 0 0;font-size:14px">${T(`喜用神：<b>${a.fav.map(CAL.elName).join("、")}</b>${a.fav2.length ? "（次喜 " + a.fav2.map(CAL.elName).join("、") + "）" : ""}；忌：${a.avoid.map(CAL.elName).join("、")}`,
         `Favourable: <b>${a.fav.map(CAL.elName).join(", ")}</b>${a.fav2.length ? " (then " + a.fav2.map(CAL.elName).join(", ") + ")" : ""}; avoid: ${a.avoid.map(CAL.elName).join(", ")}`)}
       ${a.tiaohou != null ? `<br>${T(`调候：${a.localSeason ? "按出生地当地的季节，" : ""}生在${SEASON[a.season]}季，${a.localSeason ? "天气" : "八字"}偏${a.season === "winter" ? "寒" : "热"}，需要${CAL.elName(a.tiaohou)}${a.tiaohouConflict ? "（和喜用神有冲突，两者兼顾）" : ""}`, `Climate balance: ${a.localSeason ? "by the local season, " : ""}born in ${SEASON[a.season]}, ${a.localSeason ? "the weather was" : "the chart runs"} ${a.season === "winter" ? "cold" : "hot"} and needs ${CAL.elName(a.tiaohou)}${a.tiaohouConflict ? " (conflicts with the favourable elements — balance both)" : ""}`)}` : ""}</p>
-      <p class="hint" style="margin-top:6px">${T(`八字有利方位：不对调 ${dirsOf(a.fav, DIRS_STD)}；南北对调 ${dirsOf(a.fav, DIRS_FLIP)}`, `BaZi helpful directions: standard ${dirsOf(a.fav, DIRS_STD)}; flipped ${dirsOf(a.fav, DIRS_FLIP)}`)}</p></div>`;
+      <p class="hint" style="margin-top:6px">${T(`八字有利方位：不对调 ${dirsOf(a.fav, DIRS_STD)}；${flipLbl} ${dirsOf(fa.fav, DIRS_FLIP)}`, `BaZi helpful directions: standard ${dirsOf(a.fav, DIRS_STD)}; ${flipLbl} ${dirsOf(fa.fav, DIRS_FLIP)}`)}</p></div>`;
+  };
 
   const born = bz.input;
   const solar = bz.solarNote ? T(`真太阳时 ${new Date(bz.solarMs).toISOString().slice(11, 16)}（比钟表时间${bz.solarNote.diffMin >= 0 ? "快" : "慢"} ${Math.abs(bz.solarNote.diffMin)} 分钟）`,
@@ -1885,7 +1901,7 @@ function renderBazi(ev, family) {
       `${born.date}${born.noTime ? " (hour unknown — three pillars only)" : " " + born.time}, ${bz.placeName}${lngTxt}; lunar year ${(bz.zwLunar || bz.lunar).year}, ${lunar}, ${CAL.zodiac(P.year.branch)}${solar ? "; " + solar : ""}. Born after ${bz.prevJie.name} and before ${bz.nextJie.name}.`)}</p>
     ${near}
     <div style="margin-top:10px">${pillarTable(P, bz.sh === "flip")}</div>
-    <div class="lists2" style="margin-top:12px">${analysis(bz.std, T("五行和喜用神", "Elements and favourable elements"))}
+    <div class="lists2" style="margin-top:12px">${analysis(bz.std, T("五行和喜用神", "Elements and favourable elements"), st.useChartFlip && bz.flip && bz.flip !== bz.std && bz.sh !== "flip" ? bz.flip : bz.std)}
       ${bz.south ? southCompare(bz) : `<div class="note-box">${T("此人在北半球出生，八字和紫微不用考虑南半球的算法；下面“南北对调”一栏只把房子的方位对调。", "Born in the northern hemisphere, so the birth chart needs no southern-hemisphere method; the flipped column below only flips the home's directions.")}</div>`}</div>
     <h3>${esc(bz.name)} · ${T("紫微斗数命盘与阳宅合参", "Zi Wei Dou Shu Chart & Home Sectors")}</h3>
     ${renderZiweiBoard(bz.zwStd, bz)}
