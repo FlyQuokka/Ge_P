@@ -1,100 +1,146 @@
 {
-  "updated": "2026-12-20T05:05:41Z",
+  "updated": "2026-12-20T13:32:04Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 22,
-      "at": "2026-12-20T05:05:41Z",
-      "last_ok": "2026-12-20T05:05:41Z"
+      "n": 24,
+      "at": "2026-12-20T13:32:04Z",
+      "last_ok": "2026-12-20T13:32:04Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 21,
-      "at": "2026-12-20T05:05:41Z",
-      "last_ok": "2026-12-20T05:05:41Z"
+      "at": "2026-12-20T13:32:04Z",
+      "last_ok": "2026-12-20T13:32:04Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-20T05:05:41Z",
-      "last_ok": "2026-12-20T05:05:41Z"
+      "at": "2026-12-20T13:32:04Z",
+      "last_ok": "2026-12-20T13:32:04Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-20T05:05:41Z",
-      "last_ok": "2026-12-20T05:05:41Z"
+      "at": "2026-12-20T13:32:04Z",
+      "last_ok": "2026-12-20T13:32:04Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-20T05:05:41Z",
-      "last_ok": "2026-12-20T05:05:41Z"
+      "at": "2026-12-20T13:32:04Z",
+      "last_ok": "2026-12-20T13:32:04Z"
     },
     "boj": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-20T05:05:41Z",
-      "last_ok": "2026-12-20T05:05:41Z"
+      "at": "2026-12-20T13:32:04Z",
+      "last_ok": "2026-12-20T13:32:04Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-20T05:05:41Z",
-      "last_ok": "2026-12-20T05:05:41Z"
+      "at": "2026-12-20T13:32:04Z",
+      "last_ok": "2026-12-20T13:32:04Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-20T05:05:41Z",
-      "last_ok": "2026-12-20T05:05:41Z"
+      "at": "2026-12-20T13:32:04Z",
+      "last_ok": "2026-12-20T13:32:04Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-20T05:05:41Z",
-      "last_ok": "2026-12-20T05:05:41Z"
+      "at": "2026-12-20T13:32:04Z",
+      "last_ok": "2026-12-20T13:32:04Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-20T05:05:41Z",
-      "last_ok": "2026-12-20T05:05:41Z"
+      "at": "2026-12-20T13:32:04Z",
+      "last_ok": "2026-12-20T13:32:04Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-20T05:05:41Z",
-      "last_ok": "2026-12-20T05:05:41Z"
+      "at": "2026-12-20T13:32:04Z",
+      "last_ok": "2026-12-20T13:32:04Z"
     },
     "rbnz": {
       "ok": true,
       "n": 10,
-      "at": "2026-12-20T05:05:41Z",
-      "last_ok": "2026-12-20T05:05:41Z"
+      "at": "2026-12-20T13:32:04Z",
+      "last_ok": "2026-12-20T13:32:04Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-20T05:05:41Z",
-      "last_ok": "2026-12-20T05:05:41Z"
+      "at": "2026-12-20T13:32:04Z",
+      "last_ok": "2026-12-20T13:32:04Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-20T05:05:41Z",
-      "last_ok": "2026-12-20T05:05:41Z"
+      "at": "2026-12-20T13:32:04Z",
+      "last_ok": "2026-12-20T13:32:04Z"
     },
     "wto": {
       "ok": true,
       "n": 6,
-      "at": "2026-12-20T05:05:41Z",
-      "last_ok": "2026-12-20T05:05:41Z"
+      "at": "2026-12-20T13:32:04Z",
+      "last_ok": "2026-12-20T13:32:04Z"
     }
   },
   "items": [
+    {
+      "id": "we-63071a0aa765",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-20",
+      "title": "Border Guard Bangladesh deploys 132 platoons across nine districts amid deadly protests supporting former prime minister Sheikh Hasina's planned return from India.",
+      "url": "https://www.france24.com/en/live-news/20261220-bangladesh-deploys-security-personnel-after-protest-deaths",
+      "via": [
+        [
+          "AFP via France 24",
+          "https://www.france24.com/en/live-news/20261220-bangladesh-deploys-security-personnel-after-protest-deaths"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-20T13:32:04Z",
+      "k": "2026-12-20T13:32:04Z"
+    },
+    {
+      "id": "we-176715b1e489",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-20",
+      "title": "US intelligence believes Russia's military intelligence service, the GRU was behind the deadly explosions at the Serbian explosives factory in Barič according to a New York Times report.",
+      "url": "https://www.rferl.org/amp/serbia-explosives-russia-involvement-gru-intelligence/33924187.html",
+      "via": [
+        [
+          "rferl.org",
+          "https://www.rferl.org/amp/serbia-explosives-russia-involvement-gru-intelligence/33924187.html"
+        ]
+      ],
+      "topic": "Terrorism in Serbia · 2026 Barič explosions",
+      "topic_url": "https://en.wikipedia.org/wiki/Terrorism_in_Serbia",
+      "seen": "2026-12-20T13:32:04Z",
+      "k": "2026-12-20T13:32:04Z"
+    },
     {
       "id": "we-f02bc41dced8",
       "src": "wiki_en",
@@ -109,7 +155,7 @@
       "url": "https://aa.com.tr/en/middle-east/israeli-attacks-kill-8-palestinians-including-girl-injure-at-least-8-others-in-gaza/4164386",
       "via": [
         [
-          "Anadolu Agency",
+          "AFP via Anadolu Agency",
           "https://aa.com.tr/en/middle-east/israeli-attacks-kill-8-palestinians-including-girl-injure-at-least-8-others-in-gaza/4164386"
         ],
         [
@@ -119,26 +165,6 @@
       ],
       "topic": "Middle Eastern crisis · Gaza war",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-19T22:18:39Z",
-      "k": "2026-12-19T22:18:39Z"
-    },
-    {
-      "id": "we-6c31b5212284",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-19",
-      "title": "French Interior Minister Laurent Nuñez announces the arrest of 662 people and authorizes the use of tear gas to contain cost-of-living protests involving about 73,000 protesters in Paris and other cities such as Lyon and Marseille, amid the deployment of 70,000 security personnel.",
-      "url": "https://www.reuters.com/world/europe/french-cities-ramp-up-defences-concern-new-unrest-could-disrupt-christmas-2026-12-19/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/europe/french-cities-ramp-up-defences-concern-new-unrest-could-disrupt-christmas-2026-12-19/"
-        ]
-      ],
       "seen": "2026-12-19T22:18:39Z",
       "k": "2026-12-19T22:18:39Z"
     },
@@ -205,6 +231,32 @@
       "k": "2026-12-19T12:00:00Z"
     },
     {
+      "id": "we-a1ff85fb75b4",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-19",
+      "title": "French interior minister Laurent Nuñez announces the arrest of 662 people and authorizes the use of tear gas to contain cost-of-living protests and riots involving about 73,000 protesters in Paris, and other cities such as Lyon and Marseille, amid the deployment of 70,000 security personnel.",
+      "url": "https://www.france24.com/en/france/20261219-live-france-70-000-police-gendarmes-protests-october-17-unrest-demonstrations-cost-of-living-students",
+      "via": [
+        [
+          "AFP via France 24",
+          "https://www.france24.com/en/france/20261219-live-france-70-000-police-gendarmes-protests-october-17-unrest-demonstrations-cost-of-living-students"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/world/europe/french-cities-ramp-up-defences-concern-new-unrest-could-disrupt-christmas-2026-12-19/"
+        ]
+      ],
+      "topic": "2026 French civil unrest",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_French_civil_unrest",
+      "seen": "2026-12-20T13:32:04Z",
+      "k": "2026-12-19T12:00:00Z"
+    },
+    {
       "id": "we-7ecf8065687d",
       "src": "wiki_en",
       "lang": "en",
@@ -215,8 +267,12 @@
       "sec": "conflict",
       "d": "2026-12-19",
       "title": "At least 43 police officers and 24 protesters are injured as thousands of supporters of former Prime Minister Benjamin Netanyahu clash with police in Tel Aviv, Israel, blocking the Ayalon Highway, setting fire to a police vehicle, and throwing rocks and pyrotechnics during protests against the new government of Prime Minister Gadi Eisenkot.",
-      "url": "https://www.ynetnews.com/article/r1m3z2ezql",
+      "url": "https://apnews.com/article/israel-government-protest-eisenkot-netanyahu-arabs-e297850b3e5ef2697bd247180a929dd9",
       "via": [
+        [
+          "AP",
+          "https://apnews.com/article/israel-government-protest-eisenkot-netanyahu-arabs-e297850b3e5ef2697bd247180a929dd9"
+        ],
         [
           "Ynet",
           "https://www.ynetnews.com/article/r1m3z2ezql"
