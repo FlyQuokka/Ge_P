@@ -1,97 +1,97 @@
 {
-  "updated": "2026-12-20T01:08:01Z",
+  "updated": "2026-12-20T05:05:41Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 17,
-      "at": "2026-12-20T01:08:01Z",
-      "last_ok": "2026-12-20T01:08:01Z"
+      "n": 22,
+      "at": "2026-12-20T05:05:41Z",
+      "last_ok": "2026-12-20T05:05:41Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 21,
-      "at": "2026-12-20T01:08:01Z",
-      "last_ok": "2026-12-20T01:08:01Z"
+      "at": "2026-12-20T05:05:41Z",
+      "last_ok": "2026-12-20T05:05:41Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-20T01:08:01Z",
-      "last_ok": "2026-12-20T01:08:01Z"
+      "at": "2026-12-20T05:05:41Z",
+      "last_ok": "2026-12-20T05:05:41Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-20T01:08:01Z",
-      "last_ok": "2026-12-20T01:08:01Z"
+      "at": "2026-12-20T05:05:41Z",
+      "last_ok": "2026-12-20T05:05:41Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-20T01:08:01Z",
-      "last_ok": "2026-12-20T01:08:01Z"
+      "at": "2026-12-20T05:05:41Z",
+      "last_ok": "2026-12-20T05:05:41Z"
     },
     "boj": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-20T01:08:01Z",
-      "last_ok": "2026-12-20T01:08:01Z"
+      "at": "2026-12-20T05:05:41Z",
+      "last_ok": "2026-12-20T05:05:41Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-20T01:08:01Z",
-      "last_ok": "2026-12-20T01:08:01Z"
+      "at": "2026-12-20T05:05:41Z",
+      "last_ok": "2026-12-20T05:05:41Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-20T01:08:01Z",
-      "last_ok": "2026-12-20T01:08:01Z"
+      "at": "2026-12-20T05:05:41Z",
+      "last_ok": "2026-12-20T05:05:41Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-20T01:08:01Z",
-      "last_ok": "2026-12-20T01:08:01Z"
+      "at": "2026-12-20T05:05:41Z",
+      "last_ok": "2026-12-20T05:05:41Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-20T01:08:01Z",
-      "last_ok": "2026-12-20T01:08:01Z"
+      "at": "2026-12-20T05:05:41Z",
+      "last_ok": "2026-12-20T05:05:41Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-20T01:08:01Z",
-      "last_ok": "2026-12-20T01:08:01Z"
+      "at": "2026-12-20T05:05:41Z",
+      "last_ok": "2026-12-20T05:05:41Z"
     },
     "rbnz": {
       "ok": true,
       "n": 10,
-      "at": "2026-12-20T01:08:01Z",
-      "last_ok": "2026-12-20T01:08:01Z"
+      "at": "2026-12-20T05:05:41Z",
+      "last_ok": "2026-12-20T05:05:41Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-20T01:08:01Z",
-      "last_ok": "2026-12-20T01:08:01Z"
+      "at": "2026-12-20T05:05:41Z",
+      "last_ok": "2026-12-20T05:05:41Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-20T01:08:01Z",
-      "last_ok": "2026-12-20T01:08:01Z"
+      "at": "2026-12-20T05:05:41Z",
+      "last_ok": "2026-12-20T05:05:41Z"
     },
     "wto": {
       "ok": true,
       "n": 6,
-      "at": "2026-12-20T01:08:01Z",
-      "last_ok": "2026-12-20T01:08:01Z"
+      "at": "2026-12-20T05:05:41Z",
+      "last_ok": "2026-12-20T05:05:41Z"
     }
   },
   "items": [
@@ -117,8 +117,8 @@
           "https://www.aljazeera.com/news/2026/12/19/israeli-air-attack-on-central-gaza-kills-mother-and-her-teenage-daughter"
         ]
       ],
-      "topic": "Gaza war",
-      "topic_url": "https://en.wikipedia.org/wiki/Gaza_war",
+      "topic": "Middle Eastern crisis · Gaza war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-19T22:18:39Z",
       "k": "2026-12-19T22:18:39Z"
     },
@@ -205,6 +205,29 @@
       "k": "2026-12-19T12:00:00Z"
     },
     {
+      "id": "we-7ecf8065687d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-19",
+      "title": "At least 43 police officers and 24 protesters are injured as thousands of supporters of former Prime Minister Benjamin Netanyahu clash with police in Tel Aviv, Israel, blocking the Ayalon Highway, setting fire to a police vehicle, and throwing rocks and pyrotechnics during protests against the new government of Prime Minister Gadi Eisenkot.",
+      "url": "https://www.ynetnews.com/article/r1m3z2ezql",
+      "via": [
+        [
+          "Ynet",
+          "https://www.ynetnews.com/article/r1m3z2ezql"
+        ]
+      ],
+      "topic": "Protests against Gadi Eisenkot",
+      "topic_url": "https://en.wikipedia.org/wiki/Protests_against_Gadi_Eisenkot",
+      "seen": "2026-12-20T05:05:41Z",
+      "k": "2026-12-19T12:00:00Z"
+    },
+    {
       "id": "we-760133f07a55",
       "src": "wiki_en",
       "lang": "en",
@@ -229,6 +252,75 @@
       "topic": "2026 Bangladesh political violence",
       "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
       "seen": "2026-12-20T01:08:01Z",
+      "k": "2026-12-19T12:00:00Z"
+    },
+    {
+      "id": "we-60733addfbf2",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-19",
+      "title": "Saudi Arabia \"takes action\" against three vessels in Yemeni waters that it accused of smuggling arms to the Houthis.",
+      "url": "https://www.reuters.com/world/middle-east/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation-2026-12-19/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/middle-east/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation-2026-12-19/"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-20T05:05:41Z",
+      "k": "2026-12-19T12:00:00Z"
+    },
+    {
+      "id": "we-46bf5e2d51f7",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-19",
+      "title": "The Houthis attack three power stations in the Jazan Province, Saudi Arabia, including at Al Madaya.",
+      "url": "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-20T05:05:41Z",
+      "k": "2026-12-19T12:00:00Z"
+    },
+    {
+      "id": "we-3e672e5e5f63",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-19",
+      "title": "Seven people are killed and 20 are wounded by Saudi airstrikes in Sanaa, Houthi-controlled Yemen.",
+      "url": "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-20T05:05:41Z",
       "k": "2026-12-19T12:00:00Z"
     },
     {
@@ -453,6 +545,33 @@
       "k": "2026-12-18T12:00:00Z"
     },
     {
+      "id": "we-ea7d5d1f835f",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-18",
+      "title": "The United Nations Security Council agrees to begin a process to select a caretaker secretary general following continued deadlock.",
+      "url": "https://apnews.com/article/un-secretary-general-caretaker-guterres-cb05abe0f85a96b4f96c03bd8e9c9361",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/un-secretary-general-caretaker-guterres-cb05abe0f85a96b4f96c03bd8e9c9361"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/world/china/un-pick-caretaker-chief-after-no-deal-secretary-general-diplomat-says-2026-12-18/"
+        ]
+      ],
+      "topic": "2026 United Nations Secretary-General selection",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_United_Nations_Secretary-General_selection",
+      "seen": "2026-12-20T05:05:41Z",
+      "k": "2026-12-18T12:00:00Z"
+    },
+    {
       "id": "we-d8db95838051",
       "src": "wiki_en",
       "lang": "en",
@@ -559,6 +678,8 @@
           "https://www.reuters.com/world/asia-pacific/iran-investigates-shooting-that-killed-four-friday-prayers-2026-12-18/"
         ]
       ],
+      "topic": "2026 Hajiabad mosque shooting",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Hajiabad_mosque_shooting",
       "seen": "2026-12-19T02:19:48Z",
       "k": "2026-12-18T12:00:00Z"
     },

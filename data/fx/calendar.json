@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T05:09:59Z",
+  "updated": "2026-12-20T04:57:40Z",
   "note": "央行议息决定的公布时间（UTC）。RBA、Fed、ECB 来自各自官网的会议日程；PBOC 是 LPR，按每月 20 日推算（approx）。",
   "events": [
     {
@@ -198,6 +198,12 @@
       "bank": "PBOC",
       "date": "2027-12-20",
       "utc": "2027-12-20T01:00:00Z",
+      "approx": true
+    },
+    {
+      "bank": "PBOC",
+      "date": "2028-01-20",
+      "utc": "2028-01-20T01:00:00Z",
       "approx": true
     }
   ]
