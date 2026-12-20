@@ -1,100 +1,170 @@
 {
-  "updated": "2026-12-20T18:36:27Z",
+  "updated": "2026-12-20T22:33:41Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 30,
-      "at": "2026-12-20T18:36:27Z",
-      "last_ok": "2026-12-20T18:36:27Z"
+      "n": 33,
+      "at": "2026-12-20T22:33:41Z",
+      "last_ok": "2026-12-20T22:33:41Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 21,
-      "at": "2026-12-20T18:36:27Z",
-      "last_ok": "2026-12-20T18:36:27Z"
+      "at": "2026-12-20T22:33:41Z",
+      "last_ok": "2026-12-20T22:33:41Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-20T18:36:27Z",
-      "last_ok": "2026-12-20T18:36:27Z"
+      "at": "2026-12-20T22:33:41Z",
+      "last_ok": "2026-12-20T22:33:41Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-20T18:36:27Z",
-      "last_ok": "2026-12-20T18:36:27Z"
+      "at": "2026-12-20T22:33:41Z",
+      "last_ok": "2026-12-20T22:33:41Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-20T18:36:27Z",
-      "last_ok": "2026-12-20T18:36:27Z"
+      "at": "2026-12-20T22:33:41Z",
+      "last_ok": "2026-12-20T22:33:41Z"
     },
     "boj": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-20T18:36:27Z",
-      "last_ok": "2026-12-20T18:36:27Z"
+      "at": "2026-12-20T22:33:41Z",
+      "last_ok": "2026-12-20T22:33:41Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-20T18:36:27Z",
-      "last_ok": "2026-12-20T18:36:27Z"
+      "at": "2026-12-20T22:33:41Z",
+      "last_ok": "2026-12-20T22:33:41Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-20T18:36:27Z",
-      "last_ok": "2026-12-20T18:36:27Z"
+      "at": "2026-12-20T22:33:41Z",
+      "last_ok": "2026-12-20T22:33:41Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-20T18:36:27Z",
-      "last_ok": "2026-12-20T18:36:27Z"
+      "at": "2026-12-20T22:33:41Z",
+      "last_ok": "2026-12-20T22:33:41Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-20T18:36:27Z",
-      "last_ok": "2026-12-20T18:36:27Z"
+      "at": "2026-12-20T22:33:41Z",
+      "last_ok": "2026-12-20T22:33:41Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-20T18:36:27Z",
-      "last_ok": "2026-12-20T18:36:27Z"
+      "at": "2026-12-20T22:33:41Z",
+      "last_ok": "2026-12-20T22:33:41Z"
     },
     "rbnz": {
       "ok": true,
       "n": 10,
-      "at": "2026-12-20T18:36:27Z",
-      "last_ok": "2026-12-20T18:36:27Z"
+      "at": "2026-12-20T22:33:41Z",
+      "last_ok": "2026-12-20T22:33:41Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-20T18:36:27Z",
-      "last_ok": "2026-12-20T18:36:27Z"
+      "at": "2026-12-20T22:33:41Z",
+      "last_ok": "2026-12-20T22:33:41Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-20T18:36:27Z",
-      "last_ok": "2026-12-20T18:36:27Z"
+      "at": "2026-12-20T22:33:41Z",
+      "last_ok": "2026-12-20T22:33:41Z"
     },
     "wto": {
       "ok": true,
       "n": 6,
-      "at": "2026-12-20T18:36:27Z",
-      "last_ok": "2026-12-20T18:36:27Z"
+      "at": "2026-12-20T22:33:41Z",
+      "last_ok": "2026-12-20T22:33:41Z"
     }
   },
   "items": [
+    {
+      "id": "we-5c6fa3ca4709",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-20",
+      "title": "One person is killed and 23 others are injured in a shooting shortly after an Hezbollah-organized anti-government protest against plans for the disarmament of Hezbollah in Beirut, Lebanon. A suspect is arrested by the Lebanese Armed Forces.",
+      "url": "https://www.aljazeera.com/news/2026/12/20/hezbollah-rallies-near-government-hq-as-lebanon-power-struggle-intensifies",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/20/hezbollah-rallies-near-government-hq-as-lebanon-power-struggle-intensifies"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · 2026 Lebanon war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-20T22:33:41Z",
+      "k": "2026-12-20T22:33:41Z"
+    },
+    {
+      "id": "we-442cd5abbc75",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-20",
+      "title": "Nine Bangladeshi commercial banks suspend digital banking services amid cyberattack fears, following reported attacks on three banks, one of which lost Tk 1.3 million. BGD e-Gov CIRT reported that AI agents had been used in attacks on the National Data Centre and other systems.",
+      "url": "https://thefinancialexpress.com.bd/national/tk-1m-disappears-from-bdbl-account-amid-cyber-scare",
+      "via": [
+        [
+          "The Financial Express",
+          "https://thefinancialexpress.com.bd/national/tk-1m-disappears-from-bdbl-account-amid-cyber-scare"
+        ],
+        [
+          "Times of Bangladesh",
+          "https://tob.news/cyberattack-fears-grip-banking-sector-as-major-banks-suspend-digital-services/"
+        ]
+      ],
+      "seen": "2026-12-20T22:33:41Z",
+      "k": "2026-12-20T22:33:41Z"
+    },
+    {
+      "id": "we-2e8f4f37a9df",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-20",
+      "title": "Five people are killed and twelve others are injured in several Russian drone attacks in Zaporizhzhia, Ukraine.",
+      "url": "https://www.pravda.com.ua/eng/news/2026/12/20/8068637/",
+      "via": [
+        [
+          "Ukrainska Pravda",
+          "https://www.pravda.com.ua/eng/news/2026/12/20/8068637/"
+        ]
+      ],
+      "topic": "Russo-Ukrainian war · Zaporizhzhia strikes",
+      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
+      "seen": "2026-12-20T22:33:41Z",
+      "k": "2026-12-20T22:33:41Z"
+    },
     {
       "id": "we-d379ee9c7235",
       "src": "wiki_en",
@@ -109,33 +179,10 @@
       "url": "https://milano.repubblica.it/en/news/2026/12/20/news/brescia_van_crashes_into_stationary_lorry_on_the_a4_three_dead_and_nine_injured-425812360/",
       "via": [
         [
-          "La Reppublica",
+          "La Repubblica",
           "https://milano.repubblica.it/en/news/2026/12/20/news/brescia_van_crashes_into_stationary_lorry_on_the_a4_three_dead_and_nine_injured-425812360/"
         ]
       ],
-      "seen": "2026-12-20T18:36:27Z",
-      "k": "2026-12-20T18:36:27Z"
-    },
-    {
-      "id": "we-5f02170d1c34",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-20",
-      "title": "Two people are killed and several other are injured in a shooting shortly after an Hezbollah-organized anti-government protest in Beirut, Lebanon. A suspect is arrested by the Lebanese Armed Forces.",
-      "url": "https://www.al-monitor.com/originals/2026/12/two-killed-after-hezbollah-stages-largest-anti-government-rally-yet-beirut",
-      "via": [
-        [
-          "Al-Monitor",
-          "https://www.al-monitor.com/originals/2026/12/two-killed-after-hezbollah-stages-largest-anti-government-rally-yet-beirut"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · 2026 Lebanon war",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-20T18:36:27Z",
       "k": "2026-12-20T18:36:27Z"
     },
@@ -357,6 +404,29 @@
       "topic": "Terrorism in Serbia · 2026 Barič explosions",
       "topic_url": "https://en.wikipedia.org/wiki/Terrorism_in_Serbia",
       "seen": "2026-12-20T18:36:27Z",
+      "k": "2026-12-19T12:00:00Z"
+    },
+    {
+      "id": "we-a63b0fba4aaf",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-19",
+      "title": "Four Pakistani nationals are killed and two others are injured in an attack in Darkas, Sistan and Baluchestan province, Iran.",
+      "url": "https://www.dawn.com/news/2052591",
+      "via": [
+        [
+          "Dawn",
+          "https://www.dawn.com/news/2052591"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Insurgency in Sistan and Balochistan",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-20T22:33:41Z",
       "k": "2026-12-19T12:00:00Z"
     },
     {
