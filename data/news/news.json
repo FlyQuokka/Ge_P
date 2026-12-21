@@ -1,97 +1,97 @@
 {
-  "updated": "2026-12-21T05:43:15Z",
+  "updated": "2026-12-21T09:13:15Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
       "n": 24,
-      "at": "2026-12-21T05:43:15Z",
-      "last_ok": "2026-12-21T05:43:15Z"
+      "at": "2026-12-21T09:13:15Z",
+      "last_ok": "2026-12-21T09:13:15Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 21,
-      "at": "2026-12-21T05:43:15Z",
-      "last_ok": "2026-12-21T05:43:15Z"
+      "n": 22,
+      "at": "2026-12-21T09:13:15Z",
+      "last_ok": "2026-12-21T09:13:15Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-21T05:43:15Z",
-      "last_ok": "2026-12-21T05:43:15Z"
+      "at": "2026-12-21T09:13:15Z",
+      "last_ok": "2026-12-21T09:13:15Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-21T05:43:15Z",
-      "last_ok": "2026-12-21T05:43:15Z"
+      "at": "2026-12-21T09:13:15Z",
+      "last_ok": "2026-12-21T09:13:15Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-21T05:43:15Z",
-      "last_ok": "2026-12-21T05:43:15Z"
+      "at": "2026-12-21T09:13:15Z",
+      "last_ok": "2026-12-21T09:13:15Z"
     },
     "boj": {
       "ok": true,
-      "n": 6,
-      "at": "2026-12-21T05:43:15Z",
-      "last_ok": "2026-12-21T05:43:15Z"
+      "n": 5,
+      "at": "2026-12-21T09:13:15Z",
+      "last_ok": "2026-12-21T09:13:15Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-21T05:43:15Z",
-      "last_ok": "2026-12-21T05:43:15Z"
+      "at": "2026-12-21T09:13:15Z",
+      "last_ok": "2026-12-21T09:13:15Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-21T05:43:15Z",
-      "last_ok": "2026-12-21T05:43:15Z"
+      "at": "2026-12-21T09:13:15Z",
+      "last_ok": "2026-12-21T09:13:15Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-21T05:43:15Z",
-      "last_ok": "2026-12-21T05:43:15Z"
+      "at": "2026-12-21T09:13:15Z",
+      "last_ok": "2026-12-21T09:13:15Z"
     },
     "boe": {
       "ok": true,
       "n": 25,
-      "at": "2026-12-21T05:43:15Z",
-      "last_ok": "2026-12-21T05:43:15Z"
+      "at": "2026-12-21T09:13:15Z",
+      "last_ok": "2026-12-21T09:13:15Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-21T05:43:15Z",
-      "last_ok": "2026-12-21T05:43:15Z"
+      "at": "2026-12-21T09:13:15Z",
+      "last_ok": "2026-12-21T09:13:15Z"
     },
     "rbnz": {
       "ok": true,
       "n": 10,
-      "at": "2026-12-21T05:43:15Z",
-      "last_ok": "2026-12-21T05:43:15Z"
+      "at": "2026-12-21T09:13:15Z",
+      "last_ok": "2026-12-21T09:13:15Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-21T05:43:15Z",
-      "last_ok": "2026-12-21T05:43:15Z"
+      "at": "2026-12-21T09:13:15Z",
+      "last_ok": "2026-12-21T09:13:15Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-21T05:43:15Z",
-      "last_ok": "2026-12-21T05:43:15Z"
+      "at": "2026-12-21T09:13:15Z",
+      "last_ok": "2026-12-21T09:13:15Z"
     },
     "wto": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-21T05:43:15Z",
-      "last_ok": "2026-12-21T05:43:15Z"
+      "at": "2026-12-21T09:13:15Z",
+      "last_ok": "2026-12-21T09:13:15Z"
     }
   },
   "items": [
@@ -116,7 +116,27 @@
       "k": "2026-12-23T12:00:00Z"
     },
     {
-      "id": "we-6935bb1882a7",
+      "id": "wz-40ca3126cd0b",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-21",
+      "title": "菲律宾总统小费迪南德·马科斯提名维森特·索托（英语：Tito Sotto）任菲律宾副总统。",
+      "url": "https://www.reuters.com/world/asia-pacific/philippines-marcos-nominates-vicente-sotto-vice-president-2026-12-21/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/asia-pacific/philippines-marcos-nominates-vicente-sotto-vice-president-2026-12-21/"
+        ]
+      ],
+      "seen": "2026-12-21T09:13:15Z",
+      "k": "2026-12-21T09:13:15Z"
+    },
+    {
+      "id": "we-b02a00e3548e",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -125,12 +145,16 @@
       ],
       "sec": "politics",
       "d": "2026-12-21",
-      "title": "Philippine president Bongbong Marcos Jr. nominates Senate president pro tempore Tito Sotto as the Vice President of the Philippines.",
+      "title": "Philippine president Bongbong Marcos nominates Senate president pro tempore Tito Sotto as the vice president of the Philippines to replace Sara Duterte, who was removed from office after being convicted by impeachment over unexplained wealth.",
       "url": "https://www.rappler.com/philippines/marcos-picks-vicente-tito-sotto-vice-president/",
       "via": [
         [
           "Rappler",
           "https://www.rappler.com/philippines/marcos-picks-vicente-tito-sotto-vice-president/"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/world/asia-pacific/philippines-marcos-nominates-vicente-sotto-vice-president-2026-12-21/"
         ]
       ],
       "topic": "2026 Philippine vice presidential confirmation",
