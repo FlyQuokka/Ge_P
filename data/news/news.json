@@ -1,100 +1,120 @@
 {
-  "updated": "2026-12-20T22:33:41Z",
+  "updated": "2026-12-21T02:20:14Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 33,
-      "at": "2026-12-20T22:33:41Z",
-      "last_ok": "2026-12-20T22:33:41Z"
+      "n": 22,
+      "at": "2026-12-21T02:20:14Z",
+      "last_ok": "2026-12-21T02:20:14Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 21,
-      "at": "2026-12-20T22:33:41Z",
-      "last_ok": "2026-12-20T22:33:41Z"
+      "n": 20,
+      "at": "2026-12-21T02:20:14Z",
+      "last_ok": "2026-12-21T02:20:14Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-20T22:33:41Z",
-      "last_ok": "2026-12-20T22:33:41Z"
+      "at": "2026-12-21T02:20:14Z",
+      "last_ok": "2026-12-21T02:20:14Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-20T22:33:41Z",
-      "last_ok": "2026-12-20T22:33:41Z"
+      "at": "2026-12-21T02:20:14Z",
+      "last_ok": "2026-12-21T02:20:14Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-20T22:33:41Z",
-      "last_ok": "2026-12-20T22:33:41Z"
+      "at": "2026-12-21T02:20:14Z",
+      "last_ok": "2026-12-21T02:20:14Z"
     },
     "boj": {
       "ok": true,
-      "n": 7,
-      "at": "2026-12-20T22:33:41Z",
-      "last_ok": "2026-12-20T22:33:41Z"
+      "n": 6,
+      "at": "2026-12-21T02:20:14Z",
+      "last_ok": "2026-12-21T02:20:14Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-20T22:33:41Z",
-      "last_ok": "2026-12-20T22:33:41Z"
+      "at": "2026-12-21T02:20:14Z",
+      "last_ok": "2026-12-21T02:20:14Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-20T22:33:41Z",
-      "last_ok": "2026-12-20T22:33:41Z"
+      "at": "2026-12-21T02:20:14Z",
+      "last_ok": "2026-12-21T02:20:14Z"
     },
     "site": {
       "ok": true,
-      "n": 8,
-      "at": "2026-12-20T22:33:41Z",
-      "last_ok": "2026-12-20T22:33:41Z"
+      "n": 7,
+      "at": "2026-12-21T02:20:14Z",
+      "last_ok": "2026-12-21T02:20:14Z"
     },
     "boe": {
       "ok": true,
-      "n": 26,
-      "at": "2026-12-20T22:33:41Z",
-      "last_ok": "2026-12-20T22:33:41Z"
+      "n": 25,
+      "at": "2026-12-21T02:20:14Z",
+      "last_ok": "2026-12-21T02:20:14Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-20T22:33:41Z",
-      "last_ok": "2026-12-20T22:33:41Z"
+      "at": "2026-12-21T02:20:14Z",
+      "last_ok": "2026-12-21T02:20:14Z"
     },
     "rbnz": {
       "ok": true,
       "n": 10,
-      "at": "2026-12-20T22:33:41Z",
-      "last_ok": "2026-12-20T22:33:41Z"
+      "at": "2026-12-21T02:20:14Z",
+      "last_ok": "2026-12-21T02:20:14Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-20T22:33:41Z",
-      "last_ok": "2026-12-20T22:33:41Z"
+      "at": "2026-12-21T02:20:14Z",
+      "last_ok": "2026-12-21T02:20:14Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-20T22:33:41Z",
-      "last_ok": "2026-12-20T22:33:41Z"
+      "at": "2026-12-21T02:20:14Z",
+      "last_ok": "2026-12-21T02:20:14Z"
     },
     "wto": {
       "ok": true,
-      "n": 6,
-      "at": "2026-12-20T22:33:41Z",
-      "last_ok": "2026-12-20T22:33:41Z"
+      "n": 4,
+      "at": "2026-12-21T02:20:14Z",
+      "last_ok": "2026-12-21T02:20:14Z"
     }
   },
   "items": [
+    {
+      "id": "rate-4a78cc71a3bf",
+      "src": "site",
+      "kind": "rate",
+      "lang": "both",
+      "cat": [
+        "cb",
+        "finance"
+      ],
+      "bank": "EA",
+      "dec": true,
+      "d": "2026-12-23",
+      "title": "欧洲央行加息 25 个基点：存款利率 2.50% → 2.75%",
+      "title_en": "European Central Bank raises the deposit facility rate by 25 basis points: 2.50% → 2.75%",
+      "sum": "日期是新利率生效的那天（公布一般早一两天）。数据：国际清算银行 BIS 等，见利率页。",
+      "sum_en": "The date is when the new rate took effect (usually a day or two after the announcement). Data: BIS and others, see the interest rates page.",
+      "url": "rates.html",
+      "seen": "2026-12-21T02:20:14Z",
+      "k": "2026-12-23T12:00:00Z"
+    },
     {
       "id": "we-5c6fa3ca4709",
       "src": "wiki_en",
@@ -278,6 +298,75 @@
       "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
       "seen": "2026-12-20T13:32:04Z",
       "k": "2026-12-20T13:32:04Z"
+    },
+    {
+      "id": "we-b0e90550b3c6",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-20",
+      "title": "Saudi airstrikes kill four people in Hodeidah Governorate and one person in Sanaa, Houthi-controlled Yemen.",
+      "url": "https://www.newarab.com/news/yemens-houthis-attack-lpg-firm-saudi-port-jeddah",
+      "via": [
+        [
+          "The New Arab",
+          "https://www.newarab.com/news/yemens-houthis-attack-lpg-firm-saudi-port-jeddah"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-21T02:20:14Z",
+      "k": "2026-12-20T12:00:00Z"
+    },
+    {
+      "id": "we-706ef2f81940",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-20",
+      "title": "Five Palestinians are killed in Israeli shelling on areas of the Gaza Strip, in a violation of the ceasefire agreement signed in October 2025.",
+      "url": "https://www.aljazeera.com/news/2026/12/20/israeli-attacks-kill-4-in-gaza-as-eisenkot-continues-netanyahus-policies",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/20/israeli-attacks-kill-4-in-gaza-as-eisenkot-continues-netanyahus-policies"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Gaza war · Israeli bombing of the Gaza Strip, Israeli war crimes",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-21T02:20:14Z",
+      "k": "2026-12-20T12:00:00Z"
+    },
+    {
+      "id": "we-5462a043558f",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-20",
+      "title": "The Houthis attack a liquefied petroleum gas company in Jeddah, Saudi Arabia.",
+      "url": "https://www.newarab.com/news/yemens-houthis-attack-lpg-firm-saudi-port-jeddah",
+      "via": [
+        [
+          "The New Arab",
+          "https://www.newarab.com/news/yemens-houthis-attack-lpg-firm-saudi-port-jeddah"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-21T02:20:14Z",
+      "k": "2026-12-20T12:00:00Z"
     },
     {
       "id": "un_en-e1ff6c3f9e19",
@@ -4626,321 +4715,6 @@
       "k": "2026-12-13T23:50:00Z"
     },
     {
-      "id": "we-cf1045de607f",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "sports",
-      "d": "2026-12-13",
-      "title": "In badminton, Danish player Anders Antonsen and Chinese player Wang Zhiyi win their second BWF World Tour Finals men's and women's singles titles, respectively, in Hangzhou, China, defeating Indonesian player Alwi Farhan and Chinese player Chen Yufei.",
-      "url": "https://www.afp.com/en/denmarks-antonsen-chinas-wang-win-season-ending-badminton-titles",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/denmarks-antonsen-chinas-wang-win-season-ending-badminton-titles"
-        ]
-      ],
-      "topic": "2026 BWF World Tour Finals",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_BWF_World_Tour_Finals",
-      "seen": "2026-12-13T22:21:50Z",
-      "k": "2026-12-13T22:21:50Z"
-    },
-    {
-      "id": "we-9df8685d06c0",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-13",
-      "title": "Moldova's unrecognized separatist region of Transnistria holds presidential elections. The only two approved candidates are deputy prime minister Vitali Neagu and parliament member Vadim Kravchuk.",
-      "url": "https://www.reuters.com/world/separatist-moldovan-region-voting-new-leader-2026-12-13/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/separatist-moldovan-region-voting-new-leader-2026-12-13/"
-        ]
-      ],
-      "topic": "2026 Transnistrian presidential election",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Transnistrian_presidential_election",
-      "seen": "2026-12-13T22:21:50Z",
-      "k": "2026-12-13T22:21:50Z"
-    },
-    {
-      "id": "we-7f70bfddfa67",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-13",
-      "title": "An Indonesian Bell-412EP military helicopter crashes during a training exercise, killing six soldiers and injuring one other.",
-      "url": "https://www.channelnewsasia.com/asia/indonesia-helicopter-crash-military-kills-six-6713311",
-      "via": [
-        [
-          "AFP via CNA",
-          "https://www.channelnewsasia.com/asia/indonesia-helicopter-crash-military-kills-six-6713311"
-        ]
-      ],
-      "seen": "2026-12-13T22:21:50Z",
-      "k": "2026-12-13T22:21:50Z"
-    },
-    {
-      "id": "we-0cf03d008088",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-13",
-      "title": "A drone attack kills six soldiers and injures four others in Ábrego, Norte de Santander Department, Colombia. Separate attacks in Bolívar and Nariño departments injure eleven additional people, including five civilians.",
-      "url": "https://www.afp.com/en/six-soldiers-killed-drone-attack-colombia-army",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/six-soldiers-killed-drone-attack-colombia-army"
-        ]
-      ],
-      "topic": "Colombian conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Colombian_conflict",
-      "seen": "2026-12-13T22:21:50Z",
-      "k": "2026-12-13T22:21:50Z"
-    },
-    {
-      "id": "we-75891bbe5e3c",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-13",
-      "title": "Twelve people are killed and two others are seriously injured after a minibus collides head-on with a bus on the Mombasa–Nairobi Expressway, Kenya.",
-      "url": "https://english.news.cn/20261213/ba6c7b5bd0bb49dea4454b6b8ce28adb/c.html",
-      "via": [
-        [
-          "Xinhua",
-          "https://english.news.cn/20261213/ba6c7b5bd0bb49dea4454b6b8ce28adb/c.html"
-        ]
-      ],
-      "seen": "2026-12-13T13:35:49Z",
-      "k": "2026-12-13T13:35:49Z"
-    },
-    {
-      "id": "we-1cecd11304c6",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-13",
-      "title": "Serbia begins three days of national mourning for the victims of the explosions at the Prva Iskra munitions factory in Barič, Belgrade.",
-      "url": "https://www.channelstv.com/2026/12/13/serbia-holds-national-mourning-after-factory-blasts-kill-11-injure-nearly-1800/",
-      "via": [
-        [
-          "AFP via Channels TV",
-          "https://www.channelstv.com/2026/12/13/serbia-holds-national-mourning-after-factory-blasts-kill-11-injure-nearly-1800/"
-        ]
-      ],
-      "topic": "2026 Barič explosions",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bari%C4%8D_explosions",
-      "seen": "2026-12-13T13:35:49Z",
-      "k": "2026-12-13T13:35:49Z"
-    },
-    {
-      "id": "wz-b0f10b02dd72",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-13",
-      "title": "德涅斯特河沿岸举行2026年德涅斯特河沿岸总统选举（英语：2026 Transnistrian presidential election），仅有的两名候选人分别是副总理维塔利·涅亚古（英语：Vitali Neagu）和议员瓦迪姆·克拉夫丘克（俄语：Кравчук, Вадим Викторович），维塔利·尼亚古（英语：Vitali Neagu）当选。",
-      "url": "https://www.rbc.ru/politics/14/12/2026/6b1f9c44976af4f86a780f55",
-      "via": [
-        [
-          "РБК",
-          "https://www.rbc.ru/politics/14/12/2026/6b1f9c44976af4f86a780f55"
-        ],
-        [
-          "Коммерсантъ",
-          "https://www.kommersant.ru/doc/9165199"
-        ]
-      ],
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-13T12:00:00Z"
-    },
-    {
-      "id": "we-8c4647567ecc",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-13",
-      "title": "An explosion at an underground coal mine in Kulti in West Bengal, India, leaves either one or two workers dead. More than 50 others are believed trapped.",
-      "url": "https://apnews.com/article/india-coal-mine-blast-workers-trapped-bengal-304b8e98350fbb9a80dd95726b3e0b69",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/india-coal-mine-blast-workers-trapped-bengal-304b8e98350fbb9a80dd95726b3e0b69"
-        ],
-        [
-          "BBC News",
-          "https://www.bbc.com/news/articles/cm2klej1zw49o"
-        ]
-      ],
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-13T12:00:00Z"
-    },
-    {
-      "id": "we-772253289820",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "health",
-      "d": "2026-12-13",
-      "title": "The government of Ecuador declares a 90-day nationwide state of emergency in relation to widespread flooding associated with El Niño. Meanwhile, education officials announce the moving of the 2027 end of the school year from February to January 8.",
-      "url": "https://www.euronews.com/2026/12/14/ecuador-declares-90-day-national-emergency-over-el-nino-related-storm-damage",
-      "via": [
-        [
-          "AFP via Euronews",
-          "https://www.euronews.com/2026/12/14/ecuador-declares-90-day-national-emergency-over-el-nino-related-storm-damage"
-        ]
-      ],
-      "topic": "2026–2027 El Niño event",
-      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-13T12:00:00Z"
-    },
-    {
-      "id": "we-66e311f6125d",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-13",
-      "title": "At least nineteen people are killed after an under construction building collapsed in Bukavu, Democratic Republic of the Congo.",
-      "url": "https://english.news.cn/20261214/afcb2c4020cb4db9b3998cdb9ea9c917/c.html",
-      "via": [
-        [
-          "Xinhua",
-          "https://english.news.cn/20261214/afcb2c4020cb4db9b3998cdb9ea9c917/c.html"
-        ]
-      ],
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-13T12:00:00Z"
-    },
-    {
-      "id": "we-3c3a044aa50f",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-13",
-      "title": "At least 12 people, including an Ansar member, are injured after over 200 crude bombs explode during clashes between Bangladesh Nationalist Party and Awami League supporters in Madaripur and Shariatpur District, Bangladesh.",
-      "url": "https://en.prothomalo.com/bangladesh/politics/a416ucnb6d",
-      "via": [
-        [
-          "Prothom Alo",
-          "https://en.prothomalo.com/bangladesh/politics/a416ucnb6d"
-        ]
-      ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-13T12:00:00Z"
-    },
-    {
-      "id": "we-1d58208ccd2b",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-13",
-      "title": "At least 61 people are killed, 121 others are injured, and 44 are reportedly trapped after a earthquake strikes Xiji County, Ningxia, China.",
-      "url": "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/"
-        ]
-      ],
-      "topic": "2026 Huining earthquake",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Huining_earthquake",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-13T12:00:00Z"
-    },
-    {
-      "id": "we-036bb67ba2b1",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-13",
-      "title": "Fourteen people are killed and eleven others are injured in an attack by gunmen at a residence in Padilla, Cauca Department, Colombia. No group has claimed responsibility for the massacre.",
-      "url": "https://www.afp.com/en/surging-guerrilla-violence-leaves-20-dead-colombia",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/surging-guerrilla-violence-leaves-20-dead-colombia"
-        ]
-      ],
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-13T12:00:00Z"
-    },
-    {
-      "id": "un_zh-6eae95ffa7b0",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-13T12:00:00Z",
-      "d": "2026-12-13",
-      "title": "古特雷斯对塞尔维亚军工厂爆炸事故造成人员伤亡表示哀悼",
-      "sum": "联合国秘书长古特雷斯周日通过发言人发表声明，对塞尔维亚首都贝尔格莱德附近一座军工厂发生爆炸、造成重大人员伤亡表示深切悲痛，并向遇难者家属以及塞尔维亚人民和政府致以诚挚慰问。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143352",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-13T12:00:00Z"
-    },
-    {
-      "id": "un_en-e7de6cd8265e",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-13T12:00:00Z",
-      "d": "2026-12-13",
-      "title": "Treating malnutrition, one child at a time in central Haiti",
-      "sum": "Around the village of Cange, Haiti, the hills are thick with vegetation, but greenery does not fill a plate.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168986",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-13T12:00:00Z"
-    },
-    {
       "id": "snb-db1f34bdbbdb",
       "src": "snb",
       "lang": "en",
@@ -5912,76 +5686,6 @@
       "url": "https://www.bankofengland.co.uk/letter/2026/asset-purchase-facility-november-2026",
       "seen": "2026-12-15T04:25:37Z",
       "k": "2026-11-10T12:00:00Z"
-    },
-    {
-      "id": "boc-539e907647ee",
-      "src": "boc",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "bank": "CA",
-      "t": "2026-11-05T16:00:19Z",
-      "d": "2026-11-05",
-      "title": "Joint Statement of the Government of Canada and the Bank of Canada on the Renewal of the Monetary Policy Framework",
-      "sum": "The Government and the Bank agree that monetary policy must work to promote the economic and financial well-being of Canadians. We also agree that the best way monetary policy can do this is by keeping inflation low…",
-      "url": "https://www.bankofcanada.ca/2026/11/joint-statement-of-the-government-of-canada-and-the-bank-of-canada-on-the-renewal-of-the-monetary-policy-framework-2026/",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-11-05T16:00:19Z"
-    },
-    {
-      "id": "rate-875f8d21747f",
-      "src": "site",
-      "kind": "rate",
-      "lang": "both",
-      "cat": [
-        "cb",
-        "finance"
-      ],
-      "bank": "GB",
-      "dec": true,
-      "d": "2026-11-05",
-      "title": "英格兰银行加息 25 个基点：银行利率 3.75% → 4.00%",
-      "title_en": "Bank of England raises the Bank Rate by 25 basis points: 3.75% → 4.00%",
-      "sum": "日期是新利率生效的那天（公布一般早一两天）。数据：国际清算银行 BIS 等，见利率页。",
-      "sum_en": "The date is when the new rate took effect (usually a day or two after the announcement). Data: BIS and others, see the interest rates page.",
-      "url": "rates.html",
-      "seen": "2026-12-12T00:00:00Z",
-      "k": "2026-11-05T12:00:00Z"
-    },
-    {
-      "id": "boe-26d3012260db",
-      "src": "boe",
-      "lang": "en",
-      "cat": [
-        "cb",
-        "finance"
-      ],
-      "bank": "GB",
-      "dec": true,
-      "t": "2026-11-05T12:00:00Z",
-      "d": "2026-11-05",
-      "title": "Bank rate increased to 4% - November 2026 Monetary Policy Summary and Minutes",
-      "sum": "The Bank of England’s Monetary Policy Committee is responsible for making decisions about Bank Rate.",
-      "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-11-05T12:00:00Z"
-    },
-    {
-      "id": "rbnz-256547c572cf",
-      "src": "rbnz",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "bank": "NZ",
-      "t": "2026-11-05T11:00:00Z",
-      "d": "2026-11-05",
-      "title": "Reserve Bank files DCS disclosure charge against Westpac New Zealand Limited",
-      "sum": "The Reserve Bank of New Zealand – Te Pūtea Matua has filed a charge against Westpac New Zealand Limited in the District Court.",
-      "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/11/reserve-bank-files-dcs-disclosure-charge-against-westpac-new-zealand-limited",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-11-05T11:00:00Z"
     }
   ]
 }
