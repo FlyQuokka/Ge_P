@@ -3,7 +3,11 @@
      计算在 assets/analog.js（window.GEPAnalog）。
      数据：data/stocks/weekly.json（股票页那些指数和股票的周收盘价，新浪财经、腾讯财经）、weekly.json 里的 shiller（标普 500 1871 年起的月度数据，开放数据）、
      data/stocks/rates.json（各国央行的月度政策利率，国际清算银行 BIS；“背景因素”只作对照，不算进相似度）。
-     设置只存在这个浏览器里（ge_p_compare），不会上传。 -->
+     2026-12-21 起最上面可以选类别（切到那个类别时才下载）：
+       房价 data/longrun/national.csv、cities.csv；国债 data/bonds/monthly.csv；
+       利率 data/rates/monthly.csv、au_mortgage.csv；黄金原油汇率 data/commodities/monthly.csv、fx_monthly.csv。
+       利率、收益率、利差按“百分点”比（analog.js 的 mode "level"），其他按涨跌幅比。
+     设置只存在这个浏览器里（ge_p_compare，每个类别各记一份），不会上传。 -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -93,6 +97,21 @@
   .ov-hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
   .msg { font-size: 13.5px; color: var(--attn); margin-top: 10px; }
   .msg:empty { display: none; }
+  /* 资产类别：一排分段按钮，窄屏自动换行（不会横向溢出） */
+  .cat-seg {
+    display: flex; flex-wrap: wrap; gap: 3px; width: fit-content; max-width: 100%;
+    padding: 3px; margin: 0 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2);
+  }
+  .cat-seg button {
+    flex: 1 1 auto; font: inherit; font-size: 13px; font-weight: 600; padding: 5px 12px; border: 0; border-radius: 7px;
+    background: transparent; color: var(--ink-2); cursor: pointer; white-space: nowrap; transition: background .12s, color .12s;
+  }
+  .cat-seg button:hover { color: var(--ink); }
+  .cat-seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1), 0 0 0 1px var(--border); }
+  .cat-seg button:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 1px; }
+  .sym-meta { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 10px 0 0; overflow-wrap: anywhere; }
+  .sym-meta b { color: var(--ink-2); font-weight: 600; }
+  .sym-meta[hidden] { display: none; }
 
   /* ---------- 结果 ---------- */
   .verdict { font-size: 16px; line-height: 1.6; margin: 0 0 12px; }
@@ -174,6 +193,9 @@
     .tile .v { font-size: 18px; }
     .verdict { font-size: 15px; }
     .row { gap: 8px 12px; }
+    .cat-seg { width: 100%; }
+    #poolSel { max-width: 19.5em; }
+    .cat-seg button { padding: 5px 8px; font-size: 12.5px; }
   }
 
   /* ---------- 跨资产相关性矩阵 ---------- */
@@ -277,6 +299,13 @@
   <p class="sub" data-l="en">Pick a stretch of a chart, find the periods in history that looked most like it, and see what happened <b>after</b> them, then check how reliable this kind of comparison has been. History never repeats exactly, but its rhythm often rhymes. <b>Not financial advice.</b></p>
 
   <section class="card" id="setCard">
+    <div class="cat-seg" id="catSeg" role="group" aria-label="资产类别" data-en-aria-label="Asset class">
+      <button type="button" data-cat="stocks" aria-pressed="true" data-en="Stocks">股票指数</button>
+      <button type="button" data-cat="housing" aria-pressed="false" data-en="Housing">房价</button>
+      <button type="button" data-cat="bonds" aria-pressed="false" data-en="Bonds">国债</button>
+      <button type="button" data-cat="rates" aria-pressed="false" data-en="Rates">利率</button>
+      <button type="button" data-cat="macro" aria-pressed="false" data-en="Gold · Oil · FX">黄金·原油·汇率</button>
+    </div>
     <div class="row">
       <label><span data-en="Compare">对比</span> <select id="symSel" aria-label="品种" data-en-aria-label="Symbol"></select></label>
       <span class="grp">
@@ -286,6 +315,7 @@
       </span>
       <span class="seg" id="quickSeg" role="group" aria-label="最近一段" data-en-aria-label="Recent period"></span>
     </div>
+    <p class="sym-meta" id="symMeta" hidden></p>
     <div class="ov" id="ov"></div>
     <div class="ov-hint" data-en="Drag on the chart above to pick a period, or drag the shaded part to move it. Blue marks are the similar periods found in this symbol's own history.">在上面的长期走势图上拖动可以选时段，拖动灰色那块可以移动它。蓝色是在它自己的历史里找到的相似时期。</div>
     <div class="row opts">
@@ -341,6 +371,7 @@
     <h3 data-en="Interest rates (for comparison only)">利率背景（只作对照）</h3>
     <ul id="facRate"></ul>
     <p class="note" id="facRateNote"></p>
+    <div id="facNotIn">
     <h3 data-en="Not included">没有放进来的</h3>
     <ul data-l="zh">
       <li><b>资金流向</b>（外资买卖、融资余额、新开户数）：这几个市场没有统一的、每天能免费下载又不用登录的官方数据（比如韩国交易所的数据只能在它的网页上一次一次下载，沪深港通每天的净买入 2024 年 8 月起不再公布），所以没有放进来。</li>
@@ -350,6 +381,7 @@
       <li><b>Money flows</b> (foreign buying and selling, margin debt, new accounts): these markets have no consistent official source that can be downloaded free every day without logging in (Korea Exchange data can only be downloaded one file at a time on its website, and daily net buying through the China–Hong Kong Stock Connect has not been published since August 2024), so they are left out.</li>
       <li><b>Policies and events</b> (rescue buying, short-selling bans, tariffs and so on): each one is different and can't be turned into numbers that can be matched against history and checked, so they are not scored.</li>
     </ul>
+    </div>
   </section>
 
   <section class="card corr" id="corrCard" aria-labelledby="corrTitle">
@@ -384,6 +416,7 @@
         <li><b>平时</b>：同一批历史里随便哪一天之后同样长的时间的涨跌。相似时期之后的结果只有明显不同于平时，才说明这次的走势有参考价值。</li>
         <li><b>随机对照</b>：把历史换成同样长度、同样平均涨跌和波动的随机走势，再找一遍。几千段里挑最像的，随机走势也常常能有 80%–90% 的相似度，所以“很像”本身并不说明什么。</li>
         <li><b>综合可信度</b>：看三项检验——① 真实历史里最像的一段比随机走势里最像的高 3 个百分点以上；② 相似时期之后上涨的比例和平时明显不同（90% 可信范围不包括平时的比例）；③ 在“准不准”的检验里，这个方法比一直猜同一个方向好（猜对的比例高 5 个百分点以上，或者判断“跌”之后明显更差）。三项都通过是“较高”，② 加上另外一项是“中”，其他都是“低”。“较高”也只是说历史上的规律比较清楚，不是预测。</li>
+        <li><b>房价、国债、利率、黄金原油汇率</b>（最上面选类别）：房价是季度数据，其他是月度数据，一段里至少要有 12 个数据点（季度数据就是至少 3 年）。利率、国债收益率、利差和房贷利率可以是 0 或负数，所以不按涨跌幅比，而是直接比水平，“之后”是升降了多少个百分点（pp，1 pp = 100 bp），随机对照也换成逐月加减的随机走势；房价、黄金、原油、汇率和股票一样按涨跌幅比。来源不同的两段数据只有在重叠的时期核对过一致才接在一起（见选中那条下面的说明）；数据中间有缺口时只用最近连续的一段，不在缺口里硬连直线。</li>
         <li><b>利率背景</b>：国际清算银行（BIS）整理的各国央行政策利率，每月一个数。某一天的利率周期 = 那天以前最后一个完整月份的利率和 12 个月以前比：升 0.25 个百分点以上算加息周期，降 0.25 以上算降息周期，否则算利率不变。美股用美联储，A 股用中国人民银行，港股用香港金管局（1998 年 9 月起），日股、韩股（包括美国上市的 ADR）用日本银行、韩国银行（1999 年 5 月起），欧股 1999 年起用欧洲央行，以前用德国央行（CAC 40 用法国央行）。最近一两个月还没公布时，沿用最新公布的数（最多 3 个月）。日本 1999–2000、2001–2006、2013–2016 年这几段时间央行没有具体的利率目标（管的是资金量），BIS 没有数，这些时候显示“—”。利率只作对照，不影响相似度、“之后”的统计和综合可信度。</li>
       </ol>
       <ol data-l="en">
@@ -396,6 +429,7 @@
         <li><b>Usual</b>: the move over the same length of time after any day in the same history. Only if the similar periods were followed by something clearly different from usual does today's pattern tell you anything.</li>
         <li><b>Random check</b>: the history is replaced with random paths of the same length, average change and volatility, and searched again. Picking the best of thousands, random paths often reach 80–90% similarity too, so “very similar” alone means little.</li>
         <li><b>Overall confidence</b>: three checks. ① The best real match is at least 3 points more similar than the best random path. ② The share of similar periods that rose afterwards is clearly different from usual (its 90% range leaves out the usual share). ③ In the track-record check, the method beat always guessing the same direction (right at least 5 points more often, or clearly worse results after its “down” calls). All three is “fairly high”, ② plus one other is “medium”, anything else is “low”. Even “fairly high” only means the past pattern was fairly consistent; it is not a forecast.</li>
+        <li><b>Housing, bonds, rates, gold, oil and FX</b> (pick a category at the top): house prices are quarterly and the rest monthly, and a period needs at least 12 data points (so at least 3 years for quarterly data). Policy rates, bond yields, spreads and mortgage rates can be zero or negative, so they are compared by level rather than percentage change: “after” is the change in percentage points (pp; 1 pp = 100 bp), and the random check uses random paths that add or subtract each month. House prices, gold, oil and FX are compared by percentage change, like stocks. Two sources are only joined into one series if they agree where they overlap (see the note under the selected series); where the data has gaps, only the latest unbroken stretch is used rather than drawing a straight line across the gap.</li>
         <li><b>Interest rates</b>: central-bank policy rates compiled by the Bank for International Settlements (BIS), one number a month. The rate cycle on a given day compares the last full month before it with 12 months earlier: up 0.25 points or more is hiking, down 0.25 or more is cutting, otherwise on hold. US stocks use the Federal Reserve, China A-shares the People's Bank of China, Hong Kong the Hong Kong Monetary Authority (from September 1998), Japanese and Korean stocks (including US-listed ADRs) the Bank of Japan and the Bank of Korea (from May 1999), and European stocks the European Central Bank from 1999 and the Bundesbank before that (the Banque de France for the CAC 40). When the last month or two aren't published yet, the latest published number is used (up to 3 months). In 1999–2000, 2001–2006 and 2013–2016 the Bank of Japan had no specific rate target (it targeted the amount of money instead) and the BIS has no number, so those times show “—”. Rates are for comparison only; they don't change the similarity, the “after” statistics or the overall confidence.</li>
       </ol>
     </details>
@@ -407,18 +441,26 @@
     <p data-l="zh"><b>数据</b>：指数和个股是日 K 线取每周最后一个收盘价（和<a href="stocks.html">股票页</a>是同一份数据：每天从<a href="https://finance.sina.com.cn/" target="_blank" rel="noopener">新浪财经</a>、<a href="https://gu.qq.com/" target="_blank" rel="noopener">腾讯财经</a>（港股）下载，较早的历史是 2026 年 12 月从<a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">东方财富</a>下载的；按拆股、送转调整，不按分红调整；日、韩、欧的个股是美国上市的 ADR，美元价）。
     标普 500 在 1986 年以前、以及“扣除通胀”的那条，用的是 <a href="https://shillerdata.com/" target="_blank" rel="noopener">Robert Shiller</a> 整理的月度数据（月平均价，经 <a href="https://github.com/datasets/s-and-p-500" target="_blank" rel="noopener">datasets/s-and-p-500</a> 以公共领域许可发布）；1957 年以前是标普 500 的前身指数。
     政策利率是<a href="https://data.bis.org/topics/CBPOL" target="_blank" rel="noopener">国际清算银行（BIS）</a>公开的各国央行政策利率（WS_CBPOL，月度）。
+    <b>房价</b>：全国指数和欧元区城市、北京是 BIS 住宅价格指数；美国城市是<a href="https://www.fhfa.gov/data/hpi" target="_blank" rel="noopener">美国联邦住房金融局（FHFA）</a>都会区指数；澳洲城市是澳洲统计局（ABS）季度中位价，较早的年度中位价来自 Abelson（2004），只在核对一致时接上。
+    <b>国债</b>：10 年期是经 FRED 下载的 OECD 月平均，最近几个月接各国收益率曲线（美国财政部、德国央行、英格兰银行、日本财务省、中债、澳洲储备银行）每日数的月平均；2 年、30 年和利差都用每日数的月平均。
+    <b>利率</b>：和<a href="rates.html">利率页</a>同一份数据（BIS 政策利率月平均、欧洲央行存款利率，较早的美国、英国来自 NBER 经 FRED；澳洲房贷利率是澳洲储备银行表 F5）。
+    <b>黄金、原油</b>是世界银行的月平均价格（美元）；<b>汇率</b>是 BIS 的月平均汇率（澳元/美元 = 1 ÷ “1 美元换多少澳元”）。
     每天由 GitHub Actions 自动更新。所有计算都在你的浏览器里完成，不会把你的选择发到任何地方。</p>
     <p data-l="en"><b>Data</b>: indices and stocks use the last daily close of each week (the same data as the <a href="stocks.html">Stocks page</a>: downloaded daily from <a href="https://finance.sina.com.cn/" target="_blank" rel="noopener">Sina Finance</a> and <a href="https://gu.qq.com/" target="_blank" rel="noopener">Tencent Finance</a> (Hong Kong), with older history downloaded from <a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">East Money</a> in December 2026; adjusted for splits and bonus shares but not dividends; Japanese, Korean and European stocks are US-listed ADRs priced in US dollars).
     The S&amp;P 500 before 1986, and the inflation-adjusted series, use <a href="https://shillerdata.com/" target="_blank" rel="noopener">Robert Shiller</a>'s monthly data (monthly average prices, published in the public domain by <a href="https://github.com/datasets/s-and-p-500" target="_blank" rel="noopener">datasets/s-and-p-500</a>); before 1957 it is the S&amp;P 500's predecessor index.
     Policy rates are the central-bank policy rates published by the <a href="https://data.bis.org/topics/CBPOL" target="_blank" rel="noopener">Bank for International Settlements (BIS)</a> (WS_CBPOL, monthly).
+    <b>Housing</b>: national indices, euro-area cities and Beijing are BIS residential property price indices; US cities are <a href="https://www.fhfa.gov/data/hpi" target="_blank" rel="noopener">FHFA</a> metro indices; Australian cities are ABS quarterly median prices, with Abelson (2004) annual medians before that joined on only where they agree.
+    <b>Bonds</b>: 10-year yields are OECD monthly averages via FRED, with the latest months taken from each country's daily yield curve (US Treasury, Bundesbank, Bank of England, Japan's Ministry of Finance, ChinaBond, RBA); 2-year, 30-year and spreads use monthly averages of the daily curves.
+    <b>Rates</b>: the same data as the <a href="rates.html">Rates page</a> (BIS policy rates as monthly averages, the ECB deposit rate, early US and UK rates from NBER via FRED; the Australian mortgage rate is RBA table F5).
+    <b>Gold and oil</b> are World Bank monthly average prices (US$); <b>FX</b> are BIS monthly averages (AUD/USD = 1 ÷ “Australian dollars per US dollar”).
     Updated daily by GitHub Actions. Everything is worked out in your browser; your choices are not sent anywhere.</p>
     <p><span data-en="Data is checked and updated daily by GitHub Actions · last checked: ">数据由 GitHub Actions 每天自动检查更新 · 上次检查：</span><span id="lastChecked">—</span></p>
   </footer>
 </main>
 <script src="assets/apply_lang.js?v=1"></script>
 
-<script src="assets/analog.js?v=2"></script>
+<script src="assets/analog.js?v=3"></script>
 <script src="assets/tradedays.js?v=1"></script>
-<script src="assets/pages/compare.js?v=4"></script>
+<script src="assets/pages/compare.js?v=5"></script>
 </body>
 </html>

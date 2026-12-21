@@ -13,6 +13,13 @@
 //   8. 检验：在这只自己的历史里每隔一段时间假装站在那一天，只用那天以前的数据找相似时期、判断之后的涨跌，再和真实结果对比。
 //      页面给了 opt.cycleOf（利率周期：降息 / 加息 / 不变）时，同时检验“只用利率周期相同的相似时期”判断得准不准。
 // 相似度只用历史价格；利率只在页面上作背景对照和检验，不算进相似度。不是预测，更不是投资建议。
+//
+// 两种序列（2026-12-21 加入，给房价、国债、利率、黄金原油汇率用）：
+//   mode "log"（默认）：价格、指数。存对数价格，“之后”是涨跌幅（exp(差) − 1）。
+//   mode "level"：利率、收益率、利差、房贷利率（可以是 0 或负数）。存原来的数，“之后”是变化了多少个百分点（差）。
+//   info.minPts：一段里至少要几个真实数据点（默认 20；月度、季度数据可以用 12）。
+//   明确传了 info.mode 的序列，用自己的数据间隔（info.step）算平均涨跌和波动、取样、做随机对照；
+//   股票页原有的序列不传 mode，算法和以前一模一样（包括标普 500 扣除通胀那条月度序列）。
 
 (function () {
   "use strict";
@@ -31,21 +38,28 @@
   // ------------------------------------------------------------
   //  info.dense：从这一天起数据是 info.step 天一个点（默认 7，周线）；之前是 info.pre 天一个点（默认 30.4，月线）
   function makeSeries(id, points, info) {
-    const pts = points.filter(p => p[1] > 0 && isFinite(p[1]));
+    const level = !!info && info.mode === "level";
+    const pts = points.filter(p => level ? Number.isFinite(p[1]) : p[1] > 0 && isFinite(p[1]));
+    const tf = level ? v => v : Math.log;
     const d0 = pts[0][0], last = pts[pts.length - 1][0], n = last - d0 + 1;
     const g = new Float32Array(n);
     for (let i = 0; i < pts.length - 1; i++) {
-      const [da, ca] = pts[i], [db, cb] = pts[i + 1], la = Math.log(ca), lb = Math.log(cb);
+      const [da, ca] = pts[i], [db, cb] = pts[i + 1], la = tf(ca), lb = tf(cb);
       for (let d = da; d < db; d++) g[d - d0] = la + (lb - la) * (d - da) / (db - da);
     }
-    g[n - 1] = Math.log(pts[pts.length - 1][1]);
-    const o = Object.assign({ dense: d0, step: 7, pre: 30.4 }, info || {});
-    // 周涨跌的平均和标准差（随机对照用）
+    g[n - 1] = tf(pts[pts.length - 1][1]);
+    const o = Object.assign({ dense: d0, step: 7, pre: 30.4, mode: "log", minPts: MINPTS }, info || {});
+    // 用自己的数据间隔（只给明确传了 mode 的序列）；股票页原有的序列仍按每周（7 天）
+    const own = !!info && info.mode != null && (level || o.step > 7);
+    const ms = own ? Math.max(7, Math.round(o.step)) : 7;
+    // 每个间隔涨跌（level：变化）的平均和标准差（随机对照用）
     let s = 0, s2 = 0, k = 0;
-    for (let d = Math.max(d0, o.dense) + 7; d <= last; d += 7) { const r = g[d - d0] - g[d - 7 - d0]; s += r; s2 += r * r; k++; }
+    for (let d = Math.max(d0, o.dense) + ms; d <= last; d += ms) { const r = g[d - d0] - g[d - ms - d0]; s += r; s2 += r * r; k++; }
     const mu = k ? s / k : 0, sd = k > 1 ? Math.sqrt(Math.max(0, s2 / k - mu * mu)) : 0.02;
-    return Object.assign(o, { id, d0, last, n, g, mu, sd });
+    return Object.assign(o, { id, d0, last, n, g, mu, sd, ms, own });
   }
+  // 两个点之间的变化：level = 差（百分点），log = 涨跌幅
+  const diffOf = (ser, y1, y0) => ser.mode === "level" ? y1 - y0 : Math.exp(y1 - y0) - 1;
 
   // 这一段 [s, e] 里大概有几个真实的数据点
   function nativePts(ser, s, e) {
@@ -108,7 +122,8 @@
     const L = b - a, lv = {}, amp = {};
     for (const m of multi ? [1, 2, 4] : [1]) {
       if (lvMax && m > lvMax) continue;
-      if (!inRange(ser, b - m * L, b) || nativePts(ser, b - m * L, b) < MINPTS) continue;
+      const eps = ser.step > 7 ? 0.05 : 0;
+      if (!inRange(ser, b - m * L, b) || nativePts(ser, b - m * L, b) + eps < (ser.minPts || MINPTS)) continue;
       const f = new Float32Array(N + NSEG), am = feat(ser, b, m * L, f);
       if (am < 0) continue;
       lv[m] = f; amp[m] = am;
@@ -129,19 +144,23 @@
       const ser = pool[si];
       for (const sc of opt.scales) {
         const L = W * sc, ctx = L * Math.max(...levels);
-        const step = Math.max(7, L / (opt.stepDiv || 50));
+        // 取样间隔：至少一个数据间隔（季度数据不必每 7 天取一次）；股票页原有的序列 ms = 7，和以前一样
+        const step = Math.max(ser.ms || 7, L / (opt.stepDiv || 50));
+        const minPts = ser.minPts || MINPTS;
         let eMax = ser.last;
         if (opt.endMax != null) eMax = Math.min(eMax, opt.endMax);
         for (let e = ser.d0 + ctx; e <= eMax; e += step) {
           // 不能和目标那一段在时间上重叠（同一时期的其他市场也不算“历史”）
           if (!opt.before && e > opt.a && e - L < opt.b) continue;
-          if (nativePts(ser, e - L, e) < MINPTS) continue;
+          const eps = ser.step > 7 ? 0.05 : 0;
+          if (nativePts(ser, e - L, e) + eps < minPts) continue;
           let score = 0, ok = true, r = {};
           for (const m of levels) {
             const am = feat(ser, e, L * m, f[m]);
             if (am < 0) { ok = false; break; }
             r[m] = sim(lv[m], f[m]);
-            if (m === 1 && opt.amp) r.ampF = Math.sqrt(Math.exp(-0.8 * Math.abs(Math.log(am / tAmp[1]))));
+            // 振幅都大于 0（feat 已经跳过了几乎不动的段，包括利率长期不变的时期）
+            if (m === 1 && opt.amp) r.ampF = am > 0 && tAmp[1] > 0 ? Math.sqrt(Math.exp(-0.8 * Math.abs(Math.log(am / tAmp[1])))) : 0;
           }
           if (!ok) continue;
           for (const m of levels) score += W_LEVEL[m] * r[m];
@@ -185,7 +204,7 @@
     const out = new Float32Array(NF), y0 = at(ser, e), lim = Math.min(ser.last, cut == null ? Infinity : cut);
     for (let j = 0; j < NF; j++) {
       const d = e + len * j / (NF - 1);
-      out[j] = d <= lim + 0.5 ? Math.exp(at(ser, d) - y0) - 1 : NaN;
+      out[j] = d <= lim + 0.5 ? diffOf(ser, at(ser, d), y0) : NaN;
     }
     return out;
   }
@@ -206,9 +225,9 @@
   function baseRate(pool, H, endMax, cut) {
     const rs = [];
     for (const ser of pool) {
-      const lim = Math.min(ser.last, cut == null ? Infinity : cut), step = Math.max(7, H / 25);
+      const lim = Math.min(ser.last, cut == null ? Infinity : cut), step = Math.max(ser.ms || 7, H / 25);
       const from = Math.max(ser.d0, ser.dense);
-      for (let e = from; e + H <= lim && (endMax == null || e <= endMax); e += step) rs.push(Math.exp(at(ser, e + H) - at(ser, e)) - 1);
+      for (let e = from; e + H <= lim && (endMax == null || e <= endMax); e += step) rs.push(diffOf(ser, at(ser, e + H), at(ser, e)));
     }
     if (rs.length < 20) return null;
     return { n: rs.length, up: rs.filter(r => r > 0).length / rs.length, med: quant(rs, 0.5), q25: quant(rs, 0.25), q75: quant(rs, 0.75) };
@@ -231,7 +250,7 @@
         ser, id: ser.id, e: c.e, s: c.e - c.L, L: c.L, sc: c.sc, score: c.score,
         lv: { 1: c.r[1], 2: c.r[2], 4: c.r[4] },
         dir: dirAgree(tSer, b, T.L, ser, c.e, c.L),
-        ret: Math.exp(at(ser, c.e) - at(ser, c.e - c.L)) - 1,
+        ret: diffOf(ser, at(ser, c.e), at(ser, c.e - c.L)),
         fut, done, fret: done ? fut[NF - 1] : null
       };
     });
@@ -269,9 +288,19 @@
       const gauss = () => { let u = 0, v = 0; while (!u) u = rand(); v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
       const fake = pool.map(ser => {
         const pts = [];
-        let c = 100;
-        for (let d = Math.max(ser.d0, ser.dense); d <= ser.last; d += 7) { pts.push([d, c]); c *= Math.exp(ser.mu + ser.sd * gauss()); }
-        return pts.length > 30 ? makeSeries(ser.id, pts) : null;   // 随机走势全是周线
+        if (!ser.own) {
+          let c = 100;
+          for (let d = Math.max(ser.d0, ser.dense); d <= ser.last; d += 7) { pts.push([d, c]); c *= Math.exp(ser.mu + ser.sd * gauss()); }
+          return pts.length > 30 ? makeSeries(ser.id, pts) : null;   // 随机走势全是周线
+        }
+        // 明确传了 mode 的序列：按自己的数据间隔；level 是从 0 开始逐步加减（利率可以变成负数），log 是逐步乘
+        const S = Math.max(7, Math.round(ser.step)), lv = ser.mode === "level";
+        let c = lv ? 0 : 100;
+        for (let d = Math.max(ser.d0, ser.dense); d <= ser.last; d += S) {
+          pts.push([d, c]);
+          if (lv) c += ser.mu + ser.sd * gauss(); else c *= Math.exp(ser.mu + ser.sd * gauss());
+        }
+        return pts.length >= (ser.minPts || MINPTS) + 2 ? makeSeries(ser.id, pts, { mode: ser.mode, step: S, minPts: ser.minPts }) : null;
       }).filter(Boolean);
       const col = collector();
       scan(T, fake, Object.assign({}, opt, { before: false, endMax: null, a: Infinity, b: -Infinity }), col.add);   // 随机走势不用避开目标那一段
@@ -315,7 +344,7 @@
             const fr = fp.map(x => x.r);
             if (fr.length >= 5) {
               const upShare = fr.filter(r => r > 0).length / fr.length, med = quant(fr, 0.5);
-              const actual = Math.exp(at(tSer, b + H) - at(tSer, b)) - 1;
+              const actual = diffOf(tSer, at(tSer, b + H), at(tSer, b));
               const row = { b, upShare, med, actual, sim: picked[0].score };
               // 利率周期（页面给了 cycleOf 才算）：只看和这一天利率周期相同的相似时期，至少 3 段才判断
               const g = opt.cycleOf ? opt.cycleOf(tSer.id, b) : null;
@@ -368,12 +397,12 @@
     };
   }
 
-  // 画图用：一段的对数价格（n 个等距点）
+  // 画图用：一段的对数价格（level 序列是原来的数；n 个等距点）
   function path(ser, s, e, n) {
     const out = new Float64Array(n);
     for (let i = 0; i < n; i++) out[i] = at(ser, s + (e - s) * i / (n - 1));
     return out;
   }
 
-  window.GEPAnalog = { DAY, N, NF, MINPTS, dayOf, isoOf, makeSeries, nativePts, inRange, at, path, search, randomBaseline, walkForward, wilson, quant };
+  window.GEPAnalog = { DAY, N, NF, MINPTS, dayOf, isoOf, makeSeries, diffOf, nativePts, inRange, at, path, search, randomBaseline, walkForward, wilson, quant };
 })();

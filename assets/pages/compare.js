@@ -5,7 +5,38 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const LOCALE = GEP.en ? "en-AU" : "zh-CN";
 const getJson = p => fetch(p, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
-const pctS = (r, dp = 1) => r == null || !isFinite(r) ? "—" : (r > 0 ? "+" : "") + (r * 100).toFixed(dp) + "%";
+// 当前结果的序列类型：log = 价格、指数（涨跌幅，%）；level = 利率、收益率、利差（变化了多少个百分点，pp）
+let MODE = "log";
+const ppS = r => (Math.abs(r) < 0.005 ? "0.00" : (r > 0 ? "+" : "") + r.toFixed(2)) + " pp";
+const bpS = r => r == null || !isFinite(r) ? "—" : (Math.round(r * 100) > 0 ? "+" : "") + Math.round(r * 100) + " bp";
+const pctS = (r, dp = 1) => r == null || !isFinite(r) ? "—" : MODE === "level" ? ppS(r) : (r > 0 ? "+" : "") + (r * 100).toFixed(dp) + "%";
+// 中文里的涨跌用词（level 序列说“升 / 降”）；英文的 rose / fell / up / down 两种都通用
+const ZW = () => MODE === "level" ? { up: "上行", dn: "下行", u: "升", d: "降", ud: "升降" } : { up: "上涨", dn: "下跌", u: "涨", d: "跌", ud: "涨跌" };
+
+// 读 CSV：空格子 = null；支持带引号的格子；去掉 \r。每份文件只下载一次（几个类别共用），下载失败下次再试
+const TXT = {};
+const fetchText = p => TXT[p] || (TXT[p] = fetch(p, { cache: "no-cache" }).then(r => r.ok ? r.text() : null).catch(() => null)
+  .then(t => { if (t == null) delete TXT[p]; return t; }));
+function parseCSV(text) {
+  const rows = [];
+  let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+    else if (c !== "\r") f += c;
+  }
+  if (f !== "" || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.length > 1 || r[0].trim() !== "");
+}
+function csvTable(text) {
+  const rows = text ? parseCSV(text) : [], head = (rows.shift() || []).map(h => h.trim());
+  return { head, rows, ix: name => head.indexOf(name) };
+}
+const numOf = s => { if (s == null) return null; const t = String(s).trim(); if (t === "") return null; const v = Number(t); return Number.isFinite(v) ? v : null; };
 const ud = r => r > 0 ? "up" : r < 0 ? "dn" : "";
 const chg = (r, dp = 1) => `<span class="${ud(r)}">${pctS(r, dp)}</span>`;
 const share = p => p == null ? "—" : Math.round(p * 100) + "%";
@@ -28,24 +59,74 @@ const KEY = "ge_p_compare";
 const HS = [[91, "3 个月", "3 months"], [182, "半年", "6 months"], [365, "1 年", "1 year"], [730, "2 年", "2 years"], [1095, "3 年", "3 years"], [1826, "5 年", "5 years"]];
 const QUICK = [[182, "半年", "6M"], [365, "1年", "1Y"], [730, "2年", "2Y"], [1095, "3年", "3Y"], [1826, "5年", "5Y"], [3652, "10年", "10Y"]];
 const SCALES = [0.67, 0.8, 1, 1.25, 1.5];
-const DEF = { sym: "^GSPC", a: null, b: null, pool: "idx", h: 365, stretch: true, multi: true, amp: false, before: true, corrW: 60 };
+// 月度（国债、利率、黄金原油汇率）和季度（房价）数据的“之后看多久”和“最近一段”
+const HS_M = [[182, "半年", "6 months"], [365, "1 年", "1 year"], [730, "2 年", "2 years"], [1095, "3 年", "3 years"], [1826, "5 年", "5 years"], [3652, "10 年", "10 years"]];
+const HS_Q = [[365, "1 年", "1 year"], [730, "2 年", "2 years"], [1095, "3 年", "3 years"], [1826, "5 年", "5 years"], [3652, "10 年", "10 years"]];
+const QUICK_M = [[365, "1年", "1Y"], [730, "2年", "2Y"], [1095, "3年", "3Y"], [1826, "5年", "5Y"], [3652, "10年", "10Y"], [7305, "20年", "20Y"]];
+const QUICK_Q = [[1095, "3年", "3Y"], [1826, "5年", "5Y"], [3652, "10年", "10Y"], [5479, "15年", "15Y"], [7305, "20年", "20Y"]];
+// 五个类别。pools：[值, 中文, 英文, 这条序列算不算在里面 (mt = 候选, me = 选中的那条)]；股票的“在哪里找”由 poolOf 处理
+const CATS = {
+  stocks: { hs: HS, quick: QUICK, def: { sym: "^GSPC", pool: "idx", h: 365, len: 730 },
+    pools: [["idx", "全部指数（标普 500 从 1871 年起）", "All indices (S&P 500 back to 1871)"], ["self", "只找它自己的历史", "Only its own history"],
+      ["mkt", "同一个市场（指数和个股）", "Same market (indices and stocks)"], ["all", "全部（指数和个股）", "Everything (indices and stocks)"]] },
+  housing: { hs: HS_Q, quick: QUICK_Q, def: { sym: "h:AU", pool: "all", h: 1095, len: 3652 },
+    pools: [["all", "全部房价（名义）", "All housing (nominal)", mt => mt.grp !== "natr"],
+      ["nat", "全部全国指数", "All national indices", (mt, me) => mt.grp === (me.grp === "natr" ? "natr" : "nat")],
+      ["au", "澳洲各城市", "Australian cities", mt => mt.grp === "au"], ["us", "美国各城市", "US cities", mt => mt.grp === "us"],
+      ["eu", "欧元区各城市", "Euro-area cities", mt => mt.grp === "eu"], ["self", "只找它自己的历史", "Only its own history"]] },
+  bonds: { hs: HS_M, quick: QUICK_M, def: { sym: "b:US10", pool: "kind", h: 365, len: 1826 },
+    pools: [["kind", "同一种（同期限或利差）", "Same kind (tenor or spread)", (mt, me) => mt.grp === me.grp],
+      ["all", "全部国债收益率和利差", "All bond yields and spreads", () => true], ["self", "只找它自己的历史", "Only its own history"]] },
+  rates: { hs: HS_M, quick: QUICK_M, def: { sym: "r:AU", pool: "all", h: 365, len: 1826 },
+    pools: [["all", "全部利率（央行和房贷）", "All policy and mortgage rates", () => true], ["self", "只找它自己的历史", "Only its own history"]] },
+  macro: { hs: HS_M, quick: QUICK_M, def: { sym: "m:gold", pool: "kind", h: 365, len: 1826 },
+    pools: [["kind", "同一类（商品或汇率）", "Same kind (commodity or FX)", (mt, me) => mt.grp === me.grp],
+      ["all", "全部黄金、原油和汇率", "All gold, oil and FX", () => true], ["self", "只找它自己的历史", "Only its own history"]] }
+};
+const SLOT = ["sym", "a", "b", "pool", "h"];   // 每个类别各自记住的设置
+const DEF = { sym: "^GSPC", a: null, b: null, pool: "idx", h: 365, stretch: true, multi: true, amp: false, before: true, corrW: 60, cat: "stocks", by: {} };
 let st;
 try { st = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { st = Object.assign({}, DEF); }
-if (!HS.some(h => h[0] === st.h)) st.h = DEF.h;
+if (!CATS[st.cat]) st.cat = "stocks";
+if (!st.by || typeof st.by !== "object") st.by = {};
+const cfg = () => CATS[st.cat];
+const isStk = () => st.cat === "stocks";
+function fixSlot() {
+  const c = cfg();
+  if (!c.hs.some(h => h[0] === st.h)) st.h = c.def.h;
+  if (!c.pools.some(p => p[0] === st.pool)) st.pool = c.def.pool;
+}
+fixSlot();
 if (st.corrW !== 60 && st.corrW !== 250) st.corrW = DEF.corrW;   // 相关性矩阵的窗口：60 个或 250 个共同交易日
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+// 换类别：先把这个类别的设置存起来，再换成那个类别上次的设置（没有就用默认）
+function switchSlot(to) {
+  const cur = {}; SLOT.forEach(k => cur[k] = st[k]); st.by[st.cat] = cur;
+  st.cat = to;
+  const s = st.by[to] || {}, d = CATS[to].def;
+  st.sym = s.sym || d.sym; st.a = s.a || null; st.b = s.b || null; st.pool = s.pool || d.pool; st.h = s.h || d.h;
+  fixSlot();
+}
 
 // ============================================================
 //  数据
 // ============================================================
 const REAL = "SPX-REAL";   // 标普 500 扣除通胀（Shiller 月度），只在这一页
-const D = { list: [], by: {}, markets: {}, wk: null, ser: {}, rates: null };
+// meta：房价、国债、利率、黄金原油汇率每条序列的说明（名字、单位、来源、数据点）；cat：每个类别已经准备好的序列
+const D = { list: [], by: {}, markets: {}, wk: null, ser: {}, rates: null, meta: {}, cat: {}, polAreas: null };
 const nameOf = s => T(s.zh, s.en);
 const mktOf = s => D.markets[s.m] ? T(D.markets[s.m].zh, D.markets[s.m].en) : "";
 const isIdx = s => s.t === "index";
 
 function series(y) {
   if (D.ser[y]) return D.ser[y];
+  const mt = D.meta[y];
+  if (mt) {
+    const s = A.makeSeries(y, mt.pts, Object.assign({ mode: mt.mode }, mt.info));
+    s.info = mt; D.ser[y] = s;
+    return s;
+  }
+  if (!D.wk) return null;   // 股票数据还没下载
   const sh = D.wk.shiller, info = D.by[y];
   let ser = null;
   if (y === REAL) {
@@ -76,23 +157,355 @@ function series(y) {
 function monthAdd(m, k) { const t = +m.slice(0, 4) * 12 + (+m.slice(5, 7) - 1) + k; return Math.floor(t / 12) + "-" + String(t % 12 + 1).padStart(2, "0"); }
 function monthDiff(a, b) { return (+b.slice(0, 4) * 12 + +b.slice(5, 7)) - (+a.slice(0, 4) * 12 + +a.slice(5, 7)); }
 
+// ============================================================
+//  房价、国债、利率、黄金原油汇率（2026-12-21 加入）：切到那个类别时才下载
+//  月度数据放在每月 15 号，季度数据放在季度中间那个月的 15 号，年度数据放在 7 月 1 日
+// ============================================================
+const MON = 30.44, QTR = 91.31, YR = 365.25;
+const MRE = /^\d{4}-\d{2}$/, QRE = /^\d{4}-Q[1-4]$/, YRE = /^\d{4}$/;
+const dayM = m => A.dayOf(m + "-15");
+const dayQ = p => A.dayOf(p.slice(0, 4) + "-" + ["02", "05", "08", "11"][+p.slice(6) - 1] + "-15");
+const dayY = y => A.dayOf(y + "-07-01");
+const avgOf = xs => xs.reduce((s, x) => s + x, 0) / xs.length;
+const byDay = (p, q) => p[0] - q[0];
+const FREQ = { m: ["月度", "monthly"], q: ["季度", "quarterly"] };
+const freqT = f => T(...(FREQ[f] || FREQ.m));
+const symMeta = y => D.meta[y] || null;
+const unitOf = y => D.meta[y] ? D.meta[y].unit : null;
+const kindOf = y => D.meta[y] ? D.meta[y].kind : null;
+
+// 中间有缺口（超过 maxGap 天没有数据）就分成几段：选的那条用最近的一段（太短就用最长的一段），
+// 其他够长的段只放进“在哪里找”（同一个名字，编号后面加 ~1、~2…），不在缺口里硬连直线
+function splitGaps(pts, maxGap) {
+  const segs = [];
+  let cur = [];
+  for (const p of pts) {
+    if (cur.length && p[0] - cur[cur.length - 1][0] > maxGap) { segs.push(cur); cur = []; }
+    cur.push(p);
+  }
+  if (cur.length) segs.push(cur);
+  return segs;
+}
+function newCat(cat) { return { cat, ids: [], hidden: [], groups: [] }; }
+function reg(C, gi, def, gLabel) {
+  const pts = def.pts.filter(p => Number.isFinite(p[0]) && Number.isFinite(p[1])).sort(byDay);
+  if (!pts.length) return;
+  const minN = def.info.minPts || A.MINPTS;
+  const segs = splitGaps(pts, def.maxGap);
+  let main = segs[segs.length - 1];
+  const longest = segs.reduce((x, s) => s.length > x.length ? s : x, segs[0]);
+  if (main.length < minN * 3 && longest.length > main.length) main = longest;
+  if (main.length < minN * 2) return;
+  const meta = Object.assign({}, def, { cat: C.cat, base: def.id, pts: main, d0: main[0][0], d1: main[main.length - 1][0], gaps: segs.length > 1 });
+  D.meta[def.id] = meta;
+  if (!C.groups[gi]) C.groups[gi] = [gLabel[0], gLabel[1], []];
+  C.groups[gi][2].push(def.id); C.ids.push(def.id);
+  let k = 0;
+  const extra = segs.filter(s => s !== main && s.length >= minN * 2).map(s => ({ pts: s }));
+  for (const x of extra.concat(def.extra || [])) {
+    const xp = x.pts.slice().sort(byDay), xi = x.info || def.info;
+    if (xp.length < (xi.minPts || A.MINPTS) * 2) continue;
+    const id = def.id + "~" + (++k);
+    D.meta[id] = Object.assign({}, meta, { id, hidden: true, pts: xp, info: xi, d0: xp[0][0], d1: xp[xp.length - 1][0], sub: x.sub || meta.sub, extra: null });
+    C.hidden.push(id);
+  }
+}
+
+// ---------- 房价：全国指数（BIS）、澳洲各城市（ABS 中位价 + Abelson）、美国各城市（FHFA）、欧元区城市和北京（BIS） ----------
+const HG = [["全国房价指数", "National indices"], ["澳洲各城市（中位价，澳元）", "Australian cities (median price, A$)"], ["美国各城市（FHFA 指数）", "US cities (FHFA index)"],
+  ["欧元区各城市（BIS 指数）", "Euro-area cities (BIS index)"], ["中国城市（BIS 指数）", "Chinese cities (BIS index)"]];
+const CITY = { Perth: "珀斯", Sydney: "悉尼", Melbourne: "墨尔本", Brisbane: "布里斯班", Adelaide: "阿德莱德", Hobart: "霍巴特", Darwin: "达尔文", Canberra: "堪培拉",
+  "New York": "纽约", "Los Angeles": "洛杉矶", Chicago: "芝加哥", Dallas: "达拉斯", Houston: "休斯敦", "Washington DC": "华盛顿", Miami: "迈阿密", "San Francisco": "旧金山",
+  Paris: "巴黎", Berlin: "柏林", Madrid: "马德里", Rome: "罗马", Milan: "米兰", Amsterdam: "阿姆斯特丹", Vienna: "维也纳", Brussels: "布鲁塞尔", Beijing: "北京" };
+const EU_PRE99 = { Paris: "FR", Berlin: "DE" };   // 1999 年以前用本国央行的利率作背景（只有这两个国家有数）
+// 澳洲：ABS 季度中位价（2002 年起）和 Abelson（2004）年度中位价（1971–2003）是两个来源。
+// 只有在完整重叠的年份（ABS 当年四个季度都有）里，ABS 四个季度的平均和 Abelson 当年的数每年都差不到 5%、
+// 而且各年的比例相差不到 3 个百分点，才按平均比例把 Abelson 接在 ABS 前面；否则不接，Abelson 那段只作为单独的历史。
+function stitchAU(absQ, abelY) {
+  const q = absQ.filter(([p, v]) => QRE.test(p) && v > 0).sort((x, y) => x[0] < y[0] ? -1 : 1);
+  const y = abelY.filter(([p, v]) => YRE.test(p) && v > 0).sort((x, z) => x[0] < z[0] ? -1 : 1);
+  if (!q.length) return null;
+  const qPts = q.map(([p, v]) => [dayQ(p), v]), firstY = q[0][0].slice(0, 4);
+  const byY = {};
+  q.forEach(([p, v]) => (byY[p.slice(0, 4)] = byY[p.slice(0, 4)] || []).push(v));
+  const ov = y.filter(([yy]) => byY[yy] && byY[yy].length === 4).map(([yy, v]) => ({ yy, r: avgOf(byY[yy]) / v }));
+  const pre = y.filter(([yy]) => yy < firstY);
+  const rs = ov.map(o => o.r);
+  const ok = ov.length >= 2 && rs.every(r => Math.abs(r - 1) <= 0.05) && Math.max(...rs) - Math.min(...rs) <= 0.03 &&
+    pre.length >= 12 && +pre[pre.length - 1][0] === +firstY - 1;
+  const dev = rs.length ? Math.max(...rs.map(r => Math.abs(r - 1))) : null;
+  return { qPts, ok, f: ok ? avgOf(rs) : null, ov, dev, firstY, pre, preFrom: pre.length ? pre[0][0] : null };
+}
+async function buildHousing() {
+  const [nt, ct] = await Promise.all([fetchText("data/longrun/national.csv"), fetchText("data/longrun/cities.csv")]);
+  if (!nt && !ct) return null;
+  const C = newCat("housing");
+  const Q = { freq: "q", maxGap: 190, mode: "log", info: { step: QTR, minPts: 12 } };
+  if (nt) {
+    const NAT = { AU: ["澳洲", "Australia"], US: ["美国", "United States"], XM: ["欧元区", "Euro area"], CN: ["中国", "China"] };
+    const t = csvTable(nt), ic = t.ix("country"), ip = t.ix("period"), inm = t.ix("nominal"), irl = t.ix("real");
+    const by = {};
+    for (const r of t.rows) {
+      const c = r[ic], p = (r[ip] || "").trim();
+      if (!NAT[c] || !QRE.test(p)) continue;
+      by[c] = by[c] || { n: [], r: [] };
+      const vn = numOf(r[inm]), vr = numOf(r[irl]);
+      if (vn > 0) by[c].n.push([dayQ(p), vn]);
+      if (vr > 0) by[c].r.push([dayQ(p), vr]);
+    }
+    for (const c of ["AU", "US", "XM", "CN"]) {
+      if (!by[c]) continue;
+      const base = Object.assign({}, Q, { unit: "idx", area: c, pre99: c === "XM" ? "DE" : null, sub: T("全国指数", "national index") });
+      reg(C, 0, Object.assign({}, base, { id: "h:" + c, zh: NAT[c][0] + " · 全国房价", en: NAT[c][1] + " · national house prices", grp: "nat",
+        src: ["国际清算银行（BIS）住宅价格指数（名义）", "BIS residential property prices (nominal)"], pts: by[c].n }), HG[0]);
+      reg(C, 0, Object.assign({}, base, { id: "h:" + c + "r", zh: NAT[c][0] + " · 全国房价（扣除通胀）", en: NAT[c][1] + " · national house prices (after inflation)", grp: "natr",
+        src: ["国际清算银行（BIS）住宅价格指数（扣除通胀）", "BIS residential property prices (real, after inflation)"], pts: by[c].r }), HG[0]);
+    }
+  }
+  if (ct) {
+    const t = csvTable(ct), [ic, iy, ity, ip, iv, is] = ["country", "city", "type", "period", "value", "source"].map(t.ix);
+    const g = {};
+    for (const r of t.rows) {
+      const k = r[ic] + "|" + r[iy] + "|" + r[ity], s = (r[is] || "").trim();
+      g[k] = g[k] || {}; (g[k][s] = g[k][s] || []).push([(r[ip] || "").trim(), numOf(r[iv])]);
+    }
+    const TYPE = { house: ["独立屋", "houses"], unit: ["公寓", "units"] };
+    for (const city of ["Perth", "Sydney", "Melbourne", "Brisbane", "Adelaide", "Hobart", "Darwin", "Canberra"]) for (const ty of ["house", "unit"]) {
+      const src = g["AU|" + city + "|" + ty];
+      if (!src || !src.abs) continue;
+      const s = stitchAU(src.abs, src.abelson2004 || []);
+      if (!s) continue;
+      const def = Object.assign({}, Q, { id: "h:AU-" + city.toLowerCase() + "-" + ty, zh: CITY[city] + " · " + TYPE[ty][0], en: city + " · " + TYPE[ty][1],
+        sub: T("澳洲 · " + TYPE[ty][0] + "中位价", "Australia · median " + TYPE[ty][1].replace(/s$/, "") + " price"), grp: "au", unit: "aud", area: "AU" });
+      const pct = v => (v * 100).toFixed(1) + "%";
+      if (s.ok) {
+        def.pts = s.pre.map(([yy, v]) => [dayY(yy), v * s.f]).concat(s.qPts);
+        def.info = { step: QTR, pre: YR, dense: s.qPts[0][0], minPts: 12 };
+        def.maxGap = 400;
+        def.src = ["Abelson（2004）年度中位价 + 澳洲统计局（ABS）季度中位价", "Abelson (2004) annual medians + ABS quarterly medians"];
+        def.note = [`${s.preFrom}–${+s.firstY - 1} 年是 Abelson 的年度中位价，${s.ov.map(o => o.yy).join("、")} 年和 ABS 四个季度的平均只差 ${pct(s.dev)} 以内，按平均比例 ×${s.f.toFixed(3)} 接上；${s.firstY} 年起是 ABS 季度中位价。`,
+          `${s.preFrom}–${+s.firstY - 1} uses Abelson's annual medians; in ${s.ov.map(o => o.yy).join(" and ")} they were within ${pct(s.dev)} of the ABS quarterly average, so they are joined at the average ratio ×${s.f.toFixed(3)}. ABS quarterly medians from ${s.firstY}.`];
+      } else {
+        def.pts = s.qPts;
+        def.src = ["澳洲统计局（ABS）季度中位价", "ABS quarterly median prices"];
+        const why = s.ov.length ? T(`重叠的年份差到 ${pct(s.dev)}`, `in the overlapping years they differ by up to ${pct(s.dev)}`) : T("没有完整重叠的年份可以核对", "there is no full overlapping year to check them against");
+        if (s.pre.length >= 24) {
+          def.extra = [{ pts: s.pre.map(([yy, v]) => [dayY(yy), v]), info: { step: YR, minPts: 12 }, sub: T("Abelson 年度中位价（单独一段）", "Abelson annual medians (separate)") }];
+          def.note = [`${s.firstY} 年起是 ABS 季度中位价。Abelson 的年度中位价（${s.preFrom}–${+s.firstY - 1}）和 ABS ${why}，口径不一致，所以没有接成一条；那段只作为单独的历史放进“在哪里找”（年度数据，只能和 12 年以上的时段比）。`,
+            `ABS quarterly medians from ${s.firstY}. Abelson's annual medians (${s.preFrom}–${+s.firstY - 1}) were not joined on: ${why}, so the two don't measure the same thing. That stretch is only used as separate history when searching (annual data, so only periods of 12 years or more can match it).`];
+        } else def.note = [`${s.firstY} 年起是 ABS 季度中位价（中位价每季度跳动较大）。`, `ABS quarterly medians from ${s.firstY} (medians are noisy from quarter to quarter).`];
+      }
+      reg(C, 1, def, HG[1]);
+    }
+    const CN_EN = { Beijing: "Beijing (existing homes)" };
+    for (const [cc, gi, grp, srcKey, srcT] of [["US", 2, "us", "fhfa", ["美国联邦住房金融局（FHFA）都会区房价指数", "FHFA metro house price index"]],
+      ["XM", 3, "eu", "bis_dpp", ["国际清算银行（BIS）城市房价指数", "BIS city property price index"]], ["CN", 4, "cn", "bis_dpp", ["国际清算银行（BIS）城市房价指数（二手住宅）", "BIS city property price index (existing homes)"]]]) {
+      const cities = Object.keys(g).filter(k => k.startsWith(cc + "|")).map(k => k.split("|")).filter(([, , ty]) => ty === "index");
+      for (const [, city] of cities) {
+        const rows = (g[cc + "|" + city + "|index"] || {})[srcKey];
+        if (!rows) continue;
+        reg(C, gi, Object.assign({}, Q, { id: "h:" + cc + "-" + city.toLowerCase().replace(/\s+/g, "-"), zh: (CITY[city] || city) + (cc === "CN" ? "（二手住宅）" : ""), en: CN_EN[city] || city,
+          sub: T({ US: "美国", XM: "欧元区", CN: "中国" }[cc], { US: "US", XM: "euro area", CN: "China" }[cc]), grp, unit: "idx", area: cc, pre99: EU_PRE99[city] || null, src: srcT,
+          pts: rows.filter(([p, v]) => QRE.test(p) && v > 0).map(([p, v]) => [dayQ(p), v]) }), HG[gi]);
+      }
+    }
+  }
+  return C.ids.length ? C : null;
+}
+
+// ---------- 国债：10 年期（OECD 月平均，最近几个月接本国收益率曲线）、2 年、30 年、10 年 − 2 年利差 ----------
+const BC = [["US", "美国", "US"], ["DE", "德国", "Germany"], ["FR", "法国", "France"], ["IT", "意大利", "Italy"], ["GR", "希腊", "Greece"],
+  ["GB", "英国", "UK"], ["JP", "日本", "Japan"], ["CN", "中国", "China"], ["AU", "澳洲", "Australia"]];
+const CURVE = { US: ["美国财政部", "US Treasury"], DE: ["德国央行", "Bundesbank"], GB: ["英格兰银行", "Bank of England"], JP: ["日本财务省", "Japan's Ministry of Finance"],
+  CN: ["中债国债收益率曲线", "ChinaBond yield curve"], AU: ["澳洲储备银行", "Reserve Bank of Australia"] };
+// 利率背景用哪个央行（欧元区国家 1999 年起用欧洲央行，希腊 2001 年起；之前用本国央行，没有数就不显示）
+const BAREA = { US: ["US"], DE: ["XM", "DE"], FR: ["XM", "FR"], IT: ["XM", null], GR: ["XM", null, "2001-01"], GB: ["GB"], JP: ["JP"], CN: ["CN"], AU: ["AU"] };
+// 10 年期：优先用 OECD 月平均（XX10m，历史长）；它最后一个月以后，接上本国收益率曲线每日数的月平均（XX10d）。
+// 两种口径不完全一样：先看最近 24 个两边都有的月份，至少 12 个月、平均差不到 0.5 个百分点、差的波动小于 0.15，才接，并按平均差校正；否则不接。
+function stitch10(cc, m, d) {
+  const cv = CURVE[cc];
+  if (!m.length && !d.length) return null;
+  if (!m.length) return { pts: d, src: [`${cv[0]}（每日收益率的月平均）`, `${cv[1]} (monthly average of daily yields)`] };
+  const srcM = ["经济合作与发展组织（OECD）10 年期国债收益率月平均（经 FRED）", "OECD 10-year government bond yield, monthly average (via FRED)"];
+  const lastM = m[m.length - 1][0], tail = d.filter(p => p[0] > lastM);
+  if (!tail.length) return { pts: m, src: srcM };
+  const dm = new Map(d);
+  const ov = m.filter(p => dm.has(p[0])).slice(-24).map(p => p[1] - dm.get(p[0]));
+  const off = ov.length ? avgOf(ov) : 0, sd = ov.length ? Math.sqrt(avgOf(ov.map(x => (x - off) ** 2))) : Infinity;
+  if (ov.length < 12 || Math.abs(off) >= 0.5 || sd >= 0.15)
+    return { pts: m, src: srcM, note: [`OECD 月平均到 ${lastM}；之后${cv[0]}的日数和 OECD 口径差得较多（最近 ${ov.length} 个重叠月份平均差 ${off.toFixed(2)}），没有接上。`, `OECD monthly averages to ${lastM}; the ${cv[1]} daily data differ too much from the OECD series (average gap ${off.toFixed(2)} over ${ov.length} overlapping months), so they are not joined on.`] };
+  const sgn = (off >= 0 ? "+" : "") + off.toFixed(2);
+  return { pts: m.concat(tail.map(([mm, v]) => [mm, Math.round((v + off) * 1000) / 1000])), src: [srcM[0] + " + " + cv[0], srcM[1] + " + " + cv[1]],
+    note: [`OECD 月平均到 ${lastM}；之后 ${tail.length} 个月接${cv[0]}每日收益率的月平均（最近 ${ov.length} 个两边都有的月份平均差 ${sgn} 个百分点，已按这个差校正）。`,
+      `OECD monthly averages to ${lastM}; the last ${tail.length} month${tail.length > 1 ? "s use" : " uses"} the monthly average of ${cv[1]} daily yields, shifted by ${sgn} points (their average gap over the last ${ov.length} overlapping months).`] };
+}
+async function buildBonds() {
+  const text = await fetchText("data/bonds/monthly.csv");
+  if (!text) return null;
+  const t = csvTable(text), C = newCat("bonds");
+  const col = name => { const i = t.ix(name); if (i < 0) return []; const out = []; for (const r of t.rows) { const m = (r[0] || "").trim(), v = numOf(r[i]); if (MRE.test(m) && v != null) out.push([m, v]); } return out; };
+  const days = ps => ps.map(([m, v]) => [dayM(m), v]);
+  const M = { freq: "m", maxGap: 95, mode: "level", unit: "pct", info: { step: MON, minPts: 12 } };
+  const BG = [["10 年期国债收益率", "10-year yields"], ["2 年期国债收益率", "2-year yields"], ["30 年期国债收益率", "30-year yields"], ["10 年 − 2 年利差", "10Y − 2Y spreads"]];
+  const ar = cc => ({ area: BAREA[cc][0], pre99: BAREA[cc][1] || null, xmFrom: BAREA[cc][2] || null });
+  const daySrc = cc => [`${CURVE[cc][0]}（每日收益率的月平均）`, `${CURVE[cc][1]} (monthly average of daily yields)`];
+  for (const [cc, zh, en] of BC) {
+    const s = stitch10(cc, col(cc + "10m"), CURVE[cc] ? col(cc + "10d") : []);
+    if (s) reg(C, 0, Object.assign({}, M, ar(cc), { id: "b:" + cc + "10", zh: zh + " · 10 年期", en: en + " · 10-year", sub: T("10 年期收益率", "10-year yield"), grp: "y10", kind: "yield", src: s.src, note: s.note, pts: days(s.pts) }), BG[0]);
+  }
+  for (const [cc, zh, en] of BC) {
+    if (!CURVE[cc]) continue;
+    reg(C, 1, Object.assign({}, M, ar(cc), { id: "b:" + cc + "2", zh: zh + " · 2 年期", en: en + " · 2-year", sub: T("2 年期收益率", "2-year yield"), grp: "y2", kind: "yield", src: daySrc(cc), pts: days(col(cc + "2d")) }), BG[1]);
+  }
+  for (const [cc, zh, en] of BC) {
+    if (!CURVE[cc]) continue;
+    reg(C, 2, Object.assign({}, M, ar(cc), { id: "b:" + cc + "30", zh: zh + " · 30 年期", en: en + " · 30-year", sub: T("30 年期收益率", "30-year yield"), grp: "y30", kind: "yield", src: daySrc(cc), pts: days(col(cc + "30d")) }), BG[2]);
+  }
+  // 利差：同一条收益率曲线的 10 年期减 2 年期（两个都是每日数的月平均，口径一致）
+  for (const [cc, zh, en] of BC) {
+    if (!CURVE[cc]) continue;
+    const two = new Map(col(cc + "2d")), sp = col(cc + "10d").filter(([m]) => two.has(m)).map(([m, v]) => [m, Math.round((v - two.get(m)) * 1000) / 1000]);
+    reg(C, 3, Object.assign({}, M, ar(cc), { id: "b:" + cc + "s", zh: zh + " · 10 年 − 2 年利差", en: en + " · 10Y − 2Y spread", sub: T("10 年 − 2 年利差", "10Y − 2Y spread"), grp: "spr", kind: "spread",
+      src: [`${CURVE[cc][0]}：10 年期减 2 年期（每日收益率的月平均）`, `${CURVE[cc][1]}: 10-year minus 2-year (monthly averages of daily yields)`], pts: days(sp) }), BG[3]);
+  }
+  return C.ids.length ? C : null;
+}
+
+// ---------- 利率：各央行政策利率（利率页的同一份数据）+ 澳洲银行标准浮动房贷利率 ----------
+const RA = [["AU", "澳洲", "Australia"], ["US", "美国", "US"], ["EA", "欧元区", "Euro area"], ["DE", "德国", "Germany"], ["GB", "英国", "UK"], ["JP", "日本", "Japan"],
+  ["CN", "中国", "China"], ["CA", "加拿大", "Canada"], ["NZ", "新西兰", "New Zealand"], ["CH", "瑞士", "Switzerland"], ["KR", "韩国", "Korea"], ["HK", "香港", "Hong Kong"]];
+// rates/monthly.csv 的政策利率 → 利率背景用的 { 地区: { m0, r: [每月一个数或 null] } }（欧元区记作 XM，和 rates.json 一样）
+function polAreasOf(text) {
+  const t = csvTable(text), out = {};
+  for (const [cc] of RA) {
+    const i = t.ix(cc + "pol");
+    if (i < 0) continue;
+    const pts = t.rows.filter(r => MRE.test((r[0] || "").trim()) && numOf(r[i]) != null).map(r => [r[0].trim(), numOf(r[i])]);
+    if (!pts.length) continue;
+    const m0 = pts[0][0], r = [];
+    for (const [m, v] of pts) r[monthDiff(m0, m)] = v;
+    for (let k = 0; k < r.length; k++) if (r[k] === undefined) r[k] = null;
+    out[cc === "EA" ? "XM" : cc] = { m0, r };
+  }
+  return out;
+}
+function loadPolAreas() {
+  if (D.polAreas) return Promise.resolve(D.polAreas);
+  return fetchText("data/rates/monthly.csv").then(t => { if (t) D.polAreas = polAreasOf(t); return D.polAreas; });
+}
+async function buildRates() {
+  const [rt, mt] = await Promise.all([fetchText("data/rates/monthly.csv"), fetchText("data/rates/au_mortgage.csv")]);
+  if (!rt && !mt) return null;
+  const C = newCat("rates"), M = { freq: "m", maxGap: 95, mode: "level", unit: "pct", info: { step: MON, minPts: 12 } };
+  if (rt) {
+    if (!D.polAreas) D.polAreas = polAreasOf(rt);
+    const t = csvTable(rt);
+    for (const [cc, zh, en] of RA) {
+      const i = t.ix(cc + "pol");
+      if (i < 0) continue;
+      const pts = t.rows.filter(r => MRE.test((r[0] || "").trim()) && numOf(r[i]) != null).map(r => [dayM(r[0].trim()), numOf(r[i])]);
+      const nm = cc === "EA" ? ["欧元区 · 欧洲央行存款利率", "Euro area · ECB deposit rate"] : cc === "DE" ? ["德国 · 德国央行利率（欧元以前）", "Germany · Bundesbank rate (pre-euro)"] : [zh + " · 央行政策利率", en + " · policy rate"];
+      reg(C, 0, Object.assign({}, M, { id: "r:" + cc, zh: nm[0], en: nm[1], sub: T("政策利率", "policy rate"), grp: "pol", kind: "pol",
+        src: cc === "EA" ? ["欧洲央行（ECB）存款便利利率，月平均", "ECB deposit facility rate, monthly average"] : ["国际清算银行（BIS）央行政策利率，月平均（更早的美国、英国来自 NBER，经 FRED）", "BIS central-bank policy rates, monthly average (early US and UK from NBER via FRED)"],
+        pts }), ["央行政策利率", "Central-bank policy rates"]);
+    }
+  }
+  if (mt) {
+    const t = csvTable(mt), i = t.ix("svr");
+    if (i > 0) reg(C, 1, Object.assign({}, M, { id: "r:AUsvr", zh: "澳洲 · 银行标准浮动房贷利率", en: "Australia · standard variable mortgage rate", sub: T("房贷利率（自住）", "mortgage rate (owner-occupier)"), grp: "mort", kind: "mort",
+      src: ["澳洲储备银行（RBA）表 F5：银行标准浮动房贷利率（自住）", "RBA table F5: banks' standard variable mortgage rate (owner-occupier)"],
+      pts: t.rows.filter(r => MRE.test((r[0] || "").trim()) && numOf(r[i]) != null).map(r => [dayM(r[0].trim()), numOf(r[i])]) }), ["房贷利率", "Mortgage rates"]);
+  }
+  return C.ids.length ? C : null;
+}
+
+// ---------- 黄金、原油（世界银行，月平均，美元）和汇率（BIS，月平均） ----------
+// fx_monthly.csv 的写法是“1 美元换多少澳元 / 人民币 / 欧元”：澳元/美元 = 1 ÷ AUD，欧元/美元 = 1 ÷ EUR，美元/人民币 = CNY
+// 开头固定不动的那段（金本位时的 35 美元、固定汇率）去掉，从第一次变动开始
+function trimFlatHead(pts) { let i = 0; while (i + 1 < pts.length && pts[i + 1][1] === pts[0][1]) i++; return pts.slice(i); }
+async function buildMacro() {
+  const [ct, ft] = await Promise.all([fetchText("data/commodities/monthly.csv"), fetchText("data/commodities/fx_monthly.csv")]);
+  if (!ct && !ft) return null;
+  const C = newCat("macro"), M = { freq: "m", maxGap: 95, mode: "log", info: { step: MON, minPts: 12 } };
+  const col = (t, name, f) => { const i = t.ix(name); if (i < 0) return []; const out = []; for (const r of t.rows) { const m = (r[0] || "").trim(), v = numOf(r[i]); if (MRE.test(m) && v != null && v > 0) out.push([dayM(m), f ? f(v) : v]); } return trimFlatHead(out); };
+  const G0 = ["黄金和原油（美元）", "Gold and oil (US$)"], G1 = ["汇率（月平均）", "Exchange rates (monthly average)"];
+  if (ct) {
+    const t = csvTable(ct), wb = ["世界银行（World Bank）大宗商品价格，月平均", "World Bank commodity prices, monthly average"];
+    reg(C, 0, Object.assign({}, M, { id: "m:gold", zh: "黄金（美元/盎司）", en: "Gold (US$/oz)", sub: T("大宗商品", "commodity"), grp: "cmd", unit: "usd", area: "US", src: wb, pts: col(t, "gold_usd_oz") }), G0);
+    reg(C, 0, Object.assign({}, M, { id: "m:brent", zh: "布伦特原油（美元/桶）", en: "Brent crude (US$/bbl)", sub: T("大宗商品", "commodity"), grp: "cmd", unit: "usd", area: "US", src: wb, pts: col(t, "brent_usd_bbl") }), G0);
+    reg(C, 0, Object.assign({}, M, { id: "m:wti", zh: "WTI 原油（美元/桶）", en: "WTI crude (US$/bbl)", sub: T("大宗商品", "commodity"), grp: "cmd", unit: "usd", area: "US", src: wb, pts: col(t, "wti_usd_bbl") }), G0);
+  }
+  if (ft) {
+    const t = csvTable(ft), bis = ["国际清算银行（BIS）汇率，月平均", "BIS exchange rates, monthly average"];
+    reg(C, 1, Object.assign({}, M, { id: "m:audusd", zh: "澳元/美元（1 澳元换多少美元）", en: "AUD/USD (US$ per A$1)", sub: T("汇率", "exchange rate"), grp: "fx", unit: "fx", area: "AU", src: bis, pts: col(t, "AUD", v => 1 / v) }), G1);
+    reg(C, 1, Object.assign({}, M, { id: "m:usdcny", zh: "美元/人民币（1 美元换多少人民币）", en: "USD/CNY (yuan per US$1)", sub: T("汇率", "exchange rate"), grp: "fx", unit: "fx", area: "CN", src: bis, pts: col(t, "CNY") }), G1);
+    reg(C, 1, Object.assign({}, M, { id: "m:eurusd", zh: "欧元/美元（1 欧元换多少美元）", en: "EUR/USD (US$ per €1)", sub: T("汇率", "exchange rate"), grp: "fx", unit: "fx", area: "XM", pre99: "DE", src: bis,
+      note: ["1999 年以前是国际清算银行按欧元区货币折算的数。", "Before 1999 it is the BIS's synthetic euro rate."], pts: col(t, "EUR", v => 1 / v) }), G1);
+  }
+  return C.ids.length ? C : null;
+}
+
+// 股票：和以前一样（list.json + weekly.json）
+async function loadStocks() {
+  const [L, Wk] = await Promise.all([getJson(BASE + "list.json"), getJson(BASE + "weekly.json")]);
+  if (!L || !Wk || !Wk.symbols || !Object.keys(Wk.symbols).length) return null;
+  D.markets = L.markets; D.wk = Wk;
+  D.list = L.symbols.filter(s => Wk.symbols[s.y] && D.markets[s.m]);
+  if (Wk.shiller && Wk.shiller.r && Wk.shiller.r.length > 100) {
+    const at = D.list.findIndex(s => s.y === "^GSPC") + 1;
+    D.list.splice(at, 0, { y: REAL, m: "US", t: "index", zh: "标普 500 扣除通胀（1871 起，月度）", en: "S&P 500 after inflation (from 1871, monthly)" });
+  }
+  D.list.forEach(s => D.by[s.y] = s);
+  return { ids: D.list.map(s => s.y), hidden: [], groups: [] };
+}
+const BUILD = { stocks: loadStocks, housing: buildHousing, bonds: buildBonds, rates: buildRates, macro: buildMacro };
+const LOADING = {};
+// 准备好一个类别（只下载一次）；房价、国债、黄金原油汇率顺便读利率页的政策利率作背景（读不到也照常对比）
+function ensureCat(cat) {
+  if (D.cat[cat]) return Promise.resolve(true);
+  if (!LOADING[cat]) {
+    const bg = cat === "stocks" || cat === "rates" ? Promise.resolve() : loadPolAreas().catch(() => null);
+    LOADING[cat] = Promise.all([BUILD[cat](), bg])
+      .then(([C]) => { if (C) D.cat[cat] = C; return !!C; }, e => { console.error(e); return false; })
+      .then(ok => { delete LOADING[cat]; return ok; });
+  }
+  return LOADING[cat];
+}
+const inCat = y => !!y && (isStk() ? !!D.by[y] : !!(D.meta[y] && !D.meta[y].hidden && D.meta[y].cat === st.cat));
+
 // ------------------------------------------------------------
 //  利率背景（rates.json：国际清算银行 BIS 的月度政策利率）。只作对照，不算进相似度和综合可信度
 // ------------------------------------------------------------
 const BANK = { US: ["美联储", "the Federal Reserve"], CN: ["中国人民银行", "the People's Bank of China"], HK: ["香港金管局", "the Hong Kong Monetary Authority"],
-  JP: ["日本银行", "the Bank of Japan"], KR: ["韩国银行", "the Bank of Korea"], XM: ["欧洲央行", "the European Central Bank"], DE: ["德国央行", "the Bundesbank"], FR: ["法国央行", "the Banque de France"] };
+  JP: ["日本银行", "the Bank of Japan"], KR: ["韩国银行", "the Bank of Korea"], XM: ["欧洲央行", "the European Central Bank"], DE: ["德国央行", "the Bundesbank"], FR: ["法国央行", "the Banque de France"],
+  AU: ["澳洲储备银行", "the Reserve Bank of Australia"], GB: ["英格兰银行", "the Bank of England"], CA: ["加拿大央行", "the Bank of Canada"], NZ: ["新西兰储备银行", "the Reserve Bank of New Zealand"], CH: ["瑞士央行", "the Swiss National Bank"] };
 const CYC = { cut: ["↓", "降息周期", "cutting", "降息", "cut"], hike: ["↑", "加息周期", "hiking", "加息", "hike"], flat: ["→", "利率不变", "on hold", "不变", "hold"] };
 // 用哪个央行：按市场；欧股 1999 年以前用德国（CAC 40 用法国）；ADR 按公司本国的市场
+// 房价、国债、黄金原油汇率：按序列说明里的 area（欧元区 1999 年以前用 pre99 那个国家，没有就不显示）
 function areaOf(y, m) {
   const s = D.by[y];
-  if (!s) return null;
+  if (!s) {
+    const mt = D.meta[y];
+    if (!mt || !mt.area) return null;
+    return mt.area === "XM" && m < (mt.xmFrom || "1999-01") ? mt.pre99 || null : mt.area;
+  }
   let c = s.y === REAL ? "US" : s.m === "EU" ? "XM" : s.m;
   if (c === "XM" && m < "1999-01") c = y === "^FCHI" ? "FR" : "DE";
   return c;
 }
+// 利率数据：股票用 rates.json（和以前一样）；其他类别优先用利率页的 monthly.csv（地区多、历史长），没有的地区再用 rates.json
+let BGA = null, BGA_src = null;
+function areasFor(y) {
+  if (D.by[y]) return D.rates && D.rates.areas;
+  if (!D.polAreas && !D.rates) return null;
+  if (!BGA || BGA_src !== D.polAreas) { BGA = Object.assign({}, D.rates ? D.rates.areas : {}, D.polAreas || {}); BGA_src = D.polAreas; }
+  return BGA;
+}
+// 这个类别显示不显示利率背景（利率类别本身就是利率，不显示）
+const rateBg = () => isStk() ? !!D.rates : st.cat !== "rates" && !!(D.rates || D.polAreas);
 // 某个月的政策利率；最近几个月还没公布时，沿用最新公布的数（最多 3 个月）
 function rateAt(y, m) {
-  const c = areaOf(y, m), s = c && D.rates && D.rates.areas && D.rates.areas[c];
+  const c = areaOf(y, m), ar = c && areasFor(y), s = ar && ar[c];
   if (!s) return null;
   const k = monthDiff(s.m0, m);
   for (let j = 0; j <= 3; j++) {
@@ -114,6 +527,7 @@ const fmtR = v => +v.toFixed(3) + "%";
 const cycChip = (g, same) => `<span class="cyc${same ? " same" : ""}">${CYC[g][0]} ${T(CYC[g][1], CYC[g][2])}</span>`;
 
 function poolOf(kind, y) {
+  if (!isStk()) return poolOfMeta(kind, y);
   const me = D.by[y];
   let ids;
   if (kind === "self") ids = [y];
@@ -123,56 +537,94 @@ function poolOf(kind, y) {
   if (!ids.includes(y)) ids.unshift(y);
   return ids.map(series).filter(Boolean);
 }
+// 房价、国债、利率、黄金原油汇率：按 CATS 里“在哪里找”的规则；“只找它自己的历史”= 它自己和它被缺口分开的更早几段
+function poolOfMeta(kind, y) {
+  const me = D.meta[y], C = D.cat[st.cat];
+  if (!me || !C) return [];
+  const all = C.ids.concat(C.hidden), p = cfg().pools.find(x => x[0] === kind);
+  const ids = all.filter(id => id !== y && (kind === "self" || !p || !p[3] ? D.meta[id].base === me.base : p[3](D.meta[id], me)));
+  ids.unshift(y);
+  return ids.map(series).filter(Boolean);
+}
 
 // ============================================================
 //  设置区
 // ============================================================
-function renderControls() {
-  const groups = [];
-  for (const [m, mk] of Object.entries(D.markets)) {
-    const idx = D.list.filter(s => s.m === m && isIdx(s)), stk = D.list.filter(s => s.m === m && !isIdx(s));
-    if (idx.length) groups.push([T(mk.zh + " · 指数", mk.en + " · indices"), idx]);
-    if (stk.length) groups.push([stk.every(s => s.adr) ? T(mk.zh + " · 个股（美国上市 ADR，美元）", mk.en + " · stocks (US-listed ADRs, USD)") : T(mk.zh + " · 个股", mk.en + " · stocks"), stk]);
+// 选中的那条准备好了没有（切换类别、下载数据的时候还没有）
+const ready = () => !!D.cat[st.cat] && !!series(st.sym);
+function symOptions() {
+  if (isStk()) {
+    const groups = [];
+    for (const [m, mk] of Object.entries(D.markets)) {
+      const idx = D.list.filter(s => s.m === m && isIdx(s)), stk = D.list.filter(s => s.m === m && !isIdx(s));
+      if (idx.length) groups.push([T(mk.zh + " · 指数", mk.en + " · indices"), idx]);
+      if (stk.length) groups.push([stk.every(s => s.adr) ? T(mk.zh + " · 个股（美国上市 ADR，美元）", mk.en + " · stocks (US-listed ADRs, USD)") : T(mk.zh + " · 个股", mk.en + " · stocks"), stk]);
+    }
+    return groups.map(([g, xs]) => `<optgroup label="${esc(g)}">${xs.map(s => `<option value="${esc(s.y)}">${esc(nameOf(s))}${s.y === REAL ? "" : " · " + esc(s.y)}</option>`).join("")}</optgroup>`).join("");
   }
-  $("symSel").innerHTML = groups.map(([g, xs]) => `<optgroup label="${esc(g)}">${xs.map(s => `<option value="${esc(s.y)}">${esc(nameOf(s))}${s.y === REAL ? "" : " · " + esc(s.y)}</option>`).join("")}</optgroup>`).join("");
+  return D.cat[st.cat].groups.filter(Boolean).map(([zh, en, ids]) => `<optgroup label="${esc(T(zh, en))}">${ids.map(y => `<option value="${esc(y)}">${esc(symName(y))}</option>`).join("")}</optgroup>`).join("");
+}
+function renderControls() {
+  const c = cfg();
+  $("symSel").innerHTML = symOptions();
   $("symSel").value = st.sym;
-  $("symSel").onchange = () => { st.sym = $("symSel").value; clampRange(true); save(); renderRange(); schedule(); };
-  $("hSel").innerHTML = HS.map(([d, zh, en]) => `<option value="${d}">${T(zh, en)}</option>`).join("");
+  $("symSel").onchange = () => { if (!D.cat[st.cat]) return; st.sym = $("symSel").value; clampRange(true); save(); renderRange(); schedule(); };
+  $("hSel").innerHTML = c.hs.map(([d, zh, en]) => `<option value="${d}">${T(zh, en)}</option>`).join("");
   $("hSel").value = String(st.h);
-  $("hSel").onchange = () => { st.h = +$("hSel").value; save(); schedule(); };
+  $("hSel").onchange = () => { st.h = +$("hSel").value; save(); if (ready()) schedule(); };
+  $("poolSel").innerHTML = c.pools.map(([v, zh, en]) => `<option value="${v}">${esc(T(zh, en))}</option>`).join("");
   $("poolSel").value = st.pool;
-  $("poolSel").onchange = () => { st.pool = $("poolSel").value; save(); schedule(); };
+  $("poolSel").onchange = () => { st.pool = $("poolSel").value; save(); if (ready()) schedule(); };
   for (const [id, k] of [["optStretch", "stretch"], ["optMulti", "multi"], ["optAmp", "amp"], ["optBefore", "before"]]) {
     $(id).checked = !!st[k];
-    $(id).onchange = () => { st[k] = $(id).checked; save(); schedule(); };
+    $(id).onchange = () => { st[k] = $(id).checked; save(); if (ready()) schedule(); };
   }
-  $("quickSeg").innerHTML = QUICK.map(([d, zh, en]) => `<button type="button" data-d="${d}">${T(zh, en)}</button>`).join("");
+  $("quickSeg").innerHTML = c.quick.map(([d, zh, en]) => `<button type="button" data-d="${d}">${T(zh, en)}</button>`).join("");
   $("quickSeg").onclick = e => {
-    const b = e.target.closest("button"); if (!b) return;
+    const b = e.target.closest("button"); if (!b || !ready()) return;
     const ser = series(st.sym);
     st.b = A.isoOf(ser.last); st.a = A.isoOf(ser.last - +b.dataset.d);
     clampRange(false); save(); renderRange(); schedule();
   };
   const onDate = () => {
-    if (!$("fromIn").value || !$("toIn").value) return;
+    if (!$("fromIn").value || !$("toIn").value || !ready()) return;
     st.a = $("fromIn").value; st.b = $("toIn").value;
     clampRange(false); save(); renderRange(); schedule();
   };
   $("fromIn").onchange = onDate; $("toIn").onchange = onDate;
 }
 
-// 时段不能超出这只的数据；换了品种时，如果原来的时段在它的数据范围外，就改成最近两年
+// 时段不能超出这只的数据；换了品种时，如果原来的时段在它的数据范围外，就改成最近一段（股票两年，其他类别见 CATS 的 len）
 function clampRange(symChanged) {
   const ser = series(st.sym);
   let a = st.a ? A.dayOf(st.a) : NaN, b = st.b ? A.dayOf(st.b) : NaN;
-  if (!Number.isFinite(a) || !Number.isFinite(b) || (symChanged && (b > ser.last + 7 || a < ser.d0 - 7)) || b <= a) { b = ser.last; a = b - 730; }
+  if (!Number.isFinite(a) || !Number.isFinite(b) || (symChanged && (b > ser.last + 7 || a < ser.d0 - 7)) || b <= a) { b = ser.last; a = b - cfg().def.len; }
   b = Math.min(Math.max(b, ser.d0 + 30), ser.last);
   a = Math.max(Math.min(a, b - 30), ser.d0);
   st.a = A.isoOf(a); st.b = A.isoOf(b);
 }
 
+// 选中那条的来源、单位、时间范围（股票不显示，和以前一样）
+function renderMeta() {
+  const el = $("symMeta"), mt = symMeta(st.sym);
+  if (!mt) { el.hidden = true; el.innerHTML = ""; return; }
+  const span = mt.freq === "q" ? `${GEP.fmt.quarter(qOf(mt.d0))} – ${GEP.fmt.quarter(qOf(mt.d1))}` : `${monStr(mt.d0)} – ${monStr(mt.d1)}`;
+  const unit = { pct: T("单位：%；变化用百分点（pp）表示，1 pp = 100 bp", "Unit: %; changes are in percentage points (pp), 1 pp = 100 bp"),
+    idx: T("单位：指数", "Unit: index"), aud: T("单位：澳元（中位价）", "Unit: A$ (median price)"), usd: T("单位：美元", "Unit: US$"), fx: T("单位：汇率", "Unit: exchange rate") }[mt.unit] || "";
+  const parts = [`<b>${freqT(mt.freq)}</b>`, span, esc(T(mt.src[0], mt.src[1])), unit];
+  let extra = "";
+  if (mt.kind === "yield") extra += " " + T("收益率上行 = 债券价格下跌。", "Yields up = bond prices down.");
+  if (mt.kind === "spread") extra += " " + T("利差变大 = 收益率曲线变陡；小于 0 = 倒挂。", "A wider spread = a steeper curve; below 0 = inverted.");
+  if (mt.note) extra += " " + esc(T(mt.note[0], mt.note[1]));
+  if (mt.gaps) extra += " " + T("中间有缺口（例如没有利率目标的年份），这里用的是最近一段连续的数据（太短时用最长的一段），其他够长的几段只放进“在哪里找”。", "There are gaps in the data (for example years without a rate target): this uses the latest unbroken stretch (or the longest, if the latest is too short), and other long-enough stretches are only used when searching.");
+  el.innerHTML = parts.filter(Boolean).join(" · ") + (extra ? `<br>${extra.trim()}` : "");
+  el.hidden = false;
+}
+const qOf = d => { const s = A.isoOf(d); return s.slice(0, 4) + "-Q" + (Math.floor((+s.slice(5, 7) - 1) / 3) + 1); };
+
 function renderRange() {
   const ser = series(st.sym);
+  renderMeta();
   $("symSel").value = st.sym;
   for (const id of ["fromIn", "toIn"]) { $(id).min = A.isoOf(ser.d0); $(id).max = A.isoOf(ser.last); }
   $("fromIn").value = st.a; $("toIn").value = st.b;
@@ -187,6 +639,7 @@ function renderRange() {
 let OV = null;
 function renderOverview() {
   const ser = series(st.sym), box = $("ov");
+  if (!ser) { OV = null; box.innerHTML = ""; return; }
   const W = box.clientWidth || 600, H = innerWidth < 640 ? 84 : 100, pb = 16, n = 400;
   const d0 = ser.d0, d1 = ser.last;
   const ys = A.path(ser, d0, d1, n);
@@ -203,11 +656,16 @@ function renderOverview() {
     if (x < 14 || x > W - 14) continue;
     ticks += `<line x1="${x}" x2="${x}" y1="${H - pb}" y2="${H - pb + 3}" stroke="var(--axis)"/><text class="ax" x="${x}" y="${H - 3}" text-anchor="middle">${y}</text>`;
   }
-  const hits = (RES && RES.matches || []).filter(m => m.id === st.sym)
-    .map(m => `<rect x="${X(m.s)}" y="2" width="${Math.max(2, X(m.e) - X(m.s))}" height="${H - pb - 2}" fill="var(--hit-bg)"/>`).join("");
+  // 相似时期里属于它自己的（包括被缺口分开的更早几段，只画在图的范围里的）
+  const mine = m => m.id === st.sym || (D.meta[m.id] && D.meta[m.id].base === st.sym && m.e > d0 && m.s < d1);
+  const hits = (RES && RES.matches || []).filter(mine)
+    .map(m => { const xs = Math.max(0, X(m.s)), xe = Math.min(W, X(m.e)); return `<rect x="${xs}" y="2" width="${Math.max(2, xe - xs)}" height="${H - pb - 2}" fill="var(--hit-bg)"/>`; }).join("");
+  // 利率、收益率：范围跨过 0 时画一条 0 线
+  const zero = ser.mode === "level" && mn < 0 && mx > 0 ? `<line x1="0" x2="${W}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="var(--axis)" stroke-dasharray="2 3"/>` : "";
   box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(T("长期走势，灰色是选中的时段", "Long-term chart; the shaded part is the selected period"))}">
     ${hits}
     <rect id="ovSel" x="${X(a)}" y="1" width="${Math.max(2, X(b) - X(a))}" height="${H - pb - 1}" fill="var(--sel-bg)" stroke="var(--ink)" stroke-width="1" rx="2"/>
+    ${zero}
     <path d="${line}" fill="none" stroke="var(--ink-2)" stroke-width="1.4" stroke-linejoin="round"/>
     <line x1="0" x2="${W}" y1="${H - pb}" y2="${H - pb}" stroke="var(--grid)"/>
     ${ticks}
@@ -254,7 +712,8 @@ function renderOverview() {
   const end = () => {
     if (!drag) return;
     drag = null;
-    if (A.dayOf(st.b) - A.dayOf(st.a) < 20) { st.a = A.isoOf(A.dayOf(st.b) - 182); }
+    if (!ready()) return;
+    if (A.dayOf(st.b) - A.dayOf(st.a) < 20) { st.a = A.isoOf(A.dayOf(st.b) - (isStk() ? 182 : cfg().def.len)); }
     clampRange(false); save(); renderRange(); schedule();
   };
   box.addEventListener("pointerup", end);
@@ -271,6 +730,13 @@ function opts() {
 }
 function checkRange() {
   const ser = series(st.sym), a = A.dayOf(st.a), b = A.dayOf(st.b), len = b - a;
+  if (!isStk()) {
+    // 月度、季度数据：这一段里至少要有 minPts 个真实的数据点（澳洲城市 2002 年以前是年度数据）
+    const need = ser.minPts || A.MINPTS, have = A.nativePts(ser, a, b), eps = ser.step > 7 ? 0.05 : 0;
+    if (have + eps < need) return T(`这一段只有大约 ${Math.max(0, Math.floor(have))} 个数据点，至少要 ${need} 个（${freqT(symMeta(st.sym).freq)}数据）。请选长一点的时段。`,
+      `This stretch has only about ${Math.max(0, Math.floor(have))} data points; at least ${need} are needed (${freqT(symMeta(st.sym).freq)} data). Pick a longer period.`);
+    return "";
+  }
   const minLen = ser.step > 20 ? 610 : 182;
   if (len < minLen) return ser.step > 20
     ? T("这条是月度数据，时段至少要选 20 个月。", "This series is monthly: pick at least 20 months.")
@@ -279,6 +745,8 @@ function checkRange() {
 }
 function run() {
   const id = ++runId;
+  if (!ready()) return;
+  MODE = series(st.sym).mode === "level" ? "level" : "log";
   const bad = checkRange();
   $("msg").textContent = bad;
   WF = null; renderWF();
@@ -286,6 +754,7 @@ function run() {
   if (bad) { RES = null; $("res").hidden = true; $("loading").hidden = false; $("loading").textContent = bad; renderOverview(); return; }
   const u = new URL(location.href);
   u.searchParams.set("s", st.sym); u.searchParams.set("a", st.a); u.searchParams.set("b", st.b);
+  if (isStk()) u.searchParams.delete("c"); else u.searchParams.set("c", st.cat);   // 股票的网址和以前一样
   history.replaceState(null, "", u.href);
   const tSer = series(st.sym), a = A.dayOf(st.a), b = A.dayOf(st.b);
   const pool = poolOf(st.pool, st.sym), o = opts();
@@ -303,7 +772,7 @@ function run() {
   // 随机对照慢一些，先把结果画出来再算
   setTimeout(() => {
     if (id !== runId) return;
-    RB = A.randomBaseline(tSer, a, b, pool, o, pool.length > 30 ? 1 : 2);
+    RB = A.randomBaseline(tSer, a, b, pool, o, pool.length > 30 ? 1 : 2) || false;   // false = 算完了但没法比（例如随机走势全是平的）
     if (id === runId) { renderVerdict(); renderTiles(); renderFactors(); }
   }, 60);
 }
@@ -313,8 +782,10 @@ function renderAll() { renderVerdict(); renderTiles(); renderLegend(); renderCha
 // ============================================================
 //  结论和数字
 // ============================================================
-const hName = () => T(...(HS.find(h => h[0] === st.h) || HS[2]).slice(1));
-const symName = y => D.by[y] ? nameOf(D.by[y]) : y;
+const hName = () => { const hs = cfg().hs; return T(...(hs.find(h => h[0] === st.h) || hs[Math.min(2, hs.length - 1)]).slice(1)); };
+const symName = y => D.by[y] ? nameOf(D.by[y]) : D.meta[y] ? T(D.meta[y].zh, D.meta[y].en) : y;
+// 表里名字下面那行小字：股票是市场，其他类别是种类
+const subOf = y => D.by[y] ? mktOf(D.by[y]) : D.meta[y] ? D.meta[y].sub || "" : "";
 function lean() {
   const s = RES.stats, b = RES.base;
   if (!s.n || s.n < 5 || !b) return null;
@@ -330,25 +801,28 @@ function renderVerdict() {
   if (R.matches.length < 5) t += T(` 但历史里只找到 ${R.matches.length} 段可以比的时期，太少，看不出之后怎么走。`, ` But only ${R.matches.length} comparable period${R.matches.length > 1 ? "s were" : " was"} found in history, too few to say what came next.`);
   else if (!s.n || s.n < 5) t += T(` 但只有 ${s.n || 0} 段之后有完整的 ${h} 数据，看不出之后怎么走。`, ` But only ${s.n || 0} of them have a full ${h} afterwards, too few to say what came next.`);
   else {
-    t += T(` 最像的 ${s.n} 段之后 ${h}：<b>${s.up} 段上涨</b>，中间值 ${chg(s.med)}；平时同样的时间上涨的比例是 ${share(b && b.up)}。`,
-      ` In the ${h} after the ${s.n} closest periods, <b>${s.up} rose</b>, with a middle result of ${chg(s.med)}; usually ${share(b && b.up)} of such stretches rose.`);
-    t += " " + (L === 1 ? `<span class="pill up">${T("比平时更常上涨", "Rose more often than usual")}</span>`
-      : L === -1 ? `<span class="pill dn">${T("比平时更常下跌", "Fell more often than usual")}</span>`
+    const z = ZW(), lv = MODE === "level";
+    t += T(` 最像的 ${s.n} 段之后 ${h}：<b>${s.up} 段${z.up}</b>，中间值 ${chg(s.med)}；平时同样的时间${z.up}的比例是 ${share(b && b.up)}。`,
+      ` In the ${h} after the ${s.n} closest periods, <b>${s.up} ${lv ? "went higher" : "rose"}</b>, with a middle result of ${chg(s.med)}; usually ${share(b && b.up)} of such stretches ${lv ? "went higher" : "rose"}.`);
+    t += " " + (L === 1 ? `<span class="pill up">${T(`比平时更常${z.up}`, lv ? "Went higher more often than usual" : "Rose more often than usual")}</span>`
+      : L === -1 ? `<span class="pill dn">${T(`比平时更常${z.dn}`, lv ? "Went lower more often than usual" : "Fell more often than usual")}</span>`
       : `<span class="pill">${T("和平时差不多，看不出方向", "No different from usual")}</span>`);
+    if (kindOf(st.sym) === "yield") t += ` <small class="muted">${T("（收益率上行 = 债券价格下跌）", "(yields up = bond prices down)")}</small>`;
   }
   $("verdict").innerHTML = t;
 }
 function renderTiles() {
-  const R = RES, m = R.matches[0], s = R.stats, b = R.base, h = hName();
+  const R = RES, m = R.matches[0], s = R.stats, b = R.base, h = hName(), z = ZW(), lv = MODE === "level";
   const tiles = [];
   tiles.push([T("最像的一段", "Closest match"), `${Math.round(m.score * 100)}%`,
     `${esc(symName(m.id))}<br>${ym(m.s)}–${ym(m.e)}${Math.abs(m.sc - 1) > 0.01 ? T(`（快慢 ×${m.sc}）`, ` (speed ×${m.sc})`) : ""}`]);
-  tiles.push([T(`相似时期之后 ${h}`, `${h} after similar periods`), s.n ? `${s.up} / ${s.n} ${T("上涨", "rose")}` : "—",
-    s.n ? T(`上涨比例 90% 可信范围 ${share(s.ci[0])}–${share(s.ci[1])}<br>中间值 ${chg(s.med)}，最好 ${chg(s.best)}，最差 ${chg(s.worst)}`,
-      `90% range for the share that rose: ${share(s.ci[0])}–${share(s.ci[1])}<br>Middle ${chg(s.med)}, best ${chg(s.best)}, worst ${chg(s.worst)}`) : T("之后的数据还不够", "Not enough data afterwards yet")]);
-  tiles.push([T(`平时之后 ${h}`, `Any day, ${h} later`), b ? share(b.up) + T(" 上涨", " rose") : "—",
+  tiles.push([T(`相似时期之后 ${h}`, `${h} after similar periods`), s.n ? `${s.up} / ${s.n} ${T(z.up, lv ? "higher" : "rose")}` : "—",
+    s.n ? T(`${z.up}比例 90% 可信范围 ${share(s.ci[0])}–${share(s.ci[1])}<br>中间值 ${chg(s.med)}，${lv ? "最高" : "最好"} ${chg(s.best)}，${lv ? "最低" : "最差"} ${chg(s.worst)}`,
+      `90% range for the share that ${lv ? "went higher" : "rose"}: ${share(s.ci[0])}–${share(s.ci[1])}<br>Middle ${chg(s.med)}, ${lv ? "highest" : "best"} ${chg(s.best)}, ${lv ? "lowest" : "worst"} ${chg(s.worst)}`) : T("之后的数据还不够", "Not enough data afterwards yet")]);
+  tiles.push([T(`平时之后 ${h}`, `Any day, ${h} later`), b ? share(b.up) + T(" " + z.up, lv ? " higher" : " rose") : "—",
     b ? T(`同一批历史里随便哪天开始<br>中间值 ${chg(b.med)}，一半在 ${pctS(b.q25)} 到 ${pctS(b.q75)} 之间`, `Starting on any day in the same history<br>Middle ${chg(b.med)}, half between ${pctS(b.q25)} and ${pctS(b.q75)}`) : ""]);
-  if (RB) {
+  if (RB === false) tiles.push([T("随机对照", "Random check"), "—", T("没法生成可以比的随机走势（这条序列几乎不动）。", "Couldn't build comparable random paths (this series barely moves).")]);
+  else if (RB) {
     const gap = m.score - RB.best;
     tiles.push([T("随机对照", "Random check"), `${Math.round(RB.best * 100)}%`,
       T(`随机走势里最像的一段也有这么像（第 10 像的 ${Math.round(RB.kth * 100)}%）。`, `How alike the best random path was (10th best ${Math.round(RB.kth * 100)}%). `) +
@@ -366,12 +840,18 @@ function renderLegend() {
   const items = [
     [`<span class="sw" style="border-color:var(--ink)"></span>`, T(`${esc(symName(st.sym))}（这一段${R.actual ? "和之后真实的走势" : ""}）`, `${esc(symName(st.sym))} (this period${R.actual ? " and what really came next" : ""})`)],
     [`<span class="sw" style="border-color:var(--s-blue)"></span>`, T(`第 ${sel + 1} 像：${esc(symName(m.id))} ${ym(m.s)}–${ym(m.e)}`, `No. ${sel + 1}: ${esc(symName(m.id))} ${ym(m.s)}–${ym(m.e)}`) + (Math.abs(k - 1) > 0.15 ? T(`（幅度缩放 ×${k.toFixed(2)}）`, ` (scaled ×${k.toFixed(2)})`) : "")],
-    [`<span class="sw dash" style="border-color:var(--s-blue)"></span>`, T("它之后真实的涨跌", "What it did next")],
+    [`<span class="sw dash" style="border-color:var(--s-blue)"></span>`, T(`它之后真实的${ZW().ud}`, "What it did next")],
     [`<span class="sw band" style="background:var(--fan-1)"></span><span class="sw" style="border-color:var(--s-orange);margin-left:-4px"></span>`, T(`${R.stats.n || R.matches.length} 段相似时期之后：中间值和中间一半的范围`, `After the ${R.stats.n || R.matches.length} similar periods: middle and middle half`)],
   ];
   if (R.base) items.push([`<span class="sw dash" style="border-color:var(--s-gray)"></span>`, T("平时的中间值", "Usual middle")]);
   $("legend").innerHTML = items.map(([sw, t]) => `<span>${sw}${t}</span>`).join("");
-  $("chartNote").textContent = T("左边的蓝线只是用来对比形状（结尾对在这一段的结尾，幅度按比例缩放到最贴合）；右边的“之后”都是那些历史时期真实的涨跌幅度，时间按它们的快慢换算过。浅橙色是十段里涨得第 2 到第 9 的范围。",
+  if (MODE === "level") {
+    // 利率、收益率、利差：“之后”是变化了多少个百分点，不是涨跌幅
+    const k2 = kindOf(st.sym);
+    $("chartNote").textContent = T("左边的蓝线只是用来对比形状（结尾对在这一段的结尾，幅度按比例缩放到最贴合）；右边的“之后”都是那些历史时期真实升降了多少个百分点（pp，1 pp = 100 bp），时间按它们的快慢换算过。浅橙色是十段里升得第 2 到第 9 的范围。",
+      "On the left the blue line is only there to compare shapes (its end placed on this period's end and its size scaled for the closest fit); on the right, everything is the real change in percentage points after those periods (pp; 1 pp = 100 bp), with time stretched by their speed. The light orange band covers all but the highest and lowest.")
+      + (k2 === "yield" ? T(" 收益率上行 = 债券价格下跌。", " Yields up = bond prices down.") : k2 === "spread" ? T(" 利差小于 0 = 收益率曲线倒挂。", " A spread below 0 = an inverted curve.") : "");
+  } else $("chartNote").textContent = T("左边的蓝线只是用来对比形状（结尾对在这一段的结尾，幅度按比例缩放到最贴合）；右边的“之后”都是那些历史时期真实的涨跌幅度，时间按它们的快慢换算过。浅橙色是十段里涨得第 2 到第 9 的范围。",
     "On the left the blue line is only there to compare shapes (its end placed on this period's end and its size scaled for the closest fit); on the right, everything is the real percentage move after those periods, with time stretched by their speed. The light orange band covers all but the best and worst.");
 }
 // 相似时期画在图上时的幅度缩放：结尾对齐，按最小二乘让两条线尽量重合
@@ -395,12 +875,14 @@ function renderChart() {
   const ap = A.path(m.ser, m.s, m.e, NP), k = scaleK(m), ae = ap[NP - 1];
   const mapped = Array.from(ap, v => (v - ae) * k + yb);
   const fd = j => b + R.H * j / (NF - 1);
-  const lf = r => r == null || isNaN(r) ? null : yb + Math.log(1 + r);
+  // 变化 → 图上的值：log 序列是对数价格，level 序列是原来的数（利率可以是 0 或负数）
+  const lvl = MODE === "level";
+  const lf = r => r == null || isNaN(r) ? null : lvl ? yb + r : yb + Math.log(1 + r);
   const selF = Array.from(m.fut, lf);
   const F = R.fan, q = key => F[key].map(lf);
   const q10 = q("q10"), q25 = q("q25"), q50 = q("q50"), q75 = q("q75"), q90 = q("q90");
   const act = R.actual ? Array.from(R.actual, lf) : null;
-  const baseEnd = R.base ? yb + Math.log(1 + R.base.med) : null;
+  const baseEnd = R.base ? lf(R.base.med) : null;
   // 纵轴范围
   let mn = Infinity, mx = -Infinity;
   const take = v => { if (v != null && isFinite(v)) { if (v < mn) mn = v; if (v > mx) mx = v; } };
@@ -416,8 +898,15 @@ function renderChart() {
     return "M" + up.concat(dn).map(([d, v]) => X(d).toFixed(1) + " " + Y(v).toFixed(1)).join("L") + "Z";
   };
   // 刻度
-  const ticksY = priceTicks(Math.exp(mn), Math.exp(mx));
-  const grid = ticksY.map(p => { const y = Y(Math.log(p)); return `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y}" y2="${y}" stroke="var(--chart-grid)"/><text class="ax" x="${W - pad.r + 6}" y="${y + 4}">${fmtP(p)}</text>`; }).join("");
+  let grid;
+  if (lvl) {
+    // 等差刻度（单位 %），跨过 0 时 0 线画得深一点
+    const lt = linTicks(mn, mx), stp = lt.length > 1 ? lt[1] - lt[0] : 1;
+    grid = lt.map(v => { const y = Y(v), z = Math.abs(v) < stp / 1000; return `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y}" y2="${y}" stroke="${z ? "var(--axis)" : "var(--chart-grid)"}"/><text class="ax" x="${W - pad.r + 6}" y="${y + 4}">${fmtAx(st.sym, z ? 0 : v, stp)}</text>`; }).join("");
+  } else {
+    const ticksY = priceTicks(Math.exp(mn), Math.exp(mx));
+    grid = ticksY.map(p => { const y = Y(Math.log(p)); return `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y}" y2="${y}" stroke="var(--chart-grid)"/><text class="ax" x="${W - pad.r + 6}" y="${y + 4}">${fmtAx(st.sym, p)}</text>`; }).join("");
+  }
   const xt = timeTicks(a, x1, W < 520 ? 4 : 7).map(([d, t]) => `<line x1="${X(d)}" x2="${X(d)}" y1="${H - pad.b}" y2="${H - pad.b + 4}" stroke="var(--axis)"/><text class="ax" x="${X(d)}" y="${H - 6}" text-anchor="middle">${t}</text>`).join("");
   const now = b >= R.tSer.last - 3;
   box.querySelector("svg") && box.querySelector("svg").remove();
@@ -447,6 +936,30 @@ function fmtP(p) {
   const a = Math.abs(p);
   return p.toLocaleString(LOCALE, { maximumFractionDigits: a >= 100 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : 3 });
 }
+// 按单位写一个数（股票没有单位，和以前一样用 fmtP）：收益率、利率 4.25%，黄金 $3,821，汇率 1.4745，中位价 $930,000，指数 158.8
+function fmtV(y, v) {
+  const u = unitOf(y);
+  if (u === "pct") return (Math.abs(v) < 0.005 ? 0 : v).toLocaleString(LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+  if (u === "fx") return v.toLocaleString(LOCALE, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  if (u === "aud") return "$" + Math.round(v).toLocaleString(LOCALE);
+  if (u === "usd") return "$" + fmtP(v);
+  return fmtP(v);
+}
+// 纵轴刻度上的数（短一些）：stp 是 level 序列的刻度间隔，决定小数位
+function fmtAx(y, v, stp) {
+  const u = unitOf(y);
+  if (u === "pct") { const dp = stp >= 1 ? 0 : stp >= 0.1 && Math.abs(stp * 10 - Math.round(stp * 10)) < 1e-9 ? 1 : 2; return v.toLocaleString(LOCALE, { minimumFractionDigits: dp, maximumFractionDigits: dp }) + "%"; }
+  if (u === "aud") return "$" + (Math.abs(v) >= 1e4 ? new Intl.NumberFormat(LOCALE, { notation: "compact", maximumFractionDigits: 2 }).format(v) : fmtP(v));
+  if (u === "usd") return "$" + fmtP(v);
+  return fmtP(v);
+}
+// 等差刻度：大约 5 格，间隔取 1、2、2.5、5 × 10 的几次方（可以有负数）
+function linTicks(lo, hi) {
+  const out = [];
+  const raw = (hi - lo) / 5, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(x => x * mag).find(s => s >= raw);
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) out.push(+v.toPrecision(12));
+  return out;
+}
 // 对数坐标的价格刻度：范围不大时用整齐的等差数，范围很大时用 1、2、5 × 10 的几次方
 function priceTicks(lo, hi) {
   const out = [];
@@ -455,9 +968,7 @@ function priceTicks(lo, hi) {
       for (const f of hi / lo > 60 ? [1] : [1, 2, 5]) { const v = f * 10 ** e; if (v >= lo && v <= hi) out.push(v); }
     return out;
   }
-  const raw = (hi - lo) / 5, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(x => x * mag).find(s => s >= raw);
-  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) out.push(+v.toPrecision(12));
-  return out;
+  return linTicks(lo, hi);
 }
 function timeTicks(d0, d1, max) {
   const yrs = (d1 - d0) / 365.25, out = [];
@@ -488,21 +999,23 @@ function timeTicks(d0, d1, max) {
     const d = CH.a + (x - CH.pad.l) / (CH.W - CH.pad.l - CH.pad.r) * (CH.x1 - CH.a);
     if (d < CH.a || d > CH.x1) return hide();
     const c = box.querySelector("#cx"); c.setAttribute("x1", x); c.setAttribute("x2", x); c.setAttribute("visibility", "visible");
-    const m = CH.m, ex = Math.exp(CH.yb);
+    const m = CH.m, ex = Math.exp(CH.yb), lvl = MODE === "level";
     let h;
     if (d <= CH.b) {
       const i = Math.round((d - CH.a) / (CH.b - CH.a) * (CH.NP - 1));
       const ad = m.e - (CH.b - d) * m.sc;
-      h = `<div><b>${dayStr(d)}</b></div><div class="r"><span>${esc(symName(st.sym))}</span><b>${fmtP(Math.exp(CH.tp[i]))}</b></div>
+      h = `<div><b>${dayStr(d)}</b></div><div class="r"><span>${esc(symName(st.sym))}</span><b>${fmtV(st.sym, lvl ? CH.tp[i] : Math.exp(CH.tp[i]))}</b></div>
         <div class="r"><span style="color:var(--s-blue)">${T("相似时期", "Match")}</span><span>${dayStr(ad)}</span></div>`;
     } else {
-      const j = Math.round((d - CH.b) / (CH.x1 - CH.b) * (A.NF - 1)), rel = v => v == null ? null : Math.exp(v) / ex - 1;
+      // level 序列：变化写成基点（bp）
+      const j = Math.round((d - CH.b) / (CH.x1 - CH.b) * (A.NF - 1)), rel = v => v == null ? null : lvl ? v - CH.yb : Math.exp(v) / ex - 1;
+      const cs = r => lvl ? `<span class="${ud(r)}">${bpS(r)}</span>` : chg(r), ps = r => lvl ? bpS(r) : pctS(r);
       const mo = Math.round((d - CH.b) / 30.44);
       h = `<div><b>${T(`之后第 ${mo} 个月`, `${mo} month${mo === 1 ? "" : "s"} later`)}</b> <span class="muted">${monStr(d)}</span></div>
-        <div class="r"><span style="color:var(--s-blue)">${T("第 " + (sel + 1) + " 像之后", "No. " + (sel + 1) + " after")}</span>${chg(rel(CH.selF[j]))}</div>
-        <div class="r"><span style="color:var(--s-orange)">${T("中间值", "Middle")}</span>${chg(rel(CH.q50[j]))}</div>
-        <div class="r"><span>${T("中间一半", "Middle half")}</span><span>${pctS(rel(CH.q25[j]))} ~ ${pctS(rel(CH.q75[j]))}</span></div>
-        ${CH.act && CH.act[j] != null ? `<div class="r"><span>${T("真实", "Actual")}</span>${chg(rel(CH.act[j]))}</div>` : ""}`;
+        <div class="r"><span style="color:var(--s-blue)">${T("第 " + (sel + 1) + " 像之后", "No. " + (sel + 1) + " after")}</span>${cs(rel(CH.selF[j]))}</div>
+        <div class="r"><span style="color:var(--s-orange)">${T("中间值", "Middle")}</span>${cs(rel(CH.q50[j]))}</div>
+        <div class="r"><span>${T("中间一半", "Middle half")}</span><span>${ps(rel(CH.q25[j]))} ~ ${ps(rel(CH.q75[j]))}</span></div>
+        ${CH.act && CH.act[j] != null ? `<div class="r"><span>${T("真实", "Actual")}</span>${cs(rel(CH.act[j]))}</div>` : ""}`;
     }
     tip.innerHTML = h; tip.hidden = false;
     const tw = tip.offsetWidth, px = (x / CH.W) * r.width;
@@ -518,22 +1031,22 @@ function renderTable() {
   const R = RES, h = hName(), multi = R.levels.length > 1;
   const lvTxt = { 1: T("小", "S"), 2: T("中", "M"), 4: T("大", "L") };
   // 利率周期：那段结束时所在的利率周期，和这一段相同的标成蓝色（只作对照）
-  const tc = D.rates ? cycleOf(st.sym, R.b) : null;
+  const rb = rateBg(), z = ZW();
+  const tc = rb ? cycleOf(st.sym, R.b) : null;
   const head = `<thead><tr><th>#</th><th>${T("历史时期", "Period")}</th><th>${T("相似度", "Similarity")}</th>
-    <th class="hide-s" title="${esc(T("分成 10 小段，涨跌方向相同的有几段", "Of 10 parts, how many moved the same way"))}">${T("方向相同", "Same direction")}</th>
+    <th class="hide-s" title="${esc(T(`分成 10 小段，${z.ud}方向相同的有几段`, "Of 10 parts, how many moved the same way"))}">${T("方向相同", "Same direction")}</th>
     ${multi ? `<th class="hide-s" title="${esc(T("小 = 这一段本身，中 = 往前 2 倍长，大 = 往前 4 倍长", "S = the period itself, M = 2× as long, L = 4× as long"))}">${T("大中小周期", "Cycles")}</th>` : ""}
-    <th class="hide-s">${T("那段涨跌", "Its move")}</th>
-    ${D.rates ? `<th class="hide-s" title="${esc(T("那段结束时的利率周期（和 12 个月前比）；蓝色 = 和这一段相同。只作对照，不影响相似度", "Interest-rate cycle when that period ended (against a year earlier); blue = same as this period. For comparison only; it doesn't affect the similarity"))}">${T("利率", "Rates")}</th>` : ""}
+    <th class="hide-s">${T(MODE === "level" ? "那段变化" : "那段涨跌", MODE === "level" ? "Its change" : "Its move")}</th>
+    ${rb ? `<th class="hide-s" title="${esc(T("那段结束时的利率周期（和 12 个月前比）；蓝色 = 和这一段相同。只作对照，不影响相似度", "Interest-rate cycle when that period ended (against a year earlier); blue = same as this period. For comparison only; it doesn't affect the similarity"))}">${T("利率", "Rates")}</th>` : ""}
     <th>${T("之后 " + h, h + " after")}</th></tr></thead>`;
   const rows = R.matches.map((m, i) => {
-    const s = D.by[m.id];
     const lv = multi ? `<td class="hide-s"><span class="lvls">${R.levels.slice().reverse().map(k => `<span title="${lvTxt[k]}">${lvTxt[k]} ${m.lv[k] == null ? "—" : Math.round(m.lv[k] * 100)}</span>`).join("")}</span></td>` : "";
-    const g = D.rates ? cycleOf(m.id, m.e) : null;
-    const rc = D.rates ? `<td class="hide-s">${g ? `<span class="cyc${g === tc ? " same" : ""}">${CYC[g][0]} ${T(CYC[g][3], CYC[g][4])}</span>` : "—"}</td>` : "";
+    const g = rb ? cycleOf(m.id, m.e) : null;
+    const rc = rb ? `<td class="hide-s">${g ? `<span class="cyc${g === tc ? " same" : ""}">${CYC[g][0]} ${T(CYC[g][3], CYC[g][4])}</span>` : "—"}</td>` : "";
     const after = m.done ? chg(m.fret) : `<small>${T("数据不够", "not yet")}</small>`;
     return `<tr data-i="${i}" aria-selected="${i === sel}" tabindex="0">
       <td>${i + 1}</td>
-      <td><span class="nm">${esc(s ? nameOf(s) : m.id)}</span> <small>${esc(s ? mktOf(s) : "")}</small><br>
+      <td><span class="nm">${esc(symName(m.id))}</span> <small>${esc(subOf(m.id))}</small><br>
         <span class="num" style="white-space:nowrap">${ym(m.s)}–${ym(m.e)}</span>${Math.abs(m.sc - 1) > 0.01 ? ` <small>${T(m.sc > 1 ? "慢" : "快", m.sc > 1 ? "slower" : "faster")} ×${m.sc}</small>` : ""}</td>
       <td><span class="simbar"><i style="width:${Math.max(0, m.score) * 100}%"></i></span>${Math.round(m.score * 100)}%</td>
       <td class="hide-s">${m.dir} / 10</td>
@@ -563,12 +1076,13 @@ $("wfBtn").onclick = async () => {
   wfBusy = true; $("wfBtn").disabled = true;
   const id = runId, tSer = RES.tSer, W = RES.W, o = RES.opt;
   // 全部个股一起找太慢：检验时在全部指数加上它自己里找
+  // （房价、国债这些月度、季度数据算得快，不用缩小）
   let pool = RES.pool;
-  if (pool.length > 25) pool = poolOf("idx", st.sym);
+  if (isStk() && pool.length > 25) pool = poolOf("idx", st.sym);
   $("wfProg").hidden = false; $("wfProg").firstElementChild.style.width = "0";
   $("wfOut").innerHTML = "";
   // 有利率数据时，同时检验“只用利率周期相同的相似时期”
-  const res = await A.walkForward(tSer, W, pool, Object.assign({}, o, { lvMax: Math.max(...RES.levels), cycleOf: D.rates ? cycleOf : null }), (i, n) => { $("wfProg").firstElementChild.style.width = (i / n * 100) + "%"; });
+  const res = await A.walkForward(tSer, W, pool, Object.assign({}, o, { lvMax: Math.max(...RES.levels), cycleOf: rateBg() ? cycleOf : null }), (i, n) => { $("wfProg").firstElementChild.style.width = (i / n * 100) + "%"; });
   wfBusy = false; $("wfBtn").disabled = false; $("wfProg").hidden = true;
   if (id !== runId) return;
   WF = { res, smaller: pool !== RES.pool };
@@ -576,11 +1090,12 @@ $("wfBtn").onclick = async () => {
   renderFactors();
 };
 // “准不准”的结论：比一直猜同一个方向多对 5 个百分点以上，或者判断“跌”之后明显更差（可以当风险提示），算有一点参考价值
+// “明显”：涨跌幅差 5 个百分点以上；利率、收益率（level）差 0.25 个百分点以上
 function wfJudge(r) {
   if (!r || r.n < 10) return null;
   const gap = r.hit - r.always;
   const sep = r.upAvg != null && r.dnAvg != null ? r.upAvg - r.dnAvg : null;
-  const strongSep = sep != null && r.nUp >= 8 && r.nDn >= 8 && Math.abs(sep) > 0.05;
+  const strongSep = sep != null && r.nUp >= 8 && r.nDn >= 8 && Math.abs(sep) > (MODE === "level" ? 0.25 : 0.05);
   const good = gap > 0.05 || strongSep;
   return { gap, sep, strongSep, good, useful: good && !(strongSep && sep < 0) };
 }
@@ -593,21 +1108,25 @@ function renderWF() {
     return;
   }
   const { gap, sep, strongSep, good, useful } = J;
-  const dirW = r.alwaysUp ? T("涨", "up") : T("跌", "down");
+  const z = ZW(), lv = MODE === "level";
+  const dirW = r.alwaysUp ? T(z.u, "up") : T(z.d, "down");
   let concl = gap > 0.05 ? T(`猜对的比例比一直猜“${dirW}”高 ${Math.round(gap * 100)} 个百分点。`, `It was right ${Math.round(gap * 100)} points more often than always guessing “${dirW}”. `)
     : T(`猜对的比例没有比一直猜“${dirW}”高多少。`, `It was not right much more often than always guessing “${dirW}”. `);
-  if (strongSep) concl += sep > 0
+  if (strongSep) concl += lv
+    ? (sep > 0 ? T(`不过判断“${z.d}”的那些次，之后平均 ${pctS(r.dnAvg)}，比判断“${z.u}”的 ${pctS(r.upAvg)} 低很多，说明判断有一定区分度。`, `But after the “down” calls the change averaged ${pctS(r.dnAvg)}, well below ${pctS(r.upAvg)} after the “up” calls, so the calls did separate the two. `)
+      : T(`而且判断“${z.d}”的那些次之后反而${z.u}得更多（${pctS(r.dnAvg)} 对 ${pctS(r.upAvg)}），说明判断方向常常是反的。`, `And the “down” calls were followed by bigger rises (${pctS(r.dnAvg)} vs ${pctS(r.upAvg)}), so the calls were often backwards. `))
+    : sep > 0
     ? T(`不过判断“跌”的那些次，之后平均 ${pctS(r.dnAvg)}，比判断“涨”的 ${pctS(r.upAvg)} 差很多，可以当作一种风险提示。`, `But after the “down” calls the move averaged ${pctS(r.dnAvg)}, much worse than ${pctS(r.upAvg)} after the “up” calls, so it may work as a warning sign. `)
     : T(`而且判断“跌”的那些次之后反而涨得更多（${pctS(r.dnAvg)} 对 ${pctS(r.upAvg)}），说明判断方向常常是反的。`, `And the “down” calls were followed by bigger gains (${pctS(r.dnAvg)} vs ${pctS(r.upAvg)}), so the calls were often backwards. `);
   concl += useful ? T(`但次数有限、互相重叠，也可能是运气。`, `With few, overlapping tests, this may still be luck.`)
-    : T(`在这只上，相似走势对之后的涨跌没有明显的参考价值。`, `On this symbol, similar patterns have not been a useful guide to what came next.`);
+    : T(`在这只上，相似走势对之后的${z.ud}没有明显的参考价值。`, `On this symbol, similar patterns have not been a useful guide to what came next.`);
   // 利率周期：只用利率周期和那天相同的相似时期判断，和同样那几次的“全部十段”“一直猜同一个方向”比
   const rt = r.rate;
   let rateLi = "";
-  if (D.rates) {
+  if (rateBg()) {
     if (rt && rt.n >= 10) {
       const dd = rt.hit - Math.max(rt.shapeHit, rt.always);
-      rateLi = "<li>" + T(`<b>加上利率周期</b>：只用利率周期和那天相同的相似时期（至少 3 段）来判断，${rt.n} 次里对了 <b>${share(rt.hit)}</b>；同样这些次，用全部十段对了 ${share(rt.shapeHit)}，一直猜“${rt.alwaysUp ? "涨" : "跌"}”对了 ${share(rt.always)}。`,
+      rateLi = "<li>" + T(`<b>加上利率周期</b>：只用利率周期和那天相同的相似时期（至少 3 段）来判断，${rt.n} 次里对了 <b>${share(rt.hit)}</b>；同样这些次，用全部十段对了 ${share(rt.shapeHit)}，一直猜“${rt.alwaysUp ? z.u : z.d}”对了 ${share(rt.always)}。`,
         `<b>Adding the rate cycle</b>: calling from only the similar periods in the same rate cycle as that day (at least 3), ${rt.n} calls were <b>${share(rt.hit)} right</b>; on the same tests, all ten were ${share(rt.shapeHit)} right and always guessing “${rt.alwaysUp ? "up" : "down"}” ${share(rt.always)}. `) +
         (dd > 0.05 ? T("在这只上利率周期看起来有点帮助，但次数少，也可能是运气。", "Here the rate cycle seems to help a little, but with this few tests it may be luck.")
           : dd < -0.05 ? T("在这只上，加上利率周期反而更不准。", "Here, adding the rate cycle made the calls less accurate.")
@@ -616,9 +1135,9 @@ function renderWF() {
   }
   $("wfOut").innerHTML = `<ul>
     <li>${T(`从 ${monStr(r.from)} 到 ${monStr(r.to)} 测了 <b>${r.n}</b> 次（每次只用那天以前的数据）。`, `<b>${r.n}</b> tests from ${monStr(r.from)} to ${monStr(r.to)}, each using only earlier data.`)}</li>
-    <li>${T(`相似时期多数之后上涨就判断“涨”，多数下跌就判断“跌”：判断了 ${r.decided} 次，<b>对了 ${share(r.hit)}</b>。`, `Calling “up” when most similar periods rose and “down” when most fell: ${r.decided} calls, <b>${share(r.hit)} right</b>.`)}</li>
-    <li>${T(`同一段时间里一直猜“${r.alwaysUp ? "涨" : "跌"}”能对 <b>${share(r.always)}</b>。`, `Always guessing “${r.alwaysUp ? "up" : "down"}” over the same tests: <b>${share(r.always)}</b> right.`)}</li>
-    ${r.upAvg != null && r.dnAvg != null ? `<li>${T(`判断“涨”的 ${r.nUp} 次，之后 ${h} 平均 ${chg(r.upAvg)}；判断“跌”的 ${r.nDn} 次，平均 ${chg(r.dnAvg)}。`, `After the ${r.nUp} “up” calls, the next ${h} averaged ${chg(r.upAvg)}; after the ${r.nDn} “down” calls, ${chg(r.dnAvg)}.`)}</li>` : ""}
+    <li>${T(`相似时期多数之后${z.up}就判断“${z.u}”，多数${z.dn}就判断“${z.d}”：判断了 ${r.decided} 次，<b>对了 ${share(r.hit)}</b>。`, `Calling “up” when most similar periods rose and “down” when most fell: ${r.decided} calls, <b>${share(r.hit)} right</b>.`)}</li>
+    <li>${T(`同一段时间里一直猜“${r.alwaysUp ? z.u : z.d}”能对 <b>${share(r.always)}</b>。`, `Always guessing “${r.alwaysUp ? "up" : "down"}” over the same tests: <b>${share(r.always)}</b> right.`)}</li>
+    ${r.upAvg != null && r.dnAvg != null ? `<li>${T(`判断“${z.u}”的 ${r.nUp} 次，之后 ${h} 平均 ${chg(r.upAvg)}；判断“${z.d}”的 ${r.nDn} 次，平均 ${chg(r.dnAvg)}。`, `After the ${r.nUp} “up” calls, the next ${h} averaged ${chg(r.upAvg)}; after the ${r.nDn} “down” calls, ${chg(r.dnAvg)}.`)}</li>` : ""}
     ${rateLi}
   </ul>
   <p class="concl"><span class="pill ${useful ? "ok" : ""}">${useful ? T("有一点参考价值", "Somewhat useful") : T("参考价值不大", "Not much use")}</span> ${concl}</p>
@@ -638,8 +1157,10 @@ function renderFactors() {
   const R = RES, m0 = R.matches[0], s = R.stats, b = R.base, h = hName();
   const ck = v => v === true ? `<span class="ck ok" aria-hidden="true">✓</span>` : v === false ? `<span class="ck no" aria-hidden="true">✗</span>` : `<span class="ck q" aria-hidden="true">?</span>`;
   // ① 形状
+  const z = ZW(), lv = MODE === "level";
   const c1 = RB ? m0.score - RB.best > 0.03 : null;
-  const t1 = !RB ? T("<b>形状</b>：正在和随机走势比…", "<b>Shape</b>: comparing with random paths…")
+  const t1 = RB === false ? T("<b>形状</b>：没法生成可以比的随机走势，这一项不算。", "<b>Shape</b>: couldn't build comparable random paths, so this check is skipped.")
+    : !RB ? T("<b>形状</b>：正在和随机走势比…", "<b>Shape</b>: comparing with random paths…")
     : c1 ? T(`<b>形状</b>：真实历史里最像的一段（${Math.round(m0.score * 100)}%）比随机走势里最像的（${Math.round(RB.best * 100)}%）<b>明显更像</b>。`,
       `<b>Shape</b>: the best real match (${Math.round(m0.score * 100)}%) was <b>clearly closer</b> than the best random path (${Math.round(RB.best * 100)}%).`)
     : T(`<b>形状</b>：真实历史里最像的一段（${Math.round(m0.score * 100)}%）和随机走势里最像的（${Math.round(RB.best * 100)}%）<b>差不多</b>（要高出 3 个百分点以上才算更像）。`,
@@ -647,8 +1168,8 @@ function renderFactors() {
   // ② 之后和平时比
   const L = lean(), c2 = L != null && L !== 0;
   const t2 = L == null ? T(`<b>之后</b>：之后有完整 ${h} 数据的相似时期不到 5 段，看不出来。`, `<b>Afterwards</b>: fewer than 5 similar periods have a full ${h} afterwards, too few to tell.`)
-    : T(`<b>之后</b>：相似时期之后 ${h} 上涨的比例 ${share(s.up / s.n)}（90% 可信范围 ${share(s.ci[0])}–${share(s.ci[1])}），${c2 ? "和平时的 " + share(b.up) + " <b>明显不同</b>" : "和平时的 " + share(b.up) + " <b>差不多</b>"}。`,
-      `<b>Afterwards</b>: ${share(s.up / s.n)} of the similar periods rose over the next ${h} (90% range ${share(s.ci[0])}–${share(s.ci[1])}), ${c2 ? "<b>clearly different</b> from" : "<b>about the same</b> as"} the usual ${share(b.up)}.`);
+    : T(`<b>之后</b>：相似时期之后 ${h} ${z.up}的比例 ${share(s.up / s.n)}（90% 可信范围 ${share(s.ci[0])}–${share(s.ci[1])}），${c2 ? "和平时的 " + share(b.up) + " <b>明显不同</b>" : "和平时的 " + share(b.up) + " <b>差不多</b>"}。`,
+      `<b>Afterwards</b>: ${share(s.up / s.n)} of the similar periods ${lv ? "went higher" : "rose"} over the next ${h} (90% range ${share(s.ci[0])}–${share(s.ci[1])}), ${c2 ? "<b>clearly different</b> from" : "<b>about the same</b> as"} the usual ${share(b.up)}.`);
   // ③ 过去准不准
   const J = WF ? wfJudge(WF.res) : null, W3 = WF && WF.res;
   const c3 = !WF ? null : J ? J.useful : false;
@@ -656,8 +1177,9 @@ function renderFactors() {
   if (!WF) t3 = T("<b>过去准不准</b>：还没检验，点上面的“开始检验”。", "<b>Track record</b>: not checked yet; use “Run the check” above.");
   else if (!J) t3 = T("<b>过去准不准</b>：这只的历史不够长，测不了。", "<b>Track record</b>: not enough history on this symbol to test.");
   else {
-    const dir = W3.alwaysUp ? T("涨", "up") : T("跌", "down");
+    const dir = W3.alwaysUp ? T(z.u, "up") : T(z.d, "down");
     const why = J.gap > 0.05 ? T(`比一直猜“${dir}”多对 ${Math.round(J.gap * 100)} 个百分点，<b>有一点参考价值</b>`, `${Math.round(J.gap * 100)} points better than always guessing “${dir}”: <b>somewhat useful</b>`)
+      : c3 && lv ? T(`和一直猜“${dir}”差不多，但判断“${z.d}”之后明显更低（平均 ${pctS(W3.dnAvg)} 对 ${pctS(W3.upAvg)}），判断有一定区分度，<b>有一点参考价值</b>`, `about the same as always guessing “${dir}”, but the change after its “down” calls was clearly lower (${pctS(W3.dnAvg)} vs ${pctS(W3.upAvg)} on average), so the calls did separate the two: <b>somewhat useful</b>`)
       : c3 ? T(`和一直猜“${dir}”差不多，但判断“跌”之后明显更差（平均 ${pctS(W3.dnAvg)} 对 ${pctS(W3.upAvg)}），可以当风险提示，<b>有一点参考价值</b>`, `about the same as always guessing “${dir}”, but results after its “down” calls were clearly worse (${pctS(W3.dnAvg)} vs ${pctS(W3.upAvg)} on average), so it may work as a warning sign: <b>somewhat useful</b>`)
       : T(`没有比一直猜“${dir}”好，<b>参考价值不大</b>`, `no better than always guessing “${dir}”: <b>not much use</b>`);
     t3 = T(`<b>过去准不准</b>：在这只的历史上测了 ${W3.n} 次，猜对 ${share(W3.hit)}，一直猜“${dir}”对 ${share(W3.always)}；${why}。`,
@@ -669,15 +1191,22 @@ function renderFactors() {
   let conf = `<span class="pill ${pills[lvl][1]}">${pills[lvl][0]}</span> `;
   conf += lvl === 2 ? T("三项检验都通过：历史上这种走势之后的规律比较清楚。即使这样，也只是历史上的统计，不是预测。", "All three checks pass: what followed this kind of pattern has been fairly consistent. Even so, it is a statistic about the past, not a forecast.")
     : lvl === 1 ? T("有一点参考价值，但不够可靠。", "Somewhat informative, but not reliable.")
-    : !c2 ? T("相似时期之后的涨跌和平时差不多，这次的对比<b>对判断之后的涨跌没有多少帮助</b>。", "What followed the similar periods was about the same as usual, so this match <b>says little</b> about what comes next.")
+    : !c2 ? T(`相似时期之后的${z.ud}和平时差不多，这次的对比<b>对判断之后的${z.ud}没有多少帮助</b>。`, "What followed the similar periods was about the same as usual, so this match <b>says little</b> about what comes next.")
     : T("只有一项检验通过，<b>参考价值不大</b>。", "Only one check passes, so it is <b>not much use</b>.");
   if (c3 === null && c2 && lvl < 2) conf += T("（还没做“准不准”的检验，做完可能会变。）", " (The track-record check hasn't been run yet; the rating may change after it.)");
   $("facConf").innerHTML = conf;
   $("facChecks").innerHTML = [[c1, t1], [c2, t2], [c3, t3]].map(([c, t]) => `<li>${ck(c)}<span>${t}</span></li>`).join("");
 
+  // “没有放进来的”（资金流向、政策事件）说的是股市，只在股票类别显示
+  $("facNotIn").hidden = !isStk();
   // 利率背景
   const ul = $("facRate"), m = R.matches[sel];
-  if (!D.rates) {
+  if (st.cat === "rates") {
+    ul.innerHTML = `<li>${T("这条序列本身就是央行政策利率（或房贷利率），所以这里不再另外列央行利率背景。", "This series is itself a policy (or mortgage) rate, so no separate central-bank background is listed here.")}</li>`;
+    $("facRateNote").textContent = "";
+    return;
+  }
+  if (!rateBg()) {
     ul.innerHTML = `<li>${T("利率数据还没准备好（每天自动更新）。", "Rate data isn't ready yet (it updates daily).")}</li>`;
     $("facRateNote").textContent = "";
     return;
@@ -700,6 +1229,11 @@ function renderFactors() {
       `Of the ${gs.length} closest periods, <b>${same}</b> ended in the same rate cycle (${CYC[tr.cyc][2]}), ${diff} in a different one${none ? ` and ${none} ${none === 1 ? "has" : "have"} no rate data` : ""}. (On a wide screen, the “Rates” column in the table shows each one.)`));
   }
   ul.innerHTML = items.map(t => `<li>${t}</li>`).join("");
+  if (!isStk()) {
+    $("facRateNote").innerHTML = T("利率背景<b>不算进相似度，也不算进上面的综合可信度</b>。这里用的是利率页的同一份政策利率（国际清算银行 BIS 月平均，欧元区是欧洲央行存款利率；那里没有的地区，例如法国，用股票这边 rates.json 里的 BIS 月度数）。“利率周期相同的相似时期判断得更不准”这个结论是在股票指数上检验的，房价、国债、黄金原油汇率上没有单独检验过；上面“准不准”的检验会在这条序列上再算一次。",
+      "The rate background is <b>not counted in the similarity or in the overall confidence above</b>. It uses the same policy rates as the Rates page (BIS monthly averages; the ECB deposit rate for the euro area; for areas missing there, such as France, the BIS monthly figures used for stocks). The finding that same-rate-cycle matches call the direction less accurately was tested on stock indices, not on housing, bonds, gold, oil or FX; the track-record check above repeats the test on this series.");
+    return;
+  }
   $("facRateNote").innerHTML = T("利率背景<b>不算进相似度，也不算进上面的综合可信度</b>：2026 年 12 月用 16 个指数的历史检验过（每种设置 400–800 次），只用利率周期相同的相似时期来判断涨跌，比用全部十段少对 0.5–4.5 个百分点，比一直猜同一个方向少对 7–10 个百分点。上面“准不准”的检验也会在这只上再算一次。",
     "The rate background is <b>not counted in the similarity or in the overall confidence above</b>: tested on 16 indices in December 2026 (400–800 tests per setting), calling the direction from only the similar periods in the same rate cycle was right 0.5–4.5 points less often than using all ten, and 7–10 points less often than always guessing the same direction. The track-record check above repeats this test on this symbol.");
 }
@@ -707,27 +1241,55 @@ function renderFactors() {
 // ============================================================
 //  开始
 // ============================================================
-async function init() {
-  const [L, Wk, Rt] = await Promise.all([getJson(BASE + "list.json"), getJson(BASE + "weekly.json"), getJson(BASE + "rates.json")]);
-  if (!L || !Wk || !Wk.symbols || !Object.keys(Wk.symbols).length) {
-    $("loading").textContent = T("股票数据还没准备好（每天自动更新），请明天再来看。", "Stock data isn't ready yet (it updates daily). Please check back tomorrow.");
-    return;
-  }
-  D.markets = L.markets; D.wk = Wk;
-  D.rates = Rt && Rt.areas ? Rt : null;   // 利率只作背景；没有这个文件也照常对比
-  D.list = L.symbols.filter(s => Wk.symbols[s.y] && D.markets[s.m]);
-  if (Wk.shiller && Wk.shiller.r && Wk.shiller.r.length > 100) {
-    const at = D.list.findIndex(s => s.y === "^GSPC") + 1;
-    D.list.splice(at, 0, { y: REAL, m: "US", t: "index", zh: "标普 500 扣除通胀（1871 起，月度）", en: "S&P 500 after inflation (from 1871, monthly)" });
-  }
-  D.list.forEach(s => D.by[s.y] = s);
-  const q = new URLSearchParams(location.search);
-  if (q.get("s") && D.by[q.get("s")]) { st.sym = q.get("s"); if (q.get("a") && q.get("b")) { st.a = q.get("a"); st.b = q.get("b"); } }
-  if (!D.by[st.sym]) st.sym = D.by[DEF.sym] ? DEF.sym : D.list[0].y;
+// 每个类别读不到数据时的说明
+const FAIL = {
+  stocks: ["股票数据还没准备好（每天自动更新），请明天再来看。", "Stock data isn't ready yet (it updates daily). Please check back tomorrow."],
+  housing: ["房价数据读不到，请稍后再试或者刷新页面。", "Couldn't load the house-price data. Please try again later or refresh the page."],
+  bonds: ["国债数据读不到，请稍后再试或者刷新页面。", "Couldn't load the bond data. Please try again later or refresh the page."],
+  rates: ["利率数据读不到，请稍后再试或者刷新页面。", "Couldn't load the interest-rate data. Please try again later or refresh the page."],
+  macro: ["黄金、原油和汇率数据读不到，请稍后再试或者刷新页面。", "Couldn't load the gold, oil and FX data. Please try again later or refresh the page."]
+};
+let catTok = 0;
+function markCat() { $("catSeg").querySelectorAll("button[data-cat]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === st.cat))); }
+// 打开或切换到 st.cat：先清掉上一个类别的结果，下载这个类别的数据，再画（快速连点时只画最后一次点的）
+async function openCat(q) {
+  const tok = ++catTok;
+  runId++; clearTimeout(runT);
+  RES = null; RB = null; WF = null; CH = null; OV = null;
+  renderWF();
+  $("res").hidden = true; $("facCard").hidden = true; $("msg").textContent = ""; $("tip").hidden = true;
+  $("loading").hidden = false; $("loading").textContent = T("加载中…", "Loading…");
+  $("ov").innerHTML = ""; $("symMeta").hidden = true;
+  markCat();
+  const ok = await ensureCat(st.cat);
+  if (tok !== catTok) return;
+  if (!ok) { $("loading").textContent = T(...FAIL[st.cat]); return; }
+  // 网址里带的品种和时段（只在打开页面时用一次）
+  if (q && q.get("s") && inCat(q.get("s"))) { st.sym = q.get("s"); if (q.get("a") && q.get("b")) { st.a = q.get("a"); st.b = q.get("b"); } }
+  if (!inCat(st.sym)) st.sym = inCat(cfg().def.sym) ? cfg().def.sym : D.cat[st.cat].ids[0];
   renderControls();
   clampRange(false); save();
   renderRange();
   run();
+}
+$("catSeg").addEventListener("click", e => {
+  const b = e.target.closest("button[data-cat]");
+  if (!b || !CATS[b.dataset.cat] || b.dataset.cat === st.cat) return;
+  switchSlot(b.dataset.cat); save();
+  openCat(null);
+});
+
+async function init() {
+  const q = new URLSearchParams(location.search);
+  // 网址里写了类别（股票的网址不写）就用它；只写了股票代码时是股票
+  const qc = q.get("c");
+  if (qc && CATS[qc] && qc !== st.cat) switchSlot(qc);
+  else if (!qc && q.get("s") && !isStk()) switchSlot("stocks");
+  markCat();
+  // 利率背景和这个类别的数据一起下载
+  const [Rt] = await Promise.all([getJson(BASE + "rates.json"), ensureCat(st.cat)]);
+  D.rates = Rt && Rt.areas ? Rt : null;   // 利率只作背景；没有这个文件也照常对比
+  await openCat(q);
   try {
     const t = await fetch("data/last_checked.txt", { cache: "no-store" });
     const d = t.ok ? new Date((await t.text()).trim()) : null;
@@ -738,7 +1300,7 @@ async function init() {
 let lastW = innerWidth, rT = null;
 addEventListener("resize", () => {
   clearTimeout(rT);
-  rT = setTimeout(() => { if (innerWidth === lastW) return; lastW = innerWidth; if (D.wk) renderOverview(); if (RES) renderChart(); }, 150);
+  rT = setTimeout(() => { if (innerWidth === lastW) return; lastW = innerWidth; if (ready()) renderOverview(); if (RES) renderChart(); }, 150);
 });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (RES) renderChart(); });
 window.addEventListener("gep:theme", () => { if (RES) renderChart(); });
