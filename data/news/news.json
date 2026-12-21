@@ -1,97 +1,97 @@
 {
-  "updated": "2026-12-21T09:13:15Z",
+  "updated": "2026-12-21T19:09:48Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 24,
-      "at": "2026-12-21T09:13:15Z",
-      "last_ok": "2026-12-21T09:13:15Z"
+      "n": 31,
+      "at": "2026-12-21T19:09:48Z",
+      "last_ok": "2026-12-21T19:09:48Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 22,
-      "at": "2026-12-21T09:13:15Z",
-      "last_ok": "2026-12-21T09:13:15Z"
+      "n": 28,
+      "at": "2026-12-21T19:09:48Z",
+      "last_ok": "2026-12-21T19:09:48Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-21T09:13:15Z",
-      "last_ok": "2026-12-21T09:13:15Z"
+      "at": "2026-12-21T19:09:48Z",
+      "last_ok": "2026-12-21T19:09:48Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-21T09:13:15Z",
-      "last_ok": "2026-12-21T09:13:15Z"
+      "at": "2026-12-21T19:09:48Z",
+      "last_ok": "2026-12-21T19:09:48Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-21T09:13:15Z",
-      "last_ok": "2026-12-21T09:13:15Z"
+      "at": "2026-12-21T19:09:48Z",
+      "last_ok": "2026-12-21T19:09:48Z"
     },
     "boj": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-21T09:13:15Z",
-      "last_ok": "2026-12-21T09:13:15Z"
+      "at": "2026-12-21T19:09:48Z",
+      "last_ok": "2026-12-21T19:09:48Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-21T09:13:15Z",
-      "last_ok": "2026-12-21T09:13:15Z"
+      "at": "2026-12-21T19:09:48Z",
+      "last_ok": "2026-12-21T19:09:48Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-21T09:13:15Z",
-      "last_ok": "2026-12-21T09:13:15Z"
+      "at": "2026-12-21T19:09:48Z",
+      "last_ok": "2026-12-21T19:09:48Z"
     },
     "site": {
       "ok": true,
-      "n": 7,
-      "at": "2026-12-21T09:13:15Z",
-      "last_ok": "2026-12-21T09:13:15Z"
+      "n": 8,
+      "at": "2026-12-21T19:09:48Z",
+      "last_ok": "2026-12-21T19:09:48Z"
     },
     "boe": {
       "ok": true,
-      "n": 25,
-      "at": "2026-12-21T09:13:15Z",
-      "last_ok": "2026-12-21T09:13:15Z"
+      "n": 26,
+      "at": "2026-12-21T19:09:48Z",
+      "last_ok": "2026-12-21T19:09:48Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-21T09:13:15Z",
-      "last_ok": "2026-12-21T09:13:15Z"
+      "at": "2026-12-21T19:09:48Z",
+      "last_ok": "2026-12-21T19:09:48Z"
     },
     "rbnz": {
       "ok": true,
       "n": 10,
-      "at": "2026-12-21T09:13:15Z",
-      "last_ok": "2026-12-21T09:13:15Z"
+      "at": "2026-12-21T19:09:48Z",
+      "last_ok": "2026-12-21T19:09:48Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-21T09:13:15Z",
-      "last_ok": "2026-12-21T09:13:15Z"
+      "at": "2026-12-21T19:09:48Z",
+      "last_ok": "2026-12-21T19:09:48Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-21T09:13:15Z",
-      "last_ok": "2026-12-21T09:13:15Z"
+      "at": "2026-12-21T19:09:48Z",
+      "last_ok": "2026-12-21T19:09:48Z"
     },
     "wto": {
       "ok": true,
-      "n": 4,
-      "at": "2026-12-21T09:13:15Z",
-      "last_ok": "2026-12-21T09:13:15Z"
+      "n": 5,
+      "at": "2026-12-21T19:09:48Z",
+      "last_ok": "2026-12-21T19:09:48Z"
     }
   },
   "items": [
@@ -116,6 +116,244 @@
       "k": "2026-12-23T12:00:00Z"
     },
     {
+      "id": "wz-ada32e23e8f0",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-21",
+      "title": "前浙江省委书记易炼红被双开。",
+      "url": "https://mobile.bjd.com.cn/pages/article/detail?id=s6b28f906e4b039a8e2f51494",
+      "via": [
+        [
+          "北京日报",
+          "https://mobile.bjd.com.cn/pages/article/detail?id=s6b28f906e4b039a8e2f51494"
+        ]
+      ],
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-21T19:09:48Z"
+    },
+    {
+      "id": "wz-95dab64ce4a1",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-21",
+      "title": "塞尔维亚警察为调查贪污案，逮捕前总理、诺维萨德市长米洛什·武切维奇等9人。",
+      "url": "https://www.reuters.com/world/serbias-former-pm-vucevic-arrested-corruption-investigation-2026-12-21/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/serbias-former-pm-vucevic-arrested-corruption-investigation-2026-12-21/"
+        ]
+      ],
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-21T19:09:48Z"
+    },
+    {
+      "id": "we-bd31e25ffe2b",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-21",
+      "title": "A gold mine collapses in Sudan, killing more than 30 people, according to government officials.",
+      "url": "https://www.reuters.com/world/africa/more-than-30-killed-gold-mine-collapse-sudan-two-government-officials-say-2026-12-21/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/africa/more-than-30-killed-gold-mine-collapse-sudan-two-government-officials-say-2026-12-21/"
+        ]
+      ],
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-21T19:09:48Z"
+    },
+    {
+      "id": "we-a10043a66acd",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-21",
+      "title": "Four people, including two Iranians, are killed and one was injured in an alleged United States drone strike on a car on Highway 6 in Iraq.",
+      "url": "https://www.ynetnews.com/article/r2r2w170d",
+      "via": [
+        [
+          "Ynet News",
+          "https://www.ynetnews.com/article/r2r2w170d"
+        ]
+      ],
+      "topic": "2026 Iran war · Iraq in the 2026 Iran war",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Iran_war",
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-21T19:09:48Z"
+    },
+    {
+      "id": "we-93c862a2fbd1",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-21",
+      "title": "Front for the Refoundation of the Nation rebels renew their advance toward Uvira, South Kivu, Democratic Republic of the Congo, with local sources saying they are less than 30 km from the city.",
+      "url": "https://www.reuters.com/world/africa/rwanda-backed-rebels-renew-push-towards-strategic-city-eastern-congo-2026-12-21/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/africa/rwanda-backed-rebels-renew-push-towards-strategic-city-eastern-congo-2026-12-21/"
+        ]
+      ],
+      "topic": "Kivu conflict · M23 campaign",
+      "topic_url": "https://en.wikipedia.org/wiki/Kivu_conflict",
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-21T19:09:48Z"
+    },
+    {
+      "id": "we-875bea3239d3",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-21",
+      "title": "The Médecins Sans Frontières condemns a deadly drone attack in Nyala, South Darfur, Sudan, on a crowded market and football pitch that has killed over 43 people, including 10 children.",
+      "url": "https://www.reuters.com/world/africa/msf-condemns-deadly-drone-attack-sudan-market-football-pitch-2026-12-21/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/africa/msf-condemns-deadly-drone-attack-sudan-market-football-pitch-2026-12-21/"
+        ],
+        [
+          "MEO",
+          "https://middle-east-online.com/en/msf-condemns-drone-attack-sudans-south-darfur-killed-least-43"
+        ]
+      ],
+      "topic": "Sudanese civil war · Darfur campaign, Darfur genocide",
+      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-21T19:09:48Z"
+    },
+    {
+      "id": "mkt-5c5fa0efdecb",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-21",
+      "title": "KOSPI大涨 2.7%，收 5,290",
+      "title_en": "KOSPI jumps 2.7%, closing at 5,290",
+      "url": "stocks.html?s=%5EKS11",
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-21T19:09:48Z"
+    },
+    {
+      "id": "boe-ad42552bba19",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-12-21T12:38:39Z",
+      "d": "2026-12-21",
+      "title": "Minutes of the Money Market Committee meeting – December 2026",
+      "sum": "The Money Markets Committee is a forum for market participants and authorities to discuss the UK unsecured deposits and funding market and securities lending and repo markets.",
+      "url": "https://www.bankofengland.co.uk/minutes/2026/money-markets-committee-minutes-december-2026",
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-21T12:38:39Z"
+    },
+    {
+      "id": "un_zh-82b892186ef9",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-21T12:00:00Z",
+      "d": "2026-12-21",
+      "title": "安理会审议苏丹局势 联合国警告战事升级和人道主义危机加深",
+      "sum": "联合国官员周一向安理会通报苏丹局势时表示，苏丹战事持续，无人机袭击不断扩大对平民和关键基础设施的破坏，冲突外溢风险上升，数百万民众面临饥饿和流离失所。联合国呼吁冲突各方停止敌对行动，通过谈判寻求政治解决。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143391",
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "un_en-e80049cc9159",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-21T12:00:00Z",
+      "d": "2026-12-21",
+      "title": "More than a game: How basketball is helping young people find hope, belonging and a future",
+      "sum": "From the streets of Brooklyn to basketball courts around the world, the sport is offering young people something that can be hard to find: a sense of belonging, purpose and the confidence to face life's challenges. On…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169036",
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "un_en-7e1a5094fc29",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-21T12:00:00Z",
+      "d": "2026-12-21",
+      "title": "Security Council LIVE: Drones, displacement and a widening war in Sudan",
+      "sum": "Fighting in Sudan is spreading into Blue Nile State, drone strikes are killing civilians across the country and tensions with neighbouring Ethiopia are rising. The Security Council meets Monday as efforts to secure a…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169038",
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "ecb-653662175e80",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-21T11:00:00Z",
+      "d": "2026-12-21",
+      "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-21T11:00:00Z"
+    },
+    {
+      "id": "ecb-27ec3546f958",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-21T11:00:00Z",
+      "d": "2026-12-21",
+      "title": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-21T11:00:00Z"
+    },
+    {
       "id": "wz-40ca3126cd0b",
       "src": "wiki_zh",
       "lang": "zh",
@@ -136,7 +374,7 @@
       "k": "2026-12-21T09:13:15Z"
     },
     {
-      "id": "we-b02a00e3548e",
+      "id": "we-69460a66fded",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -145,7 +383,7 @@
       ],
       "sec": "politics",
       "d": "2026-12-21",
-      "title": "Philippine president Bongbong Marcos nominates Senate president pro tempore Tito Sotto as the vice president of the Philippines to replace Sara Duterte, who was removed from office after being convicted by impeachment over unexplained wealth.",
+      "title": "Philippine president Bongbong Marcos nominates Senate president pro tempore Tito Sotto as vice president to replace Sara Duterte, who was removed from office after being convicted by impeachment over unexplained wealth.",
       "url": "https://www.rappler.com/philippines/marcos-picks-vicente-tito-sotto-vice-president/",
       "via": [
         [
@@ -161,6 +399,37 @@
       "topic_url": "https://en.wikipedia.org/wiki/2026_Philippine_vice_presidential_confirmation",
       "seen": "2026-12-21T05:43:15Z",
       "k": "2026-12-21T05:43:15Z"
+    },
+    {
+      "id": "wto-600471681db3",
+      "src": "wto",
+      "lang": "en",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-21T00:00:00Z",
+      "d": "2026-12-21",
+      "title": "WTO and OECD issue updated reference bilateral dataset on trade in services",
+      "sum": "The WTO and the Organisation for Economic Co-operation and Development (OECD) have released updated data on bilateral trade in services, covering over 200 economies from 2005 to 2025. The Balanced Trade in Services…",
+      "url": "https://www.wto.org/english/news_e/news26_e/serv_21dec26_590_e.htm",
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-21T00:00:00Z"
+    },
+    {
+      "id": "ecb-6803064f0c96",
+      "src": "ecb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "EA",
+      "t": "2026-12-21T00:00:00Z",
+      "d": "2026-12-21",
+      "title": "Philip R. Lane: The December 2026 monetary policy decision",
+      "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-21T00:00:00Z"
     },
     {
       "id": "we-caf448cbd0c2",
@@ -194,16 +463,12 @@
       ],
       "sec": "law",
       "d": "2026-12-20",
-      "title": "At least 17 Bangladeshi banks suspend digital banking services amid cyberattack fears, following reported attacks on three banks, one of which lost Tk 1.3 million. BGD e-Gov CIRT reported that AI agents had been used in attacks on the National Data Centre and other systems.",
+      "title": "At least 17 Bangladeshi banks suspend digital banking services amid cyberattack fears, following reported attacks on three banks, one of which lost Tk 1.3 million (US$10,400). BGD e-Gov CIRT reported that AI agents had been used in attacks on the National Data Centre and other systems.",
       "url": "https://thefinancialexpress.com.bd/national/tk-1m-disappears-from-bdbl-account-amid-cyber-scare",
       "via": [
         [
           "The Financial Express",
           "https://thefinancialexpress.com.bd/national/tk-1m-disappears-from-bdbl-account-amid-cyber-scare"
-        ],
-        [
-          "Times of Bangladesh",
-          "https://tob.news/cyberattack-fears-grip-banking-sector-as-major-banks-suspend-digital-services/"
         ],
         [
           "The Daily Star",
@@ -241,10 +506,9 @@
       "src": "wiki_en",
       "lang": "en",
       "cat": [
-        "hot",
-        "politics"
+        "hot"
       ],
-      "sec": "conflict",
+      "sec": "arts",
       "d": "2026-12-20",
       "title": "Three people are killed and nine others are injured in a three car collision on Autostrada A4 near Brescia, Lombardy, Italy.",
       "url": "https://milano.repubblica.it/en/news/2026/12/20/news/brescia_van_crashes_into_stationary_lorry_on_the_a4_three_dead_and_nine_injured-425812360/",
@@ -258,14 +522,35 @@
       "k": "2026-12-20T18:36:27Z"
     },
     {
+      "id": "we-5b4aa6376323",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-20",
+      "title": "Jordan executes nine prisoners convicted of terrorism offenses, including the perpetrator of a stabbing at the Sri Lankan embassy in Amman that killed one security officer in November, the three perpetrators of a church shooting in Hamoud that killed ten people in October, and two perpetrators in a 2016 attack in Al-Karak that killed ten.",
+      "url": "https://english.aawsat.com/arab-world/5354754-jordan-hangs-nine-convicted-terrorism-offenses",
+      "via": [
+        [
+          "Asharq Al-Awsat",
+          "https://english.aawsat.com/arab-world/5354754-jordan-hangs-nine-convicted-terrorism-offenses"
+        ]
+      ],
+      "topic": "Capital punishment in Jordan",
+      "topic_url": "https://en.wikipedia.org/wiki/Capital_punishment_in_Jordan",
+      "seen": "2026-12-20T18:36:27Z",
+      "k": "2026-12-20T18:36:27Z"
+    },
+    {
       "id": "we-57790deedea2",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
-        "hot",
-        "politics"
+        "hot"
       ],
-      "sec": "conflict",
+      "sec": "arts",
       "d": "2026-12-20",
       "title": "Nine people are killed and a firefighter is injured in a fire at a warehouse in Surat, Gujarat, India.",
       "url": "https://www.tribuneindia.com/news/india/9-dead-after-fire-breaks-out-at-furniture-warehouse-in-gujarats-surat/",
@@ -279,7 +564,7 @@
       "k": "2026-12-20T18:36:27Z"
     },
     {
-      "id": "we-3d43a37b5d82",
+      "id": "we-0847f1e81583",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -288,7 +573,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-20",
-      "title": "Two people are killed in a car bombing in Safadasht, Tehran province, Iran. Iranian and Israeli media have described the bombing as a targeted assassination of researchers related to the nuclear program of Iran.",
+      "title": "Two people are killed in a car bombing in Safadasht, Tehran province, Iran. Iranian and Israeli media describe the bombing as a targeted assassination of researchers related to the Iranian nuclear program.",
       "url": "https://today.lorientlejour.com/article/1558351/2-killed-in-vehicle-explosion-near-irans-capital.html",
       "via": [
         [
@@ -302,28 +587,6 @@
       ],
       "topic": "Middle Eastern crisis · 2026 Iran war",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-20T18:36:27Z",
-      "k": "2026-12-20T18:36:27Z"
-    },
-    {
-      "id": "we-04a92590fbae",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-20",
-      "title": "Jordan executes nine prisoners convicted of terrorism offenses. They include the perpetrator of a stabbing at the Sri Lankan embassy in Amman that killed one security officer in November, the three perpetrators of a church shooting in Hamoud that killed ten people in October, and two perpetrators in a 2016 attack in Al-Karak that killed ten.",
-      "url": "https://english.aawsat.com/arab-world/5354754-jordan-hangs-nine-convicted-terrorism-offenses",
-      "via": [
-        [
-          "Asharq Al-Awsat",
-          "https://english.aawsat.com/arab-world/5354754-jordan-hangs-nine-convicted-terrorism-offenses"
-        ]
-      ],
-      "topic": "Capital punishment in Jordan",
-      "topic_url": "https://en.wikipedia.org/wiki/Capital_punishment_in_Jordan",
       "seen": "2026-12-20T18:36:27Z",
       "k": "2026-12-20T18:36:27Z"
     },
@@ -349,6 +612,25 @@
       "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
       "seen": "2026-12-20T13:32:04Z",
       "k": "2026-12-20T13:32:04Z"
+    },
+    {
+      "id": "wz-768f4d1fe881",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-20",
+      "title": "伊朗电脑和电子游戏基金会（英语：Iran Computer and Video Games Foundation）宣布，已禁止在该国销售《侠盗猎车手VI》，此前伊拉克也采取了同样的措施。",
+      "url": "https://edition.cnn.com/2026/12/20/middleeast/iran-gta-vi-ban-intl",
+      "via": [
+        [
+          "edition.cnn.com",
+          "https://edition.cnn.com/2026/12/20/middleeast/iran-gta-vi-ban-intl"
+        ]
+      ],
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-20T12:00:00Z"
     },
     {
       "id": "we-b0e90550b3c6",
@@ -397,6 +679,29 @@
       "k": "2026-12-20T12:00:00Z"
     },
     {
+      "id": "we-66c906e2d4d2",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-20",
+      "title": "Rebel forces allied with former president Joseph Kabila seize the town of Sange in South Kivu, Democratic Republic of the Congo, following heavy clashes with government forces and pro-government militia groups.",
+      "url": "https://apnews.com/article/congo-m23-fighting-sange-uvira-c5860a21f769129850bef27d598227f8",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/congo-m23-fighting-sange-uvira-c5860a21f769129850bef27d598227f8"
+        ]
+      ],
+      "topic": "Kivu conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Kivu_conflict",
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-20T12:00:00Z"
+    },
+    {
       "id": "we-5462a043558f",
       "src": "wiki_en",
       "lang": "en",
@@ -420,6 +725,41 @@
       "k": "2026-12-20T12:00:00Z"
     },
     {
+      "id": "we-28109927ace0",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "arts",
+      "d": "2026-12-20",
+      "title": "The Iranian Computer and Video Games Foundation announces that Iran has banned the sale of Grand Theft Auto VI in the country, joining Iraq in doing so.",
+      "url": "https://www.cnn.com/2026/12/20/middleeast/iran-gta-vi-ban-intl",
+      "via": [
+        [
+          "CNN",
+          "https://www.cnn.com/2026/12/20/middleeast/iran-gta-vi-ban-intl"
+        ]
+      ],
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-20T12:00:00Z"
+    },
+    {
+      "id": "un_en-f54d8346bcae",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-20T12:00:00Z",
+      "d": "2026-12-20",
+      "title": "‘We need peace to stop Ebola’: WHO chief warns of violence in DR Congo",
+      "sum": "Violence in eastern Democratic Republic of the Congo (DRC) is putting lives at risk and undermining efforts to contain the Ebola outbreak, the head of the UN World Health Organization (WHO) warned earlier on Sunday…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169037",
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-20T12:00:00Z"
+    },
+    {
       "id": "un_en-e1ff6c3f9e19",
       "src": "un_en",
       "lang": "en",
@@ -435,7 +775,7 @@
       "k": "2026-12-20T12:00:00Z"
     },
     {
-      "id": "we-f02bc41dced8",
+      "id": "we-3cbf558eec2e",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -444,7 +784,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-19",
-      "title": "Israeli attacks result in the deaths of eight Palestinians, including a girl and a man who died from wounds sustained the previous night, and three killed in an Israeli strike on a police station in Khan Younis.",
+      "title": "Israeli attacks kill eight Palestinians in the Gaza Strip, including a girl and a man who died from wounds sustained the previous night. Three other people are killed in an Israeli strike on a police station in Khan Younis.",
       "url": "https://aa.com.tr/en/middle-east/israeli-attacks-kill-8-palestinians-including-girl-injure-at-least-8-others-in-gaza/4164386",
       "via": [
         [
@@ -505,6 +845,25 @@
       "k": "2026-12-19T12:00:00Z"
     },
     {
+      "id": "wz-ae7d3983bc04",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-19",
+      "title": "据《纽约时报》报道，美国情报部门认为，俄罗斯军事情报机构格鲁乌是塞尔维亚2026年巴里奇爆炸的幕后黑手。",
+      "url": "https://www.france24.com/en/tv-shows/press-review/20261214-suspicions-of-russian-sabotage-what-caused-the-deadly-serbian-factory-blast",
+      "via": [
+        [
+          "France 24",
+          "https://www.france24.com/en/tv-shows/press-review/20261214-suspicions-of-russian-sabotage-what-caused-the-deadly-serbian-factory-blast"
+        ]
+      ],
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-19T12:00:00Z"
+    },
+    {
       "id": "wz-582656154cf2",
       "src": "wiki_zh",
       "lang": "zh",
@@ -544,6 +903,29 @@
       "k": "2026-12-19T12:00:00Z"
     },
     {
+      "id": "we-c7faa03bad6d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-19",
+      "title": "Saudi Arabia \"takes action\" against three vessels in Yemeni waters that it accused of smuggling weapons to the Houthis.",
+      "url": "https://www.reuters.com/world/middle-east/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation-2026-12-19/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/middle-east/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation-2026-12-19/"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-20T05:05:41Z",
+      "k": "2026-12-19T12:00:00Z"
+    },
+    {
       "id": "we-c38f7339fbfc",
       "src": "wiki_en",
       "lang": "en",
@@ -561,8 +943,8 @@
           "https://www.nytimes.com/2026/12/19/world/europe/serbia-factory-explosion-russia-spies-us.html?eafs_enabled=false"
         ]
       ],
-      "topic": "Terrorism in Serbia · 2026 Barič explosions",
-      "topic_url": "https://en.wikipedia.org/wiki/Terrorism_in_Serbia",
+      "topic": "2026 Barič explosions",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bari%C4%8D_explosions",
       "seen": "2026-12-20T18:36:27Z",
       "k": "2026-12-19T12:00:00Z"
     },
@@ -598,7 +980,7 @@
       ],
       "sec": "law",
       "d": "2026-12-19",
-      "title": "French interior minister Laurent Nuñez announces the arrest of 662 people and authorizes the use of tear gas to contain cost-of-living protests and riots involving about 73,000 protesters in Paris, and other cities such as Lyon and Marseille, amid the deployment of 70,000 security personnel.",
+      "title": "French interior minister Laurent Nuñez announces the arrest of 662 people and authorizes the use of tear gas to contain cost-of-living protests and riots involving about 73,000 protesters in Paris and other cities such as Lyon and Marseille, amid the deployment of 70,000 security personnel.",
       "url": "https://www.france24.com/en/france/20261219-live-france-70-000-police-gendarmes-protests-october-17-unrest-demonstrations-cost-of-living-students",
       "via": [
         [
@@ -625,7 +1007,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-19",
-      "title": "At least 43 police officers and 24 protesters are injured as thousands of supporters of former Prime Minister Benjamin Netanyahu clash with police in Tel Aviv, Israel, blocking the Ayalon Highway, setting fire to a police vehicle, and throwing rocks and pyrotechnics during protests against the new government of Prime Minister Gadi Eisenkot.",
+      "title": "At least 43 police officers and 24 protesters are injured as thousands of supporters of former Prime Minister Benjamin Netanyahu clash with police in Tel Aviv, Israel, blocking the Ayalon Highway, setting fire to a police vehicle, and throwing rocks and pyrotechnics during protests against the new government of current Prime Minister Gadi Eisenkot.",
       "url": "https://apnews.com/article/israel-government-protest-eisenkot-netanyahu-arabs-e297850b3e5ef2697bd247180a929dd9",
       "via": [
         [
@@ -633,7 +1015,7 @@
           "https://apnews.com/article/israel-government-protest-eisenkot-netanyahu-arabs-e297850b3e5ef2697bd247180a929dd9"
         ],
         [
-          "Ynet",
+          "Ynet News",
           "https://www.ynetnews.com/article/r1m3z2ezql"
         ]
       ],
@@ -670,7 +1052,7 @@
       "k": "2026-12-19T12:00:00Z"
     },
     {
-      "id": "we-60733addfbf2",
+      "id": "we-5b8c79ca5fc1",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -679,12 +1061,12 @@
       ],
       "sec": "conflict",
       "d": "2026-12-19",
-      "title": "Saudi Arabia \"takes action\" against three vessels in Yemeni waters that it accused of smuggling arms to the Houthis.",
-      "url": "https://www.reuters.com/world/middle-east/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation-2026-12-19/",
+      "title": "Seven people are killed and 20 others are wounded by Saudi airstrikes in Sanaa, Houthi-controlled Yemen.",
+      "url": "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations",
       "via": [
         [
-          "Reuters",
-          "https://www.reuters.com/world/middle-east/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation-2026-12-19/"
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations"
         ]
       ],
       "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
@@ -716,7 +1098,7 @@
       "k": "2026-12-19T12:00:00Z"
     },
     {
-      "id": "we-3e672e5e5f63",
+      "id": "we-3b5191d8d6f8",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -725,17 +1107,17 @@
       ],
       "sec": "conflict",
       "d": "2026-12-19",
-      "title": "Seven people are killed and 20 are wounded by Saudi airstrikes in Sanaa, Houthi-controlled Yemen.",
-      "url": "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations",
+      "title": "At least 15 people are injured in clashes between members of the Bangladesh Nationalist Party and its student wing, Chhatra Dal, in Satkhira District, Bangladesh.",
+      "url": "https://www.tbsnews.net/bangladesh/15-injured-clashes-between-two-groups-over-local-dominance-satkhira-1637786",
       "via": [
         [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations"
+          "The Business Standard",
+          "https://www.tbsnews.net/bangladesh/15-injured-clashes-between-two-groups-over-local-dominance-satkhira-1637786"
         ]
       ],
-      "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-20T05:05:41Z",
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-21T19:09:48Z",
       "k": "2026-12-19T12:00:00Z"
     },
     {
@@ -945,6 +1327,26 @@
       "url": "https://www.ecb.europa.eu/press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
       "seen": "2026-12-18T19:01:12Z",
       "k": "2026-12-18T14:00:00Z"
+    },
+    {
+      "id": "wz-d39fa282c2ff",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-18",
+      "title": "日本内阁通过新安保三文件。",
+      "url": "https://newsdig.tbs.co.jp/articles/withbloomberg/3168825",
+      "via": [
+        [
+          "TBS CROSS DIG with Bloomberg",
+          "https://newsdig.tbs.co.jp/articles/withbloomberg/3168825"
+        ]
+      ],
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-18T12:00:00Z"
     },
     {
       "id": "wz-93c298e67a45",
@@ -1411,8 +1813,8 @@
         "finance"
       ],
       "d": "2026-12-18",
-      "title": "市场一览（12 月 18 日收盘）：标普 500 7,301（+1.5%）；纳斯达克 24,888（+1.9%）；欧洲斯托克 50 6,121（+1.1%）；上证指数 3,620（+0.1%）；恒生指数 22,007（+0.6%）；日经 225 60,482（+1.2%）；KOSPI 5,150（−0.1%）；黄金 $3,661（−0.4%）；布伦特原油 $83.33（−1.1%）；澳元 0.6468 美元（+0.44%）；美元 / 人民币 6.7038；美国 10 年期国债 4.98%（−1 基点）",
-      "title_en": "Markets at the close (18 Dec): S&P 500 7,301 (+1.5%); Nasdaq 24,888 (+1.9%); Euro Stoxx 50 6,121 (+1.1%); Shanghai Composite 3,620 (+0.1%); Hang Seng 22,007 (+0.6%); Nikkei 225 60,482 (+1.2%); KOSPI 5,150 (−0.1%); gold $3,661 (−0.4%); Brent $83.33 (−1.1%); AUD/USD 0.6468 (+0.44%); USD/CNY 6.7038; US 10-year yield 4.98% (−1 bp)",
+      "title": "市场一览（12 月 18 日收盘）：标普 500 7,301（+1.5%）；纳斯达克 24,888（+1.9%）；欧洲斯托克 50 6,160（+0.6%）；上证指数 3,624（+0.1%）；恒生指数 22,215（+0.9%）；日经 225 61,439（+1.6%）；KOSPI 5,290（+2.7%）；黄金 $3,621（−1.5%）；布伦特原油 $83.33（−1.1%）；澳元 0.6482 美元（+0.22%）；美元 / 人民币 6.7042；美国 10 年期国债 4.98%（−1 基点）",
+      "title_en": "Markets at the close (18 Dec): S&P 500 7,301 (+1.5%); Nasdaq 24,888 (+1.9%); Euro Stoxx 50 6,160 (+0.6%); Shanghai Composite 3,624 (+0.1%); Hang Seng 22,215 (+0.9%); Nikkei 225 61,439 (+1.6%); KOSPI 5,290 (+2.7%); gold $3,621 (−1.5%); Brent $83.33 (−1.1%); AUD/USD 0.6482 (+0.22%); USD/CNY 6.7042; US 10-year yield 4.98% (−1 bp)",
       "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
       "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
       "url": "stocks.html",
@@ -2934,6 +3336,26 @@
         ]
       ],
       "seen": "2026-12-18T22:53:25Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "wz-3f846d61052c",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-16",
+      "title": "由于法国最高法院驳回上诉，瓜德罗普议会议长阿里·夏吕（法语：Ary Chalus）罪成。",
+      "url": "https://www.laprovence.com/article/faits-divers-justice/1357188953774614/le-president-du-conseil-regional-de-guadeloupe-definitivement-declare-ineligible-contraint-de-quitter-ses-fonctions",
+      "via": [
+        [
+          "www.laprovence.com",
+          "https://www.laprovence.com/article/faits-divers-justice/1357188953774614/le-president-du-conseil-regional-de-guadeloupe-definitivement-declare-ineligible-contraint-de-quitter-ses-fonctions"
+        ]
+      ],
+      "seen": "2026-12-21T19:09:48Z",
       "k": "2026-12-16T12:00:00Z"
     },
     {
