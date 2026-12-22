@@ -20,8 +20,9 @@ const ITEMS = {
 const series = { gold: { monthly: [], daily: [] }, brent: { monthly: [], daily: [] }, wti: { monthly: [], daily: [] } };
 const fxDaily = { dates: [], AUD: [], CNY: [], EUR: [] };   // 按日期排好序，方便查"当天或之前最近一天"
 const fxMonthly = {};                                       // fxMonthly["2026-10"] = { AUD, CNY, EUR }
+const usCpi = [];                                           // [{ p: "2026-Q3", x, v }] 美国季度 CPI 指数（1913 起）
 let events = [];
-const state = { currency: "USD", goldUnit: "oz", oilUnit: "bbl", years: 5, log: false, events: true };
+const state = { currency: "USD", goldUnit: "oz", oilUnit: "bbl", years: 5, log: false, real: false, ma: false, events: true };
 const charts = {};
 
 async function readCsv(path) {
@@ -67,6 +68,13 @@ async function loadData() {
     fxMonthly[m] = { AUD: num(aud), CNY: num(cny), EUR: num(eur) };
   }
   try {
+    for (const [cc, p, idx] of await readCsv("data/longrun/cpi.csv")) {
+      const v = num(idx);
+      if (cc === "US" && v != null && v > 0) usCpi.push({ p, x: periodX(p), v });
+    }
+    usCpi.sort((a, b) => a.x - b.x);
+  } catch (e) {}
+  try {
     const res = await fetch("data/longrun/events.json", { cache: "no-store" });
     if (res.ok) events = (await res.json()).map(e => ({ ...e, title: T(e.title, e.title_en), note: T(e.note, e.note_en), x: periodX(e.date) }))
       .sort((a, b) => a.x - b.x).map((e, i) => ({ ...e, n: i + 1 }));
@@ -105,10 +113,52 @@ const unitFactor = kind => kind === "gold"
   ? (state.goldUnit === "g" ? 1 / GRAMS_PER_OZ : 1)
   : (state.oilUnit === "l" ? 1 / LITRES_PER_BBL : 1);
 const unitName = kind => kind === "gold" ? (state.goldUnit === "g" ? T("克", "g") : T("盎司", "oz")) : (state.oilUnit === "l" ? T("升", "L") : T("桶", "bbl"));
-// 把一个美元价格换成所选货币和单位；换不了时返回 null
-function convert(kind, o, cur = state.currency) {
+// 美国季度 CPI 线性插值；超过最新季度则沿用最新值
+function cpiAt(x) {
+  if (!usCpi.length) return null;
+  if (x <= usCpi[0].x) return usCpi[0].v;
+  if (x >= last(usCpi).x) return last(usCpi).v;
+  let lo = 0, hi = usCpi.length - 1;
+  while (lo + 1 < hi) {
+    const mid = (lo + hi) >> 1;
+    if (usCpi[mid].x <= x) lo = mid; else hi = mid;
+  }
+  const a = usCpi[lo], b = usCpi[hi];
+  return a.v + (b.v - a.v) * (x - a.x) / (b.x - a.x);
+}
+// 按最新美国 CPI 季度把历史美元价折算成今天的购买力
+function deflateUsd(o) {
+  if (!state.real || !usCpi.length) return o.v;
+  const c = cpiAt(o.x);
+  return c ? o.v * (last(usCpi).v / c) : o.v;
+}
+function quant(arr, q) {
+  if (!arr.length) return null;
+  const s = arr.slice().sort((a, b) => a - b), p = (s.length - 1) * q, i = Math.floor(p);
+  return i + 1 < s.length ? s[i] + (s[i + 1] - s[i]) * (p - i) : s[i];
+}
+function pctRank(arr, val) {
+  if (!arr.length || val == null || !isFinite(val)) return null;
+  let le = 0;
+  for (let i = 0; i < arr.length; i++) if (arr[i] <= val) le++;
+  return le / arr.length * 100;
+}
+function movingAvg(pts, win) {
+  const out = [];
+  let sum = 0;
+  for (let i = 0; i < pts.length; i++) {
+    sum += pts[i].y;
+    if (i >= win) sum -= pts[i - win].y;
+    if (i >= win - 1) out.push({ x: pts[i].x, p: pts[i].p, y: sum / win });
+  }
+  return out;
+}
+// 把一个美元价格换成所选货币和单位（可选扣除美国通胀）；换不了时返回 null
+function convert(kind, o, cur = state.currency, useReal = state.real) {
   const r = fxRate(cur, o.p);
-  return r == null ? null : o.v * r * unitFactor(kind);
+  if (r == null) return null;
+  const usd = useReal && usCpi.length ? o.v * (last(usCpi).v / (cpiAt(o.x) || last(usCpi).v)) : o.v;
+  return usd * r * unitFactor(kind);
 }
 function fmtMoney(v, cur = state.currency) {
   if (v == null) return "—";
@@ -188,7 +238,7 @@ function renderTable() {
     if (it.kind === "gold") state.goldUnit = unit; else state.oilUnit = unit;
     const o = latestInfo(item).now;
     const cells = Object.keys(CUR).map(c =>
-      `<td class="${c === state.currency ? "sel" : ""}">${fmtMoney(convert(it.kind, o, c), c)}</td>`).join("");
+      `<td class="${c === state.currency ? "sel" : ""}">${fmtMoney(convert(it.kind, o, c, false), c)}</td>`).join("");
     Object.assign(state, saved);
     return `<tr><td>${name}<span class="name-sub">${unitText[unit]}</span></td>${cells}</tr>`;
   }).join("");
@@ -197,6 +247,48 @@ function renderTable() {
   document.getElementById("tableHint").textContent =
     T("黄金 " + periodLabel(g.p) + "、原油 " + periodLabel(b.p) + " 的国际价格，按当天汇率折算。灰底是当前选择的货币",
       "International prices for gold (" + periodLabel(g.p) + ") and oil (" + periodLabel(b.p) + "), converted at that day's exchange rate. The shaded column is the selected currency.");
+}
+
+// 回撤、1/3/5/10 年年化收益与 1960 年起历史分位（按当前货币，勾了「扣除美国通胀」则同步扣通胀）
+function renderPerf() {
+  const tbody = document.getElementById("perfTable");
+  if (!tbody) return;
+  const cur = state.currency;
+  const fmtChg = p => {
+    if (p == null || !isFinite(p)) return "—";
+    const cls = p > 0.05 ? "up" : p < -0.05 ? "down" : "";
+    return `<span class="${cls}" style="color:var(${cls === "up" ? "--up" : cls === "down" ? "--down" : "--ink-2"})">${(p > 0 ? "+" : "") + p.toFixed(1)}%</span>`;
+  };
+  tbody.innerHTML = Object.keys(ITEMS).map(item => {
+    const it = ITEMS[item];
+    const mPts = series[item].monthly;
+    const dPts = series[item].daily;
+    const allRaw = mPts.concat(dPts.filter(o => !mPts.length || o.x > last(mPts).x)).sort((a, b) => a.x - b.x);
+    const vals = allRaw.map(o => ({ x: o.x, p: o.p, y: convert(it.kind, o, cur, state.real) })).filter(o => o.y != null && o.y > 0);
+    if (!vals.length) return `<tr><td>${it.name}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>`;
+    const curPt = last(vals);
+    let ath = curPt;
+    for (const o of vals) if (o.y > ath.y) ath = o;
+    const dd = (curPt.y / ath.y - 1) * 100;
+    const cagr = yrs => {
+      const targetX = curPt.x - yrs;
+      if (vals[0].x > targetX + 0.2) return null;
+      const base = vals.reduce((best, o) => Math.abs(o.x - targetX) < Math.abs(best.x - targetX) ? o : best, vals[0]);
+      const span = curPt.x - base.x;
+      if (span < yrs * 0.8 || base.y <= 0) return null;
+      return yrs === 1 ? (curPt.y / base.y - 1) * 100 : (Math.pow(curPt.y / base.y, 1 / span) - 1) * 100;
+    };
+    const histVals = mPts.map(o => convert(it.kind, o, cur, state.real)).filter(v => v != null);
+    const rk = pctRank(histVals, curPt.y);
+    return `<tr><td>${it.name}</td><td title="${esc(T("高点：", "Peak: ") + periodLabel(ath.p))}">${fmtChg(dd)}</td><td>${fmtChg(cagr(1))}</td><td>${fmtChg(cagr(3))}</td><td>${fmtChg(cagr(5))}</td><td>${fmtChg(cagr(10))}</td><td>${rk == null ? "—" : Math.round(rk) + "%"}</td></tr>`;
+  }).join("");
+  const hint = document.getElementById("perfHint");
+  if (hint) {
+    const mode = state.real && usCpi.length
+      ? T("已按美国 CPI（截至 " + periodLabel(last(usCpi).p) + "）扣除通胀，折算为" + T(CUR[cur].name, CUR[cur].name_en), "Inflation-adjusted via US CPI (to " + periodLabel(last(usCpi).p) + "), shown in " + CUR[cur].name_en)
+      : T("名义价格（未扣通胀），按" + CUR[cur].name + "计算", "Nominal prices in " + CUR[cur].name_en);
+    hint.textContent = mode + T(" · 悬停「距高点回撤」可看历史高点时间；历史分位基于 1960 年起月度数据。", " · Hover 'From ATH' for the peak date; percentile uses monthly history since 1960.");
+  }
 }
 
 // ============================================================
@@ -323,6 +415,7 @@ function timeChart(canvasId, sets, opt) {
     return Number.isInteger(v) ? String(v) : "";
   };
 
+  const useLog = state.log && !opt.linearOnly;
   if (charts[canvasId]) charts[canvasId].destroy();
   charts[canvasId] = new Chart(document.getElementById(canvasId), {
     type: "line",
@@ -331,14 +424,15 @@ function timeChart(canvasId, sets, opt) {
       datasets: sets.map(s => ({
         label: s.label,
         data: s.points.map(o => ({ x: o.x, y: o.y, p: o.p })),
-        borderColor: css(s.color),
-        backgroundColor: css(s.color),
-        borderWidth: s.points.length > 600 ? 1.5 : 2,
+        borderColor: s.rawColor || css(s.color),
+        backgroundColor: s.rawColor || css(s.color),
+        borderWidth: s.width != null ? s.width : (s.points.length > 600 ? 1.5 : 2),
+        borderDash: s.dash || [],
         pointRadius: 0,
-        pointHoverRadius: 5,
+        pointHoverRadius: s.ref ? 0 : 5,
         pointHoverBorderWidth: 2,
         pointHoverBorderColor: css("--surface"),
-        tension: 0.1,
+        tension: s.ref ? 0 : 0.1,
         spanGaps: true
       }))
     },
@@ -359,6 +453,7 @@ function timeChart(canvasId, sets, opt) {
           padding: 10,
           boxPadding: 4,
           usePointStyle: true,
+          filter: item => !sets[item.datasetIndex].ref,
           callbacks: {
             title: () => "",
             label: item => " " + item.dataset.label + T("（", " (") + periodLabel(item.raw.p) + (item.raw.p.length === 7 ? T("，月平均", ", monthly average") : "") + T("）：", "): ") + opt.value(item.raw.y)
@@ -378,12 +473,12 @@ function timeChart(canvasId, sets, opt) {
           }
         },
         y: {
-          type: state.log ? "logarithmic" : "linear",
+          type: useLog ? "logarithmic" : "linear",
           grid: { color: css("--grid") },
           border: { display: false },
           ticks: {
-            color: css("--muted"), maxTicksLimit: state.log ? undefined : 6, autoSkip: !state.log,
-            callback: v => (state.log && !niceLogTick(v)) ? "" : opt.axis(v)
+            color: css("--muted"), maxTicksLimit: useLog ? undefined : 6, autoSkip: !useLog,
+            callback: v => (useLog && !niceLogTick(v)) ? "" : opt.axis(v)
           }
         }
       }
@@ -407,40 +502,128 @@ function renderCharts() {
     if (Math.abs(v) >= 1000) return sym + (v / 1000).toFixed(1).replace(/\.0$/, "") + "k";
     return sym + (Math.abs(v) < 10 ? v.toFixed(2).replace(/0$/, "") : v.toFixed(0));
   };
-  const toSet = (item, label) => ({
-    label, color: ITEMS[item].color,
-    points: itemSeries(item, start).map(o => ({ x: o.x, p: o.p, y: convert(ITEMS[item].kind, o) })).filter(o => o.y != null)
-  });
+  const toSetFull = item => {
+    const mPts = series[item].monthly, dPts = series[item].daily;
+    const useDaily = state.years > 0 && state.years <= 5 && dPts.length && item !== "gold";
+    const raw = useDaily
+      ? mPts.filter(o => o.x < dPts[0].x).concat(dPts)
+      : mPts.concat(dPts.filter(o => !mPts.length || o.x > last(mPts).x + 1 / 24));
+    const full = raw.map(o => ({ x: o.x, p: o.p, y: convert(ITEMS[item].kind, o, cur, state.real) })).filter(o => o.y != null);
+    return { full, useDaily, vis: full.filter(o => o.x >= start) };
+  };
+  const maSets = (sObj, baseLabel, color1, color2) => {
+    if (!state.ma || !sObj.full.length) return [];
+    const wShort = sObj.useDaily ? 50 : 12, wLong = sObj.useDaily ? 200 : 36;
+    const lShort = sObj.useDaily ? "MA50" : T("12月均线", "12M MA");
+    const lLong = sObj.useDaily ? "MA200" : T("36月均线", "36M MA");
+    const out = [];
+    const s1 = movingAvg(sObj.full, wShort).filter(o => o.x >= start);
+    const s2 = movingAvg(sObj.full, wLong).filter(o => o.x >= start);
+    if (s1.length >= 2) out.push({ label: baseLabel + " " + lShort, rawColor: color1, width: 1.4, dash: [5, 3], points: s1 });
+    if (s2.length >= 2) out.push({ label: baseLabel + " " + lLong, rawColor: color2, width: 1.4, dash: [2, 3], points: s2 });
+    return out;
+  };
+  const realPeakNote = item => {
+    if (!state.real || !usCpi.length) return "";
+    const mPts = series[item].monthly;
+    const allReal = mPts.map(o => ({ p: o.p, y: convert(ITEMS[item].kind, o, cur, true) })).filter(o => o.y != null);
+    const allNom = mPts.map(o => ({ p: o.p, y: convert(ITEMS[item].kind, o, cur, false) })).filter(o => o.y != null);
+    if (!allReal.length || !allNom.length) return "";
+    const rMax = allReal.reduce((a, b) => b.y > a.y ? b : a), nMax = allNom.reduce((a, b) => b.y > a.y ? b : a);
+    return T(` · 扣除通胀后历史高点 ${fmtMoney(rMax.y)}（${periodLabel(rMax.p)}），名义高点 ${fmtMoney(nMax.y)}（${periodLabel(nMax.p)}）`,
+             ` · Real peak ${fmtMoney(rMax.y)} (${periodLabel(rMax.p)}) vs nominal peak ${fmtMoney(nMax.y)} (${periodLabel(nMax.p)})`);
+  };
 
   const useDaily = state.years > 0 && state.years <= 5;
   document.getElementById("rangeHint").textContent = (useDaily
     ? T("最近几年：原油用每日价格；黄金在每日数据开始（2026 年 11 月）之前用月平均价。",
         "Recent years: oil uses daily prices; gold uses monthly averages until its daily data begins (November 2026).")
     : T("长期视图：用月平均价，最近几周接上每日价格。", "Long-run view: monthly averages, with daily prices for the last few weeks.")) +
+    (state.real && usCpi.length ? T(" 已按美国 CPI 折算至 " + periodLabel(last(usCpi).p) + " 购买力。", " Deflated by US CPI to " + periodLabel(last(usCpi).p) + " purchasing power.") : "") +
     (state.log ? T(" 对数坐标：纵轴按倍数排列，同样的坡度代表同样的涨跌幅。", " Log scale: the vertical axis is in multiples, so the same slope means the same percentage change.") : "") +
     T(" 选人民币时，2005 年以前用的是 BIS 月平均汇率。", " In Chinese yuan, figures before 2005 use BIS monthly average exchange rates.");
 
-  const unitLabel = kind => T(CUR[cur].name, CUR[cur].name_en) + " / " + unitName(kind);
-  document.getElementById("goldHint").textContent = T("单位：", "Unit: ") + unitLabel("gold");
-  document.getElementById("oilHint").textContent = T("单位：", "Unit: ") + unitLabel("oil");
+  const unitLabel = kind => T(CUR[cur].name, CUR[cur].name_en) + " / " + unitName(kind) + (state.real && usCpi.length ? T("（扣除美国通胀）", " (real US CPI)") : "");
+  document.getElementById("goldHint").textContent = T("单位：", "Unit: ") + unitLabel("gold") + realPeakNote("gold");
+  document.getElementById("oilHint").textContent = T("单位：", "Unit: ") + unitLabel("oil") + realPeakNote("brent");
 
-  timeChart("goldChart", [toSet("gold", T("黄金", "Gold"))], { start, value: v => fmtMoney(v), axis: shortAxis });
-  timeChart("oilChart", [toSet("brent", T("布伦特", "Brent")), toSet("wti", "WTI")], { start, value: v => fmtMoney(v), axis: shortAxis });
+  const gObj = toSetFull("gold"), bObj = toSetFull("brent"), wObj = toSetFull("wti");
+  const gMas = maSets(gObj, T("黄金", "Gold"), css("--tv-blue") || "#2962ff", css("--muted") || "#787b86");
+  const gLeg = document.getElementById("goldLegend");
+  if (gLeg) {
+    gLeg.hidden = !gMas.length;
+    gLeg.innerHTML = gMas.length ? `<span><i style="background:var(--series-4)"></i>${esc(T("黄金", "Gold"))}</span>` +
+      gMas.map(s => `<span><i class="dash" style="color:${s.rawColor}"></i>${esc(s.label)}</span>`).join("") : "";
+  }
+  timeChart("goldChart", [{ label: T("黄金", "Gold"), color: "--series-4", points: gObj.vis }].concat(gMas),
+    { start, value: v => fmtMoney(v), axis: shortAxis });
 
-  // 金油比：同一个时间点的金价 ÷ 布伦特油价（都用美元、都按"每盎司 / 每桶"）。月度数据都有，最近几周用每日数据
+  const bMas = maSets(bObj, T("布伦特", "Brent"), css("--series-1") || "#2a78d6", css("--muted") || "#787b86");
+  const oLeg = document.getElementById("oilLegend");
+  if (oLeg) {
+    oLeg.innerHTML = `<span><i style="background:var(--series-1)"></i>${esc(T("布伦特 Brent（国际基准）", "Brent (global benchmark)"))}</span>` +
+      `<span><i style="background:var(--series-2)"></i>${esc(T("WTI（美国基准）", "WTI (US benchmark)"))}</span>` +
+      bMas.map(s => `<span><i class="dash" style="color:${s.rawColor}"></i>${esc(s.label)}</span>`).join("");
+  }
+  timeChart("oilChart", [{ label: T("布伦特", "Brent"), color: "--series-1", points: bObj.vis }, { label: "WTI", color: "--series-2", points: wObj.vis }].concat(bMas),
+    { start, value: v => fmtMoney(v), axis: shortAxis });
+
+  // 布伦特 − WTI 价差（始终名义美元/桶；可为负，强制线性纵轴 + 0 虚线）
+  const spreadSrc = useDaily ? series.brent.daily : series.brent.monthly;
+  const wtiSrc = useDaily ? series.wti.daily : series.wti.monthly;
+  const wtiMap = new Map(wtiSrc.map(o => [o.p, o.v]));
+  const wtiDailyMap = new Map(series.wti.daily.map(o => [o.p, o.v]));
+  const spreadHist = series.brent.daily.map(o => { const w = wtiDailyMap.get(o.p); return w != null ? o.v - w : null; }).filter(v => v != null);
+  const spreadPts = spreadSrc.map(o => { const w = wtiMap.get(o.p); return w != null ? { x: o.x, p: o.p, y: o.v - w } : null; }).filter(o => o && o.x >= start);
+  const spEndX = spreadPts.length ? last(spreadPts).x + 0.02 : start + 1;
+  const spRefs = [{ label: "0", rawColor: css("--axis") || "#888", width: 1, dash: [4, 4], ref: true, points: [{ x: start, p: "", y: 0 }, { x: spEndX, p: "", y: 0 }] }];
+  const spStats = document.getElementById("spreadStats");
+  if (spStats && spreadPts.length) {
+    const latestSp = last(spreadPts), vals = spreadPts.map(o => o.y);
+    const med = quant(spreadHist, 0.5), rk = pctRank(spreadHist, latestSp.y);
+    const mn = Math.min(...vals), mx = Math.max(...vals);
+    const fmtSp = v => (v > 0 ? "+" : "") + "US$" + v.toFixed(2);
+    spStats.innerHTML =
+      `<span>${esc(T("最新", "Latest"))} <b>${fmtSp(latestSp.y)}</b> (${esc(periodLabel(latestSp.p))})</span>` +
+      `<span>${esc(T("1986 起中位数", "Median since 1986"))} <b>${fmtSp(med)}</b></span>` +
+      `<span>${esc(T("当前分位", "Percentile"))} <b>${rk != null ? Math.round(rk) + "%" : "—"}</b></span>` +
+      `<span>${esc(T("区间低/高", "Range L/H"))} <b>${fmtSp(mn)} / ${fmtSp(mx)}</b></span>`;
+  }
+  timeChart("spreadChart", [{ label: T("布伦特 − WTI", "Brent − WTI"), color: "--series-1", points: spreadPts }].concat(spRefs),
+    { start, linearOnly: true, value: v => (v > 0 ? "+" : "") + "US$" + v.toFixed(2) + T(" / 桶", " / bbl"), axis: v => (v > 0 ? "+" : "") + "$" + v.toFixed(0) });
+
+  // 金油比：1960 起月度全历史分位与中位 / IQR 参考带
+  const brentMonthly = new Map(series.brent.monthly.map(o => [o.p, o.v]));
+  const ratioHist = series.gold.monthly.map(o => { const oil = brentMonthly.get(o.p); return oil ? o.v / oil : null; }).filter(v => v != null);
   const goldPts = itemSeries("gold", start), brentPts = itemSeries("brent", start);
   const brentByP = new Map(brentPts.map(o => [o.p, o.v]));
   const brentDailyByP = new Map(series.brent.daily.map(o => [o.p, o.v]));
-  const brentMonthly = new Map(series.brent.monthly.map(o => [o.p, o.v]));
   const ratio = goldPts.map(o => {
     let oil = brentByP.get(o.p) ?? brentMonthly.get(o.p) ?? brentDailyByP.get(o.p);
-    if (oil == null && o.p.length === 10) {   // 这一天没有油价（周末、假期或 EIA 还没发布）：用之前最近一天的
+    if (oil == null && o.p.length === 10) {
       const before = series.brent.daily.filter(d => d.p <= o.p);
       if (before.length && o.x - last(before).x < 0.05) oil = last(before).v;
     }
     return oil ? { x: o.x, p: o.p, y: o.v / oil } : null;
   }).filter(Boolean);
-  timeChart("ratioChart", [{ label: T("金油比", "Gold/oil ratio"), color: "--series-3", points: ratio }],
+  const q25 = quant(ratioHist, 0.25), q50 = quant(ratioHist, 0.5), q75 = quant(ratioHist, 0.75);
+  const rEndX = ratio.length ? last(ratio).x + 0.02 : start + 1;
+  const bandColor = css("--muted") || "#787b86";
+  const rRefs = q50 != null ? [
+    { label: "P25", rawColor: bandColor, width: 1, dash: [3, 4], ref: true, points: [{ x: start, p: "", y: q25 }, { x: rEndX, p: "", y: q25 }] },
+    { label: "P50", rawColor: bandColor, width: 1.2, dash: [6, 4], ref: true, points: [{ x: start, p: "", y: q50 }, { x: rEndX, p: "", y: q50 }] },
+    { label: "P75", rawColor: bandColor, width: 1, dash: [3, 4], ref: true, points: [{ x: start, p: "", y: q75 }, { x: rEndX, p: "", y: q75 }] }
+  ] : [];
+  const rStats = document.getElementById("ratioStats");
+  if (rStats && ratio.length && q50 != null) {
+    const latestR = last(ratio).y, rk = pctRank(ratioHist, latestR);
+    rStats.innerHTML =
+      `<span>${esc(T("最新", "Latest"))} <b>${latestR.toFixed(1)}</b> ${esc(T("桶/盎司", "bbl/oz"))}</span>` +
+      `<span>${esc(T("1960 起中位数", "Median since 1960"))} <b>${q50.toFixed(1)}</b></span>` +
+      `<span>${esc(T("25%–75% 区间", "IQR (25%–75%)"))} <b>${q25.toFixed(1)} – ${q75.toFixed(1)}</b></span>` +
+      `<span>${esc(T("当前分位", "Percentile"))} <b>${rk != null ? Math.round(rk) + "%" : "—"}</b></span>`;
+  }
+  timeChart("ratioChart", [{ label: T("金油比", "Gold/oil ratio"), color: "--series-3", points: ratio }].concat(rRefs),
     { start, value: v => v.toFixed(1) + T(" 桶", " barrels"), axis: v => v.toFixed(0) });
 }
 
@@ -453,11 +636,15 @@ const CALC_UNITS = {   // 每个单位多少克
   tael: { g: 37.429, zh: "港两", en: "tael" },
   liang: { g: 50, zh: "市两", en: "liang" }
 };
-const calc = { qty: "100", unit: "g" };
+const calc = { qty: "100", unit: "g", purity: "0.999", spread: "0" };
 // 用户输入的重量 → 数字：全角数字、中文句号、千位逗号和空格都认（只用来计算，不改输入框里的字）
 const parseQty = s => {
   const n = Number(String(s ?? "").trim().replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[。．]/g, ".").replace(/[,，\s]+/g, ""));
   return isFinite(n) && n > 0 ? n : 0;
+};
+const parseSpread = s => {
+  const n = Number(String(s ?? "").trim().replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[。．]/g, ".").replace(/[%％,，\s]+/g, ""));
+  return isFinite(n) && n >= 0 && n <= 50 ? n : 0;
 };
 const money2 = (v, dp) => v.toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
 const moneyAuto = (v, cur) => CUR[cur].sym + money2(v, v >= 1000 ? 0 : 2);
@@ -467,22 +654,27 @@ function renderGoldCalc() {
   const out = document.getElementById("goldCalcOut");
   if (!out || !series.gold.monthly.length && !series.gold.daily.length) return;
   const qty = parseQty(calc.qty), U = CALC_UNITS[calc.unit] || CALC_UNITS.g;
+  const purity = Number(calc.purity) > 0 && Number(calc.purity) <= 1 ? Number(calc.purity) : 0.999;
+  const spread = parseSpread(calc.spread);
   document.querySelectorAll("#goldCalcUnit button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === calc.unit)));
+  document.querySelectorAll("#goldPurity button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.v) === purity)));
   document.querySelectorAll("#goldPresets button").forEach(b => b.setAttribute("aria-pressed", String(qty > 0 && Number(b.dataset.v) === qty)));
   if (!qty) { out.innerHTML = `<p class="hint" style="margin-top:12px">${esc(T("输入一个大于 0 的重量，就会显示价值。", "Enter a weight above zero to see its value."))}</p>`; return; }
-  const oz = qty * U.g / GRAMS_PER_OZ;
+  const grossG = qty * U.g, pureG = grossG * purity;
+  const oz = pureG / GRAMS_PER_OZ;
   const info = latestInfo("gold"), now = info.now, ya = info.yearAgo;
   const qtyTxt = money2(qty, Number.isInteger(qty) ? 0 : 2);
   const unitTxt = T(U.zh, U.en);
+  const kTxt = purity >= 0.995 ? "24K" : purity >= 0.91 ? "22K" : purity >= 0.74 ? "18K" : "14K";
   const whenNow = periodLabel(now.p) + (now.p.length === 7 ? T("（月平均）", " (monthly average)") : "");
   const tiles = Object.keys(CUR).map(c => {
     const r = fxRate(c, now.p);
     if (r == null) return "";
-    const perG = now.v * r / GRAMS_PER_OZ;
+    const perG = now.v * r / GRAMS_PER_OZ * purity;
     return `<div class="calc-tile${c === state.currency ? " sel" : ""}">
       <div class="k">${esc(T(CUR[c].name + " " + c, c))}</div>
       <div class="v">${esc(CUR[c].sym + money2(oz * now.v * r, 2))}</div>
-      <div class="s">${esc(T("每克 ", "per g ") + CUR[c].sym + money2(perG, 2))}</div></div>`;
+      <div class="s">${esc(T(`${kTxt} 每克 `, `${kTxt}/g `) + CUR[c].sym + money2(perG, 2))}</div></div>`;
   }).join("");
   // 1 年对比（所选货币）：1 年前那天 / 那个月的金价 × 当时的汇率
   const cur = state.currency, rNow = fxRate(cur, now.p), rThen = ya ? fxRate(cur, ya.p) : null;
@@ -494,14 +686,18 @@ function renderGoldCalc() {
     const same = Math.abs(diff) < 0.005, cls = same ? "" : diff > 0 ? "up" : "down";
     const whenThen = periodLabel(ya.p) + (ya.p.length === 7 ? T("，月平均价", ", monthly average") : "");
     const pctTxt = (pc > 0 ? "+" : "") + pc.toFixed(1) + "%";
-    const zh = `按最新金价（${esc(whenNow)}），${esc(qtyTxt)} ${esc(unitTxt)}黄金约值 <b>${esc(moneyAuto(vNow, cur))}</b>；` +
-      `1 年前（${esc(whenThen)}）同样重量值 ${esc(moneyAuto(vThen, cur))}，` +
-      (same ? "价值基本没变。" : `拿到现在${diff > 0 ? "赚了" : "亏了"} <b class="${cls}">${esc(moneyAuto(Math.abs(diff), cur))}</b>（<span class="${cls}">${esc(pctTxt)}</span>）。`);
-    const en = `At the latest price (${esc(whenNow)}), ${esc(qtyTxt)} ${esc(unitTxt)} of gold is worth about <b>${esc(moneyAuto(vNow, cur))}</b>. ` +
-      `The same weight was worth ${esc(moneyAuto(vThen, cur))} a year ago (${esc(whenThen)}), ` +
-      (same ? "so its value has barely changed." : `a ${diff > 0 ? "gain" : "loss"} of <b class="${cls}">${esc(moneyAuto(Math.abs(diff), cur))}</b> (<span class="${cls}">${esc(pctTxt)}</span>) for holding it.`);
-    const note = T(`${qtyTxt} ${U.zh} = ${money2(oz, 3)} 盎司 = ${money2(qty * U.g, 2)} 克（1 盎司 = 31.1035 克，1 港两 = 37.429 克，1 市两 = 50 克）。国际现货价折算，含汇率变化；不含金店加工费、买卖差价和税。`,
-      `${qtyTxt} ${U.en} = ${money2(oz, 3)} oz = ${money2(qty * U.g, 2)} g (1 troy oz = 31.1035 g, 1 tael = 37.429 g, 1 liang = 50 g). International spot price converted at the exchange rate of the day, so currency moves are included; excludes making charges, dealer spreads and tax.`);
+    const spHtml = spread > 0
+      ? ` ${T(`按 ±${spread}% 买卖点差估算：买入约 <b>${esc(moneyAuto(vNow * (1 + spread / 100), cur))}</b>，回购约 <b>${esc(moneyAuto(vNow * (1 - spread / 100), cur))}</b>。`,
+               `With a ±${spread}% spread: buy est. <b>${esc(moneyAuto(vNow * (1 + spread / 100), cur))}</b>, buyback est. <b>${esc(moneyAuto(vNow * (1 - spread / 100), cur))}</b>.`)}`
+      : "";
+    const zh = `按最新金价（${esc(whenNow)}），${esc(qtyTxt)} ${esc(unitTxt)} ${kTxt}（纯金 ${esc(money2(pureG, 2))} 克 / ${esc(money2(oz, 3))} 盎司）现货价值约 <b>${esc(moneyAuto(vNow, cur))}</b>；` +
+      `1 年前（${esc(whenThen)}）值 ${esc(moneyAuto(vThen, cur))}，` +
+      (same ? "价值基本没变。" : `拿到现在${diff > 0 ? "赚了" : "亏了"} <b class="${cls}">${esc(moneyAuto(Math.abs(diff), cur))}</b>（<span class="${cls}">${esc(pctTxt)}</span>）。`) + spHtml;
+    const en = `At the latest price (${esc(whenNow)}), ${esc(qtyTxt)} ${esc(unitTxt)} of ${kTxt} (${esc(money2(pureG, 2))} g / ${esc(money2(oz, 3))} oz pure gold) is worth about <b>${esc(moneyAuto(vNow, cur))}</b> spot. ` +
+      `A year ago (${esc(whenThen)}) it was worth ${esc(moneyAuto(vThen, cur))}, ` +
+      (same ? "barely changed." : `a ${diff > 0 ? "gain" : "loss"} of <b class="${cls}">${esc(moneyAuto(Math.abs(diff), cur))}</b> (<span class="${cls}">${esc(pctTxt)}</span>).`) + spHtml;
+    const note = T(`总重 ${money2(grossG, 2)} 克 × 成色 ${purity} = 纯金 ${money2(pureG, 2)} 克（1 盎司 = 31.1035 克，1 港两 = 37.429 克，1 市两 = 50 克）。国际现货价折算，含汇率变化；不含加工费与税。`,
+      `Gross ${money2(grossG, 2)} g × ${purity} fineness = ${money2(pureG, 2)} g pure gold (1 troy oz = 31.1035 g, 1 tael = 37.429 g, 1 liang = 50 g). International spot price including FX moves; excludes making charges and tax.`);
     call = `<div class="calc-call ${cls}">${T(zh, en)}<span class="note">${esc(note)}</span></div>`;
   }
   out.innerHTML = (tiles ? `<div class="calc-tiles">${tiles}</div>` : "") + call;
@@ -510,6 +706,7 @@ function renderGoldCalc() {
 function renderAll() {
   renderTiles();
   renderTable();
+  renderPerf();
   renderGoldCalc();
   renderCharts();
 }
@@ -549,18 +746,27 @@ function segButtons(id, onPick) {
     if (sv && typeof sv === "object") {
       if (typeof sv.qty === "string" || typeof sv.qty === "number") calc.qty = String(sv.qty);
       if (CALC_UNITS[sv.unit]) calc.unit = sv.unit;
+      if (["0.999", "0.916", "0.75", "0.585"].includes(String(sv.purity))) calc.purity = String(sv.purity);
+      if (typeof sv.spread === "string" || typeof sv.spread === "number") calc.spread = String(sv.spread);
     }
   } catch (e) {}
   const qtyIn = document.getElementById("goldQty");
   qtyIn.value = calc.qty;
   qtyIn.addEventListener("input", () => { calc.qty = qtyIn.value; saveCalc(); renderGoldCalc(); });
   qtyIn.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); qtyIn.blur(); } });
+  const spreadIn = document.getElementById("goldSpread");
+  spreadIn.value = calc.spread;
+  spreadIn.addEventListener("input", () => { calc.spread = spreadIn.value; saveCalc(); renderGoldCalc(); });
+  spreadIn.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); spreadIn.blur(); } });
+  segButtons("goldPurity", v => { calc.purity = v; saveCalc(); renderGoldCalc(); });
   segButtons("goldCalcUnit", v => { if (CALC_UNITS[v]) { calc.unit = v; saveCalc(); renderGoldCalc(); } });
   document.querySelectorAll("#goldPresets button").forEach(b => b.addEventListener("click", () => {
     qtyIn.value = b.dataset.v; calc.qty = b.dataset.v; saveCalc(); renderGoldCalc();
   }));
   segButtons("oilUnit", v => { state.oilUnit = v; renderAll(); });
   segButtons("range", v => { state.years = Number(v); renderCharts(); });
+  document.getElementById("realScale").addEventListener("change", e => { state.real = e.target.checked; renderPerf(); renderCharts(); });
+  document.getElementById("maShow").addEventListener("change", e => { state.ma = e.target.checked; renderCharts(); });
   document.getElementById("logScale").addEventListener("change", e => { state.log = e.target.checked; renderCharts(); });
   document.getElementById("evShow").addEventListener("change", e => { state.events = e.target.checked; renderCharts(); });
   renderAll();

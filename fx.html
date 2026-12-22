@@ -25,6 +25,9 @@
     --level: rgba(19,23,34,0.55);
     --up: #089981; --down: #f23645;
     --up-bg: rgba(8,153,129,0.12); --down-bg: rgba(242,54,69,0.10);
+    /* 小字用的涨跌色：浅色背景上 #089981 / #f23645 只有约 3.6 / 3.9 : 1，换深一点的到 4.5 : 1 以上（白底约 5.3 : 1） */
+    --up-ink: #067a67; --down-ink: #d1202f;
+    --track: color-mix(in srgb, var(--muted) 55%, var(--surface));   /* 区间条的底（浅色、深色都看得见） */
     --event-line: rgba(19,23,34,0.28); --event-badge: #ffffff; --event-band: rgba(242,54,69,0.07);
   }
   @media (prefers-color-scheme: dark) {
@@ -33,6 +36,7 @@
       --band: rgba(149,152,161,0.16); --level: rgba(255,255,255,0.6);
       --up: #26a69a; --down: #ef5350;
       --up-bg: rgba(38,166,154,0.16); --down-bg: rgba(239,83,80,0.15);
+      --up-ink: #26a69a; --down-ink: #ef5350;
       --event-line: rgba(255,255,255,0.30); --event-badge: #1e222d; --event-band: rgba(239,83,80,0.12);
     }
   }
@@ -41,6 +45,7 @@
     --band: rgba(149,152,161,0.16); --level: rgba(255,255,255,0.6);
     --up: #26a69a; --down: #ef5350;
     --up-bg: rgba(38,166,154,0.16); --down-bg: rgba(239,83,80,0.15);
+    --up-ink: #26a69a; --down-ink: #ef5350;
     --event-line: rgba(255,255,255,0.30); --event-badge: #1e222d; --event-band: rgba(239,83,80,0.12);
   }
 
@@ -83,8 +88,8 @@
 
   /* 判断的标签：箭头 + 文字（不只靠颜色） */
   .dir { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; font-size: 15px; padding: 3px 12px; border-radius: 999px; background: var(--surface-2); color: var(--ink); white-space: nowrap; }
-  .dir.up { background: var(--up-bg); color: var(--up); }
-  .dir.down { background: var(--down-bg); color: var(--down); }
+  .dir.up { background: var(--up-bg); color: var(--up-ink); }
+  .dir.down { background: var(--down-bg); color: var(--down-ink); }
   .dir.small { font-size: 13px; padding: 1px 9px; }
 
   /* 综合判断 */
@@ -131,7 +136,7 @@
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
   .legend i { width: 14px; height: 2px; display: inline-block; border-radius: 1px; }
   .legend i.box { height: 10px; border-radius: 2px; }
-  .legend i.dash { background: repeating-linear-gradient(90deg, var(--level) 0 4px, transparent 4px 7px) !important; }
+  .legend i.dash { color: var(--level); background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 7px) !important; }
   .chart-box { position: relative; height: 340px; }
   .chart-box.short { height: 260px; }
   .strip-hint { margin-top: 10px; }
@@ -175,16 +180,83 @@
   .calc-call { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2); border-left: 3px solid var(--muted); font-size: 14.5px; line-height: 1.7; color: var(--ink-2); }
   .calc-call.up { border-left-color: var(--up); } .calc-call.down { border-left-color: var(--down); }
   .calc-call b { color: var(--ink); font-variant-numeric: tabular-nums; }
-  .calc-call .up { color: var(--up); } .calc-call .down { color: var(--down); }
+  .calc-call .up { color: var(--up-ink); } .calc-call .down { color: var(--down-ink); }
   .calc-call .note { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+  /* 点差 / 手续费 */
+  .fee-ctl { margin-top: 12px; }
+  .fee-lab { font-size: 13.5px; color: var(--ink-2); font-weight: 600; }
+  .calc-in.fee-in input { width: 4.6em; font-size: 15px; }
+  .calc-in .suffix { display: flex; align-items: center; padding: 0 10px; border-left: 1px solid var(--border); background: var(--surface-2); color: var(--ink-2); font-size: 14px; font-weight: 600; }
+  .fee-hint { margin-top: 8px; }
+  .fee-hint.bad { color: var(--down-ink); }
+  .calc-tile .v.down { color: var(--down-ink); }
+  .calc-sub { margin: 16px 0 0; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .calc-sub + .calc-tiles { margin-top: 8px; }
+
+  /* 交叉汇率一览：6 对，点一下切换上面的货币 */
+  .xr-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .xr {
+    font: inherit; text-align: left; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 11px 9px; cursor: pointer;
+    min-width: 0; display: flex; flex-direction: column; gap: 3px; transition: border-color .15s, background-color .15s;
+  }
+  .xr:hover { border-color: var(--axis); background: var(--surface-2); }
+  .xr[aria-pressed="true"] { border-color: var(--tv-blue); box-shadow: inset 0 0 0 1px var(--tv-blue); background: var(--c-blue-bg); }
+  .xr-h { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; min-width: 0; }
+  .xr-h b { font-size: 13.5px; font-weight: 650; white-space: nowrap; }
+  .xr-h span { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .xr[aria-pressed="true"] .xr-h span { color: var(--ink-2); }
+  .xr-v { font-size: 19px; font-weight: 650; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; line-height: 1.25; }
+  .xr-ch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .xr-ch > span { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+  .xr-ch .k { color: var(--muted); font-size: 11px; }
+  .xr[aria-pressed="true"] .xr-ch .k, .xr[aria-pressed="true"] .xr-ends { color: var(--ink-2); }
+  .xr-ch .q { font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+  .t-up { color: var(--up-ink) !important; } .t-down { color: var(--down-ink) !important; }
+  .mini-bar { position: relative; height: 4px; border-radius: 2px; background: var(--track); margin: 7px 4px 2px; }
+  .mini-bar i { position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); border: 2px solid var(--surface); transform: translate(-50%, -50%); box-shadow: 0 0 0 1px var(--ink); }
+  .xr-ends { display: flex; justify-content: space-between; gap: 4px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .xr-when { margin-top: 10px; }
+
+  /* 动能 · 波动 · 位置 */
+  .tech-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .tech { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .tech-h { display: flex; justify-content: space-between; align-items: center; gap: 6px 8px; flex-wrap: wrap; }
+  .tech-h b { font-size: 14px; color: var(--ink-2); font-weight: 600; }
+  .tech-v { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .tech-v small { font-size: 12.5px; font-weight: 500; color: var(--muted); margin-right: 4px; letter-spacing: 0; }
+  .tech-2 { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .tech-note { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .tech-note b { color: var(--ink-2); font-weight: 600; }
+  .gauge { position: relative; height: 6px; border-radius: 3px; margin: 6px 5px 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--down) 45%, var(--surface)) 0 30%, var(--track) 30% 70%, color-mix(in srgb, var(--up) 45%, var(--surface)) 70% 100%); }
+  .gauge i { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 2px solid var(--surface); transform: translate(-50%, -50%); box-shadow: 0 0 0 1px var(--ink); }
+  .gauge-lab { position: relative; height: 15px; margin: 0 5px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .gauge-lab span { position: absolute; top: 1px; transform: translateX(-50%); }
+  .prow { display: grid; grid-template-columns: 4.6em minmax(0, 1fr) 4.2em; gap: 10px; align-items: center; font-size: 13px; color: var(--ink-2); }
+  .prow .r { text-align: right; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .prow .mini-bar { margin: 0 5px; }
+
+  /* 利差口径切换 */
+  .rate-ctl { margin: 0 0 8px; }
+  .seg.fit { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .seg.fit::-webkit-scrollbar { display: none; }
+  #rateHint { margin: 0 0 10px; line-height: 1.6; }
+  #rateHint b { color: var(--ink-2); font-weight: 600; }
+  .more-link { margin: 12px 0 0; font-size: 14px; text-align: right; }
+  .more-link a { color: var(--c-blue); text-decoration: none; font-weight: 600; }
+  .more-link a:hover { text-decoration: underline; }
 
   details { margin-top: 14px; }
   summary { cursor: pointer; color: var(--ink-2); font-size: 14px; }
   .error { color: var(--down); }
   .disclaim { border-left: 3px solid var(--axis); padding: 2px 0 2px 12px; }
 
+  @media (max-width: 999px) {
+    .xr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   @media (max-width: 760px) {
-    .trend-grid, .two { grid-template-columns: 1fr; }
+    .trend-grid, .two, .tech-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 520px) {
     td.wrap, th.wrap { min-width: 8em; }
@@ -194,6 +266,16 @@
     .chart-box.short { height: 220px; }
     .sum li { grid-template-columns: 1fr; }
     th, td { padding: 7px 6px; }
+    .xr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .xr { padding: 9px 9px 8px; }
+    .xr-v { font-size: 17px; }
+    .xr-ch { font-size: 11px; gap: 3px; }
+    .xr-ch .k { font-size: 10.5px; }
+    #rateMode button { padding: 5px 9px; }
+    .more-link { text-align: left; }
+  }
+  @media (max-width: 359px) {
+    .xr-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -222,6 +304,15 @@
     <p class="hint" data-en="Converted at the mid-market reference rate. Banks and money-transfer services usually give you 0.3%–3% less, so compare their quotes before a large transfer.">按中间价（参考汇率）换算。银行和换汇机构实际给的价格一般要差 0.3%–3%，大额换汇前先比一比几家的报价。</p>
   </section>
 
+  <section class="card" id="xrCard">
+    <div class="card-head"><div>
+      <h2 data-en="Cross rates at a glance: USD · AUD · CNY · EUR">交叉汇率一览：美元 · 澳元 · 人民币 · 欧元</h2>
+      <p class="hint" data-en="Tap any pair to switch the currencies above. 1D = since the previous working day, 1M = 21 and 1Y = 252 trading days. The bar runs from the 52-week low to the 52-week high; the dot is the latest rate.">点一下任意一对，上面的“我有 / 想换成”就换成它。1 日 = 比上一个工作日，1 月 = 21 个、1 年 = 252 个交易日。条形是近 52 周的最低到最高，圆点是现价。</p>
+    </div></div>
+    <div class="xr-grid" id="xrGrid" role="group" aria-label="六对主要汇率，点一下切换货币" data-en-aria-label="Six key pairs; select one to switch currencies"></div>
+    <p class="hint xr-when" id="xrWhen"></p>
+  </section>
+
   <section class="card" id="fxCalcCard">
     <div class="card-head"><div>
       <h2 data-en="Quick FX converter &amp; 1-year cost difference">即时换汇 &amp; 1 年差价测算器</h2>
@@ -239,6 +330,20 @@
         <button type="button" data-v="100000">100,000</button>
       </div>
     </div>
+    <div class="calc-ctl fee-ctl">
+      <span class="fee-lab" data-en="Bank spread / fee">银行点差 / 手续费</span>
+      <div class="presets" id="fxFeePresets" role="group" aria-label="常见点差或手续费" data-en-aria-label="Typical spreads or fees">
+        <button type="button" data-v="0" title="按中间价，不扣点差" data-en-title="Mid-market rate, no spread" data-en="0% mid">0% 中间价</button>
+        <button type="button" data-v="0.3">0.3%</button>
+        <button type="button" data-v="0.8">0.8%</button>
+        <button type="button" data-v="2.5">2.5%</button>
+      </div>
+      <div class="calc-in fee-in">
+        <input type="text" id="fxFee" inputmode="decimal" value="0" autocomplete="off" spellcheck="false" aria-label="自定义点差或手续费，百分比" data-en-aria-label="Custom spread or fee, in percent" aria-describedby="fxFeeHint">
+        <span class="suffix" aria-hidden="true">%</span>
+      </div>
+    </div>
+    <p class="hint fee-hint" id="fxFeeHint" data-en="Rough guide: transfer services often cost about 0.3%–1% and bank branches or online banking about 2%–3% over the mid rate. Always check the actual quote.">大致参考：换汇平台常见约 0.3%–1%，银行柜台和网银常见约 2%–3%（相对中间价）。以实际报价为准。</p>
     <div id="fxCalcOut" aria-live="polite"></div>
   </section>
 
@@ -258,6 +363,9 @@
       <p class="hint" data-en="Three tests for each period, each casting a vote: is the rate above or below its moving average, is that average rising or falling, and is the move over the period large compared with normal swings? Two votes the same way set the direction. Below each is how this method would have done on this pair in the past.">每个周期看三件事、各投一票：汇率在均线上方还是下方、均线往上还是往下、这段时间的涨跌和平时的波动比算不算大。两票以上同方向就判为上涨或下跌。下面写了这个方法过去对这一对货币准不准。</p>
     </div></div>
     <div class="trend-grid" id="trendGrid"></div>
+    <h3 data-en="Momentum, volatility and where the rate sits">动能 · 波动 · 位置</h3>
+    <div class="tech-grid" id="techGrid"></div>
+    <p class="hint" style="margin-top:10px" data-en="RSI (14-day, Wilder smoothing) uses daily log changes. Realised volatility = standard deviation of daily log changes × √252 (annualised). Percentile: 0% = the lowest of that period, 100% = the highest. Swap the two currencies and RSI becomes 100 minus it, the percentile becomes 100% minus it, and volatility stays the same.">RSI（14 日，Wilder 平滑）用每日对数涨跌算；已实现波动率 = 每日对数涨跌的标准差 × √252（年化）；百分位 0% = 这段时间最低，100% = 最高。对调两种货币后：RSI 变成 100 减它、百分位变成 100% 减它，波动率不变。</p>
   </section>
 
   <section class="card">
@@ -295,6 +403,7 @@
     </div></div>
     <div class="legend" id="legend"></div>
     <div class="chart-box"><canvas id="fxChart"></canvas></div>
+    <p class="more-link"><a id="cmpLink" href="compare.html?c=macro&amp;s=m%3Aaudusd" data-en="Compare FX patterns →">去走势对比看汇率历史节奏 →</a></p>
   </section>
 
   <section class="card">
@@ -302,6 +411,15 @@
       <h2 data-en="Interest rates and the gap between them">利率和利差</h2>
       <p class="hint" data-en="Money tends to flow towards the currency that pays more interest, so when one currency's rate rises relative to the other's, that often supports it — but expectations are usually priced in early, so it does not always work. The line shows how it has played out for this pair.">钱往往流向利息高的货币，所以一种货币的利率相对另一种升高，常常对它有利；但市场通常提前反应，并不总是这样。下面一行是这对货币过去的实际情况。</p>
     </div></div>
+    <div class="controls rate-ctl">
+      <div class="seg fit" id="rateMode" role="group" aria-label="利差口径" data-en-aria-label="Which rates to compare">
+        <button type="button" data-v="policy" aria-pressed="true" title="政策利率差（BIS 口径）" data-en-title="Policy rate gap (BIS)" data-en="Policy">政策利率</button>
+        <button type="button" data-v="y10" aria-pressed="false" title="10 年期国债利差" data-en-title="10-year government bond yield gap" data-en="10Y bond">10Y 国债</button>
+        <button type="button" data-v="y2" aria-pressed="false" title="2 年期国债利差（汇率定价最常看）" data-en-title="2-year government bond yield gap (the one FX markets watch most)" data-en="2Y bond">2Y 国债</button>
+        <button type="button" data-v="real" aria-pressed="false" title="实际利差：政策利率 − 同比 CPI（近似、滞后）" data-en-title="Real rate gap: policy rate − CPI inflation (approximate, lagging)" data-en="Real">实际利率</button>
+      </div>
+    </div>
+    <p class="hint" id="rateHint"></p>
     <p id="rateText" style="margin:0 0 4px; line-height:1.7"></p>
     <div class="legend" id="rateLegend"></div>
     <div class="chart-box short"><canvas id="rateChart"></canvas></div>
@@ -345,6 +463,10 @@
     <b>议息日期</b>来自<a href="https://www.rba.gov.au/schedules-events/board-meeting-schedules.html" target="_blank" rel="noopener">澳储行</a>、<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">美联储</a>、<a href="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html" target="_blank" rel="noopener">欧洲央行</a>官网；中国 LPR 每月 20 日上午 9 点公布（遇周末、节假日顺延）。</p>
     <p data-l="en"><b>Interest rates</b>: the four central banks' policy rates come from the <a href="https://data.bis.org/topics/CBPOL" target="_blank" rel="noopener">BIS</a>: the cash rate target for Australia, the middle of the federal funds target range for the US, the deposit facility rate for the euro area (the main refinancing rate in earlier years), and for China the 1-year Loan Prime Rate since August 2019 (the 1-year benchmark lending rate before that).
     <b>Meeting dates</b> come from the <a href="https://www.rba.gov.au/schedules-events/board-meeting-schedules.html" target="_blank" rel="noopener">RBA</a>, <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">Federal Reserve</a> and <a href="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html" target="_blank" rel="noopener">ECB</a> websites; China's LPR is announced at 9 am on the 20th of each month (later if that falls on a weekend or holiday).</p>
+    <p data-l="zh"><b>国债利差和实际利差</b>：10 年 / 2 年期国债收益率和<a href="bonds.html">国债页</a>是同一份每日数据（澳洲、美国、中国、德国；欧元用德国国债作基准，2 年期也叫 Schatz、10 年期叫 Bund）。实际利率用<a href="rates.html">利率页</a>同一份月度数据：政策利率（BIS 月平均）减去最近一次公布的同比 CPI（最多往回找 6 个月；欧元用欧元区）。
+    CPI 一般晚 1–3 个月公布，澳洲一个季度一次，而且用的是过去的通胀、不是市场预期的通胀，所以这只是<b>近似、滞后</b>的实际利率。</p>
+    <p data-l="en"><b>Bond and real-rate gaps</b>: 10-year and 2-year government bond yields are the same daily data as the <a href="bonds.html">bonds page</a> (Australia, the US, China and Germany; the euro uses German bonds as its benchmark — the 2-year Schatz and the 10-year Bund). Real rates use the same monthly data as the <a href="rates.html">rates page</a>: the policy rate (BIS monthly average) minus the latest published annual CPI inflation (looking back at most 6 months; the euro area for the euro).
+    CPI comes out 1–3 months late (quarterly in Australia) and is past inflation, not what markets expect, so this is only an <b>approximate, lagging</b> real rate.</p>
     <p data-l="zh"><b>大事件</b>：和房价页共用一份历史事件清单，再加上几件汇率专门的大事（人民币汇改等），都是手动整理的；央行加息、降息是从利率数据自动找出来的。
     “1 周 / 1 个月 / 3 个月后”指 5 / 21 / 63 个交易日后，和消息出来之前最后一个价格比。事件之间常有重叠，同一时期也有别的事在影响汇率，所以这只是“当时发生了什么”，不能证明是这件事造成的。</p>
     <p data-l="en"><b>Major events</b>: the same hand-kept list of historical events as the house price page, plus a few currency-specific ones (such as the yuan reforms); central bank rate rises and cuts are found automatically from the rate data.
@@ -355,8 +477,8 @@
 <script src="assets/apply_lang.js?v=1"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="assets/fx.js?v=1"></script>
+<script src="assets/fx.js?v=2"></script>
 <script src="assets/watchlist.js?v=2"></script>
-<script src="assets/pages/fx.js?v=4"></script>
+<script src="assets/pages/fx.js?v=5"></script>
 </body>
 </html>

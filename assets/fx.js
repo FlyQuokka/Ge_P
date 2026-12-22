@@ -6,8 +6,11 @@
 //   data/fx/policy_rates.csv        四家央行政策利率的每次变动（BIS）
 //   data/fx/calendar.json           接下来的议息日期
 //   data/longrun/events.json + data/fx/events.json   历史大事件（带 fx 类别的才用）
+//   data/bonds/daily/{US,DE,CN,AU}.csv   每日国债收益率（列名就是期限：2、10）；欧元用德国国债作基准（利差切换用，切过去才下载）
+//   data/rates/monthly.csv          月度政策利率和同比 CPI（实际利率 = 政策利率 − CPI，近似、滞后）
 //
 // 这里只有计算，没有网页上的文字。所有“交易日”都是欧洲央行有报价的工作日（一年约 255 个）。
+// 对称：RSI、波动率、百分位都用对数涨跌或排名，倒过来的汇率（B/A）得到 100 − RSI、同样的波动率、1 − 百分位（symmetryCheck 可以自检）。
 (function () {
   "use strict";
 
@@ -72,14 +75,41 @@
     }
     return out;
   }
-  function rsi(v, n = 14) {   // 相对强弱指数（Wilder 算法）
+  // 相对强弱指数（Wilder 平滑：前 n 天取平均，之后 新均值 = (旧均值 × (n − 1) + 今天) ÷ n）
+  // 用对数涨跌 ln(v[i] / v[i−1])：倒过来的汇率（1 ÷ v）每天的对数涨跌正好是相反数，涨变跌、跌变涨，
+  // 所以 RSI(B/A) = 100 − RSI(A/B)。RSI = 100 × 平均涨 ÷ (平均涨 + 平均跌)，和 100 − 100 / (1 + RS) 是同一个数；完全没动时算 50
+  function rsi(v, n = 14) {
     const out = new Array(v.length).fill(null);
     let g = 0, l = 0;
+    const val = () => g + l > 0 ? 100 * g / (g + l) : 50;
     for (let i = 1; i < v.length; i++) {
-      const ch = v[i] - v[i - 1], up = Math.max(ch, 0), dn = Math.max(-ch, 0);
-      if (i <= n) { g += up / n; l += dn / n; if (i === n) out[i] = l === 0 ? 100 : 100 - 100 / (1 + g / l); continue; }
+      const ch = Math.log(v[i] / v[i - 1]), up = ch > 0 ? ch : 0, dn = ch < 0 ? -ch : 0;
+      if (i <= n) { g += up / n; l += dn / n; if (i === n) out[i] = val(); continue; }
       g = (g * (n - 1) + up) / n; l = (l * (n - 1) + dn) / n;
-      out[i] = l === 0 ? 100 : 100 - 100 / (1 + g / l);
+      out[i] = val();
+    }
+    return out;
+  }
+  // RSI 的五档：2 超买（≥70）、1 偏强（55–70）、0 中性（45–55）、−1 偏弱（30–45）、−2 超卖（≤30）
+  const rsiZone = r => r == null || !isFinite(r) ? null : r >= 70 ? 2 : r > 55 ? 1 : r <= 30 ? -2 : r < 45 ? -1 : 0;
+
+  // 已实现波动率（年化）：最近 n 个每日对数涨跌的样本标准差 × √252。倒过来的汇率涨跌只是变号，所以波动率完全一样
+  function realizedVol(v, n, i = v.length - 1, ann = 252) {
+    if (!(n >= 2) || i - n < 0 || i >= v.length) return null;
+    let s = 0, s2 = 0;
+    for (let k = i - n + 1; k <= i; k++) { const x = Math.log(v[k] / v[k - 1]); s += x; s2 += x * x; }
+    const out = Math.sqrt(Math.max(0, (s2 - s * s / n) / (n - 1)) * ann);
+    return isFinite(out) ? out : null;
+  }
+  // 同样的算法，每天一个数（拿来比“现在的波动在近一年里算大还是小”）
+  function realizedVolSeries(v, n, ann = 252) {
+    const out = new Array(v.length).fill(null);
+    if (!(n >= 2)) return out;
+    let s = 0, s2 = 0;
+    for (let i = 1; i < v.length; i++) {
+      const x = Math.log(v[i] / v[i - 1]); s += x; s2 += x * x;
+      if (i > n) { const y = Math.log(v[i - n] / v[i - n - 1]); s -= y; s2 -= y * y; }
+      if (i >= n) out[i] = Math.sqrt(Math.max(0, (s2 - s * s / n) / (n - 1)) * ann);
     }
     return out;
   }
@@ -88,7 +118,7 @@
   function makeCtx(s) {
     const v = s.v;
     const ma = {}; for (const n of [20, 50, 60, 200, 250]) ma[n] = sma(v, n);
-    const ctx = { s, v, n: v.length, ma, vol: rollingVol(v, 250), rsi: rsi(v, 14), sd20: rollingStd(v, 20), _pct: {} };
+    const ctx = { s, v, n: v.length, ma, vol: rollingVol(v, 250), rsi: rsi(v, 14), sd20: rollingStd(v, 20), rv20: realizedVolSeries(v, 20), _pct: {} };
     return ctx;
   }
 
@@ -139,15 +169,20 @@
   }
 
   // ---------- 位置和参考价位 ----------
+  // v[i] 在 v[i−win+1 … i] 里排第几（0 = 最低，1 = 最高；一样的值取中间；空值跳过）
+  // 倒过来的汇率比它低的正好是原来比它高的，所以结果正好是 1 − 原来的
+  function pctRank(v, i, win) {
+    if (i < 0 || i >= v.length || v[i] == null) return null;
+    const lo = Math.max(0, i - win + 1);
+    let below = 0, eq = 0, n = 0;
+    for (let j = lo; j <= i; j++) { const x = v[j]; if (x == null) continue; n++; if (x < v[i]) below++; else if (x === v[i]) eq++; }
+    return n > 1 ? (below + (eq - 1) / 2) / (n - 1) : 0.5;
+  }
   // 现在的汇率在最近 win 个交易日里排第几（0 = 最低，1 = 最高）
   function pctAt(ctx, i, win) {
     const key = win + ":" + i;
     if (ctx._pct[key] != null) return ctx._pct[key];
-    const v = ctx.v, lo = Math.max(0, i - win + 1);
-    let below = 0, eq = 0;
-    for (let j = lo; j <= i; j++) { if (v[j] < v[i]) below++; else if (v[j] === v[i]) eq++; }
-    const n = i - lo + 1;
-    return (ctx._pct[key] = n > 1 ? (below + (eq - 1) / 2) / (n - 1) : 0.5);
+    return (ctx._pct[key] = pctRank(ctx.v, i, win));
   }
   function rangeAt(ctx, i, win) {
     const lo = Math.max(0, i - win + 1);
@@ -219,6 +254,43 @@
     return { n: xs.length, mean: xs.reduce((a, b) => a + b, 0) / xs.length, median: s[s.length >> 1], up: xs.filter(x => x > 0).length / xs.length };
   }
 
+  // ---------- 动能、波动、位置（技术指标卡片） ----------
+  // 1 年 = 252、5 年 = 1260 个交易日；“全部”= 这对货币有每日数据以来。数据不够长时 days 会比窗口短，页面上照实写
+  function technicals(ctx, i = ctx.n - 1) {
+    if (i < 1) return null;
+    const r = ctx.rsi[i], rv = ctx.rv20 || (ctx.rv20 = realizedVolSeries(ctx.v, 20));
+    const span = win => Math.min(win, i + 1);
+    return {
+      rsi: r, zone: rsiZone(r),
+      vol20: realizedVol(ctx.v, 20, i), vol60: realizedVol(ctx.v, 60, i), vol252: realizedVol(ctx.v, 252, i),
+      // 现在的 20 日波动率在近一年（每天一个 20 日波动率）里排第几；不满半年不算
+      vol20Pct: rv[i] != null && i - 20 >= 126 ? pctRank(rv, i, 252) : null,
+      p1: pctAt(ctx, i, 252), p5: pctAt(ctx, i, 1260), pAll: pctAt(ctx, i, ctx.n),
+      days1: span(252), days5: span(1260), daysAll: i + 1, from: ctx.s.d[0],
+      range: rangeAt(ctx, i, 252)
+    };
+  }
+
+  // 一对货币的快照（顶部交叉汇率一览用）：最新价、1 日 / 1 个月（21）/ 1 年（252 个交易日）涨跌、52 周区间
+  function snapshot(s) {
+    const n = s.v.length, i = n - 1;
+    if (n < 2) return null;
+    const v = s.v, ch = k => i - k >= 0 ? v[i] / v[i - k] - 1 : null;
+    const r = rangeAt({ s, v, n, _pct: {} }, i, 252);
+    return { d: s.d[i], v: v[i], ch1d: ch(1), ch1m: ch(21), ch1y: ch(252), range: r, pos: r.max > r.min ? (v[i] - r.min) / (r.max - r.min) : 0.5 };
+  }
+
+  // 自检：一对货币和倒过来的那一对，上面的指标应该对称。控制台里跑：
+  //   GEPFx.symmetryCheck(GEPFx.dailySeries(rows, "AUD", "CNY"), GEPFx.dailySeries(rows, "CNY", "AUD"))
+  // 返回每一项的偏差（RSI 看 RSI + RSI倒 − 100，百分位看 p + p倒 − 1，波动率看两者之差），都应该接近 0
+  function symmetryCheck(s, inv = { d: s.d, v: s.v.map(x => 1 / x) }) {
+    const a = technicals(makeCtx(s)), b = technicals(makeCtx(inv));
+    if (!a || !b) return null;
+    const sum = (k, total) => a[k] == null || b[k] == null ? null : Math.abs(a[k] + b[k] - total);   // 应该加起来等于 total
+    const same = k => a[k] == null || b[k] == null ? null : Math.abs(a[k] - b[k]);                   // 应该一样
+    return { rsi: sum("rsi", 100), vol20: same("vol20"), vol60: same("vol60"), p1: sum("p1", 1), p5: sum("p5", 1), pAll: sum("pAll", 1) };
+  }
+
   // ---------- 利率 ----------
   // rows: [{ date, bank, rate }]（每次变动一行）→ { AU: [{date, rate}], ... }
   function rateBook(rows) {
@@ -243,6 +315,10 @@
       if ([r0a, r0b, r1a, r1b].some(x => x == null)) continue;
       xs.push((r1a - r1b) - (r0a - r0b)); ys.push(Math.log(ctx.v[i] / ctx.v[i - span]));
     }
+    return linkStats(xs, ys, ctx.s.d[span], span);
+  }
+  // xs = 利差半年变化（百分点），ys = 汇率半年对数涨跌 → 相关系数、利差明显变化（≥0.1 个百分点）时汇率同方向的比例
+  function linkStats(xs, ys, from, span) {
     if (xs.length < 12) return null;
     const mx = xs.reduce((s, x) => s + x, 0) / xs.length, my = ys.reduce((s, y) => s + y, 0) / ys.length;
     let sxy = 0, sxx = 0, syy = 0, same = 0, moved = 0;
@@ -250,7 +326,59 @@
       sxy += (x - mx) * (ys[k] - my); sxx += (x - mx) ** 2; syy += (ys[k] - my) ** 2;
       if (Math.abs(x) >= 0.1) { moved++; if (Math.sign(x) === Math.sign(ys[k])) same++; }
     });
-    return { corr: sxx && syy ? sxy / Math.sqrt(sxx * syy) : 0, n: xs.length, moved, same: moved ? same / moved : null, from: ctx.s.d[span], span };
+    return { corr: sxx && syy ? sxy / Math.sqrt(sxx * syy) : 0, n: xs.length, moved, same: moved ? same / moved : null, from, span };
+  }
+  // 和 rateLink 一样，只是利差从 gapOn(日子) 来（国债收益率差、实际利率差）；from 是第一次真正算进来的日子
+  function gapLink(ctx, gapOn, span = 126, step = 21) {
+    const xs = [], ys = [];
+    let from = null;
+    for (let i = span; i < ctx.n; i += step) {
+      const g0 = gapOn(ctx.s.d[i - span]), g1 = gapOn(ctx.s.d[i]);
+      if (g0 == null || g1 == null || !isFinite(g0) || !isFinite(g1)) continue;
+      if (from == null) from = ctx.s.d[i];
+      xs.push(g1 - g0); ys.push(Math.log(ctx.v[i] / ctx.v[i - span]));
+    }
+    return linkStats(xs, ys, from, span);
+  }
+
+  // ---------- 国债收益率、实际利率这类“按日期排好的序列” ----------
+  // s = { d: ["2026-12-21" 或 "2026-12", …]（升序）, v: [...] }。月份当作那个月 15 日
+  const dayMs = d => Date.parse(d.length === 7 ? d + "-15" : d.slice(0, 10));
+  // day 这天或之前最近的一个数；离得超过 maxDays 天就当没有
+  function valueAt(s, day, maxDays = 10) {
+    if (!s || !s.d.length || s.d[0] > day) return null;
+    let lo = 0, hi = s.d.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (s.d[mid] <= day) lo = mid; else hi = mid - 1; }
+    return (dayMs(day) - dayMs(s.d[lo])) / 864e5 > maxDays ? null : s.v[lo];
+  }
+  // 两条序列对齐：两边任何一边有新数的日子，都取两边“这天或之前最近的一个数”（两边都不超过 maxDays 天）→ a − b
+  function alignGap(a, b, maxDays = 10) {
+    const out = { d: [], a: [], b: [], v: [] };
+    if (!a || !b) return out;
+    let i = 0, j = 0, va = null, vb = null, da = null, db = null;
+    while (i < a.d.length || j < b.d.length) {
+      const day = j >= b.d.length || (i < a.d.length && a.d[i] <= b.d[j]) ? a.d[i] : b.d[j];
+      while (i < a.d.length && a.d[i] === day) { va = a.v[i]; da = day; i++; }
+      while (j < b.d.length && b.d[j] === day) { vb = b.v[j]; db = day; j++; }
+      if (va == null || vb == null || !isFinite(va) || !isFinite(vb)) continue;
+      const t = dayMs(day);
+      if ((t - dayMs(da)) / 864e5 > maxDays || (t - dayMs(db)) / 864e5 > maxDays) continue;
+      out.d.push(day); out.a.push(va); out.b.push(vb); out.v.push(va - vb);
+    }
+    return out;
+  }
+  // 实际利率（近似、滞后）：每个月的政策利率 − 最近一次公布的同比 CPI（最多往回找 maxLag 个月；澳洲 CPI 一个季度一次）
+  // months 升序，pol / cpi 和它一一对应（没有就是 null）→ { d: 月份, v: 实际利率, pol, cpi, cpiP: CPI 是哪个月的 }
+  function realRate(months, pol, cpi, maxLag = 6) {
+    const out = { d: [], v: [], pol: [], cpi: [], cpiP: [] };
+    const mi = m => Number(m.slice(0, 4)) * 12 + Number(m.slice(5, 7));
+    let lastC = null, lastP = null;
+    for (let k = 0; k < months.length; k++) {
+      if (cpi[k] != null && isFinite(cpi[k])) { lastC = cpi[k]; lastP = months[k]; }
+      if (pol[k] == null || !isFinite(pol[k]) || lastC == null || mi(months[k]) - mi(lastP) > maxLag) continue;
+      out.d.push(months[k]); out.v.push(pol[k] - lastC); out.pol.push(pol[k]); out.cpi.push(lastC); out.cpiP.push(lastP);
+    }
+    return out;
   }
 
   // ---------- 大事件 ----------
@@ -298,8 +426,9 @@
 
   window.GEPFx = {
     CURS, BANK_OF, HZ, cross, dailySeries, monthlySeries, firstAtOrAfter,
-    sma, rsi, rollingStd, rollingVol, makeCtx, trendAt, backtest,
-    pctAt, rangeAt, levels, lastCross, positionStats, summary,
-    rateBook, rateOn, rateLink, reaction, eventDay, rateEvents, groupReaction, addDays
+    sma, rsi, rsiZone, rollingStd, rollingVol, realizedVol, realizedVolSeries, makeCtx, trendAt, backtest,
+    pctRank, pctAt, rangeAt, levels, lastCross, positionStats, summary, technicals, snapshot, symmetryCheck,
+    rateBook, rateOn, rateLink, linkStats, gapLink, valueAt, alignGap, realRate,
+    reaction, eventDay, rateEvents, groupReaction, addDays
   };
 })();

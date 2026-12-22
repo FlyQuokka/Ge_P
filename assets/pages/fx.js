@@ -32,15 +32,27 @@ const ord = x => { const n = Math.round(x * 100), t = n % 100; return n + (t >= 
 const enList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 const pp = x => (x > 0 ? "+" : "") + x.toFixed(2);
 const rt = r => (Math.abs(r * 100 - Math.round(r * 100)) > 1e-6 ? r.toFixed(3) : r.toFixed(2)) + "%";   // 利率：3.875% 保留三位
+const rt3 = r => rt(Math.round(r * 1000) / 1000);   // 两个数相减以后先去掉浮点尾巴（4.85 − 3.92 → 0.93%）
+const pp3 = r => pp(Math.round(r * 1000) / 1000);
+// 涨跌的颜色（总是和 + / − 号一起用，不只靠颜色）
+const tone = p => p == null || !isFinite(p) || Math.abs(p) < 5e-5 ? "" : p > 0 ? "t-up" : "t-down";
 
 // ============================================================
 //  数据
 // ============================================================
 const D = { daily: [], monthly: [], book: {}, cal: [], events: [] };
-const state = { from: "AUD", to: "CNY", amt: 10000, calcAmt: "10000", years: 1, ma: true, bb: false, lv: true, ev: true };
+const RATE_MODES = ["policy", "y10", "y2", "real"];
+const state = { from: "AUD", to: "CNY", amt: 10000, calcAmt: "10000", fee: "0", years: 1, ma: true, bb: false, lv: true, ev: true, rateMode: "policy" };
 // 用户输入的金额 → 数字：全角数字、中文句号、千位逗号和空格都认（只用来计算，不改输入框里的字）
 const cleanAmt = s => String(s ?? "").trim().replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[。．]/g, ".").replace(/[,，\s]+/g, "");
 const parseAmt = s => { const n = Number(cleanAmt(s)); return isFinite(n) && n > 0 ? n : 0; };
+// 点差 / 手续费（百分比）：空着 = 0；“0.”、“.”、“0.3%” 这种正在输入的样子也认；不在 0–20 之间就是 null（提示一下，按 0 算）
+const parseFee = s => {
+  const c = cleanAmt(s).replace(/[%％]$/, "");
+  if (c === "" || c === ".") return 0;
+  const n = Number(c);
+  return isFinite(n) && n >= 0 && n < 20 ? n : null;
+};
 let P = null;   // 当前这一对货币算好的结果
 const charts = {};
 
@@ -145,6 +157,42 @@ function renderTop() {
 }
 
 // ============================================================
+//  交叉汇率一览：6 对（按市场常用的写法），点一下切换“我有 / 想换成”
+// ============================================================
+const XR_PAIRS = [["AUD", "USD"], ["USD", "CNY"], ["EUR", "USD"], ["AUD", "CNY"], ["EUR", "AUD"], ["EUR", "CNY"]];
+let xrBuilt = false;
+// 数据读进来以后只画一次（之后切换货币只改哪一张是“选中”，按钮不重画，键盘焦点不会丢）
+function buildXr() {
+  const grid = document.getElementById("xrGrid");
+  if (!grid || xrBuilt) return;
+  let latest = "";
+  const cell = (k, x, dp) => `<span><span class="k">${k}</span><span class="q ${tone(x)}">${esc(pctPlain(x, dp))}</span></span>`;
+  grid.innerHTML = XR_PAIRS.map(([a, b]) => {
+    const q = F.snapshot(F.dailySeries(D.daily, a, b));
+    if (!q) return "";
+    if (q.d > latest) latest = q.d;
+    const r = q.range, pos = Math.max(0, Math.min(100, q.pos * 100));
+    const name = T(`${NAME[a][0]}/${NAME[b][0]}`, `${SYM[a]} → ${SYM[b]}`);
+    const aria = T(`${a}/${b}（${NAME[a][0]}兑${NAME[b][0]}）${fmtRate(q.v)}，1 日 ${pctPlain(q.ch1d, 2)}，1 个月 ${pctPlain(q.ch1m)}，1 年 ${pctPlain(q.ch1y)}，近 52 周 ${fmtRate(r.min)} 到 ${fmtRate(r.max)}。点一下切换到这一对`,
+      `${a}/${b} ${fmtRate(q.v)}; 1 day ${pctPlain(q.ch1d, 2)}, 1 month ${pctPlain(q.ch1m)}, 1 year ${pctPlain(q.ch1y)}; 52-week range ${fmtRate(r.min)} to ${fmtRate(r.max)}. Select to switch to this pair`);
+    return `<button type="button" class="xr" data-a="${a}" data-b="${b}" aria-pressed="false" aria-label="${esc(aria)}">
+      <span class="xr-h"><b>${a}/${b}</b><span>${esc(name)}</span></span>
+      <span class="xr-v">${esc(fmtRate(q.v))}</span>
+      <span class="xr-ch">${cell(T("1 日", "1D"), q.ch1d, 2)}${cell(T("1 月", "1M"), q.ch1m, 1)}${cell(T("1 年", "1Y"), q.ch1y, 1)}</span>
+      <span class="mini-bar" aria-hidden="true"><i style="left:${pos.toFixed(1)}%"></i></span>
+      <span class="xr-ends" aria-hidden="true"><span>${esc(fmtRate(r.min))}</span><span>${esc(fmtRate(r.max))}</span></span>
+    </button>`;
+  }).join("");
+  document.getElementById("xrWhen").textContent = latest
+    ? T(`欧洲央行参考汇率 · ${day(latest)} · 两种非欧元货币之间按欧元换算 · 条形两端是近 52 周最低 / 最高`, `ECB reference rates · ${day(latest)} · rates between two non-euro currencies are worked out through the euro · bar ends are the 52-week low / high`)
+    : "";
+  xrBuilt = true;
+}
+function markXr() {
+  document.querySelectorAll("#xrGrid .xr").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.a === state.from && b.dataset.b === state.to)));
+}
+
+// ============================================================
 //  即时换汇 & 1 年差价测算器
 // ============================================================
 const money = (v, dp) => v.toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
@@ -156,6 +204,9 @@ function renderCalc() {
   const sel = document.getElementById("fxCalcCur");
   if (sel && sel.value !== A) sel.value = A;
   document.querySelectorAll("#fxPresets button").forEach(b => b.setAttribute("aria-pressed", String(amt > 0 && Number(b.dataset.v) === amt)));
+  // 点差：只读输入框（state.fee），不改它的字，这样输入 0.35、1.25 的时候光标不会跳
+  const feeIn = parseFee(state.fee), fee = feeIn == null ? 0 : feeIn;
+  document.querySelectorAll("#fxFeePresets button").forEach(b => b.setAttribute("aria-pressed", String(feeIn != null && Math.abs(Number(b.dataset.v) - fee) < 1e-9)));
   if (!amt) { out.innerHTML = `<p class="hint" style="margin-top:12px">${esc(T("输入一个大于 0 的金额，就会显示换算结果。", "Enter an amount above zero to see the conversion."))}</p>`; return; }
   // 最近一个四种货币都有汇率的工作日
   let row = null;
@@ -186,9 +237,34 @@ function renderCalc() {
         : ` — <b class="${cls}">${esc(sb + moneyAuto(Math.abs(diff)))}</b> ${diff > 0 ? "more" : "less"} than 1 year ago (${esc(d0)}, <span class="${cls}">${esc(pctPlain(pc))}</span>).`);
     const note = T(`1 年前 1 ${nm(A)} = ${fmtRate(v0)} ${nm(B)}，现在 = ${fmtRate(v1)} ${nm(B)}。按中间价计算，银行实际报价会差一些。`,
       `A year ago 1 ${A} = ${fmtRate(v0)} ${B}; now 1 ${A} = ${fmtRate(v1)} ${B}. Mid-market rates; bank quotes will be a little worse.`);
-    call = `<div class="calc-call ${cls}">${T(zh, en)}<span class="note">${esc(note)}</span></div>`;
+    // 近一年最好 / 最差的一天（和上面“近一年的位置”同一个区间）
+    const r = P.r1;
+    const best = T(`近一年最好的一天（${day(r.maxDate)}）1 ${nm(A)} = ${fmtRate(r.max)} ${nm(B)}，可换 ${sb}${moneyAuto(amt * r.max)}；最差的一天（${day(r.minDate)}）= ${fmtRate(r.min)}，可换 ${sb}${moneyAuto(amt * r.min)}。`,
+      `Best day of the past year (${day(r.maxDate)}): 1 ${A} = ${fmtRate(r.max)} ${B}, ${sb}${moneyAuto(amt * r.max)}; worst day (${day(r.minDate)}): ${fmtRate(r.min)}, ${sb}${moneyAuto(amt * r.min)}.`);
+    // 点差比汇率一年的变化还大：先比报价，比等汇率更省
+    const big = fee > 0 && fee / 100 > Math.abs(pc)
+      ? T(`这次的点差 ${fee}% 比这对汇率一年来的变化（${pctPlain(pc)}）还大：多比几家报价，往往比等汇率更省钱。`,
+        `The ${fee}% spread is bigger than this pair's move over the past year (${pctPlain(pc)}): shopping around for a better quote often saves more than waiting for the rate.`)
+      : "";
+    call = `<div class="calc-call ${cls}">${T(zh, en)}<span class="note">${esc(note)}</span><span class="note">${esc(best)}</span>${big ? `<span class="note">${esc(big)}</span>` : ""}</div>`;
   }
-  out.innerHTML = (tiles ? `<div class="calc-tiles">${tiles}</div>` : "") + call;
+  out.innerHTML = (tiles ? `<div class="calc-tiles">${tiles}</div>` : "") + feeBlock(A, B, amt, feeIn) + call;
+}
+// 扣掉点差 / 手续费以后：到手 = 金额 × 中间价 × (1 − f)，成本 = 金额 × 中间价 × f（约合 金额 × f 的“我有”货币），实际汇率 = 中间价 × (1 − f)
+function feeBlock(A, B, amt, feeIn) {
+  if (feeIn == null) return `<p class="hint" style="margin-top:12px;color:var(--down-ink)">${esc(T("点差 / 手续费请填 0 到 20 之间的百分比，例如 0.35。现在先按 0% 算。", "Enter the spread or fee as a percentage between 0 and 20, such as 0.35. Using 0% for now."))}</p>`;
+  const f = feeIn / 100, mid = P.s.v[P.i], gross = amt * mid, net = gross * (1 - f), costB = gross * f, costA = amt * f, eff = mid * (1 - f);
+  const sa = SYM[A], sb = SYM[B], feeTxt = (+feeIn.toFixed(4)) + "%";
+  const k = f > 0 ? T(`扣 ${feeTxt} 以后到手`, `You receive after ${feeTxt}`) : T("到手（按中间价，没扣点差）", "You receive (mid rate, no spread)");
+  return `<p class="calc-sub">${esc(T(`换成${nm(B)}的实际到手（${day(P.s.d[P.i])} 的中间价）`, `What you actually get in ${B} (mid rate of ${day(P.s.d[P.i])})`))}</p>
+    <div class="calc-tiles">
+      <div class="calc-tile sel"><div class="k">${esc(k)}</div><div class="v">${esc(sb + money(net, 2))}</div>
+        <div class="s">${esc(T(`中间价可换 ${sb}${money(gross, 2)}`, `${sb}${money(gross, 2)} at the mid rate`))}</div></div>
+      <div class="calc-tile"><div class="k">${esc(T("点差 / 手续费成本", "Spread / fee cost"))}</div><div class="v${costB >= 0.005 ? " down" : ""}">${esc((costB >= 0.005 ? "−" : "") + sb + money(costB, 2))}</div>
+        <div class="s">${esc(T(`约合 ${sa}${money(costA, 2)} ${nm(A)}`, `about ${sa}${money(costA, 2)} in ${A}`))}</div></div>
+      <div class="calc-tile"><div class="k">${esc(T("实际汇率", "Effective rate"))}</div><div class="v">${esc(fmtRate(eff))}</div>
+        <div class="s">${esc(T(`1 ${A} = ${fmtRate(eff)} ${B}（中间价 ${fmtRate(mid)}）`, `1 ${A} = ${fmtRate(eff)} ${B} (mid ${fmtRate(mid)})`))}</div></div>
+    </div>`;
 }
 
 // ============================================================
@@ -625,31 +701,196 @@ function renderChart() {
 }
 const dateOfX = x => { const y = Math.floor(x), ms = Date.UTC(y, 0, 1) + (x - y) * (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1)); return new Date(ms).toISOString().slice(0, 10); };
 
-function renderRates() {
-  const banks = [...new Set([...P.banks, ...(P.banks.includes("US") ? [] : ["US"])])];
+function renderTech() {
+  const box = document.getElementById("techGrid");
+  if (!box) return;
+  const t = F.technicals(P.ctx, P.i);
+  if (!t) { box.innerHTML = ""; return; }
+  const zMap = {
+    2: ["up", T("超买（≥70）", "Overbought (≥70)")],
+    1: ["up", T("偏强", "Firm")],
+    0: ["", T("中性", "Neutral")],
+    "-1": ["down", T("偏弱", "Soft")],
+    "-2": ["down", T("超卖（≤30）", "Oversold (≤30)")]
+  };
+  const [zCls, zTxt] = t.zone != null ? zMap[t.zone] : ["", "—"];
+  const rsiPos = t.rsi != null ? Math.max(0, Math.min(100, t.rsi)) : 50;
+  const vPct = x => x == null || !isFinite(x) ? "—" : (x * 100).toFixed(1) + "%";
+  const vRank = t.vol20Pct != null ? Math.round(t.vol20Pct * 100) + "%" : "—";
+  const pRow = (lbl, val, note) => {
+    const pos = val != null ? Math.max(0, Math.min(100, val * 100)) : 50;
+    return `<div class="prow" title="${esc(note || "")}"><span>${esc(lbl)}</span><span class="mini-bar" aria-hidden="true"><i style="left:${pos.toFixed(1)}%"></i></span><span class="r">${val == null ? "—" : Math.round(val * 100) + "%"}</span></div>`;
+  };
+  box.innerHTML = `
+    <div class="tech">
+      <div class="tech-h"><b>${esc(T("RSI（14 日）", "RSI (14-day)"))}</b><span class="dir ${zCls} small">${esc(zTxt)}</span></div>
+      <div class="tech-v">${t.rsi == null ? "—" : t.rsi.toFixed(1)}</div>
+      <div class="gauge" aria-hidden="true"><i style="left:${rsiPos.toFixed(1)}%"></i></div>
+      <div class="gauge-lab" aria-hidden="true"><span style="left:0">0</span><span style="left:30%">30</span><span style="left:50%">50</span><span style="left:70%">70</span><span style="left:100%">100</span></div>
+      <p class="tech-note">${esc(T("Wilder 平滑 · 对数涨跌（对调货币 = 100 − 当前值）。", "Wilder smoothing on log changes (swapping currencies = 100 minus this)."))}</p>
+    </div>
+    <div class="tech">
+      <div class="tech-h"><b>${esc(T("年化波动率", "Annualised volatility"))}</b><span class="dir small">${esc(T("近 1 年分位 ", "1Y pct ") + vRank)}</span></div>
+      <div class="tech-2">
+        <div class="tech-v"><small>20D</small>${vPct(t.vol20)}</div>
+        <div class="tech-v"><small>60D</small>${vPct(t.vol60)}</div>
+      </div>
+      <p class="tech-note">${esc(T(`252 日波动率 ${vPct(t.vol252)} · 衡量平时一天晃多大，数字越高波动越大，对调货币不变。`, `252D vol ${vPct(t.vol252)} · Measures typical swing size; unchanged when currencies are swapped.`))}</p>
+    </div>
+    <div class="tech">
+      <div class="tech-h"><b>${esc(T("历史位置（分位）", "Where the rate sits"))}</b><span class="dir small">${esc(day(t.from) + T(" 起", "+"))}</span></div>
+      ${pRow(T("近 1 年", "1 year"), t.p1, `${t.days1} ${T("交易日", "days")}`)}
+      ${pRow(T("近 5 年", "5 years"), t.p5, `${t.days5} ${T("交易日", "days")}`)}
+      ${pRow(T("全部", "All"), t.pAll, `${t.daysAll} ${T("交易日", "days")}`)}
+      <p class="tech-note">${esc(T("0% = 区间最低，100% = 区间最高（对调货币 = 100% − 当前值）。", "0% = lowest, 100% = highest of period (swapping = 100% minus this)."))}</p>
+    </div>`;
+}
+
+const BOND_CC = { AUD: "AU", USD: "US", CNY: "CN", EUR: "DE" };
+const RATE_CC = { AUD: "AU", USD: "US", CNY: "CN", EUR: "EA" };
+const _bondsCache = {};
+let _ratesMonthly = null, _rateReqId = 0;
+
+async function loadBondSeries(cc) {
+  if (_bondsCache[cc]) return _bondsCache[cc];
+  const res = await fetch(`data/bonds/daily/${cc}.csv`, { cache: "no-store" });
+  if (!res.ok) throw new Error(T("无法读取国债数据 ", "Could not load bond data ") + cc);
+  const lines = (await res.text()).trim().split(/\r?\n/);
+  const head = lines[0].split(",");
+  const i2 = head.indexOf("2"), i10 = head.indexOf("10");
+  const y2 = { d: [], v: [] }, y10 = { d: [], v: [] };
+  for (let k = 1; k < lines.length; k++) {
+    const c = lines[k].split(","), d = c[0];
+    if (!d) continue;
+    const v2 = i2 >= 0 ? num(c[i2]) : null, v10 = i10 >= 0 ? num(c[i10]) : null;
+    if (v2 != null && isFinite(v2)) { y2.d.push(d); y2.v.push(v2); }
+    if (v10 != null && isFinite(v10)) { y10.d.push(d); y10.v.push(v10); }
+  }
+  return (_bondsCache[cc] = { y2, y10 });
+}
+
+async function loadRealMonthly() {
+  if (_ratesMonthly) return _ratesMonthly;
+  const res = await fetch("data/rates/monthly.csv", { cache: "no-store" });
+  if (!res.ok) throw new Error(T("无法读取月度利率和通胀数据", "Could not load monthly rate & CPI data"));
+  const lines = (await res.text()).trim().split(/\r?\n/);
+  const head = lines[0].split(","), idx = {};
+  head.forEach((h, i) => { idx[h] = i; });
+  const months = [], raw = {};
+  for (const cc of ["AU", "US", "CN", "EA"]) raw[cc] = { pol: [], cpi: [] };
+  for (let k = 1; k < lines.length; k++) {
+    const c = lines[k].split(","), m = c[0];
+    if (!m || m.length !== 7) continue;
+    months.push(m);
+    for (const cc of ["AU", "US", "CN", "EA"]) {
+      const ip = idx[cc + "pol"], ic = idx[cc + "cpi"];
+      raw[cc].pol.push(ip != null ? num(c[ip]) : null);
+      raw[cc].cpi.push(ic != null ? num(c[ic]) : null);
+    }
+  }
+  const out = {};
+  for (const cc of ["AU", "US", "CN", "EA"]) out[cc] = F.realRate(months, raw[cc].pol, raw[cc].cpi, 6);
+  return (_ratesMonthly = out);
+}
+
+async function renderRates() {
+  const reqId = ++_rateReqId;
+  const mode = RATE_MODES.includes(state.rateMode) ? state.rateMode : "policy";
+  document.querySelectorAll("#rateMode button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === mode)));
+  const hintEl = document.getElementById("rateHint");
+  const textEl = document.getElementById("rateText");
+  const legEl = document.getElementById("rateLegend");
   const endX = periodX(P.s.d[P.i]);
   const yrs = state.years ? Math.max(5, state.years) : 0;
-  const start = yrs ? endX - yrs : 1990;
+  const start = yrs ? endX - yrs : (mode === "policy" ? 1990 : 1995);
   const today = P.s.d[P.i];
-  const sets = banks.map((b, k) => {
-    const list = D.book[b] || [];
-    const pts = [];
-    const r0 = F.rateOn(D.book, b, dateOfX(start));
-    if (r0 != null) pts.push({ x: start, y: r0, p: dateOfX(start) });
-    for (const c of list) { const x = periodX(c.date); if (x > start) pts.push({ x, y: c.rate, p: c.date }); }
-    if (pts.length) pts.push({ x: endX, y: last(pts).y, p: today });
-    return { label: bk(b), color: ["--series-1", "--series-2", "--series-3"][k], points: pts, stepped: "after", width: 2, dash: P.banks.includes(b) ? [] : [5, 4] };
-  });
-  document.getElementById("rateLegend").innerHTML = sets.map((s, k) => `<span><i class="${P.banks.includes(banks[k]) ? "" : "dash"}" style="background:var(${s.color})"></i>${esc(s.label)}${P.banks.includes(banks[k]) ? T(`（${nm(CUR_OF[banks[k]])}）`, ` (${CUR_OF[banks[k]]})`) : T("（美元，影响全球）", " (USD, moves all currencies)")}</span>`).join("");
-  timeChart("rateChart", sets, { start, value: rt, axis: v => v + "%" });
 
-  const ba = F.BANK_OF[P.A], bb = F.BANK_OF[P.B], ra = F.rateOn(D.book, ba, today), rb = F.rateOn(D.book, bb, today);
-  const L = P.link;
-  let txt = ra != null && rb != null ? T(`现在：${t2(BANK_PLACE[ba])} ${rt(ra)}，${t2(BANK_PLACE[bb])} ${rt(rb)}，利差 ${pp(ra - rb)} 个百分点（${ra >= rb ? nm(P.A) : nm(P.B)}利息更高）。`,
-    `Now: ${t2(BANK_PLACE[ba])} ${rt(ra)}, ${t2(BANK_PLACE[bb])} ${rt(rb)}, a gap of ${pp(ra - rb)} percentage points (the ${ra >= rb ? P.A : P.B} pays more).`) : "";
-  if (L) txt += " " + T(`${L.from.slice(0, 4)} 年以来每个月看一次“过去半年”：利差变化和汇率变化的相关系数 ${L.corr.toFixed(2)}；利差明显变化（≥0.1 个百分点）的 ${L.moved} 次里，汇率同方向走的占 ${share(L.same)}。`,
-    `Looking at each six-month stretch since ${L.from.slice(0, 4)} (checked monthly): the correlation between changes in the gap and in the exchange rate is ${L.corr.toFixed(2)}; of the ${L.moved} times the gap moved by 0.1 points or more, the rate moved the same way ${share(L.same)} of the time.`);
-  document.getElementById("rateText").innerHTML = txt;
+  if (mode === "policy") {
+    if (hintEl) hintEl.textContent = T("口径：BIS 央行政策利率（步骤线，反映每次加息 / 降息）。", "Basis: BIS central-bank policy rates (step line showing each hike or cut).");
+    const banks = [...new Set([...P.banks, ...(P.banks.includes("US") ? [] : ["US"])])];
+    const sets = banks.map((b, k) => {
+      const list = D.book[b] || [];
+      const pts = [];
+      const r0 = F.rateOn(D.book, b, dateOfX(start));
+      if (r0 != null) pts.push({ x: start, y: r0, p: dateOfX(start) });
+      for (const c of list) { const x = periodX(c.date); if (x > start) pts.push({ x, y: c.rate, p: c.date }); }
+      if (pts.length) pts.push({ x: endX, y: last(pts).y, p: today });
+      return { label: bk(b), color: ["--series-1", "--series-2", "--series-3"][k], points: pts, stepped: "after", width: 2, dash: P.banks.includes(b) ? [] : [5, 4] };
+    });
+    legEl.innerHTML = sets.map((s, k) => `<span><i class="${P.banks.includes(banks[k]) ? "" : "dash"}" style="background:var(${s.color})"></i>${esc(s.label)}${P.banks.includes(banks[k]) ? T(`（${nm(CUR_OF[banks[k]])}）`, ` (${CUR_OF[banks[k]]})`) : T("（美元，影响全球）", " (USD, moves all currencies)")}</span>`).join("");
+    timeChart("rateChart", sets, { start, value: rt, axis: v => v + "%" });
+
+    const ba = F.BANK_OF[P.A], bb = F.BANK_OF[P.B], ra = F.rateOn(D.book, ba, today), rb = F.rateOn(D.book, bb, today);
+    const L = P.link;
+    let txt = ra != null && rb != null ? T(`现在：${t2(BANK_PLACE[ba])} ${rt(ra)}，${t2(BANK_PLACE[bb])} ${rt(rb)}，利差 ${pp(ra - rb)} 个百分点（${ra >= rb ? nm(P.A) : nm(P.B)}利息更高）。`,
+      `Now: ${t2(BANK_PLACE[ba])} ${rt(ra)}, ${t2(BANK_PLACE[bb])} ${rt(rb)}, a gap of ${pp(ra - rb)} percentage points (the ${ra >= rb ? P.A : P.B} pays more).`) : "";
+    if (L) txt += " " + T(`${L.from.slice(0, 4)} 年以来每个月看一次“过去半年”：利差变化和汇率变化的相关系数 ${L.corr.toFixed(2)}；利差明显变化（≥0.1 个百分点）的 ${L.moved} 次里，汇率同方向走的占 ${share(L.same)}。`,
+      `Looking at each six-month stretch since ${L.from.slice(0, 4)} (checked monthly): the correlation between changes in the gap and in the exchange rate is ${L.corr.toFixed(2)}; of the ${L.moved} times the gap moved by 0.1 points or more, the rate moved the same way ${share(L.same)} of the time.`);
+    textEl.innerHTML = txt;
+    return;
+  }
+
+  textEl.textContent = T("正在加载数据…", "Loading data…");
+  try {
+    let sa, sb, lblA, lblB, maxDays = 10, hint = "";
+    const curLabel = c => c === "EUR" && (mode === "y10" || mode === "y2") ? T("德国（欧元基准）", "Germany (EUR proxy)") : nm(c);
+    if (mode === "y10" || mode === "y2") {
+      const ca = BOND_CC[P.A], cb = BOND_CC[P.B];
+      const [ba, bb] = await Promise.all([loadBondSeries(ca), loadBondSeries(cb)]);
+      if (reqId !== _rateReqId) return;
+      sa = ba[mode]; sb = bb[mode];
+      const tenor = mode === "y2" ? T("2 年期", "2Y") : T("10 年期", "10Y");
+      lblA = `${curLabel(P.A)} ${tenor}`; lblB = `${curLabel(P.B)} ${tenor}`;
+      hint = mode === "y2"
+        ? T("口径：2 年期国债每日收益率（反映市场对未来两年利率的预期，是汇率定价最常看的利差）；欧元以德国国债（Schatz）为基准。",
+            "Basis: daily 2Y sovereign yields (the market's rate expectation — the #1 driver of FX); German Schatz proxies EUR.")
+        : T("口径：10 年期国债每日收益率；欧元以德国国债（Bund）为基准。",
+            "Basis: daily 10Y sovereign yields; German Bund proxies EUR.");
+    } else {
+      const rm = await loadRealMonthly();
+      if (reqId !== _rateReqId) return;
+      sa = rm[RATE_CC[P.A]]; sb = rm[RATE_CC[P.B]];
+      maxDays = 45;
+      lblA = `${nm(P.A)} ${T("实际利率", "real rate")}`; lblB = `${nm(P.B)} ${T("实际利率", "real rate")}`;
+      hint = T("口径：近似、滞后的实际利率（BIS 月度政策利率 − 最近一次公布的同比 CPI，澳洲 CPI 为季度）；欧元用欧元区数据。",
+               "Basis: approximate lagging real rate (BIS monthly policy rate minus latest published annual CPI; AU CPI is quarterly); euro area used for EUR.");
+    }
+    if (hintEl) hintEl.textContent = hint;
+    const gap = F.alignGap(sa, sb, maxDays);
+    if (!gap.d.length) {
+      legEl.innerHTML = "";
+      textEl.textContent = T("这一对货币暂无足够的同口径数据。", "Not enough overlapping data for this currency pair.");
+      return;
+    }
+    const toPts = s => s.d.map((d, k) => ({ x: periodX(d), y: s.v[k], p: d })).filter(o => o.x >= start);
+    const sets = [
+      { label: lblA, color: "--series-1", points: toPts(sa), width: 1.8 },
+      { label: lblB, color: "--series-2", points: toPts(sb), width: 1.8 },
+      { label: T(`${P.A} − ${P.B} 利差`, `${P.A} − ${P.B} spread`), color: "--series-3", points: toPts(gap), width: 2, dash: [4, 3] }
+    ];
+    legEl.innerHTML = sets.map(s => `<span><i class="${s.dash ? "dash" : ""}" style="background:var(${s.color});color:var(${s.color})"></i>${esc(s.label)}</span>`).join("");
+    timeChart("rateChart", sets, { start, value: rt3, axis: v => v.toFixed(1) + "%" });
+
+    const latestG = last(gap.v), latestA = last(gap.a), latestB = last(gap.b), latestD = last(gap.d);
+    const latestTxt = latestD.length === 7 ? GEP.fmt.month(latestD) : day(latestD);
+    const L = F.gapLink(P.ctx, d => F.valueAt(gap, d, maxDays));
+    let txt = T(`最新（${latestTxt}）：${lblA} ${rt3(latestA)}，${lblB} ${rt3(latestB)}，利差 <b>${pp3(latestG)} pp</b>。`,
+                `Latest (${latestTxt}): ${lblA} ${rt3(latestA)}, ${lblB} ${rt3(latestB)}, spread <b>${pp3(latestG)} pp</b>.`);
+    if (L) txt += " " + T(`${L.from.slice(0, 4)} 年以来每月看“过去半年”：利差变化与汇率变化相关系数 ${L.corr.toFixed(2)}；利差变动 ≥0.1 pp 的 ${L.moved} 次中同向占 ${share(L.same)}。`,
+                          `Six-month rolling check since ${L.from.slice(0, 4)}: correlation ${L.corr.toFixed(2)}; moved the same way ${share(L.same)} of ${L.moved} moves ≥0.1 pp.`);
+    textEl.innerHTML = txt;
+  } catch (e) {
+    if (reqId !== _rateReqId) return;
+    textEl.innerHTML = `<span class="error">${esc(e.message)}</span>`;
+  }
+}
+
+function updateCmpLink() {
+  const el = document.getElementById("cmpLink");
+  if (!el) return;
+  const map = { AUDUSD: "m:audusd", USDAUD: "m:audusd", USDCNY: "m:usdcny", CNYUSD: "m:usdcny", EURUSD: "m:eurusd", USDEUR: "m:eurusd" };
+  const s = map[P.A + P.B];
+  el.href = s ? "compare.html?c=macro&s=" + encodeURIComponent(s) : "compare.html?c=macro";
 }
 
 // ============================================================
@@ -661,7 +902,10 @@ function renderAll() {
   pinRefresh();
   computePair();
   _kindCache = null;
-  renderTop(); renderCalc(); renderSummary(); renderTrend(); renderLevels(); renderChart(); renderRates(); renderEvents();
+  buildXr();
+  markXr();
+  updateCmpLink();
+  renderTop(); renderCalc(); renderSummary(); renderTrend(); renderTech(); renderLevels(); renderChart(); renderRates(); renderEvents();
 }
 function save() { try { localStorage.setItem("ge_p_fx", JSON.stringify(state)); } catch (e) {} }
 function fillSelects() {
@@ -691,6 +935,8 @@ function segButtons(id, onPick) {
   } catch (e) {}
   if (!F.CURS.includes(state.from)) state.from = "AUD";
   if (!F.CURS.includes(state.to) || state.to === state.from) state.to = state.from === "CNY" ? "AUD" : "CNY";
+  if (!RATE_MODES.includes(state.rateMode)) state.rateMode = "policy";
+  if (typeof state.fee !== "string" && typeof state.fee !== "number") state.fee = "0";
   // 网址里可以直接带货币：fx.html?pair=AUDCNY
   const q = new URLSearchParams(location.search).get("pair");
   const qa = q && q.length === 6 ? q.slice(0, 3).toUpperCase() : "", qb = q && q.length === 6 ? q.slice(3).toUpperCase() : "";
@@ -727,6 +973,23 @@ function segButtons(id, onPick) {
   document.querySelectorAll("#fxPresets button").forEach(b => b.addEventListener("click", () => {
     cAmt.value = b.dataset.v; state.calcAmt = b.dataset.v; save(); renderCalc();
   }));
+  const feeIn = document.getElementById("fxFee");
+  if (feeIn) {
+    feeIn.value = String(state.fee);
+    feeIn.addEventListener("input", () => { state.fee = feeIn.value; save(); renderCalc(); });
+    feeIn.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); feeIn.blur(); } });
+  }
+  document.querySelectorAll("#fxFeePresets button").forEach(b => b.addEventListener("click", () => {
+    if (feeIn) feeIn.value = b.dataset.v;
+    state.fee = b.dataset.v; save(); renderCalc();
+  }));
+  const xrGrid = document.getElementById("xrGrid");
+  if (xrGrid) xrGrid.addEventListener("click", e => {
+    const btn = e.target.closest(".xr");
+    if (!btn || !btn.dataset.a || !btn.dataset.b) return;
+    state.from = btn.dataset.a; state.to = btn.dataset.b; fillSelects(); save(); renderAll();
+  });
+  segButtons("rateMode", v => { if (RATE_MODES.includes(v)) { state.rateMode = v; save(); renderRates(); } });
   document.getElementById("fxCalcCur").addEventListener("change", e => {
     const c = e.target.value;
     if (!F.CURS.includes(c) || c === state.from) return;

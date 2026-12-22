@@ -78,7 +78,21 @@
   .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); margin-bottom: 8px; }
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
   .legend i { width: 14px; height: 2px; display: inline-block; border-radius: 1px; }
+  .legend i.dash { background: transparent !important; border-top: 2px dashed currentColor; height: 0; }
   .chart-box { position: relative; height: 320px; }
+  .chart-box.short { height: 240px; }
+  .stat-strip { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--ink-2); margin: 0 0 10px; padding: 8px 11px; border-radius: var(--radius-sm); background: var(--surface-2); font-variant-numeric: tabular-nums; }
+  .stat-strip b { color: var(--ink); font-weight: 650; }
+  .cmp-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--c-blue); text-decoration: none; border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; white-space: nowrap; }
+  .cmp-link:hover { border-color: var(--tv-blue); background: var(--c-blue-bg); }
+  .calc-sub { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 10px; font-size: 13px; color: var(--ink-2); }
+  .calc-sub .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .calc-sub .seg::-webkit-scrollbar { display: none; }
+  .calc-sub .seg button { white-space: nowrap; }
+  @media (max-width: 520px) { .calc-sub .seg button { padding: 4px 7px; font-size: 12px; } }
+  .calc-sub label { display: inline-flex; align-items: center; gap: 6px; }
+  .calc-in.sm input { font-size: 14px; width: 4.4em; padding: 5px 8px; }
+  .calc-in.sm .suf { display: inline-flex; align-items: center; padding: 0 8px 0 2px; color: var(--muted); font-size: 13px; }
 
   /* 表格 */
   .table-wrap { overflow-x: auto; }
@@ -168,13 +182,13 @@
   <section class="card settings">
     <div class="controls">
       <label class="controls"><span data-en="Gold:">黄金：</span>
-        <div class="seg" id="goldUnit">
+        <div class="seg" id="goldUnit" role="group" aria-label="黄金计价单位" data-en-aria-label="Gold price unit">
           <button data-v="oz" aria-pressed="true" data-en="per ounce">每盎司</button>
           <button data-v="g" data-en="per gram">每克</button>
         </div>
       </label>
       <label class="controls"><span data-en="Oil:">石油：</span>
-        <div class="seg" id="oilUnit">
+        <div class="seg" id="oilUnit" role="group" aria-label="原油计价单位" data-en-aria-label="Oil price unit">
           <button data-v="bbl" aria-pressed="true" data-en="per barrel">每桶</button>
           <button data-v="l" data-en="per litre">每升</button>
         </div>
@@ -197,16 +211,26 @@
         <tbody id="priceTable"></tbody>
       </table>
     </div>
+    <h3 style="font-size:14px;margin:18px 0 6px;color:var(--ink-2)" data-en="Returns, drawdown &amp; long-run percentile">回撤、年化收益与历史分位</h3>
+    <p class="hint" id="perfHint" style="margin:0 0 8px"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th data-en="From ATH">距高点回撤</th><th data-en="1Y">1 年</th><th data-en="3Y p.a.">3 年年化</th><th data-en="5Y p.a.">5 年年化</th><th data-en="10Y p.a.">10 年年化</th><th data-en="Percentile">历史分位</th></tr></thead>
+        <tbody id="perfTable"></tbody>
+      </table>
+    </div>
   </section>
 
   <section class="card">
     <div class="controls">
-      <div class="seg" id="range">
+      <div class="seg" id="range" role="group" aria-label="时间范围" data-en-aria-label="Time range">
         <button data-v="1" data-en="1 yr">1 年</button>
         <button data-v="5" aria-pressed="true" data-en="5 yrs">5 年</button>
         <button data-v="20" data-en="20 yrs">20 年</button>
         <button data-v="0" data-en="All (since 1960)">全部（1960 起）</button>
       </div>
+      <label class="check"><input type="checkbox" id="realScale"> <span data-en="Real (US CPI)">扣除美国通胀</span></label>
+      <label class="check"><input type="checkbox" id="maShow"> <span data-en="Moving averages">均线</span></label>
       <label class="check"><input type="checkbox" id="logScale"> <span data-en="Log scale">对数坐标</span></label>
       <label class="check"><input type="checkbox" id="evShow" checked> <span data-en="Historical events">历史事件</span></label>
     </div>
@@ -224,9 +248,11 @@
         <div class="ext"><span data-en="Live prices">实时行情</span>
           <a href="https://tradingeconomics.com/commodity/gold" target="_blank" rel="noopener" title="在 Trading Economics 查看黄金（新窗口）" data-en-title="Gold on Trading Economics (new window)">Trading Economics ↗</a>
           <a href="https://www.barchart.com/futures/quotes/GC*0/overview" target="_blank" rel="noopener" title="在 Barchart 查看黄金期货（新窗口）" data-en-title="Gold futures on Barchart (new window)">Barchart ↗</a>
+          <a class="cmp-link" href="compare.html?c=macro&amp;s=m:gold" data-en="Pattern match →">走势对比 →</a>
         </div>
       </div>
     </div>
+    <div class="legend" id="goldLegend" hidden></div>
     <div class="chart-box"><canvas id="goldChart"></canvas></div>
 
     <div class="calc" id="goldCalcCard">
@@ -249,6 +275,18 @@
           <button type="button" data-v="500">500</button>
         </div>
       </div>
+      <div class="calc-sub">
+        <span data-en="Purity:">成色：</span>
+        <div class="seg" id="goldPurity" role="group" aria-label="黄金成色" data-en-aria-label="Gold purity">
+          <button type="button" data-v="0.999" aria-pressed="true" data-en="24K (999)">24K 足金</button>
+          <button type="button" data-v="0.916" data-en="22K (916)">22K</button>
+          <button type="button" data-v="0.75" data-en="18K (750)">18K</button>
+          <button type="button" data-v="0.585" data-en="14K (585)">14K</button>
+        </div>
+        <label><span data-en="Dealer spread / premium">买卖溢价 / 折价</span>
+          <span class="calc-in sm"><input type="text" id="goldSpread" inputmode="decimal" value="0" autocomplete="off" spellcheck="false" aria-label="黄金买卖溢价百分比" data-en-aria-label="Gold dealer spread percentage"><span class="suf">%</span></span>
+        </label>
+      </div>
       <div id="goldCalcOut" aria-live="polite"></div>
     </div>
   </section>
@@ -268,14 +306,26 @@
         <div class="ext"><span data-en="WTI live">WTI 实时</span>
           <a href="https://tradingeconomics.com/commodity/crude-oil" target="_blank" rel="noopener" title="在 Trading Economics 查看 WTI 原油（新窗口）" data-en-title="WTI crude on Trading Economics (new window)">Trading Economics ↗</a>
           <a href="https://www.barchart.com/futures/quotes/CL*0/overview" target="_blank" rel="noopener" title="在 Barchart 查看 WTI 原油期货（新窗口）" data-en-title="WTI crude futures on Barchart (new window)">Barchart ↗</a>
+          <a class="cmp-link" href="compare.html?c=macro&amp;s=m:brent" data-en="Pattern match →">走势对比 →</a>
         </div>
       </div>
     </div>
-    <div class="legend">
+    <div class="legend" id="oilLegend">
       <span><i style="background:var(--series-1)"></i><span data-en="Brent (global benchmark)">布伦特 Brent（国际基准）</span></span>
       <span><i style="background:var(--series-2)"></i><span data-en="WTI (US benchmark)">WTI（美国基准）</span></span>
     </div>
     <div class="chart-box"><canvas id="oilChart"></canvas></div>
+  </section>
+
+  <section class="card" id="spread">
+    <div class="card-head">
+      <div>
+        <h2 data-en="Brent–WTI spread">布伦特 − WTI 价差</h2>
+        <p class="hint" data-en="Brent minus WTI in US dollars per barrel (always nominal USD). Positive = Brent trades at a premium over US inland crude; wide spikes reflect US pipeline bottlenecks or global seaborne shocks.">布伦特减 WTI（始终按名义美元/桶）。大于 0 表示国际海运布伦特溢价；显著拉大通常反映美国内陆运输瓶颈或全球海运地缘冲击。</p>
+      </div>
+    </div>
+    <div class="stat-strip" id="spreadStats"></div>
+    <div class="chart-box short"><canvas id="spreadChart"></canvas></div>
   </section>
 
   <section class="card">
@@ -284,6 +334,11 @@
         <h2 data-en="Gold-to-oil ratio">金油比</h2>
         <p class="hint" data-en="How many barrels of Brent crude one ounce of gold buys. It does not depend on currency and is often used to see which of the two is relatively expensive: higher = gold relatively dear, oil relatively cheap.">1 盎司黄金能换几桶布伦特原油。和货币无关，常被用来看两者谁相对更贵：数字高 = 黄金相对贵 / 石油相对便宜</p>
       </div>
+    </div>
+    <div class="stat-strip" id="ratioStats"></div>
+    <div class="legend">
+      <span><i style="background:var(--series-3)"></i><span data-en="Gold / Brent ratio">金油比</span></span>
+      <span><i class="dash" style="color:var(--muted)"></i><span data-en="1960–present median &amp; 25%–75% band">1960 起中位数与 25%–75% 区间</span></span>
     </div>
     <div class="chart-box"><canvas id="ratioChart"></canvas></div>
   </section>
@@ -295,16 +350,16 @@
     <p data-l="en"><b>Monthly prices (since 1960)</b> come from the World Bank's
     <a href="https://www.worldbank.org/en/research/commodity-markets" target="_blank" rel="noopener">Commodity Markets (Pink Sheet)</a>,
     updated early each month with the previous month's average: gold is the London price, crude oil is Brent and WTI spot.</p>
-    <p data-l="zh"><b>每日原油价格（1986 年起）</b>来自美国能源信息署
-    <a href="https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm" target="_blank" rel="noopener">EIA</a>，
-    现货价，通常每周三发布到上周。<b>每日金价</b>来自
+    <p data-l="zh"><b>每日原油价格（1986 年起）</b>采用美国能源信息署（EIA）同源现货数据，经圣路易斯联储
+    <a href="https://fred.stlouisfed.org/series/DCOILBRENTEU" target="_blank" rel="noopener">FRED</a>
+    （<code>DCOILBRENTEU</code> / <code>DCOILWTICO</code>）获取，通常每周发布至上一周。<b>每日金价</b>来自
     <a href="https://gold-api.com" target="_blank" rel="noopener">gold-api.com</a> 的现货价，每天自动记一次，从 2026 年 11 月 13 日开始积累，
-    所以更早的金价只有月平均价。</p>
-    <p data-l="en"><b>Daily oil prices (since 1986)</b> come from the US Energy Information Administration
-    (<a href="https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm" target="_blank" rel="noopener">EIA</a>): spot prices, usually published
-    each Wednesday up to the previous week. <b>Daily gold prices</b> are the spot price from
+    所以更早的金价只有月平均价。<b>扣除美国通胀</b>采用 <code>data/longrun/cpi.csv</code> 中的美国季度 CPI 指数（1913 年起）将美元价格折算至最新季度购买力。</p>
+    <p data-l="en"><b>Daily oil prices (since 1986)</b> use EIA spot series mirrored via St. Louis Fed
+    <a href="https://fred.stlouisfed.org/series/DCOILBRENTEU" target="_blank" rel="noopener">FRED</a>
+    (<code>DCOILBRENTEU</code> / <code>DCOILWTICO</code>), usually published weekly through the previous week. <b>Daily gold prices</b> are the spot price from
     <a href="https://gold-api.com" target="_blank" rel="noopener">gold-api.com</a>, recorded automatically once a day since 13 November 2026,
-    so earlier gold prices are monthly averages only.</p>
+    so earlier gold prices are monthly averages only. <b>Inflation-adjusted (real)</b> prices deflate USD figures using the quarterly US CPI index (since 1913) to latest-quarter purchasing power.</p>
     <p data-l="zh"><b>换算成其他货币</b>：每日价格用欧洲央行 (ECB) 当天的参考汇率，月平均价用国际清算银行 (BIS) 的月平均汇率。
     这是"国际价格折算成本地货币"，不是当地市场的实际成交价：例如中国国内金价（上海黄金交易所）常有几美元到几十美元的溢价或折价，
     澳洲、欧洲的金店零售价还要加上加工费和税。1 盎司（金衡盎司）= 31.1035 克；1 桶 = 158.987 升（这是原油价，不是加油站的汽油价）。</p>
@@ -324,6 +379,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="assets/watchlist.js?v=2"></script>
-<script src="assets/pages/commodities.js?v=4"></script>
+<script src="assets/pages/commodities.js?v=5"></script>
 </body>
 </html>
