@@ -1,97 +1,97 @@
 {
-  "updated": "2026-12-21T19:09:48Z",
+  "updated": "2026-12-22T01:37:05Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 31,
-      "at": "2026-12-21T19:09:48Z",
-      "last_ok": "2026-12-21T19:09:48Z"
+      "n": 20,
+      "at": "2026-12-22T01:37:05Z",
+      "last_ok": "2026-12-22T01:37:05Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 28,
-      "at": "2026-12-21T19:09:48Z",
-      "last_ok": "2026-12-21T19:09:48Z"
+      "n": 23,
+      "at": "2026-12-22T01:37:05Z",
+      "last_ok": "2026-12-22T01:37:05Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-21T19:09:48Z",
-      "last_ok": "2026-12-21T19:09:48Z"
+      "at": "2026-12-22T01:37:05Z",
+      "last_ok": "2026-12-22T01:37:05Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-21T19:09:48Z",
-      "last_ok": "2026-12-21T19:09:48Z"
+      "at": "2026-12-22T01:37:05Z",
+      "last_ok": "2026-12-22T01:37:05Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-21T19:09:48Z",
-      "last_ok": "2026-12-21T19:09:48Z"
+      "at": "2026-12-22T01:37:05Z",
+      "last_ok": "2026-12-22T01:37:05Z"
     },
     "boj": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-21T19:09:48Z",
-      "last_ok": "2026-12-21T19:09:48Z"
+      "at": "2026-12-22T01:37:05Z",
+      "last_ok": "2026-12-22T01:37:05Z"
     },
     "snb": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-21T19:09:48Z",
-      "last_ok": "2026-12-21T19:09:48Z"
+      "at": "2026-12-22T01:37:05Z",
+      "last_ok": "2026-12-22T01:37:05Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-21T19:09:48Z",
-      "last_ok": "2026-12-21T19:09:48Z"
+      "at": "2026-12-22T01:37:05Z",
+      "last_ok": "2026-12-22T01:37:05Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-21T19:09:48Z",
-      "last_ok": "2026-12-21T19:09:48Z"
+      "at": "2026-12-22T01:37:05Z",
+      "last_ok": "2026-12-22T01:37:05Z"
     },
     "boe": {
       "ok": true,
-      "n": 26,
-      "at": "2026-12-21T19:09:48Z",
-      "last_ok": "2026-12-21T19:09:48Z"
+      "n": 25,
+      "at": "2026-12-22T01:37:05Z",
+      "last_ok": "2026-12-22T01:37:05Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-21T19:09:48Z",
-      "last_ok": "2026-12-21T19:09:48Z"
+      "at": "2026-12-22T01:37:05Z",
+      "last_ok": "2026-12-22T01:37:05Z"
     },
     "rbnz": {
       "ok": true,
       "n": 10,
-      "at": "2026-12-21T19:09:48Z",
-      "last_ok": "2026-12-21T19:09:48Z"
+      "at": "2026-12-22T01:37:05Z",
+      "last_ok": "2026-12-22T01:37:05Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-21T19:09:48Z",
-      "last_ok": "2026-12-21T19:09:48Z"
+      "at": "2026-12-22T01:37:05Z",
+      "last_ok": "2026-12-22T01:37:05Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-21T19:09:48Z",
-      "last_ok": "2026-12-21T19:09:48Z"
+      "at": "2026-12-22T01:37:05Z",
+      "last_ok": "2026-12-22T01:37:05Z"
     },
     "wto": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-21T19:09:48Z",
-      "last_ok": "2026-12-21T19:09:48Z"
+      "at": "2026-12-22T01:37:05Z",
+      "last_ok": "2026-12-22T01:37:05Z"
     }
   },
   "items": [
@@ -190,6 +190,10 @@
         [
           "Ynet News",
           "https://www.ynetnews.com/article/r2r2w170d"
+        ],
+        [
+          "Haaretz",
+          "https://www.haaretz.com/middle-east-news/2026-12-21/ty-article/reports-two-iranians-among-four-killed-in-iraq-car-explosion/000001a2-9977-d8db-a7f3-99f79b8a0000"
         ]
       ],
       "topic": "2026 Iran war · Iraq in the 2026 Iran war",
@@ -242,7 +246,7 @@
           "https://middle-east-online.com/en/msf-condemns-drone-attack-sudans-south-darfur-killed-least-43"
         ]
       ],
-      "topic": "Sudanese civil war · Darfur campaign, Darfur genocide",
+      "topic": "Sudanese civil war · Darfur campaign",
       "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
       "seen": "2026-12-21T19:09:48Z",
       "k": "2026-12-21T19:09:48Z"
@@ -279,6 +283,96 @@
       "k": "2026-12-21T12:38:39Z"
     },
     {
+      "id": "we-b4595a3febaa",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-21",
+      "title": "Far-right white supremacist Payton Gendron, the perpetrator of the 2022 Buffalo shooting, is convicted of federal hate crimes.",
+      "url": "https://www.theguardian.com/us-news/2026/dec/21/payton-gendron-hate-crime-buffalo-shooting/",
+      "via": [
+        [
+          "The Guardian",
+          "https://www.theguardian.com/us-news/2026/dec/21/payton-gendron-hate-crime-buffalo-shooting/"
+        ]
+      ],
+      "topic": "2022 Buffalo shooting",
+      "topic_url": "https://en.wikipedia.org/wiki/2022_Buffalo_shooting",
+      "seen": "2026-12-22T01:37:05Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "we-319df47a9472",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-21",
+      "title": "Libyan National Army commander Khalifa Haftar transfers leadership powers to his son, Saddam Haftar.",
+      "url": "https://www.reuters.com/world/africa/libyas-khalifa-haftar-cements-family-rule-east-with-handover-son-2026-12-21/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/africa/libyas-khalifa-haftar-cements-family-rule-east-with-handover-son-2026-12-21/"
+        ]
+      ],
+      "topic": "Libyan crisis",
+      "topic_url": "https://en.wikipedia.org/wiki/Libyan_crisis",
+      "seen": "2026-12-22T01:37:05Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "un_zh-da23d01b4813",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-21T12:00:00Z",
+      "d": "2026-12-21",
+      "title": "国际海事组织谴责针对商船袭击 推进无人船舶安全规则制定",
+      "sum": "刚刚结束的国际海事组织海事安全委员会会议谴责了针对国际航运的袭击，并批准了无人船舶安全规则经验积累阶段的实施框架。此外，委员会还审议了打击海盗的区域合作，并通过了多项海事安全和航运监管修正案。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143393",
+      "seen": "2026-12-22T01:37:05Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "un_zh-d8b6072cb5ab",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-21T12:00:00Z",
+      "d": "2026-12-21",
+      "title": "联合国维和事务主管：联黎部队明年逐步撤离 未来多边支持安排尚未确定",
+      "sum": "联合国负责维和行动的副秘书长拉克鲁瓦周一确认，根据安理会第2844号决议，联合国驻黎巴嫩临时部队的任务授权将于2026年12月31日结束，随后将启动有序、安全的缩编和撤离，并在一年内完成。撤离期间，联黎部队将在能力范围内继续执行若干授权任务。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143396",
+      "seen": "2026-12-22T01:37:05Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "un_zh-c6aa28d426f5",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-21T12:00:00Z",
+      "d": "2026-12-21",
+      "title": "安理会建议任命凯瑟琳·波拉德为联合国代理秘书长",
+      "sum": "在遴选古特雷斯继任者的进程持续进行之际，联合国安理会通过了一项决议，建议大会任命凯瑟琳·波拉德为代理秘书长。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143395",
+      "seen": "2026-12-22T01:37:05Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
       "id": "un_zh-82b892186ef9",
       "src": "un_zh",
       "lang": "zh",
@@ -291,6 +385,38 @@
       "sum": "联合国官员周一向安理会通报苏丹局势时表示，苏丹战事持续，无人机袭击不断扩大对平民和关键基础设施的破坏，冲突外溢风险上升，数百万民众面临饥饿和流离失所。联合国呼吁冲突各方停止敌对行动，通过谈判寻求政治解决。",
       "url": "https://news.un.org/feed/view/zh/story/2026/12/1143391",
       "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "un_zh-6c1af74f2a17",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-21T12:00:00Z",
+      "d": "2026-12-21",
+      "title": "谭德塞呼吁刚果（金）东部停火遏制埃博拉疫情",
+      "sum": "世界卫生组织总干事谭德塞周日结束对刚果民主共和国（刚果（金））的访问，并于周一在乌干达首都坎帕拉会见乌干达副总统阿卢波。谭德塞呼吁刚果（金）东部冲突各方实施人道主义停火，为医务人员开辟安全通道，以遏制埃博拉疫情蔓延。双方还讨论了加强区域卫生安全、初级卫生保健和本地卫生产品生产等问题。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143392",
+      "seen": "2026-12-22T01:37:05Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "un_zh-5d6199e5bba9",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics",
+        "finance",
+        "cb"
+      ],
+      "t": "2026-12-21T12:00:00Z",
+      "d": "2026-12-21",
+      "title": "货币基金组织：债务攀升持续推高长期利率",
+      "sum": "国际货币基金组织周一发表博客文章指出，主要经济体长期利率大幅上升，今年涨幅超过1个百分点，自2019年以来累计上涨近5个百分点。长期利率上升增加了政府、企业和家庭的借贷成本，其中，公共债务增加和政策不确定性是推动利率上升的重要因素。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143394",
+      "seen": "2026-12-22T01:37:05Z",
       "k": "2026-12-21T12:00:00Z"
     },
     {
@@ -321,6 +447,66 @@
       "sum": "Fighting in Sudan is spreading into Blue Nile State, drone strikes are killing civilians across the country and tensions with neighbouring Ethiopia are rising. The Security Council meets Monday as efforts to secure a…",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169038",
       "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "un_en-6a3759e0aa92",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-21T12:00:00Z",
+      "d": "2026-12-21",
+      "title": "Security Council recommends Catherine Pollard as Caretaker UN Secretary-General",
+      "sum": "The UN Security Council has adopted a resolution recommending that the General Assembly appoint Catherine Pollard as Caretaker Secretary-General, as the process to select a successor to António Guterres continues.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169042",
+      "seen": "2026-12-22T01:37:05Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "un_en-360a7ddb8c9d",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-21T12:00:00Z",
+      "d": "2026-12-21",
+      "title": "World News in Brief: Deadly attacks on Zaporizhzhia, drone strikes in Darfur, concern over MERS deaths in China",
+      "sum": "More than 10 people have reportedly been killed and over 70 injured in attacks on the southeastern Ukrainian city of Zaporizhzhia over the past three days, the UN aid coordination office (OCHA) said on Monday.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169043",
+      "seen": "2026-12-22T01:37:05Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "un_en-26b4787947cd",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-21T12:00:00Z",
+      "d": "2026-12-21",
+      "title": "Famine projected in three areas of South Sudan by March",
+      "sum": "Famine is projected to take hold in three areas of South Sudan’s Jonglei State by the end of March 2027, UN agencies warned on Monday, calling for an immediate increase in funding and unhindered humanitarian access.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169040",
+      "seen": "2026-12-22T01:37:05Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "un_en-1f105dc2f5e5",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-21T12:00:00Z",
+      "d": "2026-12-21",
+      "title": "‘Real’ risk of security vacuum as UN peacekeepers prepare to leave Lebanon",
+      "sum": "The risk of a security vacuum in Lebanon once UN peacekeepers withdraw “is real”, the UN’s peacekeeping chief said on Monday, with the mandate of the UN Interim Force in Lebanon (UNIFIL) due to run out at the end of…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169041",
+      "seen": "2026-12-22T01:37:05Z",
       "k": "2026-12-21T12:00:00Z"
     },
     {
@@ -4632,556 +4818,6 @@
       "k": "2026-12-14T15:00:00Z"
     },
     {
-      "id": "wz-fd75e29d1554",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-14",
-      "title": "二十国集团峰会在美国佛罗里达州迈阿密多勒尔举行。",
-      "url": "https://www.dw.com/en/g20-summit-in-miami-trump-invites-putin-but-not-ukraine/video-80224477",
-      "via": [
-        [
-          "Deutsche Welle",
-          "https://www.dw.com/en/g20-summit-in-miami-trump-invites-putin-but-not-ukraine/video-80224477"
-        ]
-      ],
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "wz-e13441ba2f58",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-14",
-      "title": "由于韩国大法院驳回上诉，前行政安全部长李祥敏最终被判有期徒刑9年。",
-      "url": "https://www.asahi.com/articles/ASVDG4668VDGUQIP03SM.html?iref=ogimage_rek",
-      "via": [
-        [
-          "朝日新闻",
-          "https://www.asahi.com/articles/ASVDG4668VDGUQIP03SM.html?iref=ogimage_rek"
-        ]
-      ],
-      "seen": "2026-12-17T16:42:45Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "wz-da3ac5de96f8",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-14",
-      "title": "韩国总统李在明任命韩俊镐任行政安全部长。韩曾在2011年称新加坡是华裔、马来裔、印度裔等世界上最脏的人种共同生活的国家引发争议。",
-      "url": "http://cnnews.chosun.com/client/news/viw.asp?cate=C01&mcate=M1001&nNewsNumb=20261265856&nidx=",
-      "via": [
-        [
-          "朝鲜日报中文版",
-          "http://cnnews.chosun.com/client/news/viw.asp?cate=C01&mcate=M1001&nNewsNumb=20261265856&nidx="
-        ]
-      ],
-      "seen": "2026-12-18T19:01:12Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "wz-4c2efd7c6ec4",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-14",
-      "title": "日本消费税减税法案在参议院通过。",
-      "url": "https://www.sankei.com/article/20261214-OPF3U5JNDBMNTN45PQXDWTYXMI/?outputType=asynd",
-      "via": [
-        [
-          "产経新闻：产経ニュース. 产経新闻",
-          "https://www.sankei.com/article/20261214-OPF3U5JNDBMNTN45PQXDWTYXMI/?outputType=asynd"
-        ]
-      ],
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "wz-2a69d0adbe5d",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-14",
-      "title": "中国甘肃省白银市会宁县发生5.8级地震。",
-      "url": "https://www.xinhuanet.com/20261214/b7bed2e4e5b645b08e44b106f40dc4a7/c.html",
-      "via": [
-        [
-          "www.xinhuanet.com",
-          "https://www.xinhuanet.com/20261214/b7bed2e4e5b645b08e44b106f40dc4a7/c.html"
-        ]
-      ],
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "we-ff1eb6f06d7b",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "arts",
-      "d": "2026-12-14",
-      "title": "Merriam-Webster declares the word \"agency\" their word of the year for 2026.",
-      "url": "https://apnews.com/article/merriam-webster-word-of-year-2026-agency-521f09e8a7aa486c13096bd8017b6b31",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/merriam-webster-word-of-year-2026-agency-521f09e8a7aa486c13096bd8017b6b31"
-        ]
-      ],
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "we-f4aae891c219",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "science",
-      "d": "2026-12-14",
-      "title": "Dubai crown prince Hamdan bin Mohammed Al Maktoum announces that Dubai, United Arab Emirates, has completed its first test flight of its electric flying taxi from Dubai International Airport to Dubai Marina.",
-      "url": "https://www.khaleejtimes.com/uae/transport/dubai-air-taxi-flies-airport-to-dubai-marina-route-in-trial-flight-2",
-      "via": [
-        [
-          "Khaleej Times",
-          "https://www.khaleejtimes.com/uae/transport/dubai-air-taxi-flies-airport-to-dubai-marina-route-in-trial-flight-2"
-        ]
-      ],
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "we-d7c93414c3e6",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "health",
-      "d": "2026-12-14",
-      "title": "The Peruvian health ministry declares a 90-day nationwide public health emergency following an increase in dengue infections associated with El Niño, having recorded 154,415 cases and 193 deaths in 2026 as of December 10.",
-      "url": "https://www.afp.com/en/peru-declares-90-day-health-emergency-over-dengue",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/peru-declares-90-day-health-emergency-over-dengue"
-        ]
-      ],
-      "topic": "2026–2027 El Niño event",
-      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "we-d67ce5fef3c4",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "intl",
-      "d": "2026-12-14",
-      "title": "King Mohammed VI of Morocco appoints career diplomat Zineb Bentahila as the country's first ambassador to Israel, six years after bilateral relations normalized.",
-      "url": "https://www.reuters.com/world/middle-east/moroccos-king-appoints-envoy-israel-2026-12-14/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/middle-east/moroccos-king-appoints-envoy-israel-2026-12-14/"
-        ]
-      ],
-      "topic": "Israel–Morocco relations",
-      "topic_url": "https://en.wikipedia.org/wiki/Israel%E2%80%93Morocco_relations",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "we-c1ff0e7a7d28",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-14",
-      "title": "In preliminary results from yesterday's election in Moldova's unrecognized separatist region of Transnistria, deputy prime minister Vitali Neagu is elected as president.",
-      "url": "https://www.reuters.com/world/separatist-moldovan-region-elects-deputy-pm-new-leader-2026-12-14/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/separatist-moldovan-region-elects-deputy-pm-new-leader-2026-12-14/"
-        ]
-      ],
-      "topic": "2026 Transnistrian presidential election",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Transnistrian_presidential_election",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "we-9b37c5f75526",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "finance"
-      ],
-      "sec": "business",
-      "d": "2026-12-14",
-      "title": "Australian company Lindian Resources opens the first rare earth mine in Malawi, the Kangankunde mine in Balaka District, with initial exports of monazite concentrate to Kazakhstan scheduled for January 2027.",
-      "url": "https://www.france24.com/en/live-news/20261215-malawi-s-first-rare-earth-mine-begins-production",
-      "via": [
-        [
-          "AFP via France 24",
-          "https://www.france24.com/en/live-news/20261215-malawi-s-first-rare-earth-mine-begins-production"
-        ]
-      ],
-      "topic": "Mining industry of Malawi",
-      "topic_url": "https://en.wikipedia.org/wiki/Mining_industry_of_Malawi",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "we-9b2b99e2c25b",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "health",
-      "d": "2026-12-14",
-      "title": "In the Philippines, Romblon governor Trina Firmalo-Fabic reports that at least 85 sea turtles were found dead along the province's coastline between November 27 and December 13, marking the country's largest recorded mass mortality of sea turtles.",
-      "url": "https://www.france24.com/en/live-news/20261214-dozens-of-sea-turtles-wash-up-dead-on-philippine-shores",
-      "via": [
-        [
-          "AFP via France 24",
-          "https://www.france24.com/en/live-news/20261214-dozens-of-sea-turtles-wash-up-dead-on-philippine-shores"
-        ]
-      ],
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "we-8e925e9ce66c",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "finance"
-      ],
-      "sec": "business",
-      "d": "2026-12-14",
-      "title": "Indian prime minister Narendra Modi and United States president Donald Trump announce the signing of a US$500 billion trade deal between India and the U.S. during the G20 summit in Doral, Florida.",
-      "url": "https://www.reuters.com/world/india/india-us-likely-sign-trade-deal-monday-afternoon-ani-reports-2026-12-14/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/india/india-us-likely-sign-trade-deal-monday-afternoon-ani-reports-2026-12-14/"
-        ]
-      ],
-      "topic": "2026 G20 Miami summit, India–United States relations",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_G20_Miami_summit",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "we-75a6a4494db8",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-14",
-      "title": "Six people are killed and two others are injured after a fire razes a residential area in Santa Rosa, Nueva Ecija, Philippines.",
-      "url": "https://newsinfo.inquirer.net/2357632/6-including-7-year-old-boy-dead-in-nueva-ecija-fire/",
-      "via": [
-        [
-          "Philippine Daily Inquirer",
-          "https://newsinfo.inquirer.net/2357632/6-including-7-year-old-boy-dead-in-nueva-ecija-fire/"
-        ]
-      ],
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "we-2e5e4343af1d",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "finance"
-      ],
-      "sec": "business",
-      "d": "2026-12-14",
-      "title": "A survey selects a new design for the Euro banknote that features birds and rivers. It is expected to enter circulation by 2030–2031.",
-      "url": "https://www.theguardian.com/environment/2026/dec/14/storks-kingfishers-european-wildlife-redesigned-new-euro-banknotes",
-      "via": [
-        [
-          "The Guardian",
-          "https://www.theguardian.com/environment/2026/dec/14/storks-kingfishers-european-wildlife-redesigned-new-euro-banknotes"
-        ]
-      ],
-      "topic": "Third series euro redesign",
-      "topic_url": "https://en.wikipedia.org/wiki/Third_series_euro_redesign",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "we-2c3efca08ece",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-14",
-      "title": "The Tokyo District Court in Japan convicts and sentences to death the ringleader of a syndicate who remotely orchestrated a series of robberies, one of which resulted in the death of a victim, while detained at an immigration facility in the Philippines. The ruling is reportedly the first time the death penalty has been given for a robbery with a single fatality.",
-      "url": "https://www.bbc.com/news/articles/cqx2xzx1lx9ro",
-      "via": [
-        [
-          "BBC News",
-          "https://www.bbc.com/news/articles/cqx2xzx1lx9ro"
-        ]
-      ],
-      "topic": "Luffy robberies",
-      "topic_url": "https://en.wikipedia.org/wiki/Luffy_robberies",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "un_zh-c8feda0f36aa",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-14T12:00:00Z",
-      "d": "2026-12-14",
-      "title": "禁化武组织向安理会通报：叙利亚又发现两枚疑似化学炸弹",
-      "sum": "全球化学武器监督机构负责人周一向安理会通报称，叙利亚当局又发现了两枚大型化学炸弹，其类型与2017年对汗谢洪镇致命沙林毒气袭击中所用的炸弹相同，并称赞此项工作是“多边主义付诸实践的成功范例”。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143357",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "un_zh-9787a861decc",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-14T12:00:00Z",
-      "d": "2026-12-14",
-      "title": "儿基会：拉美和加勒比地区儿童凶杀率是全球平均水平的3倍多",
-      "sum": "联合国儿童基金会周一发布最新《儿童警报》报告指出，拉丁美洲和加勒比地区儿童及青少年凶杀率是全球平均水平的3倍多。武装暴力正在严重影响该地区儿童的生活，使他们面临被杀害、招募、剥削、性暴力、流离失所和恐吓等风险。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143359",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "un_zh-96f3bd1f3dd3",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-14T12:00:00Z",
-      "d": "2026-12-14",
-      "title": "联大向即将离任的秘书长古特雷斯致敬：肯定其十年来对联合国的贡献",
-      "sum": "联合国大会周一举行全会，向即将离任的联合国秘书长古特雷斯致敬，并通过决议，高度评价他过去十年来为联合国所作的不懈努力和无私奉献，肯定他在履行职责过程中展现的专业素养、坚定奉献精神和领导力。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143358",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "un_zh-54f51ad90dcc",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-14T12:00:00Z",
-      "d": "2026-12-14",
-      "title": "【专题报道】深度伪造：眼见不再为实，谁来守护真相？",
-      "sum": "一名学生拒绝向同学发送裸露照片，却发现自己的色情影像已经在学校传播。她从未拍摄或发送过这样的照片。是有人在利用人工智能将她的一张普通照片篡改成色情影像，并以此对她进行羞辱和威胁。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143353",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "un_zh-466fbba921d4",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-14T12:00:00Z",
-      "d": "2026-12-14",
-      "title": "国际劳工组织：农业工人收入低于整体经济水平",
-      "sum": "国际劳工组织周一发布的一份新报告指出，尽管农业部门占全球就业总量的四分之一以上，但农业工人的收入仍远低于整体经济水平。报告强调，农业就业普遍存在收入低且不稳定、工作条件恶劣和社会保护不足等问题，亟需采取政策措施改善农业工人的生计，特别是小农户和妇女的处境。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143356",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "un_zh-2409e812bcf8",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-14T12:00:00Z",
-      "d": "2026-12-14",
-      "title": "安理会审议乌克兰局势：平民伤亡上升 儿童和弱势群体面临严峻冬季危机",
-      "sum": "联合国高级官员周一在安理会审议乌克兰局势时表示，战争持续近四年来，平民伤亡不断增加，能源基础设施和民用设施遭到袭击，严冬进一步加剧人道主义危机。他们呼吁各方保护平民和民用设施，确保人道主义援助准入，并通过外交努力结束战争。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143355",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "un_en-656bd5efa0d9",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-14T12:00:00Z",
-      "d": "2026-12-14",
-      "title": "Escalating violence in Sudan’s Blue Nile displaces thousands",
-      "sum": "Insecurity in Sudan’s Blue Nile state has displaced more than 257,000 people this year, roughly half of them children, the UN Children’s Fund, UNICEF, said on Monday in an update.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168997",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "un_en-5b5545fe096f",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-14T12:00:00Z",
-      "d": "2026-12-14",
-      "title": "‘Imperfect, yes. But indispensable’: Guterres reflects on a decade leading the UN",
-      "sum": "As he prepares to step down after a decade at the helm of the United Nations, Secretary-General António Guterres addressed the General Assembly on Monday, reflecting on his work, the state of the world and the future of…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169000",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "un_en-4def2f912913",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-14T12:00:00Z",
-      "d": "2026-12-14",
-      "title": "Syria finds two more suspected chemical bombs, watchdog tells Security Council",
-      "sum": "Syrian authorities have found two more large chemical bombs of the type used in the deadly 2017 sarin attack on Khan Shaykhun, the head of the global chemical weapons watchdog told the UN Security Council on Monday…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169002",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "un_en-3a31f952eace",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-14T12:00:00Z",
-      "d": "2026-12-14",
-      "title": "Security Council LIVE: Ukraine under fire",
-      "sum": "Russian attacks are ramping up, with intensifying drone attacks and strikes on civilians and growing casualties and widespread damage. On Monday, the Security Council heard the latest briefings on developments on the…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168998",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "un_en-37947dbe7fae",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-14T12:00:00Z",
-      "d": "2026-12-14",
-      "title": "World News in Brief: Ukraine war ‘waged against civilians’, DR Congo fighting disrupts health care, Afghanistan winter hardship",
-      "sum": "The human cost of Russia’s full-scale invasion of Ukraine has now reached its highest level since 2022, UN human rights chief Volker Türk said at the Interactive Dialogue on the human rights situation in Ukraine on…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169001",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "un_en-249060132119",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-14T12:00:00Z",
-      "d": "2026-12-14",
-      "title": "El Niño threatens more than 2 million children in Burundi",
-      "sum": "In Burundi, more than two million children face growing threats from El Niño-driven flooding, displacement and disease.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168996",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "un_en-07dbce725ba1",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-14T12:00:00Z",
-      "d": "2026-12-14",
-      "title": "Serbia: UN official calls for investigation after deadly blast",
-      "sum": "Senior United Nations officials have expressed solidarity with Serbia in the wake of the deadly blast at a military explosives factory near the capital, Belgrade, this past weekend, offering emergency assistance and…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168995",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
-      "id": "mkt-day-27bddd05c47b",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-14",
-      "title": "市场一览（12 月 14 日收盘）：标普 500 6,985（−1.2%）；纳斯达克 23,309（−1.2%）；欧洲斯托克 50 6,008（−1.1%）；上证指数 3,628（−0.1%）；恒生指数 22,126（−0.9%）；日经 225 58,684（+1.9%）；KOSPI 5,010（−2.4%）；黄金 $3,713（+0.0%）；布伦特原油 $101.36（+6.5%）；澳元 0.6442 美元（−0.66%）；美元 / 人民币 6.6986；美国 10 年期国债 4.86%（−2 基点）",
-      "title_en": "Markets at the close (14 Dec): S&P 500 6,985 (−1.2%); Nasdaq 23,309 (−1.2%); Euro Stoxx 50 6,008 (−1.1%); Shanghai Composite 3,628 (−0.1%); Hang Seng 22,126 (−0.9%); Nikkei 225 58,684 (+1.9%); KOSPI 5,010 (−2.4%); gold $3,713 (+0.0%); Brent $101.36 (+6.5%); AUD/USD 0.6442 (−0.66%); USD/CNY 6.6986; US 10-year yield 4.86% (−2 bp)",
-      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
-      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
-      "url": "stocks.html",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-14T12:00:00Z"
-    },
-    {
       "id": "snb-ec37259061f5",
       "src": "snb",
       "lang": "en",
@@ -5195,22 +4831,6 @@
       "url": "https://www.snb.ch/en/publications/communication/press-releases/2026/pre_20261214",
       "seen": "2026-12-15T04:25:37Z",
       "k": "2026-12-14T08:30:00Z"
-    },
-    {
-      "id": "wto-ba7828e136f1",
-      "src": "wto",
-      "lang": "en",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-14T00:00:00Z",
-      "d": "2026-12-14",
-      "title": "Norway commits NOK 20 million to promote safe trade, food security in developing countries",
-      "sum": "Norway is committing NOK 20 million (approximately CHF 1.7 million) to the Standards and Trade Development Facility (STDF) for the period 2026-2030 through the Norwegian Agency for Development Cooperation (Norad). The…",
-      "url": "https://www.wto.org/english/news_e/news26_e/pres_14dec26_585_e.htm",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-14T00:00:00Z"
     },
     {
       "id": "boj-315b2bf17c76",
