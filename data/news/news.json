@@ -1,97 +1,97 @@
 {
-  "updated": "2026-12-22T01:37:05Z",
+  "updated": "2026-12-22T09:09:55Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 20,
-      "at": "2026-12-22T01:37:05Z",
-      "last_ok": "2026-12-22T01:37:05Z"
+      "n": 23,
+      "at": "2026-12-22T09:09:55Z",
+      "last_ok": "2026-12-22T09:09:55Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 23,
-      "at": "2026-12-22T01:37:05Z",
-      "last_ok": "2026-12-22T01:37:05Z"
+      "n": 25,
+      "at": "2026-12-22T09:09:55Z",
+      "last_ok": "2026-12-22T09:09:55Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-22T01:37:05Z",
-      "last_ok": "2026-12-22T01:37:05Z"
+      "at": "2026-12-22T09:09:55Z",
+      "last_ok": "2026-12-22T09:09:55Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-22T01:37:05Z",
-      "last_ok": "2026-12-22T01:37:05Z"
+      "at": "2026-12-22T09:09:55Z",
+      "last_ok": "2026-12-22T09:09:55Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-22T01:37:05Z",
-      "last_ok": "2026-12-22T01:37:05Z"
+      "at": "2026-12-22T09:09:55Z",
+      "last_ok": "2026-12-22T09:09:55Z"
     },
     "boj": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-22T01:37:05Z",
-      "last_ok": "2026-12-22T01:37:05Z"
+      "at": "2026-12-22T09:09:55Z",
+      "last_ok": "2026-12-22T09:09:55Z"
     },
     "snb": {
       "ok": true,
-      "n": 7,
-      "at": "2026-12-22T01:37:05Z",
-      "last_ok": "2026-12-22T01:37:05Z"
+      "n": 8,
+      "at": "2026-12-22T09:09:55Z",
+      "last_ok": "2026-12-22T09:09:55Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-22T01:37:05Z",
-      "last_ok": "2026-12-22T01:37:05Z"
+      "at": "2026-12-22T09:09:55Z",
+      "last_ok": "2026-12-22T09:09:55Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-22T01:37:05Z",
-      "last_ok": "2026-12-22T01:37:05Z"
+      "at": "2026-12-22T09:09:55Z",
+      "last_ok": "2026-12-22T09:09:55Z"
     },
     "boe": {
       "ok": true,
       "n": 25,
-      "at": "2026-12-22T01:37:05Z",
-      "last_ok": "2026-12-22T01:37:05Z"
+      "at": "2026-12-22T09:09:55Z",
+      "last_ok": "2026-12-22T09:09:55Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-22T01:37:05Z",
-      "last_ok": "2026-12-22T01:37:05Z"
+      "at": "2026-12-22T09:09:55Z",
+      "last_ok": "2026-12-22T09:09:55Z"
     },
     "rbnz": {
       "ok": true,
       "n": 10,
-      "at": "2026-12-22T01:37:05Z",
-      "last_ok": "2026-12-22T01:37:05Z"
+      "at": "2026-12-22T09:09:55Z",
+      "last_ok": "2026-12-22T09:09:55Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-22T01:37:05Z",
-      "last_ok": "2026-12-22T01:37:05Z"
+      "at": "2026-12-22T09:09:55Z",
+      "last_ok": "2026-12-22T09:09:55Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-22T01:37:05Z",
-      "last_ok": "2026-12-22T01:37:05Z"
+      "at": "2026-12-22T09:09:55Z",
+      "last_ok": "2026-12-22T09:09:55Z"
     },
     "wto": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-22T01:37:05Z",
-      "last_ok": "2026-12-22T01:37:05Z"
+      "at": "2026-12-22T09:09:55Z",
+      "last_ok": "2026-12-22T09:09:55Z"
     }
   },
   "items": [
@@ -114,6 +114,48 @@
       "url": "rates.html",
       "seen": "2026-12-21T02:20:14Z",
       "k": "2026-12-23T12:00:00Z"
+    },
+    {
+      "id": "we-09334c3c4f9e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-22",
+      "title": "Petrol bombs are hurled at the residences of Food Minister Afroza Khanam Rita in Harirampur Upazila, Manikganj District, and former interim government adviser Rizwana Hasan in Dhaka, Bangladesh.",
+      "url": "https://www.tbsnews.net/bangladesh/petrol-bombs-hurled-food-ministers-ancestral-home-manikganj-1639931",
+      "via": [
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/bangladesh/petrol-bombs-hurled-food-ministers-ancestral-home-manikganj-1639931"
+        ],
+        [
+          "The Daily Star",
+          "https://www.thedailystar.net/news/crime-justice/news/petrol-bomb-hurled-rizwana-hasans-residence-4366776"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-22T09:09:55Z",
+      "k": "2026-12-22T09:09:55Z"
+    },
+    {
+      "id": "snb-eb63c0fb4020",
+      "src": "snb",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "CH",
+      "t": "2026-12-22T08:00:00Z",
+      "d": "2026-12-22",
+      "title": "Swiss balance of payments and international investment position",
+      "url": "https://www.snb.ch/en/publications/communication/press-releases/2026/pre_20261222",
+      "seen": "2026-12-22T09:09:55Z",
+      "k": "2026-12-22T08:00:00Z"
     },
     {
       "id": "wz-ada32e23e8f0",
@@ -164,40 +206,17 @@
       "sec": "disaster",
       "d": "2026-12-21",
       "title": "A gold mine collapses in Sudan, killing more than 30 people, according to government officials.",
-      "url": "https://www.reuters.com/world/africa/more-than-30-killed-gold-mine-collapse-sudan-two-government-officials-say-2026-12-21/",
+      "url": "https://www.aljazeera.com/news/2026/12/21/sudan-gold-mine-collapse-kills-at-least-30-people",
       "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/21/sudan-gold-mine-collapse-kills-at-least-30-people"
+        ],
         [
           "Reuters",
           "https://www.reuters.com/world/africa/more-than-30-killed-gold-mine-collapse-sudan-two-government-officials-say-2026-12-21/"
         ]
       ],
-      "seen": "2026-12-21T19:09:48Z",
-      "k": "2026-12-21T19:09:48Z"
-    },
-    {
-      "id": "we-a10043a66acd",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-21",
-      "title": "Four people, including two Iranians, are killed and one was injured in an alleged United States drone strike on a car on Highway 6 in Iraq.",
-      "url": "https://www.ynetnews.com/article/r2r2w170d",
-      "via": [
-        [
-          "Ynet News",
-          "https://www.ynetnews.com/article/r2r2w170d"
-        ],
-        [
-          "Haaretz",
-          "https://www.haaretz.com/middle-east-news/2026-12-21/ty-article/reports-two-iranians-among-four-killed-in-iraq-car-explosion/000001a2-9977-d8db-a7f3-99f79b8a0000"
-        ]
-      ],
-      "topic": "2026 Iran war · Iraq in the 2026 Iran war",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Iran_war",
       "seen": "2026-12-21T19:09:48Z",
       "k": "2026-12-21T19:09:48Z"
     },
@@ -283,7 +302,72 @@
       "k": "2026-12-21T12:38:39Z"
     },
     {
-      "id": "we-b4595a3febaa",
+      "id": "wz-08589584342b",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-21",
+      "title": "凯瑟琳·波拉德（英语：Catherine Pollard）被选为联合国秘书长代理。",
+      "url": "https://news.un.org/en/story/2026/12/1169042",
+      "via": [
+        [
+          "news.un.org",
+          "https://news.un.org/en/story/2026/12/1169042"
+        ]
+      ],
+      "seen": "2026-12-22T09:09:55Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "wz-04dd844c9f14",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-21",
+      "title": "马来西亚国民阵线撤出安华内阁。",
+      "url": "https://radartuban.jawapos.com/internasional/2612220018/barisan-nasional-tinggalkan-koalisi-anwar-ibrahim-krisis-politik-malaysia-memanas",
+      "via": [
+        [
+          "Radar Tuban",
+          "https://radartuban.jawapos.com/internasional/2612220018/barisan-nasional-tinggalkan-koalisi-anwar-ibrahim-krisis-politik-malaysia-memanas"
+        ]
+      ],
+      "seen": "2026-12-22T09:09:55Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "we-efdc124fa2f3",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-21",
+      "title": "The Samsung News app on Galaxy devices is shut down as announced by Samsung Electronics switch to Google Discover.",
+      "url": "https://www.sammobile.com/news/samsung-news-shut-down-galaxy-phones-tablets/",
+      "via": [
+        [
+          "SamMobile",
+          "https://www.sammobile.com/news/samsung-news-shut-down-galaxy-phones-tablets/"
+        ],
+        [
+          "Tech Advisor",
+          "https://www.techadvisor.com/article/3318373/samsung-discontinued-this-app-for-all-its-smartphones-last-night.html"
+        ]
+      ],
+      "seen": "2026-12-22T09:09:55Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "we-57b7c10b01cd",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -291,7 +375,7 @@
       ],
       "sec": "law",
       "d": "2026-12-21",
-      "title": "Far-right white supremacist Payton Gendron, the perpetrator of the 2022 Buffalo shooting, is convicted of federal hate crimes.",
+      "title": "Far-right white supremacist Payton Gendron, the perpetrator of the 2022 shooting in Buffalo, New York, United States, is convicted of federal hate crimes.",
       "url": "https://www.theguardian.com/us-news/2026/dec/21/payton-gendron-hate-crime-buffalo-shooting/",
       "via": [
         [
@@ -325,6 +409,56 @@
       "topic": "Libyan crisis",
       "topic_url": "https://en.wikipedia.org/wiki/Libyan_crisis",
       "seen": "2026-12-22T01:37:05Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "we-233b88e3047a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-21",
+      "title": "Four people, including three Iranians, are killed and one was injured in an alleged United States drone strike on a car on Highway 6 in Iraq.",
+      "url": "https://www.france24.com/en/live-news/20261222-drone-strike-in-iraq-kills-kataeb-hezbollah-commander-3-iranians",
+      "via": [
+        [
+          "AFP via France 24",
+          "https://www.france24.com/en/live-news/20261222-drone-strike-in-iraq-kills-kataeb-hezbollah-commander-3-iranians"
+        ],
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/21/iraq-orders-probe-after-flagrant-violation-drone-strike-kills-four"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · 2026 Iran war · Iraq in the 2026 Iran war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-22T09:09:55Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "we-1aa8e8db7dbe",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-21",
+      "title": "Israeli authorities have ordered Palestinians in the occupied West Bank town of 'Anata to demolish 11 homes, including seven where families have lived for years.",
+      "url": "https://www.aljazeera.com/news/2026/12/21/israel-orders-palestinians-near-jerusalem-to-demolish-their-own-homes",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/21/israel-orders-palestinians-near-jerusalem-to-demolish-their-own-homes"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Israeli occupation of the West Bank",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-22T09:09:55Z",
       "k": "2026-12-21T12:00:00Z"
     },
     {
@@ -417,6 +551,36 @@
       "sum": "国际货币基金组织周一发表博客文章指出，主要经济体长期利率大幅上升，今年涨幅超过1个百分点，自2019年以来累计上涨近5个百分点。长期利率上升增加了政府、企业和家庭的借贷成本，其中，公共债务增加和政策不确定性是推动利率上升的重要因素。",
       "url": "https://news.un.org/feed/view/zh/story/2026/12/1143394",
       "seen": "2026-12-22T01:37:05Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "un_zh-4a13f4e2e2e4",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-21T12:00:00Z",
+      "d": "2026-12-21",
+      "title": "人权高专：不能让人工智能决定我们孩子的未来",
+      "sum": "联合国人权事务高级专员蒂尔克周一表示，人工智能在教育、联结和包容方面具有巨大潜力，但如果缺乏必要的防护措施，也可能对儿童的各项权利造成威胁。各国必须加强法律保障，制定人工智能治理规则，确保儿童的权利得到保护。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143397",
+      "seen": "2026-12-22T09:09:55Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "un_zh-28fca7c760c6",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-21T12:00:00Z",
+      "d": "2026-12-21",
+      "title": "【前方视野】守护蓝色星球：2026年联合国“地球卫士”的故事",
+      "sum": "一项意外的科学发现，可以改变人类对海洋的认识；一张照片，可以唤起无数人保护自然的愿望；一个创新的想法，也可能为海洋保护开辟新的途径。2026年，联合国环境规划署表彰了四位以不同方式推动海洋保护的“地球卫士”。本期《前方视野》，我们将走近这些海洋守护者，聆听他们的海洋故事。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143390",
+      "seen": "2026-12-22T09:09:55Z",
       "k": "2026-12-21T12:00:00Z"
     },
     {
@@ -842,6 +1006,28 @@
       "k": "2026-12-20T12:00:00Z"
     },
     {
+      "id": "we-7cab0bba434e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "arts",
+      "d": "2026-12-20",
+      "title": "The Iranian Computer and Video Games Foundation announces that Iran has banned the sale of the American video game Grand Theft Auto VI in the country, joining Iraq in doing so.",
+      "url": "https://www.cnn.com/2026/12/20/middleeast/iran-gta-vi-ban-intl",
+      "via": [
+        [
+          "CNN",
+          "https://www.cnn.com/2026/12/20/middleeast/iran-gta-vi-ban-intl"
+        ]
+      ],
+      "topic": "Censorship in Iran",
+      "topic_url": "https://en.wikipedia.org/wiki/Censorship_in_Iran",
+      "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-20T12:00:00Z"
+    },
+    {
       "id": "we-706ef2f81940",
       "src": "wiki_en",
       "lang": "en",
@@ -908,26 +1094,6 @@
       "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-21T02:20:14Z",
-      "k": "2026-12-20T12:00:00Z"
-    },
-    {
-      "id": "we-28109927ace0",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "arts",
-      "d": "2026-12-20",
-      "title": "The Iranian Computer and Video Games Foundation announces that Iran has banned the sale of Grand Theft Auto VI in the country, joining Iraq in doing so.",
-      "url": "https://www.cnn.com/2026/12/20/middleeast/iran-gta-vi-ban-intl",
-      "via": [
-        [
-          "CNN",
-          "https://www.cnn.com/2026/12/20/middleeast/iran-gta-vi-ban-intl"
-        ]
-      ],
-      "seen": "2026-12-21T19:09:48Z",
       "k": "2026-12-20T12:00:00Z"
     },
     {
