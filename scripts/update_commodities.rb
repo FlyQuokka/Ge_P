@@ -22,12 +22,12 @@ DIR    = "data/commodities"
 FAILED = []
 Dir.mkdir(DIR) unless Dir.exist?(DIR)
 
-def download(url, binary: false)
+def download(url, binary: false, ua: "Mozilla/5.0")
   uri = URI(url)
   5.times do
     begin
       res = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https", open_timeout: 30, read_timeout: 120) do |http|
-        http.get(uri.request_uri, "User-Agent" => "Mozilla/5.0")
+        http.get(uri.request_uri, "User-Agent" => ua)
       end
       if res.is_a?(Net::HTTPRedirection)
         uri = URI.join(uri.to_s, res["location"])
@@ -102,29 +102,27 @@ step("世界银行月度价格") do
   end
 end
 
-# ---------- 2. EIA 每日原油现货价 ----------
-# EIA 的网页表格每行是一周（周一到周五 5 个格子），空格子是假期
-def eia_daily(series)
-  html = download("https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=#{series}&f=D") or raise "下载 EIA #{series} 失败"
-  months = %w[Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec]
+# ---------- 2. 每日原油现货价（FRED 镜像的 EIA 官方数据） ----------
+# 2026-12 起 www.eia.gov/dnav 直接返回 403；改读圣路易斯联储 FRED 的同源公开 CSV（DCOILBRENTEU / DCOILWTICO），数值完全一致
+def fred_oil_daily(id)
+  csv = download("https://fred.stlouisfed.org/graph/fredgraph.csv?id=#{id}", ua: "Ge_P-data-updater/1.0 (+https://github.com/FlyQuokka/Ge_P)") or raise "下载 FRED #{id} 失败"
   out = {}
-  html.scan(%r{<td class='B6'>(?:&nbsp;)*\s*(\d{4}) (\w{3})-\s*(\d+) to .*?</td>(.*?)</tr>}m).each do |y, mon, d, cells|
-    start = Date.new(y.to_i, months.index(mon) + 1, d.to_i)
-    cells.scan(%r{<td class='B3'>\s*([\d.]*)\s*</td>}).each_with_index do |(v), i|
-      out[(start + i).to_s] = v.to_f unless v.empty?
-    end
+  csv.lines.drop(1).each do |line|
+    d, v = line.strip.split(",", 2)
+    next unless d =~ /\A\d{4}-\d{2}-\d{2}\z/ && v && !v.empty? && v != "."
+    out[d] = v.to_f
   end
-  raise "EIA #{series} 数据太少（#{out.size}）" if out.size < 5000
+  raise "FRED #{id} 数据太少（#{out.size}）" if out.size < 5000
   out
 end
 
 step("EIA 每日原油价格") do
-  brent = eia_daily("RBRTE")
-  wti   = eia_daily("RWTC")
+  brent = fred_oil_daily("DCOILBRENTEU")
+  wti   = fred_oil_daily("DCOILWTICO")
   dates = (brent.keys | wti.keys).sort
   write_csv("#{DIR}/oil_daily.csv", "date,brent_usd_bbl,wti_usd_bbl",
             dates.map { |d| [d, brent[d] || "", wti[d] || ""].join(",") })
-  puts "EIA 每日原油：#{dates.first} 至 #{dates.last}"
+  puts "每日原油（FRED/EIA）：#{dates.first} 至 #{dates.last}"
 end
 
 # ---------- 3. 每日金价（gold-api.com 最新现货价，每次运行记一笔） ----------
@@ -184,4 +182,7 @@ step("BIS 月度汇率") do
   puts "BIS 月度汇率：#{out.first[0, 7]} 至 #{out.last[0, 7]}"
 end
 
+if ENV["RUNNER_TEMP"] && !FAILED.empty?
+  File.write(File.join(ENV["RUNNER_TEMP"], "ge_p_err_commodities.txt"), FAILED.join("、"))
+end
 abort "这些项目下载失败，已保留旧数据：#{FAILED.join('、')}" unless FAILED.empty?

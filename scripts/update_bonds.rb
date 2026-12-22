@@ -678,5 +678,8 @@ end
 us["updated"] = Time.now.utc.iso8601
 File.write(us_path, JSON.generate(us) + "\n")
 
+if ENV["RUNNER_TEMP"] && !FAILED.empty?
+  File.write(File.join(ENV["RUNNER_TEMP"], "ge_p_err_bonds.txt"), FAILED.join("、"))
+end
 abort "这些项目失败，已保留旧数据：#{FAILED.join('、')}" unless FAILED.empty?
 puts "全部完成"

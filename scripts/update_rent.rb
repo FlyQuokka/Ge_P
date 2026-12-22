@@ -741,9 +741,9 @@ def wa_step
   latest, url = zips.max_by(&:first)
   raise "西澳押金：资料目录里找不到数据文件（zip）" unless url
   subs_latest = (JSON.parse(File.read(WA_SUBURBS_FILE))["latest"] rescue nil)
-  if periods_of(:monthly, "Perth").include?(latest) && subs_latest == latest
-    puts "  没有新数据（最新 #{latest}）"
-    return check_fresh("西澳押金", latest, STALE_MONTHS[:monthly])
+  if STATE["wa_zip_month"] == latest || (periods_of(:monthly, "Perth").include?(latest) && subs_latest == latest)
+    puts "  没有新数据（最新 #{subs_latest || latest}）"
+    return check_fresh("西澳押金", subs_latest || latest, STALE_MONTHS[:monthly])
   end
   areas = AreaMap.new("data/househunt/prices.json")
   raise "找不到区域名单 #{WA_SUBURB_LIST}" unless File.exist?(WA_SUBURB_LIST)
@@ -778,15 +778,18 @@ def wa_step
   months.select! { |m, _| m >= START_MONTH }
   thin = months.select { |_, b| b["all"].size < MIN_MONTHLY["Perth"] }.keys
   raise "西澳押金：#{thin.join(" ")} 的笔数太少（文件或格式可能变了）" if thin.any?
-  raise "西澳押金：zip 里最新的月份（#{months.keys.max}）和文件名（#{latest}）对不上" unless months.keys.max == latest
+  data_latest = months.keys.max
+  # 西澳有时候会按「发布月份」命名压缩包（例如 dec2026.zip 里数据只到 2026-11）：允许比文件名少 1 个月
+  raise "西澳押金：zip 里最新的月份（#{data_latest}）和文件名（#{latest}）差太多" unless data_latest && (data_latest == latest || data_latest == month_add(latest, -1))
   m_rows = months.keys.sort.flat_map { |m| bucket_rows("month", m, "Perth", months[m], ["all"]) }
   full_q = months.keys.map { |m| quarter_of(m) }.uniq.select { |q| quarter_months(q).all? { |m| months.key?(m) } }
   q_rows = full_q.sort.flat_map { |q| bucket_rows("quarter", q, "Perth", merge_buckets(quarter_months(q).map { |m| months[m] }), ["all"]) }
   put_rows(:monthly, m_rows)
   put_rows(:quarterly, q_rows)
-  puts "  #{months.size} 个月（#{months.keys.min} → #{latest}），#{full_q.size} 个完整季度，最新一个月 #{months[latest]["all"].size} 笔"
-  write_wa_suburbs(sub_rents, latest, gccsa)
-  check_fresh("西澳押金", latest, STALE_MONTHS[:monthly])
+  puts "  #{months.size} 个月（#{months.keys.min} → #{data_latest}），#{full_q.size} 个完整季度，最新一个月 #{months[data_latest]["all"].size} 笔"
+  write_wa_suburbs(sub_rents, data_latest, gccsa)
+  STATE["wa_zip_month"] = latest
+  check_fresh("西澳押金", data_latest, STALE_MONTHS[:monthly])
 end
 
 # ---------- 新州：每月一个 Excel ----------
@@ -1071,6 +1074,7 @@ latest.sort_by { |city, _| CITY_ORDER.index(city) || 99 }.each do |city, rows|
 end
 
 if FAILED.any?
+  File.write(File.join(ENV["RUNNER_TEMP"], "ge_p_err_rent.txt"), FAILED.join("、")) if ENV["RUNNER_TEMP"]
   warn "这些来源这次没有更新成功（保留了旧数据）：#{FAILED.join("、")}"
   exit 1
 end

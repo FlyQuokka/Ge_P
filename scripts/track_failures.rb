@@ -47,9 +47,13 @@ SOURCES.each do |key, label|
   if outcome == "failure"
     s["fail_days"] += 1
     s["last_failure"] = now
+    err_file = ENV["RUNNER_TEMP"] && File.join(ENV["RUNNER_TEMP"], "ge_p_err_#{key}.txt")
+    note_err = err_file && File.exist?(err_file) ? File.read(err_file, encoding: "UTF-8").strip : ""
+    s["last_error"] = note_err unless note_err.empty?
   elsif outcome == "success"
     s["fail_days"] = 0
     s["last_success"] = now
+    s.delete("last_error")
   end
   status[key] = s.compact
   note = s["fail_days"].zero? ? "正常" : "连续失败 #{s["fail_days"]} 天"
