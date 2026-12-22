@@ -1,97 +1,97 @@
 {
-  "updated": "2026-12-22T09:09:55Z",
+  "updated": "2026-12-22T17:04:41Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 23,
-      "at": "2026-12-22T09:09:55Z",
-      "last_ok": "2026-12-22T09:09:55Z"
+      "n": 34,
+      "at": "2026-12-22T17:04:41Z",
+      "last_ok": "2026-12-22T17:04:41Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 25,
-      "at": "2026-12-22T09:09:55Z",
-      "last_ok": "2026-12-22T09:09:55Z"
+      "n": 26,
+      "at": "2026-12-22T17:04:41Z",
+      "last_ok": "2026-12-22T17:04:41Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-22T09:09:55Z",
-      "last_ok": "2026-12-22T09:09:55Z"
+      "at": "2026-12-22T17:04:41Z",
+      "last_ok": "2026-12-22T17:04:41Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-22T09:09:55Z",
-      "last_ok": "2026-12-22T09:09:55Z"
+      "at": "2026-12-22T17:04:41Z",
+      "last_ok": "2026-12-22T17:04:41Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-22T09:09:55Z",
-      "last_ok": "2026-12-22T09:09:55Z"
+      "at": "2026-12-22T17:04:41Z",
+      "last_ok": "2026-12-22T17:04:41Z"
     },
     "boj": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-22T09:09:55Z",
-      "last_ok": "2026-12-22T09:09:55Z"
+      "at": "2026-12-22T17:04:41Z",
+      "last_ok": "2026-12-22T17:04:41Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-22T09:09:55Z",
-      "last_ok": "2026-12-22T09:09:55Z"
+      "at": "2026-12-22T17:04:41Z",
+      "last_ok": "2026-12-22T17:04:41Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-22T09:09:55Z",
-      "last_ok": "2026-12-22T09:09:55Z"
+      "at": "2026-12-22T17:04:41Z",
+      "last_ok": "2026-12-22T17:04:41Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-22T09:09:55Z",
-      "last_ok": "2026-12-22T09:09:55Z"
+      "at": "2026-12-22T17:04:41Z",
+      "last_ok": "2026-12-22T17:04:41Z"
     },
     "boe": {
       "ok": true,
-      "n": 25,
-      "at": "2026-12-22T09:09:55Z",
-      "last_ok": "2026-12-22T09:09:55Z"
+      "n": 26,
+      "at": "2026-12-22T17:04:41Z",
+      "last_ok": "2026-12-22T17:04:41Z"
     },
     "boc": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-22T09:09:55Z",
-      "last_ok": "2026-12-22T09:09:55Z"
+      "at": "2026-12-22T17:04:41Z",
+      "last_ok": "2026-12-22T17:04:41Z"
     },
     "rbnz": {
       "ok": true,
       "n": 10,
-      "at": "2026-12-22T09:09:55Z",
-      "last_ok": "2026-12-22T09:09:55Z"
+      "at": "2026-12-22T17:04:41Z",
+      "last_ok": "2026-12-22T17:04:41Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-22T09:09:55Z",
-      "last_ok": "2026-12-22T09:09:55Z"
+      "at": "2026-12-22T17:04:41Z",
+      "last_ok": "2026-12-22T17:04:41Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-22T09:09:55Z",
-      "last_ok": "2026-12-22T09:09:55Z"
+      "at": "2026-12-22T17:04:41Z",
+      "last_ok": "2026-12-22T17:04:41Z"
     },
     "wto": {
       "ok": true,
-      "n": 5,
-      "at": "2026-12-22T09:09:55Z",
-      "last_ok": "2026-12-22T09:09:55Z"
+      "n": 8,
+      "at": "2026-12-22T17:04:41Z",
+      "last_ok": "2026-12-22T17:04:41Z"
     }
   },
   "items": [
@@ -114,6 +114,106 @@
       "url": "rates.html",
       "seen": "2026-12-21T02:20:14Z",
       "k": "2026-12-23T12:00:00Z"
+    },
+    {
+      "id": "we-dc5efa859752",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-22",
+      "title": "Former Israeli prime minister Benjamin Netanyahu confirms that he ordered a new strike on Iran in the final days of his government and accuses his successor Gadi Eisenkot and defense minister Avigdor Lieberman of cancelling the strike. Liberman says the order was \"manifestly illegal\" and would have \"resulted in the deaths of thousands of civilians and IDF soldiers\" if it had gone ahead.",
+      "url": "https://www.ibtimes.co.uk/netanyahu-iran-strike-claims-knesset-inquiry-1840333",
+      "via": [
+        [
+          "International Business Times",
+          "https://www.ibtimes.co.uk/netanyahu-iran-strike-claims-knesset-inquiry-1840333"
+        ],
+        [
+          "The Jerusalem Post",
+          "https://www.jpost.com/israel-news/defense-news/article-918885"
+        ]
+      ],
+      "topic": "Aftermath of the 2026 Israeli legislative election, Protests against Gadi Eisenkot",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Israeli_legislative_election",
+      "seen": "2026-12-22T17:04:41Z",
+      "k": "2026-12-22T17:04:41Z"
+    },
+    {
+      "id": "we-99098b01bcf5",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-22",
+      "title": "Two people are killed and at least 30 others are injured in clashes between Bangladesh Nationalist Party and Awami League supporters in Gopalganj Sadar Upazila, Gopalganj District, Bangladesh.",
+      "url": "https://www.thedailystar.net/news/crime-justice/news/2-killed-30-injured-gopalganj-factional-clash-4366961",
+      "via": [
+        [
+          "The Daily Star",
+          "https://www.thedailystar.net/news/crime-justice/news/2-killed-30-injured-gopalganj-factional-clash-4366961"
+        ],
+        [
+          "Dhaka Tribune in Bengali",
+          "https://bangla.dhakatribune.com/bangladesh/115381/"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-22T17:04:41Z",
+      "k": "2026-12-22T17:04:41Z"
+    },
+    {
+      "id": "un_en-aa1da4cbcadd",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-22T12:00:00Z",
+      "d": "2026-12-22",
+      "title": "Worsening conditions in Gaza, West Bank require $4.6 billion in aid: UN",
+      "sum": "Conditions are worsening and needs climbing sharply in war-ravaged Gaza and the West Bank, Ramiz Alakbarov, acting UN Special Coordinator for the Middle East Peace Process, warned on Tuesday in Geneva at the launch a…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169046",
+      "seen": "2026-12-22T17:04:41Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "un_en-a677ea97c888",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-22T12:00:00Z",
+      "d": "2026-12-22",
+      "title": "As super El Niño peaks, impact will last through 2027",
+      "sum": "As 2026 comes to an end, the super El Niño phenomenon is approaching its peak before gradually weakening, the World Meteorological Organization (WMO) announced on Tuesday.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169045",
+      "seen": "2026-12-22T17:04:41Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "boe-c978cb5cbb85",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-12-22T09:10:00Z",
+      "d": "2026-12-22",
+      "title": "Bank of England statement: Persia International Bank Plc",
+      "sum": "Statement from the Bank of England",
+      "url": "https://www.bankofengland.co.uk/news/2026/december/bank-of-england-statement-persia-international-bank-plc",
+      "seen": "2026-12-22T17:04:41Z",
+      "k": "2026-12-22T09:10:00Z"
     },
     {
       "id": "we-09334c3c4f9e",
@@ -158,6 +258,38 @@
       "k": "2026-12-22T08:00:00Z"
     },
     {
+      "id": "wto-9b53fbf0aff0",
+      "src": "wto",
+      "lang": "en",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-22T00:00:00Z",
+      "d": "2026-12-22",
+      "title": "Services domestic regulation disciplines enter into force for the Philippines",
+      "sum": "On 22 December, the WTO disciplines on services domestic regulation took legal effect for the Philippines following the completion of a certification procedure concerning improvements to the Philippines' Schedule of…",
+      "url": "https://www.wto.org/english/news_e/news26_e/jssdr_22dec26_592_e.htm",
+      "seen": "2026-12-22T17:04:41Z",
+      "k": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "wto-0b582beb1bfa",
+      "src": "wto",
+      "lang": "en",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-22T00:00:00Z",
+      "d": "2026-12-22",
+      "title": "Republic of Korea gives CHF 61,500 to WTO Global Trust Fund and Chairs Programme",
+      "sum": "The Republic of Korea has contributed just under CHF 61,500 to the WTO to help build trade capacity in developing economies and least-developed countries (LDCs). The contribution consists of CHF 32,902 to the Global…",
+      "url": "https://www.wto.org/english/news_e/news26_e/tech_22dec26_591_e.htm",
+      "seen": "2026-12-22T17:04:41Z",
+      "k": "2026-12-22T00:00:00Z"
+    },
+    {
       "id": "wz-ada32e23e8f0",
       "src": "wiki_zh",
       "lang": "zh",
@@ -191,30 +323,6 @@
         [
           "Reuters",
           "https://www.reuters.com/world/serbias-former-pm-vucevic-arrested-corruption-investigation-2026-12-21/"
-        ]
-      ],
-      "seen": "2026-12-21T19:09:48Z",
-      "k": "2026-12-21T19:09:48Z"
-    },
-    {
-      "id": "we-bd31e25ffe2b",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-21",
-      "title": "A gold mine collapses in Sudan, killing more than 30 people, according to government officials.",
-      "url": "https://www.aljazeera.com/news/2026/12/21/sudan-gold-mine-collapse-kills-at-least-30-people",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/21/sudan-gold-mine-collapse-kills-at-least-30-people"
-        ],
-        [
-          "Reuters",
-          "https://www.reuters.com/world/africa/more-than-30-killed-gold-mine-collapse-sudan-two-government-officials-say-2026-12-21/"
         ]
       ],
       "seen": "2026-12-21T19:09:48Z",
@@ -302,7 +410,7 @@
       "k": "2026-12-21T12:38:39Z"
     },
     {
-      "id": "wz-08589584342b",
+      "id": "wz-eca7efe5fda1",
       "src": "wiki_zh",
       "lang": "zh",
       "cat": [
@@ -310,7 +418,7 @@
         "politics"
       ],
       "d": "2026-12-21",
-      "title": "凯瑟琳·波拉德（英语：Catherine Pollard）被选为联合国秘书长代理。",
+      "title": "凯瑟琳·波拉德被选为联合国秘书长代理。",
       "url": "https://news.un.org/en/story/2026/12/1169042",
       "via": [
         [
@@ -342,7 +450,7 @@
       "k": "2026-12-21T12:00:00Z"
     },
     {
-      "id": "we-efdc124fa2f3",
+      "id": "we-fb36d14c73b5",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -351,23 +459,141 @@
       ],
       "sec": "politics",
       "d": "2026-12-21",
-      "title": "The Samsung News app on Galaxy devices is shut down as announced by Samsung Electronics switch to Google Discover.",
-      "url": "https://www.sammobile.com/news/samsung-news-shut-down-galaxy-phones-tablets/",
+      "title": "The Malaysian political coalition Barisan Nasional (BN) withdraws support for the unity government led by Anwar Ibrahim, and announces that all BN ministers and deputy ministers in the Cabinet of Malaysia will resign. BN says that its withdrawal of support is due to an alleged plan by Anwar to remove BN leader Ahmad Zahid Hamidi from the post of Deputy Prime Minister of Malaysia.",
+      "url": "https://www.thejakartapost.com/world/2026/12/21/barisan-nasional-coalition-withdraws-support-for-pm-anwar-ministers-to-resign",
       "via": [
         [
-          "SamMobile",
-          "https://www.sammobile.com/news/samsung-news-shut-down-galaxy-phones-tablets/"
-        ],
-        [
-          "Tech Advisor",
-          "https://www.techadvisor.com/article/3318373/samsung-discontinued-this-app-for-all-its-smartphones-last-night.html"
+          "The Jakarta Post",
+          "https://www.thejakartapost.com/world/2026/12/21/barisan-nasional-coalition-withdraws-support-for-pm-anwar-ministers-to-resign"
         ]
       ],
-      "seen": "2026-12-22T09:09:55Z",
+      "topic": "Anwar Ibrahim cabinet",
+      "topic_url": "https://en.wikipedia.org/wiki/Anwar_Ibrahim_cabinet",
+      "seen": "2026-12-22T17:04:41Z",
       "k": "2026-12-21T12:00:00Z"
     },
     {
-      "id": "we-57b7c10b01cd",
+      "id": "we-f3c4abb692e5",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-21",
+      "title": "Eight people are killed and 35 others are injured when a bus crashes into several other vehicles and pedestrians in Delhi, India.",
+      "url": "https://www.thehindu.com/news/cities/Delhi/the-bus-just-wouldnt-stop-eyewitnesses-recount-horror-as-dtc-bus-ploughs-into-vehicles-pedestrians-in-delhi/article71841909.ece",
+      "via": [
+        [
+          "The Hindu",
+          "https://www.thehindu.com/news/cities/Delhi/the-bus-just-wouldnt-stop-eyewitnesses-recount-horror-as-dtc-bus-ploughs-into-vehicles-pedestrians-in-delhi/article71841909.ece"
+        ]
+      ],
+      "seen": "2026-12-22T17:04:41Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "we-e65128d91479",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-21",
+      "title": "Forty-three people are killed and 47 others are injured in a gold mine collapse in Nahr Atbara District, Kassala State, Sudan.",
+      "url": "https://www.middleeastmonitor.com/20261222-gold-mine-collapse-kills-43-injures-47-in-eastern-sudan/",
+      "via": [
+        [
+          "Middle East Monitor",
+          "https://www.middleeastmonitor.com/20261222-gold-mine-collapse-kills-43-injures-47-in-eastern-sudan/"
+        ]
+      ],
+      "seen": "2026-12-22T17:04:41Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "we-e5dffe3adfd2",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-21",
+      "title": "Nineteen people, including five children, are killed over the course of weekend floods in San Vicente, Manabí Province, Ecuador.",
+      "url": "https://www.bbc.com/news/articles/c8y5542lpp35o",
+      "via": [
+        [
+          "BBC News",
+          "https://www.bbc.com/news/articles/c8y5542lpp35o"
+        ]
+      ],
+      "seen": "2026-12-22T17:04:41Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "we-def5a7389aac",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-21",
+      "title": "Twelve people are killed and 31 others are injured when a bus collides with a truck on E 611 road in Sharjah, United Arab Emirates.",
+      "url": "https://www.aljazeera.com/news/2026/12/21/road-crash-in-uaes-sharjah-kills-12",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/21/road-crash-in-uaes-sharjah-kills-12"
+        ]
+      ],
+      "seen": "2026-12-22T17:04:41Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "we-bd53005ba944",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "science",
+      "d": "2026-12-21",
+      "title": "SpaceX Starship launches Flight 16 from the Boca Chica, Texas spaceport and successfully recovers the booster by propulsive landing tower catch, with a planned Starship catch the following day.",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites",
+      "via": [
+        [
+          "Space.com",
+          "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites"
+        ]
+      ],
+      "seen": "2026-12-22T17:04:41Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "we-9b2d1c2eb78b",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-21",
+      "title": "Sixteen people are killed and nineteen others are injured when a bus collides with a truck on R36 in Tzaneen, Limpopo, South Africa.",
+      "url": "https://www.sabcnews.com/sabcnews/ten-of-16-people-killed-in-r36-crash-near-tzaneen-identified/",
+      "via": [
+        [
+          "SABC News",
+          "https://www.sabcnews.com/sabcnews/ten-of-16-people-killed-in-r36-crash-near-tzaneen-identified/"
+        ]
+      ],
+      "seen": "2026-12-22T17:04:41Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "we-9a762b66c593",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -375,7 +601,7 @@
       ],
       "sec": "law",
       "d": "2026-12-21",
-      "title": "Far-right white supremacist Payton Gendron, the perpetrator of the 2022 shooting in Buffalo, New York, United States, is convicted of federal hate crimes.",
+      "title": "Far-right white supremacist and neo-Nazi Payton Gendron, the perpetrator of the 2022 shooting in Buffalo, New York, United States, is convicted of federal hate crimes.",
       "url": "https://www.theguardian.com/us-news/2026/dec/21/payton-gendron-hate-crime-buffalo-shooting/",
       "via": [
         [
@@ -386,6 +612,49 @@
       "topic": "2022 Buffalo shooting",
       "topic_url": "https://en.wikipedia.org/wiki/2022_Buffalo_shooting",
       "seen": "2026-12-22T01:37:05Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "we-6e11000207de",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-21",
+      "title": "Two people are killed and fourteen others are injured in several Russian drone attacks in Zaporizhzhia, Ukraine.",
+      "url": "https://www.pravda.com.ua/eng/news/2026/12/21/8068733/",
+      "via": [
+        [
+          "Ukrainska Pravda",
+          "https://www.pravda.com.ua/eng/news/2026/12/21/8068733/"
+        ]
+      ],
+      "topic": "Russo-Ukrainian war · Zaporizhzhia strikes",
+      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
+      "seen": "2026-12-22T17:04:41Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "we-39e06c86965c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-21",
+      "title": "Five people are killed and 22 others are injured when a bus overturns on N1 in Kroonstad, Free State, South Africa.",
+      "url": "https://www.sabcnews.com/sabcnews/free-state-govt-saddened-by-bus-crash-that-claimed-five-lives/",
+      "via": [
+        [
+          "SABC News",
+          "https://www.sabcnews.com/sabcnews/free-state-govt-saddened-by-bus-crash-that-claimed-five-lives/"
+        ]
+      ],
+      "seen": "2026-12-22T17:04:41Z",
       "k": "2026-12-21T12:00:00Z"
     },
     {
@@ -436,6 +705,26 @@
       "topic": "Middle Eastern crisis · 2026 Iran war · Iraq in the 2026 Iran war",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-22T09:09:55Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "we-1d36f8faab92",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "health",
+      "d": "2026-12-21",
+      "title": "Two polar bears are shot dead in Iceland following an hours-long search by police and the coast guard. The bears, which are not native to Iceland, were first spotted on the Skagi peninsula and are believed to have reached the country on an ice floe that broke off from Greenland.",
+      "url": "https://www.bbc.co.uk/news/articles/c5evvjwm0l7no",
+      "via": [
+        [
+          "BBC News",
+          "https://www.bbc.co.uk/news/articles/c5evvjwm0l7no"
+        ]
+      ],
+      "seen": "2026-12-22T17:04:41Z",
       "k": "2026-12-21T12:00:00Z"
     },
     {
@@ -671,6 +960,23 @@
       "sum": "The risk of a security vacuum in Lebanon once UN peacekeepers withdraw “is real”, the UN’s peacekeeping chief said on Monday, with the mandate of the UN Interim Force in Lebanon (UNIFIL) due to run out at the end of…",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169041",
       "seen": "2026-12-22T01:37:05Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "mkt-day-2f2a8086210b",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-21",
+      "title": "市场一览（12 月 21 日收盘）：标普 500 7,349（+0.7%）；纳斯达克 25,017（+0.5%）；欧洲斯托克 50 6,160（+0.6%）；上证指数 3,603（−0.6%）；恒生指数 22,231（+0.1%）；日经 225 61,014（−0.7%）；KOSPI 5,290（+2.7%）；黄金 $3,596（−0.7%）；布伦特原油 $83.33（−1.1%）；澳元 0.6495 美元（+0.20%）；美元 / 人民币 6.7065；美国 10 年期国债 5.02%（+4 基点）",
+      "title_en": "Markets at the close (21 Dec): S&P 500 7,349 (+0.7%); Nasdaq 25,017 (+0.5%); Euro Stoxx 50 6,160 (+0.6%); Shanghai Composite 3,603 (−0.6%); Hang Seng 22,231 (+0.1%); Nikkei 225 61,014 (−0.7%); KOSPI 5,290 (+2.7%); gold $3,596 (−0.7%); Brent $83.33 (−1.1%); AUD/USD 0.6495 (+0.20%); USD/CNY 6.7065; US 10-year yield 5.02% (+4 bp)",
+      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
+      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
+      "url": "stocks.html",
+      "seen": "2026-12-22T17:04:41Z",
       "k": "2026-12-21T12:00:00Z"
     },
     {
@@ -1028,6 +1334,26 @@
       "k": "2026-12-20T12:00:00Z"
     },
     {
+      "id": "we-7a546bde89ee",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "arts",
+      "d": "2026-12-20",
+      "title": "Nine people are killed when a SUV collides with a truck on N2 in uPhongolo Local Municipality, KwaZulu-Natal, South Africa.",
+      "url": "https://www.sanews.gov.za/south-africa/nine-family-members-killed-horrific-n2-crash",
+      "via": [
+        [
+          "SA News",
+          "https://www.sanews.gov.za/south-africa/nine-family-members-killed-horrific-n2-crash"
+        ]
+      ],
+      "seen": "2026-12-22T17:04:41Z",
+      "k": "2026-12-20T12:00:00Z"
+    },
+    {
       "id": "we-706ef2f81940",
       "src": "wiki_en",
       "lang": "en",
@@ -1068,7 +1394,7 @@
           "https://apnews.com/article/congo-m23-fighting-sange-uvira-c5860a21f769129850bef27d598227f8"
         ]
       ],
-      "topic": "Kivu conflict",
+      "topic": "Kivu conflict · M23 campaign",
       "topic_url": "https://en.wikipedia.org/wiki/Kivu_conflict",
       "seen": "2026-12-21T19:09:48Z",
       "k": "2026-12-20T12:00:00Z"
@@ -2248,6 +2574,22 @@
       "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
       "seen": "2026-12-18T05:33:55Z",
       "k": "2026-12-18T02:53:00Z"
+    },
+    {
+      "id": "wto-d7eda1b7c88a",
+      "src": "wto",
+      "lang": "en",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-18T00:00:00Z",
+      "d": "2026-12-18",
+      "title": "France gives EUR 2.1 million to build trade capacity in developing economies, LDCs",
+      "sum": "The government of France has provided an instalment in 2026 of CHF 1.9 million (approximately EUR 2.1 million) to further support technical assistance and capacity-building programmes for developing economies and…",
+      "url": "https://www.wto.org/english/news_e/news26_e/stdf_18dec26_589_e.htm",
+      "seen": "2026-12-22T17:04:41Z",
+      "k": "2026-12-18T00:00:00Z"
     },
     {
       "id": "we-bfd14a79736f",
@@ -3668,6 +4010,29 @@
         ]
       ],
       "seen": "2026-12-18T19:01:12Z",
+      "k": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "wz-a1180c251d62",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-16",
+      "title": "秘鲁中南部万卡韦利卡大区发生泥石流，造成20余人死亡。",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261217-al-menos-13-muertos-y-cuatro-desaparecidos-por-un-deslizamiento-de-tierra-en-per%C3%BA",
+      "via": [
+        [
+          "France 24",
+          "https://www.france24.com/es/am%C3%A9rica-latina/20261217-al-menos-13-muertos-y-cuatro-desaparecidos-por-un-deslizamiento-de-tierra-en-per%C3%BA"
+        ],
+        [
+          "infobae",
+          "https://www.infobae.com/peru/2026/12/20/aluvion-en-huancavelica-eleva-a-22-la-cifra-de-fallecidos-midis-lleva-ayuda-alimentaria-a-las-familias-damnificadas/"
+        ]
+      ],
+      "seen": "2026-12-22T17:04:41Z",
       "k": "2026-12-16T12:00:00Z"
     },
     {
