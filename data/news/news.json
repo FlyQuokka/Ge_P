@@ -1,100 +1,435 @@
 {
-  "updated": "2026-12-23T17:14:59Z",
+  "updated": "2026-12-23T23:14:32Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 43,
-      "at": "2026-12-23T17:14:59Z",
-      "last_ok": "2026-12-23T17:14:59Z"
+      "n": 54,
+      "at": "2026-12-23T23:14:32Z",
+      "last_ok": "2026-12-23T23:14:32Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 29,
-      "at": "2026-12-23T17:14:59Z",
-      "last_ok": "2026-12-23T17:14:59Z"
+      "n": 33,
+      "at": "2026-12-23T23:14:32Z",
+      "last_ok": "2026-12-23T23:14:32Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-23T17:14:59Z",
-      "last_ok": "2026-12-23T17:14:59Z"
+      "at": "2026-12-23T23:14:32Z",
+      "last_ok": "2026-12-23T23:14:32Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-23T17:14:59Z",
-      "last_ok": "2026-12-23T17:14:59Z"
+      "at": "2026-12-23T23:14:32Z",
+      "last_ok": "2026-12-23T23:14:32Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-23T17:14:59Z",
-      "last_ok": "2026-12-23T17:14:59Z"
+      "at": "2026-12-23T23:14:32Z",
+      "last_ok": "2026-12-23T23:14:32Z"
     },
     "boj": {
       "ok": true,
       "n": 6,
-      "at": "2026-12-23T17:14:59Z",
-      "last_ok": "2026-12-23T17:14:59Z"
+      "at": "2026-12-23T23:14:32Z",
+      "last_ok": "2026-12-23T23:14:32Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-23T17:14:59Z",
-      "last_ok": "2026-12-23T17:14:59Z"
+      "at": "2026-12-23T23:14:32Z",
+      "last_ok": "2026-12-23T23:14:32Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-23T17:14:59Z",
-      "last_ok": "2026-12-23T17:14:59Z"
+      "at": "2026-12-23T23:14:32Z",
+      "last_ok": "2026-12-23T23:14:32Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-23T17:14:59Z",
-      "last_ok": "2026-12-23T17:14:59Z"
+      "at": "2026-12-23T23:14:32Z",
+      "last_ok": "2026-12-23T23:14:32Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-23T17:14:59Z",
-      "last_ok": "2026-12-23T17:14:59Z"
+      "at": "2026-12-23T23:14:32Z",
+      "last_ok": "2026-12-23T23:14:32Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-23T17:14:59Z",
-      "last_ok": "2026-12-23T17:14:59Z"
+      "at": "2026-12-23T23:14:32Z",
+      "last_ok": "2026-12-23T23:14:32Z"
     },
     "rbnz": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-23T17:14:59Z",
-      "last_ok": "2026-12-23T17:14:59Z"
+      "at": "2026-12-23T23:14:32Z",
+      "last_ok": "2026-12-23T23:14:32Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-23T17:14:59Z",
-      "last_ok": "2026-12-23T17:14:59Z"
+      "at": "2026-12-23T23:14:32Z",
+      "last_ok": "2026-12-23T23:14:32Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-23T17:14:59Z",
-      "last_ok": "2026-12-23T17:14:59Z"
+      "at": "2026-12-23T23:14:32Z",
+      "last_ok": "2026-12-23T23:14:32Z"
     },
     "wto": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-23T17:14:59Z",
-      "last_ok": "2026-12-23T17:14:59Z"
+      "at": "2026-12-23T23:14:32Z",
+      "last_ok": "2026-12-23T23:14:32Z"
     }
   },
   "items": [
+    {
+      "id": "wz-ce6d8f8ea746",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-23",
+      "title": "塞尔维亚学生名单提名德扬·肖什基奇（塞尔维亚语：Дејан Шошкић）任塞尔维亚总理。",
+      "url": "https://vreme.com/vesti/dejan-soskic-mandatar-premijer-nova-vlada/",
+      "via": [
+        [
+          "Kad Srbija može da očekuje novu Vladu",
+          "https://vreme.com/vesti/dejan-soskic-mandatar-premijer-nova-vlada/"
+        ]
+      ],
+      "seen": "2026-12-23T23:14:32Z",
+      "k": "2026-12-23T23:14:32Z"
+    },
+    {
+      "id": "wz-2e18b66ba13f",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-23",
+      "title": "日本参议院通过众议院比例代表议席削减法案。",
+      "url": "https://www.asahi.com/articles/ASVDR0VC5VDRUTFK010M.html?iref=ogimage_rek",
+      "via": [
+        [
+          "朝日新闻",
+          "https://www.asahi.com/articles/ASVDR0VC5VDRUTFK010M.html?iref=ogimage_rek"
+        ]
+      ],
+      "seen": "2026-12-23T23:14:32Z",
+      "k": "2026-12-23T23:14:32Z"
+    },
+    {
+      "id": "we-e94826bffbee",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-23",
+      "title": "At least six Palestinians are killed by Israeli strikes in the previous 24 hours, according to Gaza's health ministry.",
+      "url": "https://aje.news/uocksi?update=5271436",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://aje.news/uocksi?update=5271436"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Gaza war · Israeli bombing of the Gaza Strip",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-23T23:14:32Z",
+      "k": "2026-12-23T23:14:32Z"
+    },
+    {
+      "id": "we-cd742ba68244",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-23",
+      "title": "The Islamic Revolutionary Guard Corps Navy says that four oil tankers caught fire after hitting naval mines near the Strait of Hormuz.",
+      "url": "https://aje.news/uocksi?update=5271828",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://aje.news/uocksi?update=5271828"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · 2026 Iran war · 2026 Strait of Hormuz crisis",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-23T23:14:32Z",
+      "k": "2026-12-23T23:14:32Z"
+    },
+    {
+      "id": "we-c327bf5d68d6",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-23",
+      "title": "Houthi-led government spokesman Yahya Saree says that Saudi warplanes have launched 156 airstrikes and missile attacks in the past 24 hours, including at Sanaa, causing \"dozens\" of casualties.",
+      "url": "https://aje.news/uocksi?update=5272045",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://aje.news/uocksi?update=5272045"
+        ],
+        [
+          "Al Jazeera",
+          "https://aje.news/uocksi?update=5271944"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-23T23:14:32Z",
+      "k": "2026-12-23T23:14:32Z"
+    },
+    {
+      "id": "we-bb33e2fafab1",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-23",
+      "title": "Three oil tankers are attacked by projectiles in Iraqi territorial waters near the Basra Oil Terminal. The Basra Provincial Council reports that the attacks did not originate in Iraqi territory.",
+      "url": "https://aje.news/uocksi?update=5271730",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://aje.news/uocksi?update=5271730"
+        ],
+        [
+          "Al Jazeera",
+          "https://aje.news/uocksi?update=5271904"
+        ],
+        [
+          "Al Jazeera",
+          "https://aje.news/uocksi?update=5271402"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · 2026 Iran war · Iraq in the 2026 Iran war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-23T23:14:32Z",
+      "k": "2026-12-23T23:14:32Z"
+    },
+    {
+      "id": "we-9b49d615df38",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "intl",
+      "d": "2026-12-23",
+      "title": "Saudi Arabia provides US$59.6 million (224 million SAR) in funding to Yemen's internationally-recognized government for economic stability and development in the country, and to strengthen state institutions, according to Yemeni president Rashad al-Alimi.",
+      "url": "https://english.alarabiya.net/News/middle-east/2026/12/23/saudi-arabia-provides-over-596-mln-in-fresh-budget-support-to-yemen",
+      "via": [
+        [
+          "Al Arabiya",
+          "https://english.alarabiya.net/News/middle-east/2026/12/23/saudi-arabia-provides-over-596-mln-in-fresh-budget-support-to-yemen"
+        ],
+        [
+          "Al Jazeera",
+          "https://aje.news/uocksi?update=5271398"
+        ]
+      ],
+      "topic": "Saudi Arabia–Yemen relations",
+      "topic_url": "https://en.wikipedia.org/wiki/Saudi_Arabia%E2%80%93Yemen_relations",
+      "seen": "2026-12-23T23:14:32Z",
+      "k": "2026-12-23T23:14:32Z"
+    },
+    {
+      "id": "we-90a4b2e4bea3",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-23",
+      "title": "Yemen's internationally-recognized government says that 649 Houthis have been eliminated and 116 pieces of equipment have been destroyed in recent operations.",
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/strikes-sanaa-taiz-intensify-injuring-several-people",
+      "via": [
+        [
+          "Middle East Eye",
+          "https://www.middleeasteye.net/live-blog/live-blog-update/strikes-sanaa-taiz-intensify-injuring-several-people"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-23T23:14:32Z",
+      "k": "2026-12-23T23:14:32Z"
+    },
+    {
+      "id": "we-7f032794ea2a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-23",
+      "title": "Saudi Arabia intercepts four drones launched by the Houthis towards the Riyadh Governorate.",
+      "url": "https://aje.news/uocksi?update=5272238",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://aje.news/uocksi?update=5272238"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-23T23:14:32Z",
+      "k": "2026-12-23T23:14:32Z"
+    },
+    {
+      "id": "we-6dd1ba52cfb2",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-23",
+      "title": "At least two people are killed in an explosion at a chemical plant in Xinjiang County, Shanxi, China.",
+      "url": "https://www.news.cn/local/20261224/2cebaab87ea14daa8edc88ce2e0954e7/c.html",
+      "via": [
+        [
+          "Xinhua <small>in Chinese</small>",
+          "https://www.news.cn/local/20261224/2cebaab87ea14daa8edc88ce2e0954e7/c.html"
+        ]
+      ],
+      "seen": "2026-12-23T23:14:32Z",
+      "k": "2026-12-23T23:14:32Z"
+    },
+    {
+      "id": "we-26f6b60edc53",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-23",
+      "title": "At least 8 civilians are killed and 19 are injured, according to the United Nations, by a Pakistani airstrike in Afghanistan, which Pakistan says targeted militants. The Afghan Taliban government says that most of the victims were women and children.",
+      "url": "https://www.reuters.com/world/asia-pacific/pakistani-airstrike-afghanistan-kills-12-taliban-government-says-2026-12-23/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/asia-pacific/pakistani-airstrike-afghanistan-kills-12-taliban-government-says-2026-12-23/"
+        ]
+      ],
+      "topic": "Afghanistan–Pakistan conflict · 2026 Afghanistan–Pakistan war",
+      "topic_url": "https://en.wikipedia.org/wiki/Afghanistan%E2%80%93Pakistan_conflict",
+      "seen": "2026-12-23T23:14:32Z",
+      "k": "2026-12-23T23:14:32Z"
+    },
+    {
+      "id": "we-24ccd791ee83",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "health",
+      "d": "2026-12-23",
+      "title": "Kenya's Ministry of Health declares the country Ebola-free after forty-two days of no new infections.",
+      "url": "https://www.bbc.com/news/articles/cqm22902kn23o",
+      "via": [
+        [
+          "BBC",
+          "https://www.bbc.com/news/articles/cqm22902kn23o"
+        ],
+        [
+          "Deutsche Welle",
+          "https://www.dw.com/en/kenya-ebola-outbreak-over-says-health-ministry/a-80283318"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/business/healthcare-pharmaceuticals/kenya-declares-end-ebola-outbreak-after-42-day-countdown-2026-12-23/"
+        ]
+      ],
+      "topic": "2026 Ebola epidemic",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Ebola_epidemic",
+      "seen": "2026-12-23T23:14:32Z",
+      "k": "2026-12-23T23:14:32Z"
+    },
+    {
+      "id": "we-18479849b01c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "intl",
+      "d": "2026-12-23",
+      "title": "Catherine Pollard of Guyana is sworn in to a two-month caretaker term as United Nations Secretary-General.",
+      "url": "https://www.euronews.com/2026/12/23/un-appoints-catherine-pollard-as-interim-secretary-general",
+      "via": [
+        [
+          "Euronews",
+          "https://www.euronews.com/2026/12/23/un-appoints-catherine-pollard-as-interim-secretary-general"
+        ]
+      ],
+      "topic": "2026 United Nations Secretary-General selection",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_United_Nations_Secretary-General_selection",
+      "seen": "2026-12-23T23:14:32Z",
+      "k": "2026-12-23T23:14:32Z"
+    },
+    {
+      "id": "we-14638c2ee1e9",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-23",
+      "title": "Five civilians are injured by shelling in Taiz, Yemen.",
+      "url": "https://aje.news/uocksi?update=5271627",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://aje.news/uocksi?update=5271627"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · Siege of Taiz",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-23T23:14:32Z",
+      "k": "2026-12-23T23:14:32Z"
+    },
     {
       "id": "we-1596c2c48e83",
       "src": "wiki_en",
@@ -133,6 +468,21 @@
       "url": "https://www.bankofengland.co.uk/minutes/2026/december/court-minutes-22-october-2026",
       "seen": "2026-12-23T17:14:59Z",
       "k": "2026-12-23T14:00:00Z"
+    },
+    {
+      "id": "un_en-e9a1ace825a3",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-23T12:00:00Z",
+      "d": "2026-12-23",
+      "title": "World News in Brief: Deadly attacks in Ukraine, civilians killed in Afghanistan airstrike, Haiti appeal, record West Bank settler attacks",
+      "sum": "At least 20 civilians were reportedly killed and more than 70 injured across Ukraine over the past day, as large-scale attacks hit the cities of Kyiv and Zaporizhzhia and hostilities continued in front-line areas, the…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169066",
+      "seen": "2026-12-23T23:14:32Z",
+      "k": "2026-12-23T12:00:00Z"
     },
     {
       "id": "un_en-cb201eb7d685",
@@ -178,6 +528,21 @@
       "sum": "Nearly a year after Iran’s brutal crackdown on nationwide protests over economic hardship, a UN Independent International Fact-Finding Mission warned on Wednesday that the violent repression has continued and…",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169062",
       "seen": "2026-12-23T17:14:59Z",
+      "k": "2026-12-23T12:00:00Z"
+    },
+    {
+      "id": "un_en-8896d5482f4e",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-23T12:00:00Z",
+      "d": "2026-12-23",
+      "title": "UN General Assembly appoints Catherine Pollard as Caretaker Secretary-General",
+      "sum": "Catherine Pollard has become the first woman to lead the United Nations, following her appointment by the General Assembly as Caretaker Secretary-General for a two-month period beginning on 1 January 2027.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169065",
+      "seen": "2026-12-23T23:14:32Z",
       "k": "2026-12-23T12:00:00Z"
     },
     {
@@ -343,33 +708,6 @@
       "k": "2026-12-22T22:10:41Z"
     },
     {
-      "id": "we-6c4c073b2d12",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-22",
-      "title": "The Gaza Health Ministry announces that Israeli attacks killed nine Palestinians and injured 32 others in the Gaza Strip over the past 24 hours, while three Palestinians are killed in a missile strike launched by a drone on a car in Gaza City.",
-      "url": "https://www.aa.com.tr/en/middle-east/gaza-death-toll-from-israeli-war-nears-75-000-as-9-more-palestinians-killed/4167240",
-      "via": [
-        [
-          "AA",
-          "https://www.aa.com.tr/en/middle-east/gaza-death-toll-from-israeli-war-nears-75-000-as-9-more-palestinians-killed/4167240"
-        ],
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/22/drone-strike-kills-three-in-central-gaza"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Gaza war · Israeli bombing of the Gaza Strip, Israeli war crimes",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-22T22:10:41Z",
-      "k": "2026-12-22T22:10:41Z"
-    },
-    {
       "id": "we-3a064cf94ac6",
       "src": "wiki_en",
       "lang": "en",
@@ -528,6 +866,26 @@
         ]
       ],
       "seen": "2026-12-23T17:14:59Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "wz-0fe6b159f502",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-22",
+      "title": "索马里最高法院撤回针对总统哈桑·谢赫·马哈茂德延长任期无效的判决。",
+      "url": "https://somaliatoday.com/politics/somalias-supreme-court-overturns-ruling-on-presidents-term-2026-12-22/",
+      "via": [
+        [
+          "Somalia Today",
+          "https://somaliatoday.com/politics/somalias-supreme-court-overturns-ruling-on-presidents-term-2026-12-22/"
+        ]
+      ],
+      "seen": "2026-12-23T23:14:32Z",
       "k": "2026-12-22T12:00:00Z"
     },
     {
@@ -820,6 +1178,21 @@
       "k": "2026-12-22T12:00:00Z"
     },
     {
+      "id": "un_en-b96d32e84c1c",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-22T12:00:00Z",
+      "d": "2026-12-22",
+      "title": "UN80: What’s changed, what’s next and why UN reform matters",
+      "sum": "As the UN80 Initiative reaches the end of its initial phase, Under-Secretary-General for Policy Guy Ryder reflects on efforts to make the UN more efficient, improve cooperation across the system and lay the groundwork…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169052",
+      "seen": "2026-12-23T23:14:32Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
       "id": "un_en-aa1da4cbcadd",
       "src": "un_en",
       "lang": "en",
@@ -874,7 +1247,7 @@
       "t": "2026-12-22T12:00:00Z",
       "d": "2026-12-22",
       "title": "Catherine Pollard: A career behind the scenes at the United Nations",
-      "sum": "Catherine Pollard, a veteran UN official with decades of experience in the Organization, has been recommended by the UN Security Council to serve as caretaker Secretary-General, a position that would make her the first…",
+      "sum": "Catherine Pollard, a veteran official with nearly four decades of experience inside the United Nations, has made history by becoming the first woman to lead the Organization.",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169057",
       "seen": "2026-12-23T02:35:42Z",
       "k": "2026-12-22T12:00:00Z"
@@ -2065,14 +2438,14 @@
       "k": "2026-12-20T13:32:04Z"
     },
     {
-      "id": "wz-d554af85f6bc",
+      "id": "wz-f272785a6ab6",
       "src": "wiki_zh",
       "lang": "zh",
       "cat": [
         "hot"
       ],
       "d": "2026-12-20",
-      "title": "中国上海市实行包含网约车的出租汽车新政",
+      "title": "中国上海市实行包含网约车的出租汽车新政。",
       "url": "https://www.jfdaily.com/staticsg/res/html/web/newsDetail.html?id=1235684",
       "via": [
         [
@@ -2335,6 +2708,25 @@
       "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
       "seen": "2026-12-19T18:37:08Z",
       "k": "2026-12-19T18:37:08Z"
+    },
+    {
+      "id": "wz-f4ad84f27f3e",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-19",
+      "title": "陈杰任世界人工智能合作组织秘书长。",
+      "url": "https://www.zaobao.com.sg/en/news/china/wang-yi-calls-joint-efforts-build-ai-safety-guardrails-and-prevent-unchecked-development-and",
+      "via": [
+        [
+          "www.zaobao.com.sg",
+          "https://www.zaobao.com.sg/en/news/china/wang-yi-calls-joint-efforts-build-ai-safety-guardrails-and-prevent-unchecked-development-and"
+        ]
+      ],
+      "seen": "2026-12-23T23:14:32Z",
+      "k": "2026-12-19T12:00:00Z"
     },
     {
       "id": "wz-d1af3e304c79",
