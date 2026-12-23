@@ -1,97 +1,97 @@
 {
-  "updated": "2026-12-22T22:10:41Z",
+  "updated": "2026-12-23T02:35:42Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 45,
-      "at": "2026-12-22T22:10:41Z",
-      "last_ok": "2026-12-22T22:10:41Z"
+      "n": 36,
+      "at": "2026-12-23T02:35:42Z",
+      "last_ok": "2026-12-23T02:35:42Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-22T22:10:41Z",
-      "last_ok": "2026-12-22T22:10:41Z"
+      "at": "2026-12-23T02:35:42Z",
+      "last_ok": "2026-12-23T02:35:42Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-22T22:10:41Z",
-      "last_ok": "2026-12-22T22:10:41Z"
+      "at": "2026-12-23T02:35:42Z",
+      "last_ok": "2026-12-23T02:35:42Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-22T22:10:41Z",
-      "last_ok": "2026-12-22T22:10:41Z"
+      "at": "2026-12-23T02:35:42Z",
+      "last_ok": "2026-12-23T02:35:42Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-22T22:10:41Z",
-      "last_ok": "2026-12-22T22:10:41Z"
+      "at": "2026-12-23T02:35:42Z",
+      "last_ok": "2026-12-23T02:35:42Z"
     },
     "boj": {
       "ok": true,
-      "n": 5,
-      "at": "2026-12-22T22:10:41Z",
-      "last_ok": "2026-12-22T22:10:41Z"
+      "n": 6,
+      "at": "2026-12-23T02:35:42Z",
+      "last_ok": "2026-12-23T02:35:42Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-22T22:10:41Z",
-      "last_ok": "2026-12-22T22:10:41Z"
+      "at": "2026-12-23T02:35:42Z",
+      "last_ok": "2026-12-23T02:35:42Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-22T22:10:41Z",
-      "last_ok": "2026-12-22T22:10:41Z"
+      "at": "2026-12-23T02:35:42Z",
+      "last_ok": "2026-12-23T02:35:42Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-22T22:10:41Z",
-      "last_ok": "2026-12-22T22:10:41Z"
+      "at": "2026-12-23T02:35:42Z",
+      "last_ok": "2026-12-23T02:35:42Z"
     },
     "boe": {
       "ok": true,
-      "n": 26,
-      "at": "2026-12-22T22:10:41Z",
-      "last_ok": "2026-12-22T22:10:41Z"
+      "n": 25,
+      "at": "2026-12-23T02:35:42Z",
+      "last_ok": "2026-12-23T02:35:42Z"
     },
     "boc": {
       "ok": true,
-      "n": 4,
-      "at": "2026-12-22T22:10:41Z",
-      "last_ok": "2026-12-22T22:10:41Z"
+      "n": 3,
+      "at": "2026-12-23T02:35:42Z",
+      "last_ok": "2026-12-23T02:35:42Z"
     },
     "rbnz": {
       "ok": true,
-      "n": 10,
-      "at": "2026-12-22T22:10:41Z",
-      "last_ok": "2026-12-22T22:10:41Z"
+      "n": 9,
+      "at": "2026-12-23T02:35:42Z",
+      "last_ok": "2026-12-23T02:35:42Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-22T22:10:41Z",
-      "last_ok": "2026-12-22T22:10:41Z"
+      "at": "2026-12-23T02:35:42Z",
+      "last_ok": "2026-12-23T02:35:42Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-22T22:10:41Z",
-      "last_ok": "2026-12-22T22:10:41Z"
+      "at": "2026-12-23T02:35:42Z",
+      "last_ok": "2026-12-23T02:35:42Z"
     },
     "wto": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-22T22:10:41Z",
-      "last_ok": "2026-12-22T22:10:41Z"
+      "at": "2026-12-23T02:35:42Z",
+      "last_ok": "2026-12-23T02:35:42Z"
     }
   },
   "items": [
@@ -114,6 +114,67 @@
       "url": "rates.html",
       "seen": "2026-12-21T02:20:14Z",
       "k": "2026-12-23T12:00:00Z"
+    },
+    {
+      "id": "boj-1db5c4d0e276",
+      "src": "boj",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "JP",
+      "t": "2026-12-22T23:50:00Z",
+      "d": "2026-12-22",
+      "title": "Minutes of the Monetary Policy Meeting on October 29 and 30, 2026",
+      "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g261030.pdf",
+      "seen": "2026-12-23T02:35:42Z",
+      "k": "2026-12-22T23:50:00Z"
+    },
+    {
+      "id": "we-dee191c0ed16",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-22",
+      "title": "The death toll from the explosions at an explosives manufacturing plant in Barič, Belgrade, Serbia, earlier this month increases to 20 after more people die from their injuries in the hospital.",
+      "url": "https://www.aa.com.tr/en/europe/death-toll-from-factory-explosions-in-serbia-rises-to-20/4167210",
+      "via": [
+        [
+          "AA",
+          "https://www.aa.com.tr/en/europe/death-toll-from-factory-explosions-in-serbia-rises-to-20/4167210"
+        ]
+      ],
+      "topic": "2026 Barič explosions",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bari%C4%8D_explosions",
+      "seen": "2026-12-22T22:10:41Z",
+      "k": "2026-12-22T22:10:41Z"
+    },
+    {
+      "id": "we-b857b971b801",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-22",
+      "title": "At least 23 people are killed and several others are still missing following a landslide in Puno Department, Peru. This comes five days after another mudslide killed at least 25 people in Huancavelica Department.",
+      "url": "https://www.bbc.com/news/articles/c8755641ylxeo",
+      "via": [
+        [
+          "BBC News",
+          "https://www.bbc.com/news/articles/c8755641ylxeo"
+        ],
+        [
+          "UPI",
+          "https://www.upi.com/Top_News/World-News/2026/12/22/1341797967657/"
+        ]
+      ],
+      "seen": "2026-12-22T22:10:41Z",
+      "k": "2026-12-22T22:10:41Z"
     },
     {
       "id": "we-a9c2128a2b10",
@@ -139,31 +200,7 @@
       "k": "2026-12-22T22:10:41Z"
     },
     {
-      "id": "we-9973e9ed3e16",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-22",
-      "title": "At least 23 people are killed and several others are still missing following a landslide in Puno Department of Peru. This comes five days after another mudslide killed at least 25 people in Huancavelica Department.",
-      "url": "https://www.bbc.com/news/articles/c8755641ylxeo",
-      "via": [
-        [
-          "BBC News",
-          "https://www.bbc.com/news/articles/c8755641ylxeo"
-        ],
-        [
-          "UPI",
-          "https://www.upi.com/Top_News/World-News/2026/12/22/1341797967657/"
-        ]
-      ],
-      "seen": "2026-12-22T22:10:41Z",
-      "k": "2026-12-22T22:10:41Z"
-    },
-    {
-      "id": "we-60790581990c",
+      "id": "we-708a657f11b1",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -171,7 +208,7 @@
       ],
       "sec": "science",
       "d": "2026-12-22",
-      "title": "SpaceX Starship lands Flight 16 at the Boca Chica spaceport in Texas, United States, successfully by propulsive landing tower catch, marking the first ever fully recovered superheavy rocket mission.",
+      "title": "SpaceX Starship lands Flight 16 at the Boca Chica spaceport in Texas, United States, successfully by propulsive landing tower catch, marking the first fully recovered superheavy rocket mission.",
       "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt",
       "via": [
         [
@@ -183,24 +220,29 @@
       "k": "2026-12-22T22:10:41Z"
     },
     {
-      "id": "we-3c78eb9403d9",
+      "id": "we-6c4c073b2d12",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
-        "hot"
+        "hot",
+        "politics"
       ],
-      "sec": "disaster",
+      "sec": "conflict",
       "d": "2026-12-22",
-      "title": "The death toll from the explosions at an explsoives manufacturing plant in Barič, Belgrade, Serbia, earlier this month increases to 20 after more people die from their injuries in the hospital.",
-      "url": "https://www.aa.com.tr/en/europe/death-toll-from-factory-explosions-in-serbia-rises-to-20/4167210",
+      "title": "The Gaza Health Ministry announces that Israeli attacks killed nine Palestinians and injured 32 others in the Gaza Strip over the past 24 hours, while three Palestinians are killed in a missile strike launched by a drone on a car in Gaza City.",
+      "url": "https://www.aa.com.tr/en/middle-east/gaza-death-toll-from-israeli-war-nears-75-000-as-9-more-palestinians-killed/4167240",
       "via": [
         [
           "AA",
-          "https://www.aa.com.tr/en/europe/death-toll-from-factory-explosions-in-serbia-rises-to-20/4167210"
+          "https://www.aa.com.tr/en/middle-east/gaza-death-toll-from-israeli-war-nears-75-000-as-9-more-palestinians-killed/4167240"
+        ],
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/22/drone-strike-kills-three-in-central-gaza"
         ]
       ],
-      "topic": "2026 Barič explosions",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bari%C4%8D_explosions",
+      "topic": "Middle Eastern crisis · Gaza war · Israeli bombing of the Gaza Strip, Israeli war crimes",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-22T22:10:41Z",
       "k": "2026-12-22T22:10:41Z"
     },
@@ -242,35 +284,8 @@
           "https://www.dawn.com/news/2053047"
         ]
       ],
-      "topic": "Gaza war · Mass detentions in the Gaza war",
-      "topic_url": "https://en.wikipedia.org/wiki/Gaza_war",
-      "seen": "2026-12-22T22:10:41Z",
-      "k": "2026-12-22T22:10:41Z"
-    },
-    {
-      "id": "we-0d631865305e",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-22",
-      "title": "The Gaza Health Ministry announced that Israeli attacks killed nine Palestinians and injured 32 others in the Gaza Strip over the past 24 hours, while three Palestinians are killed in a missile strike launched by a drone on a car in Gaza City.",
-      "url": "https://www.aa.com.tr/en/middle-east/gaza-death-toll-from-israeli-war-nears-75-000-as-9-more-palestinians-killed/4167240",
-      "via": [
-        [
-          "AA",
-          "https://www.aa.com.tr/en/middle-east/gaza-death-toll-from-israeli-war-nears-75-000-as-9-more-palestinians-killed/4167240"
-        ],
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/22/drone-strike-kills-three-in-central-gaza"
-        ]
-      ],
-      "topic": "Gaza war · Israeli bombing of the Gaza Strip, Israeli war crimes",
-      "topic_url": "https://en.wikipedia.org/wiki/Gaza_war",
+      "topic": "Middle Eastern crisis · Gaza war · Mass detentions in the Gaza war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-22T22:10:41Z",
       "k": "2026-12-22T22:10:41Z"
     },
@@ -374,6 +389,205 @@
       "k": "2026-12-22T17:04:41Z"
     },
     {
+      "id": "we-f413b4b14de9",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-22",
+      "title": "Unidentified armed men attack a Nigerien National Guard outpost in Sanam, Tillabéri, killing 13 members and wounding 20 others.",
+      "url": "https://apnews.com/article/niger-soldiers-killed-attack-fab7f1520d4fab4ec10b2575ddfdab03",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/niger-soldiers-killed-attack-fab7f1520d4fab4ec10b2575ddfdab03"
+        ]
+      ],
+      "topic": "Islamist insurgency in Niger",
+      "topic_url": "https://en.wikipedia.org/wiki/Islamist_insurgency_in_Niger",
+      "seen": "2026-12-23T02:35:42Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "we-bd685531fd74",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-22",
+      "title": "The provincial court in Pattaya, Thailand, sentences two Thai men to life in prison for killing three members of a Thai family and two Russian siblings in Chonburi province in July.",
+      "url": "https://apnews.com/article/crime-murder-russian-pattaya-thailand-79dc8f90e0014a5e4296b08aae693e6d",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/crime-murder-russian-pattaya-thailand-79dc8f90e0014a5e4296b08aae693e6d"
+        ]
+      ],
+      "topic": "Killings of Diana and Roman Nazimova",
+      "topic_url": "https://en.wikipedia.org/wiki/Killings_of_Diana_and_Roman_Nazimova",
+      "seen": "2026-12-23T02:35:42Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "we-aa381f44db49",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "sports",
+      "d": "2026-12-22",
+      "title": "The National Basketball Association approves an expansion team in Las Vegas, U.S., to an ownership group led by Nancy Walton Laurie and her husband Bill, to begin play in the 2029–30 season.",
+      "url": "https://www.afp.com/en/nba-approves-las-vegas-expansion-franchise-tip-2029",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/nba-approves-las-vegas-expansion-franchise-tip-2029"
+        ]
+      ],
+      "seen": "2026-12-23T02:35:42Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "we-8e61ce8ed97d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-22",
+      "title": "At least 17 people are killed and 30 are wounded by an attack in the Bani Al Harith district of Sanaa, in the Houthi-controlled territory of Yemen. The Houthis accuse Saudi Arabia of the attack; Yemen's internationally-recognized government accuses the Houthis.",
+      "url": "https://www.reuters.com/world/middle-east/attack-sanaa-kills-17-houthis-saudi-backed-yemeni-government-trade-blame-2026-12-22/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/middle-east/attack-sanaa-kills-17-houthis-saudi-backed-yemeni-government-trade-blame-2026-12-22/"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-23T02:35:42Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "we-670cc1b6b2a0",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-22",
+      "title": "Serbian authorities detain Belgrade mayor Aleksandar Šapić on allegations of corruption and abuse of office after he failed to fully disclose his property and provided false information after becoming mayor.",
+      "url": "https://apnews.com/article/serbia-corruption-arrests-belgrade-mayor-811ab89e1beb3c33eec36cf8ef1bbb23",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/serbia-corruption-arrests-belgrade-mayor-811ab89e1beb3c33eec36cf8ef1bbb23"
+        ]
+      ],
+      "seen": "2026-12-23T02:35:42Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "un_zh-d00ca12893d4",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-22T12:00:00Z",
+      "d": "2026-12-22",
+      "title": "联合国呼吁筹集46亿美元 向巴勒斯坦被占领土300万人提供援助",
+      "sum": "联合国及其人道主义合作伙伴12月22日发布《2027年巴勒斯坦被占领土人道主义需求与应对计划》，呼吁筹集46亿美元，为加沙地带和约旦河西岸（包括东耶路撒冷）300万最脆弱人群提供援助和保护服务。其中，40亿美元将用于支持加沙地带210万居民。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143401",
+      "seen": "2026-12-23T02:35:42Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "un_zh-8e4ba758ab75",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-22T12:00:00Z",
+      "d": "2026-12-22",
+      "title": "联大就秘书长任命程序后续步骤举行非正式会议 呼吁确保领导层平稳过渡",
+      "sum": "联合国大会周二举行关于秘书长任命程序后续步骤的非正式全体会议。联大主席拉赫曼表示，大会需要在确保联合国领导层连续性的同时，维护秘书长甄选和任命程序的完整性，并确保会员国有充分时间审议安理会的建议。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143399",
+      "seen": "2026-12-23T02:35:42Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "un_zh-2932ca9d5a8e",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-22T12:00:00Z",
+      "d": "2026-12-22",
+      "title": "强厄尔尼诺现象预计明年1月达到峰值 影响将持续至2027年",
+      "sum": "世界气象组织周二发布最新季节性气候预报指出，一场异常强烈的厄尔尼诺现象预计将在2027年1月左右达到峰值，随后逐渐减弱，但对全球气候的影响将持续至2027年，多个地区仍将面临干旱、水资源短缺、高温、强降雨和洪涝风险。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143400",
+      "seen": "2026-12-23T02:35:42Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "un_zh-254f0b28f39b",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-22T12:00:00Z",
+      "d": "2026-12-22",
+      "title": "凯瑟琳·波拉德：在联合国幕后工作的职业生涯",
+      "sum": "凯瑟琳·波拉德是一位在联合国拥有数十年工作经验的资深官员，她已被安理会推荐担任代理秘书长；如果获得联合国大会任命，她将成为首位领导联合国的女性。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143403",
+      "seen": "2026-12-23T02:35:42Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "un_zh-04d4583f7b51",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-22T12:00:00Z",
+      "d": "2026-12-22",
+      "title": "联合国警告乌克兰平民和儿童面临日益严重的袭击威胁",
+      "sum": "联合国乌克兰人权监测团和联合国儿童基金会周二警告称，俄罗斯武装部队持续加剧对乌克兰的袭击，导致平民和儿童伤亡增加。在前线城市扎波罗热，居民日常出行受到严重影响，数万名儿童被迫在地下避难所学习和生活。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143402",
+      "seen": "2026-12-23T02:35:42Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "un_en-f26ce2293ff7",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-22T12:00:00Z",
+      "d": "2026-12-22",
+      "title": "World News in Brief: UN aid reaches 95 million people in 2026,Yemen displacement could double, DR Congo Ebola response disrupted",
+      "sum": "The UN and its partners reached 95 million people with life-saving support in 2026 despite deep cuts to aid – proof, UN relief chief Tom Fletcher said on Tuesday, that coordination, local partners and pooled funds…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169058",
+      "seen": "2026-12-23T02:35:42Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
       "id": "un_en-aa1da4cbcadd",
       "src": "un_en",
       "lang": "en",
@@ -401,6 +615,36 @@
       "sum": "As 2026 comes to an end, the super El Niño phenomenon is approaching its peak before gradually weakening, the World Meteorological Organization (WMO) announced on Tuesday.",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169045",
       "seen": "2026-12-22T17:04:41Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "un_en-566f2c62cbd6",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-22T12:00:00Z",
+      "d": "2026-12-22",
+      "title": "Childhood goes underground in Ukraine as fifth Christmas of full-scale war nears",
+      "sum": "Relentless attacks are forcing hundreds of thousands of children in Ukraine to spend more of their childhood underground, where they learn, sleep and in some cases undergo surgery, the UN children’s agency (UNICEF)…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169054",
+      "seen": "2026-12-23T02:35:42Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "un_en-035eab082e58",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-22T12:00:00Z",
+      "d": "2026-12-22",
+      "title": "Catherine Pollard: A career behind the scenes at the United Nations",
+      "sum": "Catherine Pollard, a veteran UN official with decades of experience in the Organization, has been recommended by the UN Security Council to serve as caretaker Secretary-General, a position that would make her the first…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169057",
+      "seen": "2026-12-23T02:35:42Z",
       "k": "2026-12-22T12:00:00Z"
     },
     {
@@ -631,6 +875,26 @@
         ]
       ],
       "seen": "2026-12-22T09:09:55Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "wz-9a586d7ea314",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-21",
+      "title": "美国国会一致通过一项收紧先进芯片出口管制的法案。",
+      "url": "https://www.bbc.com/zhongwen/articles/c5vgg3lnp8m2o/simp",
+      "via": [
+        [
+          "BBC News 中文",
+          "https://www.bbc.com/zhongwen/articles/c5vgg3lnp8m2o/simp"
+        ]
+      ],
+      "seen": "2026-12-23T02:35:42Z",
       "k": "2026-12-21T12:00:00Z"
     },
     {
@@ -4724,813 +4988,6 @@
       "url": "https://www.wto.org/english/tratop_e/tpr_e/tpr_usa_16dec26_e.htm",
       "seen": "2026-12-16T16:33:59Z",
       "k": "2026-12-16T00:00:00Z"
-    },
-    {
-      "id": "we-e91584a3126c",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-15",
-      "title": "Twenty-eight people are injured, including two critically, in a fire at a high-rise apartment building in Jerusalem, Israel.",
-      "url": "https://www.timesofisrael.com/blaze-erupts-at-jerusalem-high-rise-trapping-dozens-inside-2-people-seriously-hurt/",
-      "via": [
-        [
-          "The Times of Israel",
-          "https://www.timesofisrael.com/blaze-erupts-at-jerusalem-high-rise-trapping-dozens-inside-2-people-seriously-hurt/"
-        ]
-      ],
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "we-d8b4016a44b8",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-15",
-      "title": "The casualty toll for the earthquake in Ningxia and Gansu, China, increases to 62 people killed and over 150 others injured.",
-      "url": "https://hongkongfp.com/2026/12/15/earthquake-kills-62-injures-almost-150-in-chinas-freezing-northwest/",
-      "via": [
-        [
-          "AFP via Hong Kong Free Press",
-          "https://hongkongfp.com/2026/12/15/earthquake-kills-62-injures-almost-150-in-chinas-freezing-northwest/"
-        ],
-        [
-          "Reuters",
-          "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/"
-        ]
-      ],
-      "topic": "2026 Huining earthquake",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Huining_earthquake",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "we-7f71d0a23ab7",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-15",
-      "title": "The Philippine anti-graft court convicts detained businesswoman Janet Lim-Napoles, four of her employees, and four former officials of the Department of Agrarian Reform of 97 counts of malversation and 97 counts of graft, and sentences them to prison terms of up to 40 years in relation to the illegal disbursement of Malampaya funds in 2009.",
-      "url": "https://www.gmanetwork.com/news/topstories/nation/1012725/napoles-8-others-found-guilty-in-p900-m-malampaya-fund-misuse/story/",
-      "via": [
-        [
-          "GMA News",
-          "https://www.gmanetwork.com/news/topstories/nation/1012725/napoles-8-others-found-guilty-in-p900-m-malampaya-fund-misuse/story/"
-        ]
-      ],
-      "topic": "Corruption in the Philippines",
-      "topic_url": "https://en.wikipedia.org/wiki/Corruption_in_the_Philippines",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "we-58a801672bf0",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-15",
-      "title": "Officials in Sudan report that military drone strikes hit a training camp of the Rapid Support Forces outside Nyala, South Darfur, on weekend, killing at least 160 people and injuring about 200 others.",
-      "url": "https://apnews.com/article/sudan-military-drone-strikes-paramilitary-camp-darfur-c1a1013a6eb0f48e6e70d7c9fe85d3e2",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/sudan-military-drone-strikes-paramilitary-camp-darfur-c1a1013a6eb0f48e6e70d7c9fe85d3e2"
-        ]
-      ],
-      "topic": "Sudanese civil war · Darfur campaign",
-      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "mkt-fc5e32a5dc9f",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-15",
-      "title": "KOSPI大跌 2.4%，收 5,010",
-      "title_en": "KOSPI falls 2.4%, closing at 5,010",
-      "url": "stocks.html?s=%5EKS11",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "bis-ed288ce76d39",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-15",
-      "title": "Soledad Núñez: Banking sector resilience and risks to financial stability",
-      "sum": "Speech by Ms Soledad Núñez, Deputy Governor of the Bank of Spain, at the 9th Banking Forum, organised by elEconomista.es, Madrid, 20 November 2026.",
-      "url": "https://www.bis.org/speeches/20261215-banking-sector-resilience-and-risks-financial-stability",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "bis-ec1d39cb9206",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-15",
-      "title": "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
-      "sum": "Opening remarks by Mr Frank Elderson, Member of the Executive Board of the European Central Bank and Vice-Chair of the Supervisory Board of the European Central Bank, at the Grand Continent Summit, Aosta, 9 December…",
-      "url": "https://www.bis.org/speeches/20261215-bank-resilience-age-ai-and-emerging-risks-cryptography",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "bis-e2dbfd95e684",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-15",
-      "title": "Jameel Ahmad: Keynote address - Standard Chartered Bank’s Annual Global Research Briefing",
-      "sum": "Keynote address by Mr Jameel Ahmad, Governor of the State Bank of Pakistan, at Standard Chartered Bank’s Annual Global Research Briefing, Karachi, 18 November 2026.",
-      "url": "https://www.bis.org/speeches/20261215-keynote-address-standard-chartered-banks-annual-global-research-briefing",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "bis-e0a8a6dbad22",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-15",
-      "title": "Claudia Buch: The future of money and finance in Europe",
-      "sum": "Opening remarks by Prof Claudia Buch, Chair of the Supervisory Board of the European Central Bank, for a panel discussion at the CEPR (Centre for Economic Policy Research) Paris Symposium, Paris, 7 December 2026.",
-      "url": "https://www.bis.org/speeches/20261215-future-money-and-finance-europe",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "bis-dfcd93816df8",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-15",
-      "title": "Phil Mnisi: The Central Bank of Eswatini Foreign Exchange Support and Retail Bond Programmes",
-      "sum": "Remarks by Mr Phil Mnisi, Governor of the Central Bank of Eswatini, at the launch of the Central Bank of Eswatini Foreign Exchange Support and Retail Bond Programmes, Ezulwini, 27 November 2026.",
-      "url": "https://www.bis.org/speeches/20261215-central-bank-eswatini-foreign-exchange-support-and-retail-bond-programmes",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "bis-d8021a9df6fe",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-15",
-      "title": "Rashad Cassim: Remarks at the Annual Financial Markets Cocktail Function",
-      "sum": "Opening remarks by Mr Rashad Cassim, Deputy Governor of the South African Reserve Bank, at the Annual Financial Markets Cocktail Function, Johannesburg, 1 December 2026.",
-      "url": "https://www.bis.org/speeches/20261215-remarks-annual-financial-markets-cocktail-function",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "bis-c9b59c6876e6",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-15",
-      "title": "Dr Priscilla Muthoora Thakoor: Address - AfricaNenda Foundation SIIPS 2026 Report launch",
-      "sum": "Address by Dr Priscilla Muthoora Thakoor, Governor of the Bank of Mauritius, at the AfricaNenda Foundation SIIPS 2026 Report launch, Balaclava, 19 November 2026.",
-      "url": "https://www.bis.org/speeches/20261215-address-africanenda-foundation-siips-2026-report-launch",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "bis-bfe7ffa64d02",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-15",
-      "title": "Swaminathan J: A supervisory perspective on innovation, resilience and public trust",
-      "sum": "Keynote Address by Mr Shri Swaminathan J, Deputy Governor of the Reserve Bank of India, at the Microsoft Asia Financial Services AI Innovation and Regulatory Summit, Singapore, 20 November 2026.",
-      "url": "https://www.bis.org/speeches/20261215-supervisory-perspective-innovation-resilience-and-public-trust",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "bis-a72102302fe3",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-15",
-      "title": "Lisa D Cook: Continuous improvement in financial stability analysis",
-      "sum": "Speech by Ms Lisa D Cook, Member of the Board of Governors of the Federal Reserve System, at the New York Association for Business Economics, New York City, 11 December 2026.",
-      "url": "https://www.bis.org/speeches/20261215-continuous-improvement-financial-stability-analysis",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "bis-9da0258223bf",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-15",
-      "title": "Darryl Chan: Opening remarks - 16th workshop on exchange rates",
-      "sum": "Opening remarks by Mr Darryl Chan, Deputy Chief Executive of the Hong Kong Monetary Authority, at the16th workshop on exchange rates, Hong Kong, 10 December 2026.",
-      "url": "https://www.bis.org/speeches/20261215-opening-remarks-16th-workshop-exchange-rates",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "bis-95a2d5c1b102",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-15",
-      "title": "Tiff Macklem: Monetary Policy Decision",
-      "sum": "Opening statement by Mr Tiff Macklem, Governor of the Bank of Canada and Ms Carolyn Rogers, Senior Deputy Governor of the Bank of Canada, at the press conference following the monetary policy decision, Ottawa, Ontario…",
-      "url": "https://www.bis.org/speeches/20261215-monetary-policy-decision",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "bis-5b0f61991f1f",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-15",
-      "title": "Martin Schlegel: Introductory remarks by the Governing Board, Swiss National Bank news conference",
-      "sum": "Introductory remarks by Mr Martin Schlegel, Chairman of the Governing Board of the SNB, Mr Antoine Martin, Vice Chairman of the Governing Board of the SNB, and Ms Petra Tschudin, Member of the Governing Board of the…",
-      "url": "https://www.bis.org/speeches/20261215-introductory-remarks-governing-board-swiss-national-bank-news-conference",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "bis-370616670ebd",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-15",
-      "title": "Sergio Nicoletti Altimari: From knowledge to innovation - the role of finance",
-      "sum": "Welcome address by Mr Sergio Nicoletti Altimari, Deputy Governor of the Bank of Italy, at the Bank of Italy - Centre for Economic Policy Research (CEPR) - Einaudi Institute for Economics and Finance (EIEF) conference on…",
-      "url": "https://www.bis.org/speeches/20261215-knowledge-innovation-role-finance",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "bis-3185e1ef66cf",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-15",
-      "title": "Andrew Bailey: Modernising UK financial markets - from experimentation to adoption",
-      "sum": "Speech by Mr Andrew Bailey, Governor of the Bank of England, at the UK Policy Series \"The roadmap to rokenised markets\", London, 7 December 2026.",
-      "url": "https://www.bis.org/speeches/20261215-modernising-uk-financial-markets-experimentation-adoption",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T19:44:12Z"
-    },
-    {
-      "id": "wz-94833529bde2",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-15",
-      "title": "伊戈尔·多迪克（英语：Igor Dodik）任塞族共和国总理。",
-      "url": "https://www.slobodnaevropa.org/a/republika-srpska-skupstina-predsjednik-vlade/33920127.html",
-      "via": [
-        [
-          "Radio Slobodna Evropa",
-          "https://www.slobodnaevropa.org/a/republika-srpska-skupstina-predsjednik-vlade/33920127.html"
-        ]
-      ],
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "we-fcc9cb242710",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-15",
-      "title": "The ancestral home of National Citizen Party leader Sarjis Alam is set on fire using petrol and gunpowder in Atwari Upazila, Panchagarh District.",
-      "url": "https://www.tbsnews.net/bangladesh/arson-attack-targets-ncp-leader-sarjis-alams-family-home-panchagarh-1633716",
-      "via": [
-        [
-          "The Business Standard",
-          "https://www.tbsnews.net/bangladesh/arson-attack-targets-ncp-leader-sarjis-alams-family-home-panchagarh-1633716"
-        ]
-      ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "we-ea2451751d0f",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-15",
-      "title": "A Romanian immigrant residing in Norway is arrested in connection to the killing of 62-year-old Norwegian politician and local councillor Leif Tore Haukås, who was a member of the anti-immigration Progress Party.",
-      "url": "https://www.aftenposten.no/norge/i/QrxxW8/leif-tore-haukaas-62-ble-drept-i-sveio-bekrefter-politiet/",
-      "via": [
-        [
-          "Aftenposten in Norwegian",
-          "https://www.aftenposten.no/norge/i/QrxxW8/leif-tore-haukaas-62-ble-drept-i-sveio-bekrefter-politiet/"
-        ]
-      ],
-      "topic": "Killing of Leif Tore Haukås",
-      "topic_url": "https://en.wikipedia.org/wiki/Killing_of_Leif_Tore_Hauk%C3%A5s",
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "we-e9f65235a608",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-15",
-      "title": "Seven suspected migrants, including six Ethiopians and a Zambian, are found drowned in the Zambezi River in Kazungula, Zambia, near the border with Botswana.",
-      "url": "https://www.independent.co.uk/news/world/africa/zambia-border-botswana-migrants-deaths-b3103203.html",
-      "via": [
-        [
-          "The Independent",
-          "https://www.independent.co.uk/news/world/africa/zambia-border-botswana-migrants-deaths-b3103203.html"
-        ]
-      ],
-      "topic": "Intra-African migration",
-      "topic_url": "https://en.wikipedia.org/wiki/Intra-African_migration",
-      "seen": "2026-12-16T00:32:03Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "we-9863cb0cf2d7",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-15",
-      "title": "A Russian ballistic missile strikes Kyiv, Ukraine, killing seven people and wounding 20 others.",
-      "url": "https://www.reuters.com/world/kyiv-mayor-says-four-killed-three-injured-russian-attack-capital-2026-12-15/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/kyiv-mayor-says-four-killed-three-injured-russian-attack-capital-2026-12-15/"
-        ],
-        [
-          "The Kyiv Independent",
-          "https://kyivindependent.com/russian-ballistic-missiles-slam-kyiv-in-massive-attack-as-prisoner-exchange-underway/"
-        ]
-      ],
-      "topic": "Russo-Ukrainian war · Kyiv strikes",
-      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
-      "seen": "2026-12-16T16:33:59Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "we-8a9c9f59f0b1",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-15",
-      "title": "Russia and Ukraine conduct a prisoner exchange of 500 prisoners of war in Gomel, Belarus, as part of the first stage of the largest prisoner exchange in the war's history, involving 3,404 prisoners in total.",
-      "url": "https://apnews.com/article/russia-ukraine-belarus-prisoner-exchange-80cd80e16240f05f9f13f17ba5768142",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/russia-ukraine-belarus-prisoner-exchange-80cd80e16240f05f9f13f17ba5768142"
-        ]
-      ],
-      "topic": "Russo-Ukrainian war · Prisoners of war in the Russo-Ukrainian war",
-      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
-      "seen": "2026-12-16T00:32:03Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "we-733558545dd9",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-15",
-      "title": "Three petrol bombs are hurled at the ancestral home of Bangladesh Nationalist Party MP S. M. Rafiqul Islam in Sreepur Upazila, Gazipur District, Bangladesh.",
-      "url": "https://www.tbsnews.net/bangladesh/petrol-bombs-hurled-gazipur-3-mps-ancestral-home-1633966",
-      "via": [
-        [
-          "The Business Standard",
-          "https://www.tbsnews.net/bangladesh/petrol-bombs-hurled-gazipur-3-mps-ancestral-home-1633966"
-        ]
-      ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "we-319a2b19027d",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-15",
-      "title": "Seven bodies are recovered from a coal mine in Asansol, West Bengal, India, bringing the death toll from the Sunday explosion to eight. Rescue operation is ongoing for more than 50 miners remained trapped.",
-      "url": "https://www.reuters.com/world/asia-pacific/india-coal-mine-blast-death-toll-rises-8-army-joins-rescue-effort-2026-12-16/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/asia-pacific/india-coal-mine-blast-death-toll-rises-8-army-joins-rescue-effort-2026-12-16/"
-        ]
-      ],
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "we-162401927c3e",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "health",
-      "d": "2026-12-15",
-      "title": "The number of dead sea turtles recovered across Romblon, Philippines, rises to 143. Moreover, six others are reported found in Oriental Mindoro and three in Masbate.",
-      "url": "https://www.abs-cbn.com/news/regions/2026/12/15/sea-turtle-death-toll-in-romblon-rises-to-143-congress-moves-to-probe-mass-mortality-2144",
-      "via": [
-        [
-          "ABS-CBN News",
-          "https://www.abs-cbn.com/news/regions/2026/12/15/sea-turtle-death-toll-in-romblon-rises-to-143-congress-moves-to-probe-mass-mortality-2144"
-        ]
-      ],
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "we-1494945e6517",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-15",
-      "title": "The Cuban government announces presidential pardons for 709 prisoners under an agreement with Vatican City. Human rights organization Cubalex confirms the release of 14 people imprisoned for political reasons or participation in anti-government demonstrations.",
-      "url": "https://www.afp.com/en/cuba-pardons-over-700-prisoners-including-political-detainees",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/cuba-pardons-over-700-prisoners-including-political-detainees"
-        ]
-      ],
-      "topic": "Human rights in Cuba, Cuba–Holy See relations",
-      "topic_url": "https://en.wikipedia.org/wiki/Human_rights_in_Cuba",
-      "seen": "2026-12-16T21:50:23Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "we-00ebc3b03163",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-15",
-      "title": "Prosecutors in the U.S. state of Minnesota charge the U.S. Customs and Border Protection officer accused of killing Alex Pretti in Minneapolis.",
-      "url": "https://www.theguardian.com/us-news/2026/dec/15/alex-pretti-jesus-ochoa-charge-murder",
-      "via": [
-        [
-          "The Guardian",
-          "https://www.theguardian.com/us-news/2026/dec/15/alex-pretti-jesus-ochoa-charge-murder"
-        ]
-      ],
-      "topic": "Killing of Alex Pretti",
-      "topic_url": "https://en.wikipedia.org/wiki/Killing_of_Alex_Pretti",
-      "seen": "2026-12-17T02:33:49Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "un_zh-fbf225f35c98",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-15T12:00:00Z",
-      "d": "2026-12-15",
-      "title": "联合国呼吁加强青年参与和平进程 赋予青年实质性决策权",
-      "sum": "联合国人口基金执行主任、主管青年事务助理秘书长以及政治和建设和平事务助理秘书长周二在安理会关于“青年、和平与安全”问题的通报会上表示，青年在预防冲突、调解争端和维护和平方面发挥着重要作用，但其参与尚未充分转化为决策影响力。他们呼吁各国加强青年参与、保护和资金支持，让青年成为建设和平的合作伙伴。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143367",
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "un_zh-e8c3d74e8a67",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-15T12:00:00Z",
-      "d": "2026-12-15",
-      "title": "【专题报道】“安全不能等待”：聚焦人工智能安全 三大科技巨头在联合国发声",
-      "sum": "在各国代表准备迎接明年5月第二届全球人工智能治理对话之际，一场题为“负责任的人工智能：一场属于所有人的变革”的非正式会议在联合国举行。安思哲（Anthropic)、谷歌和微软三家人工智能领域的重要企业代表出席会议，分别介绍了企业内部安全措施、AI生成内容识别技术，以及对政府监管和国际协作的政策建议。 在人工智能能力快速演进、全球治理规则仍在探索之际，科技企业如何证明自己能够负责任地开发和部署AI，正成为国际社会关注的焦点。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143369",
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "un_zh-dbd62b0b42a1",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-15T12:00:00Z",
-      "d": "2026-12-15",
-      "title": "联合国：利比亚政治僵局持续近五年，亟需推进选举和机构统一",
-      "sum": "联合国秘书长利比亚问题特别代表塔特12月15日向安理会通报利比亚局势时表示，政治分裂、经济压力和安全局势脆弱等问题持续存在。她呼吁利比亚各方推进政治进程，为举行选举和实现机构统一创造条件。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143363",
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "un_zh-a862f6e41cce",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-15T12:00:00Z",
-      "d": "2026-12-15",
-      "title": "联合国：古巴面临数十年来“最艰难的一年”",
-      "sum": "联合国驻古巴最高官员周二向记者表示，自1月份美国收紧制裁以来，古巴全境在医疗、用水和粮食方面的需求急剧增加，这可能是该国近代史上最艰难的一年。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143368",
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "un_zh-9d3b265c9cd4",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-15T12:00:00Z",
-      "d": "2026-12-15",
-      "title": "38个捐助方承诺为联合国中央应急基金2027年提供2.75亿美元",
-      "sum": "国际捐助方周二在纽约联合国总部举行的中央应急基金年度认捐活动上，承诺为该基金2027年的工作提供2.75亿美元。共有38个国家作出捐款承诺。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143365",
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "un_zh-53b4fbedfb27",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-15T12:00:00Z",
-      "d": "2026-12-15",
-      "title": "独立调查委员会：俄罗斯在乌克兰被占领区强行推行俄式教育，构成危害人类罪",
-      "sum": "联合国乌克兰问题独立国际调查委员会周二发布报告指出，俄罗斯当局在乌克兰被占领区强行推行俄罗斯教育体系，包括爱国主义和军事教育，严重剥夺乌克兰儿童接受尊重其文化认同、语言和民族价值观教育的基本权利。委员会认定，俄罗斯联邦犯下了“迫害”这一危害人类罪。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143364",
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "un_zh-2318df88b18e",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-15T12:00:00Z",
-      "d": "2026-12-15",
-      "title": "联大主席呼吁加强人工智能全球治理 确保发展成果惠及所有国家",
-      "sum": "联合国大会主席拉赫曼周二在联大关于“负责任的人工智能：属于所有人的变革”非正式全体会议开幕致辞中指出，人工智能正在改变经济、公共服务、科学和信息传播方式，但其发展成果和风险分配极不均衡。他呼吁国际社会加强合作，弥合人工智能能力差距，建立共同安全保障，确保所有国家和人民从中受益。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143366",
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "un_zh-15b3ed356efb",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-15T12:00:00Z",
-      "d": "2026-12-15",
-      "title": "全球互联网论坛在内罗毕召开，联合国呼吁建立包容性的人工智能治理机制",
-      "sum": "本周，互联网的建设者、管理者以及生活持续受到互联网影响的人们齐聚肯尼亚首都，旨在人工智能带来的机遇与威胁并存的背景下，共同塑造一个具有韧性的全球数字未来。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143362",
-      "seen": "2026-12-16T12:33:14Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "un_en-fea75f1925ef",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-15T12:00:00Z",
-      "d": "2026-12-15",
-      "title": "Child homicide rates in Latin America and Caribbean triple global average",
-      "sum": "Homicide rates among children and adolescents in Latin America and the Caribbean are over three times the global average as armed violence shatters young lives across the region, the UN Children’s Fund (UNICEF) said in…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169003",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "un_en-fb7a80f0f79d",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-15T12:00:00Z",
-      "d": "2026-12-15",
-      "title": "Be ‘clear-eyed’ about AI risks, embrace opportunities: General Assembly President",
-      "sum": "Artificial intelligence (AI) has immense potential to accelerate development, but growing inequalities in access and mounting safety concerns threaten to undermine its benefits, the UN General Assembly heard on Tuesday.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169009",
-      "seen": "2026-12-16T00:32:03Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "un_en-b7578e258396",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-15T12:00:00Z",
-      "d": "2026-12-15",
-      "title": "Security Council LIVE: Young peacebuilders need a seat at the table, funding and protection",
-      "sum": "Eleven years after the Security Council first recognised that young people have a vital part to play in building lasting peace, ambassadors are meeting in New York Tuesday to take stock. There has been real progress…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169008",
-      "seen": "2026-12-16T00:32:03Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "un_en-7989503265fd",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-15T12:00:00Z",
-      "d": "2026-12-15",
-      "title": "Occupied Ukraine: Russia used schools to erode children’s identity, UN inquiry finds",
-      "sum": "Russia forced its school curriculum – including patriotic and military education – on Ukrainian children in occupied areas of the country, committing the crime against humanity of persecution, an independent UN inquiry…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169007",
-      "seen": "2026-12-16T00:32:03Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "un_en-78e4c841f965",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-15T12:00:00Z",
-      "d": "2026-12-15",
-      "title": "Cuba facing its ‘most difficult year’ in decades",
-      "sum": "Health, water and food needs across Cuba have grown dramatically since US sanctions were tightened in January, in what may be the most difficult year in the country’s recent history, the UN’s top official there told…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169010",
-      "seen": "2026-12-16T00:32:03Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "un_en-17e16517abd1",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-15T12:00:00Z",
-      "d": "2026-12-15",
-      "title": "AI is outpacing the rules, UN chief warns as global internet forum opens in Nairobi",
-      "sum": "The people who build or govern the internet and those whose lives continue to be shaped by it have gathered in the Kenyan capital this week to help forge a resilient global digital future amid the promise and threat of…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169005",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "un_en-0707ddef85d8",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-15T12:00:00Z",
-      "d": "2026-12-15",
-      "title": "Security Council LIVE: ‘Libya must not become an arena for external conflict’",
-      "sum": "Libya’s long-stalled path to elections opened up in August, when rival blocs signed a UN-brokered deal for presidential and parliamentary polls under a unified government within two years. The country’s de facto upper…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169006",
-      "seen": "2026-12-15T19:44:12Z",
-      "k": "2026-12-15T12:00:00Z"
-    },
-    {
-      "id": "mkt-day-98d913d8ee19",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-15",
-      "title": "市场一览（12 月 15 日收盘）：标普 500 6,893（−1.3%）；纳斯达克 23,106（−0.9%）；欧洲斯托克 50 6,008（−1.1%）；上证指数 3,622（−0.1%）；恒生指数 21,957（−0.8%）；日经 225 58,198（−0.8%）；KOSPI 5,010（−2.4%）；黄金 $3,624（−2.4%）；布伦特原油 $101.36（+6.5%）；澳元 0.6401 美元（−0.64%）；美元 / 人民币 6.7118；美国 10 年期国债 4.84%（−2 基点）",
-      "title_en": "Markets at the close (15 Dec): S&P 500 6,893 (−1.3%); Nasdaq 23,106 (−0.9%); Euro Stoxx 50 6,008 (−1.1%); Shanghai Composite 3,622 (−0.1%); Hang Seng 21,957 (−0.8%); Nikkei 225 58,198 (−0.8%); KOSPI 5,010 (−2.4%); gold $3,624 (−2.4%); Brent $101.36 (+6.5%); AUD/USD 0.6401 (−0.64%); USD/CNY 6.7118; US 10-year yield 4.84% (−2 bp)",
-      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
-      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
-      "url": "stocks.html",
-      "seen": "2026-12-16T16:33:59Z",
-      "k": "2026-12-15T12:00:00Z"
     },
     {
       "id": "snb-8489bab5fdfb",
