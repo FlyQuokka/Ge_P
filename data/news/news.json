@@ -1,97 +1,97 @@
 {
-  "updated": "2026-12-23T02:35:42Z",
+  "updated": "2026-12-23T10:26:23Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 36,
-      "at": "2026-12-23T02:35:42Z",
-      "last_ok": "2026-12-23T02:35:42Z"
+      "n": 41,
+      "at": "2026-12-23T10:26:23Z",
+      "last_ok": "2026-12-23T10:26:23Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 26,
-      "at": "2026-12-23T02:35:42Z",
-      "last_ok": "2026-12-23T02:35:42Z"
+      "n": 27,
+      "at": "2026-12-23T10:26:23Z",
+      "last_ok": "2026-12-23T10:26:23Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-23T02:35:42Z",
-      "last_ok": "2026-12-23T02:35:42Z"
+      "at": "2026-12-23T10:26:23Z",
+      "last_ok": "2026-12-23T10:26:23Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-23T02:35:42Z",
-      "last_ok": "2026-12-23T02:35:42Z"
+      "at": "2026-12-23T10:26:23Z",
+      "last_ok": "2026-12-23T10:26:23Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-23T02:35:42Z",
-      "last_ok": "2026-12-23T02:35:42Z"
+      "at": "2026-12-23T10:26:23Z",
+      "last_ok": "2026-12-23T10:26:23Z"
     },
     "boj": {
       "ok": true,
       "n": 6,
-      "at": "2026-12-23T02:35:42Z",
-      "last_ok": "2026-12-23T02:35:42Z"
+      "at": "2026-12-23T10:26:23Z",
+      "last_ok": "2026-12-23T10:26:23Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-23T02:35:42Z",
-      "last_ok": "2026-12-23T02:35:42Z"
+      "at": "2026-12-23T10:26:23Z",
+      "last_ok": "2026-12-23T10:26:23Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-23T02:35:42Z",
-      "last_ok": "2026-12-23T02:35:42Z"
+      "at": "2026-12-23T10:26:23Z",
+      "last_ok": "2026-12-23T10:26:23Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-23T02:35:42Z",
-      "last_ok": "2026-12-23T02:35:42Z"
+      "at": "2026-12-23T10:26:23Z",
+      "last_ok": "2026-12-23T10:26:23Z"
     },
     "boe": {
       "ok": true,
       "n": 25,
-      "at": "2026-12-23T02:35:42Z",
-      "last_ok": "2026-12-23T02:35:42Z"
+      "at": "2026-12-23T10:26:23Z",
+      "last_ok": "2026-12-23T10:26:23Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-23T02:35:42Z",
-      "last_ok": "2026-12-23T02:35:42Z"
+      "at": "2026-12-23T10:26:23Z",
+      "last_ok": "2026-12-23T10:26:23Z"
     },
     "rbnz": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-23T02:35:42Z",
-      "last_ok": "2026-12-23T02:35:42Z"
+      "at": "2026-12-23T10:26:23Z",
+      "last_ok": "2026-12-23T10:26:23Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-23T02:35:42Z",
-      "last_ok": "2026-12-23T02:35:42Z"
+      "at": "2026-12-23T10:26:23Z",
+      "last_ok": "2026-12-23T10:26:23Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-23T02:35:42Z",
-      "last_ok": "2026-12-23T02:35:42Z"
+      "at": "2026-12-23T10:26:23Z",
+      "last_ok": "2026-12-23T10:26:23Z"
     },
     "wto": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-23T02:35:42Z",
-      "last_ok": "2026-12-23T02:35:42Z"
+      "at": "2026-12-23T10:26:23Z",
+      "last_ok": "2026-12-23T10:26:23Z"
     }
   },
   "items": [
@@ -114,6 +114,29 @@
       "url": "rates.html",
       "seen": "2026-12-21T02:20:14Z",
       "k": "2026-12-23T12:00:00Z"
+    },
+    {
+      "id": "we-ddb3887cffb2",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-23",
+      "title": "The Philippine Congress confirms senator Tito Sotto as vice president, succeeding Sara Duterte who was convicted by impeachment and removed from office.",
+      "url": "https://www.reuters.com/world/asia-pacific/philippine-congress-approves-vicente-sotto-vice-president-2026-12-23/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/asia-pacific/philippine-congress-approves-vicente-sotto-vice-president-2026-12-23/"
+        ]
+      ],
+      "topic": "2026 Philippine vice presidential confirmation",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Philippine_vice_presidential_confirmation",
+      "seen": "2026-12-23T10:26:23Z",
+      "k": "2026-12-23T10:26:23Z"
     },
     {
       "id": "boj-1db5c4d0e276",
@@ -389,7 +412,7 @@
       "k": "2026-12-22T17:04:41Z"
     },
     {
-      "id": "we-f413b4b14de9",
+      "id": "we-edd01b241181",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -398,17 +421,17 @@
       ],
       "sec": "conflict",
       "d": "2026-12-22",
-      "title": "Unidentified armed men attack a Nigerien National Guard outpost in Sanam, Tillabéri, killing 13 members and wounding 20 others.",
-      "url": "https://apnews.com/article/niger-soldiers-killed-attack-fab7f1520d4fab4ec10b2575ddfdab03",
+      "title": "Around 20 people are killed in clashes in South Sudan's Warrap state.",
+      "url": "https://www.newarab.com/news/south-sudan-clashes-kill-least-20-warrap-state",
       "via": [
         [
-          "AP",
-          "https://apnews.com/article/niger-soldiers-killed-attack-fab7f1520d4fab4ec10b2575ddfdab03"
+          "The New Arab",
+          "https://www.newarab.com/news/south-sudan-clashes-kill-least-20-warrap-state"
         ]
       ],
-      "topic": "Islamist insurgency in Niger",
-      "topic_url": "https://en.wikipedia.org/wiki/Islamist_insurgency_in_Niger",
-      "seen": "2026-12-23T02:35:42Z",
+      "topic": "Ethnic violence in South Sudan",
+      "topic_url": "https://en.wikipedia.org/wiki/Ethnic_violence_in_South_Sudan",
+      "seen": "2026-12-23T10:26:23Z",
       "k": "2026-12-22T12:00:00Z"
     },
     {
@@ -434,7 +457,7 @@
       "k": "2026-12-22T12:00:00Z"
     },
     {
-      "id": "we-aa381f44db49",
+      "id": "we-b151110509fa",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -442,7 +465,7 @@
       ],
       "sec": "sports",
       "d": "2026-12-22",
-      "title": "The National Basketball Association approves an expansion team in Las Vegas, U.S., to an ownership group led by Nancy Walton Laurie and her husband Bill, to begin play in the 2029–30 season.",
+      "title": "The National Basketball Association approves an expansion team in Las Vegas, Nevada, U.S., to an ownership group led by Nancy Walton Laurie and her husband Bill, to begin play in the 2029–30 season.",
       "url": "https://www.afp.com/en/nba-approves-las-vegas-expansion-franchise-tip-2029",
       "via": [
         [
@@ -450,6 +473,8 @@
           "https://www.afp.com/en/nba-approves-las-vegas-expansion-franchise-tip-2029"
         ]
       ],
+      "topic": "Expansion of the NBA",
+      "topic_url": "https://en.wikipedia.org/wiki/Expansion_of_the_NBA",
       "seen": "2026-12-23T02:35:42Z",
       "k": "2026-12-22T12:00:00Z"
     },
@@ -477,6 +502,26 @@
       "k": "2026-12-22T12:00:00Z"
     },
     {
+      "id": "we-75733756020c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-22",
+      "title": "Eighteen people are killed meanwhile 22 others are injured after a passenger bus catches fire along National Route 6, near Fana, Mali.",
+      "url": "https://amap.ml/2026/12/22/dioila-18-morts-et-22-blesses-dans-un-accident-de-la-circulation-a-fana/",
+      "via": [
+        [
+          "AMAP",
+          "https://amap.ml/2026/12/22/dioila-18-morts-et-22-blesses-dans-un-accident-de-la-circulation-a-fana/"
+        ]
+      ],
+      "seen": "2026-12-23T10:26:23Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
       "id": "we-670cc1b6b2a0",
       "src": "wiki_en",
       "lang": "en",
@@ -494,6 +539,52 @@
         ]
       ],
       "seen": "2026-12-23T02:35:42Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "we-1e3c6885a1d1",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-22",
+      "title": "Fourteen insurgents are killed in an airstrike in Adamawa State, Nigeria conducted by state forces as part of the Hadin Kai counterterrorism operation.",
+      "url": "https://punchng.com/troops-repel-terrorist-attack-kill-14-in-adamawa/",
+      "via": [
+        [
+          "PunchNG",
+          "https://punchng.com/troops-repel-terrorist-attack-kill-14-in-adamawa/"
+        ]
+      ],
+      "topic": "Boko Haram insurgency",
+      "topic_url": "https://en.wikipedia.org/wiki/Boko_Haram_insurgency",
+      "seen": "2026-12-23T10:26:23Z",
+      "k": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "we-18aafd82ba04",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-22",
+      "title": "At least six people are injured and multiple shops, houses, and a clinic are set on fire during clashes between Awami League and Bangladesh Nationalist Party supporters in Uzirpur Upazila, Barishal District, Bangladesh.",
+      "url": "https://www.thedailystar.net/news/news/crowd-gopalganjs-kotalipara-attacks-shops-barishals-uzirpur-4367296",
+      "via": [
+        [
+          "The Daily Star",
+          "https://www.thedailystar.net/news/news/crowd-gopalganjs-kotalipara-attacks-shops-barishals-uzirpur-4367296"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-23T10:26:23Z",
       "k": "2026-12-22T12:00:00Z"
     },
     {
@@ -1239,6 +1330,29 @@
       "k": "2026-12-21T12:00:00Z"
     },
     {
+      "id": "we-1bdc81d1706e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-21",
+      "title": "Ukraine announces the recapture of three villages and 100 square kilometers of territory from Russian-occupied areas of the Donetsk and Luhansk oblasts, as part of the fifth stage of \"Operation Vivaldi\". Ukraine also claims that the operation eliminated more than 5,000 Russian troops.",
+      "url": "https://kyivindependent.com/ukraine-retakes-another-100-square-kilometers-in-donbas-eliminates-over-5-000-russian-troops-in-operation-vivaldi-military-says/",
+      "via": [
+        [
+          "Kyiv Independent",
+          "https://kyivindependent.com/ukraine-retakes-another-100-square-kilometers-in-donbas-eliminates-over-5-000-russian-troops-in-operation-vivaldi-military-says/"
+        ]
+      ],
+      "topic": "Russo-Ukrainian war",
+      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
+      "seen": "2026-12-23T10:26:23Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
       "id": "we-0a7b83b4dbed",
       "src": "wiki_en",
       "lang": "en",
@@ -1776,6 +1890,26 @@
       "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
       "seen": "2026-12-20T13:32:04Z",
       "k": "2026-12-20T13:32:04Z"
+    },
+    {
+      "id": "wz-b16eeef6adbe",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-20",
+      "title": "几内亚举行首届参议院议员选举。",
+      "url": "https://www.reuters.com/world/africa/guineas-doumbouya-tightens-grip-power-allies-sweep-senate-vote-2026-12-22/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/africa/guineas-doumbouya-tightens-grip-power-allies-sweep-senate-vote-2026-12-22/"
+        ]
+      ],
+      "seen": "2026-12-23T10:26:23Z",
+      "k": "2026-12-20T12:00:00Z"
     },
     {
       "id": "wz-768f4d1fe881",
