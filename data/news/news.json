@@ -1,100 +1,137 @@
 {
-  "updated": "2026-12-24T23:36:06Z",
+  "updated": "2026-12-25T06:27:15Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 51,
-      "at": "2026-12-24T23:36:06Z",
-      "last_ok": "2026-12-24T23:36:06Z"
+      "n": 32,
+      "at": "2026-12-25T06:27:15Z",
+      "last_ok": "2026-12-25T06:27:15Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 29,
-      "at": "2026-12-24T23:36:06Z",
-      "last_ok": "2026-12-24T23:36:06Z"
+      "n": 22,
+      "at": "2026-12-25T06:27:15Z",
+      "last_ok": "2026-12-25T06:27:15Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-24T23:36:06Z",
-      "last_ok": "2026-12-24T23:36:06Z"
+      "at": "2026-12-25T06:27:15Z",
+      "last_ok": "2026-12-25T06:27:15Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-24T23:36:06Z",
-      "last_ok": "2026-12-24T23:36:06Z"
+      "at": "2026-12-25T06:27:15Z",
+      "last_ok": "2026-12-25T06:27:15Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-24T23:36:06Z",
-      "last_ok": "2026-12-24T23:36:06Z"
+      "at": "2026-12-25T06:27:15Z",
+      "last_ok": "2026-12-25T06:27:15Z"
     },
     "boj": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-24T23:36:06Z",
-      "last_ok": "2026-12-24T23:36:06Z"
+      "at": "2026-12-25T06:27:15Z",
+      "last_ok": "2026-12-25T06:27:15Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-24T23:36:06Z",
-      "last_ok": "2026-12-24T23:36:06Z"
+      "at": "2026-12-25T06:27:15Z",
+      "last_ok": "2026-12-25T06:27:15Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-24T23:36:06Z",
-      "last_ok": "2026-12-24T23:36:06Z"
+      "at": "2026-12-25T06:27:15Z",
+      "last_ok": "2026-12-25T06:27:15Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-24T23:36:06Z",
-      "last_ok": "2026-12-24T23:36:06Z"
+      "at": "2026-12-25T06:27:15Z",
+      "last_ok": "2026-12-25T06:27:15Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-24T23:36:06Z",
-      "last_ok": "2026-12-24T23:36:06Z"
+      "at": "2026-12-25T06:27:15Z",
+      "last_ok": "2026-12-25T06:27:15Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-24T23:36:06Z",
-      "last_ok": "2026-12-24T23:36:06Z"
+      "at": "2026-12-25T06:27:15Z",
+      "last_ok": "2026-12-25T06:27:15Z"
     },
     "rbnz": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-24T23:36:06Z",
-      "last_ok": "2026-12-24T23:36:06Z"
+      "at": "2026-12-25T06:27:15Z",
+      "last_ok": "2026-12-25T06:27:15Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-24T23:36:06Z",
-      "last_ok": "2026-12-24T23:36:06Z"
+      "at": "2026-12-25T06:27:15Z",
+      "last_ok": "2026-12-25T06:27:15Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-24T23:36:06Z",
-      "last_ok": "2026-12-24T23:36:06Z"
+      "at": "2026-12-25T06:27:15Z",
+      "last_ok": "2026-12-25T06:27:15Z"
     },
     "wto": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-24T23:36:06Z",
-      "last_ok": "2026-12-24T23:36:06Z"
+      "at": "2026-12-25T06:27:15Z",
+      "last_ok": "2026-12-25T06:27:15Z"
     }
   },
   "items": [
+    {
+      "id": "un_zh-17c4f94efc3b",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-25T12:00:00Z",
+      "d": "2026-12-25",
+      "title": "【子午播报】2026年12月25日",
+      "sum": "纽约时间零点，北京时间13点，欢迎收看《联合国子午播报》。本期节目您将看到，联大任命圭亚那人波拉德为代理秘书长，波拉德宣誓成为联合国首位女性领导人；新年将至，古特雷斯发出了一份沉重的假期呼吁；子午聚焦：勇气和行动照亮流离失所者之路。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143414",
+      "seen": "2026-12-25T06:27:15Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "we-e01846ce4ada",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-25",
+      "title": "A state of emergency is declared in Christchurch and neighbouring Selwyn District in New Zealand as a bushfire threatens the town of West Melton, burning through 2,300 hectares and destroying homes.",
+      "url": "https://www.1news.co.nz/2026/12/25/homes-destroyed-as-blaze-continues-to-burn-in-canterbury/",
+      "via": [
+        [
+          "One News New Zealand",
+          "https://www.1news.co.nz/2026/12/25/homes-destroyed-as-blaze-continues-to-burn-in-canterbury/"
+        ]
+      ],
+      "topic": "Wildfires in 2026",
+      "topic_url": "https://en.wikipedia.org/wiki/Wildfires_in_2026",
+      "seen": "2026-12-25T06:27:15Z",
+      "k": "2026-12-25T06:27:15Z"
+    },
     {
       "id": "we-f3f0bb14efab",
       "src": "wiki_en",
@@ -104,7 +141,7 @@
       ],
       "sec": "law",
       "d": "2026-12-24",
-      "title": "The district court in Amsterdam, Netherlands, bans sales of Meta smart glasses in the country over privacy concerns and prohibits the company from using recordings of Dutch residents to train artificial intelligence (AI) models.",
+      "title": "The district court in Amsterdam, Netherlands, bans sales of Meta smart glasses in the country over privacy concerns and prohibits the company from using recordings of Dutch residents to train artificial intelligence models.",
       "url": "https://edition.cnn.com/2026/12/24/europe/dutch-court-meta-smart-glasses-intl",
       "via": [
         [
@@ -293,6 +330,81 @@
       ],
       "seen": "2026-12-24T23:36:06Z",
       "k": "2026-12-24T23:36:06Z"
+    },
+    {
+      "id": "un_zh-f2e736c0ce0a",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-24T12:00:00Z",
+      "d": "2026-12-24",
+      "title": "人权高专呼吁美国停止驱逐索马里难民计划",
+      "sum": "联合国人权事务高级专员蒂尔克周四就美国政府计划遣返尚未获得永久居留权的索马里难民发表评论，呼吁美国停止实施这一计划，并遵守国际人权法和难民法规定的义务。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143410",
+      "seen": "2026-12-25T06:27:15Z",
+      "k": "2026-12-24T12:00:00Z"
+    },
+    {
+      "id": "un_zh-af9e2c95f012",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-24T12:00:00Z",
+      "d": "2026-12-24",
+      "title": "世卫组织审议新疆三例中东呼吸综合征病例",
+      "sum": "针对近期中国新疆乌鲁木齐发现三例经实验室确诊的中东呼吸综合征病例，世界卫生组织病毒进化技术咨询小组周三审议了最新科学证据，并呼吁加强中亚地区病毒监测。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143409",
+      "seen": "2026-12-25T06:27:15Z",
+      "k": "2026-12-24T12:00:00Z"
+    },
+    {
+      "id": "un_zh-6b5d2d88cc66",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-24T12:00:00Z",
+      "d": "2026-12-24",
+      "title": "网络犯罪威胁日益加剧，联合国敦促各国批准《打击网络犯罪公约》",
+      "sum": "联合国毒品和犯罪问题办公室周四表示，各国必须紧急提高对网络诈骗、网络招募和人口贩运危害的认识，并加强合作以应对这些跨境威胁。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143411",
+      "seen": "2026-12-25T06:27:15Z",
+      "k": "2026-12-24T12:00:00Z"
+    },
+    {
+      "id": "un_zh-66fc5c85ceb2",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-24T12:00:00Z",
+      "d": "2026-12-24",
+      "title": "联合国人权专家呼吁推动种族正义结构性变革",
+      "sum": "联合国人权事务副高级专员阿瓦·达博在日内瓦举行的人权理事会第63届会议上表示，实现种族正义需要一场范式转变。她警告说，在一些机构、法律和政策框架遭到削弱之际，部分有权势的领导人正在助长种族主义。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143412",
+      "seen": "2026-12-25T06:27:15Z",
+      "k": "2026-12-24T12:00:00Z"
+    },
+    {
+      "id": "un_zh-1e2f8c62763d",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-24T12:00:00Z",
+      "d": "2026-12-24",
+      "title": "让圣诞奇迹照亮乌克兰前线社区",
+      "sum": "在乌克兰赫尔松州的马拉·谢斯特尼亚村，五名孩子给圣尼古拉斯写了信。他们除了希望收到心仪的玩具，还提出了一个任何父母都无法满足的愿望：希望战争早日结束，让他们不再生活在恐惧之中。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143413",
+      "seen": "2026-12-25T06:27:15Z",
+      "k": "2026-12-24T12:00:00Z"
     },
     {
       "id": "un_en-e970f73067ac",
@@ -4400,94 +4512,6 @@
       "k": "2026-12-18T00:00:00Z"
     },
     {
-      "id": "we-bfd14a79736f",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-17",
-      "title": "British prime minister Andy Burnham announces his proposal to replace the 700-year-old unelected House of Lords with an elected senate.",
-      "url": "https://www.bbc.com/news/articles/c50mddrpy3j4o",
-      "via": [
-        [
-          "BBC News",
-          "https://www.bbc.com/news/articles/c50mddrpy3j4o"
-        ],
-        [
-          "CNN",
-          "https://www.cnn.com/2026/12/17/uk/britain-house-of-lords-replaced-senate-intl"
-        ]
-      ],
-      "topic": "Electoral reform in the United Kingdom · Proposed replacement of the House of Lords",
-      "topic_url": "https://en.wikipedia.org/wiki/Electoral_reform_in_the_United_Kingdom",
-      "seen": "2026-12-17T21:20:51Z",
-      "k": "2026-12-17T21:20:51Z"
-    },
-    {
-      "id": "wz-934f862f2977",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-17",
-      "title": "英国首相安迪·伯纳姆提出废除现行英国上议院，改为民选的参议院。",
-      "url": "https://www.bbc.com/news/live/c6n4e8gd77yrt",
-      "via": [
-        [
-          "BBC News",
-          "https://www.bbc.com/news/live/c6n4e8gd77yrt"
-        ]
-      ],
-      "seen": "2026-12-17T16:42:45Z",
-      "k": "2026-12-17T16:42:45Z"
-    },
-    {
-      "id": "wz-7668f448f658",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-17",
-      "title": "菲律宾参议院以15票支持、4票反对和1人缺席通过对莎拉·杜特尔特的弹劾案，正式免除其副总统职务。",
-      "url": "https://www.bbc.co.uk/news/live/cq4gny03l7xxt?at_campaign=Social_Flow&at_medium=social&at_format=link&at_ptr_name=twitter&at_link_id=99F6A8F4-F9F8-11F1-9C08-FF3CA091D2F3&at_bbc_team=editorial&at_link_origin=BBCBreaking&at_campaign_type=owned&at_link_type=web_link",
-      "via": [
-        [
-          "bbc.co.uk",
-          "https://www.bbc.co.uk/news/live/cq4gny03l7xxt?at_campaign=Social_Flow&at_medium=social&at_format=link&at_ptr_name=twitter&at_link_id=99F6A8F4-F9F8-11F1-9C08-FF3CA091D2F3&at_bbc_team=editorial&at_link_origin=BBCBreaking&at_campaign_type=owned&at_link_type=web_link"
-        ]
-      ],
-      "seen": "2026-12-17T16:42:45Z",
-      "k": "2026-12-17T16:42:45Z"
-    },
-    {
-      "id": "we-e4b5106040ff",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "finance"
-      ],
-      "sec": "business",
-      "d": "2026-12-17",
-      "title": "British variety store Poundland is rescued from closure in a last-minute deal preventing the closure of all its stores in the United Kingdom and Ireland and the loss of around 10,500 jobs. The Gordon Brothers confirm that Poundland was bought from them by Blackburn-based businessman Mohmed Salim Ismail Patel, co-founder of the Adhan property group.",
-      "url": "https://www.bbc.co.uk/news/articles/cwkgrxjz08gmo",
-      "via": [
-        [
-          "BBC News",
-          "https://www.bbc.co.uk/news/articles/cwkgrxjz08gmo"
-        ]
-      ],
-      "seen": "2026-12-17T16:42:45Z",
-      "k": "2026-12-17T16:42:45Z"
-    },
-    {
       "id": "boe-92426dad69cd",
       "src": "boe",
       "lang": "en",
@@ -4534,646 +4558,6 @@
       "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
       "seen": "2026-12-17T16:42:45Z",
       "k": "2026-12-17T13:15:00Z"
-    },
-    {
-      "id": "wz-fb3306999838",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-17",
-      "title": "中国乌鲁木齐市确诊3例中东呼吸综合征病例。",
-      "url": "https://www.news.cn/local/20261218/c267bac2a95741d99bda1964f1a50ee4/c.html",
-      "via": [
-        [
-          "www.news.cn",
-          "https://www.news.cn/local/20261218/c267bac2a95741d99bda1964f1a50ee4/c.html"
-        ]
-      ],
-      "seen": "2026-12-18T19:01:12Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "wz-a88d74479bd7",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-17",
-      "title": "中国国务院食安办对黑龙江哈尔滨屠宰销售濒死猪肉事件查处挂牌督办。",
-      "url": "https://www.xinhuanet.com/food/20261218/db78970e234142f7a6cb26f7f2646765/c.html",
-      "via": [
-        [
-          "www.xinhuanet.com",
-          "https://www.xinhuanet.com/food/20261218/db78970e234142f7a6cb26f7f2646765/c.html"
-        ]
-      ],
-      "seen": "2026-12-19T14:21:05Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "wz-8f54d1c96990",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-17",
-      "title": "杰玛·阿里亚斯-瓦斯克斯（英语：Gemma Arias-Vasquez）任直布罗陀首席部长。",
-      "url": "https://www.euronews.com/2026/12/17/gemma-arias-vasquez-becomes-gibraltars-first-female-chief-minister",
-      "via": [
-        [
-          "euronews",
-          "https://www.euronews.com/2026/12/17/gemma-arias-vasquez-becomes-gibraltars-first-female-chief-minister"
-        ]
-      ],
-      "seen": "2026-12-18T14:01:47Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "wz-6dfcbbaa8ebe",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-17",
-      "title": "美国参众两院以多数推翻了唐纳德·特朗普总统对一项法案的否决，该法案要求公开更多杰弗里·爱泼斯坦相关档案。",
-      "url": "https://www.bbc.com/zhongwen/articles/ck9q8832wzpro/simp",
-      "via": [
-        [
-          "BBC News 中文",
-          "https://www.bbc.com/zhongwen/articles/ck9q8832wzpro/simp"
-        ]
-      ],
-      "seen": "2026-12-18T19:01:12Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "we-fa1f34ee39b2",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-17",
-      "title": "At least 30 people, including seven with gunshot wounds, are injured when Awami League supporters clash with security forces while marching toward a police station in Zajira Upazila, Shariatpur District, Bangladesh, amid exchanges of gunfire and more than 100 crude bomb explosions.",
-      "url": "https://www.nationalheraldindia.com/international/bangladesh-30-injured-in-clashes-between-awami-league-security-forces",
-      "via": [
-        [
-          "National Herald",
-          "https://www.nationalheraldindia.com/international/bangladesh-30-injured-in-clashes-between-awami-league-security-forces"
-        ]
-      ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-18T14:01:47Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "we-ef15ed6eaab4",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "intl",
-      "d": "2026-12-17",
-      "title": "A U.S. official says some Cuban leaders have asked the United States for help to leave the country amid an ongoing blockade, deepening economic crisis in the country, nationwide blackouts and the threat by the U.S. government of a military invasion.",
-      "url": "https://www.france24.com/en/live-news/20261217-some-cuba-leaders-have-asked-us-for-help-to-leave-country-us-official",
-      "via": [
-        [
-          "AFP via France 24",
-          "https://www.france24.com/en/live-news/20261217-some-cuba-leaders-have-asked-us-for-help-to-leave-country-us-official"
-        ]
-      ],
-      "topic": "Cuba–United States relations · 2026 United States fuel blockade on Cuba",
-      "topic_url": "https://en.wikipedia.org/wiki/Cuba%E2%80%93United_States_relations",
-      "seen": "2026-12-18T14:01:47Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "we-dad1e410f10e",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-17",
-      "title": "A drone attack against a military outpost in Yumbo, Valle del Cauca Department, Colombia, kills one soldier and wounds three.",
-      "url": "https://www.semana.com/nacion/cali/articulo/atentado-terrorista-contra-vehiculo-del-ejercito-en-yumbo-valle-del-cauca/202615/",
-      "via": [
-        [
-          "Semana in Spanish",
-          "https://www.semana.com/nacion/cali/articulo/atentado-terrorista-contra-vehiculo-del-ejercito-en-yumbo-valle-del-cauca/202615/"
-        ]
-      ],
-      "topic": "Colombian conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Colombian_conflict",
-      "seen": "2026-12-18T00:49:19Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "we-d61c95ff2520",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "finance"
-      ],
-      "sec": "business",
-      "d": "2026-12-17",
-      "title": "Nigeria experiences a major widespread power outage across the country following the failure of its national power grid.",
-      "url": "https://apnews.com/article/nigeria-electricity-power-grid-collapse-blackout-622ef37ceca68c456f36c0c2e4c375ec",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/nigeria-electricity-power-grid-collapse-blackout-622ef37ceca68c456f36c0c2e4c375ec"
-        ]
-      ],
-      "seen": "2026-12-18T00:49:19Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "we-cdce0829682a",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-17",
-      "title": "The Woolwich Crown Court in the United Kingdom sentences two Iranian men to four and nine years in prison respectively after convicting them of spying on Iran International journalists in London to assist the Islamic Revolutionary Guard Corps.",
-      "url": "https://apnews.com/article/britain-iran-spying-tehran-sepahvand-manesh-journalists-50ed14bae827a5213a9731840204b694",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/britain-iran-spying-tehran-sepahvand-manesh-journalists-50ed14bae827a5213a9731840204b694"
-        ]
-      ],
-      "topic": "Iran–United Kingdom relations",
-      "topic_url": "https://en.wikipedia.org/wiki/Iran%E2%80%93United_Kingdom_relations",
-      "seen": "2026-12-18T00:49:19Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "we-ca86af4c9913",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-17",
-      "title": "At least 18 Palestinians are killed and over 160,000 refugee tents are damaged in flooding caused by winter storms in the Gaza Strip.",
-      "url": "https://www.aa.com.tr/en/middle-east/-gaza-storms-kill-at-least-18-palestinians-affect-over-500-000-displaced-people-officials/4162680",
-      "via": [
-        [
-          "AA",
-          "https://www.aa.com.tr/en/middle-east/-gaza-storms-kill-at-least-18-palestinians-affect-over-500-000-displaced-people-officials/4162680"
-        ]
-      ],
-      "topic": "Gaza humanitarian crisis",
-      "topic_url": "https://en.wikipedia.org/wiki/Gaza_humanitarian_crisis",
-      "seen": "2026-12-18T00:49:19Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "we-c1f7a8d371a2",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-17",
-      "title": "Iran attacks at least eight tankers transiting the Strait of Hormuz in the past 24 hours, the most in a single day since the start of the war.",
-      "url": "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
-      "via": [
-        [
-          "Al Jazeera and AFP",
-          "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · 2026 Iran war · 2026 Strait of Hormuz crisis",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-18T00:49:19Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "we-c05b0b994622",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-17",
-      "title": "Protests are held by residents in Taiz, Yemen, against the government's failure to break the siege of the city by the Houthis.",
-      "url": "https://www.thenationalnews.com/news/mena/2026/12/17/protests-in-yemens-taiz-as-un-warns-of-humanitarian-catastrophe/",
-      "via": [
-        [
-          "The National",
-          "https://www.thenationalnews.com/news/mena/2026/12/17/protests-in-yemens-taiz-as-un-warns-of-humanitarian-catastrophe/"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-18T00:49:19Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "we-b7f543c39af0",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-17",
-      "title": "The Iraqi Counter Terrorism Service seizes 181 drones and other military equipment at a warehouse in Baghdad, Iraq, amid a crackdown on Kata'ib Hezbollah and other Iran-backed Iraqi militias.",
-      "url": "https://www.iranintl.com/en/202612178860",
-      "via": [
-        [
-          "AFP via Iran International",
-          "https://www.iranintl.com/en/202612178860"
-        ]
-      ],
-      "seen": "2026-12-18T00:49:19Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "we-93ec2d8b2939",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-17",
-      "title": "Gemma Arias-Vasquez becomes the first woman chief minister of Gibraltar after the resignation of Fabian Picardo.",
-      "url": "https://www.euronews.com/2026/12/17/gemma-arias-vasquez-becomes-gibraltars-first-female-chief-minister",
-      "via": [
-        [
-          "Euronews",
-          "https://www.euronews.com/2026/12/17/gemma-arias-vasquez-becomes-gibraltars-first-female-chief-minister"
-        ]
-      ],
-      "seen": "2026-12-18T00:49:19Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "we-59d8a6179954",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-17",
-      "title": "Nineteen people are killed, including eight children, and 12 more injured during a landslide caused by heavy rain in Huancavelica, Peru.",
-      "url": "https://www.reuters.com/business/environment/least-13-dead-peru-landslide-triggered-by-heavy-rains-andean-region-2026-12-17/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/business/environment/least-13-dead-peru-landslide-triggered-by-heavy-rains-andean-region-2026-12-17/"
-        ]
-      ],
-      "topic": "2026–2027 El Niño event",
-      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
-      "seen": "2026-12-18T05:33:55Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "we-4ead35f273fe",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-17",
-      "title": "Djiboutian president Ismaïl Omar Guelleh announces that seven people are missing after the attack the previous day on the tanker Lilac, and that the navy and coast guard are conducting a search and rescue operation with the assistance of French forces in the country.",
-      "url": "https://apnews.com/article/djibouti-saudi-oil-tanker-lilac-sinking-gulf-of-aden-bab-el-mandeb-red-sea-c2cf5500fe2f465c4c482bcc134e4cfc",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/djibouti-saudi-oil-tanker-lilac-sinking-gulf-of-aden-bab-el-mandeb-red-sea-c2cf5500fe2f465c4c482bcc134e4cfc"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Red Sea crisis, Djibouti–France relations",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-18T00:49:19Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "we-3ed13ecc9bb1",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-17",
-      "title": "The Malian military announces it rescued 18 Chinese mining workers after they were abducted by an unidentified armed group from two Chinese-owned mining sites in the Bougouni Region.",
-      "url": "https://apnews.com/article/mali-chinese-hostages-armed-group-violence-0f057efa1ad9cc556b13ec84d82989c6",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/mali-chinese-hostages-armed-group-violence-0f057efa1ad9cc556b13ec84d82989c6"
-        ]
-      ],
-      "topic": "War in the Sahel, China–Mali relations",
-      "topic_url": "https://en.wikipedia.org/wiki/War_in_the_Sahel",
-      "seen": "2026-12-18T00:49:19Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "we-3aba18a9226f",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "health",
-      "d": "2026-12-17",
-      "title": "Around 150 people are hospitalized after a cholera outbreak is reported in Mozambique.",
-      "url": "https://apnews.com/article/mozambique-cholera-outbreak-water-food-2ae0262826374c7fb162fb4352fda1e0",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/mozambique-cholera-outbreak-water-food-2ae0262826374c7fb162fb4352fda1e0"
-        ]
-      ],
-      "seen": "2026-12-19T05:18:46Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "we-244f414c5d8c",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-17",
-      "title": "The United States Congress votes to override president Donald Trump's veto of the Epstein Files Transparency Act II.",
-      "url": "https://www.bbc.com/news/articles/cqj9mmre7v1mo",
-      "via": [
-        [
-          "BBC News",
-          "https://www.bbc.com/news/articles/cqj9mmre7v1mo"
-        ],
-        [
-          "The Guardian",
-          "https://www.theguardian.com/us-news/2026/dec/17/trump-veto-epstein-files-bills"
-        ]
-      ],
-      "topic": "Relationship of Donald Trump and Jeffrey Epstein",
-      "topic_url": "https://en.wikipedia.org/wiki/Relationship_of_Donald_Trump_and_Jeffrey_Epstein",
-      "seen": "2026-12-18T05:33:55Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "un_zh-e76786a122f9",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-17T12:00:00Z",
-      "d": "2026-12-17",
-      "title": "戈兰联合国阵地遭炮击致四名尼泊尔维和人员遇难 安理会及秘书长要求彻查",
-      "sum": "联合国秘书长古特雷斯周四强烈谴责前一天发生在戈兰分离区的一起袭击事件。联合国脱离接触观察员部队一处阵地遭到炮击，造成四名尼泊尔维和人员遇难、另有十一人受伤。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143376",
-      "seen": "2026-12-18T00:49:19Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "un_zh-ae0dbdd50ccd",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-17T12:00:00Z",
-      "d": "2026-12-17",
-      "title": "安理会呼吁加强追究侵害维和人员罪行责任",
-      "sum": "安理会周四举行会议，讨论追究侵害联合国维和人员罪行的责任问题。联合国政治和建设和平事务部助理秘书长什佩哈尔通报说，自1948年以来，已有1098名维和人员因恶意行为丧生，至少3299人受伤。她呼吁加强政治接触、国家司法能力和国际合作，推动肇事者受到追究。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143380",
-      "seen": "2026-12-18T05:33:55Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "un_zh-914408cafbfa",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-17T12:00:00Z",
-      "d": "2026-12-17",
-      "title": "安理会向即将离任的古特雷斯致敬",
-      "sum": "安理会周四举行会议，向即将结束任期的联合国秘书长古特雷斯致敬。会议由安理会12月轮值主席、利比里亚外交部长尼安蒂主持。安理会以鼓掌方式一致通过决议，确认古特雷斯对国际和平、安全与发展的贡献，赞赏他为解决国际问题、应对人道主义需求和促进人权所作的努力。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143379",
-      "seen": "2026-12-18T05:33:55Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "un_zh-1adbdf151c37",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-17T12:00:00Z",
-      "d": "2026-12-17",
-      "title": "也门：人权高专警告塔伊兹被围困平民面临灾难性困境",
-      "sum": "联合国人权事务高级专员蒂尔克周四警告说，被困在也门塔伊兹的平民所面临的困境已达到危机临界点。他呼吁冲突各方保护平民，重新开放通往当地的通道，包括商业交通，并确保人道主义救援畅通无阻。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143375",
-      "seen": "2026-12-17T21:20:51Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "un_zh-182035ebfaa9",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-17T12:00:00Z",
-      "d": "2026-12-17",
-      "title": "安理会聚焦巴以局势：定居点扩张与加沙人道危机引发各方关切",
-      "sum": "安理会周四举行会议，审议秘书长关于第2334号决议执行情况的季度报告。联合国助理秘书长希阿里在通报中指出，约旦河西岸包括东耶路撒冷在内的地区局势持续恶化，定居点扩张和定居者暴力不断加剧；加沙地带虽然已实施停火，但人道主义局势依然严峻。巴勒斯坦、以色列以及美国、英国、法国、俄罗斯和中国代表分别阐述了各自立场。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143377",
-      "seen": "2026-12-18T00:49:19Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "un_en-efe52a3f4d4a",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-17T12:00:00Z",
-      "d": "2026-12-17",
-      "title": "UN rights chief warns of humanitarian catastrophe in besieged Taiz",
-      "sum": "Civilians living under siege in Yemen’s Taiz City are on the brink of a humanitarian catastrophe, with one million people effectively trapped in a war zone, UN human rights chief Volker Türk warned on Thursday.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169020",
-      "seen": "2026-12-17T16:42:45Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "un_en-c731a2ed7f05",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-17T12:00:00Z",
-      "d": "2026-12-17",
-      "title": "Security Council LIVE: From Golan to Gaza, Middle East remains on edge",
-      "sum": "A day after an Israeli strike killed four UN peacekeepers and injured 11 others in the Golan, the Security Council met on Thursday to discuss the UN force that has watched over the Israel-Syria ceasefire since 1974…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169019",
-      "seen": "2026-12-17T16:42:45Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "un_en-0e5d80d0ac1f",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-17T12:00:00Z",
-      "d": "2026-12-17",
-      "title": "South Sudan: UN peacekeeping chief presses for aid access as $1.9 billion appeal launches",
-      "sum": "The UN’s top peacekeeping official has urged South Sudan’s leaders to let humanitarian aid reach people safely and unimpeded, as the UN and partners launched a $1.9 billion appeal for 2027 and new figures showed a sharp…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169023",
-      "seen": "2026-12-17T21:20:51Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "un_en-058e5c74f397",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-17T12:00:00Z",
-      "d": "2026-12-17",
-      "title": "Security Council LIVE: Bringing peacekeepers’ killers to justice",
-      "sum": "Nearly 4,500 UN peacekeepers have lost their lives in service since 1948 – four just on Wednesday due to Israeli fire in the Golan. But bringing those who deliberately target Blue Helmets to justice remains an uphill…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169024",
-      "seen": "2026-12-17T21:20:51Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "mkt-ec3ddeb0c43d",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-17",
-      "title": "恒生指数创一年新低，收 21,873",
-      "title_en": "Hang Seng hits a 52-week low, closing at 21,873",
-      "url": "stocks.html?s=%5EHSI",
-      "seen": "2026-12-18T05:33:55Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "mkt-day-6cb52715db2f",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-17",
-      "title": "市场一览（12 月 17 日收盘）：标普 500 7,197（+3.2%）；纳斯达克 24,420（+4.1%）；欧洲斯托克 50 6,051（+1.7%）；上证指数 3,616（−0.2%）；恒生指数 21,873（−0.4%）；日经 225 59,766（+3.0%）；KOSPI 5,154（+2.3%）；黄金 $3,676（+1.4%）；布伦特原油 $83.33（−1.1%）；澳元 0.6440 美元（+0.62%）；美元 / 人民币 6.7051；美国 10 年期国债 4.99%（+9 基点）",
-      "title_en": "Markets at the close (17 Dec): S&P 500 7,197 (+3.2%); Nasdaq 24,420 (+4.1%); Euro Stoxx 50 6,051 (+1.7%); Shanghai Composite 3,616 (−0.2%); Hang Seng 21,873 (−0.4%); Nikkei 225 59,766 (+3.0%); KOSPI 5,154 (+2.3%); gold $3,676 (+1.4%); Brent $83.33 (−1.1%); AUD/USD 0.6440 (+0.62%); USD/CNY 6.7051; US 10-year yield 4.99% (+9 bp)",
-      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
-      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
-      "url": "stocks.html",
-      "seen": "2026-12-18T05:33:55Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "mkt-87129a060e97",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-17",
-      "title": "日经 225大涨 3.0%，收 59,766",
-      "title_en": "Nikkei 225 jumps 3.0%, closing at 59,766",
-      "url": "stocks.html?s=%5EN225",
-      "seen": "2026-12-18T05:33:55Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "mkt-520d459415b0",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-17",
-      "title": "KOSPI大涨 2.3%，收 5,154",
-      "title_en": "KOSPI jumps 2.3%, closing at 5,154",
-      "url": "stocks.html?s=%5EKS11",
-      "seen": "2026-12-18T05:33:55Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "mkt-389d68e68ede",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-17",
-      "title": "标普 500大涨 3.2%，收 7,197",
-      "title_en": "S&P 500 jumps 3.2%, closing at 7,197",
-      "url": "stocks.html?s=%5EGSPC",
-      "seen": "2026-12-18T05:33:55Z",
-      "k": "2026-12-17T12:00:00Z"
-    },
-    {
-      "id": "mkt-141871bad177",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-17",
-      "title": "纳斯达克大涨 4.1%，收 24,420",
-      "title_en": "Nasdaq jumps 4.1%, closing at 24,420",
-      "url": "stocks.html?s=%5EIXIC",
-      "seen": "2026-12-18T05:33:55Z",
-      "k": "2026-12-17T12:00:00Z"
     },
     {
       "id": "boe-9f1bd03f87df",
@@ -5240,222 +4624,6 @@
       "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/first-deposit-takers-act-enforcement-action",
       "seen": "2026-12-18T00:49:19Z",
       "k": "2026-12-17T11:00:00Z"
-    },
-    {
-      "id": "wz-576070f148a9",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-17",
-      "title": "韩亚航空正式并入大韩航空，结束了其38年营运历史。",
-      "url": "https://world.kbs.co.kr/service/news_view.htm?lang=c&Seq_Code=91574",
-      "via": [
-        [
-          "KBS World Chinese",
-          "https://world.kbs.co.kr/service/news_view.htm?lang=c&Seq_Code=91574"
-        ]
-      ],
-      "seen": "2026-12-17T10:06:06Z",
-      "k": "2026-12-17T10:06:06Z"
-    },
-    {
-      "id": "we-935ac4c5edaf",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-17",
-      "title": "Rescuers locate fifteen more bodies inside a coal mine in Asansol, West Bengal, India, bringing the death toll from the Sunday explosion to 33.",
-      "url": "https://www.aljazeera.com/news/2026/12/17/death-toll-rises-to-33-in-india-coal-mine-explosion",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/17/death-toll-rises-to-33-in-india-coal-mine-explosion"
-        ]
-      ],
-      "topic": "2026 Kulti coal mine disaster",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Kulti_coal_mine_disaster",
-      "seen": "2026-12-17T10:06:06Z",
-      "k": "2026-12-17T10:06:06Z"
-    },
-    {
-      "id": "we-182c7c88c61c",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-17",
-      "title": "The Philippine Senate votes 15–4 with one abstention to convict vice president Sara Duterte for betrayal of public trust and culpable violation of the constitution, removing her from the position, and perpetually disqualifying her from holding public office.",
-      "url": "https://www.afp.com/en/senate-votes-oust-philippine-vp-duterte-office",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/senate-votes-oust-philippine-vp-duterte-office"
-        ],
-        [
-          "Rappler",
-          "https://www.rappler.com/philippines/vice-president-sara-duterte-convicted-impeachment-trial/"
-        ]
-      ],
-      "topic": "Impeachment trial of Sara Duterte",
-      "topic_url": "https://en.wikipedia.org/wiki/Impeachment_trial_of_Sara_Duterte",
-      "seen": "2026-12-17T10:06:06Z",
-      "k": "2026-12-17T10:06:06Z"
-    },
-    {
-      "id": "bis-e751f69d882a",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-17",
-      "title": "Eddie Yue: Welcoming remarks - Establishment Ceremony of the International Chamber of Commerce",
-      "sum": "Welcoming by Mr Eddie Yue, Chief Executive of the Hong Kong Monetary Authority, at the Establishment Ceremony of the International Chamber of Commerce (ICC) Global Trade Finance Hub, Hong Kong, 15 December 2026.",
-      "url": "https://www.bis.org/speeches/20261217-welcoming-remarks-establishment-ceremony-international-chamber-commerce",
-      "seen": "2026-12-17T10:06:06Z",
-      "k": "2026-12-17T10:06:06Z"
-    },
-    {
-      "id": "bis-dbc8509eff5c",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-17",
-      "title": "Tiff Macklem: Financial stability in the age of AI",
-      "sum": "Remarks by Mr Tiff Macklem, Governor of the Bank of Canada, to the Greater Vancouver Board of Trade, Vancouver, British Columbia, 15 December 2026.",
-      "url": "https://www.bis.org/speeches/20261217-financial-stability-age-ai",
-      "seen": "2026-12-17T10:06:06Z",
-      "k": "2026-12-17T10:06:06Z"
-    },
-    {
-      "id": "bis-d1505f3a70df",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-17",
-      "title": "Emmanuel Moulin: 60 years of the IEOM",
-      "sum": "Speech by Mr Emmanuel Moulin, Governor of the Bank of France, at Citéco, Paris, 14 December 2026.",
-      "url": "https://www.bis.org/speeches/20261217-60-years-ieom",
-      "seen": "2026-12-17T10:06:06Z",
-      "k": "2026-12-17T10:06:06Z"
-    },
-    {
-      "id": "bis-955edbd287c5",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-17",
-      "title": "Michelle W Bowman: Introductory remarks - Financial Stability Board outreach event on the Consultation Report for Regulatory and Supervisory Modernisation",
-      "sum": "Introductory remarks (via pre-recorded video) by Ms Michelle W Bowman, Vice Chair for Supervision of the Board of Governors of the Federal Reserve System, at the Financial Stability Board virtual outreach event on the…",
-      "url": "https://www.bis.org/speeches/20261217-introductory-remarks-financial-stability-board-outreach-event-consultation-report-regulatory-and-supervisory",
-      "seen": "2026-12-17T10:06:06Z",
-      "k": "2026-12-17T10:06:06Z"
-    },
-    {
-      "id": "bis-74d5ded2e61e",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-17",
-      "title": "Michelle W Bowman: Cross currents in the US economy and outlook for monetary policy",
-      "sum": "Speech by Ms Michelle W Bowman, Vice Chair for Supervision of the Board of Governors of the Federal Reserve System, at Yale CEO Summit \"Balancing innovation with ideals and integrity: evolution and revolution with…",
-      "url": "https://www.bis.org/speeches/20261217-cross-currents-us-economy-and-outlook-monetary-policy",
-      "seen": "2026-12-17T10:06:06Z",
-      "k": "2026-12-17T10:06:06Z"
-    },
-    {
-      "id": "bis-5371dd1376e4",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-17",
-      "title": "John C. Williams: Undiscovered country",
-      "sum": "Remarks by Mr John C Williams, President and Chief Executive Officer of the Federal Reserve Bank of New York, at the GIC College of Central Bankers Symposium, New York City, 15 December 2026.",
-      "url": "https://www.bis.org/speeches/20261217-undiscovered-country",
-      "seen": "2026-12-17T10:06:06Z",
-      "k": "2026-12-17T10:06:06Z"
-    },
-    {
-      "id": "bis-3d3eeebecd75",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-17",
-      "title": "Holta Zaçaj: Address - 12th meeting of the National Payment System Committee",
-      "sum": "Address by Ms Holta Zaçaj, Deputy Governor of the Bank of Albania, to the 12th meeting of the National Payment System Committee, Tirana, 15 December 2026.",
-      "url": "https://www.bis.org/speeches/20261217-address-12th-meeting-national-payment-system-committee",
-      "seen": "2026-12-17T10:06:06Z",
-      "k": "2026-12-17T10:06:06Z"
-    },
-    {
-      "id": "we-fd5c576501ff",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "finance"
-      ],
-      "sec": "business",
-      "d": "2026-12-17",
-      "title": "South Korean airline Asiana Airlines merges with Korean Air after taking its final flight.",
-      "url": "https://www3.nhk.or.jp/nhkworld/news/20261217de92778/",
-      "via": [
-        [
-          "NHK",
-          "https://www3.nhk.or.jp/nhkworld/news/20261217de92778/"
-        ],
-        [
-          "Yonhap",
-          "https://en.yna.co.kr/view/AEN20261216002551320"
-        ]
-      ],
-      "topic": "Merger of Korean Air and Asiana Airlines",
-      "topic_url": "https://en.wikipedia.org/wiki/Merger_of_Korean_Air_and_Asiana_Airlines",
-      "seen": "2026-12-17T02:33:49Z",
-      "k": "2026-12-17T02:33:49Z"
-    },
-    {
-      "id": "wto-d39db1293fab",
-      "src": "wto",
-      "lang": "en",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-17T00:00:00Z",
-      "d": "2026-12-17",
-      "title": "Panel to review additional duties imposed by the United States on products from Brazil",
-      "sum": "The Dispute Settlement Body (DSB) agreed at its meeting on 17 December to a request from Brazil for the establishment of a panel to review additional US duties on products originating in Brazil as a result of two…",
-      "url": "https://www.wto.org/english/news_e/news26_e/dsb_17dec26_587_e.htm",
-      "seen": "2026-12-17T16:42:45Z",
-      "k": "2026-12-17T00:00:00Z"
     },
     {
       "id": "boe-6df8b9ca67cf",
