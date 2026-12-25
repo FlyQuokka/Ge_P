@@ -1,100 +1,143 @@
 {
-  "updated": "2026-12-25T14:53:48Z",
+  "updated": "2026-12-25T17:10:11Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 36,
-      "at": "2026-12-25T14:53:48Z",
-      "last_ok": "2026-12-25T14:53:48Z"
+      "n": 38,
+      "at": "2026-12-25T17:10:11Z",
+      "last_ok": "2026-12-25T17:10:11Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 23,
-      "at": "2026-12-25T14:53:48Z",
-      "last_ok": "2026-12-25T14:53:48Z"
+      "at": "2026-12-25T17:10:11Z",
+      "last_ok": "2026-12-25T17:10:11Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-25T14:53:48Z",
-      "last_ok": "2026-12-25T14:53:48Z"
+      "at": "2026-12-25T17:10:11Z",
+      "last_ok": "2026-12-25T17:10:11Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-25T14:53:48Z",
-      "last_ok": "2026-12-25T14:53:48Z"
+      "at": "2026-12-25T17:10:11Z",
+      "last_ok": "2026-12-25T17:10:11Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-25T14:53:48Z",
-      "last_ok": "2026-12-25T14:53:48Z"
+      "at": "2026-12-25T17:10:11Z",
+      "last_ok": "2026-12-25T17:10:11Z"
     },
     "boj": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-25T14:53:48Z",
-      "last_ok": "2026-12-25T14:53:48Z"
+      "at": "2026-12-25T17:10:11Z",
+      "last_ok": "2026-12-25T17:10:11Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-25T14:53:48Z",
-      "last_ok": "2026-12-25T14:53:48Z"
+      "at": "2026-12-25T17:10:11Z",
+      "last_ok": "2026-12-25T17:10:11Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-25T14:53:48Z",
-      "last_ok": "2026-12-25T14:53:48Z"
+      "at": "2026-12-25T17:10:11Z",
+      "last_ok": "2026-12-25T17:10:11Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-25T14:53:48Z",
-      "last_ok": "2026-12-25T14:53:48Z"
+      "at": "2026-12-25T17:10:11Z",
+      "last_ok": "2026-12-25T17:10:11Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-25T14:53:48Z",
-      "last_ok": "2026-12-25T14:53:48Z"
+      "at": "2026-12-25T17:10:11Z",
+      "last_ok": "2026-12-25T17:10:11Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-25T14:53:48Z",
-      "last_ok": "2026-12-25T14:53:48Z"
+      "at": "2026-12-25T17:10:11Z",
+      "last_ok": "2026-12-25T17:10:11Z"
     },
     "rbnz": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-25T14:53:48Z",
-      "last_ok": "2026-12-25T14:53:48Z"
+      "at": "2026-12-25T17:10:11Z",
+      "last_ok": "2026-12-25T17:10:11Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-25T14:53:48Z",
-      "last_ok": "2026-12-25T14:53:48Z"
+      "at": "2026-12-25T17:10:11Z",
+      "last_ok": "2026-12-25T17:10:11Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-25T14:53:48Z",
-      "last_ok": "2026-12-25T14:53:48Z"
+      "at": "2026-12-25T17:10:11Z",
+      "last_ok": "2026-12-25T17:10:11Z"
     },
     "wto": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-25T14:53:48Z",
-      "last_ok": "2026-12-25T14:53:48Z"
+      "at": "2026-12-25T17:10:11Z",
+      "last_ok": "2026-12-25T17:10:11Z"
     }
   },
   "items": [
+    {
+      "id": "we-f87ddd37d365",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-25",
+      "title": "Nineteen people are killed and 12 more injured in a crowd crush in Calabar, Nigeria, amid erroneous information circulated about a rice distribution.",
+      "url": "https://www.reuters.com/world/africa/crowd-crush-kills-19-nigeria-after-false-report-christmas-food-handout-2026-12-25/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/africa/crowd-crush-kills-19-nigeria-after-false-report-christmas-food-handout-2026-12-25/"
+        ]
+      ],
+      "seen": "2026-12-25T17:10:11Z",
+      "k": "2026-12-25T17:10:11Z"
+    },
+    {
+      "id": "we-a60020977e65",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-25",
+      "title": "A Saudi-led coalition airstrike hits a vessel unloading fuel at a port in the Houthi-controlled territory of Yemen, killing two people and injuring 10.",
+      "url": "https://www.newarab.com/news/vessel-struck-yemens-ras-isa-port",
+      "via": [
+        [
+          "The New Arab",
+          "https://www.newarab.com/news/vessel-struck-yemens-ras-isa-port"
+        ]
+      ],
+      "topic": "Yemeni civil war · 2026 Yemen offensives, Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Yemeni_civil_war_%282014%E2%80%93present%29",
+      "seen": "2026-12-25T17:10:11Z",
+      "k": "2026-12-25T17:10:11Z"
+    },
     {
       "id": "we-77466227c4b3",
       "src": "wiki_en",
@@ -116,6 +159,21 @@
       "k": "2026-12-25T14:53:48Z"
     },
     {
+      "id": "un_zh-8f3021e611ea",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-25T12:00:00Z",
+      "d": "2026-12-25",
+      "title": "【世界进行时】2026年12月25日",
+      "sum": "本期要点：联合国大会任命凯瑟琳·波拉德为代理秘书长；强厄尔尼诺现象预计明年1月达到峰值；联合国警告乌克兰平民和儿童面临日益严重的袭击威胁；世卫组织审议新疆三例中东呼吸综合征病例；国际海事组织谴责袭击商船；肯尼亚埃博拉疫情结束；人权高专呼吁美国停止驱逐索马里难民计划。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143416",
+      "seen": "2026-12-25T17:10:11Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
       "id": "un_zh-17c4f94efc3b",
       "src": "un_zh",
       "lang": "zh",
@@ -128,6 +186,21 @@
       "sum": "纽约时间零点，北京时间13点，欢迎收看《联合国子午播报》。本期节目您将看到，联大任命圭亚那人波拉德为代理秘书长，波拉德宣誓成为联合国首位女性领导人；新年将至，古特雷斯发出了一份沉重的假期呼吁；子午聚焦：勇气和行动照亮流离失所者之路。",
       "url": "https://news.un.org/feed/view/zh/story/2026/12/1143414",
       "seen": "2026-12-25T06:27:15Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "un_en-d9fd5ad32c75",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-25T12:00:00Z",
+      "d": "2026-12-25",
+      "title": "Yemen: Women forced into roadside births amid funding cuts",
+      "sum": "As fighting displaces hundreds of thousands and humanitarian access becomes increasingly restricted in Yemen, pregnant women are delivering babies without medical care while funding shortages threaten vital services for…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169056",
+      "seen": "2026-12-25T17:10:11Z",
       "k": "2026-12-25T12:00:00Z"
     },
     {
@@ -188,7 +261,7 @@
       "k": "2026-12-24T23:36:06Z"
     },
     {
-      "id": "we-d6f52fee7b4a",
+      "id": "we-999aac5ccef1",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -197,7 +270,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-24",
-      "title": "At least three people are killed and seven others are injured in a car bombing in Mezzeh, Damascus, Syria.",
+      "title": "Three people are killed and seven others are injured in a car bombing in Mezzeh, Damascus, Syria.",
       "url": "https://www.aljazeera.com/news/2026/12/24/several-injured-in-car-explosion-in-the-syrias-damascus",
       "via": [
         [
@@ -207,28 +280,6 @@
       ],
       "topic": "Aftermath of the Syrian civil war",
       "topic_url": "https://en.wikipedia.org/wiki/Aftermath_of_the_Syrian_civil_war",
-      "seen": "2026-12-24T23:36:06Z",
-      "k": "2026-12-24T23:36:06Z"
-    },
-    {
-      "id": "we-c0d9608c5e0b",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-24",
-      "title": "The death toll from significant flooding in recent days across Kinshasa, Democratic Republic of the Congo, rises to 115, with 12 others reported missing.",
-      "url": "https://english.news.cn/20261225/7b6a9830586d4c10b451ffe880f4228c/c.html",
-      "via": [
-        [
-          "Xinhua",
-          "https://english.news.cn/20261225/7b6a9830586d4c10b451ffe880f4228c/c.html"
-        ]
-      ],
-      "topic": "2026 Kinshasa floods",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Kinshasa_floods",
       "seen": "2026-12-24T23:36:06Z",
       "k": "2026-12-24T23:36:06Z"
     },
@@ -341,8 +392,30 @@
           "https://www.aljazeera.com/news/2026/12/24/drone-strikes-hit-vehicles-in-former-kataib-hezbollah-stronghold-in-iraq"
         ]
       ],
-      "topic": "Middle Eastern crisis · Iraq in the 2026 Iran war",
+      "topic": "Middle Eastern crisis · 2026 Iran war · Iraq in the 2026 Iran war",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-24T23:36:06Z",
+      "k": "2026-12-24T23:36:06Z"
+    },
+    {
+      "id": "we-2d5a5bb68ce0",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-24",
+      "title": "The toll from significant flooding in recent days across Kinshasa, Democratic Republic of the Congo, rises to 115 people killed and 12 others are missing.",
+      "url": "https://english.news.cn/20261225/7b6a9830586d4c10b451ffe880f4228c/c.html",
+      "via": [
+        [
+          "Xinhua",
+          "https://english.news.cn/20261225/7b6a9830586d4c10b451ffe880f4228c/c.html"
+        ]
+      ],
+      "topic": "2026 Kinshasa floods",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Kinshasa_floods",
       "seen": "2026-12-24T23:36:06Z",
       "k": "2026-12-24T23:36:06Z"
     },
@@ -386,6 +459,26 @@
       "k": "2026-12-24T12:00:00Z"
     },
     {
+      "id": "we-e77c7d1027a1",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-24",
+      "title": "Nine illegal miners are found shot and killed in Johannesburg, South Africa, with reports of a shootout with police.",
+      "url": "https://apnews.com/article/south-africa-shooting-illegal-mining-police-5dd6d081df64953a8c7dd7f1cd19139e",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/south-africa-shooting-illegal-mining-police-5dd6d081df64953a8c7dd7f1cd19139e"
+        ]
+      ],
+      "seen": "2026-12-25T14:53:48Z",
+      "k": "2026-12-24T12:00:00Z"
+    },
+    {
       "id": "we-3a421dbfecbd",
       "src": "wiki_en",
       "lang": "en",
@@ -400,26 +493,6 @@
         [
           "Al Jazeera",
           "https://www.aljazeera.com/news/2026/12/25/peru-landslide-death-toll-climbs-to-64-as-rescue-operations-continue"
-        ]
-      ],
-      "seen": "2026-12-25T14:53:48Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "we-0d7abf2dbb7a",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-24",
-      "title": "Nine illegal miners are found shot and killed Johannesburg, South Africa, with reports of a shootout with police.",
-      "url": "https://apnews.com/article/south-africa-shooting-illegal-mining-police-5dd6d081df64953a8c7dd7f1cd19139e",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/south-africa-shooting-illegal-mining-police-5dd6d081df64953a8c7dd7f1cd19139e"
         ]
       ],
       "seen": "2026-12-25T14:53:48Z",
@@ -573,6 +646,23 @@
       "sum": "UN human rights chief Volker Türk said on Thursday he was “appalled” by a United States decision to remove Somali refugees who have not obtained permanent resident status, urging the US Administration to drop the plan.",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169073",
       "seen": "2026-12-24T23:36:06Z",
+      "k": "2026-12-24T12:00:00Z"
+    },
+    {
+      "id": "mkt-day-34f414944e6e",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-24",
+      "title": "市场一览（12 月 24 日收盘）：标普 500 7,431（+0.7%）；纳斯达克 25,187（+0.6%）；欧洲斯托克 50 6,257（+0.3%）；上证指数 3,558（−0.7%）；恒生指数 22,697（+0.5%）；日经 225 60,245（−0.6%）；KOSPI 5,246（+0.4%）；黄金 $3,637（+0.1%）；布伦特原油 $93.05（+1.1%）；澳元 0.6517 美元（+0.31%）；美元 / 人民币 6.6791；美国 10 年期国债 5.04%（+1 基点）",
+      "title_en": "Markets at the close (24 Dec): S&P 500 7,431 (+0.7%); Nasdaq 25,187 (+0.6%); Euro Stoxx 50 6,257 (+0.3%); Shanghai Composite 3,558 (−0.7%); Hang Seng 22,697 (+0.5%); Nikkei 225 60,245 (−0.6%); KOSPI 5,246 (+0.4%); gold $3,637 (+0.1%); Brent $93.05 (+1.1%); AUD/USD 0.6517 (+0.31%); USD/CNY 6.6791; US 10-year yield 5.04% (+1 bp)",
+      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
+      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
+      "url": "stocks.html",
+      "seen": "2026-12-25T17:10:11Z",
       "k": "2026-12-24T12:00:00Z"
     },
     {
