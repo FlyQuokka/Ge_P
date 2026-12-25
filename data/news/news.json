@@ -1,100 +1,120 @@
 {
-  "updated": "2026-12-25T06:27:15Z",
+  "updated": "2026-12-25T14:53:48Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 32,
-      "at": "2026-12-25T06:27:15Z",
-      "last_ok": "2026-12-25T06:27:15Z"
+      "n": 36,
+      "at": "2026-12-25T14:53:48Z",
+      "last_ok": "2026-12-25T14:53:48Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 22,
-      "at": "2026-12-25T06:27:15Z",
-      "last_ok": "2026-12-25T06:27:15Z"
+      "n": 23,
+      "at": "2026-12-25T14:53:48Z",
+      "last_ok": "2026-12-25T14:53:48Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-25T06:27:15Z",
-      "last_ok": "2026-12-25T06:27:15Z"
+      "at": "2026-12-25T14:53:48Z",
+      "last_ok": "2026-12-25T14:53:48Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-25T06:27:15Z",
-      "last_ok": "2026-12-25T06:27:15Z"
+      "at": "2026-12-25T14:53:48Z",
+      "last_ok": "2026-12-25T14:53:48Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-25T06:27:15Z",
-      "last_ok": "2026-12-25T06:27:15Z"
+      "at": "2026-12-25T14:53:48Z",
+      "last_ok": "2026-12-25T14:53:48Z"
     },
     "boj": {
       "ok": true,
-      "n": 7,
-      "at": "2026-12-25T06:27:15Z",
-      "last_ok": "2026-12-25T06:27:15Z"
+      "n": 8,
+      "at": "2026-12-25T14:53:48Z",
+      "last_ok": "2026-12-25T14:53:48Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-25T06:27:15Z",
-      "last_ok": "2026-12-25T06:27:15Z"
+      "at": "2026-12-25T14:53:48Z",
+      "last_ok": "2026-12-25T14:53:48Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-25T06:27:15Z",
-      "last_ok": "2026-12-25T06:27:15Z"
+      "at": "2026-12-25T14:53:48Z",
+      "last_ok": "2026-12-25T14:53:48Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-25T06:27:15Z",
-      "last_ok": "2026-12-25T06:27:15Z"
+      "at": "2026-12-25T14:53:48Z",
+      "last_ok": "2026-12-25T14:53:48Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-25T06:27:15Z",
-      "last_ok": "2026-12-25T06:27:15Z"
+      "at": "2026-12-25T14:53:48Z",
+      "last_ok": "2026-12-25T14:53:48Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-25T06:27:15Z",
-      "last_ok": "2026-12-25T06:27:15Z"
+      "at": "2026-12-25T14:53:48Z",
+      "last_ok": "2026-12-25T14:53:48Z"
     },
     "rbnz": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-25T06:27:15Z",
-      "last_ok": "2026-12-25T06:27:15Z"
+      "at": "2026-12-25T14:53:48Z",
+      "last_ok": "2026-12-25T14:53:48Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-25T06:27:15Z",
-      "last_ok": "2026-12-25T06:27:15Z"
+      "at": "2026-12-25T14:53:48Z",
+      "last_ok": "2026-12-25T14:53:48Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-25T06:27:15Z",
-      "last_ok": "2026-12-25T06:27:15Z"
+      "at": "2026-12-25T14:53:48Z",
+      "last_ok": "2026-12-25T14:53:48Z"
     },
     "wto": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-25T06:27:15Z",
-      "last_ok": "2026-12-25T06:27:15Z"
+      "at": "2026-12-25T14:53:48Z",
+      "last_ok": "2026-12-25T14:53:48Z"
     }
   },
   "items": [
+    {
+      "id": "we-77466227c4b3",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-25",
+      "title": "A residential building collapses in Asyut, Egypt, killing two people and wounding six more.",
+      "url": "https://www.aljazeera.com/amp/video/newsfeed/2026/12/25/moment-building-collapses-in-egypts-assiut-governorate",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/amp/video/newsfeed/2026/12/25/moment-building-collapses-in-egypts-assiut-governorate"
+        ]
+      ],
+      "seen": "2026-12-25T14:53:48Z",
+      "k": "2026-12-25T14:53:48Z"
+    },
     {
       "id": "un_zh-17c4f94efc3b",
       "src": "un_zh",
@@ -109,6 +129,21 @@
       "url": "https://news.un.org/feed/view/zh/story/2026/12/1143414",
       "seen": "2026-12-25T06:27:15Z",
       "k": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "boj-1a0a397f0d8c",
+      "src": "boj",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "JP",
+      "t": "2026-12-25T08:00:00Z",
+      "d": "2026-12-25",
+      "title": "Quarterly Schedule of Outright Purchases of Japanese Government Bonds (Competitive Auction Method) (January-March 2027)",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261225a.pdf",
+      "seen": "2026-12-25T14:53:48Z",
+      "k": "2026-12-25T08:00:00Z"
     },
     {
       "id": "we-e01846ce4ada",
@@ -127,7 +162,7 @@
           "https://www.1news.co.nz/2026/12/25/homes-destroyed-as-blaze-continues-to-burn-in-canterbury/"
         ]
       ],
-      "topic": "Wildfires in 2026",
+      "topic": "Wildfires in 2026 · 2026 Canterbury wildfires",
       "topic_url": "https://en.wikipedia.org/wiki/Wildfires_in_2026",
       "seen": "2026-12-25T06:27:15Z",
       "k": "2026-12-25T06:27:15Z"
@@ -332,6 +367,65 @@
       "k": "2026-12-24T23:36:06Z"
     },
     {
+      "id": "wz-2c2c97cddd55",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-24",
+      "title": "特立尼达和多巴哥宣布与古巴断交。",
+      "url": "https://www.cna.com.tw/news/aopl/202612250059.aspx",
+      "via": [
+        [
+          "古巴稱千里達及托巴哥斷交　譴責屈服於美國政策",
+          "https://www.cna.com.tw/news/aopl/202612250059.aspx"
+        ]
+      ],
+      "seen": "2026-12-25T14:53:48Z",
+      "k": "2026-12-24T12:00:00Z"
+    },
+    {
+      "id": "we-3a421dbfecbd",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-24",
+      "title": "The death toll from a landslide two days ago in San Gaban District, Peru, increases to 64 people.",
+      "url": "https://www.aljazeera.com/news/2026/12/25/peru-landslide-death-toll-climbs-to-64-as-rescue-operations-continue",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/25/peru-landslide-death-toll-climbs-to-64-as-rescue-operations-continue"
+        ]
+      ],
+      "seen": "2026-12-25T14:53:48Z",
+      "k": "2026-12-24T12:00:00Z"
+    },
+    {
+      "id": "we-0d7abf2dbb7a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-24",
+      "title": "Nine illegal miners are found shot and killed Johannesburg, South Africa, with reports of a shootout with police.",
+      "url": "https://apnews.com/article/south-africa-shooting-illegal-mining-police-5dd6d081df64953a8c7dd7f1cd19139e",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/south-africa-shooting-illegal-mining-police-5dd6d081df64953a8c7dd7f1cd19139e"
+        ]
+      ],
+      "seen": "2026-12-25T14:53:48Z",
+      "k": "2026-12-24T12:00:00Z"
+    },
+    {
       "id": "un_zh-f2e736c0ce0a",
       "src": "un_zh",
       "lang": "zh",
@@ -502,6 +596,29 @@
       "k": "2026-12-24T11:42:11Z"
     },
     {
+      "id": "we-b6d7398e9110",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-24",
+      "title": "An unknown suicide bomber blows himself up at a funeral in Qambar Khel, Khyber Pakhtunkhwa, Pakistan, killing 27 people and injuring several others.",
+      "url": "https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan"
+        ]
+      ],
+      "topic": "Insurgency in Khyber Pakhtunkhwa · 2026 Qambar Khel bombing",
+      "topic_url": "https://en.wikipedia.org/wiki/Insurgency_in_Khyber_Pakhtunkhwa",
+      "seen": "2026-12-24T11:42:11Z",
+      "k": "2026-12-24T11:42:11Z"
+    },
+    {
       "id": "we-6c51d0c26695",
       "src": "wiki_en",
       "lang": "en",
@@ -520,29 +637,6 @@
       ],
       "topic": "2026 intrusion at the Embassy of China, Tokyo",
       "topic_url": "https://en.wikipedia.org/wiki/2026_intrusion_at_the_Embassy_of_China%2C_Tokyo",
-      "seen": "2026-12-24T11:42:11Z",
-      "k": "2026-12-24T11:42:11Z"
-    },
-    {
-      "id": "we-6bb22423a29e",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-24",
-      "title": "A suicide bomber blows himself up at a funeral in Qambar Khel, Khyber Pakhtunkhwa, Pakistan, killing 27 people and injuring 52 others.",
-      "url": "https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan"
-        ]
-      ],
-      "topic": "Insurgency in Khyber Pakhtunkhwa · 2026 Qambar Khel bombing",
-      "topic_url": "https://en.wikipedia.org/wiki/Insurgency_in_Khyber_Pakhtunkhwa",
       "seen": "2026-12-24T11:42:11Z",
       "k": "2026-12-24T11:42:11Z"
     },
@@ -857,29 +951,6 @@
       "k": "2026-12-23T23:14:32Z"
     },
     {
-      "id": "we-1596c2c48e83",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-23",
-      "title": "A Finnish Air Force F/A-18 Hornet jet shoots down an unmanned aerial vehicle near the town of Pihtipudas in Central Finland.",
-      "url": "https://yle.fi/a/74-20263893?utm_source=social-media-share&utm_medium=social&utm_campaign=ylefiapp",
-      "via": [
-        [
-          "Yle",
-          "https://yle.fi/a/74-20263893?utm_source=social-media-share&utm_medium=social&utm_campaign=ylefiapp"
-        ]
-      ],
-      "topic": "2026 drone incursions into the Baltic states and Finland",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_drone_incursions_into_the_Baltic_states_and_Finland",
-      "seen": "2026-12-23T17:14:59Z",
-      "k": "2026-12-23T17:14:59Z"
-    },
-    {
       "id": "boe-d8c70e020091",
       "src": "boe",
       "lang": "en",
@@ -916,6 +987,26 @@
       "k": "2026-12-23T12:00:00Z"
     },
     {
+      "id": "we-93e2237fbfc9",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-23",
+      "title": "Six people are killed and eleven more injured during a lightning strike at a sports field in Raphahlelo, Limpopo, South Africa.",
+      "url": "https://apnews.com/article/south-africa-lightning-deaths-soccer-tournament-301551d5a367b71904a35561d833d2c3",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/south-africa-lightning-deaths-soccer-tournament-301551d5a367b71904a35561d833d2c3"
+        ]
+      ],
+      "seen": "2026-12-25T14:53:48Z",
+      "k": "2026-12-23T12:00:00Z"
+    },
+    {
       "id": "we-931c89780d1a",
       "src": "wiki_en",
       "lang": "en",
@@ -936,6 +1027,33 @@
       "topic": "China–United States trade war",
       "topic_url": "https://en.wikipedia.org/wiki/China%E2%80%93United_States_trade_war",
       "seen": "2026-12-24T11:42:11Z",
+      "k": "2026-12-23T12:00:00Z"
+    },
+    {
+      "id": "we-8f3840fa5723",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-23",
+      "title": "A Finnish Air Force F/A-18 Hornet fighter jet shoots down a Russian Kh-101 cruise missile near the town of Pihtipudas in Central Finland.",
+      "url": "https://yle.fi/a/74-20263893",
+      "via": [
+        [
+          "Yle",
+          "https://yle.fi/a/74-20263893"
+        ],
+        [
+          "Yle",
+          "https://yle.fi/a/74-20264001"
+        ]
+      ],
+      "topic": "2026 drone incursions into the Baltic states and Finland, Finland–Russia relations",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_drone_incursions_into_the_Baltic_states_and_Finland",
+      "seen": "2026-12-25T14:53:48Z",
       "k": "2026-12-23T12:00:00Z"
     },
     {
