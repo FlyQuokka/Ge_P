@@ -1,100 +1,150 @@
 {
-  "updated": "2026-12-25T17:10:11Z",
+  "updated": "2026-12-25T20:39:15Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 38,
-      "at": "2026-12-25T17:10:11Z",
-      "last_ok": "2026-12-25T17:10:11Z"
+      "n": 41,
+      "at": "2026-12-25T20:39:15Z",
+      "last_ok": "2026-12-25T20:39:15Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 23,
-      "at": "2026-12-25T17:10:11Z",
-      "last_ok": "2026-12-25T17:10:11Z"
+      "at": "2026-12-25T20:39:15Z",
+      "last_ok": "2026-12-25T20:39:15Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-25T17:10:11Z",
-      "last_ok": "2026-12-25T17:10:11Z"
+      "at": "2026-12-25T20:39:15Z",
+      "last_ok": "2026-12-25T20:39:15Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-25T17:10:11Z",
-      "last_ok": "2026-12-25T17:10:11Z"
+      "at": "2026-12-25T20:39:15Z",
+      "last_ok": "2026-12-25T20:39:15Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-25T17:10:11Z",
-      "last_ok": "2026-12-25T17:10:11Z"
+      "at": "2026-12-25T20:39:15Z",
+      "last_ok": "2026-12-25T20:39:15Z"
     },
     "boj": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-25T17:10:11Z",
-      "last_ok": "2026-12-25T17:10:11Z"
+      "at": "2026-12-25T20:39:15Z",
+      "last_ok": "2026-12-25T20:39:15Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-25T17:10:11Z",
-      "last_ok": "2026-12-25T17:10:11Z"
+      "at": "2026-12-25T20:39:15Z",
+      "last_ok": "2026-12-25T20:39:15Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-25T17:10:11Z",
-      "last_ok": "2026-12-25T17:10:11Z"
+      "at": "2026-12-25T20:39:15Z",
+      "last_ok": "2026-12-25T20:39:15Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-25T17:10:11Z",
-      "last_ok": "2026-12-25T17:10:11Z"
+      "at": "2026-12-25T20:39:15Z",
+      "last_ok": "2026-12-25T20:39:15Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-25T17:10:11Z",
-      "last_ok": "2026-12-25T17:10:11Z"
+      "at": "2026-12-25T20:39:15Z",
+      "last_ok": "2026-12-25T20:39:15Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-25T17:10:11Z",
-      "last_ok": "2026-12-25T17:10:11Z"
+      "at": "2026-12-25T20:39:15Z",
+      "last_ok": "2026-12-25T20:39:15Z"
     },
     "rbnz": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-25T17:10:11Z",
-      "last_ok": "2026-12-25T17:10:11Z"
+      "at": "2026-12-25T20:39:15Z",
+      "last_ok": "2026-12-25T20:39:15Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-25T17:10:11Z",
-      "last_ok": "2026-12-25T17:10:11Z"
+      "at": "2026-12-25T20:39:15Z",
+      "last_ok": "2026-12-25T20:39:15Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-25T17:10:11Z",
-      "last_ok": "2026-12-25T17:10:11Z"
+      "at": "2026-12-25T20:39:15Z",
+      "last_ok": "2026-12-25T20:39:15Z"
     },
     "wto": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-25T17:10:11Z",
-      "last_ok": "2026-12-25T17:10:11Z"
+      "at": "2026-12-25T20:39:15Z",
+      "last_ok": "2026-12-25T20:39:15Z"
     }
   },
   "items": [
+    {
+      "id": "we-fcaf1c02fa71",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-25",
+      "title": "The Sudanese People's Armed Forces defeats a cross-border attack from Ethiopia by the Rapid Support Forces and claims to have killed and wounded dozens of militants.",
+      "url": "https://www.reuters.com/world/africa/sudans-military-says-rsf-crossed-border-ethiopia-fighting-continues-2026-12-25/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/africa/sudans-military-says-rsf-crossed-border-ethiopia-fighting-continues-2026-12-25/"
+        ]
+      ],
+      "topic": "Sudanese civil war",
+      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
+      "seen": "2026-12-25T20:39:15Z",
+      "k": "2026-12-25T20:39:15Z"
+    },
+    {
+      "id": "we-5f481202dce6",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-25",
+      "title": "A local Bangladesh Nationalist Party leader is killed and over 50 others, including MP Sarowar Alamgir, an Upazila Nirbahi Officer, and seven police, are injured in clashes over the reopening of a mosque in Fatikchhari Upazila, Chattogram District, Bangladesh, leading authorities to impose Section 144.",
+      "url": "https://www.tbsnews.net/bangladesh/bnp-leader-killed-ctg-2-mp-among-over-50-hurt-fatikchhari-mosque-clash-section-144",
+      "via": [
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/bangladesh/bnp-leader-killed-ctg-2-mp-among-over-50-hurt-fatikchhari-mosque-clash-section-144"
+        ],
+        [
+          "The Daily Star",
+          "https://www.thedailystar.net/news/crime-justice/news/1-killed-mp-uno-oc-injured-clash-after-mosque-reopening-fatikchhari-section-144-imposed-4369361"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-25T20:39:15Z",
+      "k": "2026-12-25T20:39:15Z"
+    },
     {
       "id": "we-f87ddd37d365",
       "src": "wiki_en",
@@ -112,6 +162,8 @@
           "https://www.reuters.com/world/africa/crowd-crush-kills-19-nigeria-after-false-report-christmas-food-handout-2026-12-25/"
         ]
       ],
+      "topic": "2026 Calabar crowd crush",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Calabar_crowd_crush",
       "seen": "2026-12-25T17:10:11Z",
       "k": "2026-12-25T17:10:11Z"
     },
@@ -201,6 +253,21 @@
       "sum": "As fighting displaces hundreds of thousands and humanitarian access becomes increasingly restricted in Yemen, pregnant women are delivering babies without medical care while funding shortages threaten vital services for…",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169056",
       "seen": "2026-12-25T17:10:11Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "un_en-2c222c84706f",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-25T12:00:00Z",
+      "d": "2026-12-25",
+      "title": "Christmas in Gaza: Wishes of peace and justice for all",
+      "sum": "At the Church of the Holy Family in the Old City of Gaza, Palestinians gathered to celebrate Christmas Eve mass on Thursday under difficult humanitarian conditions, carrying wishes for peace and for their children to be…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169074",
+      "seen": "2026-12-25T20:39:15Z",
       "k": "2026-12-25T12:00:00Z"
     },
     {
@@ -479,6 +546,33 @@
       "k": "2026-12-24T12:00:00Z"
     },
     {
+      "id": "we-d81a03f3aeef",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-24",
+      "title": "Over 100 people, including at least 17 police officers, are injured during clashes between Awami League and Bangladesh Nationalist Party supporters, and police in Barguna, Bangladesh, during which over 100 crude bombs are detonated and a district BNP office is set on fire.",
+      "url": "https://www.newagebd.net/post/law-order/328395/17-cops-among-over-100-hurt-as-al-police-bnp-clash-in-barguna",
+      "via": [
+        [
+          "New Age",
+          "https://www.newagebd.net/post/law-order/328395/17-cops-among-over-100-hurt-as-al-police-bnp-clash-in-barguna"
+        ],
+        [
+          "The Daily Star",
+          "https://www.thedailystar.net/news/crime-justice/news/awami-league-activists-clash-bnp-police-barguna-bnp-office-set-fire-4368631"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-25T20:39:15Z",
+      "k": "2026-12-24T12:00:00Z"
+    },
+    {
       "id": "we-3a421dbfecbd",
       "src": "wiki_en",
       "lang": "en",
@@ -703,7 +797,7 @@
           "https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan"
         ]
       ],
-      "topic": "Insurgency in Khyber Pakhtunkhwa · 2026 Qambar Khel bombing",
+      "topic": "Insurgency in Khyber Pakhtunkhwa · 2026 Qambar Khel funeral bombing",
       "topic_url": "https://en.wikipedia.org/wiki/Insurgency_in_Khyber_Pakhtunkhwa",
       "seen": "2026-12-24T11:42:11Z",
       "k": "2026-12-24T11:42:11Z"
@@ -1163,8 +1257,8 @@
           "https://www.straitstimes.com/singapore/driver-of-bus-involved-in-multiple-accidents-secured-by-police-on-bke-no-evidence-of-terror-act"
         ]
       ],
-      "topic": "2026 BKE-CTE bus crash",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_BKE-CTE_bus_crash",
+      "topic": "2026 BKE-CTE bus attack",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_BKE-CTE_bus_attack",
       "seen": "2026-12-24T11:42:11Z",
       "k": "2026-12-23T12:00:00Z"
     },
