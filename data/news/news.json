@@ -1,124 +1,100 @@
 {
-  "updated": "2026-12-26T01:20:29Z",
+  "updated": "2026-12-26T07:25:46Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 21,
-      "at": "2026-12-26T01:20:29Z",
-      "last_ok": "2026-12-26T01:20:29Z"
+      "n": 28,
+      "at": "2026-12-26T07:25:46Z",
+      "last_ok": "2026-12-26T07:25:46Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 19,
-      "at": "2026-12-26T01:20:29Z",
-      "last_ok": "2026-12-26T01:20:29Z"
+      "n": 21,
+      "at": "2026-12-26T07:25:46Z",
+      "last_ok": "2026-12-26T07:25:46Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-26T01:20:29Z",
-      "last_ok": "2026-12-26T01:20:29Z"
+      "at": "2026-12-26T07:25:46Z",
+      "last_ok": "2026-12-26T07:25:46Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-26T01:20:29Z",
-      "last_ok": "2026-12-26T01:20:29Z"
+      "at": "2026-12-26T07:25:46Z",
+      "last_ok": "2026-12-26T07:25:46Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-26T01:20:29Z",
-      "last_ok": "2026-12-26T01:20:29Z"
+      "at": "2026-12-26T07:25:46Z",
+      "last_ok": "2026-12-26T07:25:46Z"
     },
     "boj": {
-      "ok": false,
+      "ok": true,
       "n": 8,
-      "at": "2026-12-26T01:20:29Z",
-      "last_ok": "2026-12-25T20:39:15Z",
-      "err": "没有读到任何条目（格式可能变了）"
+      "at": "2026-12-26T07:25:46Z",
+      "last_ok": "2026-12-26T07:25:46Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-26T01:20:29Z",
-      "last_ok": "2026-12-26T01:20:29Z"
+      "at": "2026-12-26T07:25:46Z",
+      "last_ok": "2026-12-26T07:25:46Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-26T01:20:29Z",
-      "last_ok": "2026-12-26T01:20:29Z"
+      "at": "2026-12-26T07:25:46Z",
+      "last_ok": "2026-12-26T07:25:46Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-26T01:20:29Z",
-      "last_ok": "2026-12-26T01:20:29Z"
+      "at": "2026-12-26T07:25:46Z",
+      "last_ok": "2026-12-26T07:25:46Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-26T01:20:29Z",
-      "last_ok": "2026-12-26T01:20:29Z"
+      "at": "2026-12-26T07:25:46Z",
+      "last_ok": "2026-12-26T07:25:46Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-26T01:20:29Z",
-      "last_ok": "2026-12-26T01:20:29Z"
+      "at": "2026-12-26T07:25:46Z",
+      "last_ok": "2026-12-26T07:25:46Z"
     },
     "rbnz": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-26T01:20:29Z",
-      "last_ok": "2026-12-26T01:20:29Z"
+      "at": "2026-12-26T07:25:46Z",
+      "last_ok": "2026-12-26T07:25:46Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-26T01:20:29Z",
-      "last_ok": "2026-12-26T01:20:29Z"
+      "at": "2026-12-26T07:25:46Z",
+      "last_ok": "2026-12-26T07:25:46Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-26T01:20:29Z",
-      "last_ok": "2026-12-26T01:20:29Z"
+      "at": "2026-12-26T07:25:46Z",
+      "last_ok": "2026-12-26T07:25:46Z"
     },
     "wto": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-26T01:20:29Z",
-      "last_ok": "2026-12-26T01:20:29Z"
+      "at": "2026-12-26T07:25:46Z",
+      "last_ok": "2026-12-26T07:25:46Z"
     }
   },
   "items": [
-    {
-      "id": "we-fcaf1c02fa71",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-25",
-      "title": "The Sudanese People's Armed Forces defeats a cross-border attack from Ethiopia by the Rapid Support Forces and claims to have killed and wounded dozens of militants.",
-      "url": "https://www.reuters.com/world/africa/sudans-military-says-rsf-crossed-border-ethiopia-fighting-continues-2026-12-25/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/africa/sudans-military-says-rsf-crossed-border-ethiopia-fighting-continues-2026-12-25/"
-        ]
-      ],
-      "topic": "Sudanese civil war",
-      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
-      "seen": "2026-12-25T20:39:15Z",
-      "k": "2026-12-25T20:39:15Z"
-    },
     {
       "id": "we-5f481202dce6",
       "src": "wiki_en",
@@ -129,7 +105,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-25",
-      "title": "A local Bangladesh Nationalist Party leader is killed and over 50 others, including MP Sarowar Alamgir, an Upazila Nirbahi Officer, and seven police, are injured in clashes over the reopening of a mosque in Fatikchhari Upazila, Chattogram District, Bangladesh, leading authorities to impose Section 144.",
+      "title": "A local Bangladesh Nationalist Party leader is killed and over 50 others, including MP Sarowar Alamgir, an Upazila Nirbahi Officer, and seven police, are injured in clashes over the reopening of a mosque in Fatikchhari Upazila, Chattogram District, leading authorities to impose Section 144.",
       "url": "https://www.tbsnews.net/bangladesh/bnp-leader-killed-ctg-2-mp-among-over-50-hurt-fatikchhari-mosque-clash-section-144",
       "via": [
         [
@@ -147,7 +123,7 @@
       "k": "2026-12-25T20:39:15Z"
     },
     {
-      "id": "we-f87ddd37d365",
+      "id": "we-ff8373152ac4",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -155,7 +131,7 @@
       ],
       "sec": "disaster",
       "d": "2026-12-25",
-      "title": "Nineteen people are killed and 12 more injured in a crowd crush in Calabar, Nigeria, amid erroneous information circulated about a rice distribution.",
+      "title": "Nineteen people are killed and 12 more injured in a crowd crush in Calabar, Cross River State, Nigeria, amid erroneous information circulated about a rice distribution.",
       "url": "https://www.reuters.com/world/africa/crowd-crush-kills-19-nigeria-after-false-report-christmas-food-handout-2026-12-25/",
       "via": [
         [
@@ -179,10 +155,14 @@
       "sec": "conflict",
       "d": "2026-12-25",
       "title": "A Saudi-led coalition airstrike hits a vessel unloading fuel at a port in the Houthi-controlled territory of Yemen, killing two people and injuring 10.",
-      "url": "https://www.newarab.com/news/vessel-struck-yemens-ras-isa-port",
+      "url": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port",
       "via": [
         [
-          "The New Arab",
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port"
+        ],
+        [
+          "AFP via The New Arab",
           "https://www.newarab.com/news/vessel-struck-yemens-ras-isa-port"
         ]
       ],
@@ -210,6 +190,188 @@
       ],
       "seen": "2026-12-25T14:53:48Z",
       "k": "2026-12-25T14:53:48Z"
+    },
+    {
+      "id": "we-868ac99ec65e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-25",
+      "title": "The Ugandan military releases former commander and Alliance for National Transformation leader Mugisha Muntu without charge following his December 15 arrest over alleged activities threatening national security.",
+      "url": "https://www.reuters.com/world/africa/detained-former-ugandan-military-chief-opposition-leader-released-2026-12-25/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/africa/detained-former-ugandan-military-chief-opposition-leader-released-2026-12-25/"
+        ]
+      ],
+      "seen": "2026-12-26T07:25:46Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "we-8094d40ed9d7",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-25",
+      "title": "At least eight workers are killed and several others are feared trapped following an explosion at an illegal rat-hole coal mine in East Jaintia Hills district, Meghalaya, India.",
+      "url": "https://www.newindianexpress.com/india/2026/Dec/25/meghalaya-illegal-coal-mine-blast",
+      "via": [
+        [
+          "The New Indian Express",
+          "https://www.newindianexpress.com/india/2026/Dec/25/meghalaya-illegal-coal-mine-blast"
+        ],
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/world/south-asia/8-killed-meghalaya-coal-mine-explosion-several-feared-trapped-1643006"
+        ]
+      ],
+      "seen": "2026-12-26T07:25:46Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "we-5fd79b0bdd9c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-25",
+      "title": "A fire at a retirement home in Porto Belo, Santa Catarina, Brazil, kills at least 13 people and injures seven others.",
+      "url": "https://www.reuters.com/world/americas/least-13-killed-7-injured-brazil-retirement-home-fire-afp-reports-2026-12-26/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/americas/least-13-killed-7-injured-brazil-retirement-home-fire-afp-reports-2026-12-26/"
+        ]
+      ],
+      "seen": "2026-12-26T07:25:46Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "we-3ce3648769ad",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-25",
+      "title": "The South Korean customs service reports that a suspected artificial intelligence-assisted cyberattack on its online customs declaration system may have exposed the personal data of approximately 860,000 travellers.",
+      "url": "https://www.reuters.com/world/south-korea-customs-agency-says-suspected-ai-hack-exposed-data-about-860000-2026-12-25/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/south-korea-customs-agency-says-suspected-ai-hack-exposed-data-about-860000-2026-12-25/"
+        ]
+      ],
+      "seen": "2026-12-26T07:25:46Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "we-2e6a221f5588",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-25",
+      "title": "The Sudanese Armed Forces defeats a cross-border attack from Ethiopia by the Rapid Support Forces and claims to have killed and wounded dozens of militants.",
+      "url": "https://www.aljazeera.com/news/2026/12/25/sudan-says-army-clashing-with-rsf-fighters-who-crossed-border-from-ethiopia",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/25/sudan-says-army-clashing-with-rsf-fighters-who-crossed-border-from-ethiopia"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/world/africa/sudans-military-says-rsf-crossed-border-ethiopia-fighting-continues-2026-12-25/"
+        ]
+      ],
+      "topic": "Sudanese civil war",
+      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
+      "seen": "2026-12-26T07:25:46Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "we-21460d967587",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-25",
+      "title": "A Paraguayan Army official reports that storms and floods associated with El Niño have killed at least 28 people nationwide since December 8, while the Paraguay River reaches a record level of 9.02 m in Asunción.",
+      "url": "https://www.afp.com/en/el-nino-rains-push-paraguay-river-record-high-storm-deaths-mount",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/el-nino-rains-push-paraguay-river-record-high-storm-deaths-mount"
+        ]
+      ],
+      "topic": "2026–2027 El Niño event",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-26T07:25:46Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "we-1e3f705ddb23",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-25",
+      "title": "Landslides caused by heavy rainfall associated with El Niño kill at least 17 people in Atacames and Esmeraldas, Ecuador.",
+      "url": "https://www.reuters.com/business/environment/ecuador-landslides-triggered-by-heavy-rains-kill-17-2026-12-26/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/business/environment/ecuador-landslides-triggered-by-heavy-rains-kill-17-2026-12-26/"
+        ]
+      ],
+      "topic": "2026–2027 El Niño event",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-26T07:25:46Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "we-00d744c89658",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-25",
+      "title": "At least five police officers are injured during clashes with Awami League supporters attempting to free a detained party leader in Shayestaganj Upazila, Habiganj District, Bangladesh.",
+      "url": "https://www.thedailystar.net/news/politics/news/awami-league-activists-clash-police-over-leaders-detention-habiganj-5-cops-injured-4369426",
+      "via": [
+        [
+          "The Daily Star",
+          "https://www.thedailystar.net/news/politics/news/awami-league-activists-clash-police-over-leaders-detention-habiganj-5-cops-injured-4369426"
+        ],
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/bangladesh/oc-among-5-policemen-injured-attack-free-arrested-al-leader-habiganj-1642986"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-26T07:25:46Z",
+      "k": "2026-12-25T12:00:00Z"
     },
     {
       "id": "un_zh-8f3021e611ea",
@@ -287,7 +449,7 @@
       "k": "2026-12-25T08:00:00Z"
     },
     {
-      "id": "we-e01846ce4ada",
+      "id": "we-4ff6b02163c7",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -295,7 +457,7 @@
       ],
       "sec": "disaster",
       "d": "2026-12-25",
-      "title": "A state of emergency is declared in Christchurch and neighbouring Selwyn District in New Zealand as a bushfire threatens the town of West Melton, burning through 2,300 hectares and destroying homes.",
+      "title": "A state of emergency is declared in Christchurch and neighbouring Selwyn District in New Zealand as a bushfire threatens West Melton, burning through 2,300 hectares and destroying homes.",
       "url": "https://www.1news.co.nz/2026/12/25/homes-destroyed-as-blaze-continues-to-burn-in-canterbury/",
       "via": [
         [
@@ -303,8 +465,8 @@
           "https://www.1news.co.nz/2026/12/25/homes-destroyed-as-blaze-continues-to-burn-in-canterbury/"
         ]
       ],
-      "topic": "Wildfires in 2026 · 2026 Canterbury wildfires",
-      "topic_url": "https://en.wikipedia.org/wiki/Wildfires_in_2026",
+      "topic": "2026 Canterbury wildfires",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Canterbury_wildfires",
       "seen": "2026-12-25T06:27:15Z",
       "k": "2026-12-25T06:27:15Z"
     },
@@ -2532,6 +2694,25 @@
       "k": "2026-12-21T12:00:00Z"
     },
     {
+      "id": "wz-1aaac1207de3",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-21",
+      "title": "因涉嫌跟踪骚扰中国异议人士及企图向中国走私美国军事技术而遭美方起诉的英国籍美国永久居民约翰·米勒及中华人民共和国籍男子崔广海，在贝尔格莱德软禁候引渡期间逃脱，据报乘坐私人飞机前往北京。",
+      "url": "https://www.hindustantimes.com/world-news/uk-man-john-miller-hires-russian-spy-ring-member-orlin-roussev-to-surveil-british-mps-for-china-report-101798001336819.html",
+      "via": [
+        [
+          "印度斯坦时报",
+          "https://www.hindustantimes.com/world-news/uk-man-john-miller-hires-russian-spy-ring-member-orlin-roussev-to-surveil-british-mps-for-china-report-101798001336819.html"
+        ]
+      ],
+      "seen": "2026-12-26T07:25:46Z",
+      "k": "2026-12-21T12:00:00Z"
+    },
+    {
       "id": "wz-04dd844c9f14",
       "src": "wiki_zh",
       "lang": "zh",
@@ -3762,6 +3943,29 @@
         ]
       ],
       "seen": "2026-12-21T19:09:48Z",
+      "k": "2026-12-19T12:00:00Z"
+    },
+    {
+      "id": "wz-652d721a98bf",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-19",
+      "title": "好莱坞现象级电影《沙丘3》服装设计师杰奎琳·威斯特（英语：Jacqueline West）因主角服装设计涉及达赖喇嘛的言论在中国引发争议，中国多处电影院取消了该电影的口碑场及其相关活动。",
+      "url": "https://www.stheadline.com/zh-hans/realtime-china/3649818",
+      "via": [
+        [
+          "星岛头条",
+          "https://www.stheadline.com/zh-hans/realtime-china/3649818"
+        ],
+        [
+          "凤凰网",
+          "https://feng.ifeng.com/c/8yzFCjj20DX"
+        ]
+      ],
+      "seen": "2026-12-26T07:25:46Z",
       "k": "2026-12-19T12:00:00Z"
     },
     {
