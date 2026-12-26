@@ -1,97 +1,98 @@
 {
-  "updated": "2026-12-25T20:39:15Z",
+  "updated": "2026-12-26T01:20:29Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 41,
-      "at": "2026-12-25T20:39:15Z",
-      "last_ok": "2026-12-25T20:39:15Z"
+      "n": 21,
+      "at": "2026-12-26T01:20:29Z",
+      "last_ok": "2026-12-26T01:20:29Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 23,
-      "at": "2026-12-25T20:39:15Z",
-      "last_ok": "2026-12-25T20:39:15Z"
+      "n": 19,
+      "at": "2026-12-26T01:20:29Z",
+      "last_ok": "2026-12-26T01:20:29Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-25T20:39:15Z",
-      "last_ok": "2026-12-25T20:39:15Z"
+      "at": "2026-12-26T01:20:29Z",
+      "last_ok": "2026-12-26T01:20:29Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-25T20:39:15Z",
-      "last_ok": "2026-12-25T20:39:15Z"
+      "at": "2026-12-26T01:20:29Z",
+      "last_ok": "2026-12-26T01:20:29Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-25T20:39:15Z",
-      "last_ok": "2026-12-25T20:39:15Z"
+      "at": "2026-12-26T01:20:29Z",
+      "last_ok": "2026-12-26T01:20:29Z"
     },
     "boj": {
-      "ok": true,
+      "ok": false,
       "n": 8,
-      "at": "2026-12-25T20:39:15Z",
-      "last_ok": "2026-12-25T20:39:15Z"
+      "at": "2026-12-26T01:20:29Z",
+      "last_ok": "2026-12-25T20:39:15Z",
+      "err": "没有读到任何条目（格式可能变了）"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-25T20:39:15Z",
-      "last_ok": "2026-12-25T20:39:15Z"
+      "at": "2026-12-26T01:20:29Z",
+      "last_ok": "2026-12-26T01:20:29Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-25T20:39:15Z",
-      "last_ok": "2026-12-25T20:39:15Z"
+      "at": "2026-12-26T01:20:29Z",
+      "last_ok": "2026-12-26T01:20:29Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-25T20:39:15Z",
-      "last_ok": "2026-12-25T20:39:15Z"
+      "at": "2026-12-26T01:20:29Z",
+      "last_ok": "2026-12-26T01:20:29Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-25T20:39:15Z",
-      "last_ok": "2026-12-25T20:39:15Z"
+      "at": "2026-12-26T01:20:29Z",
+      "last_ok": "2026-12-26T01:20:29Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-25T20:39:15Z",
-      "last_ok": "2026-12-25T20:39:15Z"
+      "at": "2026-12-26T01:20:29Z",
+      "last_ok": "2026-12-26T01:20:29Z"
     },
     "rbnz": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-25T20:39:15Z",
-      "last_ok": "2026-12-25T20:39:15Z"
+      "at": "2026-12-26T01:20:29Z",
+      "last_ok": "2026-12-26T01:20:29Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-25T20:39:15Z",
-      "last_ok": "2026-12-25T20:39:15Z"
+      "at": "2026-12-26T01:20:29Z",
+      "last_ok": "2026-12-26T01:20:29Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-25T20:39:15Z",
-      "last_ok": "2026-12-25T20:39:15Z"
+      "at": "2026-12-26T01:20:29Z",
+      "last_ok": "2026-12-26T01:20:29Z"
     },
     "wto": {
       "ok": true,
-      "n": 7,
-      "at": "2026-12-25T20:39:15Z",
-      "last_ok": "2026-12-25T20:39:15Z"
+      "n": 5,
+      "at": "2026-12-26T01:20:29Z",
+      "last_ok": "2026-12-26T01:20:29Z"
     }
   },
   "items": [
@@ -573,7 +574,7 @@
       "k": "2026-12-24T12:00:00Z"
     },
     {
-      "id": "we-3a421dbfecbd",
+      "id": "we-7c2b9e8c8539",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -581,7 +582,7 @@
       ],
       "sec": "disaster",
       "d": "2026-12-24",
-      "title": "The death toll from a landslide two days ago in San Gaban District, Peru, increases to 64 people.",
+      "title": "The death toll from a landslide two days ago in San Gaban District, Puno, Peru, increases to 64 people.",
       "url": "https://www.aljazeera.com/news/2026/12/25/peru-landslide-death-toll-climbs-to-64-as-rescue-operations-continue",
       "via": [
         [
@@ -4062,158 +4063,6 @@
       "k": "2026-12-19T12:00:00Z"
     },
     {
-      "id": "wz-13b0b7fa4ce0",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-18",
-      "title": "色丹岛附近发生里氏7.4地震。",
-      "url": "https://www.nippon.com/ja/articles/-/59224",
-      "via": [
-        [
-          "nippon.com",
-          "https://www.nippon.com/ja/articles/-/59224"
-        ]
-      ],
-      "seen": "2026-12-18T22:53:25Z",
-      "k": "2026-12-18T22:53:25Z"
-    },
-    {
-      "id": "we-5708f39f4ed1",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-18",
-      "title": "Luigi Mangione is sentenced to over 35 years in United States federal prison for the stalking and murder of UnitedHealthcare CEO Brian Thompson in 2024. Mangione remains subject to additional charges related to the shooting brought by the state of New York.",
-      "url": "https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/"
-        ]
-      ],
-      "topic": "Killing of Brian Thompson",
-      "topic_url": "https://en.wikipedia.org/wiki/Killing_of_Brian_Thompson",
-      "seen": "2026-12-18T22:53:25Z",
-      "k": "2026-12-18T22:53:25Z"
-    },
-    {
-      "id": "we-b3f68c53aa84",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-18",
-      "title": "A boat carrying 49 African migrants from Libya strikes rocks off Lampedusa, Italy, killing 15 people, including seven children. Thirty-two people survive, four of whom require hospitalization, while two remain missing.",
-      "url": "https://www.reuters.com/world/four-dead-32-survivors-migrant-shipwreck-off-italys-lampedusa-ansa-says-2026-12-18/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/four-dead-32-survivors-migrant-shipwreck-off-italys-lampedusa-ansa-says-2026-12-18/"
-        ]
-      ],
-      "topic": "Mediterranean Sea migrant smuggling",
-      "topic_url": "https://en.wikipedia.org/wiki/Mediterranean_Sea_migrant_smuggling",
-      "seen": "2026-12-18T19:01:12Z",
-      "k": "2026-12-18T19:01:12Z"
-    },
-    {
-      "id": "we-5463c6f43dbe",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-18",
-      "title": "The neo-Nazi Maniac Murder Cult is designated as a foreign terrorist organization by the U.S. Department of State.",
-      "url": "https://www.reuters.com/legal/government/us-designates-maniac-murder-cult-terrorist-organization-2026-12-18/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/legal/government/us-designates-maniac-murder-cult-terrorist-organization-2026-12-18/"
-        ]
-      ],
-      "topic": "Neo-Nazism in Ukraine",
-      "topic_url": "https://en.wikipedia.org/wiki/Neo-Nazism_in_Ukraine",
-      "seen": "2026-12-18T19:01:12Z",
-      "k": "2026-12-18T19:01:12Z"
-    },
-    {
-      "id": "bis-abd7a8c1bbcf",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-18",
-      "title": "Emmanuel Moulin: The trading room at the Bank of France is 100 years old – “100 years at the heart of the markets, building trust”",
-      "sum": "Speech by Mr Emmanuel Moulin, Governor of the Bank of France, at the Golden Gallery to celebrate the centenary of the trading room at the Bank of France, Paris, 3 December 2026.",
-      "url": "https://www.bis.org/speeches/20261218-trading-room-bank-france-100-years-old-100-years-heart-markets-building-trust",
-      "seen": "2026-12-18T19:01:12Z",
-      "k": "2026-12-18T19:01:12Z"
-    },
-    {
-      "id": "bis-2c355988e412",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-18",
-      "title": "Ida Wolden Bache: We have kept the policy rate unchanged",
-      "sum": "Introductory statement by Ms Ida Wolden Bache, Governor of Norges Bank (Central Bank of Norway), at the press conference following Norway's announcement of the policy rate, Oslo, 17 December 2026.",
-      "url": "https://www.bis.org/speeches/20261218-we-have-kept-policy-rate-unchanged",
-      "seen": "2026-12-18T19:01:12Z",
-      "k": "2026-12-18T19:01:12Z"
-    },
-    {
-      "id": "we-41206115be2b",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-18",
-      "title": "Rescuers locate six more bodies inside a coal mine in Asansol, West Bengal, India, bringing the death toll from the Sunday explosion to 42.",
-      "url": "https://www.aljazeera.com/news/2026/12/18/death-toll-from-india-coal-mine-explosion-rises-to-42",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/18/death-toll-from-india-coal-mine-explosion-rises-to-42"
-        ]
-      ],
-      "topic": "2026 Kulti coal mine disaster",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Kulti_coal_mine_disaster",
-      "seen": "2026-12-18T14:01:47Z",
-      "k": "2026-12-18T14:01:47Z"
-    },
-    {
-      "id": "bis-fd3d6c21c2e0",
-      "src": "bis",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "kind": "speech",
-      "d": "2026-12-18",
-      "title": "Emmanuel Moulin: Monetary policy in the age of AI and supply shocks",
-      "sum": "Speech by Mr Emmanuel Moulin, Governor of the Bank of France, at the CEPR (Centre for Economic Policy Research) Paris Symposium, Paris, 7 December 2026.",
-      "url": "https://www.bis.org/speeches/20261218-monetary-policy-age-ai-and-supply-shocks",
-      "seen": "2026-12-18T14:01:47Z",
-      "k": "2026-12-18T14:01:47Z"
-    },
-    {
       "id": "ecb-8eb9f3a15f66",
       "src": "ecb",
       "lang": "en",
@@ -4227,499 +4076,6 @@
       "url": "https://www.ecb.europa.eu/press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
       "seen": "2026-12-18T19:01:12Z",
       "k": "2026-12-18T14:00:00Z"
-    },
-    {
-      "id": "wz-d39fa282c2ff",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-18",
-      "title": "日本内阁通过新安保三文件。",
-      "url": "https://newsdig.tbs.co.jp/articles/withbloomberg/3168825",
-      "via": [
-        [
-          "TBS CROSS DIG with Bloomberg",
-          "https://newsdig.tbs.co.jp/articles/withbloomberg/3168825"
-        ]
-      ],
-      "seen": "2026-12-21T19:09:48Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "wz-93c298e67a45",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-18",
-      "title": "美国总统唐纳德·特朗普谈及芯片出口管制议题时，称“多数芯片是在台湾制造的，是在中国制造的”，并数度以“中国制造”形容芯片产地，引发争议。",
-      "url": "https://www.mofa.gov.tw/News_Content.aspx?n=95&s=123650",
-      "via": [
-        [
-          "mofa.gov.tw",
-          "https://www.mofa.gov.tw/News_Content.aspx?n=95&s=123650"
-        ]
-      ],
-      "seen": "2026-12-21T05:43:15Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "wz-146523203bb1",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-18",
-      "title": "2024年在纽约曼哈顿枪杀联合健康保险执行长布莱恩·汤普森的嫌犯路易吉·曼焦内被美国联邦法院判处35年零5个月监禁。",
-      "url": "https://news.cnr.cn/sq/20261219/t20261219_527909321.shtml",
-      "via": [
-        [
-          "央视新闻客户端",
-          "https://news.cnr.cn/sq/20261219/t20261219_527909321.shtml"
-        ]
-      ],
-      "seen": "2026-12-19T08:08:11Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "we-f5fb3519d9f8",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "health",
-      "d": "2026-12-18",
-      "title": "China reports its first cases of MERS in 11 years, including one death.",
-      "url": "https://www.channelnewsasia.com/east-asia/china-mers-cases-fatality-xinjiang-6725646",
-      "via": [
-        [
-          "CNA",
-          "https://www.channelnewsasia.com/east-asia/china-mers-cases-fatality-xinjiang-6725646"
-        ]
-      ],
-      "seen": "2026-12-19T08:08:11Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "we-ea7d5d1f835f",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-18",
-      "title": "The United Nations Security Council agrees to begin a process to select a caretaker secretary general following continued deadlock.",
-      "url": "https://apnews.com/article/un-secretary-general-caretaker-guterres-cb05abe0f85a96b4f96c03bd8e9c9361",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/un-secretary-general-caretaker-guterres-cb05abe0f85a96b4f96c03bd8e9c9361"
-        ],
-        [
-          "Reuters",
-          "https://www.reuters.com/world/china/un-pick-caretaker-chief-after-no-deal-secretary-general-diplomat-says-2026-12-18/"
-        ]
-      ],
-      "topic": "2026 United Nations Secretary-General selection",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_United_Nations_Secretary-General_selection",
-      "seen": "2026-12-20T05:05:41Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "we-d8db95838051",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-18",
-      "title": "The Houthis attack a power station in Jazan Province, Saudi Arabia.",
-      "url": "https://english.alarabiya.net/News/middle-east/2026/12/18/houthis-attacked-power-distribution-station-in-jazan-saudiled-coalition-says",
-      "via": [
-        [
-          "Al Arabiya",
-          "https://english.alarabiya.net/News/middle-east/2026/12/18/houthis-attacked-power-distribution-station-in-jazan-saudiled-coalition-says"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-19T02:19:48Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "we-b2bb846bd3df",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-18",
-      "title": "The United Nations Security Council approves a plan for the gradual withdrawal of the United Nations Interim Force in Lebanon during 2027, which allows the peacekeepers to continue to assist Lebanon's military in the meantime.",
-      "url": "https://apnews.com/article/unifil-peacekeeping-force-lebanon-humanitarian-israel-border-762e1fe6b3b99f9b93eb2a7f7686ba4a",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/unifil-peacekeeping-force-lebanon-humanitarian-israel-border-762e1fe6b3b99f9b93eb2a7f7686ba4a"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · 2026 Lebanon war",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-19T02:19:48Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "we-a9e896a50713",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "sports",
-      "d": "2026-12-18",
-      "title": "In association football, Vancouver Whitecaps FC wins their first Major League Soccer championship after defeating the New England Revolution 1–0 at BC Place in Vancouver, Canada.",
-      "url": "https://www.theguardian.com/football/2026/dec/18/mls-cup-vancovuer-whitecaps-new-england-revolution",
-      "via": [
-        [
-          "The Guardian",
-          "https://www.theguardian.com/football/2026/dec/18/mls-cup-vancovuer-whitecaps-new-england-revolution"
-        ]
-      ],
-      "topic": "MLS Cup 2026",
-      "topic_url": "https://en.wikipedia.org/wiki/MLS_Cup_2026",
-      "seen": "2026-12-19T08:08:11Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "we-a6a43831aee9",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-18",
-      "title": "A Chilean court sentences seven firefighters and forestry workers to between 21 to 38 years in prison for deadly arson and criminal conspiracy after they started wildfires that killed 138 people near Viña del Mar in 2024.",
-      "url": "https://www.aljazeera.com/news/2026/12/19/chile-firefighters-forestry-workers-get-long-jail-terms-for-fatal-arson",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/19/chile-firefighters-forestry-workers-get-long-jail-terms-for-fatal-arson"
-        ]
-      ],
-      "topic": "2024 Chilean wildfires",
-      "topic_url": "https://en.wikipedia.org/wiki/2024_Chilean_wildfires",
-      "seen": "2026-12-19T22:18:39Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "we-940f871ba6db",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-18",
-      "title": "Four people are killed and nine more injured in a mass shooting near a mosque in Zirkuh County, Iran. The perpetrator is arrested.",
-      "url": "https://www.reuters.com/world/asia-pacific/iran-investigates-shooting-that-killed-four-friday-prayers-2026-12-18/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/asia-pacific/iran-investigates-shooting-that-killed-four-friday-prayers-2026-12-18/"
-        ]
-      ],
-      "topic": "2026 Hajiabad mosque shooting",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Hajiabad_mosque_shooting",
-      "seen": "2026-12-19T02:19:48Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "we-5b83b6d66cfc",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-18",
-      "title": "A jury in the Manhattan federal court convicts U.S. soldier Gannon Ken Van Dyke of wire fraud for using insider knowledge to bet on the ousting of former Venezuelan president Nicolás Maduro and win over $400,000 on Polymarket. Van Dyke was acquitted of charges of four other charges related to fraud.",
-      "url": "https://www.reuters.com/legal/government/us-soldier-convicted-trial-over-polymarket-bets-maduros-ouster-2026-12-18/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/legal/government/us-soldier-convicted-trial-over-polymarket-bets-maduros-ouster-2026-12-18/"
-        ]
-      ],
-      "topic": "2026 United States intervention in Venezuela",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_United_States_intervention_in_Venezuela",
-      "seen": "2026-12-19T22:18:39Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "we-460b29416970",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-18",
-      "title": "Unidentified drones attack three merchant ships in the Black Sea off the coast of Sulina, Romania, leaving one ship on fire and its captain still missing. The ships departed from Turkey and were headed to ports on the Danube river.",
-      "url": "https://www.aljazeera.com/news/2026/12/18/drones-hit-three-ships-off-romania-leaving-one-captain-missing",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/18/drones-hit-three-ships-off-romania-leaving-one-captain-missing"
-        ]
-      ],
-      "seen": "2026-12-19T22:18:39Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "we-1a651fca3a30",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-18",
-      "title": "The death toll from a mudslide in Huancavelica, Peru, two days ago increases to 21, with eleven people still missing.",
-      "url": "https://www.aljazeera.com/news/2026/12/19/death-toll-from-mudslide-in-peruvian-andes-rises-to-21",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/19/death-toll-from-mudslide-in-peruvian-andes-rises-to-21"
-        ]
-      ],
-      "seen": "2026-12-19T22:18:39Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "un_zh-cb6fb7b1d647",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-18T12:00:00Z",
-      "d": "2026-12-18",
-      "title": "【子午播报】2026年12月18日",
-      "sum": "纽约时间零点，北京时间13点，欢迎收看《联合国子午播报》。本期节目您将看到，古特雷斯离任在即，联大和安理会向其表达致敬；古特雷斯在最后一次新闻发布会上警告，战争不能成为常态；子午聚焦：联合国落户纽约，凭啥？",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143381",
-      "seen": "2026-12-18T19:01:12Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "un_zh-a868f5119a84",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-18T12:00:00Z",
-      "d": "2026-12-18",
-      "title": "【世界进行时】2026年12月18日",
-      "sum": "本期要点：联大和安理会向即将离任的秘书长古特雷斯致敬；安理会通过决议：维和部队将于年底结束任务并开始撤离黎巴嫩；安理会呼吁加强追究侵害维和人员罪行责任；也门：人权高专警告塔伊兹被围困平民面临灾难性困境；古巴面临数十年来“最艰难的一年”；独立调查委员会：俄罗斯在乌克兰被占领区强行推行俄式教育，构成危害人类罪；禁化武组织：叙利亚又发现两枚疑似化学炸弹；儿基会：拉美和加勒比地区儿童凶杀率是全球平均水平的3倍多。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143388",
-      "seen": "2026-12-19T05:18:46Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "un_zh-93a845802636",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-18T12:00:00Z",
-      "d": "2026-12-18",
-      "title": "古特雷斯提交“联合国80周年”倡议最终报告 呼吁继续推进联合国改革",
-      "sum": "联合国秘书长古特雷斯周五向联合国大会提交“联合国80周年”倡议最终报告，总结联合国改革取得的进展、经验教训以及未来面临的选择。他强调，联合国必须继续改革，以适应不断变化的世界，更有效地履行《联合国宪章》赋予的职责。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143383",
-      "seen": "2026-12-19T05:18:46Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "un_zh-9271d37577ae",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-18T12:00:00Z",
-      "d": "2026-12-18",
-      "title": "儿基会：阿富汗女童面临严重困境 呼吁国际社会不要停止援助",
-      "sum": "联合国儿童基金会周五表示，阿富汗女童面临教育权利受限、营养不良和人道主义援助资金短缺等多重困境，呼吁国际社会重申对阿富汗儿童的承诺，提供资金支持基本服务。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143385",
-      "seen": "2026-12-19T05:18:46Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "un_zh-4f6f935bef7a",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-18T12:00:00Z",
-      "d": "2026-12-18",
-      "title": "国际移民组织：全球反移民情绪日益加剧",
-      "sum": "联合国移民事务负责人周五警告称，无论是逃离战乱的人，还是为谋生而迁移的人，移民们在全球范围内正面临日益严格的政策和日益加剧的敌意。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143386",
-      "seen": "2026-12-19T05:18:46Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "un_zh-4076735038dc",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-18T12:00:00Z",
-      "d": "2026-12-18",
-      "title": "安理会通过黎巴嫩问题决议 联黎部队将于年底结束任务并启动撤离",
-      "sum": "安理会周五通过决议，决定联合国驻黎巴嫩临时部队的任务授权于2026年12月31日终止，并从当天起启动有序、安全的缩编和撤离。决议同时规定，联黎部队在撤离期间将在安全条件允许的情况下继续执行部分任务，并要求国际社会加强对黎巴嫩武装部队的支持。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143387",
-      "seen": "2026-12-19T05:18:46Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "un_zh-04097dfbf660",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-18T12:00:00Z",
-      "d": "2026-12-18",
-      "title": "原子能机构：扎波罗热核电站增加柴油储备 呼吁保障燃料运输安全",
-      "sum": "国际原子能机构总干事格罗西周五表示，扎波罗热核电站过去十天内大幅增加了应急发电机及其他关键设备的柴油储备，但针对柴油运输车的袭击威胁仍令人担忧。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143384",
-      "seen": "2026-12-19T05:18:46Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "un_en-d1188c4fcc12",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-18T12:00:00Z",
-      "d": "2026-12-18",
-      "title": "Guterres urges continued UN reform as he presents final UN80 progress report",
-      "sum": "As he prepares to leave office, Secretary-General António Guterres urged Member States on Friday to sustain efforts to make the United Nations more effective, warning that the Organization cannot afford to let…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169031",
-      "seen": "2026-12-18T22:53:25Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "un_en-aa3605cad125",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-18T12:00:00Z",
-      "d": "2026-12-18",
-      "title": "Newborn dies from extreme cold as storms batter displacement sites in Gaza",
-      "sum": "The UN aid coordination office (OCHA) on Friday reported the death of an 11-day-old baby, who passed away from exposure to extreme cold in Gaza on 10 December – the second such child death so far this winter.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169035",
-      "seen": "2026-12-19T18:37:08Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "un_en-63e8d607258f",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-18T12:00:00Z",
-      "d": "2026-12-18",
-      "title": "Lebanon warns of ‘vacuum we must avoid’ as UN peacekeepers prepare to leave",
-      "sum": "UN peacekeepers will be allowed to keep clearing explosives and supporting the Lebanese Navy as they leave southern Lebanon over the coming year, after the Security Council voted on Friday to shape the final phase of a…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169034",
-      "seen": "2026-12-19T18:37:08Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "un_en-322b73e613d4",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-18T12:00:00Z",
-      "d": "2026-12-18",
-      "title": "Anti-migrant sentiment growing worldwide: IOM chief",
-      "sum": "From people fleeing war to those moving in search of work, migrants are facing increasingly restrictive policies and growing hostility around the world, the UN migration chief warned on Friday.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169025",
-      "seen": "2026-12-18T19:01:12Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "un_en-11edabb3cee6",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-18T12:00:00Z",
-      "d": "2026-12-18",
-      "title": "Internet Governance Forum closes with call for inclusive, accountable AI",
-      "sum": "With artificial intelligence transforming the digital landscape while billions of people remain offline, the Internet Governance Forum concluded in Nairobi on Friday with calls for more inclusive, accountable and…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169032",
-      "seen": "2026-12-18T22:53:25Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "un_en-0b0feb42e54e",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-18T12:00:00Z",
-      "d": "2026-12-18",
-      "title": "Afghanistan: ‘More and more children are going to die’ as clinics close",
-      "sum": "More children in Afghanistan will die as funding cuts force health centres to close, the UN Children’s Fund (UNICEF) warned on Friday, even after a record one million received treatment for acute malnutrition this year.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169027",
-      "seen": "2026-12-18T19:01:12Z",
-      "k": "2026-12-18T12:00:00Z"
-    },
-    {
-      "id": "mkt-day-82f8eedd653c",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-18",
-      "title": "市场一览（12 月 18 日收盘）：标普 500 7,301（+1.5%）；纳斯达克 24,888（+1.9%）；欧洲斯托克 50 6,160（+0.6%）；上证指数 3,624（+0.1%）；恒生指数 22,215（+0.9%）；日经 225 61,439（+1.6%）；KOSPI 5,290（+2.7%）；黄金 $3,621（−1.5%）；布伦特原油 $83.33（−1.1%）；澳元 0.6482 美元（+0.22%）；美元 / 人民币 6.7042；美国 10 年期国债 4.98%（−1 基点）",
-      "title_en": "Markets at the close (18 Dec): S&P 500 7,301 (+1.5%); Nasdaq 24,888 (+1.9%); Euro Stoxx 50 6,160 (+0.6%); Shanghai Composite 3,624 (+0.1%); Hang Seng 22,215 (+0.9%); Nikkei 225 61,439 (+1.6%); KOSPI 5,290 (+2.7%); gold $3,621 (−1.5%); Brent $83.33 (−1.1%); AUD/USD 0.6482 (+0.22%); USD/CNY 6.7042; US 10-year yield 4.98% (−1 bp)",
-      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
-      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
-      "url": "stocks.html",
-      "seen": "2026-12-19T05:18:46Z",
-      "k": "2026-12-18T12:00:00Z"
     },
     {
       "id": "boe-31a0f67b9a2d",
@@ -4796,22 +4152,6 @@
       "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
       "seen": "2026-12-18T05:33:55Z",
       "k": "2026-12-18T02:53:00Z"
-    },
-    {
-      "id": "wto-d7eda1b7c88a",
-      "src": "wto",
-      "lang": "en",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-18T00:00:00Z",
-      "d": "2026-12-18",
-      "title": "France gives EUR 2.1 million to build trade capacity in developing economies, LDCs",
-      "sum": "The government of France has provided an instalment in 2026 of CHF 1.9 million (approximately EUR 2.1 million) to further support technical assistance and capacity-building programmes for developing economies and…",
-      "url": "https://www.wto.org/english/news_e/news26_e/stdf_18dec26_589_e.htm",
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-18T00:00:00Z"
     },
     {
       "id": "boe-92426dad69cd",
@@ -6005,22 +5345,6 @@
       "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/11/rbnz-reverse-stress-test-demonstrates-resilience-of-insurers-and-improves-risk-management",
       "seen": "2026-12-15T04:25:37Z",
       "k": "2026-11-11T11:00:00Z"
-    },
-    {
-      "id": "boe-05b2880fa0f0",
-      "src": "boe",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "bank": "GB",
-      "t": "2026-11-10T12:00:00Z",
-      "d": "2026-11-10",
-      "title": "Exchange of letters between the Governor and the Chancellor on the Asset Purchase Facility - November 2026",
-      "sum": "Exchange of letters between the Governor and the Chancellor",
-      "url": "https://www.bankofengland.co.uk/letter/2026/asset-purchase-facility-november-2026",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-11-10T12:00:00Z"
     }
   ]
 }
