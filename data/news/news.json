@@ -1,114 +1,182 @@
 {
-  "updated": "2026-12-26T14:58:54Z",
+  "updated": "2026-12-26T19:28:40Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 36,
-      "at": "2026-12-26T14:58:54Z",
-      "last_ok": "2026-12-26T14:58:54Z"
+      "n": 41,
+      "at": "2026-12-26T19:28:40Z",
+      "last_ok": "2026-12-26T19:28:40Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 22,
-      "at": "2026-12-26T14:58:54Z",
-      "last_ok": "2026-12-26T14:58:54Z"
+      "at": "2026-12-26T19:28:40Z",
+      "last_ok": "2026-12-26T19:28:40Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-26T14:58:54Z",
-      "last_ok": "2026-12-26T14:58:54Z"
+      "at": "2026-12-26T19:28:40Z",
+      "last_ok": "2026-12-26T19:28:40Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-26T14:58:54Z",
-      "last_ok": "2026-12-26T14:58:54Z"
+      "at": "2026-12-26T19:28:40Z",
+      "last_ok": "2026-12-26T19:28:40Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-26T14:58:54Z",
-      "last_ok": "2026-12-26T14:58:54Z"
+      "at": "2026-12-26T19:28:40Z",
+      "last_ok": "2026-12-26T19:28:40Z"
     },
     "boj": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-26T14:58:54Z",
-      "last_ok": "2026-12-26T14:58:54Z"
+      "at": "2026-12-26T19:28:40Z",
+      "last_ok": "2026-12-26T19:28:40Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-26T14:58:54Z",
-      "last_ok": "2026-12-26T14:58:54Z"
+      "at": "2026-12-26T19:28:40Z",
+      "last_ok": "2026-12-26T19:28:40Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-26T14:58:54Z",
-      "last_ok": "2026-12-26T14:58:54Z"
+      "at": "2026-12-26T19:28:40Z",
+      "last_ok": "2026-12-26T19:28:40Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-26T14:58:54Z",
-      "last_ok": "2026-12-26T14:58:54Z"
+      "at": "2026-12-26T19:28:40Z",
+      "last_ok": "2026-12-26T19:28:40Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-26T14:58:54Z",
-      "last_ok": "2026-12-26T14:58:54Z"
+      "at": "2026-12-26T19:28:40Z",
+      "last_ok": "2026-12-26T19:28:40Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-26T14:58:54Z",
-      "last_ok": "2026-12-26T14:58:54Z"
+      "at": "2026-12-26T19:28:40Z",
+      "last_ok": "2026-12-26T19:28:40Z"
     },
     "rbnz": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-26T14:58:54Z",
-      "last_ok": "2026-12-26T14:58:54Z"
+      "at": "2026-12-26T19:28:40Z",
+      "last_ok": "2026-12-26T19:28:40Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-26T14:58:54Z",
-      "last_ok": "2026-12-26T14:58:54Z"
+      "at": "2026-12-26T19:28:40Z",
+      "last_ok": "2026-12-26T19:28:40Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-26T14:58:54Z",
-      "last_ok": "2026-12-26T14:58:54Z"
+      "at": "2026-12-26T19:28:40Z",
+      "last_ok": "2026-12-26T19:28:40Z"
     },
     "wto": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-26T14:58:54Z",
-      "last_ok": "2026-12-26T14:58:54Z"
+      "at": "2026-12-26T19:28:40Z",
+      "last_ok": "2026-12-26T19:28:40Z"
     }
   },
   "items": [
     {
-      "id": "we-baecad5505c4",
+      "id": "we-741696e12df3",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
         "hot"
       ],
-      "sec": "other",
+      "sec": "disaster",
+      "d": "2026-12-26",
+      "title": "Twenty women are killed in a crowd crush in Bauchi State, Nigeria, amid food distribution. It is the second such event in the country in two days.",
+      "url": "https://apnews.com/article/nigeria-second-stampede-christmas-687c1dbfe11a9c975ba1b5fa7f575d1b",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/nigeria-second-stampede-christmas-687c1dbfe11a9c975ba1b5fa7f575d1b"
+        ]
+      ],
+      "topic": "2026 Bauchi crowd crush",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bauchi_crowd_crush",
+      "seen": "2026-12-26T19:28:40Z",
+      "k": "2026-12-26T19:28:40Z"
+    },
+    {
+      "id": "we-58f5e823e96e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-26",
+      "title": "Debris from an intercepted Houthi missile killed two women, an Egyptian and a Syrian, and injures 24 other people in Riyadh, Saudi Arabia.",
+      "url": "https://www.reuters.com/world/middle-east/two-women-killed-by-shrapnel-intercepted-houthi-missile-riyadh-region-saudi-2026-12-26/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/middle-east/two-women-killed-by-shrapnel-intercepted-houthi-missile-riyadh-region-saudi-2026-12-26/"
+        ]
+      ],
+      "topic": "Yemeni civil war · 2026 Yemen offensives, Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Yemeni_civil_war_%282014%E2%80%93present%29",
+      "seen": "2026-12-26T19:28:40Z",
+      "k": "2026-12-26T19:28:40Z"
+    },
+    {
+      "id": "we-41e80a5c0604",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-26",
+      "title": "The Paraguayan government announces the voluntary evacuation of all 7,500 residents of Alberdi, Ñeembucú Department, as rising Paraguay River levels, caused by rainfall associated with El Niño, threaten to flood the town's only road connection.",
+      "url": "https://www.afp.com/en/paraguay-evacuates-town-7500-amid-floods-linked-el-nino",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/paraguay-evacuates-town-7500-amid-floods-linked-el-nino"
+        ]
+      ],
+      "topic": "2026–2027 El Niño event",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-26T19:28:40Z",
+      "k": "2026-12-26T19:28:40Z"
+    },
+    {
+      "id": "we-baecad5505c4",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
       "d": "2026-12-26",
       "title": "Around 15,000 Awami League supporters stage rallies and block major highways across southwestern and south-central Bangladesh ahead of ousted Prime Minister Sheikh Hasina's planned return from exile in India, as security forces deploy near the Benapole–Petrapole border crossing.",
       "url": "https://www.aljazeera.com/news/2026/12/26/thousands-protest-in-bangladesh-as-ousted-pm-hasina-plans-monday-return",
       "via": [
         [
-          "Al Jazerra",
+          "Al Jazeera",
           "https://www.aljazeera.com/news/2026/12/26/thousands-protest-in-bangladesh-as-ousted-pm-hasina-plans-monday-return"
         ]
       ],
@@ -122,9 +190,10 @@
       "src": "wiki_en",
       "lang": "en",
       "cat": [
-        "hot"
+        "hot",
+        "politics"
       ],
-      "sec": "other",
+      "sec": "conflict",
       "d": "2026-12-26",
       "title": "Seven Bangladesh Nationalist Party members are injured when masked assailants on speedboats attack their trawler on the Padma River in Harirampur Upazila, Manikganj District.",
       "url": "https://www.thedailystar.net/news/crime-justice/news/seven-bnp-men-injured-attack-boat-padma-4369981",
@@ -171,9 +240,10 @@
       "src": "wiki_en",
       "lang": "en",
       "cat": [
-        "hot"
+        "hot",
+        "politics"
       ],
-      "sec": "other",
+      "sec": "conflict",
       "d": "2026-12-26",
       "title": "At least four Border Guard Bangladesh personnel and an Ansar member are injured, and three BGB vehicles are burned, during clashes with Awami League supporters enforcing a blockade in Bhanga Upazila, Faridpur District.",
       "url": "https://www.tbsnews.net/bangladesh/crime/faridpur-violence-4-bgb-members-injured-attack-al-activists-bhanga-1643356",
@@ -187,6 +257,21 @@
       "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
       "seen": "2026-12-26T14:58:54Z",
       "k": "2026-12-26T14:58:54Z"
+    },
+    {
+      "id": "un_en-003c090fb7ab",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-26T12:00:00Z",
+      "d": "2026-12-26",
+      "title": "‘It is never the same work’: The field veterans behind the UN’s biggest emergency aid hub",
+      "sum": "The 22 people who run the largest of the UN’s five emergency aid depots, located in Dubai, include veterans of field operations around the world.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169068",
+      "seen": "2026-12-26T19:28:40Z",
+      "k": "2026-12-26T12:00:00Z"
     },
     {
       "id": "we-5f481202dce6",
@@ -238,7 +323,7 @@
       "k": "2026-12-25T17:10:11Z"
     },
     {
-      "id": "we-a60020977e65",
+      "id": "we-9d7468c433bc",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -247,7 +332,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-25",
-      "title": "A Saudi-led coalition airstrike hits a vessel unloading fuel at a port in the Houthi-controlled territory of Yemen, killing two people and injuring 10.",
+      "title": "A Saudi-led coalition airstrike hits a vessel unloading fuel at a port in the Houthi-controlled territory of Yemen, killing two people and injuring ten others.",
       "url": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port",
       "via": [
         [
@@ -304,6 +389,26 @@
       "k": "2026-12-25T12:00:00Z"
     },
     {
+      "id": "we-96c9f0ae6e41",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-25",
+      "title": "Three people are killed in a restaurant fire in Sarajevo, Bosnia and Herzegovina.",
+      "url": "https://www.turkiyetoday.com/region/2-turkish-nationals-among-3-killed-in-sarajevo-restaurant-fire-3235239?s=1",
+      "via": [
+        [
+          "Türkiye Today",
+          "https://www.turkiyetoday.com/region/2-turkish-nationals-among-3-killed-in-sarajevo-restaurant-fire-3235239?s=1"
+        ]
+      ],
+      "seen": "2026-12-26T19:28:40Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
       "id": "we-868ac99ec65e",
       "src": "wiki_en",
       "lang": "en",
@@ -321,6 +426,26 @@
         ]
       ],
       "seen": "2026-12-26T07:25:46Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "we-7387f1e43d87",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-25",
+      "title": "Ten people are injured in a residential house explosion in Bockau, Saxony, Germany.",
+      "url": "https://www.merkur.de/welt/explosionen-an-weihnachten-in-juelich-und-bockau-viele-verletzte-zr-94654128.html",
+      "via": [
+        [
+          "Merkur",
+          "https://www.merkur.de/welt/explosionen-an-weihnachten-in-juelich-und-bockau-viele-verletzte-zr-94654128.html"
+        ]
+      ],
+      "seen": "2026-12-26T19:28:40Z",
       "k": "2026-12-25T12:00:00Z"
     },
     {
@@ -344,29 +469,6 @@
       "k": "2026-12-25T12:00:00Z"
     },
     {
-      "id": "we-4c956ab96e6c",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-25",
-      "title": "Boko Haram militants attack a Chadian National Army patrol in the Lake Chad region of Chad, killing 56 soldiers and wounding 145 others, while over 200 militants are killed.",
-      "url": "https://www.france24.com/en/africa/20261226-boko-haram-attack-kills-more-than-50-chadian-soldiers",
-      "via": [
-        [
-          "AFP via France24",
-          "https://www.france24.com/en/africa/20261226-boko-haram-attack-kills-more-than-50-chadian-soldiers"
-        ]
-      ],
-      "topic": "Boko Haram insurgency",
-      "topic_url": "https://en.wikipedia.org/wiki/Boko_Haram_insurgency",
-      "seen": "2026-12-26T14:58:54Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
       "id": "we-3ce3648769ad",
       "src": "wiki_en",
       "lang": "en",
@@ -384,6 +486,26 @@
         ]
       ],
       "seen": "2026-12-26T07:25:46Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "we-38618e73955e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-25",
+      "title": "Fifteen people are killed when an air ambulance helicopter of the South Sudan Air Force crashes in Tonj East County, Warrap State, South Sudan.",
+      "url": "https://aviation-safety.net/wikibase/589119",
+      "via": [
+        [
+          "ASN",
+          "https://aviation-safety.net/wikibase/589119"
+        ]
+      ],
+      "seen": "2026-12-26T14:58:54Z",
       "k": "2026-12-25T12:00:00Z"
     },
     {
@@ -414,7 +536,7 @@
       "k": "2026-12-25T12:00:00Z"
     },
     {
-      "id": "we-24002c1a43c3",
+      "id": "we-21460d967587",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -422,15 +544,17 @@
       ],
       "sec": "disaster",
       "d": "2026-12-25",
-      "title": "An air ambulance helicopter of the South Sudan Air Force crashes near Romic, South Sudan, killing 15 people.",
-      "url": "https://aviation-safety.net/wikibase/589119",
+      "title": "A Paraguayan Army official reports that storms and floods associated with El Niño have killed at least 28 people nationwide since December 8, while the Paraguay River reaches a record level of 9.02 m in Asunción.",
+      "url": "https://www.afp.com/en/el-nino-rains-push-paraguay-river-record-high-storm-deaths-mount",
       "via": [
         [
-          "ASN",
-          "https://aviation-safety.net/wikibase/589119"
+          "AFP",
+          "https://www.afp.com/en/el-nino-rains-push-paraguay-river-record-high-storm-deaths-mount"
         ]
       ],
-      "seen": "2026-12-26T14:58:54Z",
+      "topic": "2026–2027 El Niño event",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-26T19:28:40Z",
       "k": "2026-12-25T12:00:00Z"
     },
     {
@@ -934,7 +1058,7 @@
       "k": "2026-12-24T12:00:00Z"
     },
     {
-      "id": "we-005b71b4238a",
+      "id": "we-66bd6a11ab69",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -943,7 +1067,7 @@
       ],
       "sec": "business",
       "d": "2026-12-24",
-      "title": "Libya reopens Tripoli International Airport to commercial aviation, 12 years after fighting during the country's civil war severely damaged the facility. Prime Minister Abdul Hamid Dbeibeh also announces construction of a second airport terminal.",
+      "title": "Libya reopens Tripoli International Airport to commercial aviation 12 years after fighting during the country's civil war severely damaged the facility. Prime minister Abdul Hamid Dbeibeh also announces construction of a second airport terminal.",
       "url": "https://www.dw.com/en/libya-reopens-tripoli-airport-after-12-year-closure-due-to-conflict/a-80293705",
       "via": [
         [
