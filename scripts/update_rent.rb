@@ -50,6 +50,7 @@ START_MONTH = "2023-01"
 MIN_RENT  = 50
 MIN_COUNT = 30
 FAILED = []
+FAILED_DETAILS = []
 
 # 各城市在 CSV 里写明的范围
 AREAS = {
@@ -266,6 +267,12 @@ rescue StandardError => e
   warn "#{name} 失败：#{e.message}"
   warn e.backtrace.first(5).map { |l| "    #{l}" }.join("\n") if ENV["DEBUG"]
   FAILED << name
+  detail = if e.message =~ /下载失败（(HTTP \d+)）：https?:\/\/([^\/\s]+)/
+             "#{name}（#{$2} #{$1}）"
+           else
+             name
+           end
+  FAILED_DETAILS << detail
 end
 
 # ---------- 区名 + 邮编 → 大城市区（ABS 的 GCCSA，例如 5GPER = Greater Perth） ----------
@@ -1074,7 +1081,7 @@ latest.sort_by { |city, _| CITY_ORDER.index(city) || 99 }.each do |city, rows|
 end
 
 if FAILED.any?
-  File.write(File.join(ENV["RUNNER_TEMP"], "ge_p_err_rent.txt"), FAILED.join("、")) if ENV["RUNNER_TEMP"]
+  File.write(File.join(ENV["RUNNER_TEMP"], "ge_p_err_rent.txt"), FAILED_DETAILS.join("、")) if ENV["RUNNER_TEMP"]
   warn "这些来源这次没有更新成功（保留了旧数据）：#{FAILED.join("、")}"
   exit 1
 end

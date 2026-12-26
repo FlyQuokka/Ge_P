@@ -25,22 +25,29 @@ require "uri"
 DIR       = "data/longrun"
 COUNTRIES = JSON.parse(File.read("#{DIR}/countries.json", encoding: "UTF-8"))
 CITIES    = JSON.parse(File.read("#{DIR}/cities.json", encoding: "UTF-8"))
-FAILED    = []   # 记录下载失败的项目，最后统一报告
+FAILED         = []   # 记录下载失败的项目，最后统一报告
+FAILED_DETAILS = []   # 带上失败原因（如 host HTTP 503），写入 RUNNER_TEMP 供 track_failures.rb 识别
+@last_http_err = nil
 
 # ---------- 小工具 ----------
 def download(url)
+  @last_http_err = nil
   uri = URI(url)
+  why = nil
   3.times do
     begin
       res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 30, read_timeout: 120) do |http|
         http.get(uri.request_uri, "User-Agent" => "Mozilla/5.0")
       end
       return res.body.force_encoding("UTF-8") if res.is_a?(Net::HTTPSuccess)
+      why = "HTTP #{res.code}"
     rescue StandardError => e
+      why = e.class.to_s
       warn "  下载出错 #{e.class}：#{url}"
     end
     sleep 5
   end
+  @last_http_err = "#{uri.host} #{why}" if why
   nil
 end
 
@@ -97,6 +104,7 @@ COUNTRIES.each do |c|
     puts "全国指数 #{code}：#{data.keys.min} 至 #{data.keys.max}"
   else
     FAILED << "全国指数 #{code}"
+    FAILED_DETAILS << (@last_http_err ? "全国指数 #{code}（#{@last_http_err}）" : "全国指数 #{code}")
   end
 end
 codes = COUNTRIES.map { |c| c["code"] }
@@ -117,6 +125,7 @@ COUNTRIES.each do |c|
     puts "汇率 #{cur}：#{data.keys.min} 至 #{data.keys.max}"
   else
     FAILED << "汇率 #{cur}"
+    FAILED_DETAILS << (@last_http_err ? "汇率 #{cur}（#{@last_http_err}）" : "汇率 #{cur}")
   end
 end
 write_csv("#{DIR}/fx.csv", "currency,period,per_usd",
@@ -132,6 +141,7 @@ COUNTRIES.each do |c|
             .map { |r| [r["TIME_PERIOD"], r["OBS_VALUE"].to_f] }.to_h
   if monthly.size < 120
     FAILED << "物价指数 #{code}"
+    FAILED_DETAILS << (@last_http_err ? "物价指数 #{code}（#{@last_http_err}）" : "物价指数 #{code}")
     next
   end
   data = monthly_to_quarterly(monthly)
@@ -180,8 +190,10 @@ previous = old_rows("#{DIR}/cities.csv").group_by { |l| l.split(",")[0, 2] }   #
 # 美国：FHFA 都会区房价指数（All-Transactions，季度，1975 年起）。一个文件包含所有都会区。
 fhfa_cities = CITIES.select { |c| c["source"] == "fhfa" }
 fhfa = {}
+fhfa_err = nil
 unless fhfa_cities.empty?
   csv = download("https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_at_metro.csv")
+  fhfa_err = csv ? nil : @last_http_err
   wanted = fhfa_cities.map { |c| c["id"] }
   (csv || "").each_line do |l|
     # 每行："都会区名称",编号,年,季度,指数,(标准误)
@@ -209,7 +221,9 @@ CITIES.each do |c|
     series.keys.sort.each { |p| rows << [c["country"], c["city"], "index", p, series[p], c["source"]].join(",") }
     puts "城市 #{c['city']}：#{series.keys.min} 至 #{series.keys.max}"
   else
+    err = c["source"] == "fhfa" ? fhfa_err : @last_http_err
     FAILED << "城市 #{c['city']}"
+    FAILED_DETAILS << (err ? "城市 #{c['city']}（#{err}）" : "城市 #{c['city']}")
     rows.concat((previous[[c["country"], c["city"]]] || []).select { |l| l.end_with?("," + c["source"]) })
   end
 end
@@ -218,4 +232,7 @@ abort "城市数据太少，本次不更新 cities.csv" if rows.size < 400
 write_csv("#{DIR}/cities.csv", "country,city,type,period,value,source", rows.uniq.sort)
 puts "城市数据：共 #{rows.uniq.size} 行"
 
+if ENV["RUNNER_TEMP"] && !FAILED_DETAILS.empty?
+  File.write(File.join(ENV["RUNNER_TEMP"], "ge_p_err_longrun.txt"), FAILED_DETAILS.join("、"))
+end
 abort "这些项目下载失败，已保留旧数据：#{FAILED.join('、')}" unless FAILED.empty?

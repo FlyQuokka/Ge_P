@@ -350,4 +350,5 @@ step("西澳犯罪统计") do
   out["districts"].each { |k, v| puts "   #{k}: 每千人 #{v.dig("rate", "total")}，入室盗窃 #{v.dig("rate", "burglary_dwelling")}" if v["region"] == "METROPOLITAN" }
 end
 
+write_failed_note("househunt")
 abort "这些项目下载失败，已保留旧数据：#{FAILED.join('、')}" unless FAILED.empty?

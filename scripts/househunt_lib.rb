@@ -9,8 +9,10 @@ require "time"
 require "date"
 require "tmpdir"
 
-DIR    = "data/househunt"
-FAILED = []
+DIR              = "data/househunt"
+FAILED           = []
+FAILED_DETAILS   = []
+STEP_HTTP_ERRORS = []
 Dir.mkdir(DIR) unless Dir.exist?(DIR)
 
 # 下载失败后等多久再试（秒）：一共试 4 次。2026-12-10 以前是 3 次、每次隔 5 秒，
@@ -36,6 +38,7 @@ def download(url, binary: false, waits: RETRY_WAITS)
       why = res ? "HTTP #{res.code}" : "重定向太多"
       if res && NO_RETRY.include?(res.code)
         warn "  下载失败（#{why}，不重试）：#{url}"
+        STEP_HTTP_ERRORS << "#{uri.host} #{why}"
         return nil
       end
     rescue StandardError => e
@@ -46,6 +49,7 @@ def download(url, binary: false, waits: RETRY_WAITS)
     sleep waits[i]
   end
   warn "  下载失败（#{why}，试了 #{waits.size + 1} 次）：#{url}"
+  STEP_HTTP_ERRORS << "#{uri.host} #{why}"
   nil
 end
 
@@ -101,10 +105,17 @@ end
 
 # 尝试做一件事；出错就记下来，保留旧文件
 def step(name)
+  STEP_HTTP_ERRORS.clear
   yield
 rescue StandardError => e
   warn "#{name} 失败：#{e.message}"
   FAILED << name
+  FAILED_DETAILS << (STEP_HTTP_ERRORS.empty? ? name : "#{name}（#{STEP_HTTP_ERRORS.last}）")
+end
+
+def write_failed_note(key)
+  return unless ENV["RUNNER_TEMP"] && !FAILED_DETAILS.empty?
+  File.write(File.join(ENV["RUNNER_TEMP"], "ge_p_err_#{key}.txt"), FAILED_DETAILS.join("、"))
 end
 
 # "SOUTH PERTH" → "South Perth"，"O'CONNOR" → "O'Connor"，"ST COLUMBA'S" → "St Columba's"

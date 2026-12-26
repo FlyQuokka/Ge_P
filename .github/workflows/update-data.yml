@@ -79,13 +79,21 @@ jobs:
           # 3 = 独立屋 (house) 中位价, 4 = 公寓/联排 (unit) 中位价
           # 8 个首府城市：悉尼 墨尔本 布里斯班 阿德莱德 珀斯 霍巴特 达尔文 堪培拉
           URL="https://data.api.abs.gov.au/rest/data/ABS,RES_DWELL,1.0.0/3+4.1GSYD+2GMEL+3GBRI+4GADE+5GPER+6GHOB+7GDAR+8ACTE.Q"
-          curl -sSf --retry 3 -m 120 -H "Accept: application/vnd.sdmx.data+csv" "$URL" -o new.csv
+          CURL_RC=0
+          CODE=$(curl -sS --retry 3 -m 120 -w "%{http_code}" -H "Accept: application/vnd.sdmx.data+csv" "$URL" -o new.csv) || CURL_RC=$?
+          if [ "$CURL_RC" -ne 0 ] || [ "$CODE" -lt 200 ] || [ "$CODE" -ge 300 ]; then
+            echo "ABS 季度房价下载失败（curl=${CURL_RC}, HTTP ${CODE:-000}），保留旧数据。"
+            [ -n "${RUNNER_TEMP:-}" ] && printf "季度房价（ABS）（data.api.abs.gov.au HTTP %s）" "${CODE:-000}" > "$RUNNER_TEMP/ge_p_err_quarterly.txt"
+            rm -f new.csv
+            exit 1
+          fi
 
           # 安全检查：下载的数据太少或没有珀斯，就停止，不覆盖旧数据
           LINES=$(wc -l < new.csv)
           echo "Downloaded $LINES lines"
           if [ "$LINES" -lt 500 ] || ! grep -q "5GPER" new.csv; then
             echo "数据看起来不完整，保留旧数据。"
+            [ -n "${RUNNER_TEMP:-}" ] && printf "季度房价（ABS）（数据不完整）" > "$RUNNER_TEMP/ge_p_err_quarterly.txt"
             rm -f new.csv
             exit 1
           fi

@@ -16,12 +16,15 @@ require "uri"
 require "date"
 require "time"
 
-DIR    = "data/fx"
-FAILED = []
+DIR              = "data/fx"
+FAILED           = []
+FAILED_DETAILS   = []
+STEP_HTTP_ERRORS = []
 Dir.mkdir(DIR) unless Dir.exist?(DIR)
 
 def download(url)
   uri = URI(url)
+  why = nil
   5.times do
     begin
       res = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https", open_timeout: 30, read_timeout: 120) do |http|
@@ -32,19 +35,24 @@ def download(url)
         next
       end
       return res.body.force_encoding("UTF-8") if res.is_a?(Net::HTTPSuccess)
+      why = "HTTP #{res.code}"
     rescue StandardError => e
+      why = e.class.to_s
       warn "  下载出错 #{e.class}：#{url}"
     end
     sleep 5
   end
+  STEP_HTTP_ERRORS << "#{uri.host} #{why}" if why
   nil
 end
 
 def step(name)
+  STEP_HTTP_ERRORS.clear
   yield
 rescue StandardError => e
   warn "#{name} 失败：#{e.message}"
   FAILED << name
+  FAILED_DETAILS << (STEP_HTTP_ERRORS.empty? ? name : "#{name}（#{STEP_HTTP_ERRORS.last}）")
 end
 
 # 某个城市当地时间 → UTC（用系统的时区资料）
@@ -178,4 +186,7 @@ File.write(cal_file, JSON.pretty_generate({
 }) + "\n")
 puts "议息日程：" + %w[RBA Fed ECB PBOC].map { |b| "#{b} #{out.count { |e| e['bank'] == b }} 次" }.join("，")
 
+if ENV["RUNNER_TEMP"] && !FAILED_DETAILS.empty?
+  File.write(File.join(ENV["RUNNER_TEMP"], "ge_p_err_fx.txt"), FAILED_DETAILS.join("、"))
+end
 abort "这些项目失败，已保留旧数据：#{FAILED.join('、')}" unless FAILED.empty?

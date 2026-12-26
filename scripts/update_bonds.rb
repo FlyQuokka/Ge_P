@@ -24,9 +24,11 @@ require "date"
 require "time"
 require "tmpdir"
 
-DIR    = "data/bonds"
-DAILY  = "#{DIR}/daily"
-FAILED = []
+DIR              = "data/bonds"
+DAILY            = "#{DIR}/daily"
+FAILED           = []
+FAILED_DETAILS   = []
+STEP_HTTP_ERRORS = []
 [DIR, DAILY].each { |d| Dir.mkdir(d) unless Dir.exist?(d) }
 UA = "Ge_P-data-updater/1.0 (+https://github.com/FlyQuokka/Ge_P)"   # 老实写明是谁（FRED、IMF 会挡假冒浏览器的请求）
 TODAY = Date.today
@@ -36,6 +38,7 @@ def download(url, post: false, binary: false, timeout: 120)
   uri = URI(url)
   tries = 0
   hops = 0
+  why = nil
   while tries < 3
     begin
       res = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https", open_timeout: 30, read_timeout: timeout) do |http|
@@ -50,25 +53,31 @@ def download(url, post: false, binary: false, timeout: 120)
       end
       return binary ? res.body : res.body.force_encoding("UTF-8") if res.is_a?(Net::HTTPSuccess)
       code = res.code.to_i
+      why = "HTTP #{code}"
       if code >= 400 && code < 500
         warn "  #{code}（#{code == 429 ? '限流' : '被拒绝或找不到'}），不重试：#{url}"
+        STEP_HTTP_ERRORS << "#{uri.host} #{why}"
         return nil
       end
       warn "  #{code}：#{url}"
     rescue StandardError => e
+      why = e.class.to_s
       warn "  下载出错 #{e.class}：#{url}"
     end
     tries += 1
     sleep 5 if tries < 3
   end
+  STEP_HTTP_ERRORS << "#{uri.host} #{why}" if why
   nil
 end
 
 def step(name)
+  STEP_HTTP_ERRORS.clear
   yield
 rescue StandardError => e
   warn "#{name} 失败：#{e.message}"
   FAILED << name
+  FAILED_DETAILS << (STEP_HTTP_ERRORS.empty? ? name : "#{name}（#{STEP_HTTP_ERRORS.last}）")
 end
 
 def num(v)
@@ -678,8 +687,8 @@ end
 us["updated"] = Time.now.utc.iso8601
 File.write(us_path, JSON.generate(us) + "\n")
 
-if ENV["RUNNER_TEMP"] && !FAILED.empty?
-  File.write(File.join(ENV["RUNNER_TEMP"], "ge_p_err_bonds.txt"), FAILED.join("、"))
+if ENV["RUNNER_TEMP"] && !FAILED_DETAILS.empty?
+  File.write(File.join(ENV["RUNNER_TEMP"], "ge_p_err_bonds.txt"), FAILED_DETAILS.join("、"))
 end
 abort "这些项目失败，已保留旧数据：#{FAILED.join('、')}" unless FAILED.empty?
 puts "全部完成"

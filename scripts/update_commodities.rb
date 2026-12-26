@@ -18,12 +18,15 @@ require "date"
 require "time"
 require "tmpdir"
 
-DIR    = "data/commodities"
-FAILED = []
+DIR              = "data/commodities"
+FAILED           = []
+FAILED_DETAILS   = []
+STEP_HTTP_ERRORS = []
 Dir.mkdir(DIR) unless Dir.exist?(DIR)
 
 def download(url, binary: false, ua: "Mozilla/5.0")
   uri = URI(url)
+  why = nil
   5.times do
     begin
       res = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https", open_timeout: 30, read_timeout: 120) do |http|
@@ -34,11 +37,14 @@ def download(url, binary: false, ua: "Mozilla/5.0")
         next
       end
       return binary ? res.body : res.body.force_encoding("UTF-8") if res.is_a?(Net::HTTPSuccess)
+      why = "HTTP #{res.code}"
     rescue StandardError => e
+      why = e.class.to_s
       warn "  下载出错 #{e.class}：#{url}"
     end
     sleep 5
   end
+  STEP_HTTP_ERRORS << "#{uri.host} #{why}" if why
   nil
 end
 
@@ -52,10 +58,12 @@ end
 
 # 尝试做一件事；出错就记下来，保留旧文件
 def step(name)
+  STEP_HTTP_ERRORS.clear
   yield
 rescue StandardError => e
   warn "#{name} 失败：#{e.message}"
   FAILED << name
+  FAILED_DETAILS << (STEP_HTTP_ERRORS.empty? ? name : "#{name}（#{STEP_HTTP_ERRORS.last}）")
 end
 
 # ---------- 1. 世界银行月度价格（"Pink Sheet"） ----------
@@ -182,7 +190,7 @@ step("BIS 月度汇率") do
   puts "BIS 月度汇率：#{out.first[0, 7]} 至 #{out.last[0, 7]}"
 end
 
-if ENV["RUNNER_TEMP"] && !FAILED.empty?
-  File.write(File.join(ENV["RUNNER_TEMP"], "ge_p_err_commodities.txt"), FAILED.join("、"))
+if ENV["RUNNER_TEMP"] && !FAILED_DETAILS.empty?
+  File.write(File.join(ENV["RUNNER_TEMP"], "ge_p_err_commodities.txt"), FAILED_DETAILS.join("、"))
 end
 abort "这些项目下载失败，已保留旧数据：#{FAILED.join('、')}" unless FAILED.empty?

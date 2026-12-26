@@ -40,4 +40,5 @@ step("塔州区域名单") do
   end
 end
 
+write_failed_note("househunt_tas")
 abort "这些项目下载失败，已保留旧数据：#{FAILED.join('、')}" unless FAILED.empty?

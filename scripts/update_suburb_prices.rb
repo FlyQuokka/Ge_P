@@ -202,4 +202,5 @@ step("区域房价（ABS）") do
   write_trends(map, sa2, city, years)
 end
 
+write_failed_note("suburb_prices")
 abort "这些项目下载失败，已保留旧数据：#{FAILED.join('、')}" unless FAILED.empty?

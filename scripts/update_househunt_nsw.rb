@@ -278,4 +278,5 @@ step("新州犯罪统计") do
   end
 end
 
+write_failed_note("househunt_nsw")
 abort "这些项目下载失败，已保留旧数据：#{FAILED.join('、')}" unless FAILED.empty?
