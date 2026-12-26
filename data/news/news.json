@@ -1,102 +1,102 @@
 {
-  "updated": "2026-12-26T19:28:40Z",
+  "updated": "2026-12-26T23:45:53Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 41,
-      "at": "2026-12-26T19:28:40Z",
-      "last_ok": "2026-12-26T19:28:40Z"
+      "n": 47,
+      "at": "2026-12-26T23:45:53Z",
+      "last_ok": "2026-12-26T23:45:53Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 22,
-      "at": "2026-12-26T19:28:40Z",
-      "last_ok": "2026-12-26T19:28:40Z"
+      "at": "2026-12-26T23:45:53Z",
+      "last_ok": "2026-12-26T23:45:53Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-26T19:28:40Z",
-      "last_ok": "2026-12-26T19:28:40Z"
+      "at": "2026-12-26T23:45:53Z",
+      "last_ok": "2026-12-26T23:45:53Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-26T19:28:40Z",
-      "last_ok": "2026-12-26T19:28:40Z"
+      "at": "2026-12-26T23:45:53Z",
+      "last_ok": "2026-12-26T23:45:53Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-26T19:28:40Z",
-      "last_ok": "2026-12-26T19:28:40Z"
+      "at": "2026-12-26T23:45:53Z",
+      "last_ok": "2026-12-26T23:45:53Z"
     },
     "boj": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-26T19:28:40Z",
-      "last_ok": "2026-12-26T19:28:40Z"
+      "at": "2026-12-26T23:45:53Z",
+      "last_ok": "2026-12-26T23:45:53Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-26T19:28:40Z",
-      "last_ok": "2026-12-26T19:28:40Z"
+      "at": "2026-12-26T23:45:53Z",
+      "last_ok": "2026-12-26T23:45:53Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-26T19:28:40Z",
-      "last_ok": "2026-12-26T19:28:40Z"
+      "at": "2026-12-26T23:45:53Z",
+      "last_ok": "2026-12-26T23:45:53Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-26T19:28:40Z",
-      "last_ok": "2026-12-26T19:28:40Z"
+      "at": "2026-12-26T23:45:53Z",
+      "last_ok": "2026-12-26T23:45:53Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-26T19:28:40Z",
-      "last_ok": "2026-12-26T19:28:40Z"
+      "at": "2026-12-26T23:45:53Z",
+      "last_ok": "2026-12-26T23:45:53Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-26T19:28:40Z",
-      "last_ok": "2026-12-26T19:28:40Z"
+      "at": "2026-12-26T23:45:53Z",
+      "last_ok": "2026-12-26T23:45:53Z"
     },
     "rbnz": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-26T19:28:40Z",
-      "last_ok": "2026-12-26T19:28:40Z"
+      "at": "2026-12-26T23:45:53Z",
+      "last_ok": "2026-12-26T23:45:53Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-26T19:28:40Z",
-      "last_ok": "2026-12-26T19:28:40Z"
+      "at": "2026-12-26T23:45:53Z",
+      "last_ok": "2026-12-26T23:45:53Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-26T19:28:40Z",
-      "last_ok": "2026-12-26T19:28:40Z"
+      "at": "2026-12-26T23:45:53Z",
+      "last_ok": "2026-12-26T23:45:53Z"
     },
     "wto": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-26T19:28:40Z",
-      "last_ok": "2026-12-26T19:28:40Z"
+      "at": "2026-12-26T23:45:53Z",
+      "last_ok": "2026-12-26T23:45:53Z"
     }
   },
   "items": [
     {
-      "id": "we-741696e12df3",
+      "id": "we-f76d97484ebb",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -104,18 +104,108 @@
       ],
       "sec": "disaster",
       "d": "2026-12-26",
-      "title": "Twenty women are killed in a crowd crush in Bauchi State, Nigeria, amid food distribution. It is the second such event in the country in two days.",
-      "url": "https://apnews.com/article/nigeria-second-stampede-christmas-687c1dbfe11a9c975ba1b5fa7f575d1b",
+      "title": "Seven people are killed in an avalanche and by a falling boulder in Kashmir, India.",
+      "url": "https://www.thestandard.com.hk/world/article/352379/Avalanche-falling-boulder-kill-7-in-Indian-Kashmir-after-heavy-snowfall",
       "via": [
         [
-          "AP",
-          "https://apnews.com/article/nigeria-second-stampede-christmas-687c1dbfe11a9c975ba1b5fa7f575d1b"
+          "The Standard",
+          "https://www.thestandard.com.hk/world/article/352379/Avalanche-falling-boulder-kill-7-in-Indian-Kashmir-after-heavy-snowfall"
         ]
       ],
-      "topic": "2026 Bauchi crowd crush",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bauchi_crowd_crush",
-      "seen": "2026-12-26T19:28:40Z",
-      "k": "2026-12-26T19:28:40Z"
+      "seen": "2026-12-26T23:45:53Z",
+      "k": "2026-12-26T23:45:53Z"
+    },
+    {
+      "id": "we-e0cc65c35624",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-26",
+      "title": "Three children and a woman are killed in a stabbing attack at an apartment in St. Petersburg, Florida, United States.",
+      "url": "https://www.reuters.com/world/us/three-children-one-adult-killed-florida-mass-stabbing-2026-12-26/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/us/three-children-one-adult-killed-florida-mass-stabbing-2026-12-26/"
+        ]
+      ],
+      "topic": "2026 St. Petersburg, Florida, stabbing",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_St._Petersburg%2C_Florida%2C_stabbing",
+      "seen": "2026-12-26T23:45:53Z",
+      "k": "2026-12-26T23:45:53Z"
+    },
+    {
+      "id": "we-6ab31657f4c5",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-26",
+      "title": "An Israeli Air Force airstrike just south of Beirut, Lebanon, kills Hezbollah's chief of staff.",
+      "url": "https://www.reuters.com/world/middle-east/israeli-military-says-it-struck-senior-hezbollah-member-2026-12-26/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/middle-east/israeli-military-says-it-struck-senior-hezbollah-member-2026-12-26/"
+        ],
+        [
+          "The Times of Israel",
+          "https://www.timesofisrael.com/idf-strikes-hezbollahs-latest-military-chief-in-lebanon-believes-he-was-likely-killed/"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · 2026 Lebanon war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-26T23:45:53Z",
+      "k": "2026-12-26T23:45:53Z"
+    },
+    {
+      "id": "we-45d8b1c38b51",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-26",
+      "title": "Seven people are killed and 60 others are injured in a Houthi drone strike on a school in Taiz, Yemen.",
+      "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz",
+      "via": [
+        [
+          "The Guardian",
+          "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives, Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-26T23:45:53Z",
+      "k": "2026-12-26T23:45:53Z"
+    },
+    {
+      "id": "we-1b73a9380e08",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-26",
+      "title": "Two people are rescued and others are reported missing when an iron bridge over the Neelum River collapses in Neelum District, Azad Kashmir, Pakistan.",
+      "url": "https://www.urdupoint.com/en/pakistan/sharda-bridge-collapse-neelum-river-2320896.html",
+      "via": [
+        [
+          "UrduPoint",
+          "https://www.urdupoint.com/en/pakistan/sharda-bridge-collapse-neelum-river-2320896.html"
+        ]
+      ],
+      "seen": "2026-12-26T23:45:53Z",
+      "k": "2026-12-26T23:45:53Z"
     },
     {
       "id": "we-58f5e823e96e",
@@ -135,8 +225,8 @@
           "https://www.reuters.com/world/middle-east/two-women-killed-by-shrapnel-intercepted-houthi-missile-riyadh-region-saudi-2026-12-26/"
         ]
       ],
-      "topic": "Yemeni civil war · 2026 Yemen offensives, Houthi–Saudi conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Yemeni_civil_war_%282014%E2%80%93present%29",
+      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives, Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-26T19:28:40Z",
       "k": "2026-12-26T19:28:40Z"
     },
@@ -159,6 +249,28 @@
       ],
       "topic": "2026–2027 El Niño event",
       "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-26T19:28:40Z",
+      "k": "2026-12-26T19:28:40Z"
+    },
+    {
+      "id": "we-2dca5980b3bd",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-26",
+      "title": "At least 21 people are killed and multiple others are injured in a crowd crush in Bauchi State, Nigeria, amid food distribution. It is the second such event in the country in two days.",
+      "url": "https://apnews.com/article/nigeria-second-stampede-christmas-687c1dbfe11a9c975ba1b5fa7f575d1b",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/nigeria-second-stampede-christmas-687c1dbfe11a9c975ba1b5fa7f575d1b"
+        ]
+      ],
+      "topic": "2026 Bauchi crowd crush",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bauchi_crowd_crush",
       "seen": "2026-12-26T19:28:40Z",
       "k": "2026-12-26T19:28:40Z"
     },
@@ -386,6 +498,26 @@
         ]
       ],
       "seen": "2026-12-26T14:58:54Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "we-f4e964dc6ca3",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-25",
+      "title": "Several people are injured in a large fireworks explosion in Quecholac, Puebla, Mexico.",
+      "url": "https://news.cgtn.com/news/2026-12-26/news-1TbJaeOCAPC/p.html",
+      "via": [
+        [
+          "CGTN",
+          "https://news.cgtn.com/news/2026-12-26/news-1TbJaeOCAPC/p.html"
+        ]
+      ],
+      "seen": "2026-12-26T23:45:53Z",
       "k": "2026-12-25T12:00:00Z"
     },
     {
