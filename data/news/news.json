@@ -1,100 +1,193 @@
 {
-  "updated": "2026-12-26T07:25:46Z",
+  "updated": "2026-12-26T14:58:54Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 28,
-      "at": "2026-12-26T07:25:46Z",
-      "last_ok": "2026-12-26T07:25:46Z"
+      "n": 36,
+      "at": "2026-12-26T14:58:54Z",
+      "last_ok": "2026-12-26T14:58:54Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 21,
-      "at": "2026-12-26T07:25:46Z",
-      "last_ok": "2026-12-26T07:25:46Z"
+      "n": 22,
+      "at": "2026-12-26T14:58:54Z",
+      "last_ok": "2026-12-26T14:58:54Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-26T07:25:46Z",
-      "last_ok": "2026-12-26T07:25:46Z"
+      "at": "2026-12-26T14:58:54Z",
+      "last_ok": "2026-12-26T14:58:54Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-26T07:25:46Z",
-      "last_ok": "2026-12-26T07:25:46Z"
+      "at": "2026-12-26T14:58:54Z",
+      "last_ok": "2026-12-26T14:58:54Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-26T07:25:46Z",
-      "last_ok": "2026-12-26T07:25:46Z"
+      "at": "2026-12-26T14:58:54Z",
+      "last_ok": "2026-12-26T14:58:54Z"
     },
     "boj": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-26T07:25:46Z",
-      "last_ok": "2026-12-26T07:25:46Z"
+      "at": "2026-12-26T14:58:54Z",
+      "last_ok": "2026-12-26T14:58:54Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-26T07:25:46Z",
-      "last_ok": "2026-12-26T07:25:46Z"
+      "at": "2026-12-26T14:58:54Z",
+      "last_ok": "2026-12-26T14:58:54Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-26T07:25:46Z",
-      "last_ok": "2026-12-26T07:25:46Z"
+      "at": "2026-12-26T14:58:54Z",
+      "last_ok": "2026-12-26T14:58:54Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-26T07:25:46Z",
-      "last_ok": "2026-12-26T07:25:46Z"
+      "at": "2026-12-26T14:58:54Z",
+      "last_ok": "2026-12-26T14:58:54Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-26T07:25:46Z",
-      "last_ok": "2026-12-26T07:25:46Z"
+      "at": "2026-12-26T14:58:54Z",
+      "last_ok": "2026-12-26T14:58:54Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-26T07:25:46Z",
-      "last_ok": "2026-12-26T07:25:46Z"
+      "at": "2026-12-26T14:58:54Z",
+      "last_ok": "2026-12-26T14:58:54Z"
     },
     "rbnz": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-26T07:25:46Z",
-      "last_ok": "2026-12-26T07:25:46Z"
+      "at": "2026-12-26T14:58:54Z",
+      "last_ok": "2026-12-26T14:58:54Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-26T07:25:46Z",
-      "last_ok": "2026-12-26T07:25:46Z"
+      "at": "2026-12-26T14:58:54Z",
+      "last_ok": "2026-12-26T14:58:54Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-26T07:25:46Z",
-      "last_ok": "2026-12-26T07:25:46Z"
+      "at": "2026-12-26T14:58:54Z",
+      "last_ok": "2026-12-26T14:58:54Z"
     },
     "wto": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-26T07:25:46Z",
-      "last_ok": "2026-12-26T07:25:46Z"
+      "at": "2026-12-26T14:58:54Z",
+      "last_ok": "2026-12-26T14:58:54Z"
     }
   },
   "items": [
+    {
+      "id": "we-baecad5505c4",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "other",
+      "d": "2026-12-26",
+      "title": "Around 15,000 Awami League supporters stage rallies and block major highways across southwestern and south-central Bangladesh ahead of ousted Prime Minister Sheikh Hasina's planned return from exile in India, as security forces deploy near the Benapole–Petrapole border crossing.",
+      "url": "https://www.aljazeera.com/news/2026/12/26/thousands-protest-in-bangladesh-as-ousted-pm-hasina-plans-monday-return",
+      "via": [
+        [
+          "Al Jazerra",
+          "https://www.aljazeera.com/news/2026/12/26/thousands-protest-in-bangladesh-as-ousted-pm-hasina-plans-monday-return"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-26T14:58:54Z",
+      "k": "2026-12-26T14:58:54Z"
+    },
+    {
+      "id": "we-b912c8565d5a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "other",
+      "d": "2026-12-26",
+      "title": "Seven Bangladesh Nationalist Party members are injured when masked assailants on speedboats attack their trawler on the Padma River in Harirampur Upazila, Manikganj District.",
+      "url": "https://www.thedailystar.net/news/crime-justice/news/seven-bnp-men-injured-attack-boat-padma-4369981",
+      "via": [
+        [
+          "The Daily Star",
+          "https://www.thedailystar.net/news/crime-justice/news/seven-bnp-men-injured-attack-boat-padma-4369981"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-26T14:58:54Z",
+      "k": "2026-12-26T14:58:54Z"
+    },
+    {
+      "id": "we-94fa0333ff05",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-26",
+      "title": "Pakistani security personnel closes an Al Jazeera office in Islamabad following the government's order two days prior to ban its operations in the country amid a dispute over its coverage of an attack by militants on a mining project in Balochistan.",
+      "url": "https://www.al-monitor.com/originals/2026/12/pakistan-shuts-down-al-jazeera-operations-over-barrick-mine-attack-coverage",
+      "via": [
+        [
+          "Reuters via Al-Monitor",
+          "https://www.al-monitor.com/originals/2026/12/pakistan-shuts-down-al-jazeera-operations-over-barrick-mine-attack-coverage"
+        ],
+        [
+          "The New York Times",
+          "https://www.nytimes.com/2026/12/26/world/asia/pakistan-al-jazeera-islamabad-bureau-closed.html"
+        ]
+      ],
+      "topic": "Censorship in Pakistan",
+      "topic_url": "https://en.wikipedia.org/wiki/Censorship_in_Pakistan",
+      "seen": "2026-12-26T14:58:54Z",
+      "k": "2026-12-26T14:58:54Z"
+    },
+    {
+      "id": "we-0d86a0fa943c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "other",
+      "d": "2026-12-26",
+      "title": "At least four Border Guard Bangladesh personnel and an Ansar member are injured, and three BGB vehicles are burned, during clashes with Awami League supporters enforcing a blockade in Bhanga Upazila, Faridpur District.",
+      "url": "https://www.tbsnews.net/bangladesh/crime/faridpur-violence-4-bgb-members-injured-attack-al-activists-bhanga-1643356",
+      "via": [
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/bangladesh/crime/faridpur-violence-4-bgb-members-injured-attack-al-activists-bhanga-1643356"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-26T14:58:54Z",
+      "k": "2026-12-26T14:58:54Z"
+    },
     {
       "id": "we-5f481202dce6",
       "src": "wiki_en",
@@ -192,6 +285,25 @@
       "k": "2026-12-25T14:53:48Z"
     },
     {
+      "id": "wz-c43119489c66",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-25",
+      "title": "伊朗把澳洲皇家海军列入恐怖组织。",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/26/iran-designates-australian-navy-as-terrorist-organisation-in-political-retaliation-ntwnfb",
+      "via": [
+        [
+          "The Guardians",
+          "https://www.theguardian.com/australia-news/2026/dec/26/iran-designates-australian-navy-as-terrorist-organisation-in-political-retaliation-ntwnfb"
+        ]
+      ],
+      "seen": "2026-12-26T14:58:54Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
       "id": "we-868ac99ec65e",
       "src": "wiki_en",
       "lang": "en",
@@ -212,7 +324,7 @@
       "k": "2026-12-25T12:00:00Z"
     },
     {
-      "id": "we-8094d40ed9d7",
+      "id": "we-5861d4276d1d",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -220,31 +332,7 @@
       ],
       "sec": "disaster",
       "d": "2026-12-25",
-      "title": "At least eight workers are killed and several others are feared trapped following an explosion at an illegal rat-hole coal mine in East Jaintia Hills district, Meghalaya, India.",
-      "url": "https://www.newindianexpress.com/india/2026/Dec/25/meghalaya-illegal-coal-mine-blast",
-      "via": [
-        [
-          "The New Indian Express",
-          "https://www.newindianexpress.com/india/2026/Dec/25/meghalaya-illegal-coal-mine-blast"
-        ],
-        [
-          "The Business Standard",
-          "https://www.tbsnews.net/world/south-asia/8-killed-meghalaya-coal-mine-explosion-several-feared-trapped-1643006"
-        ]
-      ],
-      "seen": "2026-12-26T07:25:46Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "we-5fd79b0bdd9c",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-25",
-      "title": "A fire at a retirement home in Porto Belo, Santa Catarina, Brazil, kills at least 13 people and injures seven others.",
+      "title": "A fire at a retirement home in Porto Belo, Santa Catarina, Brazil, kills 14 people and injures seven others.",
       "url": "https://www.reuters.com/world/americas/least-13-killed-7-injured-brazil-retirement-home-fire-afp-reports-2026-12-26/",
       "via": [
         [
@@ -253,6 +341,29 @@
         ]
       ],
       "seen": "2026-12-26T07:25:46Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "we-4c956ab96e6c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-25",
+      "title": "Boko Haram militants attack a Chadian National Army patrol in the Lake Chad region of Chad, killing 56 soldiers and wounding 145 others, while over 200 militants are killed.",
+      "url": "https://www.france24.com/en/africa/20261226-boko-haram-attack-kills-more-than-50-chadian-soldiers",
+      "via": [
+        [
+          "AFP via France24",
+          "https://www.france24.com/en/africa/20261226-boko-haram-attack-kills-more-than-50-chadian-soldiers"
+        ]
+      ],
+      "topic": "Boko Haram insurgency",
+      "topic_url": "https://en.wikipedia.org/wiki/Boko_Haram_insurgency",
+      "seen": "2026-12-26T14:58:54Z",
       "k": "2026-12-25T12:00:00Z"
     },
     {
@@ -303,7 +414,7 @@
       "k": "2026-12-25T12:00:00Z"
     },
     {
-      "id": "we-21460d967587",
+      "id": "we-24002c1a43c3",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -311,17 +422,15 @@
       ],
       "sec": "disaster",
       "d": "2026-12-25",
-      "title": "A Paraguayan Army official reports that storms and floods associated with El Niño have killed at least 28 people nationwide since December 8, while the Paraguay River reaches a record level of 9.02 m in Asunción.",
-      "url": "https://www.afp.com/en/el-nino-rains-push-paraguay-river-record-high-storm-deaths-mount",
+      "title": "An air ambulance helicopter of the South Sudan Air Force crashes near Romic, South Sudan, killing 15 people.",
+      "url": "https://aviation-safety.net/wikibase/589119",
       "via": [
         [
-          "AFP",
-          "https://www.afp.com/en/el-nino-rains-push-paraguay-river-record-high-storm-deaths-mount"
+          "ASN",
+          "https://aviation-safety.net/wikibase/589119"
         ]
       ],
-      "topic": "2026–2027 El Niño event",
-      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
-      "seen": "2026-12-26T07:25:46Z",
+      "seen": "2026-12-26T14:58:54Z",
       "k": "2026-12-25T12:00:00Z"
     },
     {
@@ -343,6 +452,30 @@
       ],
       "topic": "2026–2027 El Niño event",
       "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-26T07:25:46Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "we-175007018578",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-25",
+      "title": "At least eight workers are killed and several others are feared trapped following an explosion at an illicit rat-hole coal mine in East Jaintia Hills district, Meghalaya, India.",
+      "url": "https://www.newindianexpress.com/india/2026/Dec/25/meghalaya-illegal-coal-mine-blast",
+      "via": [
+        [
+          "The New Indian Express",
+          "https://www.newindianexpress.com/india/2026/Dec/25/meghalaya-illegal-coal-mine-blast"
+        ],
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/world/south-asia/8-killed-meghalaya-coal-mine-explosion-several-feared-trapped-1643006"
+        ]
+      ],
       "seen": "2026-12-26T07:25:46Z",
       "k": "2026-12-25T12:00:00Z"
     },
@@ -549,7 +682,7 @@
       "url": "https://www.timesofisrael.com/iran-backed-houthis-seize-key-peak-overlooking-besieged-yemen-city/",
       "via": [
         [
-          "Times of Israel",
+          "The Times of Israel",
           "https://www.timesofisrael.com/iran-backed-houthis-seize-key-peak-overlooking-besieged-yemen-city/"
         ]
       ],
@@ -578,6 +711,26 @@
       ],
       "topic": "Middle Eastern crisis · 2026 Iran war · 2026 Strait of Hormuz crisis",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-24T23:36:06Z",
+      "k": "2026-12-24T23:36:06Z"
+    },
+    {
+      "id": "we-51701cf76269",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-24",
+      "title": "In Singapore, the personal data of 1.1 million NHG Health customers is accessed without authorisation, including their National Registration Identity Card numbers.",
+      "url": "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791",
+      "via": [
+        [
+          "CNA",
+          "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791"
+        ]
+      ],
       "seen": "2026-12-24T23:36:06Z",
       "k": "2026-12-24T23:36:06Z"
     },
@@ -650,26 +803,6 @@
       "k": "2026-12-24T23:36:06Z"
     },
     {
-      "id": "we-01f819ec48ac",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-24",
-      "title": "In Singapore, the personal information of 1.1 million NHG Health customers was accessed without authorisation, including their names, contact details, and National Registration Identity Card numbers.",
-      "url": "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791",
-      "via": [
-        [
-          "CNA",
-          "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791"
-        ]
-      ],
-      "seen": "2026-12-24T23:36:06Z",
-      "k": "2026-12-24T23:36:06Z"
-    },
-    {
       "id": "wz-2c2c97cddd55",
       "src": "wiki_zh",
       "lang": "zh",
@@ -736,6 +869,28 @@
       "k": "2026-12-24T12:00:00Z"
     },
     {
+      "id": "we-8a5eec51bdea",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-24",
+      "title": "The Seoul High Court in South Korea increases Unification Church leader Hak Ja Han's prison sentence from two years to 28 months for bribery, embezzlement, and illegal political contributions involving former president Yoon Suk Yeol's administration.",
+      "url": "https://www.reuters.com/world/asia-pacific/seoul-appeals-court-gives-2-years-4-months-jail-term-unification-church-leader-2026-12-24/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/asia-pacific/seoul-appeals-court-gives-2-years-4-months-jail-term-unification-church-leader-2026-12-24/"
+        ]
+      ],
+      "topic": "Corruption in South Korea",
+      "topic_url": "https://en.wikipedia.org/wiki/Corruption_in_South_Korea",
+      "seen": "2026-12-26T14:58:54Z",
+      "k": "2026-12-24T12:00:00Z"
+    },
+    {
       "id": "we-7c2b9e8c8539",
       "src": "wiki_en",
       "lang": "en",
@@ -753,6 +908,52 @@
         ]
       ],
       "seen": "2026-12-25T14:53:48Z",
+      "k": "2026-12-24T12:00:00Z"
+    },
+    {
+      "id": "we-743c2e8a2833",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-24",
+      "title": "At least 56 Chadian soldiers are killed and 145 others are injured in an attack by Boko Haram in the Lake Chad region. The military also reports that more than 200 Boko Haram fighters died and 79 others sustained injuries during the fighting.",
+      "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military",
+      "via": [
+        [
+          "AFP via The Guardian",
+          "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military"
+        ]
+      ],
+      "topic": "Boko Haram insurgency",
+      "topic_url": "https://en.wikipedia.org/wiki/Boko_Haram_insurgency",
+      "seen": "2026-12-26T14:58:54Z",
+      "k": "2026-12-24T12:00:00Z"
+    },
+    {
+      "id": "we-005b71b4238a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-24",
+      "title": "Libya reopens Tripoli International Airport to commercial aviation, 12 years after fighting during the country's civil war severely damaged the facility. Prime Minister Abdul Hamid Dbeibeh also announces construction of a second airport terminal.",
+      "url": "https://www.dw.com/en/libya-reopens-tripoli-airport-after-12-year-closure-due-to-conflict/a-80293705",
+      "via": [
+        [
+          "DW",
+          "https://www.dw.com/en/libya-reopens-tripoli-airport-after-12-year-closure-due-to-conflict/a-80293705"
+        ]
+      ],
+      "topic": "Libyan crisis",
+      "topic_url": "https://en.wikipedia.org/wiki/Libyan_crisis",
+      "seen": "2026-12-26T14:58:54Z",
       "k": "2026-12-24T12:00:00Z"
     },
     {
