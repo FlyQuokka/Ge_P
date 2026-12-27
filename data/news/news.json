@@ -1,102 +1,102 @@
 {
-  "updated": "2026-12-27T06:09:45Z",
+  "updated": "2026-12-27T13:37:51Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 34,
-      "at": "2026-12-27T06:09:45Z",
-      "last_ok": "2026-12-27T06:09:45Z"
+      "n": 36,
+      "at": "2026-12-27T13:37:51Z",
+      "last_ok": "2026-12-27T13:37:51Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 17,
-      "at": "2026-12-27T06:09:45Z",
-      "last_ok": "2026-12-27T06:09:45Z"
+      "at": "2026-12-27T13:37:51Z",
+      "last_ok": "2026-12-27T13:37:51Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-27T06:09:45Z",
-      "last_ok": "2026-12-27T06:09:45Z"
+      "at": "2026-12-27T13:37:51Z",
+      "last_ok": "2026-12-27T13:37:51Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-27T06:09:45Z",
-      "last_ok": "2026-12-27T06:09:45Z"
+      "at": "2026-12-27T13:37:51Z",
+      "last_ok": "2026-12-27T13:37:51Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-27T06:09:45Z",
-      "last_ok": "2026-12-27T06:09:45Z"
+      "at": "2026-12-27T13:37:51Z",
+      "last_ok": "2026-12-27T13:37:51Z"
     },
     "boj": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-27T06:09:45Z",
-      "last_ok": "2026-12-27T06:09:45Z"
+      "at": "2026-12-27T13:37:51Z",
+      "last_ok": "2026-12-27T13:37:51Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-27T06:09:45Z",
-      "last_ok": "2026-12-27T06:09:45Z"
+      "at": "2026-12-27T13:37:51Z",
+      "last_ok": "2026-12-27T13:37:51Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-27T06:09:45Z",
-      "last_ok": "2026-12-27T06:09:45Z"
+      "at": "2026-12-27T13:37:51Z",
+      "last_ok": "2026-12-27T13:37:51Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-27T06:09:45Z",
-      "last_ok": "2026-12-27T06:09:45Z"
+      "at": "2026-12-27T13:37:51Z",
+      "last_ok": "2026-12-27T13:37:51Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-27T06:09:45Z",
-      "last_ok": "2026-12-27T06:09:45Z"
+      "at": "2026-12-27T13:37:51Z",
+      "last_ok": "2026-12-27T13:37:51Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-27T06:09:45Z",
-      "last_ok": "2026-12-27T06:09:45Z"
+      "at": "2026-12-27T13:37:51Z",
+      "last_ok": "2026-12-27T13:37:51Z"
     },
     "rbnz": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-27T06:09:45Z",
-      "last_ok": "2026-12-27T06:09:45Z"
+      "at": "2026-12-27T13:37:51Z",
+      "last_ok": "2026-12-27T13:37:51Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-27T06:09:45Z",
-      "last_ok": "2026-12-27T06:09:45Z"
+      "at": "2026-12-27T13:37:51Z",
+      "last_ok": "2026-12-27T13:37:51Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-27T06:09:45Z",
-      "last_ok": "2026-12-27T06:09:45Z"
+      "at": "2026-12-27T13:37:51Z",
+      "last_ok": "2026-12-27T13:37:51Z"
     },
     "wto": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-27T06:09:45Z",
-      "last_ok": "2026-12-27T06:09:45Z"
+      "at": "2026-12-27T13:37:51Z",
+      "last_ok": "2026-12-27T13:37:51Z"
     }
   },
   "items": [
     {
-      "id": "we-ca982fc896f4",
+      "id": "we-ead9e4f6e61d",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -105,7 +105,52 @@
       ],
       "sec": "politics",
       "d": "2026-12-27",
-      "title": "Serbians vote to elect a president more than two weeks after the Barič explosions. There are three candidates on the ballot, with the Student List candidate Radomir Saičić facing both Socialist leader Ivica Dačić and Strength of Serbia leader Bogoljub Karić.",
+      "title": "After a meeting with the King of Malaysia, Ibrahim Iskandar of Johor, Barisan Nasional (BN) leader Ahmad Zahid Hamidi announces that BN will comply with the King's order to reverse the resignations of BN ministers from the Cabinet of Malaysia. Additionally, Zahid claims the King announced that the next Malaysian general election should be held no later than June 2027.",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/27/after-meeting-king-zahid-says-he-ll-return-as-dpm",
+      "via": [
+        [
+          "Free Malaysia Today",
+          "https://www.freemalaysiatoday.com/category/nation/2026/12/27/after-meeting-king-zahid-says-he-ll-return-as-dpm"
+        ]
+      ],
+      "topic": "Anwar Ibrahim cabinet",
+      "topic_url": "https://en.wikipedia.org/wiki/Anwar_Ibrahim_cabinet",
+      "seen": "2026-12-27T13:37:51Z",
+      "k": "2026-12-27T13:37:51Z"
+    },
+    {
+      "id": "we-522c1c62fdc5",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-27",
+      "title": "Bangladeshi chief prosecutor Aminul Islam says authorities will arrest former prime minister Sheikh Hasina if she returns from exile in India. Hasina received a death sentence in absentia for crimes against humanity in 2025.",
+      "url": "https://www.afp.com/en/hasina-will-be-arrested-immediately-if-she-returns-bangladesh-chief-prosecutor",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/hasina-will-be-arrested-immediately-if-she-returns-bangladesh-chief-prosecutor"
+        ]
+      ],
+      "topic": "Trial of Sheikh Hasina",
+      "topic_url": "https://en.wikipedia.org/wiki/Trial_of_Sheikh_Hasina",
+      "seen": "2026-12-27T13:37:51Z",
+      "k": "2026-12-27T13:37:51Z"
+    },
+    {
+      "id": "we-f3c90d9c1508",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-27",
+      "title": "Serbians vote to elect a president. There are three candidates on the ballot, with the Student List candidate Radomir Saičić facing both Socialist leader Ivica Dačić and Strength of Serbia leader Bogoljub Karić.",
       "url": "https://www.rte.ie/news/2026/1227/1604089-serba-presidential-vote/",
       "via": [
         [
@@ -145,7 +190,7 @@
       "k": "2026-12-26T23:45:53Z"
     },
     {
-      "id": "we-6ab31657f4c5",
+      "id": "we-6be276730952",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -154,7 +199,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-26",
-      "title": "An Israeli Air Force airstrike just south of Beirut, Lebanon, kills Hezbollah's chief of staff.",
+      "title": "An Israeli Air Force airstrike just south of Beirut, Lebanon, kills Mohammad Ali Sharf, Hezbollah's chief of staff.",
       "url": "https://www.reuters.com/world/middle-east/israeli-military-says-it-struck-senior-hezbollah-member-2026-12-26/",
       "via": [
         [
