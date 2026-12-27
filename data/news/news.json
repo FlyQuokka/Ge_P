@@ -1,102 +1,102 @@
 {
-  "updated": "2026-12-27T16:42:08Z",
+  "updated": "2026-12-27T22:57:55Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 38,
-      "at": "2026-12-27T16:42:08Z",
-      "last_ok": "2026-12-27T16:42:08Z"
+      "n": 42,
+      "at": "2026-12-27T22:57:55Z",
+      "last_ok": "2026-12-27T22:57:55Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 17,
-      "at": "2026-12-27T16:42:08Z",
-      "last_ok": "2026-12-27T16:42:08Z"
+      "at": "2026-12-27T22:57:55Z",
+      "last_ok": "2026-12-27T22:57:55Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-27T16:42:08Z",
-      "last_ok": "2026-12-27T16:42:08Z"
+      "at": "2026-12-27T22:57:55Z",
+      "last_ok": "2026-12-27T22:57:55Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-27T16:42:08Z",
-      "last_ok": "2026-12-27T16:42:08Z"
+      "at": "2026-12-27T22:57:55Z",
+      "last_ok": "2026-12-27T22:57:55Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-27T16:42:08Z",
-      "last_ok": "2026-12-27T16:42:08Z"
+      "at": "2026-12-27T22:57:55Z",
+      "last_ok": "2026-12-27T22:57:55Z"
     },
     "boj": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-27T16:42:08Z",
-      "last_ok": "2026-12-27T16:42:08Z"
+      "at": "2026-12-27T22:57:55Z",
+      "last_ok": "2026-12-27T22:57:55Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-27T16:42:08Z",
-      "last_ok": "2026-12-27T16:42:08Z"
+      "at": "2026-12-27T22:57:55Z",
+      "last_ok": "2026-12-27T22:57:55Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-27T16:42:08Z",
-      "last_ok": "2026-12-27T16:42:08Z"
+      "at": "2026-12-27T22:57:55Z",
+      "last_ok": "2026-12-27T22:57:55Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-27T16:42:08Z",
-      "last_ok": "2026-12-27T16:42:08Z"
+      "at": "2026-12-27T22:57:55Z",
+      "last_ok": "2026-12-27T22:57:55Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-27T16:42:08Z",
-      "last_ok": "2026-12-27T16:42:08Z"
+      "at": "2026-12-27T22:57:55Z",
+      "last_ok": "2026-12-27T22:57:55Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-27T16:42:08Z",
-      "last_ok": "2026-12-27T16:42:08Z"
+      "at": "2026-12-27T22:57:55Z",
+      "last_ok": "2026-12-27T22:57:55Z"
     },
     "rbnz": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-27T16:42:08Z",
-      "last_ok": "2026-12-27T16:42:08Z"
+      "at": "2026-12-27T22:57:55Z",
+      "last_ok": "2026-12-27T22:57:55Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-27T16:42:08Z",
-      "last_ok": "2026-12-27T16:42:08Z"
+      "at": "2026-12-27T22:57:55Z",
+      "last_ok": "2026-12-27T22:57:55Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-27T16:42:08Z",
-      "last_ok": "2026-12-27T16:42:08Z"
+      "at": "2026-12-27T22:57:55Z",
+      "last_ok": "2026-12-27T22:57:55Z"
     },
     "wto": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-27T16:42:08Z",
-      "last_ok": "2026-12-27T16:42:08Z"
+      "at": "2026-12-27T22:57:55Z",
+      "last_ok": "2026-12-27T22:57:55Z"
     }
   },
   "items": [
     {
-      "id": "we-266363e953e6",
+      "id": "we-ea530841a9c5",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -105,7 +105,29 @@
       ],
       "sec": "politics",
       "d": "2026-12-27",
-      "title": "The Maldivian government reverses restrictions on Christmas and New Year celebrations at tourist resorts following international criticism.",
+      "title": "The Haitian electoral commission approves 19 of 33 applicants for the 2027 presidential election, excluding former presidents Michel Martelly and Jocelerme Privert, former first lady Martine Moïse, and former acting prime minister Claude Joseph from its preliminary list.",
+      "url": "https://www.reuters.com/world/americas/haiti-omits-former-president-candidate-list-2027-presidential-election-2026-12-27/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/americas/haiti-omits-former-president-candidate-list-2027-presidential-election-2026-12-27/"
+        ]
+      ],
+      "topic": "2027 Haitian general election",
+      "topic_url": "https://en.wikipedia.org/wiki/2027_Haitian_general_election",
+      "seen": "2026-12-27T22:57:55Z",
+      "k": "2026-12-27T22:57:55Z"
+    },
+    {
+      "id": "we-7d82840d74b6",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-27",
+      "title": "The Maldivian government reverses restrictions on Christmas and New Year celebrations at tourist resorts following US criticism.",
       "url": "https://www.malaymail.com/news/world/2026/12/27/maldives-lifts-christmas-new-year-restrictions-after-us-warning-over-tourism/248651",
       "via": [
         [
@@ -176,6 +198,21 @@
       "sum": "As conflict, extreme weather, shrinking humanitarian assistance and challenges reaching people, deepen hunger across South Sudan, three women reveal the human cost of a crisis pushing families towards catastrophe.",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169072",
       "seen": "2026-12-27T16:42:08Z",
+      "k": "2026-12-27T12:00:00Z"
+    },
+    {
+      "id": "un_en-268581207740",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-27T12:00:00Z",
+      "d": "2026-12-27",
+      "title": "Escalating violence forces thousands to flee in Sudan",
+      "sum": "An apparent escalation of conflict between rival militaries in the Gedaref state in Sudan poses a direct threat to the safety and wellbeing of the civilian population in those areas, the top UN official in the country…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169076",
+      "seen": "2026-12-27T22:57:55Z",
       "k": "2026-12-27T12:00:00Z"
     },
     {
@@ -250,7 +287,7 @@
           "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz"
         ]
       ],
-      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives, Houthi–Saudi conflict",
+      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives · Siege of Taiz",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-26T23:45:53Z",
       "k": "2026-12-26T23:45:53Z"
@@ -276,7 +313,7 @@
       "k": "2026-12-26T23:45:53Z"
     },
     {
-      "id": "we-1456b45d67c2",
+      "id": "we-07b96ee41ca0",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -284,7 +321,7 @@
       ],
       "sec": "law",
       "d": "2026-12-26",
-      "title": "Three children and a woman are killed in a mass stabbing at an apartment in St. Petersburg, Florida, United States.",
+      "title": "Three children and a woman are killed, and two more children are injured, in a mass stabbing at an apartment in St. Petersburg, Florida, United States. The perpetrator is arrested.",
       "url": "https://apnews.com/article/florida-st-petersburg-stabbing-murder-family-4bed26151c7526eab594d798db4621fc",
       "via": [
         [
@@ -319,7 +356,7 @@
           "https://www.reuters.com/world/middle-east/two-women-killed-by-shrapnel-intercepted-houthi-missile-riyadh-region-saudi-2026-12-26/"
         ]
       ],
-      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives, Houthi–Saudi conflict",
+      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives · Houthi–Saudi conflict",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-26T19:28:40Z",
       "k": "2026-12-26T19:28:40Z"
@@ -356,11 +393,11 @@
       "sec": "disaster",
       "d": "2026-12-26",
       "title": "At least 21 people are killed and multiple others are injured in a crowd crush in Bauchi State, Nigeria, amid food distribution. It is the second such event in the country in two days.",
-      "url": "https://apnews.com/article/nigeria-second-stampede-christmas-687c1dbfe11a9c975ba1b5fa7f575d1b",
+      "url": "https://www.bbc.com/news/articles/cwp883p2qeg5o",
       "via": [
         [
           "AP",
-          "https://apnews.com/article/nigeria-second-stampede-christmas-687c1dbfe11a9c975ba1b5fa7f575d1b"
+          "https://www.bbc.com/news/articles/cwp883p2qeg5o"
         ]
       ],
       "topic": "2026 Bauchi crowd crush",
@@ -384,29 +421,6 @@
         [
           "Al Jazeera",
           "https://www.aljazeera.com/news/2026/12/26/thousands-protest-in-bangladesh-as-ousted-pm-hasina-plans-monday-return"
-        ]
-      ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-26T14:58:54Z",
-      "k": "2026-12-26T14:58:54Z"
-    },
-    {
-      "id": "we-b912c8565d5a",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-26",
-      "title": "Seven Bangladesh Nationalist Party members are injured when masked assailants on speedboats attack their trawler on the Padma River in Harirampur Upazila, Manikganj District.",
-      "url": "https://www.thedailystar.net/news/crime-justice/news/seven-bnp-men-injured-attack-boat-padma-4369981",
-      "via": [
-        [
-          "The Daily Star",
-          "https://www.thedailystar.net/news/crime-justice/news/seven-bnp-men-injured-attack-boat-padma-4369981"
         ]
       ],
       "topic": "2026 Bangladesh political violence",
@@ -451,12 +465,35 @@
       ],
       "sec": "conflict",
       "d": "2026-12-26",
-      "title": "At least four Border Guard Bangladesh (BGB) personnel and an Ansar member are injured, and three BGB vehicles are burned, during clashes with Awami League supporters enforcing a blockade in Bhanga Upazila, Faridpur District.",
+      "title": "At least four Border Guard Bangladesh (BGB) personnel and an Ansar member are injured, and three BGB vehicles are burned, during clashes with Awami League supporters enforcing a blockade in Faridpur District, Bangladesh.",
       "url": "https://www.tbsnews.net/bangladesh/crime/faridpur-violence-4-bgb-members-injured-attack-al-activists-bhanga-1643356",
       "via": [
         [
           "The Business Standard",
           "https://www.tbsnews.net/bangladesh/crime/faridpur-violence-4-bgb-members-injured-attack-al-activists-bhanga-1643356"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-26T14:58:54Z",
+      "k": "2026-12-26T14:58:54Z"
+    },
+    {
+      "id": "we-3b3e95a042d5",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-26",
+      "title": "Seven Bangladesh Nationalist Party members are injured when masked assailants on speedboats attack their trawler on the Padma River.",
+      "url": "https://www.thedailystar.net/news/crime-justice/news/seven-bnp-men-injured-attack-boat-padma-4369981",
+      "via": [
+        [
+          "The Daily Star",
+          "https://www.thedailystar.net/news/crime-justice/news/seven-bnp-men-injured-attack-boat-padma-4369981"
         ]
       ],
       "topic": "2026 Bangladesh political violence",
@@ -510,6 +547,26 @@
       "k": "2026-12-26T12:00:00Z"
     },
     {
+      "id": "we-adf8591c639f",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-26",
+      "title": "At least 12 people are killed and scores are injured in a crowd crush in Ebonyi State, Nigeria.",
+      "url": "https://www.premiumtimesng.com/news/headlines/935099-12-killed-during-stampede-as-ebonyi-residents-struggle-for-christmas-rice.html",
+      "via": [
+        [
+          "Premium Times",
+          "https://www.premiumtimesng.com/news/headlines/935099-12-killed-during-stampede-as-ebonyi-residents-struggle-for-christmas-rice.html"
+        ]
+      ],
+      "seen": "2026-12-27T22:57:55Z",
+      "k": "2026-12-26T12:00:00Z"
+    },
+    {
       "id": "we-6ee98ccc48b8",
       "src": "wiki_en",
       "lang": "en",
@@ -534,6 +591,29 @@
       "topic": "2026 Lebanese protests",
       "topic_url": "https://en.wikipedia.org/wiki/2026_Lebanese_protests",
       "seen": "2026-12-27T06:09:18Z",
+      "k": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "we-6acd2926da74",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-26",
+      "title": "Shakib Baher al-Aweiwi, a senior Hamas militant who served as a member of the group's leadership bureau in the occupied West Bank command, is assassinated in an Israeli airstrike in Gaza City.",
+      "url": "https://www.palestinechronicle.com/israel-assassinates-senior-hamas-leader-kills-two-more-palestinians-in-gaza/",
+      "via": [
+        [
+          "Palestine Chronicle",
+          "https://www.palestinechronicle.com/israel-assassinates-senior-hamas-leader-kills-two-more-palestinians-in-gaza/"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Gaza war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-27T22:57:55Z",
       "k": "2026-12-26T12:00:00Z"
     },
     {
@@ -691,8 +771,8 @@
           "https://www.newarab.com/news/vessel-struck-yemens-ras-isa-port"
         ]
       ],
-      "topic": "Yemeni civil war · 2026 Yemen offensives, Houthi–Saudi conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Yemeni_civil_war_%282014%E2%80%93present%29",
+      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives, Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-25T17:10:11Z",
       "k": "2026-12-25T17:10:11Z"
     },
@@ -733,6 +813,29 @@
         ]
       ],
       "seen": "2026-12-26T14:58:54Z",
+      "k": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "we-fa5a673d615f",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-25",
+      "title": "Israeli Defense Minister Avigdor Lieberman sets a April 15 deadline for Hamas to disarm.",
+      "url": "https://www.jns.org/news/israel-news/israel-sets-april-15-date-for-hamas-disarmament-with-idf-prepared-to-act",
+      "via": [
+        [
+          "JNS",
+          "https://www.jns.org/news/israel-news/israel-sets-april-15-date-for-hamas-disarmament-with-idf-prepared-to-act"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Gaza war · Gaza peace plan",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-27T22:57:55Z",
       "k": "2026-12-25T12:00:00Z"
     },
     {
