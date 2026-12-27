@@ -1,102 +1,102 @@
 {
-  "updated": "2026-12-27T13:37:51Z",
+  "updated": "2026-12-27T16:42:08Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 36,
-      "at": "2026-12-27T13:37:51Z",
-      "last_ok": "2026-12-27T13:37:51Z"
+      "n": 38,
+      "at": "2026-12-27T16:42:08Z",
+      "last_ok": "2026-12-27T16:42:08Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 17,
-      "at": "2026-12-27T13:37:51Z",
-      "last_ok": "2026-12-27T13:37:51Z"
+      "at": "2026-12-27T16:42:08Z",
+      "last_ok": "2026-12-27T16:42:08Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-27T13:37:51Z",
-      "last_ok": "2026-12-27T13:37:51Z"
+      "at": "2026-12-27T16:42:08Z",
+      "last_ok": "2026-12-27T16:42:08Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-27T13:37:51Z",
-      "last_ok": "2026-12-27T13:37:51Z"
+      "at": "2026-12-27T16:42:08Z",
+      "last_ok": "2026-12-27T16:42:08Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-27T13:37:51Z",
-      "last_ok": "2026-12-27T13:37:51Z"
+      "at": "2026-12-27T16:42:08Z",
+      "last_ok": "2026-12-27T16:42:08Z"
     },
     "boj": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-27T13:37:51Z",
-      "last_ok": "2026-12-27T13:37:51Z"
+      "at": "2026-12-27T16:42:08Z",
+      "last_ok": "2026-12-27T16:42:08Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-27T13:37:51Z",
-      "last_ok": "2026-12-27T13:37:51Z"
+      "at": "2026-12-27T16:42:08Z",
+      "last_ok": "2026-12-27T16:42:08Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-27T13:37:51Z",
-      "last_ok": "2026-12-27T13:37:51Z"
+      "at": "2026-12-27T16:42:08Z",
+      "last_ok": "2026-12-27T16:42:08Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-27T13:37:51Z",
-      "last_ok": "2026-12-27T13:37:51Z"
+      "at": "2026-12-27T16:42:08Z",
+      "last_ok": "2026-12-27T16:42:08Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-27T13:37:51Z",
-      "last_ok": "2026-12-27T13:37:51Z"
+      "at": "2026-12-27T16:42:08Z",
+      "last_ok": "2026-12-27T16:42:08Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-27T13:37:51Z",
-      "last_ok": "2026-12-27T13:37:51Z"
+      "at": "2026-12-27T16:42:08Z",
+      "last_ok": "2026-12-27T16:42:08Z"
     },
     "rbnz": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-27T13:37:51Z",
-      "last_ok": "2026-12-27T13:37:51Z"
+      "at": "2026-12-27T16:42:08Z",
+      "last_ok": "2026-12-27T16:42:08Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-27T13:37:51Z",
-      "last_ok": "2026-12-27T13:37:51Z"
+      "at": "2026-12-27T16:42:08Z",
+      "last_ok": "2026-12-27T16:42:08Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-27T13:37:51Z",
-      "last_ok": "2026-12-27T13:37:51Z"
+      "at": "2026-12-27T16:42:08Z",
+      "last_ok": "2026-12-27T16:42:08Z"
     },
     "wto": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-27T13:37:51Z",
-      "last_ok": "2026-12-27T13:37:51Z"
+      "at": "2026-12-27T16:42:08Z",
+      "last_ok": "2026-12-27T16:42:08Z"
     }
   },
   "items": [
     {
-      "id": "we-ead9e4f6e61d",
+      "id": "we-266363e953e6",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -105,18 +105,41 @@
       ],
       "sec": "politics",
       "d": "2026-12-27",
-      "title": "After a meeting with the King of Malaysia, Ibrahim Iskandar of Johor, Barisan Nasional (BN) leader Ahmad Zahid Hamidi announces that BN will comply with the King's order to reverse the resignations of BN ministers from the Cabinet of Malaysia. Additionally, Zahid claims the King announced that the next Malaysian general election should be held no later than June 2027.",
-      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/27/after-meeting-king-zahid-says-he-ll-return-as-dpm",
+      "title": "The Maldivian government reverses restrictions on Christmas and New Year celebrations at tourist resorts following international criticism.",
+      "url": "https://www.malaymail.com/news/world/2026/12/27/maldives-lifts-christmas-new-year-restrictions-after-us-warning-over-tourism/248651",
       "via": [
+        [
+          "AFP via Malay Mail",
+          "https://www.malaymail.com/news/world/2026/12/27/maldives-lifts-christmas-new-year-restrictions-after-us-warning-over-tourism/248651"
+        ]
+      ],
+      "seen": "2026-12-27T16:42:08Z",
+      "k": "2026-12-27T16:42:08Z"
+    },
+    {
+      "id": "we-17f4c1f6e51e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-27",
+      "title": "Barisan Nasional (BN) chairperson Ahmad Zahid Hamidi announces that BN's ministers and deputy ministers will remain in Malaysian prime minister Anwar Ibrahim's cabinet in compliance with King Ibrahim Iskandar's directive, following BN's December 21 withdrawal of support.",
+      "url": "https://www.manilatimes.net/2026/12/27/world/political-coalition-agrees-to-stay-in-malaysian-government/2497880",
+      "via": [
+        [
+          "AFP via The Manila Times",
+          "https://www.manilatimes.net/2026/12/27/world/political-coalition-agrees-to-stay-in-malaysian-government/2497880"
+        ],
         [
           "Free Malaysia Today",
           "https://www.freemalaysiatoday.com/category/nation/2026/12/27/after-meeting-king-zahid-says-he-ll-return-as-dpm"
         ]
       ],
-      "topic": "Anwar Ibrahim cabinet",
-      "topic_url": "https://en.wikipedia.org/wiki/Anwar_Ibrahim_cabinet",
-      "seen": "2026-12-27T13:37:51Z",
-      "k": "2026-12-27T13:37:51Z"
+      "seen": "2026-12-27T16:42:08Z",
+      "k": "2026-12-27T16:42:08Z"
     },
     {
       "id": "we-522c1c62fdc5",
@@ -141,6 +164,21 @@
       "k": "2026-12-27T13:37:51Z"
     },
     {
+      "id": "un_en-bc5f4fa0c236",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-27T12:00:00Z",
+      "d": "2026-12-27",
+      "title": "‘My baby cries day and night’: Mothers go hungry as famine threatens South Sudan",
+      "sum": "As conflict, extreme weather, shrinking humanitarian assistance and challenges reaching people, deepen hunger across South Sudan, three women reveal the human cost of a crisis pushing families towards catastrophe.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169072",
+      "seen": "2026-12-27T16:42:08Z",
+      "k": "2026-12-27T12:00:00Z"
+    },
+    {
       "id": "we-f3c90d9c1508",
       "src": "wiki_en",
       "lang": "en",
@@ -151,43 +189,21 @@
       "sec": "politics",
       "d": "2026-12-27",
       "title": "Serbians vote to elect a president. There are three candidates on the ballot, with the Student List candidate Radomir Saičić facing both Socialist leader Ivica Dačić and Strength of Serbia leader Bogoljub Karić.",
-      "url": "https://www.rte.ie/news/2026/1227/1604089-serba-presidential-vote/",
+      "url": "https://www.france24.com/en/europe/20261227-polls-open-in-serbian-presidential-vote-after-deadly-factory-blasts-overshadow-campaign",
       "via": [
         [
-          "AFP via RTÉ",
-          "https://www.rte.ie/news/2026/1227/1604089-serba-presidential-vote/"
+          "AFP via France 24",
+          "https://www.france24.com/en/europe/20261227-polls-open-in-serbian-presidential-vote-after-deadly-factory-blasts-overshadow-campaign"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/world/europe/serbias-presidential-frontrunner-says-blast-cause-unknown-too-soon-blame-russia-2026-12-25/"
         ]
       ],
       "topic": "2026 Serbian presidential election",
       "topic_url": "https://en.wikipedia.org/wiki/2026_Serbian_presidential_election",
       "seen": "2026-12-27T06:09:18Z",
       "k": "2026-12-27T06:09:18Z"
-    },
-    {
-      "id": "we-e0cc65c35624",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-26",
-      "title": "Three children and a woman are killed in a stabbing attack at an apartment in St. Petersburg, Florida, United States.",
-      "url": "https://apnews.com/article/florida-st-petersburg-stabbing-murder-family-4bed26151c7526eab594d798db4621fc",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/florida-st-petersburg-stabbing-murder-family-4bed26151c7526eab594d798db4621fc"
-        ],
-        [
-          "Reuters",
-          "https://www.reuters.com/world/us/three-children-one-adult-killed-florida-mass-stabbing-2026-12-26/"
-        ]
-      ],
-      "topic": "2026 St. Petersburg, Florida, stabbing",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_St._Petersburg%2C_Florida%2C_stabbing",
-      "seen": "2026-12-26T23:45:53Z",
-      "k": "2026-12-26T23:45:53Z"
     },
     {
       "id": "we-6be276730952",
@@ -256,6 +272,32 @@
           "https://www.urdupoint.com/en/pakistan/sharda-bridge-collapse-neelum-river-2320896.html"
         ]
       ],
+      "seen": "2026-12-26T23:45:53Z",
+      "k": "2026-12-26T23:45:53Z"
+    },
+    {
+      "id": "we-1456b45d67c2",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-26",
+      "title": "Three children and a woman are killed in a mass stabbing at an apartment in St. Petersburg, Florida, United States.",
+      "url": "https://apnews.com/article/florida-st-petersburg-stabbing-murder-family-4bed26151c7526eab594d798db4621fc",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/florida-st-petersburg-stabbing-murder-family-4bed26151c7526eab594d798db4621fc"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/world/us/three-children-one-adult-killed-florida-mass-stabbing-2026-12-26/"
+        ]
+      ],
+      "topic": "2026 St. Petersburg, Florida, stabbing",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_St._Petersburg%2C_Florida%2C_stabbing",
       "seen": "2026-12-26T23:45:53Z",
       "k": "2026-12-26T23:45:53Z"
     },
@@ -539,6 +581,28 @@
         ]
       ],
       "seen": "2026-12-27T06:09:18Z",
+      "k": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "we-376065486817",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-26",
+      "title": "At least 21 people are killed and 31 others are injured in a crowd crush during a concert attended by thousands of fans of the rap artist Tiakola in Yaoundé, Cameroon.",
+      "url": "https://www.reuters.com/world/africa/least-21-killed-cameroon-stadium-crush-ahead-concert-2026-12-27/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/africa/least-21-killed-cameroon-stadium-crush-ahead-concert-2026-12-27/"
+        ]
+      ],
+      "topic": "2026 Yaoundé crowd crush",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Yaound%C3%A9_crowd_crush",
+      "seen": "2026-12-27T16:42:08Z",
       "k": "2026-12-26T12:00:00Z"
     },
     {
