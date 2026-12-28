@@ -1,100 +1,256 @@
 {
-  "updated": "2026-12-28T11:52:57Z",
+  "updated": "2026-12-28T20:31:49Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 43,
-      "at": "2026-12-28T11:52:57Z",
-      "last_ok": "2026-12-28T11:52:57Z"
+      "n": 45,
+      "at": "2026-12-28T20:31:49Z",
+      "last_ok": "2026-12-28T20:31:49Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 19,
-      "at": "2026-12-28T11:52:57Z",
-      "last_ok": "2026-12-28T11:52:57Z"
+      "at": "2026-12-28T20:31:49Z",
+      "last_ok": "2026-12-28T20:31:49Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-28T11:52:57Z",
-      "last_ok": "2026-12-28T11:52:57Z"
+      "at": "2026-12-28T20:31:49Z",
+      "last_ok": "2026-12-28T20:31:49Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-28T11:52:57Z",
-      "last_ok": "2026-12-28T11:52:57Z"
+      "at": "2026-12-28T20:31:49Z",
+      "last_ok": "2026-12-28T20:31:49Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-28T11:52:57Z",
-      "last_ok": "2026-12-28T11:52:57Z"
+      "at": "2026-12-28T20:31:49Z",
+      "last_ok": "2026-12-28T20:31:49Z"
     },
     "boj": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-28T11:52:57Z",
-      "last_ok": "2026-12-28T11:52:57Z"
+      "at": "2026-12-28T20:31:49Z",
+      "last_ok": "2026-12-28T20:31:49Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-28T11:52:57Z",
-      "last_ok": "2026-12-28T11:52:57Z"
+      "at": "2026-12-28T20:31:49Z",
+      "last_ok": "2026-12-28T20:31:49Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-28T11:52:57Z",
-      "last_ok": "2026-12-28T11:52:57Z"
+      "at": "2026-12-28T20:31:49Z",
+      "last_ok": "2026-12-28T20:31:49Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-28T11:52:57Z",
-      "last_ok": "2026-12-28T11:52:57Z"
+      "at": "2026-12-28T20:31:49Z",
+      "last_ok": "2026-12-28T20:31:49Z"
     },
     "boe": {
       "ok": true,
       "n": 25,
-      "at": "2026-12-28T11:52:57Z",
-      "last_ok": "2026-12-28T11:52:57Z"
+      "at": "2026-12-28T20:31:49Z",
+      "last_ok": "2026-12-28T20:31:49Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-28T11:52:57Z",
-      "last_ok": "2026-12-28T11:52:57Z"
+      "at": "2026-12-28T20:31:49Z",
+      "last_ok": "2026-12-28T20:31:49Z"
     },
     "rbnz": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-28T11:52:57Z",
-      "last_ok": "2026-12-28T11:52:57Z"
+      "at": "2026-12-28T20:31:49Z",
+      "last_ok": "2026-12-28T20:31:49Z"
     },
     "un_zh": {
       "ok": true,
-      "n": 25,
-      "at": "2026-12-28T11:52:57Z",
-      "last_ok": "2026-12-28T11:52:57Z"
+      "n": 29,
+      "at": "2026-12-28T20:31:49Z",
+      "last_ok": "2026-12-28T20:31:49Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-28T11:52:57Z",
-      "last_ok": "2026-12-28T11:52:57Z"
+      "at": "2026-12-28T20:31:49Z",
+      "last_ok": "2026-12-28T20:31:49Z"
     },
     "wto": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-28T11:52:57Z",
-      "last_ok": "2026-12-28T11:52:57Z"
+      "at": "2026-12-28T20:31:49Z",
+      "last_ok": "2026-12-28T20:31:49Z"
     }
   },
   "items": [
+    {
+      "id": "we-b831091637a4",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-28",
+      "title": "American Airlines and Delta Air Lines cancels flights to Cuba following the U.S. strikes.",
+      "url": "https://www.cbsnews.com/news/american-airlines-cuba-flights-canceled-faa-airspace-ban/",
+      "via": [
+        [
+          "CBS News",
+          "https://www.cbsnews.com/news/american-airlines-cuba-flights-canceled-faa-airspace-ban/"
+        ]
+      ],
+      "topic": "2026 Cuban crisis · 2026 United States attack on Cuba",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Cuban_crisis",
+      "seen": "2026-12-28T20:31:49Z",
+      "k": "2026-12-28T20:31:49Z"
+    },
+    {
+      "id": "we-8d7a03036524",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-28",
+      "title": "The Gazan health ministry reports that the total death toll of people killed in Israeli military operations in the Gaza Strip since the start of the war in 2023 has surpassed 75,000 people. This number does not include those killed from cold, malnutrition, disease, severe weather, or building collapses.",
+      "url": "https://www.gulf-times.com/article/741062/region/gaza-war-death-toll-reaches-75000-health-ministry",
+      "via": [
+        [
+          "Gulf Times",
+          "https://www.gulf-times.com/article/741062/region/gaza-war-death-toll-reaches-75000-health-ministry"
+        ]
+      ],
+      "topic": "Gaza war",
+      "topic_url": "https://en.wikipedia.org/wiki/Gaza_war",
+      "seen": "2026-12-28T20:31:49Z",
+      "k": "2026-12-28T20:31:49Z"
+    },
+    {
+      "id": "we-8d658ec37b1d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-28",
+      "title": "The U.S. Federal Aviation Administration issues restrictions on U.S. aircraft operating in Cuban airspace following the U.S. strikes.",
+      "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
+      "via": [
+        [
+          "CNBC",
+          "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html"
+        ]
+      ],
+      "topic": "2026 Cuban crisis · 2026 United States attack on Cuba",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Cuban_crisis",
+      "seen": "2026-12-28T20:31:49Z",
+      "k": "2026-12-28T20:31:49Z"
+    },
+    {
+      "id": "we-42a40668c1a5",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-28",
+      "title": "At least seven people are killed and over 80 others are injured, mostly by gunfire, in clashes between Awami League supporters, Bangladesh Nationalist Party (BNP) supporters, and law enforcement in Gopalganj and Narail, Bangladesh, as they attempt to travel to the Benapole Border Crossing.",
+      "url": "https://www.thedailystar.net/news/crime-justice/news/two-killed-shooting-near-kalna-bridge-amid-awami-league-march-4371646",
+      "via": [
+        [
+          "The Daily Star",
+          "https://www.thedailystar.net/news/crime-justice/news/two-killed-shooting-near-kalna-bridge-amid-awami-league-march-4371646"
+        ],
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/bangladesh/2-killed-firing-near-kalna-bridge-1645011"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-28T20:31:49Z",
+      "k": "2026-12-28T20:31:49Z"
+    },
+    {
+      "id": "un_zh-9bad7bd8e656",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-28T12:00:00Z",
+      "d": "2026-12-28",
+      "title": "人权高专警告针对同性恋等性少数群体的袭击和歧视日益加剧",
+      "sum": "联合国人权事务高级专员蒂尔克周一谴责针对同性恋、双性恋、跨性别者、性别奇异者和间性者等性少数群体的袭击、仇恨和歧视行为日益加剧，并警告称，全球范围内针对这些群体的迫害正在加剧，这对所有人构成威胁。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143419",
+      "seen": "2026-12-28T20:31:49Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "un_zh-8ad4deb08d16",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-28T12:00:00Z",
+      "d": "2026-12-28",
+      "title": "古特雷斯对苏丹与埃塞俄比亚边境紧张局势升级表示关切",
+      "sum": "联合国秘书长古特雷斯周一对有关苏丹准军事组织快速支援部队从埃塞俄比亚对苏丹盖达雷夫州境内目标发动跨境地面进攻和无人机袭击的报道表示严重关切，并对交火对边境两侧社区造成的影响深感忧虑。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143420",
+      "seen": "2026-12-28T20:31:49Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "un_zh-81ab59ae1193",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-28T12:00:00Z",
+      "d": "2026-12-28",
+      "title": "古特雷斯谴责美国对古巴发动军事打击 呼吁避免局势升级",
+      "sum": "联合国秘书长古特雷斯周一在纽约联合国总部向记者发表谈话，对美国当天早些时候对古巴发动军事打击予以谴责，指出“这一袭击行为违反国际法”。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143418",
+      "seen": "2026-12-28T20:31:49Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "un_zh-681ede0511a5",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-28T12:00:00Z",
+      "d": "2026-12-28",
+      "title": "【专题报道】人工智能让预警跑在台风前面",
+      "sum": "从预测台风和极端高温，到帮助数千个村庄提前做好准备，人工智能正在为气候适应和防灾减灾开辟新的可能。但技术能否真正发挥作用，关键不仅在于预测得有多准确，更在于预警能否及时抵达最脆弱的社区，并转化为实际行动。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143361",
+      "seen": "2026-12-28T20:31:49Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
     {
       "id": "un_en-fddd4c673458",
       "src": "un_en",
@@ -104,14 +260,44 @@
       ],
       "t": "2026-12-28T12:00:00Z",
       "d": "2026-12-28",
-      "title": "12 reasons to be optimistic about global health in 2026",
+      "title": "12 reasons to be optimistic about global health in 2027",
       "sum": "Despite conflicts, disasters and funding challenges that continue to affect the global health sector, 2026 has seen significant progress in preventing and treating diseases, saving lives and strengthening health…",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169075",
       "seen": "2026-12-28T11:52:57Z",
       "k": "2026-12-28T12:00:00Z"
     },
     {
-      "id": "wz-c0757815d64a",
+      "id": "un_en-ecc3f06c3a4b",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-28T12:00:00Z",
+      "d": "2026-12-28",
+      "title": "Increasing attacks against LGBTIQ+ people harm us all: UN rights chief",
+      "sum": "Increasing persecution of lesbian, gay, bisexual, transgender, queer and intersex people (LGBTIQ+) is a danger to all people, the UN High Commissioner for Human Rights said on Monday.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169080",
+      "seen": "2026-12-28T20:31:49Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "un_en-8e789c6c2275",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-28T12:00:00Z",
+      "d": "2026-12-28",
+      "title": "UN envoy urges stronger protection for children caught in armed conflict",
+      "sum": "World leaders must make investing in peace and protecting young lives affected by war top priorities in 2027, the Special Representative of the UN Secretary-General for Children and Armed Conflict said in a new year’s…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169079",
+      "seen": "2026-12-28T20:31:49Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "wz-cf4589e9dd00",
       "src": "wiki_zh",
       "lang": "zh",
       "cat": [
@@ -119,12 +305,16 @@
         "politics"
       ],
       "d": "2026-12-28",
-      "title": "美国总统唐纳德·特朗普宣称美军已按指示对古巴发动打击，这成为继委内瑞拉和伊朗之后，在2026年内第三个遭到美军直接军事打击的主权国家。",
+      "title": "美国总统唐纳德·特朗普宣称美军已按指示对古巴发动打击，这成为继委内瑞拉和伊朗之后，在2026年内第三个遭到美军直接军事打击的主权国家。古巴随后宣布与美国断交。",
       "url": "https://www.bbc.com/zhongwen/articles/cq622ekp6e36o/trad",
       "via": [
         [
           "BBC News 中文",
           "https://www.bbc.com/zhongwen/articles/cq622ekp6e36o/trad"
+        ],
+        [
+          "TVBS新闻网",
+          "https://news.tvbs.com.tw/world/4071879"
         ]
       ],
       "seen": "2026-12-28T11:52:57Z",
@@ -150,55 +340,7 @@
       "k": "2026-12-28T11:52:57Z"
     },
     {
-      "id": "we-f3dd53ff77d0",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-28",
-      "title": "A residential building collapses in Leverkusen, Germany. Several people are missing.",
-      "url": "https://rp-online.de/nrw/staedte/leverkusen/liveblog-wohnhaus-in-leverkusen-eingestuerzt-menschen-gerettet_aid-160658973",
-      "via": [
-        [
-          "RP Online",
-          "https://rp-online.de/nrw/staedte/leverkusen/liveblog-wohnhaus-in-leverkusen-eingestuerzt-menschen-gerettet_aid-160658973"
-        ]
-      ],
-      "topic": "2026 Leverkusen building collapse",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Leverkusen_building_collapse",
-      "seen": "2026-12-28T11:52:57Z",
-      "k": "2026-12-28T11:52:57Z"
-    },
-    {
-      "id": "we-e0c366c899ef",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-28",
-      "title": "West Bengal Police arrest three men with two pistols and 15 rounds of ammunition in Bongaon, India, after uncovering an alleged plot by a Benapole-based Bangladesh Nationalist Party leader to pay for the assassination of Hasina ahead of her planned return through the Petrapole–Benapole Border Crossing.",
-      "url": "https://www.thehindu.com/news/international/alleged-bnp-leader-among-three-held-with-firearms-ahead-of-hasinas-planned-bangladesh-return/article71864056.ece",
-      "via": [
-        [
-          "The Hindu",
-          "https://www.thehindu.com/news/international/alleged-bnp-leader-among-three-held-with-firearms-ahead-of-hasinas-planned-bangladesh-return/article71864056.ece"
-        ],
-        [
-          "The Tribune",
-          "https://www.tribuneindia.com/news/world/plot-to-assassinate-sheikh-hasina-busted-3-held-in-west-bengal/"
-        ]
-      ],
-      "topic": "Trial of Sheikh Hasina, Bangladesh–India relations",
-      "topic_url": "https://en.wikipedia.org/wiki/Trial_of_Sheikh_Hasina",
-      "seen": "2026-12-28T11:52:57Z",
-      "k": "2026-12-28T11:52:57Z"
-    },
-    {
-      "id": "we-d68cc15513ae",
+      "id": "we-fca5f93d4881",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -207,7 +349,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-28",
-      "title": "The United States launches a military strike on the Port of Havana, Cuba, with President Donald Trump claiming the operation destroyed Cuban offensive drone and missile programs.",
+      "title": "The United States launches a military strike on the Havana Harbor in Havana, Cuba, with U.S. president Donald Trump claiming the operation destroyed Cuban offensive drone and missile programs. One person is injured in the strikes.",
       "url": "https://www.cnn.com/2026/12/28/politics/us-strike-cuba-trump-hnk",
       "via": [
         [
@@ -215,8 +357,8 @@
           "https://www.cnn.com/2026/12/28/politics/us-strike-cuba-trump-hnk"
         ]
       ],
-      "topic": "2026 United States attack on Cuba",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_United_States_attack_on_Cuba",
+      "topic": "2026 Cuban crisis · 2026 United States attack on Cuba",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Cuban_crisis",
       "seen": "2026-12-28T11:52:57Z",
       "k": "2026-12-28T11:52:57Z"
     },
@@ -243,7 +385,27 @@
       "k": "2026-12-28T11:52:57Z"
     },
     {
-      "id": "we-bfc666999e3b",
+      "id": "we-3780f6790c05",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-28",
+      "title": "A residential building collapses in Leverkusen, Germany, killing two people and wounding others.",
+      "url": "https://rp-online.de/nrw/staedte/leverkusen/liveblog-wohnhaus-in-leverkusen-eingestuerzt-menschen-gerettet_aid-160658973",
+      "via": [
+        [
+          "RP Online",
+          "https://rp-online.de/nrw/staedte/leverkusen/liveblog-wohnhaus-in-leverkusen-eingestuerzt-menschen-gerettet_aid-160658973"
+        ]
+      ],
+      "seen": "2026-12-28T11:52:57Z",
+      "k": "2026-12-28T11:52:57Z"
+    },
+    {
+      "id": "we-0f4a216de1cd",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -251,7 +413,7 @@
       ],
       "sec": "law",
       "d": "2026-12-28",
-      "title": "Ousted Prime Minister of Bangladesh Sheikh Hasina arrives at the Petrapole border crossing in West Bengal, India, addresses the media for the first time since her 2024 ouster, and is denied entry into Bangladesh after waiting at the immigration check post, despite facing a death sentence for her role in the July massacre, and announces she will return to New Delhi.",
+      "title": "Former Bangladeshi prime minister Sheikh Hasina arrives at the Petrapole border crossing in West Bengal, India, addresses the media for the first time since her 2024 ousting, and is denied entry into Bangladesh after waiting at the immigration check post, despite facing a death sentence for her role in the July massacre, and announces she will return to New Delhi.",
       "url": "https://www.thehindu.com/news/international/sheikh-hasina-return-to-bangladesh-awami-league-west-bengal-border-protests-celebrations-live-updates-december-28-2026/article71863153.ece",
       "via": [
         [
@@ -273,56 +435,28 @@
       "k": "2026-12-28T11:52:57Z"
     },
     {
-      "id": "we-8cdd0ea4b618",
+      "id": "we-08cfc203aa4a",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
-        "hot",
-        "politics"
+        "hot"
       ],
-      "sec": "conflict",
+      "sec": "law",
       "d": "2026-12-28",
-      "title": "At least seven people are killed and at least 50 others are injured, mostly by gunfire, in clashes between Awami League supporters, Bangladesh Nationalist Party supporters, and law enforcement near the Kalna Bridge in Kashiani Upazila, Gopalganj District, and in Lohagara Upazila, Narail District, Bangladesh, as they attempt to travel to the Benapole Border Crossing.",
-      "url": "https://www.tbsnews.net/bangladesh/2-killed-firing-near-kalna-bridge-1645011",
+      "title": "West Bengal Police arrest three men with two pistols and 15 rounds of ammunition in Bongaon, India, after uncovering an alleged plot by a Benapole-based BNP leader to pay for the assassination of Hasina ahead of her planned return through the border crossing.",
+      "url": "https://www.thehindu.com/news/international/alleged-bnp-leader-among-three-held-with-firearms-ahead-of-hasinas-planned-bangladesh-return/article71864056.ece",
       "via": [
         [
-          "The Business Standard",
-          "https://www.tbsnews.net/bangladesh/2-killed-firing-near-kalna-bridge-1645011"
+          "The Hindu",
+          "https://www.thehindu.com/news/international/alleged-bnp-leader-among-three-held-with-firearms-ahead-of-hasinas-planned-bangladesh-return/article71864056.ece"
         ],
         [
-          "Prothom Alo",
-          "https://en.prothomalo.com/bangladesh/local-news/324vqctjrb"
+          "The Tribune",
+          "https://www.tribuneindia.com/news/world/plot-to-assassinate-sheikh-hasina-busted-3-held-in-west-bengal/"
         ]
       ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-28T11:52:57Z",
-      "k": "2026-12-28T11:52:57Z"
-    },
-    {
-      "id": "we-248a243d84c5",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-28",
-      "title": "At least 10 journalists, including reporters from Agence France-Presse and Channel One, are injured and several television network vehicles are vandalised when armed Bangladesh Nationalist Party and Bangladesh Jamaat-e-Islami supporters attack media personnel near the Benapole Border Crossing in Jessore, Bangladesh.",
-      "url": "https://www.tbsnews.net/bangladesh/least-10-journalists-injured-bnp-activists-attack-jashore-1645176",
-      "via": [
-        [
-          "The Business Standard",
-          "https://www.tbsnews.net/bangladesh/least-10-journalists-injured-bnp-activists-attack-jashore-1645176"
-        ],
-        [
-          "The Daily Star",
-          "https://www.thedailystar.net/news/news/benapole-deserted-security-restrictions-block-roads-4371616"
-        ]
-      ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "topic": "Trial of Sheikh Hasina, Bangladesh–India relations",
+      "topic_url": "https://en.wikipedia.org/wiki/Trial_of_Sheikh_Hasina",
       "seen": "2026-12-28T11:52:57Z",
       "k": "2026-12-28T11:52:57Z"
     },
@@ -365,7 +499,7 @@
       "k": "2026-12-27T22:57:55Z"
     },
     {
-      "id": "we-7d82840d74b6",
+      "id": "we-2bae56ad8fa3",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -373,7 +507,7 @@
       ],
       "sec": "law",
       "d": "2026-12-27",
-      "title": "The Maldivian government reverses restrictions on Christmas and New Year celebrations at tourist resorts following US criticism.",
+      "title": "The Maldivian government reverses restrictions on Christmas and New Year celebrations at tourist resorts following U.S. criticism.",
       "url": "https://www.malaymail.com/news/world/2026/12/27/maldives-lifts-christmas-new-year-restrictions-after-us-warning-over-tourism/248651",
       "via": [
         [
@@ -472,96 +606,6 @@
       "k": "2026-12-27T12:00:00Z"
     },
     {
-      "id": "we-fddb75ebdc78",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-27",
-      "title": "A local Bangladesh Nationalist Party leader is killed and two others are injured when over 200 armed Awami League supporters attack a sit-in protest in Pangsha Upazila, Rajbari District, Bangladesh.",
-      "url": "https://bdnews24.com/bangladesh/0nl28ak37u",
-      "via": [
-        [
-          "bdnews24",
-          "https://bdnews24.com/bangladesh/0nl28ak37u"
-        ]
-      ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-28T11:52:57Z",
-      "k": "2026-12-27T12:00:00Z"
-    },
-    {
-      "id": "we-f659694eeb05",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-27",
-      "title": "Three airstrikes are carried out against a building in Dahieh, Beirut, Lebanon. Israeli media sources deny responsibility.",
-      "url": "https://aje.news/9cu07l?update=5282349",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://aje.news/9cu07l?update=5282349"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · 2026 Lebanon war",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-28T02:56:21Z",
-      "k": "2026-12-27T12:00:00Z"
-    },
-    {
-      "id": "we-e6ad62bb6597",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-27",
-      "title": "Saičić wins the election with at least 85% of the vote, followed by Dačić in second place with under 10% of the vote.",
-      "url": "https://apnews.com/article/serbia-presidential-election-blast-students-f1614757a0eecef97e35f4d5d737ae8d",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/serbia-presidential-election-blast-students-f1614757a0eecef97e35f4d5d737ae8d"
-        ]
-      ],
-      "topic": "2026 Serbian presidential election",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Serbian_presidential_election",
-      "seen": "2026-12-28T02:56:21Z",
-      "k": "2026-12-27T12:00:00Z"
-    },
-    {
-      "id": "we-db3dac61d114",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "intl",
-      "d": "2026-12-27",
-      "title": "The 5th Lancang–Mekong Cooperation Leaders' Meeting is taking place in Guilin, China.",
-      "url": "https://english.vov.vn/en/politics/pm-hung-attends-plenary-session-of-5th-lancang-mekong-cooperation-leaders-meeting-post1801656.vov",
-      "via": [
-        [
-          "Voice of Vietnam",
-          "https://english.vov.vn/en/politics/pm-hung-attends-plenary-session-of-5th-lancang-mekong-cooperation-leaders-meeting-post1801656.vov"
-        ]
-      ],
-      "seen": "2026-12-28T11:52:57Z",
-      "k": "2026-12-27T12:00:00Z"
-    },
-    {
       "id": "we-d8e03d39b8cc",
       "src": "wiki_en",
       "lang": "en",
@@ -585,7 +629,33 @@
       "k": "2026-12-27T12:00:00Z"
     },
     {
-      "id": "we-d5571fcc3ca7",
+      "id": "we-c99ac2ee0dbc",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-27",
+      "title": "Six people are injured and hospitalized in a mass shooting at a gurdwara in San Joaquin County, California, United States, with the suspect being arrested.",
+      "url": "https://www.cbsnews.com/sacramento/news/san-joaquin-county-sikh-temple-shooting",
+      "via": [
+        [
+          "CBS News",
+          "https://www.cbsnews.com/sacramento/news/san-joaquin-county-sikh-temple-shooting"
+        ],
+        [
+          "NDTV",
+          "https://www.ndtv.com/world-news/california-gurdwara-shooting-7-injured-in-shooting-at-california-gurdwara-suspect-arrested-12519730"
+        ]
+      ],
+      "topic": "2026 California Sikh temple shooting",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_California_Sikh_temple_shooting",
+      "seen": "2026-12-28T11:52:57Z",
+      "k": "2026-12-27T12:00:00Z"
+    },
+    {
+      "id": "we-bf096509e15f",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -594,17 +664,44 @@
       ],
       "sec": "conflict",
       "d": "2026-12-27",
-      "title": "A Detective Branch sub-inspector is killed and five others, including four police personnel, are critically injured when Awami League activists open fire and detonate bombs at a police patrol in Jessore.",
-      "url": "https://www.thedailystar.net/news/crime-justice/news/db-officer-killed-five-injured-awami-league-attack-jashore-police-4371096",
+      "title": "Israel launches airstrikes on Hezbollah infrastructure in the Beqaa Valley, Lebanon, including a building in Al-Nabi Shayth.",
+      "url": "https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah",
       "via": [
         [
-          "The Daily Star",
-          "https://www.thedailystar.net/news/crime-justice/news/db-officer-killed-five-injured-awami-league-attack-jashore-police-4371096"
+          "The Guardian",
+          "https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah"
         ]
       ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-28T11:52:57Z",
+      "topic": "Middle Eastern crisis · 2026 Lebanon war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-28T02:56:21Z",
+      "k": "2026-12-27T12:00:00Z"
+    },
+    {
+      "id": "we-b23cfc36a1c8",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-27",
+      "title": "At least 18 people are killed near Taiz, Yemen, by a ballistic missile. The Houthis accuse Saudi Arabia of the attack, while Yemen's internationally-recognized government accuses the Houthis.",
+      "url": "https://www.reuters.com/world/middle-east/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports-2026-12-27/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/middle-east/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports-2026-12-27/"
+        ],
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/27/chk-houthis-launch-14-ballistic-missiles-drones-towards-yemens-taiz"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives · Siege of Taiz",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-28T02:56:21Z",
       "k": "2026-12-27T12:00:00Z"
     },
     {
@@ -631,7 +728,7 @@
       "k": "2026-12-27T12:00:00Z"
     },
     {
-      "id": "we-81b424bbd51f",
+      "id": "we-8f92f28c7d56",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -640,46 +737,83 @@
       ],
       "sec": "conflict",
       "d": "2026-12-27",
-      "title": "At least 18 people are killed near Taiz, Yemen, by a ballistic missile. The Houthis accuse Saudi Arabia of the attack; Yemen's internationally-recognized government accuses the Houthis.",
-      "url": "https://www.reuters.com/world/middle-east/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports-2026-12-27/",
+      "title": "Three airstrikes hit a building in Dahieh, Beirut, Lebanon. Israeli media sources deny responsibility.",
+      "url": "https://aje.news/9cu07l?update=5282349",
       "via": [
         [
-          "Reuters",
-          "https://www.reuters.com/world/middle-east/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports-2026-12-27/"
-        ],
-        [
           "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/27/chk-houthis-launch-14-ballistic-missiles-drones-towards-yemens-taiz"
+          "https://aje.news/9cu07l?update=5282349"
         ]
       ],
-      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives · Siege of Taiz",
+      "topic": "Middle Eastern crisis · 2026 Lebanon war",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-28T02:56:21Z",
       "k": "2026-12-27T12:00:00Z"
     },
     {
-      "id": "we-69bf1158d209",
+      "id": "we-86f3834977f1",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
-        "hot"
+        "hot",
+        "politics"
       ],
-      "sec": "law",
+      "sec": "politics",
       "d": "2026-12-27",
-      "title": "A mass shooting occurs at a Gurdwara in San Joaquin County, California, United States. Six people are injured and hospitalized, and a suspect is arrested.",
-      "url": "https://www.cbsnews.com/sacramento/news/san-joaquin-county-sikh-temple-shooting",
+      "title": "Student List candidate Radomir Saičić wins the election in a landslide victory with at least 85% of the vote, followed by Dačić in second place with under 10% of the vote.",
+      "url": "https://apnews.com/article/serbia-presidential-election-blast-students-f1614757a0eecef97e35f4d5d737ae8d",
       "via": [
         [
-          "CBS News",
-          "https://www.cbsnews.com/sacramento/news/san-joaquin-county-sikh-temple-shooting"
-        ],
-        [
-          "NDTV",
-          "https://www.ndtv.com/world-news/california-gurdwara-shooting-7-injured-in-shooting-at-california-gurdwara-suspect-arrested-12519730"
+          "AP",
+          "https://apnews.com/article/serbia-presidential-election-blast-students-f1614757a0eecef97e35f4d5d737ae8d"
         ]
       ],
-      "topic": "2026 California Sikh temple shooting",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_California_Sikh_temple_shooting",
+      "topic": "2026 Serbian presidential election",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Serbian_presidential_election",
+      "seen": "2026-12-28T02:56:21Z",
+      "k": "2026-12-27T12:00:00Z"
+    },
+    {
+      "id": "we-79d4953d4159",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-27",
+      "title": "A local Bangladesh Nationalist Party leader is killed and two others are injured when over 200 armed BAL supporters attack a sit-in protest in Pangsha Upazila, Rajbari District, Bangladesh.",
+      "url": "https://bdnews24.com/bangladesh/0nl28ak37u",
+      "via": [
+        [
+          "bdnews24",
+          "https://bdnews24.com/bangladesh/0nl28ak37u"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-28T11:52:57Z",
+      "k": "2026-12-27T12:00:00Z"
+    },
+    {
+      "id": "we-758912491da6",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "intl",
+      "d": "2026-12-27",
+      "title": "The 5th Lancang–Mekong Cooperation Leaders' Meeting takes place in Guilin, China.",
+      "url": "https://english.vov.vn/en/politics/pm-hung-attends-plenary-session-of-5th-lancang-mekong-cooperation-leaders-meeting-post1801656.vov",
+      "via": [
+        [
+          "Voice of Vietnam",
+          "https://english.vov.vn/en/politics/pm-hung-attends-plenary-session-of-5th-lancang-mekong-cooperation-leaders-meeting-post1801656.vov"
+        ]
+      ],
       "seen": "2026-12-28T11:52:57Z",
       "k": "2026-12-27T12:00:00Z"
     },
@@ -715,7 +849,7 @@
       "k": "2026-12-27T12:00:00Z"
     },
     {
-      "id": "we-39faa6e17834",
+      "id": "we-07eb50870b38",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -724,17 +858,17 @@
       ],
       "sec": "conflict",
       "d": "2026-12-27",
-      "title": "Israel launches airstrikes on Hezbollah infrastructure in the Beqaa Valley, Lebanon, including a building in Nabi Chit.",
-      "url": "https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah",
+      "title": "A Detective Branch sub-inspector is killed and five others, including four police personnel, are critically injured when Awami League (BAL) activists open fire and detonate bombs at a police patrol in Jessore, Bangladesh.",
+      "url": "https://www.thedailystar.net/news/crime-justice/news/db-officer-killed-five-injured-awami-league-attack-jashore-police-4371096",
       "via": [
         [
-          "The Guardian",
-          "https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah"
+          "The Daily Star",
+          "https://www.thedailystar.net/news/crime-justice/news/db-officer-killed-five-injured-awami-league-attack-jashore-police-4371096"
         ]
       ],
-      "topic": "Middle Eastern crisis · 2026 Lebanon war",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-28T02:56:21Z",
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-28T11:52:57Z",
       "k": "2026-12-27T12:00:00Z"
     },
     {
@@ -784,7 +918,7 @@
       "k": "2026-12-27T12:00:00Z"
     },
     {
-      "id": "we-f3c90d9c1508",
+      "id": "we-df47e2be27f2",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -793,7 +927,7 @@
       ],
       "sec": "politics",
       "d": "2026-12-27",
-      "title": "Serbians vote to elect a president. There are three candidates on the ballot, with the Student List candidate Radomir Saičić facing both Socialist leader Ivica Dačić and Strength of Serbia leader Bogoljub Karić.",
+      "title": "Serbians vote to elect a president between three candidates, Student List candidate Radomir Saičić, Socialist leader Ivica Dačić and Strength of Serbia leader Bogoljub Karić.",
       "url": "https://www.france24.com/en/europe/20261227-polls-open-in-serbian-presidential-vote-after-deadly-factory-blasts-overshadow-campaign",
       "via": [
         [
@@ -838,6 +972,26 @@
       "k": "2026-12-26T23:45:53Z"
     },
     {
+      "id": "we-6470477d3a23",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-26",
+      "title": "Two people are rescued and several others are reported missing when an iron bridge over the Neelum River collapses in Neelum District, Azad Kashmir, Pakistan.",
+      "url": "https://www.urdupoint.com/en/pakistan/sharda-bridge-collapse-neelum-river-2320896.html",
+      "via": [
+        [
+          "UrduPoint",
+          "https://www.urdupoint.com/en/pakistan/sharda-bridge-collapse-neelum-river-2320896.html"
+        ]
+      ],
+      "seen": "2026-12-26T23:45:53Z",
+      "k": "2026-12-26T23:45:53Z"
+    },
+    {
       "id": "we-45d8b1c38b51",
       "src": "wiki_en",
       "lang": "en",
@@ -857,26 +1011,6 @@
       ],
       "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives · Siege of Taiz",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-26T23:45:53Z",
-      "k": "2026-12-26T23:45:53Z"
-    },
-    {
-      "id": "we-1b73a9380e08",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-26",
-      "title": "Two people are rescued and others are reported missing when an iron bridge over the Neelum River collapses in Neelum District, Azad Kashmir, Pakistan.",
-      "url": "https://www.urdupoint.com/en/pakistan/sharda-bridge-collapse-neelum-river-2320896.html",
-      "via": [
-        [
-          "UrduPoint",
-          "https://www.urdupoint.com/en/pakistan/sharda-bridge-collapse-neelum-river-2320896.html"
-        ]
-      ],
       "seen": "2026-12-26T23:45:53Z",
       "k": "2026-12-26T23:45:53Z"
     },
@@ -974,7 +1108,7 @@
       "k": "2026-12-26T19:28:40Z"
     },
     {
-      "id": "we-c196e0ec4580",
+      "id": "we-a0fcc78af44a",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -983,7 +1117,30 @@
       ],
       "sec": "conflict",
       "d": "2026-12-26",
-      "title": "Around 15,000 Awami League supporters stage rallies and block major highways across southwestern and south-central Bangladesh ahead of ousted prime minister Sheikh Hasina's planned return from exile in India, as security forces deploy near the Benapole–Petrapole border crossing.",
+      "title": "At least four Border Guard Bangladesh (BGB) personnel and an Ansar member are injured, and three BGB vehicles are burned, during clashes with BAL supporters enforcing a blockade in Faridpur District, Bangladesh.",
+      "url": "https://www.tbsnews.net/bangladesh/crime/faridpur-violence-4-bgb-members-injured-attack-al-activists-bhanga-1643356",
+      "via": [
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/bangladesh/crime/faridpur-violence-4-bgb-members-injured-attack-al-activists-bhanga-1643356"
+        ]
+      ],
+      "topic": "2026 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2026-12-26T14:58:54Z",
+      "k": "2026-12-26T14:58:54Z"
+    },
+    {
+      "id": "we-9a0f542bca1a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-26",
+      "title": "Around 15,000 Awami League (BAL) supporters stage rallies and block major highways across Khulna and Barisal divisions in Bangladesh ahead of ousted prime minister Sheikh Hasina's planned return from exile in India, as security forces deploy near the Benapole–Petrapole border crossing.",
       "url": "https://www.aljazeera.com/news/2026/12/26/thousands-protest-in-bangladesh-as-ousted-pm-hasina-plans-monday-return",
       "via": [
         [
@@ -1024,29 +1181,6 @@
       "k": "2026-12-26T14:58:54Z"
     },
     {
-      "id": "we-4d66e4305e4a",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-26",
-      "title": "At least four Border Guard Bangladesh (BGB) personnel and an Ansar member are injured, and three BGB vehicles are burned, during clashes with Awami League supporters enforcing a blockade in Faridpur District, Bangladesh.",
-      "url": "https://www.tbsnews.net/bangladesh/crime/faridpur-violence-4-bgb-members-injured-attack-al-activists-bhanga-1643356",
-      "via": [
-        [
-          "The Business Standard",
-          "https://www.tbsnews.net/bangladesh/crime/faridpur-violence-4-bgb-members-injured-attack-al-activists-bhanga-1643356"
-        ]
-      ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-26T14:58:54Z",
-      "k": "2026-12-26T14:58:54Z"
-    },
-    {
       "id": "we-3b3e95a042d5",
       "src": "wiki_en",
       "lang": "en",
@@ -1070,7 +1204,7 @@
       "k": "2026-12-26T14:58:54Z"
     },
     {
-      "id": "we-f17fd58afb24",
+      "id": "we-ba04c772f42c",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -1078,17 +1212,15 @@
       ],
       "sec": "disaster",
       "d": "2026-12-26",
-      "title": "The Democratic Republic of the Congo's health ministry reports that the death toll has surpassed 7,000 people, confirming 7,021 deaths among the 13,946 confirmed cases.",
-      "url": "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo",
+      "title": "At least twelve people are killed and many others are injured in a crowd crush in Ebonyi State, Nigeria.",
+      "url": "https://www.premiumtimesng.com/news/headlines/935099-12-killed-during-stampede-as-ebonyi-residents-struggle-for-christmas-rice.html",
       "via": [
         [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo"
+          "Premium Times",
+          "https://www.premiumtimesng.com/news/headlines/935099-12-killed-during-stampede-as-ebonyi-residents-struggle-for-christmas-rice.html"
         ]
       ],
-      "topic": "2026 Ebola epidemic",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Ebola_epidemic",
-      "seen": "2026-12-27T06:09:18Z",
+      "seen": "2026-12-27T22:57:55Z",
       "k": "2026-12-26T12:00:00Z"
     },
     {
@@ -1115,76 +1247,6 @@
       "k": "2026-12-26T12:00:00Z"
     },
     {
-      "id": "we-adf8591c639f",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-26",
-      "title": "At least 12 people are killed and scores are injured in a crowd crush in Ebonyi State, Nigeria.",
-      "url": "https://www.premiumtimesng.com/news/headlines/935099-12-killed-during-stampede-as-ebonyi-residents-struggle-for-christmas-rice.html",
-      "via": [
-        [
-          "Premium Times",
-          "https://www.premiumtimesng.com/news/headlines/935099-12-killed-during-stampede-as-ebonyi-residents-struggle-for-christmas-rice.html"
-        ]
-      ],
-      "seen": "2026-12-27T22:57:55Z",
-      "k": "2026-12-26T12:00:00Z"
-    },
-    {
-      "id": "we-7f32f9bff550",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-26",
-      "title": "At least 123 people are injured, including 37 police officers, during clashes at right-wing anti-government protests against Prime Minister Gadi Eisenkot's coalition in Tel Aviv, Israel, as demonstrators block the Ayalon Highway and burn a Border Police patrol car.",
-      "url": "https://www.ynetnews.com/article/rkydett117x",
-      "via": [
-        [
-          "Ynetnews",
-          "https://www.ynetnews.com/article/rkydett117x"
-        ]
-      ],
-      "topic": "Protests against the Eisenkot government",
-      "topic_url": "https://en.wikipedia.org/wiki/Protests_against_the_Eisenkot_government",
-      "seen": "2026-12-28T02:56:21Z",
-      "k": "2026-12-26T12:00:00Z"
-    },
-    {
-      "id": "we-6ee98ccc48b8",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "finance"
-      ],
-      "sec": "business",
-      "d": "2026-12-26",
-      "title": "Over 30 flights are canceled at Beirut–Rafic Hariri International Airport as Hezbollah supporters stage their longest sit-in and blockade roads with rubble from South Beirut caused by Israeli airstrikes.",
-      "url": "https://www.aljazeera.com/news/2026/12/27/beirut-airport-to-suspend-flights-as-hezbollah-stages-longest-sit-in-yet",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/27/beirut-airport-to-suspend-flights-as-hezbollah-stages-longest-sit-in-yet"
-        ],
-        [
-          "Reuters",
-          "https://www.reuters.com/world/middle-east/hezbollah-stages-longest-sit-in-yet-outside-beirut-airport-disrupting-travelers-2026-12-26/"
-        ]
-      ],
-      "topic": "2026 Lebanese protests",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Lebanese_protests",
-      "seen": "2026-12-27T06:09:18Z",
-      "k": "2026-12-26T12:00:00Z"
-    },
-    {
       "id": "we-6acd2926da74",
       "src": "wiki_en",
       "lang": "en",
@@ -1205,6 +1267,29 @@
       "topic": "Middle Eastern crisis · Gaza war",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-27T22:57:55Z",
+      "k": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "we-68d4f1827689",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-26",
+      "title": "At least 123 people are injured, including 37 police officers, during clashes at right-wing anti-government protests against prime minister Gadi Eisenkot's coalition in Tel Aviv, Israel, as demonstrators block the Ayalon Highway and burn a Border Police patrol car.",
+      "url": "https://www.ynetnews.com/article/rkydett117x",
+      "via": [
+        [
+          "Ynetnews",
+          "https://www.ynetnews.com/article/rkydett117x"
+        ]
+      ],
+      "topic": "Protests against the Eisenkot government",
+      "topic_url": "https://en.wikipedia.org/wiki/Protests_against_the_Eisenkot_government",
+      "seen": "2026-12-28T02:56:21Z",
       "k": "2026-12-26T12:00:00Z"
     },
     {
@@ -1274,6 +1359,55 @@
       "topic": "2026 Yaoundé crowd crush",
       "topic_url": "https://en.wikipedia.org/wiki/2026_Yaound%C3%A9_crowd_crush",
       "seen": "2026-12-27T16:42:08Z",
+      "k": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "we-30cb0e2d7ed5",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-26",
+      "title": "Over 30 flights are canceled at Beirut–Rafic Hariri International Airport as Hezbollah supporters stage their longest sit-in and block roads with rubble from South Beirut caused by Israeli airstrikes.",
+      "url": "https://www.aljazeera.com/news/2026/12/27/beirut-airport-to-suspend-flights-as-hezbollah-stages-longest-sit-in-yet",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/27/beirut-airport-to-suspend-flights-as-hezbollah-stages-longest-sit-in-yet"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/world/middle-east/hezbollah-stages-longest-sit-in-yet-outside-beirut-airport-disrupting-travelers-2026-12-26/"
+        ]
+      ],
+      "topic": "2026 Lebanese protests",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Lebanese_protests",
+      "seen": "2026-12-27T06:09:18Z",
+      "k": "2026-12-26T12:00:00Z"
+    },
+    {
+      "id": "we-08f4bb53eebb",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-26",
+      "title": "The Democratic Republic of the Congo's health ministry reports that the death toll from Ebola has surpassed 7,000 people, with 7,021 deaths among the 13,946 confirmed cases.",
+      "url": "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo"
+        ]
+      ],
+      "topic": "2026 Ebola epidemic",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Ebola_epidemic",
+      "seen": "2026-12-27T06:09:18Z",
       "k": "2026-12-26T12:00:00Z"
     },
     {
@@ -2319,8 +2453,8 @@
         "finance"
       ],
       "d": "2026-12-24",
-      "title": "市场一览（12 月 24 日收盘）：标普 500 7,431（+0.7%）；纳斯达克 25,187（+0.6%）；欧洲斯托克 50 6,257（+0.3%）；上证指数 3,558（−0.7%）；恒生指数 22,697（+0.5%）；日经 225 60,245（−0.6%）；KOSPI 5,246（+0.4%）；黄金 $3,637（+0.1%）；布伦特原油 $93.05（+1.1%）；澳元 0.6517 美元（+0.31%）；美元 / 人民币 6.6791；美国 10 年期国债 5.04%（+1 基点）",
-      "title_en": "Markets at the close (24 Dec): S&P 500 7,431 (+0.7%); Nasdaq 25,187 (+0.6%); Euro Stoxx 50 6,257 (+0.3%); Shanghai Composite 3,558 (−0.7%); Hang Seng 22,697 (+0.5%); Nikkei 225 60,245 (−0.6%); KOSPI 5,246 (+0.4%); gold $3,637 (+0.1%); Brent $93.05 (+1.1%); AUD/USD 0.6517 (+0.31%); USD/CNY 6.6791; US 10-year yield 5.04% (+1 bp)",
+      "title": "市场一览（12 月 24 日收盘）：标普 500 7,431（+0.7%）；纳斯达克 25,187（+0.6%）；欧洲斯托克 50 6,291（+0.5%）；上证指数 3,554（−0.1%）；恒生指数 22,384（−1.4%）；日经 225 59,947（−0.5%）；KOSPI 5,246（+0.4%）；黄金 $3,591（−1.3%）；布伦特原油 $93.05（+1.1%）；澳元 0.6501 美元（−0.24%）；美元 / 人民币 6.6831；美国 10 年期国债 5.04%（+1 基点）",
+      "title_en": "Markets at the close (24 Dec): S&P 500 7,431 (+0.7%); Nasdaq 25,187 (+0.6%); Euro Stoxx 50 6,291 (+0.5%); Shanghai Composite 3,554 (−0.1%); Hang Seng 22,384 (−1.4%); Nikkei 225 59,947 (−0.5%); KOSPI 5,246 (+0.4%); gold $3,591 (−1.3%); Brent $93.05 (+1.1%); AUD/USD 0.6501 (−0.24%); USD/CNY 6.6831; US 10-year yield 5.04% (+1 bp)",
       "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
       "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
       "url": "stocks.html",
