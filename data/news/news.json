@@ -1,124 +1,208 @@
 {
-  "updated": "2026-12-29T13:42:16Z",
+  "updated": "2026-12-29T17:46:34Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 46,
-      "at": "2026-12-29T13:42:16Z",
-      "last_ok": "2026-12-29T13:42:16Z"
+      "n": 50,
+      "at": "2026-12-29T17:46:34Z",
+      "last_ok": "2026-12-29T17:46:34Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 12,
-      "at": "2026-12-29T13:42:16Z",
-      "last_ok": "2026-12-29T13:42:16Z"
+      "n": 14,
+      "at": "2026-12-29T17:46:34Z",
+      "last_ok": "2026-12-29T17:46:34Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-29T13:42:16Z",
-      "last_ok": "2026-12-29T13:42:16Z"
+      "at": "2026-12-29T17:46:34Z",
+      "last_ok": "2026-12-29T17:46:34Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-29T13:42:16Z",
-      "last_ok": "2026-12-29T13:42:16Z"
+      "at": "2026-12-29T17:46:34Z",
+      "last_ok": "2026-12-29T17:46:34Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-29T13:42:16Z",
-      "last_ok": "2026-12-29T13:42:16Z"
+      "at": "2026-12-29T17:46:34Z",
+      "last_ok": "2026-12-29T17:46:34Z"
     },
     "boj": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-29T13:42:16Z",
-      "last_ok": "2026-12-29T13:42:16Z"
+      "at": "2026-12-29T17:46:34Z",
+      "last_ok": "2026-12-29T17:46:34Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-29T13:42:16Z",
-      "last_ok": "2026-12-29T13:42:16Z"
+      "at": "2026-12-29T17:46:34Z",
+      "last_ok": "2026-12-29T17:46:34Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-29T13:42:16Z",
-      "last_ok": "2026-12-29T13:42:16Z"
+      "at": "2026-12-29T17:46:34Z",
+      "last_ok": "2026-12-29T17:46:34Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-29T13:42:16Z",
-      "last_ok": "2026-12-29T13:42:16Z"
+      "at": "2026-12-29T17:46:34Z",
+      "last_ok": "2026-12-29T17:46:34Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-29T13:42:16Z",
-      "last_ok": "2026-12-29T13:42:16Z"
+      "at": "2026-12-29T17:46:34Z",
+      "last_ok": "2026-12-29T17:46:34Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-29T13:42:16Z",
-      "last_ok": "2026-12-29T13:42:16Z"
+      "at": "2026-12-29T17:46:34Z",
+      "last_ok": "2026-12-29T17:46:34Z"
     },
     "rbnz": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-29T13:42:16Z",
-      "last_ok": "2026-12-29T13:42:16Z"
+      "at": "2026-12-29T17:46:34Z",
+      "last_ok": "2026-12-29T17:46:34Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-29T13:42:16Z",
-      "last_ok": "2026-12-29T13:42:16Z"
+      "at": "2026-12-29T17:46:34Z",
+      "last_ok": "2026-12-29T17:46:34Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-29T13:42:16Z",
-      "last_ok": "2026-12-29T13:42:16Z"
+      "at": "2026-12-29T17:46:34Z",
+      "last_ok": "2026-12-29T17:46:34Z"
     },
     "wto": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-29T13:42:16Z",
-      "last_ok": "2026-12-29T13:42:16Z"
+      "at": "2026-12-29T17:46:34Z",
+      "last_ok": "2026-12-29T17:46:34Z"
     }
   },
   "items": [
     {
-      "id": "we-daef4f9da9f0",
+      "id": "wz-d4aaab53dcb5",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-29",
+      "title": "蒙古国藏传佛教领袖第十世哲布尊丹巴呼图克图于乌兰巴托甘丹寺进行坐床仪式。",
+      "url": "https://www.worldjournal.com/wj/story/121480/9969554",
+      "via": [
+        [
+          "世界日报",
+          "https://www.worldjournal.com/wj/story/121480/9969554"
+        ]
+      ],
+      "seen": "2026-12-29T17:46:34Z",
+      "k": "2026-12-29T17:46:34Z"
+    },
+    {
+      "id": "we-eb2945fc47dc",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-29",
+      "title": "The government of Tamil Nadu, India, which has a population of 77.6 million people, declares a state of emergency across all 38 districts due to widespread drought, and allocates Rs 6,000 crore (US$640.7 million) for relief efforts.",
+      "url": "https://www.indiatoday.in/india/tamil-nadu/story/tamil-nadu-drought-all-38-districts-rs-6000-crore-relief-ptag-3070606-2026-12-29",
+      "via": [
+        [
+          "India Today",
+          "https://www.indiatoday.in/india/tamil-nadu/story/tamil-nadu-drought-all-38-districts-rs-6000-crore-relief-ptag-3070606-2026-12-29"
+        ]
+      ],
+      "topic": "2026–2027 El Niño event",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-29T17:46:34Z",
+      "k": "2026-12-29T17:46:34Z"
+    },
+    {
+      "id": "we-e9355b8c7462",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-29",
+      "title": "At least 23 people are killed when a record-breaking 75-hour continuous snowfall causes multiple snow avalanches and a rockslide in Jammu and Kashmir, India.",
+      "url": "https://www.indiatoday.in/india/jammu-and-kashmir/story/kashmir-snowfall-16-dead-avalanches-rockslide-sonamarg-evacuations-3070566-2026-12-29",
+      "via": [
+        [
+          "India Today",
+          "https://www.indiatoday.in/india/jammu-and-kashmir/story/kashmir-snowfall-16-dead-avalanches-rockslide-sonamarg-evacuations-3070566-2026-12-29"
+        ]
+      ],
+      "topic": "2026–2027 El Niño event",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-29T17:46:34Z",
+      "k": "2026-12-29T17:46:34Z"
+    },
+    {
+      "id": "we-ca1fe260c908",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
         "hot",
-        "finance"
+        "politics"
       ],
-      "sec": "business",
+      "sec": "politics",
       "d": "2026-12-29",
-      "title": "The Philippine Department of Labor and Employment, announcing its jurisdiction over a dispute involving AirAsia Philippines, suspends the airline's planned layoff of 235 employees on January 1, 2027, as well as a labor strike by the pilots' union scheduled on December 31.",
-      "url": "https://newsinfo.inquirer.net/2365138/dole-steps-in-to-halt-airasia-layoffs-avert-dec-31-strike/",
+      "title": "Hundreds of people gather outside the United States embassy in Nicosia, Cyprus, to protest against the American military strikes on Cuba, condemning the intervention as a violation of the United Nations Charter and of Cuba's sovereignty.",
+      "url": "https://cyprus-mail.com/2026/12/29/protest-outside-us-embassy-against-strikes-on-cuba",
       "via": [
         [
-          "Philippine Daily Inquirer",
-          "https://newsinfo.inquirer.net/2365138/dole-steps-in-to-halt-airasia-layoffs-avert-dec-31-strike/"
-        ],
-        [
-          "The Philippine Star",
-          "https://www.philstar.com/business/2026/12/29/2579839/dole-halts-airasia-philippines-job-cuts-bars-pilots-strike"
+          "Cyprus Mail",
+          "https://cyprus-mail.com/2026/12/29/protest-outside-us-embassy-against-strikes-on-cuba"
         ]
       ],
-      "seen": "2026-12-29T13:42:16Z",
-      "k": "2026-12-29T13:42:16Z"
+      "topic": "2026 United States attack on Cuba",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_United_States_attack_on_Cuba",
+      "seen": "2026-12-29T17:46:34Z",
+      "k": "2026-12-29T17:46:34Z"
+    },
+    {
+      "id": "we-9563754cd8e1",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-29",
+      "title": "The Ivory Coast deploys 750 military personnel to Haiti to join the United Nations Gang Suppression Force, marking the country's first military deployment outside of Africa.",
+      "url": "https://www.upi.com/Top_News/World-News/2026/12/29/1671798559056/",
+      "via": [
+        [
+          "UPI",
+          "https://www.upi.com/Top_News/World-News/2026/12/29/1671798559056/"
+        ]
+      ],
+      "topic": "Haitian crisis · Haitian conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Haitian_crisis",
+      "seen": "2026-12-29T17:46:34Z",
+      "k": "2026-12-29T17:46:34Z"
     },
     {
       "id": "we-a7d295a0f628",
@@ -141,6 +225,46 @@
       "k": "2026-12-29T13:42:16Z"
     },
     {
+      "id": "we-87639a9b0e4e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-29",
+      "title": "The Philippine labor and employment department, announcing its jurisdiction over a dispute involving AirAsia Philippines, suspends the airline's planned layoff of 235 employees on January 1, 2027, as well as a labor strike by the pilots' union scheduled on December 31.",
+      "url": "https://newsinfo.inquirer.net/2365138/dole-steps-in-to-halt-airasia-layoffs-avert-dec-31-strike/",
+      "via": [
+        [
+          "Philippine Daily Inquirer",
+          "https://newsinfo.inquirer.net/2365138/dole-steps-in-to-halt-airasia-layoffs-avert-dec-31-strike/"
+        ],
+        [
+          "The Philippine Star",
+          "https://www.philstar.com/business/2026/12/29/2579839/dole-halts-airasia-philippines-job-cuts-bars-pilots-strike"
+        ]
+      ],
+      "seen": "2026-12-29T13:42:16Z",
+      "k": "2026-12-29T13:42:16Z"
+    },
+    {
+      "id": "un_zh-7ac13a0edb2e",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-29T12:00:00Z",
+      "d": "2026-12-29",
+      "title": "安理会紧急审议美对古巴发动军事打击 古特雷斯谴责美方行动呼吁缓和局势",
+      "sum": "联合国秘书长古特雷斯周二在安理会关于古巴问题的紧急会议上发表讲话，谴责美国对古巴发动军事打击，指出这些行动违反国际法。他呼吁美国和古巴政府保持克制，充分利用外交渠道，通过对话和平解决分歧。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143423",
+      "seen": "2026-12-29T17:46:34Z",
+      "k": "2026-12-29T12:00:00Z"
+    },
+    {
       "id": "un_en-e643e4668019",
       "src": "un_en",
       "lang": "en",
@@ -149,10 +273,40 @@
       ],
       "t": "2026-12-29T12:00:00Z",
       "d": "2026-12-29",
-      "title": "Haiti: UN deputy chief calls for peace, security and early recovery",
+      "title": "Haitians want ‘future with hope’: UN deputy chief",
       "sum": "The United Nations Deputy Secretary-General has reaffirmed UN solidarity with Haiti and called for stability following a visit to the Caribbean country which continues to face a compounding security, political and…",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169084",
       "seen": "2026-12-29T13:42:16Z",
+      "k": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "un_en-d8dd890f2af1",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-29T12:00:00Z",
+      "d": "2026-12-29",
+      "title": "Sudan: WFP reaches fewer people as funding falls short",
+      "sum": "Funding shortfalls forced the UN World Food Programme (WFP) to slash assistance to 900,000 people in wartorn Sudan last month, including in areas at risk of famine, it said on Tuesday.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169086",
+      "seen": "2026-12-29T17:46:34Z",
+      "k": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "un_en-2af467eb67dd",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-29T12:00:00Z",
+      "d": "2026-12-29",
+      "title": "Security Council LIVE: US attack on Cuba",
+      "sum": "An emergency meeting of the UN Security Council is underway in New York to discuss the missile attack by the United States on Cuba. In what is expected to be his final appearance in the Council before stepping down, the…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169085",
+      "seen": "2026-12-29T17:46:34Z",
       "k": "2026-12-29T12:00:00Z"
     },
     {
@@ -291,25 +445,26 @@
       "k": "2026-12-28T12:00:00Z"
     },
     {
-      "id": "we-d844f074b32f",
+      "id": "we-f9e128609c6a",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
-        "hot"
+        "hot",
+        "politics"
       ],
-      "sec": "disaster",
+      "sec": "conflict",
       "d": "2026-12-28",
-      "title": "At least 41 people are killed after a truck crashes along the Lapai–Lambata road in Niger State, Nigeria.",
-      "url": "https://www.reuters.com/world/africa/truck-crash-kills-least-41-nigeria-2026-12-29/",
+      "title": "Cuba severs diplomatic relations with the United States in response to the attacks, and expels U.S. personnel and suspends deportation flights.",
+      "url": "https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news/card/cuba-breaks-off-diplomatic-ties-with-the-u-s--4nosE0VapDmhQ2HPNVI9",
       "via": [
         [
-          "Reuters",
-          "https://www.reuters.com/world/africa/truck-crash-kills-least-41-nigeria-2026-12-29/"
+          "The Wall Street Journal",
+          "https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news/card/cuba-breaks-off-diplomatic-ties-with-the-u-s--4nosE0VapDmhQ2HPNVI9"
         ]
       ],
-      "topic": "2026 Lapai-Lambata truck crash",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Lapai-Lambata_truck_crash",
-      "seen": "2026-12-29T13:42:16Z",
+      "topic": "Operation Southern Spear · 2026 United States fuel blockade on Cuba · 2026 United States attack on Cuba",
+      "topic_url": "https://en.wikipedia.org/wiki/Operation_Southern_Spear",
+      "seen": "2026-12-29T04:42:52Z",
       "k": "2026-12-28T12:00:00Z"
     },
     {
@@ -376,6 +531,28 @@
       "k": "2026-12-28T12:00:00Z"
     },
     {
+      "id": "we-ba3513addc72",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-28",
+      "title": "At least 41 people are killed and over 70 more are injured after a truck crashes along the Lapai–Lambata road in Niger State, Nigeria.",
+      "url": "https://www.reuters.com/world/africa/truck-crash-kills-least-41-nigeria-2026-12-29/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/africa/truck-crash-kills-least-41-nigeria-2026-12-29/"
+        ]
+      ],
+      "topic": "2026 Lapai-Lambata truck crash",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Lapai-Lambata_truck_crash",
+      "seen": "2026-12-29T13:42:16Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
       "id": "we-b6c8a12a2d4c",
       "src": "wiki_en",
       "lang": "en",
@@ -399,29 +576,6 @@
       ],
       "topic": "Russo-Ukrainian war · Kyiv strikes, Kharkiv strikes",
       "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
-      "seen": "2026-12-29T04:42:52Z",
-      "k": "2026-12-28T12:00:00Z"
-    },
-    {
-      "id": "we-855911fd01e1",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-28",
-      "title": "Cuba severs diplomatic relations with the United States in response to the attacks, plus expelling U.S. personnel and suspending deportation flights.",
-      "url": "https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news/card/cuba-breaks-off-diplomatic-ties-with-the-u-s--4nosE0VapDmhQ2HPNVI9",
-      "via": [
-        [
-          "The Wall Street Journal",
-          "https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news/card/cuba-breaks-off-diplomatic-ties-with-the-u-s--4nosE0VapDmhQ2HPNVI9"
-        ]
-      ],
-      "topic": "Operation Southern Spear · 2026 United States fuel blockade on Cuba · 2026 United States attack on Cuba",
-      "topic_url": "https://en.wikipedia.org/wiki/Operation_Southern_Spear",
       "seen": "2026-12-29T04:42:52Z",
       "k": "2026-12-28T12:00:00Z"
     },
@@ -749,6 +903,23 @@
       "sum": "The US military attack on Cuba during the early hours on Monday has been condemned by the UN Secretary-General, António Guterres, as a violation of international law.",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169081",
       "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "mkt-day-a3892229a23c",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-28",
+      "title": "市场一览（12 月 28 日收盘）：标普 500 7,419（−0.2%）；纳斯达克 25,091（−0.4%）；欧洲斯托克 50 6,301（+0.2%）；上证指数 3,563（+0.2%）；恒生指数 22,496（+0.5%）；日经 225 59,947（−0.5%）；KOSPI 5,238（+1.9%）；黄金 $3,558（−0.9%）；布伦特原油 $93.05（+1.1%）；澳元 0.6507 美元（+0.10%）；美元 / 人民币 6.6726；美国 10 年期国债 5.04%（+0 基点）",
+      "title_en": "Markets at the close (28 Dec): S&P 500 7,419 (−0.2%); Nasdaq 25,091 (−0.4%); Euro Stoxx 50 6,301 (+0.2%); Shanghai Composite 3,563 (+0.2%); Hang Seng 22,496 (+0.5%); Nikkei 225 59,947 (−0.5%); KOSPI 5,238 (+1.9%); gold $3,558 (−0.9%); Brent $93.05 (+1.1%); AUD/USD 0.6507 (+0.10%); USD/CNY 6.6726; US 10-year yield 5.04% (+0 bp)",
+      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
+      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
+      "url": "stocks.html",
+      "seen": "2026-12-29T17:46:34Z",
       "k": "2026-12-28T12:00:00Z"
     },
     {
@@ -1750,6 +1921,26 @@
       "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
       "seen": "2026-12-26T14:58:54Z",
       "k": "2026-12-26T14:58:54Z"
+    },
+    {
+      "id": "wz-212517e8fb15",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-26",
+      "title": "以色列空军在黎巴嫩贝鲁特南部发动空袭，击毙真主党总参谋长穆罕默德·阿里·沙尔夫（英语：Mohammad Ali Sharf）。",
+      "url": "https://elmaser.com/article/207140",
+      "via": [
+        [
+          "المصير",
+          "https://elmaser.com/article/207140"
+        ]
+      ],
+      "seen": "2026-12-29T17:46:34Z",
+      "k": "2026-12-26T12:00:00Z"
     },
     {
       "id": "we-ba04c772f42c",
