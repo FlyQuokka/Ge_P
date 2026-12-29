@@ -1,100 +1,168 @@
 {
-  "updated": "2026-12-29T17:46:34Z",
+  "updated": "2026-12-29T21:20:23Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 50,
-      "at": "2026-12-29T17:46:34Z",
-      "last_ok": "2026-12-29T17:46:34Z"
+      "n": 53,
+      "at": "2026-12-29T21:20:23Z",
+      "last_ok": "2026-12-29T21:20:23Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 14,
-      "at": "2026-12-29T17:46:34Z",
-      "last_ok": "2026-12-29T17:46:34Z"
+      "at": "2026-12-29T21:20:23Z",
+      "last_ok": "2026-12-29T21:20:23Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-29T17:46:34Z",
-      "last_ok": "2026-12-29T17:46:34Z"
+      "at": "2026-12-29T21:20:23Z",
+      "last_ok": "2026-12-29T21:20:23Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-29T17:46:34Z",
-      "last_ok": "2026-12-29T17:46:34Z"
+      "at": "2026-12-29T21:20:23Z",
+      "last_ok": "2026-12-29T21:20:23Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-29T17:46:34Z",
-      "last_ok": "2026-12-29T17:46:34Z"
+      "at": "2026-12-29T21:20:23Z",
+      "last_ok": "2026-12-29T21:20:23Z"
     },
     "boj": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-29T17:46:34Z",
-      "last_ok": "2026-12-29T17:46:34Z"
+      "at": "2026-12-29T21:20:23Z",
+      "last_ok": "2026-12-29T21:20:23Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-29T17:46:34Z",
-      "last_ok": "2026-12-29T17:46:34Z"
+      "at": "2026-12-29T21:20:23Z",
+      "last_ok": "2026-12-29T21:20:23Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-29T17:46:34Z",
-      "last_ok": "2026-12-29T17:46:34Z"
+      "at": "2026-12-29T21:20:23Z",
+      "last_ok": "2026-12-29T21:20:23Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-29T17:46:34Z",
-      "last_ok": "2026-12-29T17:46:34Z"
+      "at": "2026-12-29T21:20:23Z",
+      "last_ok": "2026-12-29T21:20:23Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-29T17:46:34Z",
-      "last_ok": "2026-12-29T17:46:34Z"
+      "at": "2026-12-29T21:20:23Z",
+      "last_ok": "2026-12-29T21:20:23Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-29T17:46:34Z",
-      "last_ok": "2026-12-29T17:46:34Z"
+      "at": "2026-12-29T21:20:23Z",
+      "last_ok": "2026-12-29T21:20:23Z"
     },
     "rbnz": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-29T17:46:34Z",
-      "last_ok": "2026-12-29T17:46:34Z"
+      "at": "2026-12-29T21:20:23Z",
+      "last_ok": "2026-12-29T21:20:23Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-29T17:46:34Z",
-      "last_ok": "2026-12-29T17:46:34Z"
+      "at": "2026-12-29T21:20:23Z",
+      "last_ok": "2026-12-29T21:20:23Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-29T17:46:34Z",
-      "last_ok": "2026-12-29T17:46:34Z"
+      "at": "2026-12-29T21:20:23Z",
+      "last_ok": "2026-12-29T21:20:23Z"
     },
     "wto": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-29T17:46:34Z",
-      "last_ok": "2026-12-29T17:46:34Z"
+      "at": "2026-12-29T21:20:23Z",
+      "last_ok": "2026-12-29T21:20:23Z"
     }
   },
   "items": [
+    {
+      "id": "we-97287460cb56",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-29",
+      "title": "A Kyrgyz parliamentary committee advances a bill to prohibit surrogacy for foreign nationals and impose prison sentences of eight to 20 years for violations, following the discovery of 22 infants born through surrogacy at a residence in Bishkek.",
+      "url": "https://www.france24.com/en/live-news/20261229-kyrgyzstan-moves-to-tighten-laws-as-surrogacy-scandal-grips-country",
+      "via": [
+        [
+          "AFP via France 24",
+          "https://www.france24.com/en/live-news/20261229-kyrgyzstan-moves-to-tighten-laws-as-surrogacy-scandal-grips-country"
+        ]
+      ],
+      "seen": "2026-12-29T21:20:23Z",
+      "k": "2026-12-29T21:20:23Z"
+    },
+    {
+      "id": "we-3b2b797399bd",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-29",
+      "title": "Sıla Usar İncirli becomes the prime minister of Northern Cyprus, leading a coalition comprising the Republican Turkish Party and the Communal Democracy Party, the territory's first government since 2019 to support the reunification of Cyprus.",
+      "url": "https://www.rfi.fr/en/international-news/20261229-north-cyprus-new-pro-reunification-govt-takes-office",
+      "via": [
+        [
+          "AFP via RFI",
+          "https://www.rfi.fr/en/international-news/20261229-north-cyprus-new-pro-reunification-govt-takes-office"
+        ]
+      ],
+      "topic": "2026 Northern Cypriot parliamentary election",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Northern_Cypriot_parliamentary_election",
+      "seen": "2026-12-29T21:20:23Z",
+      "k": "2026-12-29T21:20:23Z"
+    },
+    {
+      "id": "we-116052564e0f",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-29",
+      "title": "The 10th Jebtsundamba Khutuktu is formally enthroned as the reincarnation of the Jebtsundamba Khutuktu during a ceremony at Gandantegchinlen Monastery in Ulaanbaatar, Mongolia. In response, the government of China calls on the government of Mongolia to oppose the influence of the 14th Dalai Lama in the country.",
+      "url": "https://www.afp.com/en/mongolia-enthrones-boy-buddhist-leader-risking-china-ire",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/mongolia-enthrones-boy-buddhist-leader-risking-china-ire"
+        ],
+        [
+          "AP",
+          "https://apnews.com/article/mongolia-buddhist-tibetan-spiritual-leader-bogd-4fc12cee3e64941ac0de39ee17a47a57"
+        ]
+      ],
+      "seen": "2026-12-29T21:20:23Z",
+      "k": "2026-12-29T21:20:23Z"
+    },
     {
       "id": "wz-d4aaab53dcb5",
       "src": "wiki_zh",
@@ -265,6 +333,22 @@
       "k": "2026-12-29T12:00:00Z"
     },
     {
+      "id": "un_zh-0e50aa1e3568",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-29T12:00:00Z",
+      "d": "2026-12-29",
+      "title": "全球林产品贸易结束下滑，市场逐步回稳",
+      "sum": "联合国粮食及农业组织周二发布的《2025年全球林产品事实与数据》显示，2025年全球林产品贸易趋于稳定，结束了疫情后的下滑态势。全球木材、纸浆和纸制品国际贸易额增长0.3%，达到4890亿美元，但仍低于2022年创下的5490亿美元历史最高纪录。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143424",
+      "seen": "2026-12-29T21:20:23Z",
+      "k": "2026-12-29T12:00:00Z"
+    },
+    {
       "id": "un_en-e643e4668019",
       "src": "un_en",
       "lang": "en",
@@ -304,7 +388,7 @@
       "t": "2026-12-29T12:00:00Z",
       "d": "2026-12-29",
       "title": "Security Council LIVE: US attack on Cuba",
-      "sum": "An emergency meeting of the UN Security Council is underway in New York to discuss the missile attack by the United States on Cuba. In what is expected to be his final appearance in the Council before stepping down, the…",
+      "sum": "The “force of law must prevail over the law of force.” That’s what the UN Secretary-General António Guterres told the Security Council on Tuesday as it held an emergency debate on the missile attack by the United States…",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169085",
       "seen": "2026-12-29T17:46:34Z",
       "k": "2026-12-29T12:00:00Z"
