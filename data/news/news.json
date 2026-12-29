@@ -1,100 +1,176 @@
 {
-  "updated": "2026-12-29T04:42:52Z",
+  "updated": "2026-12-29T13:42:16Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 38,
-      "at": "2026-12-29T04:42:52Z",
-      "last_ok": "2026-12-29T04:42:52Z"
+      "n": 46,
+      "at": "2026-12-29T13:42:16Z",
+      "last_ok": "2026-12-29T13:42:16Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 12,
-      "at": "2026-12-29T04:42:52Z",
-      "last_ok": "2026-12-29T04:42:52Z"
+      "at": "2026-12-29T13:42:16Z",
+      "last_ok": "2026-12-29T13:42:16Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-29T04:42:52Z",
-      "last_ok": "2026-12-29T04:42:52Z"
+      "at": "2026-12-29T13:42:16Z",
+      "last_ok": "2026-12-29T13:42:16Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-29T04:42:52Z",
-      "last_ok": "2026-12-29T04:42:52Z"
+      "at": "2026-12-29T13:42:16Z",
+      "last_ok": "2026-12-29T13:42:16Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-29T04:42:52Z",
-      "last_ok": "2026-12-29T04:42:52Z"
+      "at": "2026-12-29T13:42:16Z",
+      "last_ok": "2026-12-29T13:42:16Z"
     },
     "boj": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-29T04:42:52Z",
-      "last_ok": "2026-12-29T04:42:52Z"
+      "at": "2026-12-29T13:42:16Z",
+      "last_ok": "2026-12-29T13:42:16Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-29T04:42:52Z",
-      "last_ok": "2026-12-29T04:42:52Z"
+      "at": "2026-12-29T13:42:16Z",
+      "last_ok": "2026-12-29T13:42:16Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-29T04:42:52Z",
-      "last_ok": "2026-12-29T04:42:52Z"
+      "at": "2026-12-29T13:42:16Z",
+      "last_ok": "2026-12-29T13:42:16Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-29T04:42:52Z",
-      "last_ok": "2026-12-29T04:42:52Z"
+      "at": "2026-12-29T13:42:16Z",
+      "last_ok": "2026-12-29T13:42:16Z"
     },
     "boe": {
       "ok": true,
-      "n": 25,
-      "at": "2026-12-29T04:42:52Z",
-      "last_ok": "2026-12-29T04:42:52Z"
+      "n": 26,
+      "at": "2026-12-29T13:42:16Z",
+      "last_ok": "2026-12-29T13:42:16Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-29T04:42:52Z",
-      "last_ok": "2026-12-29T04:42:52Z"
+      "at": "2026-12-29T13:42:16Z",
+      "last_ok": "2026-12-29T13:42:16Z"
     },
     "rbnz": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-29T04:42:52Z",
-      "last_ok": "2026-12-29T04:42:52Z"
+      "at": "2026-12-29T13:42:16Z",
+      "last_ok": "2026-12-29T13:42:16Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-29T04:42:52Z",
-      "last_ok": "2026-12-29T04:42:52Z"
+      "at": "2026-12-29T13:42:16Z",
+      "last_ok": "2026-12-29T13:42:16Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-29T04:42:52Z",
-      "last_ok": "2026-12-29T04:42:52Z"
+      "at": "2026-12-29T13:42:16Z",
+      "last_ok": "2026-12-29T13:42:16Z"
     },
     "wto": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-29T04:42:52Z",
-      "last_ok": "2026-12-29T04:42:52Z"
+      "at": "2026-12-29T13:42:16Z",
+      "last_ok": "2026-12-29T13:42:16Z"
     }
   },
   "items": [
+    {
+      "id": "we-daef4f9da9f0",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-29",
+      "title": "The Philippine Department of Labor and Employment, announcing its jurisdiction over a dispute involving AirAsia Philippines, suspends the airline's planned layoff of 235 employees on January 1, 2027, as well as a labor strike by the pilots' union scheduled on December 31.",
+      "url": "https://newsinfo.inquirer.net/2365138/dole-steps-in-to-halt-airasia-layoffs-avert-dec-31-strike/",
+      "via": [
+        [
+          "Philippine Daily Inquirer",
+          "https://newsinfo.inquirer.net/2365138/dole-steps-in-to-halt-airasia-layoffs-avert-dec-31-strike/"
+        ],
+        [
+          "The Philippine Star",
+          "https://www.philstar.com/business/2026/12/29/2579839/dole-halts-airasia-philippines-job-cuts-bars-pilots-strike"
+        ]
+      ],
+      "seen": "2026-12-29T13:42:16Z",
+      "k": "2026-12-29T13:42:16Z"
+    },
+    {
+      "id": "we-a7d295a0f628",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-29",
+      "title": "Four people are killed and twelve others are injured when a bus collides with a truck in Nadi, Ba Province, Fiji.",
+      "url": "https://www.fijitimes.com.fj/four-dead-12-critically-injured-in-nadi-bus-and-truck-accident/",
+      "via": [
+        [
+          "Fiji Times",
+          "https://www.fijitimes.com.fj/four-dead-12-critically-injured-in-nadi-bus-and-truck-accident/"
+        ]
+      ],
+      "seen": "2026-12-29T13:42:16Z",
+      "k": "2026-12-29T13:42:16Z"
+    },
+    {
+      "id": "un_en-e643e4668019",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-29T12:00:00Z",
+      "d": "2026-12-29",
+      "title": "Haiti: UN deputy chief calls for peace, security and early recovery",
+      "sum": "The United Nations Deputy Secretary-General has reaffirmed UN solidarity with Haiti and called for stability following a visit to the Caribbean country which continues to face a compounding security, political and…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169084",
+      "seen": "2026-12-29T13:42:16Z",
+      "k": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "boe-889263e63d92",
+      "src": "boe",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "bank": "GB",
+      "t": "2026-12-29T09:52:26Z",
+      "d": "2026-12-29",
+      "title": "Minutes of the Standards Advisory Panel - November 2026",
+      "sum": "The latest meeting of the Standards Advisory Panel (SAP)",
+      "url": "https://www.bankofengland.co.uk/minutes/2026/november/standards-advisory-panel-november-2026",
+      "seen": "2026-12-29T13:42:16Z",
+      "k": "2026-12-29T09:52:26Z"
+    },
     {
       "id": "we-c1a7411beee1",
       "src": "wiki_en",
@@ -215,7 +291,29 @@
       "k": "2026-12-28T12:00:00Z"
     },
     {
-      "id": "we-da5cff03c6d8",
+      "id": "we-d844f074b32f",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-28",
+      "title": "At least 41 people are killed after a truck crashes along the Lapai–Lambata road in Niger State, Nigeria.",
+      "url": "https://www.reuters.com/world/africa/truck-crash-kills-least-41-nigeria-2026-12-29/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/africa/truck-crash-kills-least-41-nigeria-2026-12-29/"
+        ]
+      ],
+      "topic": "2026 Lapai-Lambata truck crash",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Lapai-Lambata_truck_crash",
+      "seen": "2026-12-29T13:42:16Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "we-c7547691389b",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -224,7 +322,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-28",
-      "title": "The Houthi-run Saba News Agency reports that over ten people were killed and several others wounded in a Saudi Arabian attack in Mocha, Yemen.",
+      "title": "The Houthi-run Saba News Agency reports that 28 people were killed, twelve were wounded and several others are missing following a Saudi Arabian airstrike in Mocha, Yemen.",
       "url": "https://www.reuters.com/world/middle-east/houthi-run-saba-says-more-than-10-killed-reported-saudi-strike-yemens-mocha-2026-12-28/",
       "via": [
         [
@@ -238,7 +336,7 @@
       "k": "2026-12-28T12:00:00Z"
     },
     {
-      "id": "we-da3094ec23d3",
+      "id": "we-c26613629109",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -246,7 +344,27 @@
       ],
       "sec": "disaster",
       "d": "2026-12-28",
-      "title": "Two people are killed and at least ten others are missing following a residential building collapse in Leverkusen, North Rhine-Westphalia, Germany.",
+      "title": "Three people are killed and 34 others are injured in a head-on collision between two government buses in Sriperumbudur, Tamil Nadu, India.",
+      "url": "https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/28/three-killed-34-injured-after-government-buses-collide-near-sriperumbudur-in-kanchipuram-district",
+      "via": [
+        [
+          "The New Indian Express",
+          "https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/28/three-killed-34-injured-after-government-buses-collide-near-sriperumbudur-in-kanchipuram-district"
+        ]
+      ],
+      "seen": "2026-12-29T13:42:16Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "we-bb6f4647628a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-28",
+      "title": "Two people are killed and ten others are missing following a residential building collapse in Leverkusen, North Rhine-Westphalia, Germany.",
       "url": "https://www.koreatimes.co.kr/world/20261229/two-dead-and-10-missing-in-germany-after-apartment-building-collapses",
       "via": [
         [
@@ -439,6 +557,48 @@
       "topic": "Sudanese civil war, Amhara war",
       "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
       "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "we-26fba7c9dcd2",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-28",
+      "title": "Three people are killed and 22 others are injured when a bus overturns in El Menia, Algeria.",
+      "url": "https://www.nessma.tv/en/world/actu/algeria-three-dead-and-22-injured-in-bus-rollover/613478",
+      "via": [
+        [
+          "NessmaTV",
+          "https://www.nessma.tv/en/world/actu/algeria-three-dead-and-22-injured-in-bus-rollover/613478"
+        ]
+      ],
+      "seen": "2026-12-29T13:42:16Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "we-25d0bc0d1733",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-28",
+      "title": "Four occupants are killed and the remaining survivor is injured after a Embraer 145 crashes near the Sam Mbakwe Airport, Owerri, Nigeria.",
+      "url": "https://punchng.com/just-in-owerri-aircraft-crash-death-toll-rises-to-four-one-survives/",
+      "via": [
+        [
+          "The Punch",
+          "https://punchng.com/just-in-owerri-aircraft-crash-death-toll-rises-to-four-one-survives/"
+        ]
+      ],
+      "topic": "2026 XEJet Embraer ERJ-145 crash",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_XEJet_Embraer_ERJ-145_crash",
+      "seen": "2026-12-29T13:42:16Z",
       "k": "2026-12-28T12:00:00Z"
     },
     {
@@ -845,6 +1005,26 @@
       "k": "2026-12-27T13:37:51Z"
     },
     {
+      "id": "wz-f9f43cb947a5",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-27",
+      "title": "塞尔维亚举行2026年塞尔维亚总统选举，拉多米尔·赛契奇宣布获胜。",
+      "url": "https://n1info.rs/english/news/saicic-declares-victory/",
+      "via": [
+        [
+          "N1 Info RS",
+          "https://n1info.rs/english/news/saicic-declares-victory/"
+        ]
+      ],
+      "seen": "2026-12-28T11:52:57Z",
+      "k": "2026-12-27T12:00:00Z"
+    },
+    {
       "id": "wz-9b7ab5402f1d",
       "src": "wiki_zh",
       "lang": "zh",
@@ -859,26 +1039,6 @@
         [
           "川普拋「中國台灣」論！美學者：白送習近平大禮 將刺激國會挺台",
           "https://udn.com/news/story/6809/9965946"
-        ]
-      ],
-      "seen": "2026-12-28T11:52:57Z",
-      "k": "2026-12-27T12:00:00Z"
-    },
-    {
-      "id": "wz-70dac6709879",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-27",
-      "title": "塞尔维亚举行2026年塞尔维亚总统选举（英语：2026 Serbian presidential election），拉多米尔·赛契奇宣布获胜。",
-      "url": "https://n1info.rs/english/news/saicic-declares-victory/",
-      "via": [
-        [
-          "N1 Info RS",
-          "https://n1info.rs/english/news/saicic-declares-victory/"
         ]
       ],
       "seen": "2026-12-28T11:52:57Z",
@@ -981,6 +1141,30 @@
       "k": "2026-12-27T12:00:00Z"
     },
     {
+      "id": "we-a5fbc7ffbe91",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-27",
+      "title": "Ten people are killed and three others are injured in two separate multiple-vehicle collisions on the A121 highway in Sagamu, Ogun State, Nigeria.",
+      "url": "https://guardian.ng/news/nigeria/metro/seven-killed-in-sagamu-crash-as-residents-block-highway-demand-safety-measures/",
+      "via": [
+        [
+          "The Guardian",
+          "https://guardian.ng/news/nigeria/metro/seven-killed-in-sagamu-crash-as-residents-block-highway-demand-safety-measures/"
+        ],
+        [
+          "The Punch",
+          "https://punchng.com/10-die-64-escape-death-in-separate-ogun-crashes/"
+        ]
+      ],
+      "seen": "2026-12-29T13:42:16Z",
+      "k": "2026-12-27T12:00:00Z"
+    },
+    {
       "id": "we-a4c15a84e3e2",
       "src": "wiki_en",
       "lang": "en",
@@ -1023,6 +1207,26 @@
       "topic": "2026 Serbian presidential election",
       "topic_url": "https://en.wikipedia.org/wiki/2026_Serbian_presidential_election",
       "seen": "2026-12-28T02:56:21Z",
+      "k": "2026-12-27T12:00:00Z"
+    },
+    {
+      "id": "we-8551cd3d9d41",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-27",
+      "title": "Ten people are killed and two children are injured when a van crashes into a median strip on the National Highway 275 in Bidadi, Karnataka, India.",
+      "url": "https://www.democrata.es/en/international/ten-dead-and-two-children-injured-in-a-crash-of-an-suv-in-southern-india/",
+      "via": [
+        [
+          "Demócrata",
+          "https://www.democrata.es/en/international/ten-dead-and-two-children-injured-in-a-crash-of-an-suv-in-southern-india/"
+        ]
+      ],
+      "seen": "2026-12-29T13:42:16Z",
       "k": "2026-12-27T12:00:00Z"
     },
     {
