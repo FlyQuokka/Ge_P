@@ -1,102 +1,102 @@
 {
-  "updated": "2026-12-28T20:31:49Z",
+  "updated": "2026-12-29T04:42:52Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 45,
-      "at": "2026-12-28T20:31:49Z",
-      "last_ok": "2026-12-28T20:31:49Z"
+      "n": 38,
+      "at": "2026-12-29T04:42:52Z",
+      "last_ok": "2026-12-29T04:42:52Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 19,
-      "at": "2026-12-28T20:31:49Z",
-      "last_ok": "2026-12-28T20:31:49Z"
+      "n": 12,
+      "at": "2026-12-29T04:42:52Z",
+      "last_ok": "2026-12-29T04:42:52Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-28T20:31:49Z",
-      "last_ok": "2026-12-28T20:31:49Z"
+      "at": "2026-12-29T04:42:52Z",
+      "last_ok": "2026-12-29T04:42:52Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-28T20:31:49Z",
-      "last_ok": "2026-12-28T20:31:49Z"
+      "at": "2026-12-29T04:42:52Z",
+      "last_ok": "2026-12-29T04:42:52Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-28T20:31:49Z",
-      "last_ok": "2026-12-28T20:31:49Z"
+      "at": "2026-12-29T04:42:52Z",
+      "last_ok": "2026-12-29T04:42:52Z"
     },
     "boj": {
       "ok": true,
       "n": 9,
-      "at": "2026-12-28T20:31:49Z",
-      "last_ok": "2026-12-28T20:31:49Z"
+      "at": "2026-12-29T04:42:52Z",
+      "last_ok": "2026-12-29T04:42:52Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-28T20:31:49Z",
-      "last_ok": "2026-12-28T20:31:49Z"
+      "at": "2026-12-29T04:42:52Z",
+      "last_ok": "2026-12-29T04:42:52Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-28T20:31:49Z",
-      "last_ok": "2026-12-28T20:31:49Z"
+      "at": "2026-12-29T04:42:52Z",
+      "last_ok": "2026-12-29T04:42:52Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-28T20:31:49Z",
-      "last_ok": "2026-12-28T20:31:49Z"
+      "at": "2026-12-29T04:42:52Z",
+      "last_ok": "2026-12-29T04:42:52Z"
     },
     "boe": {
       "ok": true,
       "n": 25,
-      "at": "2026-12-28T20:31:49Z",
-      "last_ok": "2026-12-28T20:31:49Z"
+      "at": "2026-12-29T04:42:52Z",
+      "last_ok": "2026-12-29T04:42:52Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-28T20:31:49Z",
-      "last_ok": "2026-12-28T20:31:49Z"
+      "at": "2026-12-29T04:42:52Z",
+      "last_ok": "2026-12-29T04:42:52Z"
     },
     "rbnz": {
       "ok": true,
-      "n": 9,
-      "at": "2026-12-28T20:31:49Z",
-      "last_ok": "2026-12-28T20:31:49Z"
+      "n": 8,
+      "at": "2026-12-29T04:42:52Z",
+      "last_ok": "2026-12-29T04:42:52Z"
     },
     "un_zh": {
       "ok": true,
-      "n": 29,
-      "at": "2026-12-28T20:31:49Z",
-      "last_ok": "2026-12-28T20:31:49Z"
+      "n": 30,
+      "at": "2026-12-29T04:42:52Z",
+      "last_ok": "2026-12-29T04:42:52Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-28T20:31:49Z",
-      "last_ok": "2026-12-28T20:31:49Z"
+      "at": "2026-12-29T04:42:52Z",
+      "last_ok": "2026-12-29T04:42:52Z"
     },
     "wto": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-28T20:31:49Z",
-      "last_ok": "2026-12-28T20:31:49Z"
+      "at": "2026-12-29T04:42:52Z",
+      "last_ok": "2026-12-29T04:42:52Z"
     }
   },
   "items": [
     {
-      "id": "we-b831091637a4",
+      "id": "we-c1a7411beee1",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -105,7 +105,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-28",
-      "title": "American Airlines and Delta Air Lines cancels flights to Cuba following the U.S. strikes.",
+      "title": "American Airlines and Delta Air Lines cancel flights to Cuba following the U.S. strikes.",
       "url": "https://www.cbsnews.com/news/american-airlines-cuba-flights-canceled-faa-airspace-ban/",
       "via": [
         [
@@ -113,8 +113,8 @@
           "https://www.cbsnews.com/news/american-airlines-cuba-flights-canceled-faa-airspace-ban/"
         ]
       ],
-      "topic": "2026 Cuban crisis · 2026 United States attack on Cuba",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Cuban_crisis",
+      "topic": "Operation Southern Spear · 2026 United States fuel blockade on Cuba · 2026 United States attack on Cuba",
+      "topic_url": "https://en.wikipedia.org/wiki/Operation_Southern_Spear",
       "seen": "2026-12-28T20:31:49Z",
       "k": "2026-12-28T20:31:49Z"
     },
@@ -132,12 +132,12 @@
       "url": "https://www.gulf-times.com/article/741062/region/gaza-war-death-toll-reaches-75000-health-ministry",
       "via": [
         [
-          "Gulf Times",
+          "AFP via Gulf Times",
           "https://www.gulf-times.com/article/741062/region/gaza-war-death-toll-reaches-75000-health-ministry"
         ]
       ],
-      "topic": "Gaza war",
-      "topic_url": "https://en.wikipedia.org/wiki/Gaza_war",
+      "topic": "Middle Eastern crisis · Gaza war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-28T20:31:49Z",
       "k": "2026-12-28T20:31:49Z"
     },
@@ -159,8 +159,8 @@
           "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html"
         ]
       ],
-      "topic": "2026 Cuban crisis · 2026 United States attack on Cuba",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Cuban_crisis",
+      "topic": "Operation Southern Spear · 2026 United States fuel blockade on Cuba · 2026 United States attack on Cuba",
+      "topic_url": "https://en.wikipedia.org/wiki/Operation_Southern_Spear",
       "seen": "2026-12-28T20:31:49Z",
       "k": "2026-12-28T20:31:49Z"
     },
@@ -175,21 +175,271 @@
       "sec": "conflict",
       "d": "2026-12-28",
       "title": "At least seven people are killed and over 80 others are injured, mostly by gunfire, in clashes between Awami League supporters, Bangladesh Nationalist Party (BNP) supporters, and law enforcement in Gopalganj and Narail, Bangladesh, as they attempt to travel to the Benapole Border Crossing.",
-      "url": "https://www.thedailystar.net/news/crime-justice/news/two-killed-shooting-near-kalna-bridge-amid-awami-league-march-4371646",
+      "url": "https://www.tbsnews.net/bangladesh/2-killed-firing-near-kalna-bridge-1645011",
       "via": [
-        [
-          "The Daily Star",
-          "https://www.thedailystar.net/news/crime-justice/news/two-killed-shooting-near-kalna-bridge-amid-awami-league-march-4371646"
-        ],
         [
           "The Business Standard",
           "https://www.tbsnews.net/bangladesh/2-killed-firing-near-kalna-bridge-1645011"
+        ],
+        [
+          "The Daily Star",
+          "https://www.thedailystar.net/news/crime-justice/news/two-killed-shooting-near-kalna-bridge-amid-awami-league-march-4371646"
         ]
       ],
       "topic": "2026 Bangladesh political violence",
       "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
       "seen": "2026-12-28T20:31:49Z",
       "k": "2026-12-28T20:31:49Z"
+    },
+    {
+      "id": "we-fbb4e3288a7c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-28",
+      "title": "Saudi Arabia intercepts three drones over its airspace fired by the Houthis from the Houthi-controlled territory of Yemen.",
+      "url": "https://www.aljazeera.com/news/2026/12/28/yemeni-government-forces-advance-in-taiz-lahij-whats-the-latest",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/28/yemeni-government-forces-advance-in-taiz-lahij-whats-the-latest"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "we-da5cff03c6d8",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-28",
+      "title": "The Houthi-run Saba News Agency reports that over ten people were killed and several others wounded in a Saudi Arabian attack in Mocha, Yemen.",
+      "url": "https://www.reuters.com/world/middle-east/houthi-run-saba-says-more-than-10-killed-reported-saudi-strike-yemens-mocha-2026-12-28/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/middle-east/houthi-run-saba-says-more-than-10-killed-reported-saudi-strike-yemens-mocha-2026-12-28/"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "we-da3094ec23d3",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-28",
+      "title": "Two people are killed and at least ten others are missing following a residential building collapse in Leverkusen, North Rhine-Westphalia, Germany.",
+      "url": "https://www.koreatimes.co.kr/world/20261229/two-dead-and-10-missing-in-germany-after-apartment-building-collapses",
+      "via": [
+        [
+          "DPA via The Korea Times",
+          "https://www.koreatimes.co.kr/world/20261229/two-dead-and-10-missing-in-germany-after-apartment-building-collapses"
+        ]
+      ],
+      "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "we-b6c8a12a2d4c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-28",
+      "title": "Eight people are killed in Russian drone strikes in Kyiv and Barvinkove, Kharkiv Oblast, Ukraine. DTEK reports that the attacks caused power outages across Kyiv Oblast.",
+      "url": "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-planned-holiday-ceasefire",
+      "via": [
+        [
+          "AFP via France 24",
+          "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-planned-holiday-ceasefire"
+        ],
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland"
+        ]
+      ],
+      "topic": "Russo-Ukrainian war · Kyiv strikes, Kharkiv strikes",
+      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
+      "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "we-855911fd01e1",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-28",
+      "title": "Cuba severs diplomatic relations with the United States in response to the attacks, plus expelling U.S. personnel and suspending deportation flights.",
+      "url": "https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news/card/cuba-breaks-off-diplomatic-ties-with-the-u-s--4nosE0VapDmhQ2HPNVI9",
+      "via": [
+        [
+          "The Wall Street Journal",
+          "https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news/card/cuba-breaks-off-diplomatic-ties-with-the-u-s--4nosE0VapDmhQ2HPNVI9"
+        ]
+      ],
+      "topic": "Operation Southern Spear · 2026 United States fuel blockade on Cuba · 2026 United States attack on Cuba",
+      "topic_url": "https://en.wikipedia.org/wiki/Operation_Southern_Spear",
+      "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "we-6bb8dc652028",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-28",
+      "title": "At least three civilians are killed during fighting in Taiz, Yemen, between the Houthis and Yemen's internationally-recognized government backed by the Saudi-led coalition.",
+      "url": "https://www.aljazeera.com/news/2026/12/28/yemeni-government-forces-advance-in-taiz-lahij-whats-the-latest",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/28/yemeni-government-forces-advance-in-taiz-lahij-whats-the-latest"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · Siege of Taiz",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "we-6b22d28a8603",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-28",
+      "title": "The Supreme Court of Thailand suspends 25 senators from their legislative duties pending a ruling on an Election Commission petition accusing 77 individuals of manipulating the results of the 2024 Senate election.",
+      "url": "https://philstarlife.com/news-and-views/325472-thai-court-suspends-25-senators-accused-vote-rigging",
+      "via": [
+        [
+          "AFP via The Philippine Star",
+          "https://philstarlife.com/news-and-views/325472-thai-court-suspends-25-senators-accused-vote-rigging"
+        ]
+      ],
+      "topic": "2024 Thai Senate election scandal",
+      "topic_url": "https://en.wikipedia.org/wiki/2024_Thai_Senate_election_scandal",
+      "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "we-6793a2a2f106",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-28",
+      "title": "Saddam Haftar is sworn in as the commander-in-chief of the Libyan Arab Armed Forces, succeeding his father Khalifa Haftar to become the de facto leader of the Government of National Stability.",
+      "url": "https://www.newarab.com/news/new-commander-chief-eastern-libyas-army-sworn",
+      "via": [
+        [
+          "MENA via The New Arab",
+          "https://www.newarab.com/news/new-commander-chief-eastern-libyas-army-sworn"
+        ]
+      ],
+      "topic": "Libyan crisis",
+      "topic_url": "https://en.wikipedia.org/wiki/Libyan_crisis",
+      "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "we-4777ad5767e4",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-28",
+      "title": "Six people are killed and ten others are injured when a vehicle carrying cricket players collides with a truck in Kurnool district, Andhra Pradesh, India.",
+      "url": "https://theprint.in/india/six-cricketers-killed-in-lorry-car-collision-in-andhra-cm-naidu-condoles/3137968/",
+      "via": [
+        [
+          "ThePrint",
+          "https://theprint.in/india/six-cricketers-killed-in-lorry-car-collision-in-andhra-cm-naidu-condoles/3137968/"
+        ]
+      ],
+      "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "we-433c13976053",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-28",
+      "title": "Three people are killed in a Russian drone strike on a bomb shelter in Shostka, Sumy Oblast, Ukraine.",
+      "url": "https://kyivindependent.com/3-killed-after-russian-drone-strikes-entrance-to-shelter-in-shostka-officials-say/",
+      "via": [
+        [
+          "The Kyiv Independent",
+          "https://kyivindependent.com/3-killed-after-russian-drone-strikes-entrance-to-shelter-in-shostka-officials-say/"
+        ]
+      ],
+      "topic": "Russo-Ukrainian war · Russian attacks on civilians in the Russo-Ukrainian war",
+      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
+      "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "we-289e78414a3f",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-28",
+      "title": "At least 23 civilians are killed and 33 others are injured in clashes between the Sudanese Armed Forces and Rapid Support Forces in and around Metemma, Amhara Region, Ethiopia. The Amhara Fano National Movement claims an unverified casualty count of over 102 killed and 160 injured.",
+      "url": "https://mereja.com/index/840927",
+      "via": [
+        [
+          "Mereja",
+          "https://mereja.com/index/840927"
+        ]
+      ],
+      "topic": "Sudanese civil war, Amhara war",
+      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
+      "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-28T12:00:00Z"
     },
     {
       "id": "un_zh-9bad7bd8e656",
@@ -252,6 +502,21 @@
       "k": "2026-12-28T12:00:00Z"
     },
     {
+      "id": "un_zh-229188f3325f",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-28T12:00:00Z",
+      "d": "2026-12-28",
+      "title": "世卫组织警告东地中海区域卫生资金短缺威胁民众生命",
+      "sum": "世界卫生组织周一表示，东地中海地区日益加剧的资金危机正迫使医疗机构关闭或缩减服务，导致民众无法获得基本医疗护理，并削弱疾病监测和紧急情况应对能力。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143421",
+      "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
       "id": "un_en-fddd4c673458",
       "src": "un_en",
       "lang": "en",
@@ -294,6 +559,36 @@
       "sum": "World leaders must make investing in peace and protecting young lives affected by war top priorities in 2027, the Special Representative of the UN Secretary-General for Children and Armed Conflict said in a new year’s…",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169079",
       "seen": "2026-12-28T20:31:49Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "un_en-7beeceff1813",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-28T12:00:00Z",
+      "d": "2026-12-28",
+      "title": "Afghanistan faces deepening humanitarian crisis in 2027",
+      "sum": "More than 16 million people in Afghanistan are expected to need humanitarian assistance in 2027, 7.5 million of them with extreme, overlapping needs, the UN aid coordination office (OCHA) has warned.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169082",
+      "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
+      "id": "un_en-3d29cae538df",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-28T12:00:00Z",
+      "d": "2026-12-28",
+      "title": "US military attack on Cuba violates international law says UN chief",
+      "sum": "The US military attack on Cuba during the early hours on Monday has been condemned by the UN Secretary-General, António Guterres, as a violation of international law.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169081",
+      "seen": "2026-12-29T04:42:52Z",
       "k": "2026-12-28T12:00:00Z"
     },
     {
@@ -340,7 +635,33 @@
       "k": "2026-12-28T11:52:57Z"
     },
     {
-      "id": "we-fca5f93d4881",
+      "id": "we-768c9ee86178",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-28",
+      "title": "Japan executes Satoshi Uematsu, convicted of 19 counts of murder in a 2016 stabbing attack on residents of an assisted living facility in Sagamihara, Kanagawa Prefecture, and Shozo Nishiyama, convicted of murdering a woman during a robbery in 1992.",
+      "url": "https://www.france24.com/en/live-news/20261228-japan-executes-two-inmates-including-care-home-mass-killer",
+      "via": [
+        [
+          "AFP via France 24",
+          "https://www.france24.com/en/live-news/20261228-japan-executes-two-inmates-including-care-home-mass-killer"
+        ],
+        [
+          "AP",
+          "https://apnews.com/article/japan-execution-uematsu-65c75528a514399b8cda1f1f2468a556"
+        ]
+      ],
+      "topic": "Capital punishment in Japan",
+      "topic_url": "https://en.wikipedia.org/wiki/Capital_punishment_in_Japan",
+      "seen": "2026-12-28T11:52:57Z",
+      "k": "2026-12-28T11:52:57Z"
+    },
+    {
+      "id": "we-725640ffcc9c",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -349,7 +670,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-28",
-      "title": "The United States launches a military strike on the Havana Harbor in Havana, Cuba, with U.S. president Donald Trump claiming the operation destroyed Cuban offensive drone and missile programs. One person is injured in the strikes.",
+      "title": "The United States launches an attack on Havana Harbor in Havana, Cuba, triggering widespread international concern and condemnation. One person is injured in the strikes.",
       "url": "https://www.cnn.com/2026/12/28/politics/us-strike-cuba-trump-hnk",
       "via": [
         [
@@ -357,50 +678,8 @@
           "https://www.cnn.com/2026/12/28/politics/us-strike-cuba-trump-hnk"
         ]
       ],
-      "topic": "2026 Cuban crisis · 2026 United States attack on Cuba",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Cuban_crisis",
-      "seen": "2026-12-28T11:52:57Z",
-      "k": "2026-12-28T11:52:57Z"
-    },
-    {
-      "id": "we-d18ac5122fc6",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-28",
-      "title": "Japan executes Satoshi Uematsu, convicted of murdering 19 residents of an assisted living facility in Sagamihara, Kanagawa Prefecture, in 2016, and Shozo Nishiyama, convicted of murdering a woman during a robbery in 1992.",
-      "url": "https://www.france24.com/en/live-news/20261228-japan-executes-two-inmates-including-care-home-mass-killer",
-      "via": [
-        [
-          "AFP via France 24",
-          "https://www.france24.com/en/live-news/20261228-japan-executes-two-inmates-including-care-home-mass-killer"
-        ]
-      ],
-      "topic": "Capital punishment in Japan, Sagamihara stabbings",
-      "topic_url": "https://en.wikipedia.org/wiki/Capital_punishment_in_Japan",
-      "seen": "2026-12-28T11:52:57Z",
-      "k": "2026-12-28T11:52:57Z"
-    },
-    {
-      "id": "we-3780f6790c05",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-28",
-      "title": "A residential building collapses in Leverkusen, Germany, killing two people and wounding others.",
-      "url": "https://rp-online.de/nrw/staedte/leverkusen/liveblog-wohnhaus-in-leverkusen-eingestuerzt-menschen-gerettet_aid-160658973",
-      "via": [
-        [
-          "RP Online",
-          "https://rp-online.de/nrw/staedte/leverkusen/liveblog-wohnhaus-in-leverkusen-eingestuerzt-menschen-gerettet_aid-160658973"
-        ]
-      ],
+      "topic": "Operation Southern Spear · 2026 United States fuel blockade on Cuba · 2026 United States attack on Cuba",
+      "topic_url": "https://en.wikipedia.org/wiki/Operation_Southern_Spear",
       "seen": "2026-12-28T11:52:57Z",
       "k": "2026-12-28T11:52:57Z"
     },
@@ -414,15 +693,15 @@
       "sec": "law",
       "d": "2026-12-28",
       "title": "Former Bangladeshi prime minister Sheikh Hasina arrives at the Petrapole border crossing in West Bengal, India, addresses the media for the first time since her 2024 ousting, and is denied entry into Bangladesh after waiting at the immigration check post, despite facing a death sentence for her role in the July massacre, and announces she will return to New Delhi.",
-      "url": "https://www.thehindu.com/news/international/sheikh-hasina-return-to-bangladesh-awami-league-west-bengal-border-protests-celebrations-live-updates-december-28-2026/article71863153.ece",
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-bangladesh-sheikh-hasina",
       "via": [
-        [
-          "The Hindu",
-          "https://www.thehindu.com/news/international/sheikh-hasina-return-to-bangladesh-awami-league-west-bengal-border-protests-celebrations-live-updates-december-28-2026/article71863153.ece"
-        ],
         [
           "Al Jazeera",
           "https://www.aljazeera.com/news/liveblog/2026/12/28/live-bangladesh-sheikh-hasina"
+        ],
+        [
+          "The Hindu",
+          "https://www.thehindu.com/news/international/sheikh-hasina-return-to-bangladesh-awami-league-west-bengal-border-protests-celebrations-live-updates-december-28-2026/article71863153.ece"
         ],
         [
           "The New York Times",
@@ -629,32 +908,6 @@
       "k": "2026-12-27T12:00:00Z"
     },
     {
-      "id": "we-c99ac2ee0dbc",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-27",
-      "title": "Six people are injured and hospitalized in a mass shooting at a gurdwara in San Joaquin County, California, United States, with the suspect being arrested.",
-      "url": "https://www.cbsnews.com/sacramento/news/san-joaquin-county-sikh-temple-shooting",
-      "via": [
-        [
-          "CBS News",
-          "https://www.cbsnews.com/sacramento/news/san-joaquin-county-sikh-temple-shooting"
-        ],
-        [
-          "NDTV",
-          "https://www.ndtv.com/world-news/california-gurdwara-shooting-7-injured-in-shooting-at-california-gurdwara-suspect-arrested-12519730"
-        ]
-      ],
-      "topic": "2026 California Sikh temple shooting",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_California_Sikh_temple_shooting",
-      "seen": "2026-12-28T11:52:57Z",
-      "k": "2026-12-27T12:00:00Z"
-    },
-    {
       "id": "we-bf096509e15f",
       "src": "wiki_en",
       "lang": "en",
@@ -728,26 +981,25 @@
       "k": "2026-12-27T12:00:00Z"
     },
     {
-      "id": "we-8f92f28c7d56",
+      "id": "we-a4c15a84e3e2",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
-        "hot",
-        "politics"
+        "hot"
       ],
-      "sec": "conflict",
+      "sec": "disaster",
       "d": "2026-12-27",
-      "title": "Three airstrikes hit a building in Dahieh, Beirut, Lebanon. Israeli media sources deny responsibility.",
-      "url": "https://aje.news/9cu07l?update=5282349",
+      "title": "Six people are killed and three are missing following a shipwreck during stormy weather off the coast of Río Verde Canton, Esmeraldas Province, Ecuador.",
+      "url": "https://www.aljazeera.com/news/2026/12/27/boat-accident-in-ecuador-kills-at-least-six-during-el-nino-fuelled-storms",
       "via": [
         [
           "Al Jazeera",
-          "https://aje.news/9cu07l?update=5282349"
+          "https://www.aljazeera.com/news/2026/12/27/boat-accident-in-ecuador-kills-at-least-six-during-el-nino-fuelled-storms"
         ]
       ],
-      "topic": "Middle Eastern crisis · 2026 Lebanon war",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-28T02:56:21Z",
+      "topic": "2026–2027 El Niño event",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-29T04:42:52Z",
       "k": "2026-12-27T12:00:00Z"
     },
     {
@@ -818,6 +1070,26 @@
       "k": "2026-12-27T12:00:00Z"
     },
     {
+      "id": "we-6356001c7372",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-27",
+      "title": "Two people are killed and five others are injured when a SUV plunges into a ravine in Mussoorie, Uttarakhand, India.",
+      "url": "https://theprint.in/india/two-killed-five-injured-as-suv-carrying-tourists-falls-into-gorge-near-mussoorie/3137982/",
+      "via": [
+        [
+          "ThePrint",
+          "https://theprint.in/india/two-killed-five-injured-as-suv-carrying-tourists-falls-into-gorge-near-mussoorie/3137982/"
+        ]
+      ],
+      "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-27T12:00:00Z"
+    },
+    {
       "id": "we-5eeb1902453f",
       "src": "wiki_en",
       "lang": "en",
@@ -846,6 +1118,78 @@
       "topic": "Sudanese civil war · 2026 Blue Nile campaign",
       "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
       "seen": "2026-12-28T02:56:21Z",
+      "k": "2026-12-27T12:00:00Z"
+    },
+    {
+      "id": "we-44cd60107978",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-27",
+      "title": "At least 21 people are killed, several are injured, and fifty women are abducted in a shooting and arson attack in Bukkuyum, Zamfara State, Nigeria.",
+      "url": "https://www.aljazeera.com/news/2026/12/28/gunmen-kill-at-least-21-in-nigerias-northwest-ahead-of-election-rally",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/28/gunmen-kill-at-least-21-in-nigerias-northwest-ahead-of-election-rally"
+        ]
+      ],
+      "topic": "Nigerian bandit conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Nigerian_bandit_conflict",
+      "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-27T12:00:00Z"
+    },
+    {
+      "id": "we-356ddda33915",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-27",
+      "title": "One person is killed and five others are injured in a mass shooting at a gurdwara in San Joaquin County, California, United States, with the suspect being arrested.",
+      "url": "https://www.reuters.com/world/us/six-people-wounded-shooting-sikh-place-worship-california-2026-12-28/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/us/six-people-wounded-shooting-sikh-place-worship-california-2026-12-28/"
+        ],
+        [
+          "NDTV",
+          "https://www.ndtv.com/world-news/california-gurdwara-shooting-7-injured-in-shooting-at-california-gurdwara-suspect-arrested-12519730"
+        ]
+      ],
+      "topic": "2026 California Sikh temple shooting",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_California_Sikh_temple_shooting",
+      "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-27T12:00:00Z"
+    },
+    {
+      "id": "we-3568487fa2a5",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-27",
+      "title": "A general of the Yemeni military is killed in combat while leading troops to break the siege.",
+      "url": "https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives · Siege of Taiz",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-29T04:42:52Z",
       "k": "2026-12-27T12:00:00Z"
     },
     {
@@ -4073,110 +4417,6 @@
       "k": "2026-12-22T00:00:00Z"
     },
     {
-      "id": "wz-ada32e23e8f0",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-21",
-      "title": "前浙江省委书记易炼红被双开。",
-      "url": "https://mobile.bjd.com.cn/pages/article/detail?id=s6b28f906e4b039a8e2f51494",
-      "via": [
-        [
-          "北京日报",
-          "https://mobile.bjd.com.cn/pages/article/detail?id=s6b28f906e4b039a8e2f51494"
-        ]
-      ],
-      "seen": "2026-12-21T19:09:48Z",
-      "k": "2026-12-21T19:09:48Z"
-    },
-    {
-      "id": "wz-95dab64ce4a1",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-21",
-      "title": "塞尔维亚警察为调查贪污案，逮捕前总理、诺维萨德市长米洛什·武切维奇等9人。",
-      "url": "https://www.reuters.com/world/serbias-former-pm-vucevic-arrested-corruption-investigation-2026-12-21/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/serbias-former-pm-vucevic-arrested-corruption-investigation-2026-12-21/"
-        ]
-      ],
-      "seen": "2026-12-21T19:09:48Z",
-      "k": "2026-12-21T19:09:48Z"
-    },
-    {
-      "id": "we-93c862a2fbd1",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-21",
-      "title": "Front for the Refoundation of the Nation rebels renew their advance toward Uvira, South Kivu, Democratic Republic of the Congo, with local sources saying they are less than 30 km from the city.",
-      "url": "https://www.reuters.com/world/africa/rwanda-backed-rebels-renew-push-towards-strategic-city-eastern-congo-2026-12-21/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/africa/rwanda-backed-rebels-renew-push-towards-strategic-city-eastern-congo-2026-12-21/"
-        ]
-      ],
-      "topic": "Kivu conflict · M23 campaign",
-      "topic_url": "https://en.wikipedia.org/wiki/Kivu_conflict",
-      "seen": "2026-12-21T19:09:48Z",
-      "k": "2026-12-21T19:09:48Z"
-    },
-    {
-      "id": "we-875bea3239d3",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-21",
-      "title": "The Médecins Sans Frontières condemns a deadly drone attack in Nyala, South Darfur, Sudan, on a crowded market and football pitch that has killed over 43 people, including 10 children.",
-      "url": "https://www.reuters.com/world/africa/msf-condemns-deadly-drone-attack-sudan-market-football-pitch-2026-12-21/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/africa/msf-condemns-deadly-drone-attack-sudan-market-football-pitch-2026-12-21/"
-        ],
-        [
-          "MEO",
-          "https://middle-east-online.com/en/msf-condemns-drone-attack-sudans-south-darfur-killed-least-43"
-        ]
-      ],
-      "topic": "Sudanese civil war · Darfur campaign",
-      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
-      "seen": "2026-12-21T19:09:48Z",
-      "k": "2026-12-21T19:09:48Z"
-    },
-    {
-      "id": "mkt-5c5fa0efdecb",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-21",
-      "title": "KOSPI大涨 2.7%，收 5,290",
-      "title_en": "KOSPI jumps 2.7%, closing at 5,290",
-      "url": "stocks.html?s=%5EKS11",
-      "seen": "2026-12-21T19:09:48Z",
-      "k": "2026-12-21T19:09:48Z"
-    },
-    {
       "id": "boe-ad42552bba19",
       "src": "boe",
       "lang": "en",
@@ -4191,678 +4431,6 @@
       "url": "https://www.bankofengland.co.uk/minutes/2026/money-markets-committee-minutes-december-2026",
       "seen": "2026-12-21T19:09:48Z",
       "k": "2026-12-21T12:38:39Z"
-    },
-    {
-      "id": "wz-eca7efe5fda1",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-21",
-      "title": "凯瑟琳·波拉德被选为联合国秘书长代理。",
-      "url": "https://news.un.org/en/story/2026/12/1169042",
-      "via": [
-        [
-          "news.un.org",
-          "https://news.un.org/en/story/2026/12/1169042"
-        ]
-      ],
-      "seen": "2026-12-22T09:09:55Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "wz-9a586d7ea314",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-21",
-      "title": "美国国会一致通过一项收紧先进芯片出口管制的法案。",
-      "url": "https://www.bbc.com/zhongwen/articles/c5vgg3lnp8m2o/simp",
-      "via": [
-        [
-          "BBC News 中文",
-          "https://www.bbc.com/zhongwen/articles/c5vgg3lnp8m2o/simp"
-        ]
-      ],
-      "seen": "2026-12-23T02:35:42Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "wz-1aaac1207de3",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-21",
-      "title": "因涉嫌跟踪骚扰中国异议人士及企图向中国走私美国军事技术而遭美方起诉的英国籍美国永久居民约翰·米勒及中华人民共和国籍男子崔广海，在贝尔格莱德软禁候引渡期间逃脱，据报乘坐私人飞机前往北京。",
-      "url": "https://www.hindustantimes.com/world-news/uk-man-john-miller-hires-russian-spy-ring-member-orlin-roussev-to-surveil-british-mps-for-china-report-101798001336819.html",
-      "via": [
-        [
-          "印度斯坦时报",
-          "https://www.hindustantimes.com/world-news/uk-man-john-miller-hires-russian-spy-ring-member-orlin-roussev-to-surveil-british-mps-for-china-report-101798001336819.html"
-        ]
-      ],
-      "seen": "2026-12-26T07:25:46Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "wz-04dd844c9f14",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-21",
-      "title": "马来西亚国民阵线撤出安华内阁。",
-      "url": "https://radartuban.jawapos.com/internasional/2612220018/barisan-nasional-tinggalkan-koalisi-anwar-ibrahim-krisis-politik-malaysia-memanas",
-      "via": [
-        [
-          "Radar Tuban",
-          "https://radartuban.jawapos.com/internasional/2612220018/barisan-nasional-tinggalkan-koalisi-anwar-ibrahim-krisis-politik-malaysia-memanas"
-        ]
-      ],
-      "seen": "2026-12-22T09:09:55Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "we-ff2775043829",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-21",
-      "title": "Nineteen people, including five children, are killed in weekend floods in San Vicente, Manabí Province, Ecuador.",
-      "url": "https://www.bbc.com/news/articles/c8y5542lpp35o",
-      "via": [
-        [
-          "BBC News",
-          "https://www.bbc.com/news/articles/c8y5542lpp35o"
-        ]
-      ],
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "we-fb36d14c73b5",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-21",
-      "title": "The Malaysian political coalition Barisan Nasional (BN) withdraws support for the unity government led by Anwar Ibrahim, and announces that all BN ministers and deputy ministers in the Cabinet of Malaysia will resign. BN says that its withdrawal of support is due to an alleged plan by Anwar to remove BN leader Ahmad Zahid Hamidi from the post of Deputy Prime Minister.",
-      "url": "https://www.thejakartapost.com/world/2026/12/21/barisan-nasional-coalition-withdraws-support-for-pm-anwar-ministers-to-resign",
-      "via": [
-        [
-          "The Jakarta Post",
-          "https://www.thejakartapost.com/world/2026/12/21/barisan-nasional-coalition-withdraws-support-for-pm-anwar-ministers-to-resign"
-        ]
-      ],
-      "topic": "Anwar Ibrahim cabinet",
-      "topic_url": "https://en.wikipedia.org/wiki/Anwar_Ibrahim_cabinet",
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "we-f3c4abb692e5",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-21",
-      "title": "Eight people are killed and 35 others are injured when a bus crashes into several other vehicles and pedestrians in Delhi, India.",
-      "url": "https://www.thehindu.com/news/cities/Delhi/the-bus-just-wouldnt-stop-eyewitnesses-recount-horror-as-dtc-bus-ploughs-into-vehicles-pedestrians-in-delhi/article71841909.ece",
-      "via": [
-        [
-          "The Hindu",
-          "https://www.thehindu.com/news/cities/Delhi/the-bus-just-wouldnt-stop-eyewitnesses-recount-horror-as-dtc-bus-ploughs-into-vehicles-pedestrians-in-delhi/article71841909.ece"
-        ]
-      ],
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "we-e65128d91479",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-21",
-      "title": "Forty-three people are killed and 47 others are injured in a gold mine collapse in Nahr Atbara District, Kassala State, Sudan.",
-      "url": "https://www.middleeastmonitor.com/20261222-gold-mine-collapse-kills-43-injures-47-in-eastern-sudan/",
-      "via": [
-        [
-          "Middle East Monitor",
-          "https://www.middleeastmonitor.com/20261222-gold-mine-collapse-kills-43-injures-47-in-eastern-sudan/"
-        ]
-      ],
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "we-def5a7389aac",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-21",
-      "title": "Twelve people are killed and 31 others are injured when a bus collides with a truck on E 611 road in Sharjah, United Arab Emirates.",
-      "url": "https://www.aljazeera.com/news/2026/12/21/road-crash-in-uaes-sharjah-kills-12",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/21/road-crash-in-uaes-sharjah-kills-12"
-        ]
-      ],
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "we-c0be38f77cfa",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-21",
-      "title": "Five people are killed and 22 others are injured when a bus overturns on the N1 in Kroonstad, Free State, South Africa.",
-      "url": "https://www.sabcnews.com/sabcnews/free-state-govt-saddened-by-bus-crash-that-claimed-five-lives/",
-      "via": [
-        [
-          "SABC News",
-          "https://www.sabcnews.com/sabcnews/free-state-govt-saddened-by-bus-crash-that-claimed-five-lives/"
-        ]
-      ],
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "we-9a762b66c593",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-21",
-      "title": "Far-right white supremacist and neo-Nazi Payton Gendron, the perpetrator of the 2022 shooting in Buffalo, New York, United States, is convicted of federal hate crimes.",
-      "url": "https://www.theguardian.com/us-news/2026/dec/21/payton-gendron-hate-crime-buffalo-shooting/",
-      "via": [
-        [
-          "The Guardian",
-          "https://www.theguardian.com/us-news/2026/dec/21/payton-gendron-hate-crime-buffalo-shooting/"
-        ]
-      ],
-      "topic": "2022 Buffalo shooting",
-      "topic_url": "https://en.wikipedia.org/wiki/2022_Buffalo_shooting",
-      "seen": "2026-12-22T01:37:05Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "we-83ddb6ce21ae",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-21",
-      "title": "Five people are killed in floods in Lima Puluh Kota Regency, West Sumatra, Indonesia.",
-      "url": "https://aa.com.tr/en/pg/photo-gallery/flooding-kills-5-in-indonesia-s-west-sumatra/171469",
-      "via": [
-        [
-          "Anadolu Agency",
-          "https://aa.com.tr/en/pg/photo-gallery/flooding-kills-5-in-indonesia-s-west-sumatra/171469"
-        ]
-      ],
-      "seen": "2026-12-22T22:10:41Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "we-6e11000207de",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-21",
-      "title": "Two people are killed and fourteen others are injured in several Russian drone attacks in Zaporizhzhia, Ukraine.",
-      "url": "https://www.pravda.com.ua/eng/news/2026/12/21/8068733/",
-      "via": [
-        [
-          "Ukrainska Pravda",
-          "https://www.pravda.com.ua/eng/news/2026/12/21/8068733/"
-        ]
-      ],
-      "topic": "Russo-Ukrainian war · Zaporizhzhia strikes",
-      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "we-5faa7bee9e06",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-21",
-      "title": "Israeli authorities order Palestinians in the occupied town of 'Anata in the West Bank to demolish eleven homes, including seven where families have lived for years.",
-      "url": "https://www.aljazeera.com/news/2026/12/21/israel-orders-palestinians-near-jerusalem-to-demolish-their-own-homes",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/21/israel-orders-palestinians-near-jerusalem-to-demolish-their-own-homes"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Israeli occupation of the West Bank",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-22T09:09:55Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "we-47e72cb23440",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-21",
-      "title": "Ukrainian forces recapture three villages and 100 square kilometers of territory from Russian-occupied areas of the Donetsk and Luhansk oblasts, as part of the fifth stage of \"Operation Vivaldi\". Ukraine also claims that the operation eliminated more than 5,000 Russian troops.",
-      "url": "https://kyivindependent.com/ukraine-retakes-another-100-square-kilometers-in-donbas-eliminates-over-5-000-russian-troops-in-operation-vivaldi-military-says/",
-      "via": [
-        [
-          "Kyiv Independent",
-          "https://kyivindependent.com/ukraine-retakes-another-100-square-kilometers-in-donbas-eliminates-over-5-000-russian-troops-in-operation-vivaldi-military-says/"
-        ]
-      ],
-      "topic": "Russo-Ukrainian war",
-      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
-      "seen": "2026-12-23T10:26:23Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "we-319df47a9472",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-21",
-      "title": "Libyan National Army commander Khalifa Haftar transfers leadership powers to his son, Saddam Haftar.",
-      "url": "https://www.reuters.com/world/africa/libyas-khalifa-haftar-cements-family-rule-east-with-handover-son-2026-12-21/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/africa/libyas-khalifa-haftar-cements-family-rule-east-with-handover-son-2026-12-21/"
-        ]
-      ],
-      "topic": "Libyan crisis",
-      "topic_url": "https://en.wikipedia.org/wiki/Libyan_crisis",
-      "seen": "2026-12-22T01:37:05Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "we-263afc5b9e97",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "science",
-      "d": "2026-12-21",
-      "title": "SpaceX Starship launches Flight 16 from the Boca Chica spaceport in Texas, United States, and successfully recovers the booster by propulsive landing tower catch, with a planned Starship catch the following day.",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites",
-      "via": [
-        [
-          "Space.com",
-          "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites"
-        ]
-      ],
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "we-233b88e3047a",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-21",
-      "title": "Four people, including three Iranians, are killed and one was injured in an alleged United States drone strike on a car on Highway 6 in Iraq.",
-      "url": "https://www.france24.com/en/live-news/20261222-drone-strike-in-iraq-kills-kataeb-hezbollah-commander-3-iranians",
-      "via": [
-        [
-          "AFP via France 24",
-          "https://www.france24.com/en/live-news/20261222-drone-strike-in-iraq-kills-kataeb-hezbollah-commander-3-iranians"
-        ],
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/21/iraq-orders-probe-after-flagrant-violation-drone-strike-kills-four"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · 2026 Iran war · Iraq in the 2026 Iran war",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-22T09:09:55Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "we-1d36f8faab92",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "health",
-      "d": "2026-12-21",
-      "title": "Two polar bears are shot dead in Iceland following an hours-long search by police and the coast guard. The bears, which are not native to Iceland, were first spotted on the Skagi peninsula and are believed to have reached the country on an ice floe that broke off from Greenland.",
-      "url": "https://www.bbc.co.uk/news/articles/c5evvjwm0l7no",
-      "via": [
-        [
-          "BBC News",
-          "https://www.bbc.co.uk/news/articles/c5evvjwm0l7no"
-        ]
-      ],
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "we-1ca2790eddfb",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-21",
-      "title": "Twenty people, including eight children, are killed in landslides after torrential rains across several neighborhoods in western Kinshasa, Democratic Republic of the Congo.",
-      "url": "https://www.radiookapi.net/2026/12/22/actualite/societe/kinshasa-20-morts-dont-8-enfants-apres-des-eboulements-de-terre-mont",
-      "via": [
-        [
-          "Radio Okapi in French",
-          "https://www.radiookapi.net/2026/12/22/actualite/societe/kinshasa-20-morts-dont-8-enfants-apres-des-eboulements-de-terre-mont"
-        ]
-      ],
-      "seen": "2026-12-22T22:10:41Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "we-0a7b83b4dbed",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-21",
-      "title": "Sixteen people are killed and nineteen others are injured when a bus collides with a truck on the R36 provincial route in Tzaneen, Limpopo, South Africa.",
-      "url": "https://www.sabcnews.com/sabcnews/ten-of-16-people-killed-in-r36-crash-near-tzaneen-identified/",
-      "via": [
-        [
-          "SABC News",
-          "https://www.sabcnews.com/sabcnews/ten-of-16-people-killed-in-r36-crash-near-tzaneen-identified/"
-        ]
-      ],
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "un_zh-da23d01b4813",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-21T12:00:00Z",
-      "d": "2026-12-21",
-      "title": "国际海事组织谴责针对商船袭击 推进无人船舶安全规则制定",
-      "sum": "刚刚结束的国际海事组织海事安全委员会会议谴责了针对国际航运的袭击，并批准了无人船舶安全规则经验积累阶段的实施框架。此外，委员会还审议了打击海盗的区域合作，并通过了多项海事安全和航运监管修正案。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143393",
-      "seen": "2026-12-22T01:37:05Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "un_zh-d8b6072cb5ab",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-21T12:00:00Z",
-      "d": "2026-12-21",
-      "title": "联合国维和事务主管：联黎部队明年逐步撤离 未来多边支持安排尚未确定",
-      "sum": "联合国负责维和行动的副秘书长拉克鲁瓦周一确认，根据安理会第2844号决议，联合国驻黎巴嫩临时部队的任务授权将于2026年12月31日结束，随后将启动有序、安全的缩编和撤离，并在一年内完成。撤离期间，联黎部队将在能力范围内继续执行若干授权任务。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143396",
-      "seen": "2026-12-22T01:37:05Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "un_zh-c6aa28d426f5",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-21T12:00:00Z",
-      "d": "2026-12-21",
-      "title": "安理会建议任命凯瑟琳·波拉德为联合国代理秘书长",
-      "sum": "在遴选古特雷斯继任者的进程持续进行之际，联合国安理会通过了一项决议，建议大会任命凯瑟琳·波拉德为代理秘书长。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143395",
-      "seen": "2026-12-22T01:37:05Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "un_zh-82b892186ef9",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-21T12:00:00Z",
-      "d": "2026-12-21",
-      "title": "安理会审议苏丹局势 联合国警告战事升级和人道主义危机加深",
-      "sum": "联合国官员周一向安理会通报苏丹局势时表示，苏丹战事持续，无人机袭击不断扩大对平民和关键基础设施的破坏，冲突外溢风险上升，数百万民众面临饥饿和流离失所。联合国呼吁冲突各方停止敌对行动，通过谈判寻求政治解决。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143391",
-      "seen": "2026-12-21T19:09:48Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "un_zh-6c1af74f2a17",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-21T12:00:00Z",
-      "d": "2026-12-21",
-      "title": "谭德塞呼吁刚果（金）东部停火遏制埃博拉疫情",
-      "sum": "世界卫生组织总干事谭德塞周日结束对刚果民主共和国（刚果（金））的访问，并于周一在乌干达首都坎帕拉会见乌干达副总统阿卢波。谭德塞呼吁刚果（金）东部冲突各方实施人道主义停火，为医务人员开辟安全通道，以遏制埃博拉疫情蔓延。双方还讨论了加强区域卫生安全、初级卫生保健和本地卫生产品生产等问题。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143392",
-      "seen": "2026-12-22T01:37:05Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "un_zh-5d6199e5bba9",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics",
-        "finance",
-        "cb"
-      ],
-      "t": "2026-12-21T12:00:00Z",
-      "d": "2026-12-21",
-      "title": "货币基金组织：债务攀升持续推高长期利率",
-      "sum": "国际货币基金组织周一发表博客文章指出，主要经济体长期利率大幅上升，今年涨幅超过1个百分点，自2019年以来累计上涨近5个百分点。长期利率上升增加了政府、企业和家庭的借贷成本，其中，公共债务增加和政策不确定性是推动利率上升的重要因素。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143394",
-      "seen": "2026-12-22T01:37:05Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "un_zh-4a13f4e2e2e4",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-21T12:00:00Z",
-      "d": "2026-12-21",
-      "title": "人权高专：不能让人工智能决定我们孩子的未来",
-      "sum": "联合国人权事务高级专员蒂尔克周一表示，人工智能在教育、联结和包容方面具有巨大潜力，但如果缺乏必要的防护措施，也可能对儿童的各项权利造成威胁。各国必须加强法律保障，制定人工智能治理规则，确保儿童的权利得到保护。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143397",
-      "seen": "2026-12-22T09:09:55Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "un_zh-28fca7c760c6",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-21T12:00:00Z",
-      "d": "2026-12-21",
-      "title": "【前方视野】守护蓝色星球：2026年联合国“地球卫士”的故事",
-      "sum": "一项意外的科学发现，可以改变人类对海洋的认识；一张照片，可以唤起无数人保护自然的愿望；一个创新的想法，也可能为海洋保护开辟新的途径。2026年，联合国环境规划署表彰了四位以不同方式推动海洋保护的“地球卫士”。本期《前方视野》，我们将走近这些海洋守护者，聆听他们的海洋故事。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143390",
-      "seen": "2026-12-22T09:09:55Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "un_en-e80049cc9159",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-21T12:00:00Z",
-      "d": "2026-12-21",
-      "title": "More than a game: How basketball is helping young people find hope, belonging and a future",
-      "sum": "From the streets of Brooklyn to basketball courts around the world, the sport is offering young people something that can be hard to find: a sense of belonging, purpose and the confidence to face life's challenges. On…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169036",
-      "seen": "2026-12-21T19:09:48Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "un_en-7e1a5094fc29",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-21T12:00:00Z",
-      "d": "2026-12-21",
-      "title": "Security Council LIVE: Drones, displacement and a widening war in Sudan",
-      "sum": "Fighting in Sudan is spreading into Blue Nile State, drone strikes are killing civilians across the country and tensions with neighbouring Ethiopia are rising. The Security Council meets Monday as efforts to secure a…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169038",
-      "seen": "2026-12-21T19:09:48Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "un_en-6a3759e0aa92",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-21T12:00:00Z",
-      "d": "2026-12-21",
-      "title": "Security Council recommends Catherine Pollard as Caretaker UN Secretary-General",
-      "sum": "The UN Security Council has adopted a resolution recommending that the General Assembly appoint Catherine Pollard as Caretaker Secretary-General, as the process to select a successor to António Guterres continues.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169042",
-      "seen": "2026-12-22T01:37:05Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "un_en-360a7ddb8c9d",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-21T12:00:00Z",
-      "d": "2026-12-21",
-      "title": "World News in Brief: Deadly attacks on Zaporizhzhia, drone strikes in Darfur, concern over MERS deaths in China",
-      "sum": "More than 10 people have reportedly been killed and over 70 injured in attacks on the southeastern Ukrainian city of Zaporizhzhia over the past three days, the UN aid coordination office (OCHA) said on Monday.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169043",
-      "seen": "2026-12-22T01:37:05Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "un_en-26b4787947cd",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-21T12:00:00Z",
-      "d": "2026-12-21",
-      "title": "Famine projected in three areas of South Sudan by March",
-      "sum": "Famine is projected to take hold in three areas of South Sudan’s Jonglei State by the end of March 2027, UN agencies warned on Monday, calling for an immediate increase in funding and unhindered humanitarian access.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169040",
-      "seen": "2026-12-22T01:37:05Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "un_en-1f105dc2f5e5",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-21T12:00:00Z",
-      "d": "2026-12-21",
-      "title": "‘Real’ risk of security vacuum as UN peacekeepers prepare to leave Lebanon",
-      "sum": "The risk of a security vacuum in Lebanon once UN peacekeepers withdraw “is real”, the UN’s peacekeeping chief said on Monday, with the mandate of the UN Interim Force in Lebanon (UNIFIL) due to run out at the end of…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169041",
-      "seen": "2026-12-22T01:37:05Z",
-      "k": "2026-12-21T12:00:00Z"
-    },
-    {
-      "id": "mkt-day-2f2a8086210b",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-21",
-      "title": "市场一览（12 月 21 日收盘）：标普 500 7,349（+0.7%）；纳斯达克 25,017（+0.5%）；欧洲斯托克 50 6,160（+0.6%）；上证指数 3,603（−0.6%）；恒生指数 22,231（+0.1%）；日经 225 61,014（−0.7%）；KOSPI 5,290（+2.7%）；黄金 $3,596（−0.7%）；布伦特原油 $83.33（−1.1%）；澳元 0.6495 美元（+0.20%）；美元 / 人民币 6.7065；美国 10 年期国债 5.02%（+4 基点）",
-      "title_en": "Markets at the close (21 Dec): S&P 500 7,349 (+0.7%); Nasdaq 25,017 (+0.5%); Euro Stoxx 50 6,160 (+0.6%); Shanghai Composite 3,603 (−0.6%); Hang Seng 22,231 (+0.1%); Nikkei 225 61,014 (−0.7%); KOSPI 5,290 (+2.7%); gold $3,596 (−0.7%); Brent $83.33 (−1.1%); AUD/USD 0.6495 (+0.20%); USD/CNY 6.7065; US 10-year yield 5.02% (+4 bp)",
-      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
-      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
-      "url": "stocks.html",
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-21T12:00:00Z"
     },
     {
       "id": "ecb-653662175e80",
@@ -4893,69 +4461,6 @@
       "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
       "seen": "2026-12-21T19:09:48Z",
       "k": "2026-12-21T11:00:00Z"
-    },
-    {
-      "id": "wz-40ca3126cd0b",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-21",
-      "title": "菲律宾总统小费迪南德·马科斯提名维森特·索托（英语：Tito Sotto）任菲律宾副总统。",
-      "url": "https://www.reuters.com/world/asia-pacific/philippines-marcos-nominates-vicente-sotto-vice-president-2026-12-21/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/asia-pacific/philippines-marcos-nominates-vicente-sotto-vice-president-2026-12-21/"
-        ]
-      ],
-      "seen": "2026-12-21T09:13:15Z",
-      "k": "2026-12-21T09:13:15Z"
-    },
-    {
-      "id": "we-69460a66fded",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-21",
-      "title": "Philippine president Bongbong Marcos nominates Senate president pro tempore Tito Sotto as vice president to replace Sara Duterte, who was removed from office after being convicted by impeachment over unexplained wealth.",
-      "url": "https://www.rappler.com/philippines/marcos-picks-vicente-tito-sotto-vice-president/",
-      "via": [
-        [
-          "Rappler",
-          "https://www.rappler.com/philippines/marcos-picks-vicente-tito-sotto-vice-president/"
-        ],
-        [
-          "Reuters",
-          "https://www.reuters.com/world/asia-pacific/philippines-marcos-nominates-vicente-sotto-vice-president-2026-12-21/"
-        ]
-      ],
-      "topic": "2026 Philippine vice presidential confirmation",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Philippine_vice_presidential_confirmation",
-      "seen": "2026-12-21T05:43:15Z",
-      "k": "2026-12-21T05:43:15Z"
-    },
-    {
-      "id": "wto-600471681db3",
-      "src": "wto",
-      "lang": "en",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-21T00:00:00Z",
-      "d": "2026-12-21",
-      "title": "WTO and OECD issue updated reference bilateral dataset on trade in services",
-      "sum": "The WTO and the Organisation for Economic Co-operation and Development (OECD) have released updated data on bilateral trade in services, covering over 200 economies from 2005 to 2025. The Balanced Trade in Services…",
-      "url": "https://www.wto.org/english/news_e/news26_e/serv_21dec26_590_e.htm",
-      "seen": "2026-12-21T19:09:48Z",
-      "k": "2026-12-21T00:00:00Z"
     },
     {
       "id": "ecb-6803064f0c96",
@@ -6208,22 +5713,6 @@
       "url": "https://www.boj.or.jp/en/mopo/outlook/highlight/ten202610.htm",
       "seen": "2026-12-13T06:07:03Z",
       "k": "2026-11-16T08:00:00Z"
-    },
-    {
-      "id": "boe-9d84fa0dc040",
-      "src": "boe",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "bank": "GB",
-      "t": "2026-11-13T09:00:00Z",
-      "d": "2026-11-13",
-      "title": "The Bank of England, the Monetary Authority of Singapore, and the Bank of Thailand: Project Meridian FX APAC",
-      "sum": "Joint media release",
-      "url": "https://www.bankofengland.co.uk/news/2026/november/the-boe-monetary-authority-of-singapore-and-bank-of-thailand-media-release",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-11-13T09:00:00Z"
     }
   ]
 }
