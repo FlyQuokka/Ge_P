@@ -1,97 +1,97 @@
 {
-  "updated": "2026-12-29T21:20:23Z",
+  "updated": "2026-12-30T01:57:38Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 53,
-      "at": "2026-12-29T21:20:23Z",
-      "last_ok": "2026-12-29T21:20:23Z"
+      "n": 38,
+      "at": "2026-12-30T01:57:38Z",
+      "last_ok": "2026-12-30T01:57:38Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 14,
-      "at": "2026-12-29T21:20:23Z",
-      "last_ok": "2026-12-29T21:20:23Z"
+      "n": 11,
+      "at": "2026-12-30T01:57:38Z",
+      "last_ok": "2026-12-30T01:57:38Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-29T21:20:23Z",
-      "last_ok": "2026-12-29T21:20:23Z"
+      "at": "2026-12-30T01:57:38Z",
+      "last_ok": "2026-12-30T01:57:38Z"
     },
     "fed": {
       "ok": true,
-      "n": 5,
-      "at": "2026-12-29T21:20:23Z",
-      "last_ok": "2026-12-29T21:20:23Z"
+      "n": 4,
+      "at": "2026-12-30T01:57:38Z",
+      "last_ok": "2026-12-30T01:57:38Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-29T21:20:23Z",
-      "last_ok": "2026-12-29T21:20:23Z"
+      "at": "2026-12-30T01:57:38Z",
+      "last_ok": "2026-12-30T01:57:38Z"
     },
     "boj": {
       "ok": true,
-      "n": 9,
-      "at": "2026-12-29T21:20:23Z",
-      "last_ok": "2026-12-29T21:20:23Z"
+      "n": 8,
+      "at": "2026-12-30T01:57:38Z",
+      "last_ok": "2026-12-30T01:57:38Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-29T21:20:23Z",
-      "last_ok": "2026-12-29T21:20:23Z"
+      "at": "2026-12-30T01:57:38Z",
+      "last_ok": "2026-12-30T01:57:38Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-29T21:20:23Z",
-      "last_ok": "2026-12-29T21:20:23Z"
+      "at": "2026-12-30T01:57:38Z",
+      "last_ok": "2026-12-30T01:57:38Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-29T21:20:23Z",
-      "last_ok": "2026-12-29T21:20:23Z"
+      "at": "2026-12-30T01:57:38Z",
+      "last_ok": "2026-12-30T01:57:38Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-29T21:20:23Z",
-      "last_ok": "2026-12-29T21:20:23Z"
+      "at": "2026-12-30T01:57:38Z",
+      "last_ok": "2026-12-30T01:57:38Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-29T21:20:23Z",
-      "last_ok": "2026-12-29T21:20:23Z"
+      "at": "2026-12-30T01:57:38Z",
+      "last_ok": "2026-12-30T01:57:38Z"
     },
     "rbnz": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-29T21:20:23Z",
-      "last_ok": "2026-12-29T21:20:23Z"
+      "at": "2026-12-30T01:57:38Z",
+      "last_ok": "2026-12-30T01:57:38Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-29T21:20:23Z",
-      "last_ok": "2026-12-29T21:20:23Z"
+      "at": "2026-12-30T01:57:38Z",
+      "last_ok": "2026-12-30T01:57:38Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-29T21:20:23Z",
-      "last_ok": "2026-12-29T21:20:23Z"
+      "at": "2026-12-30T01:57:38Z",
+      "last_ok": "2026-12-30T01:57:38Z"
     },
     "wto": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-29T21:20:23Z",
-      "last_ok": "2026-12-29T21:20:23Z"
+      "at": "2026-12-30T01:57:38Z",
+      "last_ok": "2026-12-30T01:57:38Z"
     }
   },
   "items": [
@@ -131,6 +131,10 @@
         [
           "AFP via RFI",
           "https://www.rfi.fr/en/international-news/20261229-north-cyprus-new-pro-reunification-govt-takes-office"
+        ],
+        [
+          "Al Jazerra",
+          "https://www.aljazeera.com/news/2026/12/25/pro-unification-parties-agree-to-form-northern-cyprus-government"
         ]
       ],
       "topic": "2026 Northern Cypriot parliamentary election",
@@ -183,28 +187,6 @@
       "k": "2026-12-29T17:46:34Z"
     },
     {
-      "id": "we-eb2945fc47dc",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-29",
-      "title": "The government of Tamil Nadu, India, which has a population of 77.6 million people, declares a state of emergency across all 38 districts due to widespread drought, and allocates Rs 6,000 crore (US$640.7 million) for relief efforts.",
-      "url": "https://www.indiatoday.in/india/tamil-nadu/story/tamil-nadu-drought-all-38-districts-rs-6000-crore-relief-ptag-3070606-2026-12-29",
-      "via": [
-        [
-          "India Today",
-          "https://www.indiatoday.in/india/tamil-nadu/story/tamil-nadu-drought-all-38-districts-rs-6000-crore-relief-ptag-3070606-2026-12-29"
-        ]
-      ],
-      "topic": "2026–2027 El Niño event",
-      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
-      "seen": "2026-12-29T17:46:34Z",
-      "k": "2026-12-29T17:46:34Z"
-    },
-    {
       "id": "we-e9355b8c7462",
       "src": "wiki_en",
       "lang": "en",
@@ -250,6 +232,28 @@
       "k": "2026-12-29T17:46:34Z"
     },
     {
+      "id": "we-a7830696165e",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-29",
+      "title": "The government of Tamil Nadu, India declares a state of emergency across all 38 districts due to widespread drought, and allocates Rs 6,000 crore (US$640.7 million) for relief efforts.",
+      "url": "https://www.indiatoday.in/india/tamil-nadu/story/tamil-nadu-drought-all-38-districts-rs-6000-crore-relief-ptag-3070606-2026-12-29",
+      "via": [
+        [
+          "India Today",
+          "https://www.indiatoday.in/india/tamil-nadu/story/tamil-nadu-drought-all-38-districts-rs-6000-crore-relief-ptag-3070606-2026-12-29"
+        ]
+      ],
+      "topic": "2026–2027 El Niño event",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-29T17:46:34Z",
+      "k": "2026-12-29T17:46:34Z"
+    },
+    {
       "id": "we-9563754cd8e1",
       "src": "wiki_en",
       "lang": "en",
@@ -260,8 +264,12 @@
       "sec": "conflict",
       "d": "2026-12-29",
       "title": "The Ivory Coast deploys 750 military personnel to Haiti to join the United Nations Gang Suppression Force, marking the country's first military deployment outside of Africa.",
-      "url": "https://www.upi.com/Top_News/World-News/2026/12/29/1671798559056/",
+      "url": "https://apnews.com/article/ivory-coast-haiti-gangs-troops-db64904c025e76453ff85682055864d6",
       "via": [
+        [
+          "AP",
+          "https://apnews.com/article/ivory-coast-haiti-gangs-troops-db64904c025e76453ff85682055864d6"
+        ],
         [
           "UPI",
           "https://www.upi.com/Top_News/World-News/2026/12/29/1671798559056/"
@@ -303,8 +311,12 @@
       "sec": "business",
       "d": "2026-12-29",
       "title": "The Philippine labor and employment department, announcing its jurisdiction over a dispute involving AirAsia Philippines, suspends the airline's planned layoff of 235 employees on January 1, 2027, as well as a labor strike by the pilots' union scheduled on December 31.",
-      "url": "https://newsinfo.inquirer.net/2365138/dole-steps-in-to-halt-airasia-layoffs-avert-dec-31-strike/",
+      "url": "https://www.abs-cbn.com/news/business/2026/12/29/dole-stops-impending-termination-of-airasia-pilots-fas-1605",
       "via": [
+        [
+          "ABS-CBN News",
+          "https://www.abs-cbn.com/news/business/2026/12/29/dole-stops-impending-termination-of-airasia-pilots-fas-1605"
+        ],
         [
           "Philippine Daily Inquirer",
           "https://newsinfo.inquirer.net/2365138/dole-steps-in-to-halt-airasia-layoffs-avert-dec-31-strike/"
@@ -316,6 +328,118 @@
       ],
       "seen": "2026-12-29T13:42:16Z",
       "k": "2026-12-29T13:42:16Z"
+    },
+    {
+      "id": "we-c4dc4323d44a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-29",
+      "title": "The South Korean health and welfare ministry projects that the country will end 2026 without approving any foreign adoption of South Korean children to nonrelatives, marking the first time in seven decades that the practice has halted, following the government's takeover of adoption services from private agencies in July 2025 and its ratification of the Hague Adoption Convention.",
+      "url": "https://apnews.com/article/south-korea-zero-foreign-adoptions-2026-6ea4ff36fab4b5eb8ced24c257332156",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/south-korea-zero-foreign-adoptions-2026-6ea4ff36fab4b5eb8ced24c257332156"
+        ]
+      ],
+      "topic": "International adoption of South Korean children",
+      "topic_url": "https://en.wikipedia.org/wiki/International_adoption_of_South_Korean_children",
+      "seen": "2026-12-30T01:57:38Z",
+      "k": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "we-bb7a0b21103f",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-29",
+      "title": "The Cameroonian defense ministry reports that twelve soldiers were killed over the weekend in an ambush by Islamist militants near Lake Chad.",
+      "url": "https://apnews.com/article/cameroon-attack-militants-deaths-lake-chad-afe0bb42265de002235423e21a7663e7",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/cameroon-attack-militants-deaths-lake-chad-afe0bb42265de002235423e21a7663e7"
+        ]
+      ],
+      "topic": "Boko Haram insurgency",
+      "topic_url": "https://en.wikipedia.org/wiki/Boko_Haram_insurgency",
+      "seen": "2026-12-30T01:57:38Z",
+      "k": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "we-a676b96dbf0f",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-29",
+      "title": "At least three people are killed by fallen trees caused by a winter storm in Rockbridge County, Virginia, and Clarkstown, New York, United States.",
+      "url": "https://apnews.com/article/severe-weather-rain-snow-3c6b66334a3cbdc896a82e4e8771250b",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/severe-weather-rain-snow-3c6b66334a3cbdc896a82e4e8771250b"
+        ]
+      ],
+      "topic": "2026–2027 El Niño event · 2026–27 North American winter",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-30T01:57:38Z",
+      "k": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "we-a32c82819d70",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-29",
+      "title": "Iraqi Prime Minister Ali al-Zaidi orders formations of the militia Harakat Hezbollah al-Nujaba to be detached and placed under the command of the Popular Mobilization Forces, as part of a campaign against Iranian-backed factions.",
+      "url": "https://www.thenationalnews.com/news/mena/2026/12/29/iraq-pm-orders-pmfs-baghdad-belt-command-and-12th-brigade-to-split-from-iran-backed-nujaba-militia/",
+      "via": [
+        [
+          "The National",
+          "https://www.thenationalnews.com/news/mena/2026/12/29/iraq-pm-orders-pmfs-baghdad-belt-command-and-12th-brigade-to-split-from-iran-backed-nujaba-militia/"
+        ]
+      ],
+      "seen": "2026-12-30T01:57:38Z",
+      "k": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "we-73395d95a2c4",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-29",
+      "title": "The Federal Aviation Administration scales back its ban on airlines traveling and from Cuba following U.S. strikes a day earlier.",
+      "url": "https://www.miamiherald.com/news/business/article318773303.html",
+      "via": [
+        [
+          "Miami Herald",
+          "https://www.miamiherald.com/news/business/article318773303.html"
+        ]
+      ],
+      "topic": "Operation Southern Spear · 2026 United States fuel blockade on Cuba · 2026 United States attack on Cuba",
+      "topic_url": "https://en.wikipedia.org/wiki/Operation_Southern_Spear",
+      "seen": "2026-12-30T01:57:38Z",
+      "k": "2026-12-29T12:00:00Z"
     },
     {
       "id": "un_zh-7ac13a0edb2e",
@@ -408,6 +532,29 @@
       "url": "https://www.bankofengland.co.uk/minutes/2026/november/standards-advisory-panel-november-2026",
       "seen": "2026-12-29T13:42:16Z",
       "k": "2026-12-29T09:52:26Z"
+    },
+    {
+      "id": "we-c4c118bc2c12",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-29",
+      "title": "The Houthis update the death toll from the Saudi Arabian airstrike on Mocha, Yemen, to 37 people killed.",
+      "url": "https://www.reuters.com/world/middle-east/houthi-run-saba-says-more-than-10-killed-reported-saudi-strike-yemens-mocha-2026-12-28/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/middle-east/houthi-run-saba-says-more-than-10-killed-reported-saudi-strike-yemens-mocha-2026-12-28/"
+        ]
+      ],
+      "topic": "Yemeni civil war · Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Yemeni_civil_war_%282014%E2%80%93present%29",
+      "seen": "2026-12-29T04:42:52Z",
+      "k": "2026-12-29T04:42:52Z"
     },
     {
       "id": "we-c1a7411beee1",
@@ -4120,692 +4267,6 @@
       "k": "2026-12-22T23:50:00Z"
     },
     {
-      "id": "we-dee191c0ed16",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-22",
-      "title": "The death toll from the explosions at an explosives manufacturing plant in Barič, Belgrade, Serbia, earlier this month increases to 20 after more people die from their injuries in the hospital.",
-      "url": "https://www.aa.com.tr/en/europe/death-toll-from-factory-explosions-in-serbia-rises-to-20/4167210",
-      "via": [
-        [
-          "AA",
-          "https://www.aa.com.tr/en/europe/death-toll-from-factory-explosions-in-serbia-rises-to-20/4167210"
-        ]
-      ],
-      "topic": "2026 Barič explosions",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bari%C4%8D_explosions",
-      "seen": "2026-12-22T22:10:41Z",
-      "k": "2026-12-22T22:10:41Z"
-    },
-    {
-      "id": "we-cb3651d64fc2",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-22",
-      "title": "At least 23 people are killed and several others are missing following a landslide in Puno Department, Peru. This comes five days after another mudslide killed at least 25 people in Huancavelica Department.",
-      "url": "https://www.bbc.com/news/articles/c8755641ylxeo",
-      "via": [
-        [
-          "BBC News",
-          "https://www.bbc.com/news/articles/c8755641ylxeo"
-        ],
-        [
-          "UPI",
-          "https://www.upi.com/Top_News/World-News/2026/12/22/1341797967657/"
-        ]
-      ],
-      "seen": "2026-12-22T22:10:41Z",
-      "k": "2026-12-22T22:10:41Z"
-    },
-    {
-      "id": "we-a9c2128a2b10",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "finance"
-      ],
-      "sec": "business",
-      "d": "2026-12-22",
-      "title": "The International Monetary Fund approves a US$2 billion, three-year loan programme for Senegal to address its economic and financial difficulties, authorizing an initial disbursement of $365.6 million.",
-      "url": "https://www.france24.com/en/live-news/20261222-senegal-president-welcomes-2-billion-imf-bailout-loan",
-      "via": [
-        [
-          "AFP via France 24",
-          "https://www.france24.com/en/live-news/20261222-senegal-president-welcomes-2-billion-imf-bailout-loan"
-        ]
-      ],
-      "topic": "Senegal hidden debt scandal",
-      "topic_url": "https://en.wikipedia.org/wiki/Senegal_hidden_debt_scandal",
-      "seen": "2026-12-22T22:10:41Z",
-      "k": "2026-12-22T22:10:41Z"
-    },
-    {
-      "id": "we-708a657f11b1",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "science",
-      "d": "2026-12-22",
-      "title": "SpaceX Starship lands Flight 16 at the Boca Chica spaceport in Texas, United States, successfully by propulsive landing tower catch, marking the first fully recovered superheavy rocket mission.",
-      "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt",
-      "via": [
-        [
-          "Space.com",
-          "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt"
-        ]
-      ],
-      "seen": "2026-12-22T22:10:41Z",
-      "k": "2026-12-22T22:10:41Z"
-    },
-    {
-      "id": "we-3a064cf94ac6",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "sports",
-      "d": "2026-12-22",
-      "title": "Kenyan president William Ruto signs amendments to the country's anti-doping law to increase penalties for supplying prohibited substances to athletes to fines of at least KSh 5 million (US$38,300), imprisonment of at least five years, or both.",
-      "url": "https://www.rfi.fr/en/sports/20261222-kenya-toughens-anti-doping-sanctions",
-      "via": [
-        [
-          "AFP via RFI",
-          "https://www.rfi.fr/en/sports/20261222-kenya-toughens-anti-doping-sanctions"
-        ]
-      ],
-      "seen": "2026-12-22T22:10:41Z",
-      "k": "2026-12-22T22:10:41Z"
-    },
-    {
-      "id": "we-267367f03771",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-22",
-      "title": "Israeli forces detain dozens of Palestinians at the Balata refugee camp near Nablus, West Bank, and separately dismantle an unauthorized settler outpost, arresting eight people.",
-      "url": "https://www.dawn.com/news/2053047",
-      "via": [
-        [
-          "AFP via Dawn",
-          "https://www.dawn.com/news/2053047"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Gaza war · Mass detentions in the Gaza war",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-22T22:10:41Z",
-      "k": "2026-12-22T22:10:41Z"
-    },
-    {
-      "id": "we-07683490a483",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "intl",
-      "d": "2026-12-22",
-      "title": "The Nigerian government closes some border crossings with Niger after nearly 13,000 Mahamid Arab nomads fled into Yobe State, Nigeria, last month to escape religious extremism.",
-      "url": "https://apnews.com/article/nigeria-niger-border-closure-nomads-sahel-security-ff8f023560b1520124050f85604036a1",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/nigeria-niger-border-closure-nomads-sahel-security-ff8f023560b1520124050f85604036a1"
-        ]
-      ],
-      "topic": "Niger–Nigeria relations, Islamist insurgency in Niger, Islamic extremism in Northern Nigeria",
-      "topic_url": "https://en.wikipedia.org/wiki/Niger%E2%80%93Nigeria_relations",
-      "seen": "2026-12-22T22:10:41Z",
-      "k": "2026-12-22T22:10:41Z"
-    },
-    {
-      "id": "we-057adbcec11c",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-22",
-      "title": "The Australian Signals Directorate reports that most cyberattacks affecting Australian organizations in December 2026 were done by overseas criminal groups seeking \"financial gain\" rather than foreign governments.",
-      "url": "https://www.afp.com/en/australia-says-hacks-carried-out-opportunistic-criminals",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/australia-says-hacks-carried-out-opportunistic-criminals"
-        ]
-      ],
-      "topic": "2026 Australian cyberattacks",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks",
-      "seen": "2026-12-22T22:10:41Z",
-      "k": "2026-12-22T22:10:41Z"
-    },
-    {
-      "id": "we-dc5efa859752",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-22",
-      "title": "Former Israeli prime minister Benjamin Netanyahu confirms that he ordered a new strike on Iran in the final days of his government and accuses his successor Gadi Eisenkot and defense minister Avigdor Lieberman of cancelling the strike. Lieberman says the order was \"manifestly illegal\" and would have \"resulted in the deaths of thousands of civilians and IDF soldiers\" if it had gone ahead.",
-      "url": "https://www.ibtimes.co.uk/netanyahu-iran-strike-claims-knesset-inquiry-1840333",
-      "via": [
-        [
-          "International Business Times",
-          "https://www.ibtimes.co.uk/netanyahu-iran-strike-claims-knesset-inquiry-1840333"
-        ],
-        [
-          "The Jerusalem Post",
-          "https://www.jpost.com/israel-news/defense-news/article-918885"
-        ]
-      ],
-      "topic": "2026 Israeli legislative election, Protests against Gadi Eisenkot",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Israeli_legislative_election",
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-22T17:04:41Z"
-    },
-    {
-      "id": "we-99098b01bcf5",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-22",
-      "title": "Two people are killed and at least 30 others are injured in clashes between Bangladesh Nationalist Party and Awami League supporters in Gopalganj Sadar Upazila, Gopalganj District, Bangladesh.",
-      "url": "https://www.thedailystar.net/news/crime-justice/news/2-killed-30-injured-gopalganj-factional-clash-4366961",
-      "via": [
-        [
-          "The Daily Star",
-          "https://www.thedailystar.net/news/crime-justice/news/2-killed-30-injured-gopalganj-factional-clash-4366961"
-        ],
-        [
-          "Dhaka Tribune in Bengali",
-          "https://bangla.dhakatribune.com/bangladesh/115381/"
-        ]
-      ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-22T17:04:41Z"
-    },
-    {
-      "id": "wz-d0e25f522b7b",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "finance"
-      ],
-      "d": "2026-12-22",
-      "title": "遭美国指控主导跨国加密货币投资诈骗集团的通缉犯苏远淼，自日本引渡返美后，已被联邦检方正式起诉。",
-      "url": "https://www.stheadline.com/realtime-world/3651387/%E4%B8%AD%E5%9C%8B%E7%B1%8D%E7%B7%AC%E7%94%B8%E9%9B%BB%E9%A8%99%E5%9C%92%E5%8D%80%E9%A0%AD%E7%9B%AEOK%E5%93%A5%E6%97%A5%E6%9C%AC%E8%90%BD%E7%B6%B2%E5%BC%95%E6%B8%A1%E7%BE%8E%E5%9C%8B%E5%8F%97%E5%AF%A9%E6%B6%89%E6%93%8D%E6%8E%A7%E9%80%BE%E8%90%AC%E8%B1%AC%E4%BB%94",
-      "via": [
-        [
-          "星岛头条",
-          "https://www.stheadline.com/realtime-world/3651387/%E4%B8%AD%E5%9C%8B%E7%B1%8D%E7%B7%AC%E7%94%B8%E9%9B%BB%E9%A8%99%E5%9C%92%E5%8D%80%E9%A0%AD%E7%9B%AEOK%E5%93%A5%E6%97%A5%E6%9C%AC%E8%90%BD%E7%B6%B2%E5%BC%95%E6%B8%A1%E7%BE%8E%E5%9C%8B%E5%8F%97%E5%AF%A9%E6%B6%89%E6%93%8D%E6%8E%A7%E9%80%BE%E8%90%AC%E8%B1%AC%E4%BB%94"
-        ]
-      ],
-      "seen": "2026-12-24T11:42:11Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "wz-4494b6c01bd3",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-22",
-      "title": "在环绕地球超过22小时后，SpaceX完成星舰各节完全回收，星舰成为首种各节可完全重复使用运载火箭。",
-      "url": "https://www.worldjournal.com/wj/story/121172/9957292",
-      "via": [
-        [
-          "世界新闻网",
-          "https://www.worldjournal.com/wj/story/121172/9957292"
-        ]
-      ],
-      "seen": "2026-12-23T17:14:59Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "wz-0fe6b159f502",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-22",
-      "title": "索马里最高法院撤回针对总统哈桑·谢赫·马哈茂德延长任期无效的判决。",
-      "url": "https://somaliatoday.com/politics/somalias-supreme-court-overturns-ruling-on-presidents-term-2026-12-22/",
-      "via": [
-        [
-          "Somalia Today",
-          "https://somaliatoday.com/politics/somalias-supreme-court-overturns-ruling-on-presidents-term-2026-12-22/"
-        ]
-      ],
-      "seen": "2026-12-23T23:14:32Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "we-edd01b241181",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-22",
-      "title": "Around 20 people are killed in clashes in South Sudan's Warrap state.",
-      "url": "https://www.newarab.com/news/south-sudan-clashes-kill-least-20-warrap-state",
-      "via": [
-        [
-          "The New Arab",
-          "https://www.newarab.com/news/south-sudan-clashes-kill-least-20-warrap-state"
-        ]
-      ],
-      "topic": "Ethnic violence in South Sudan",
-      "topic_url": "https://en.wikipedia.org/wiki/Ethnic_violence_in_South_Sudan",
-      "seen": "2026-12-23T10:26:23Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "we-b151110509fa",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "sports",
-      "d": "2026-12-22",
-      "title": "The National Basketball Association approves an expansion team in Las Vegas, Nevada, U.S., to an ownership group led by Nancy Walton Laurie and her husband Bill, to begin play in the 2029–30 season.",
-      "url": "https://www.afp.com/en/nba-approves-las-vegas-expansion-franchise-tip-2029",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/nba-approves-las-vegas-expansion-franchise-tip-2029"
-        ]
-      ],
-      "topic": "Expansion of the NBA",
-      "topic_url": "https://en.wikipedia.org/wiki/Expansion_of_the_NBA",
-      "seen": "2026-12-23T02:35:42Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "we-8e61ce8ed97d",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-22",
-      "title": "At least 17 people are killed and 30 are wounded by an attack in the Bani Al Harith district of Sanaa, in the Houthi-controlled territory of Yemen. The Houthis accuse Saudi Arabia of the attack; Yemen's internationally-recognized government accuses the Houthis.",
-      "url": "https://www.reuters.com/world/middle-east/attack-sanaa-kills-17-houthis-saudi-backed-yemeni-government-trade-blame-2026-12-22/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/middle-east/attack-sanaa-kills-17-houthis-saudi-backed-yemeni-government-trade-blame-2026-12-22/"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-23T02:35:42Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "we-8e3b544bf2d8",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-22",
-      "title": "Eighteen people are killed and 22 others are injured after a passenger bus catches fire along National Route 6, near Fana, Mali.",
-      "url": "https://amap.ml/2026/12/22/dioila-18-morts-et-22-blesses-dans-un-accident-de-la-circulation-a-fana/",
-      "via": [
-        [
-          "AMAP",
-          "https://amap.ml/2026/12/22/dioila-18-morts-et-22-blesses-dans-un-accident-de-la-circulation-a-fana/"
-        ]
-      ],
-      "seen": "2026-12-23T10:26:23Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "we-670cc1b6b2a0",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-22",
-      "title": "Serbian authorities detain Belgrade mayor Aleksandar Šapić on allegations of corruption and abuse of office after he failed to fully disclose his property and provided false information after becoming mayor.",
-      "url": "https://apnews.com/article/serbia-corruption-arrests-belgrade-mayor-811ab89e1beb3c33eec36cf8ef1bbb23",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/serbia-corruption-arrests-belgrade-mayor-811ab89e1beb3c33eec36cf8ef1bbb23"
-        ]
-      ],
-      "seen": "2026-12-23T02:35:42Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "we-2f6fa5dc379a",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-22",
-      "title": "The provincial court in Pattaya, Thailand, sentences two Thai men to death for killing three members of a Thai family and two Russian siblings in Chonburi province in July.",
-      "url": "https://apnews.com/article/crime-murder-russian-pattaya-thailand-79dc8f90e0014a5e4296b08aae693e6d",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/crime-murder-russian-pattaya-thailand-79dc8f90e0014a5e4296b08aae693e6d"
-        ]
-      ],
-      "topic": "Killings of Diana and Roman Nazimova",
-      "topic_url": "https://en.wikipedia.org/wiki/Killings_of_Diana_and_Roman_Nazimova",
-      "seen": "2026-12-23T02:35:42Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "we-2cfe4c7bb311",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "arts",
-      "d": "2026-12-22",
-      "title": "Rentrak reports that the North American box office will surpass $10 billion revenue mark for the first time since 2019, a year before the COVID-19 pandemic.",
-      "url": "https://www.axios.com/2026/12/22/hollywood-domestic-box-office-10-billion",
-      "via": [
-        [
-          "Axios",
-          "https://www.axios.com/2026/12/22/hollywood-domestic-box-office-10-billion"
-        ]
-      ],
-      "topic": "Impact of the COVID-19 pandemic on cinema",
-      "topic_url": "https://en.wikipedia.org/wiki/Impact_of_the_COVID-19_pandemic_on_cinema",
-      "seen": "2026-12-23T17:14:59Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "we-1e3c6885a1d1",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-22",
-      "title": "Fourteen insurgents are killed in an airstrike in Adamawa State, Nigeria conducted by state forces as part of the Hadin Kai counterterrorism operation.",
-      "url": "https://punchng.com/troops-repel-terrorist-attack-kill-14-in-adamawa/",
-      "via": [
-        [
-          "PunchNG",
-          "https://punchng.com/troops-repel-terrorist-attack-kill-14-in-adamawa/"
-        ]
-      ],
-      "topic": "Boko Haram insurgency",
-      "topic_url": "https://en.wikipedia.org/wiki/Boko_Haram_insurgency",
-      "seen": "2026-12-23T10:26:23Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "we-18aafd82ba04",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-22",
-      "title": "At least six people are injured and multiple shops, houses, and a clinic are set on fire during clashes between Awami League and Bangladesh Nationalist Party supporters in Uzirpur Upazila, Barishal District, Bangladesh.",
-      "url": "https://www.thedailystar.net/news/news/crowd-gopalganjs-kotalipara-attacks-shops-barishals-uzirpur-4367296",
-      "via": [
-        [
-          "The Daily Star",
-          "https://www.thedailystar.net/news/news/crowd-gopalganjs-kotalipara-attacks-shops-barishals-uzirpur-4367296"
-        ]
-      ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-23T10:26:23Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "un_zh-d00ca12893d4",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-22T12:00:00Z",
-      "d": "2026-12-22",
-      "title": "联合国呼吁筹集46亿美元 向巴勒斯坦被占领土300万人提供援助",
-      "sum": "联合国及其人道主义合作伙伴12月22日发布《2027年巴勒斯坦被占领土人道主义需求与应对计划》，呼吁筹集46亿美元，为加沙地带和约旦河西岸（包括东耶路撒冷）300万最脆弱人群提供援助和保护服务。其中，40亿美元将用于支持加沙地带210万居民。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143401",
-      "seen": "2026-12-23T02:35:42Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "un_zh-8e4ba758ab75",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-22T12:00:00Z",
-      "d": "2026-12-22",
-      "title": "联大就秘书长任命程序后续步骤举行非正式会议 呼吁确保领导层平稳过渡",
-      "sum": "联合国大会周二举行关于秘书长任命程序后续步骤的非正式全体会议。联大主席拉赫曼表示，大会需要在确保联合国领导层连续性的同时，维护秘书长甄选和任命程序的完整性，并确保会员国有充分时间审议安理会的建议。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143399",
-      "seen": "2026-12-23T02:35:42Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "un_zh-2932ca9d5a8e",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-22T12:00:00Z",
-      "d": "2026-12-22",
-      "title": "强厄尔尼诺现象预计明年1月达到峰值 影响将持续至2027年",
-      "sum": "世界气象组织周二发布最新季节性气候预报指出，一场异常强烈的厄尔尼诺现象预计将在2027年1月左右达到峰值，随后逐渐减弱，但对全球气候的影响将持续至2027年，多个地区仍将面临干旱、水资源短缺、高温、强降雨和洪涝风险。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143400",
-      "seen": "2026-12-23T02:35:42Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "un_zh-254f0b28f39b",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-22T12:00:00Z",
-      "d": "2026-12-22",
-      "title": "凯瑟琳·波拉德：在联合国幕后工作的职业生涯",
-      "sum": "凯瑟琳·波拉德是一位在联合国拥有数十年工作经验的资深官员，她已被安理会推荐担任代理秘书长；如果获得联合国大会任命，她将成为首位领导联合国的女性。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143403",
-      "seen": "2026-12-23T02:35:42Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "un_zh-04d4583f7b51",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-22T12:00:00Z",
-      "d": "2026-12-22",
-      "title": "联合国警告乌克兰平民和儿童面临日益严重的袭击威胁",
-      "sum": "联合国乌克兰人权监测团和联合国儿童基金会周二警告称，俄罗斯武装部队持续加剧对乌克兰的袭击，导致平民和儿童伤亡增加。在前线城市扎波罗热，居民日常出行受到严重影响，数万名儿童被迫在地下避难所学习和生活。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143402",
-      "seen": "2026-12-23T02:35:42Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "un_en-f26ce2293ff7",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-22T12:00:00Z",
-      "d": "2026-12-22",
-      "title": "World News in Brief: UN aid reaches 95 million people in 2026,Yemen displacement could double, DR Congo Ebola response disrupted",
-      "sum": "The UN and its partners reached 95 million people with life-saving support in 2026 despite deep cuts to aid – proof, UN relief chief Tom Fletcher said on Tuesday, that coordination, local partners and pooled funds…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169058",
-      "seen": "2026-12-23T02:35:42Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "un_en-b96d32e84c1c",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-22T12:00:00Z",
-      "d": "2026-12-22",
-      "title": "UN80: What’s changed, what’s next and why UN reform matters",
-      "sum": "As the UN80 Initiative reaches the end of its initial phase, Under-Secretary-General for Policy Guy Ryder reflects on efforts to make the UN more efficient, improve cooperation across the system and lay the groundwork…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169052",
-      "seen": "2026-12-23T23:14:32Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "un_en-aa1da4cbcadd",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-22T12:00:00Z",
-      "d": "2026-12-22",
-      "title": "Worsening conditions in Gaza, West Bank require $4.6 billion in aid: UN",
-      "sum": "Conditions are worsening and needs climbing sharply in war-ravaged Gaza and the West Bank, Ramiz Alakbarov, acting UN Special Coordinator for the Middle East Peace Process, warned on Tuesday in Geneva at the launch a…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169046",
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "un_en-a677ea97c888",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-22T12:00:00Z",
-      "d": "2026-12-22",
-      "title": "As super El Niño peaks, impact will last through 2027",
-      "sum": "As 2026 comes to an end, the super El Niño phenomenon is approaching its peak before gradually weakening, the World Meteorological Organization (WMO) announced on Tuesday.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169045",
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "un_en-566f2c62cbd6",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-22T12:00:00Z",
-      "d": "2026-12-22",
-      "title": "Childhood goes underground in Ukraine as fifth Christmas of full-scale war nears",
-      "sum": "Relentless attacks are forcing hundreds of thousands of children in Ukraine to spend more of their childhood underground, where they learn, sleep and in some cases undergo surgery, the UN children’s agency (UNICEF)…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169054",
-      "seen": "2026-12-23T02:35:42Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "un_en-035eab082e58",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-22T12:00:00Z",
-      "d": "2026-12-22",
-      "title": "Catherine Pollard: A career behind the scenes at the United Nations",
-      "sum": "Catherine Pollard, a veteran official with nearly four decades of experience inside the United Nations, has made history by becoming the first woman to lead the Organization.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169057",
-      "seen": "2026-12-23T02:35:42Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "mkt-day-3f9c82fc9842",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-22",
-      "title": "市场一览（12 月 22 日收盘）：标普 500 7,318（−0.4%）；纳斯达克 24,746（−1.1%）；欧洲斯托克 50 6,215（+0.7%）；上证指数 3,579（−0.7%）；恒生指数 22,593（+1.6%）；日经 225 61,014（−0.7%）；KOSPI 5,173（−2.2%）；黄金 $3,589（−0.2%）；布伦特原油 $83.33（−1.1%）；澳元 0.6496 美元（+0.02%）；美元 / 人民币 6.7030；美国 10 年期国债 5.02%（+0 基点）",
-      "title_en": "Markets at the close (22 Dec): S&P 500 7,318 (−0.4%); Nasdaq 24,746 (−1.1%); Euro Stoxx 50 6,215 (+0.7%); Shanghai Composite 3,579 (−0.7%); Hang Seng 22,593 (+1.6%); Nikkei 225 61,014 (−0.7%); KOSPI 5,173 (−2.2%); gold $3,589 (−0.2%); Brent $83.33 (−1.1%); AUD/USD 0.6496 (+0.02%); USD/CNY 6.7030; US 10-year yield 5.02% (+0 bp)",
-      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
-      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
-      "url": "stocks.html",
-      "seen": "2026-12-23T17:14:59Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
-      "id": "mkt-6a1968a534c3",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-22",
-      "title": "KOSPI大跌 2.2%，收 5,173",
-      "title_en": "KOSPI falls 2.2%, closing at 5,173",
-      "url": "stocks.html?s=%5EKS11",
-      "seen": "2026-12-23T17:14:59Z",
-      "k": "2026-12-22T12:00:00Z"
-    },
-    {
       "id": "boe-c978cb5cbb85",
       "src": "boe",
       "lang": "en",
@@ -4822,33 +4283,6 @@
       "k": "2026-12-22T09:10:00Z"
     },
     {
-      "id": "we-7c6287475a77",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-22",
-      "title": "Protesters hurl petrol bombs at the residences of food minister Afroza Khanam Rita in Harirampur Upazila, Manikganj District, and former interim government adviser Rizwana Hasan in Dhaka.",
-      "url": "https://www.tbsnews.net/bangladesh/petrol-bombs-hurled-food-ministers-ancestral-home-manikganj-1639931",
-      "via": [
-        [
-          "The Business Standard",
-          "https://www.tbsnews.net/bangladesh/petrol-bombs-hurled-food-ministers-ancestral-home-manikganj-1639931"
-        ],
-        [
-          "The Daily Star",
-          "https://www.thedailystar.net/news/crime-justice/news/petrol-bomb-hurled-rizwana-hasans-residence-4366776"
-        ]
-      ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-22T09:09:55Z",
-      "k": "2026-12-22T09:09:55Z"
-    },
-    {
       "id": "snb-eb63c0fb4020",
       "src": "snb",
       "lang": "en",
@@ -4862,38 +4296,6 @@
       "url": "https://www.snb.ch/en/publications/communication/press-releases/2026/pre_20261222",
       "seen": "2026-12-22T09:09:55Z",
       "k": "2026-12-22T08:00:00Z"
-    },
-    {
-      "id": "wto-9b53fbf0aff0",
-      "src": "wto",
-      "lang": "en",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-22T00:00:00Z",
-      "d": "2026-12-22",
-      "title": "Services domestic regulation disciplines enter into force for the Philippines",
-      "sum": "On 22 December, the WTO disciplines on services domestic regulation took legal effect for the Philippines following the completion of a certification procedure concerning improvements to the Philippines' Schedule of…",
-      "url": "https://www.wto.org/english/news_e/news26_e/jssdr_22dec26_592_e.htm",
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-22T00:00:00Z"
-    },
-    {
-      "id": "wto-0b582beb1bfa",
-      "src": "wto",
-      "lang": "en",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-22T00:00:00Z",
-      "d": "2026-12-22",
-      "title": "Republic of Korea gives CHF 61,500 to WTO Global Trust Fund and Chairs Programme",
-      "sum": "The Republic of Korea has contributed just under CHF 61,500 to the WTO to help build trade capacity in developing economies and least-developed countries (LDCs). The contribution consists of CHF 32,902 to the Global…",
-      "url": "https://www.wto.org/english/news_e/news26_e/tech_22dec26_591_e.htm",
-      "seen": "2026-12-22T17:04:41Z",
-      "k": "2026-12-22T00:00:00Z"
     },
     {
       "id": "boe-ad42552bba19",
@@ -5572,9 +4974,11 @@
       "src": "boc",
       "lang": "en",
       "cat": [
-        "cb"
+        "cb",
+        "finance"
       ],
       "bank": "CA",
+      "dec": true,
       "t": "2026-12-09T09:47:11Z",
       "d": "2026-12-09",
       "title": "Bank of Canada raises the policy rate by 25 basis points to 2¾%",
