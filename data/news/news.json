@@ -1,102 +1,102 @@
 {
-  "updated": "2026-12-30T09:33:17Z",
+  "updated": "2026-12-30T17:30:16Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 40,
-      "at": "2026-12-30T09:33:17Z",
-      "last_ok": "2026-12-30T09:33:17Z"
+      "n": 51,
+      "at": "2026-12-30T17:30:16Z",
+      "last_ok": "2026-12-30T17:30:16Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 11,
-      "at": "2026-12-30T09:33:17Z",
-      "last_ok": "2026-12-30T09:33:17Z"
+      "at": "2026-12-30T17:30:16Z",
+      "last_ok": "2026-12-30T17:30:16Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-30T09:33:17Z",
-      "last_ok": "2026-12-30T09:33:17Z"
+      "at": "2026-12-30T17:30:16Z",
+      "last_ok": "2026-12-30T17:30:16Z"
     },
     "fed": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-30T09:33:17Z",
-      "last_ok": "2026-12-30T09:33:17Z"
+      "at": "2026-12-30T17:30:16Z",
+      "last_ok": "2026-12-30T17:30:16Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-30T09:33:17Z",
-      "last_ok": "2026-12-30T09:33:17Z"
+      "at": "2026-12-30T17:30:16Z",
+      "last_ok": "2026-12-30T17:30:16Z"
     },
     "boj": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-30T09:33:17Z",
-      "last_ok": "2026-12-30T09:33:17Z"
+      "at": "2026-12-30T17:30:16Z",
+      "last_ok": "2026-12-30T17:30:16Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-30T09:33:17Z",
-      "last_ok": "2026-12-30T09:33:17Z"
+      "at": "2026-12-30T17:30:16Z",
+      "last_ok": "2026-12-30T17:30:16Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-30T09:33:17Z",
-      "last_ok": "2026-12-30T09:33:17Z"
+      "at": "2026-12-30T17:30:16Z",
+      "last_ok": "2026-12-30T17:30:16Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-30T09:33:17Z",
-      "last_ok": "2026-12-30T09:33:17Z"
+      "at": "2026-12-30T17:30:16Z",
+      "last_ok": "2026-12-30T17:30:16Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-30T09:33:17Z",
-      "last_ok": "2026-12-30T09:33:17Z"
+      "at": "2026-12-30T17:30:16Z",
+      "last_ok": "2026-12-30T17:30:16Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-30T09:33:17Z",
-      "last_ok": "2026-12-30T09:33:17Z"
+      "at": "2026-12-30T17:30:16Z",
+      "last_ok": "2026-12-30T17:30:16Z"
     },
     "rbnz": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-30T09:33:17Z",
-      "last_ok": "2026-12-30T09:33:17Z"
+      "at": "2026-12-30T17:30:16Z",
+      "last_ok": "2026-12-30T17:30:16Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-30T09:33:17Z",
-      "last_ok": "2026-12-30T09:33:17Z"
+      "at": "2026-12-30T17:30:16Z",
+      "last_ok": "2026-12-30T17:30:16Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-30T09:33:17Z",
-      "last_ok": "2026-12-30T09:33:17Z"
+      "at": "2026-12-30T17:30:16Z",
+      "last_ok": "2026-12-30T17:30:16Z"
     },
     "wto": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-30T09:33:17Z",
-      "last_ok": "2026-12-30T09:33:17Z"
+      "at": "2026-12-30T17:30:16Z",
+      "last_ok": "2026-12-30T17:30:16Z"
     }
   },
   "items": [
     {
-      "id": "we-bc04e1ea2659",
+      "id": "we-fec988d6451e",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -104,7 +104,275 @@
       ],
       "sec": "law",
       "d": "2026-12-30",
-      "title": "The bodies of the last people reported missing after a four-storey building collapsed two days ago in Leverkusen, North Rhine-Westphalia, Germany, are found under debris, bringing the final death toll to eight. The event seems to be intentional, with a resident being suspected.",
+      "title": "The Greek government prohibits ministers and deputy ministers from testifying in an appeals trial concerning its alleged use of Predator spyware to monitor dozens of individuals, citing national security concerns. The government denies using the software.",
+      "url": "https://www.rfi.fr/en/middle-east/20261230-greece-bans-ministers-from-testifying-in-israeli-made-spyware-trial",
+      "via": [
+        [
+          "AFP via RFI",
+          "https://www.rfi.fr/en/middle-east/20261230-greece-bans-ministers-from-testifying-in-israeli-made-spyware-trial"
+        ]
+      ],
+      "topic": "2022 Greek surveillance scandal",
+      "topic_url": "https://en.wikipedia.org/wiki/2022_Greek_surveillance_scandal",
+      "seen": "2026-12-30T17:30:16Z",
+      "k": "2026-12-30T17:30:16Z"
+    },
+    {
+      "id": "we-fa951c6ac0b4",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-30",
+      "title": "The South Korean intelligence service reports that North Korea obtained an unprecedented US$7 billion in cryptocurrency through cyberattacks against foreign companies in 2026, including the alleged theft of $6 billion from Binance, to circumvent international sanctions.",
+      "url": "https://www.afp.com/en/north-korea-stole-record-7-billion-cryptocurrency-2026-seoul",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/north-korea-stole-record-7-billion-cryptocurrency-2026-seoul"
+        ]
+      ],
+      "topic": "2026 Binance hack",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Binance_hack",
+      "seen": "2026-12-30T17:30:16Z",
+      "k": "2026-12-30T17:30:16Z"
+    },
+    {
+      "id": "we-ec3778804c5a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-30",
+      "title": "Russia and Ukraine exchange 350 prisoners of war each along the Belarus–Ukraine border, completing the first stage of a two-day exchange involving a total of 1,400 prisoners.",
+      "url": "https://english.news.cn/20261230/beae348a9a42412a80f6a64d29bdedd6/c.html",
+      "via": [
+        [
+          "Xinhua",
+          "https://english.news.cn/20261230/beae348a9a42412a80f6a64d29bdedd6/c.html"
+        ]
+      ],
+      "topic": "Russo-Ukrainian war · Prisoners of war in the Russo-Ukrainian war",
+      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
+      "seen": "2026-12-30T17:30:16Z",
+      "k": "2026-12-30T17:30:16Z"
+    },
+    {
+      "id": "we-ce99583090e2",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-30",
+      "title": "Six people are killed and 14 others are injured after a roof of a building housing factory workers collapsed in Sheikhupura, Pakistan.",
+      "url": "https://www.dawn.com/news/2054749/death-toll-from-sheikhupura-roof-collapse-rises-to-6",
+      "via": [
+        [
+          "Dawn",
+          "https://www.dawn.com/news/2054749/death-toll-from-sheikhupura-roof-collapse-rises-to-6"
+        ]
+      ],
+      "seen": "2026-12-30T17:30:16Z",
+      "k": "2026-12-30T17:30:16Z"
+    },
+    {
+      "id": "we-bd97496b403b",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-30",
+      "title": "Kursk Oblast governor Alexander Khinshtein reports at least ten deaths and over 25 injuries from a Ukrainian strike in Lgov, Russia.",
+      "url": "https://edition.cnn.com/2026/12/30/europe/russia-strikes-ukraine-power-new-year-ceasefire-intl-hnk",
+      "via": [
+        [
+          "CNN",
+          "https://edition.cnn.com/2026/12/30/europe/russia-strikes-ukraine-power-new-year-ceasefire-intl-hnk"
+        ]
+      ],
+      "topic": "Russo-Ukrainian war · Attacks in Russia during the Russo-Ukrainian war",
+      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
+      "seen": "2026-12-30T17:30:16Z",
+      "k": "2026-12-30T17:30:16Z"
+    },
+    {
+      "id": "we-af23009fda51",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-30",
+      "title": "One person is killed and another is trapped after an unlicensed coal mine collapses in Zonguldak, Turkey.",
+      "url": "https://english.news.cn/20261230/9a9c2b5eea1b461a8deb017e27ec7892/c.html",
+      "via": [
+        [
+          "Xinhua",
+          "https://english.news.cn/20261230/9a9c2b5eea1b461a8deb017e27ec7892/c.html"
+        ]
+      ],
+      "seen": "2026-12-30T17:30:16Z",
+      "k": "2026-12-30T17:30:16Z"
+    },
+    {
+      "id": "we-603c149a2258",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "health",
+      "d": "2026-12-30",
+      "title": "The European Union's regulation on deforestation takes effect for large and medium-sized companies, prohibiting trade in specified commodities sourced from land deforested after December 31, 2020.",
+      "url": "https://www.afp.com/en/new-eu-deforestation-law-sparks-concern-among-small-farmers",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/new-eu-deforestation-law-sparks-concern-among-small-farmers"
+        ],
+        [
+          "Mongabay",
+          "https://news.mongabay.com/short-article/2026/12/eu-antideforestation-law-goes-into-effect-finally/"
+        ]
+      ],
+      "seen": "2026-12-30T17:30:16Z",
+      "k": "2026-12-30T17:30:16Z"
+    },
+    {
+      "id": "we-5181e6581c47",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-30",
+      "title": "Multiple civilians are killed or wounded in Taiz, Yemen, by a ballistic missile fired by the Houthis.",
+      "url": "https://www.arabnews.com/middle-east/houthi-missile-kills-civilians-in-taiz-as-yemeni-forces-press-offensive-3018278",
+      "via": [
+        [
+          "Arab News",
+          "https://www.arabnews.com/middle-east/houthi-missile-kills-civilians-in-taiz-as-yemeni-forces-press-offensive-3018278"
+        ]
+      ],
+      "topic": "Yemeni civil war · 2026 Yemen offensives · Siege of Taiz",
+      "topic_url": "https://en.wikipedia.org/wiki/Yemeni_civil_war_%282014%E2%80%93present%29",
+      "seen": "2026-12-30T17:30:16Z",
+      "k": "2026-12-30T17:30:16Z"
+    },
+    {
+      "id": "we-3efc87f7b19d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-30",
+      "title": "The Saudi-led coalition intercepts two drones and two cruise missiles fired by the Houthis towards Saudi Arabia.",
+      "url": "https://www.middleeastmonitor.com/20261230-saudi-led-coalition-intercepts-2-houthi-drones-2-cruise-missiles-targeting-saudi-arabia/",
+      "via": [
+        [
+          "Middle East Monitor",
+          "https://www.middleeastmonitor.com/20261230-saudi-led-coalition-intercepts-2-houthi-drones-2-cruise-missiles-targeting-saudi-arabia/"
+        ]
+      ],
+      "topic": "Yemeni civil war · 2026 Yemen offensives · Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Yemeni_civil_war_%282014%E2%80%93present%29",
+      "seen": "2026-12-30T17:30:16Z",
+      "k": "2026-12-30T17:30:16Z"
+    },
+    {
+      "id": "we-147e9e98863d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-30",
+      "title": "Ukrainian regional authorities report that Russian attacks have killed at least eight civilians, injured dozens more, and disrupted utilities in Kharkiv, Kryvyi Rih, Kyiv, and Odesa.",
+      "url": "https://edition.cnn.com/2026/12/30/europe/russia-strikes-ukraine-power-new-year-ceasefire-intl-hnk",
+      "via": [
+        [
+          "CNN",
+          "https://edition.cnn.com/2026/12/30/europe/russia-strikes-ukraine-power-new-year-ceasefire-intl-hnk"
+        ]
+      ],
+      "topic": "Russo-Ukrainian war · Kharkiv strikes, Kryvyi Rih strikes, Kyiv strikes, Odesa strikes, Russian strikes against Ukrainian infrastructure",
+      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
+      "seen": "2026-12-30T17:30:16Z",
+      "k": "2026-12-30T17:30:16Z"
+    },
+    {
+      "id": "un_en-1627b754ec7f",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-30T12:00:00Z",
+      "d": "2026-12-30",
+      "title": "Ebola outbreak surpasses 14,000 cases and 7,000 deaths in DR Congo",
+      "sum": "More than 14,000 confirmed Ebola cases and 7,184 deaths have been recorded across eight provinces of the Democratic Republic of the Congo (DRC) since the latest outbreak of the virus according to the Congolese health…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169090",
+      "seen": "2026-12-30T17:30:16Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "un_en-150a274c4578",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-30T12:00:00Z",
+      "d": "2026-12-30",
+      "title": "UN upholds commitment to Lebanon as peacekeeping force prepares to withdraw",
+      "sum": "The United Nations will continue to support Lebanon after the upcoming departure of its decades-long peacekeeping mission there, a senior official with the world body said in an end of year message.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169088",
+      "seen": "2026-12-30T17:30:16Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "un_en-13a88948f06a",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-30T12:00:00Z",
+      "d": "2026-12-30",
+      "title": "UN agencies assist 240 people rescued off southern Thailand amid trafficking concerns",
+      "sum": "Some 240 people who were recently found on several islands off southern Thailand amid concerns that some may have been trafficked are receiving support from two UN agencies.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169089",
+      "seen": "2026-12-30T17:30:16Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "we-a462b2f74c96",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-30",
+      "title": "The bodies of the last people reported missing after a four-story building collapsed two days ago in Leverkusen, North Rhine-Westphalia, Germany, are found under debris, bringing the final death toll to eight. A resident is suspected of causing an explosion before the collapse.",
       "url": "https://www.euronews.com/2026/12/30/german-building-collapse-death-toll-rises-to-eight-police-in-leverkusen-say",
       "via": [
         [
@@ -462,7 +730,7 @@
       "k": "2026-12-29T12:00:00Z"
     },
     {
-      "id": "we-7eee1f5783af",
+      "id": "we-9646f27e72e0",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -471,7 +739,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-29",
-      "title": "The Federal Aviation Administration scales back its ban on airlines traveling to and from Cuba following U.S. strikes a day earlier.",
+      "title": "The U.S. Federal Aviation Administration scales back its ban on airlines traveling to and from Cuba following U.S. strikes a day earlier.",
       "url": "https://www.miamiherald.com/news/business/article318773303.html",
       "via": [
         [
@@ -482,6 +750,26 @@
       "topic": "Operation Southern Spear · 2026 United States fuel blockade on Cuba · 2026 United States attack on Cuba",
       "topic_url": "https://en.wikipedia.org/wiki/Operation_Southern_Spear",
       "seen": "2026-12-30T01:57:38Z",
+      "k": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "we-1158fa50d74c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-29",
+      "title": "Brazilian football player Diógenes, his 11-month-old son, his mother, and the child's nanny are killed in a speedboat accident off Armação dos Búzios, Rio de Janeiro, Brazil. Rescuers recover 25 survivors, most with minor injuries.",
+      "url": "https://www.afp.com/en/santos-goalkeeper-diogenes-and-baby-son-among-four-killed-speedboat-accident",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/santos-goalkeeper-diogenes-and-baby-son-among-four-killed-speedboat-accident"
+        ]
+      ],
+      "seen": "2026-12-30T17:30:16Z",
       "k": "2026-12-29T12:00:00Z"
     },
     {
@@ -546,6 +834,21 @@
       "k": "2026-12-29T12:00:00Z"
     },
     {
+      "id": "un_en-5dfe900b76ad",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-29T12:00:00Z",
+      "d": "2026-12-29",
+      "title": "World News in Brief: More people displaced in Yemen, ‘dire’ conditions in rain-hit Gaza, WHO reports funding crisis",
+      "sum": "The number of people displaced across Yemen since the beginning of August has risen to more than 450,000, an increase of over 53,000 in the past three weeks, according to the UN migration agency (IOM).",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169087",
+      "seen": "2026-12-30T17:30:16Z",
+      "k": "2026-12-29T12:00:00Z"
+    },
+    {
       "id": "un_en-2af467eb67dd",
       "src": "un_en",
       "lang": "en",
@@ -558,6 +861,23 @@
       "sum": "The “force of law must prevail over the law of force.” That’s what the UN Secretary-General António Guterres told the Security Council on Tuesday as it held an emergency debate on the missile attack by the United States…",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169085",
       "seen": "2026-12-29T17:46:34Z",
+      "k": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "mkt-day-e4f5b0098354",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-29",
+      "title": "市场一览（12 月 29 日收盘）：标普 500 7,393（−0.3%）；纳斯达克 24,936（−0.6%）；欧洲斯托克 50 6,308（+0.2%）；上证指数 3,584（+0.6%）；恒生指数 22,724（+1.0%）；日经 225 61,060（+0.5%）；KOSPI 5,238（+1.9%）；黄金 $3,516（−1.2%）；布伦特原油 $93.05（+1.1%）；澳元 0.6473 美元（−0.52%）；美元 / 人民币 6.6621；美国 10 年期国债 5.07%（+3 基点）",
+      "title_en": "Markets at the close (29 Dec): S&P 500 7,393 (−0.3%); Nasdaq 24,936 (−0.6%); Euro Stoxx 50 6,308 (+0.2%); Shanghai Composite 3,584 (+0.6%); Hang Seng 22,724 (+1.0%); Nikkei 225 61,060 (+0.5%); KOSPI 5,238 (+1.9%); gold $3,516 (−1.2%); Brent $93.05 (+1.1%); AUD/USD 0.6473 (−0.52%); USD/CNY 6.6621; US 10-year yield 5.07% (+3 bp)",
+      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
+      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
+      "url": "stocks.html",
+      "seen": "2026-12-30T17:30:16Z",
       "k": "2026-12-29T12:00:00Z"
     },
     {
@@ -858,6 +1178,32 @@
       "k": "2026-12-28T12:00:00Z"
     },
     {
+      "id": "we-9f4f8d42be02",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-28",
+      "title": "Five people are killed after a Embraer 145 crashes near the Sam Mbakwe Airport, Owerri, Nigeria.",
+      "url": "https://punchng.com/just-in-owerri-aircraft-crash-death-toll-rises-to-four-one-survives/",
+      "via": [
+        [
+          "The Punch",
+          "https://punchng.com/just-in-owerri-aircraft-crash-death-toll-rises-to-four-one-survives/"
+        ],
+        [
+          "The Punch",
+          "https://punchng.com/breaking-sole-survivor-of-owerri-plane-crash-dies-says-keyamo/"
+        ]
+      ],
+      "topic": "2026 XEJet Embraer ERJ-145 crash",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_XEJet_Embraer_ERJ-145_crash",
+      "seen": "2026-12-29T13:42:16Z",
+      "k": "2026-12-28T12:00:00Z"
+    },
+    {
       "id": "we-6bb8dc652028",
       "src": "wiki_en",
       "lang": "en",
@@ -1008,28 +1354,6 @@
           "https://www.nessma.tv/en/world/actu/algeria-three-dead-and-22-injured-in-bus-rollover/613478"
         ]
       ],
-      "seen": "2026-12-29T13:42:16Z",
-      "k": "2026-12-28T12:00:00Z"
-    },
-    {
-      "id": "we-25d0bc0d1733",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-28",
-      "title": "Four occupants are killed and the remaining survivor is injured after a Embraer 145 crashes near the Sam Mbakwe Airport, Owerri, Nigeria.",
-      "url": "https://punchng.com/just-in-owerri-aircraft-crash-death-toll-rises-to-four-one-survives/",
-      "via": [
-        [
-          "The Punch",
-          "https://punchng.com/just-in-owerri-aircraft-crash-death-toll-rises-to-four-one-survives/"
-        ]
-      ],
-      "topic": "2026 XEJet Embraer ERJ-145 crash",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_XEJet_Embraer_ERJ-145_crash",
       "seen": "2026-12-29T13:42:16Z",
       "k": "2026-12-28T12:00:00Z"
     },
