@@ -173,7 +173,7 @@
   </label>
 </header>
 <script src="assets/tools.js?v=17"></script>
-<script src="assets/site.js?v=12"></script>
+<script src="assets/site.js?v=13"></script>
 <main>
   <h1 data-en="Gold and oil">黄金与石油</h1>
   <p class="sub" id="latest" data-en="Loading…">加载中…</p>
@@ -338,7 +338,7 @@
     <div class="stat-strip" id="ratioStats"></div>
     <div class="legend">
       <span><i style="background:var(--series-3)"></i><span data-en="Gold / Brent ratio">金油比</span></span>
-      <span><i class="dash" style="color:var(--muted)"></i><span data-en="1960–present median &amp; 25%–75% band">1960 起中位数与 25%–75% 区间</span></span>
+      <span><i class="dash" style="color:var(--muted)"></i><span data-en="1972–present median &amp; 25%–75% band (free-float gold)">1972 起中位数与 25%–75% 区间（黄金自由浮动后）</span></span>
     </div>
     <div class="chart-box"><canvas id="ratioChart"></canvas></div>
   </section>
@@ -350,16 +350,14 @@
     <p data-l="en"><b>Monthly prices (since 1960)</b> come from the World Bank's
     <a href="https://www.worldbank.org/en/research/commodity-markets" target="_blank" rel="noopener">Commodity Markets (Pink Sheet)</a>,
     updated early each month with the previous month's average: gold is the London price, crude oil is Brent and WTI spot.</p>
-    <p data-l="zh"><b>每日原油价格（1986 年起）</b>采用美国能源信息署（EIA）同源现货数据，经圣路易斯联储
+    <p data-l="zh"><b>每日原油价格</b>采用美国能源信息署（EIA）同源现货数据，经圣路易斯联储
     <a href="https://fred.stlouisfed.org/series/DCOILBRENTEU" target="_blank" rel="noopener">FRED</a>
-    （<code>DCOILBRENTEU</code> / <code>DCOILWTICO</code>）获取，通常每周发布至上一周。<b>每日金价</b>来自
-    <a href="https://gold-api.com" target="_blank" rel="noopener">gold-api.com</a> 的现货价，每天自动记一次，从 2026 年 11 月 13 日开始积累，
-    所以更早的金价只有月平均价。<b>扣除美国通胀</b>采用 <code>data/longrun/cpi.csv</code> 中的美国季度 CPI 指数（1913 年起）将美元价格折算至最新季度购买力。</p>
-    <p data-l="en"><b>Daily oil prices (since 1986)</b> use EIA spot series mirrored via St. Louis Fed
+    （<code>DCOILBRENTEU</code> 1987-05-20 起 / <code>DCOILWTICO</code> 1986-01-02 起）获取，通常每周发布至上一周；2020 年 4 月 20 日 WTI 曾因期货交割挤仓跌至 −US$36.98/桶。<b>每日金价</b>来自
+    <a href="https://gold-api.com" target="_blank" rel="noopener">gold-api.com</a> 的现货价，工作日自动记一次（跳过主要休市日），从 2026 年 11 月 13 日开始积累。<b>扣除美国通胀</b>采用 <code>data/longrun/cpi.csv</code> 中的美国季度 CPI（1913 年起）将美元价格折算至最新季度购买力；切到非美元时仅按当期名义汇率折算，不等于当地 CPI 购买力。<b>金油比</b>分位基准自 1972 年起算，以剔除布雷顿森林体系 $35/盎司固定金价时代的影响。驱动因素上，黄金除实际利率（TIPS）外还受央行购金与 ETF 资金流影响；原油期货存在升水/贴水（contango/backwardation）展期损耗，成品油价还受裂解价差与消费税影响。</p>
+    <p data-l="en"><b>Daily oil prices</b> use EIA spot series mirrored via St. Louis Fed
     <a href="https://fred.stlouisfed.org/series/DCOILBRENTEU" target="_blank" rel="noopener">FRED</a>
-    (<code>DCOILBRENTEU</code> / <code>DCOILWTICO</code>), usually published weekly through the previous week. <b>Daily gold prices</b> are the spot price from
-    <a href="https://gold-api.com" target="_blank" rel="noopener">gold-api.com</a>, recorded automatically once a day since 13 November 2026,
-    so earlier gold prices are monthly averages only. <b>Inflation-adjusted (real)</b> prices deflate USD figures using the quarterly US CPI index (since 1913) to latest-quarter purchasing power.</p>
+    (<code>DCOILBRENTEU</code> from 1987-05-20 / <code>DCOILWTICO</code> from 1986-01-02), usually published weekly through the previous week; WTI briefly settled at −US$36.98/bbl on 20 Apr 2020. <b>Daily gold prices</b> are spot prices from
+    <a href="https://gold-api.com" target="_blank" rel="noopener">gold-api.com</a>, recorded on business days (excluding major holidays) since 13 Nov 2026. <b>Inflation-adjusted (real)</b> prices deflate USD figures by quarterly US CPI (since 1913); when viewing AUD/CNY/EUR it converts using the nominal FX rate rather than local CPI. The <b>gold/oil ratio</b> baseline starts in 1972 to exclude Bretton Woods' fixed $35/oz gold era. Beyond TIPS real yields, gold is also driven by central-bank buying and ETF flows; oil futures involve contango/backwardation roll yield, and pump prices depend on crack spreads and fuel excise.</p>
     <p data-l="zh"><b>换算成其他货币</b>：每日价格用欧洲央行 (ECB) 当天的参考汇率，月平均价用国际清算银行 (BIS) 的月平均汇率。
     这是"国际价格折算成本地货币"，不是当地市场的实际成交价：例如中国国内金价（上海黄金交易所）常有几美元到几十美元的溢价或折价，
     澳洲、欧洲的金店零售价还要加上加工费和税。1 盎司（金衡盎司）= 31.1035 克；1 桶 = 158.987 升（这是原油价，不是加油站的汽油价）。</p>
@@ -378,7 +376,7 @@
 <script src="assets/apply_lang.js?v=1"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="assets/watchlist.js?v=2"></script>
-<script src="assets/pages/commodities.js?v=5"></script>
+<script src="assets/watchlist.js?v=3"></script>
+<script src="assets/pages/commodities.js?v=6"></script>
 </body>
 </html>

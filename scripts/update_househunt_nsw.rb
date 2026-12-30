@@ -172,7 +172,10 @@ def lga_key(s)
 end
 
 step("新州犯罪统计") do
-  raise "区域名单没有准备好" if NSW_SUBURBS.empty?
+  if NSW_SUBURBS.empty?
+    warn "新州犯罪统计：跳过（前置的区域名单未准备好），保留现有数据"
+    next
+  end
   stamp = last_modified(BOCSAR_URL)
   old = (JSON.parse(File.read(NSW_CRIME_FILE)) rescue nil)
   if old && stamp.nil?

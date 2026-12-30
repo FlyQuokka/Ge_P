@@ -131,7 +131,7 @@ function series(y) {
   let ser = null;
   if (y === REAL) {
     const m0 = sh.m0, pts = sh.r.map((v, k) => [A.dayOf(monthAdd(m0, k) + "-15"), v]);
-    ser = A.makeSeries(y, pts, { step: 30.4 });
+    ser = A.makeSeries(y, pts, { mode: "log", step: 30.4 });
   } else {
     const w = D.wk.symbols[y];
     if (!w) return null;

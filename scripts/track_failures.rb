@@ -21,8 +21,8 @@ OUTAGE_PAUSES = [
     "reason" => "ABS 官方预防性停机维护（HTTP 503），公告预计 2027-01-04 恢复" },
   { "pattern" => /\bdata\.gov\.au HTTP 503\b/, "until" => "2027-01-05",
     "reason" => "data.gov.au 官方预防性停机维护（HTTP 503），公告预计 2027-01-04 恢复" },
-  { "pattern" => /\bstats\.bis\.org HTTP 503\b/, "until" => "2027-01-02",
-    "reason" => "BIS 数据接口临时宕机（HTTP 503，all pods are down）" }
+  { "pattern" => /\bstats\.bis\.org HTTP 503\b/, "until" => "2027-01-05",
+    "reason" => "BIS 数据接口假期宕机（HTTP 503，all pods are down）" }
 ]
 SOURCES = {
   "monthly"     => "月度房价（realestate.com.au）",

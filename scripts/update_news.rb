@@ -290,11 +290,11 @@ FEEDS = [
   ["rba", "AU", "https://www.rba.gov.au/rss/rss-cb-media-releases.xml", /Monetary Policy Decision/i, nil],
   ["fed", "US", "https://www.federalreserve.gov/feeds/press_monetary.xml", /FOMC statement/i, nil],
   ["ecb", "EA", "https://www.ecb.europa.eu/rss/press.html", /Monetary policy decisions/i, nil],
-  ["boj", "JP", "https://www.boj.or.jp/en/rss/whatsnew.xml", /Statement on Monetary Policy/i,
+  ["boj", "JP", "https://www.boj.or.jp/en/rss/whatsnew.xml", /\A(?!\(Reference\)).*(?:Statement on Monetary Policy|Change in the Guideline for Money Market Operations)/i,
    ->(title, link) { link =~ %r{/(mopo|about/press|announcements/release_\d{4}/rel)} || title =~ /monetary policy|policy board|governor|tankan|outlook for economic/i }],
   ["snb", "CH", "https://www.snb.ch/public/en/rss/pressrel", /monetary policy assessment/i, nil],
   ["boe", "GB", "https://www.bankofengland.co.uk/rss/news", /Bank Rate|Monetary Policy Summary/i, nil],
-  ["boc", "CA", "https://www.bankofcanada.ca/content_type/press-releases/feed/", /target for the overnight rate|policy interest rate/i, nil],
+  ["boc", "CA", "https://www.bankofcanada.ca/content_type/press-releases/feed/", /target for the overnight rate|(?:raises|lowers|cuts|holds|maintains|increases|reduces|keeps).*policy (?:interest )?rate/i, nil],
   ["rbnz", "NZ", "https://www.rbnz.govt.nz/feeds/news", /Official Cash Rate|\bOCR\b/i, nil],
   ["bis", nil, "https://www.bis.org/doclist/cbspeeches.rss", nil, nil]
 ]
@@ -327,8 +327,8 @@ def feed_items(key, bank, url, dec_re, keep)
       title = "#{who}: #{title}" unless who.empty? || who.length > 80 || title.include?(who)
     end
     ds = xml_field(it, "pubDate", "dc:date", "published", "updated").to_s.strip
-    # 纯日期（YYYY-MM-DD）或 BIS 零点占位时间不强行当作精确 UTC 时刻，避免非 UTC 主机跨日偏移或页面显示假的 08:00
-    if ds =~ /\A(\d{4}-\d{2}-\d{2})\z/ || (key == "bis" && ds =~ /\A(\d{4}-\d{2}-\d{2})T00:00:00(?:\.0+)?(?:Z|[+-]00:00)?\z/)
+    # 纯日期（YYYY-MM-DD）或 BIS/ECB 零点占位时间不强行当作精确 UTC 时刻，避免非 UTC 主机跨日偏移或页面显示假的 08:00
+    if ds =~ /\A(\d{4}-\d{2}-\d{2})\z/ || (%w[bis ecb].include?(key) && ds =~ /\A(\d{4}-\d{2}-\d{2})T00:00:00(?:\.0+)?(?:Z|[+-]00:00)?\z/)
       t = nil
       d = $1
     else
@@ -373,7 +373,7 @@ def geo_feed_items(key, lang, url, base_cats)
     link  = CGI.unescapeHTML(link.to_s.strip).sub(%r{\Ahttp://}i, "https://")
     next if title.empty? || link !~ %r{\Ahttps://}i
     ds = xml_field(it, "pubDate", "dc:date", "published", "updated").to_s.strip
-    if ds =~ /\A(\d{4}-\d{2}-\d{2})\z/   # 只有日期：不当作精确时刻
+    if ds =~ /\A(\d{4}-\d{2}-\d{2})\z/ || (key == "wto" && ds =~ /\A(\d{4}-\d{2}-\d{2})T00:00:00(?:\.0+)?(?:Z|[+-]00:00)?\z/)   # 只有日期或 WTO 零点占位：不当作精确时刻
       t = nil
       d = $1
     else

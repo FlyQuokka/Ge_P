@@ -398,7 +398,8 @@ function renderList() {
                                   : st.hiOnly || st.region !== "all" ? T("当前地区 / 高影响筛选下没有新闻。点「全球」或关掉「只看高影响」看看。", "No news with the current region / high-impact filter. Pick “Global” or turn off “High impact”.")
                                   : st.theme ? T("这个话题在当前条件下没有新闻。点「全部话题」或放宽时间范围看看。", "No news on this topic with the current filters. Pick “All topics” or a longer time range.")
                                   : st.q ? T("没有找到相关的新闻。换个词，或者把时间范围放宽一点。", "Nothing matches. Try another word or a longer time range.")
-                                  : moreInAll ? T("这几天没有央行消息；央行消息保留 45 天，点上面“全部”可以查看更早的利率决定。", "No central bank news in this window; central bank items are kept for 45 days — pick “All” above to see earlier decisions.")
+                                  : moreInAll ? T(st.cbKind === "speech" ? "这几天没有央行讲话；讲话保留 7 天，点上面“全部”可以查看更早的。" : "这几天没有央行消息；央行消息保留 45 天，点上面“全部”可以查看更早的利率决定。",
+                                                  st.cbKind === "speech" ? "No central bank speeches in this window; speeches are kept for 7 days — pick “All” above to see earlier ones." : "No central bank news in this window; central bank items are kept for 45 days — pick “All” above to see earlier decisions.")
                                               : T("这段时间里这一类没有新闻。把时间范围放宽一点看看。", "No news in this category for this period. Try a longer time range."))}</p>`;
   }
   $("list").innerHTML = h;

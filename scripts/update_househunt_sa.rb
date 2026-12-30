@@ -295,7 +295,10 @@ SA_CRIME_CATS = {
 SA_CRIME_KEYS = ["total"] + SA_CRIME_CATS.keys
 
 step("南澳犯罪统计") do
-  raise "区域名单没有准备好" if SA_SUBURBS.empty?
+  if SA_SUBURBS.empty?
+    warn "南澳犯罪统计：跳过（前置的区域名单未准备好），保留现有数据"
+    next
+  end
   pkg = sa_package("crime-statistics")
   # 每个财政年度一个文件（最新的一年只有前几个季度）。取最新的三个
   files = pkg["resources"].select { |r| r["name"].to_s =~ /\ACrime Statistics 20\d\d-\d\d/i && r["url"].to_s =~ /\.csv\z/i }

@@ -22,10 +22,10 @@ strata、洪水、山火等隐藏信息，并算贷款和印花税。
 Ge_P/                              ← 仓库根目录
 ├── index.html                     ← 首页：各种查询工具的集合（卡片按 assets/tools.js 生成，显示各工具的最新数字）
 ├── news.html                      ← 全球新闻：热点、政治、财经、各国央行利率决定，按时间排好，可搜索；只收允许转载的来源，每 3 小时更新（2026-12-12 加入）
-├── houseprices.html               ← 房价（2026-11-28 以前叫 index.html；页面、样式、图表都在这一个文件里）；标题旁「买房 / 租房」切换（2026-12-07 加入）
-├── commodities.html               ← 黄金与石油（同样是一个文件）
-├── househunt.html                 ← 找房助手（西澳 / 新州 / 维州 / 昆州 / 南澳 / 塔州，页面上方切换；同样是一个文件）；标题旁「买房 / 租房」切换（2026-12-07 加入）
-├── fengshui.html                  ← 风水（八字 + 紫微斗数支持全家多人、玄空飞星、梅花易数 + 峦头；2026-11-30 加入；同样是一个文件）
+├── houseprices.html               ← 房价（2026-11-28 以前叫 index.html；页面逻辑已拆至 assets/pages/houseprices*.js）；标题旁「买房 / 租房」切换（2026-12-07 加入）
+├── commodities.html               ← 黄金与石油（页面逻辑已拆至 assets/pages/commodities.js）
+├── househunt.html                 ← 找房助手（西澳 / 新州 / 维州 / 昆州 / 南澳 / 塔州，页面上方切换；逻辑在 assets/pages/househunt.js）；标题旁「买房 / 租房」切换（2026-12-07 加入）
+├── fengshui.html                  ← 风水（八字 + 紫微斗数支持全家多人、玄空飞星、梅花易数 + 峦头；2026-11-30 加入；逻辑在 assets/pages/fengshui.js）
 ├── mingli.html                    ← 命理：八字、紫微斗数、七政四余、西洋占星排盘，年 / 月 / 日运势四法对照，个人风水和找房候选（2026-12-02 加入）
 ├── fx.html                        ← 汇率助手：澳元 / 人民币 / 美元 / 欧元的短中长期趋势、参考价位、利差、央行议息和大事件（2026-12-03 加入）
 ├── rates.html                     ← 利率知识页：央行利率是什么、为什么升降、12 个央行几十年的利率（英国 1836 年起）配危机 / 通胀 / 衰退事件、和通胀 / 国债 / 房价的关系、加息降息周期、和你的关系（2026-12-09 加入）
@@ -52,9 +52,12 @@ Ge_P/                              ← 仓库根目录
 │   ├── fengshui.js                ← 风水模块：罗盘、磁偏角、坐向、玄空飞星、梅花易数、峦头分析、全家八字+紫微评分与分房建议，和找房页面的接口
 │   ├── au_address.js              ← 澳洲六州官方门牌地址、地块边界与整街门牌列表查询（风水页搜门牌、地图反查、反向找房第 3 级用，2026-12-01 加入；2026-12-10 起也查区界和区里有门牌的路，给反向找房第 2 级用）
 │   ├── reverse_hunt.js            ← 反向 AI 选房：按全家八字 + 紫微从城市立极点筛区 → 区内筛好街与峦头 → 街道精筛门牌号（2026-12-01 加入）
-│   ├── pages/                     ← 各页自己的程序（2026-12-10 网站防火墙起从 HTML 里搬出来，内容一字没改）：`index.js`、`houseprices.js`、`househunt.js`、`fengshui.js`、
-│   │                                `mingli.js` …… 每页一个同名文件；另有 `househunt_head.js`、`houseprices_head.js`（页面显示前先定买 / 租）、`houseprices_mode.js`、
-│   │                                `houseprices_lang.js`、`houseprices_suburbs.js`（房价页「各区房价走势」，2026-12-11 加入）。本文件里说「某页里的 XXX 函数 / 常量」，现在都在这个文件里
+│   ├── pages/                     ← 各页自己的程序（2026-12-10 网站防火墙起从 HTML 里搬出来）：`index.js`、`houseprices.js`、`househunt.js`、`fengshui.js`、
+│   │                                `mingli.js`、`commodities.js`、`fx.js`、`rates.js`、`bonds.js`、`stocks.js`、`compare.js`、`news.js` 每页一个同名文件；另有 `househunt_head.js`、`houseprices_head.js`（页面显示前先定买 / 租）、`houseprices_mode.js`、
+│   │                                `houseprices_lang.js`、`houseprices_suburbs.js`（房价页「各区房价走势」，2026-12-11 加入）。
+│   ├── backup.js                  ← 首页「备份 / 恢复」本地数据弹窗（2026-12-16 加入）
+│   ├── tradedays.js               ← 各股市交易日与节假日工具（2026-12-16 加入）
+│   ├── watchlist.js               ← 跨页自选清单与价格提醒（2026-12-15 加入）
 │   ├── apply_lang.js              ← 每页标题栏后面那一句 `GEP.applyLang();`（以前直接写在 HTML 里）
 │   ├── floorplan.js               ← 平面公寓 / Unit 精准定位与户型图罗盘叠加模块：单元号识别、大楼四面正交轴线（含地块主边零网络回退）、本地户型图归北/屋心/阳台/入户门测量与飞星叠加、双立向对照与河图楼层五行（风水页用，2026-12-08 加入）
 │   └── favicon.svg                ← 网站图标
@@ -131,6 +134,8 @@ Ge_P/                              ← 仓库根目录
 │   ├── update_rent.rb             ← 更新房价页和找房页「租房」的数据（data/rent/：各州押金和租金数据、ABS 租金指数；由 Actions 运行，2026-12-07 加入）
 │   ├── update_bonds.rb            ← 更新国债页的数据（data/bonds/；由 Actions 运行，2026-12-09 加入）
 │   ├── update_rates.rb            ← 更新利率页的数据（data/rates/；由 Actions 运行，要排在 update_bonds.rb 之后，2026-12-09 加入）
+│   ├── update_stocks.rb           ← 更新股票页六个市场日 K、Shiller 标普月度与 BIS 政策利率（data/stocks/）
+│   ├── update_fundamentals.rb     ← 轮询 SEC EDGAR 财报与 ECB 汇率，计算基本面与估值（data/stocks/fundamentals.json）
 │   ├── update_news.rb             ← 更新新闻页的数据（data/news/：维基百科每天的要闻、各国央行官网 RSS、本站数据算的利率变动和大涨大跌；每 3 小时 + 每天一次，2026-12-12 加入）
 │   ├── site_guard.rb              ← 网站防火墙和个人信息守卫（2026-12-10 加入，见「网站防火墙和个人信息」一节）：fix / check / privacy / install-hooks
 │   ├── build_suburb_sa2.rb        ← 一次性生成 data/househunt/suburb_sa2.json（区 → 统计区对照，手动运行，约 5 分钟）
@@ -1904,3 +1909,10 @@ ruby scripts/update_longrun.rb
 - 2026-11-14（晚）：找房页加入犯罪率（按警区）和学校（距离、目标学校）、区域对比表、两个地图图层；
   `update_househunt.rb` 增加第 3–5 步和 4 个数据文件；另做了本地测试页 `states_test.html` 评估推广到其他州。当天已上传 GitHub（`states_test.html` 除外，只在本地）；4 个新数据文件由自动任务在 GitHub 上生成，运行成功。
 - 2026-12-09：找房页「④ 贷款和买房成本」加了持有成本（市政费、水费、strata 费、房屋保险、维修，不自住时西澳 land tax）和「买房和租类似的房子比」（见第 ⑧ 部分「贷款计算」）。当天上传（d794ab3），线上测过中文、英文、手机 375px、候选房源「详细计算」（Booragoon：带入「不是 strata」和区租金 $775/周），没有报错；测试时补了两处（没填房价时「Strata 费」一行没藏起来；用候选房源填的每季度 strata 费）。
+- 2026-12-15 至 2026-12-23：上线 TradingView 风格界面升级、新闻终端 2.0、跨页自选清单与备份/恢复弹窗（`861fdd6` 风水命理 1–3 轮、`cb5055c` 第 4 轮、`6847a7d` 第 5 轮、`6d4e7f5` 多资产走势对比、`81a997f` EIA 改接 FRED 镜像与 WA 押金 zip 延迟容忍、`a0408d2` 黄金石油与汇率真实价/利差/RSI 升级）。
+- 2026-12-26（早，`b4c57d7`）：排查线上更新连续失败为 ABS、data.gov.au、`stats.bis.org` 三家官网 `HTTP 503` 停机；补齐各脚本 `RUNNER_TEMP/ge_p_err_<key>.txt` 主机+状态码日志，并在 `track_failures.rb` 增加透明的 `OUTAGE_PAUSES` 暂缓报警规则（不改 `last_success`，ABS/data.gov.au 至 2027-01-05、BIS 至 2027-01-02）。
+- 2026-12-30（补充）：排查 12-27 至 12-30 凌晨 `Update house price data` 仍在 `Report failures` 报错的唯一原因——其余 11 个 `503` 数据源已正常进入 `paused_until` 静默维护态，唯独 `update_househunt_qld.rb` 第 1 步「昆州区域名单」因 `geo.abs.gov.au HTTP 503` 失败导致 `QLD_SUBURBS` 为空后，第 4 步「昆州犯罪统计」又抛出了无 HTTP 状态码的级联错误，阻断了 `track_failures.rb` 的全子项 503 匹配。已在 QLD/NSW/VIC/SA 四个找房脚本中改为前置区域名单为空时跳过级联报错（保留第 1 步真实根因），并将仍处假期停机的 BIS 暂缓期对齐至 `2027-01-05`（节后首个工作日次日）。
+- 2026-12-26（午，全站五路审计与金融内容更新）：
+  - **CI 与守卫**：`update-data.yml` 加 `timeout-minutes: 45`；`site_guard.rb` 加跨页 `?v=` 一致性检查与 `window.eval` 检测；同步全部 HTML 的 `fx.js`/`watchlist.js` 等 `?v=`。
+  - **数据脚本与事件**：`update_fx.rb` 过滤 FOMC 无利率决议策略会议（移除 2027-10-27）并仅在抓取成功时更新 `calendar.json` 时间戳；`update_news.rb` 扩展 BoJ（`Change in the Guideline`）与 BoC 加息识别并剥离 ECB/WTO 零点假时间；`update_commodities.rb` 跳过 12/25 与 1/1 休市日并清除 `2026-12-25` 脏点；`update_rates.rb` 用 `data/bonds/monthly.csv` 前向补齐 OECD 滞后月（CN/JP/AU/DE/GB/US）；`update_fundamentals.rb` 防拆股混算（修复 NFLX `eps0: -11.61`）并限制 `eq_end` 滞后；`data/stocks/list.json` 修正 `^IXIC` 映射至 `NASDAQ:IXIC`；更新 `data/longrun/events.json`、`data/rates/events.json`、`data/fx/events.json`、`data/news/macro_calendar.json`（纳入 2024-09 欧洲央行 15bp 走廊、2025-03 澳储行货币政策委员会、2025-12 美联储结束 QT 启动 RMPs、2026-05 澳洲负扣税/CGT 立法、2026-11 中国隔夜逆回购主锚、2026-12 美联储/欧央行/日本央行加息及 ABS 完整月度 CPI）。
+  - **前端计算与金融口径**：修复 `fx.js` `trendAt` 随机游走标准差（`zSlope` 原偏大 ~2.1×）与 ECB 2024-09 假 −75bp 切换；修复 `commodities.js` 黄金日线 `1/24` 缓冲丢点、负值符号、布伦特−WTI 1987 基准与金油比 1972 自由浮动基准；`site.js` 行情条显示美联储区间、`index.js` 识别 `paused_until` 维护态并防 FX 空值崩溃；`bonds.js` 从 IMF 发布年份推算 `Y0`（防 2027-01-01 误标预测为实际值）、欧元区利差不再被意大利滞后截断、中国 10Y 创新低提示、QT 结束与 RMPs 区分；`rates.js` 更新 2026 政策锚与时代描述；`stocks.js`/`analog.js`/`compare.js` 修复 `baseRate`/`randomBaseline` 丢弃 1871–1986 历史、`SPX-REAL` 波动率、`opt.amp` 负分、`rsi` 平盘、`psar` 边界、`avwap` 零成交量、28 信号文案并补充幸存者偏差/多重检验/DAX 全收益/分拆说明；`houseprices.js` 拆分 ABS 与 PropTrack 口径显示不再硬连线；`househunt.js` 首次置业优惠绑定自住、修复新州空地递减公式与南澳取整、补充 5% 首付/Help to Buy 与 2026 预算负扣税/CGT 立法及跨州 land tax 提醒并转义 `c.id`；`reverse_hunt.js`/`fengshui.js`/`mingli.js` 打通 `familyWeight`、`useChartFlip` 与风水手动朝向覆盖。

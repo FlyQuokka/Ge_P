@@ -132,8 +132,9 @@ step("美联储议息日程") do
   html.split(/<h4><a id="\d+">/).each do |part|
     year = part[/\A(\d{4}) FOMC Meetings/, 1] or next
     next if year.to_i < today.year
-    part.scan(/fomc-meeting__month[^>]*>\s*<strong>([^<]+)<\/strong>.*?fomc-meeting__date[^>]*>([^<]+)</m).each do |mon_s, day_s|
+    part.scan(/<div class="row fomc-meeting">.*?fomc-meeting__month[^>]*>\s*<strong>([^<]+)<\/strong>.*?fomc-meeting__date[^>]*>([^<]+)<(.*?)<\/div>\s*<\/div>/m).each do |mon_s, day_s, rest|
       next if day_s =~ /notation|unscheduled/i
+      next if rest =~ /strategy meeting/i
       mon_name = mon_s.split("/").last                # "Apr/May" → "May"
       day = day_s.gsub("*", "").split("-").last.to_i  # "30-1" → 1；"16-17*" → 17
       mon = month_no.(mon_name) or next
@@ -179,9 +180,11 @@ out = []
 end
 out.uniq! { |e| [e["bank"], e["date"]] }
 out.sort_by! { |e| [e["utc"], e["bank"]] }
+old_cal_json = (JSON.parse(File.read(cal_file)) rescue {})
+updated_stamp = %w[RBA Fed ECB].any? { |b| events[b] } ? Time.now.utc.iso8601 : (old_cal_json["updated"] || Time.now.utc.iso8601)
 File.write(cal_file, JSON.pretty_generate({
-  "updated" => Time.now.utc.iso8601,
-  "note" => "央行议息决定的公布时间（UTC）。RBA、Fed、ECB 来自各自官网的会议日程；PBOC 是 LPR，按每月 20 日推算（approx）。",
+  "updated" => updated_stamp,
+  "note" => "央行议息决定的公布时间（UTC）。RBA、Fed（不含无利率决议的策略会议）、ECB 来自各自官网的会议日程；PBOC 是 LPR，按每月 20 日推算（approx）。",
   "events" => out
 }) + "\n")
 puts "议息日程：" + %w[RBA Fed ECB PBOC].map { |b| "#{b} #{out.count { |e| e['bank'] == b }} 次" }.join("，")

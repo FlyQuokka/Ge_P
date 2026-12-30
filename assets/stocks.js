@@ -122,7 +122,7 @@
       const d = c[i] - c[i - 1], g = d > 0 ? d : 0, l = d < 0 ? -d : 0;
       if (i <= n) { ag += g; al += l; if (i < n) continue; ag /= n; al /= n; }
       else { ag = (ag * (n - 1) + g) / n; al = (al * (n - 1) + l) / n; }
-      out[i] = al === 0 ? 100 : 100 - 100 / (1 + ag / al);
+      out[i] = al === 0 ? (ag === 0 ? 50 : 100) : 100 - 100 / (1 + ag / al);
     }
     return out;
   }
@@ -207,7 +207,7 @@
     }
     const A = (n) => { const x = sum(bp, n), y = sum(tr, n); return x.map((v, i) => v == null || !y[i] ? null : v / y[i]); };
     const r1 = A(a), r2 = A(m), r3 = A(s);
-    return r1.map((v, i) => v == null || r3[i] == null ? null : 100 * (4 * v + 2 * r2[i] + r3[i]) / 7);
+    return r1.map((v, i) => v == null || r2[i] == null || r3[i] == null ? null : 100 * (4 * v + 2 * r2[i] + r3[i]) / 7);
   }
   function vwma(b, n = 20) {
     const pv = sum(b.c.map((c, i) => c * b.v[i]), n), vv = sum(b.v, n);
@@ -237,11 +237,11 @@
       sar = sar + af * (ep - sar);
       if (up) {
         sar = Math.min(sar, b.l[i - 1], i > 1 ? b.l[i - 2] : b.l[i - 1]);
-        if (b.l[i] < sar) { up = false; sar = ep; ep = b.l[i]; af = step; }
+        if (b.l[i] < sar) { up = false; sar = Math.max(ep, b.h[i], b.h[i - 1]); ep = b.l[i]; af = step; }
         else if (b.h[i] > ep) { ep = b.h[i]; af = Math.min(max, af + step); }
       } else {
         sar = Math.max(sar, b.h[i - 1], i > 1 ? b.h[i - 2] : b.h[i - 1]);
-        if (b.h[i] > sar) { up = true; sar = ep; ep = b.h[i]; af = step; }
+        if (b.h[i] > sar) { up = true; sar = Math.min(ep, b.l[i], b.l[i - 1]); ep = b.l[i]; af = step; }
         else if (b.l[i] < ep) { ep = b.l[i]; af = Math.min(max, af + step); }
       }
       out[i] = sar; dir[i] = up ? 1 : -1;

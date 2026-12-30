@@ -226,7 +226,10 @@ def each_xlsx_row(path, sheet, strings)
 end
 
 step("维州犯罪统计") do
-  raise "区域名单没有准备好" if VIC_SUBURBS.empty?
+  if VIC_SUBURBS.empty?
+    warn "维州犯罪统计：跳过（前置的区域名单未准备好），保留现有数据"
+    next
+  end
   url = csa_latest
   old = (JSON.parse(File.read(VIC_CRIME_FILE)) rescue nil)
   head, rows = csv_table(download(VIC_ERP) || raise("下载估计人口失败"))

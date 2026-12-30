@@ -161,9 +161,9 @@ function convert(kind, o, cur = state.currency, useReal = state.real) {
   return usd * r * unitFactor(kind);
 }
 function fmtMoney(v, cur = state.currency) {
-  if (v == null) return "—";
-  const digits = v >= 1000 ? 0 : v >= 10 ? 2 : 3;
-  return CUR[cur].sym + v.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  if (v == null || !isFinite(v)) return "—";
+  const a = Math.abs(v), digits = a >= 1000 ? 0 : a >= 10 ? 2 : 3;
+  return (v < 0 ? "−" : "") + CUR[cur].sym + a.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 function pct(p) {
   if (p == null || !isFinite(p)) return "—";
@@ -504,7 +504,7 @@ function renderCharts() {
   };
   const toSetFull = item => {
     const mPts = series[item].monthly, dPts = series[item].daily;
-    const useDaily = state.years > 0 && state.years <= 5 && dPts.length && item !== "gold";
+    const useDaily = state.years > 0 && state.years <= 5 && dPts.length;
     const raw = useDaily
       ? mPts.filter(o => o.x < dPts[0].x).concat(dPts)
       : mPts.concat(dPts.filter(o => !mPts.length || o.x > last(mPts).x + 1 / 24));
@@ -575,6 +575,10 @@ function renderCharts() {
   const wtiDailyMap = new Map(series.wti.daily.map(o => [o.p, o.v]));
   const spreadHist = series.brent.daily.map(o => { const w = wtiDailyMap.get(o.p); return w != null ? o.v - w : null; }).filter(v => v != null);
   const spreadPts = spreadSrc.map(o => { const w = wtiMap.get(o.p); return w != null ? { x: o.x, p: o.p, y: o.v - w } : null; }).filter(o => o && o.x >= start);
+  if (!useDaily && series.brent.monthly.length) {
+    const cutX = last(series.brent.monthly).x + 1 / 24;
+    series.brent.daily.forEach(o => { const w = wtiDailyMap.get(o.p); if (w != null && o.x > cutX && o.x >= start) spreadPts.push({ x: o.x, p: o.p, y: o.v - w }); });
+  }
   const spEndX = spreadPts.length ? last(spreadPts).x + 0.02 : start + 1;
   const spRefs = [{ label: "0", rawColor: css("--axis") || "#888", width: 1, dash: [4, 4], ref: true, points: [{ x: start, p: "", y: 0 }, { x: spEndX, p: "", y: 0 }] }];
   const spStats = document.getElementById("spreadStats");
@@ -582,10 +586,10 @@ function renderCharts() {
     const latestSp = last(spreadPts), vals = spreadPts.map(o => o.y);
     const med = quant(spreadHist, 0.5), rk = pctRank(spreadHist, latestSp.y);
     const mn = Math.min(...vals), mx = Math.max(...vals);
-    const fmtSp = v => (v > 0 ? "+" : "") + "US$" + v.toFixed(2);
+    const fmtSp = v => (v > 0 ? "+" : v < 0 ? "−" : "") + "US$" + Math.abs(v).toFixed(2);
     spStats.innerHTML =
       `<span>${esc(T("最新", "Latest"))} <b>${fmtSp(latestSp.y)}</b> (${esc(periodLabel(latestSp.p))})</span>` +
-      `<span>${esc(T("1986 起中位数", "Median since 1986"))} <b>${fmtSp(med)}</b></span>` +
+      `<span>${esc(T("1987 起中位数", "Median since 1987"))} <b>${fmtSp(med)}</b></span>` +
       `<span>${esc(T("当前分位", "Percentile"))} <b>${rk != null ? Math.round(rk) + "%" : "—"}</b></span>` +
       `<span>${esc(T("区间低/高", "Range L/H"))} <b>${fmtSp(mn)} / ${fmtSp(mx)}</b></span>`;
   }
@@ -593,8 +597,8 @@ function renderCharts() {
     { start, linearOnly: true, value: v => (v > 0 ? "+" : "") + "US$" + v.toFixed(2) + T(" / 桶", " / bbl"), axis: v => (v > 0 ? "+" : "") + "$" + v.toFixed(0) });
 
   // 金油比：1960 起月度全历史分位与中位 / IQR 参考带
-  const brentMonthly = new Map(series.brent.monthly.map(o => [o.p, o.v]));
-  const ratioHist = series.gold.monthly.map(o => { const oil = brentMonthly.get(o.p); return oil ? o.v / oil : null; }).filter(v => v != null);
+  const brentMonthly = new Map(series.gold.monthly.length ? series.brent.monthly.map(o => [o.p, o.v]) : []);
+  const ratioHist = series.gold.monthly.filter(o => o.p >= "1972-01").map(o => { const oil = brentMonthly.get(o.p); return oil ? o.v / oil : null; }).filter(v => v != null);
   const goldPts = itemSeries("gold", start), brentPts = itemSeries("brent", start);
   const brentByP = new Map(brentPts.map(o => [o.p, o.v]));
   const brentDailyByP = new Map(series.brent.daily.map(o => [o.p, o.v]));
@@ -619,7 +623,7 @@ function renderCharts() {
     const latestR = last(ratio).y, rk = pctRank(ratioHist, latestR);
     rStats.innerHTML =
       `<span>${esc(T("最新", "Latest"))} <b>${latestR.toFixed(1)}</b> ${esc(T("桶/盎司", "bbl/oz"))}</span>` +
-      `<span>${esc(T("1960 起中位数", "Median since 1960"))} <b>${q50.toFixed(1)}</b></span>` +
+      `<span>${esc(T("1972 起中位数", "Median since 1972"))} <b>${q50.toFixed(1)}</b></span>` +
       `<span>${esc(T("25%–75% 区间", "IQR (25%–75%)"))} <b>${q25.toFixed(1)} – ${q75.toFixed(1)}</b></span>` +
       `<span>${esc(T("当前分位", "Percentile"))} <b>${rk != null ? Math.round(rk) + "%" : "—"}</b></span>`;
   }

@@ -132,9 +132,11 @@ function renderTiles() {
     const d1 = s.y1ago ? L.value - s.y1ago.value : null;
     const yrs = sinceYears(s, "hiSince", s.hi1y.date);
     const lowNow = s.min && s.min.date === L.date;
+    const low1y = !lowNow && s.min && s.lo1y && s.min.date === s.lo1y.date;
     let badge = "";
-    if (yrs >= 10) badge = `<span class="hot" title="${esc(T("近一年最高点", "Past-year high"))}">▲ ${esc(sinceShort(s, "hiSince", s.hi1y.date).replace(/[†‡]$/, ""))}</span>`;
+    if (yrs >= 10) badge = `<span class="hot">▲ ${esc(T("近一年最高：", "Past-year peak: ") + sinceShort(s, "hiSince", s.hi1y.date).replace(/[†‡]$/, ""))}</span>`;
     else if (lowNow) badge = `<span class="cool">▼ ${esc(T(`有数据以来最低（${yr(s.first)} 年起）`, `Record low (data since ${yr(s.first)})`))}</span>`;
+    else if (low1y) badge = `<span class="cool">▼ ${esc(T(`近一年创 ${yr(s.first)} 年来最低`, `Past-year low: record since ${yr(s.first)}`))}</span>`;
     return `<div class="card tile">
       <div class="label"><span>${esc(nm(c))}</span><small>${T("10 年期", "10-year")}</small></div>
       <div class="value">${pc(L.value)}</div>
@@ -355,28 +357,37 @@ function renderTrend() {
 // ============================================================
 function renderSpreads() {
   document.querySelectorAll("#spRange button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.v) === state.spRange));
+  const seriesFor = c => D.M.keys.filter(m => mval(c + "10m", m) != null && mval("DE10m", m) != null).map(m => ({ p: m, v: mval(c + "10m", m) - mval("DE10m", m) }));
   const months = D.M.keys.filter(m => ["FR", "DE", "IT", "GR"].every(c => mval(c + "10m", m) != null));
-  const lastM = last(months);
-  const diff = (a, b) => months.map(m => ({ p: m, v: mval(a + "10m", m) - mval(b + "10m", m) }));
+  const frDeMs = D.M.keys.filter(m => mval("FR10m", m) != null && mval("DE10m", m) != null);
+  const lastM = last(frDeMs), lastAll = last(months);
   const pairs = [["FR", "DE", "--series-1", T("法国 − 德国", "France − Germany")], ["IT", "DE", "--series-2", T("意大利 − 德国", "Italy − Germany")], ["GR", "DE", "--series-3", T("希腊 − 德国", "Greece − Germany")]];
   const start = state.spRange ? periodX(lastM) - state.spRange : periodX(months[0]) - 0.05;
-  const sets = pairs.map(([a, b, col, lab]) => ({ label: lab, color: col, points: toPts(diff(a, b)).filter(o => o.x >= start), endLabel: nm(a) }));
+  const sets = pairs.map(([a, , col, lab]) => ({ label: lab, color: col, points: toPts(seriesFor(a)).filter(o => o.x >= start), endLabel: nm(a) }));
   $("spreadLegend").innerHTML = legendHtml(pairs.map(([, , c, l]) => [c, l + T("（百分点）", " (pts)")]));
   timeChart("spreadChart", sets, { start, value: v => pts(v), axis: v => v.toFixed(1), zero: true, endLabels: true });
-  // 法国从什么时候起高过希腊、意大利（月平均）
-  const streak = x => { let k = months.length - 1; if (!(mval("FR10m", months[k]) > mval(x + "10m", months[k]))) return null; while (k > 0 && mval("FR10m", months[k - 1]) > mval(x + "10m", months[k - 1])) k--; return months[k]; };
+  const streak = x => {
+    const ms = D.M.keys.filter(m => mval("FR10m", m) != null && mval(x + "10m", m) != null);
+    let k = ms.length - 1;
+    if (k < 0 || !(mval("FR10m", ms[k]) > mval(x + "10m", ms[k]))) return null;
+    while (k > 0 && mval("FR10m", ms[k - 1]) > mval(x + "10m", ms[k - 1])) k--;
+    return ms[k];
+  };
+  const lastOf = c => last(D.M.keys.filter(m => mval(c + "10m", m) != null));
   const sGR = streak("GR"), sIT = streak("IT");
-  const fr = mval("FR10m", lastM), de = mval("DE10m", lastM), it = mval("IT10m", lastM), gr = mval("GR10m", lastM);
-  let txt = T(`${when(lastM)}平均：法国 ${pc(fr)}，德国 ${pc(de)}，意大利 ${pc(it)}，希腊 ${pc(gr)}。法国比德国高 ${(fr - de).toFixed(2)} 个百分点。`,
-              `${when(lastM)} average: France ${pc(fr)}, Germany ${pc(de)}, Italy ${pc(it)}, Greece ${pc(gr)}. France pays ${(fr - de).toFixed(2)} pts more than Germany.`);
+  const fr = mval("FR10m", lastM), de = mval("DE10m", lastM), itM = lastOf("IT"), grM = lastOf("GR");
+  const it = mval("IT10m", itM), gr = mval("GR10m", grM);
+  let txt = T(`${when(lastM)}平均：法国 ${pc(fr)}，德国 ${pc(de)}（差 +${(fr - de).toFixed(2)} 百分点）；希腊 ${pc(gr)}（${when(grM)}），意大利 ${pc(it)}（${when(itM)}）。`,
+              `${when(lastM)} average: France ${pc(fr)}, Germany ${pc(de)} (+${(fr - de).toFixed(2)} pts); Greece ${pc(gr)} (${when(grM)}), Italy ${pc(it)} (${when(itM)}).`);
   txt += sGR ? T(`法国从 ${when(sGR)}起每个月都比希腊高；`, ` France has paid more than Greece every month since ${when(sGR)};`) : T("法国现在比希腊低；", " France currently pays less than Greece;");
   txt += sIT ? T(`从 ${when(sIT)}起比意大利高。`, ` and more than Italy since ${when(sIT)}.`) : T("比意大利低。", " and less than Italy.");
   $("spreadText").textContent = txt;
-  D.spread = { lastM, fr, de, it, gr, sGR, sIT };
-  $("spMonthHead").textContent = T(`${when(lastM)}平均`, `${when(lastM)} avg`);
+  D.spread = { lastM, fr, de, it, gr, sGR, sIT, lastAll };
+  $("spMonthHead").textContent = T(`${when(lastM)}平均（标注各最新月）`, `${when(lastM)} avg (row month shown)`);
   $("spreadTable").innerHTML = ["FR", "DE", "IT", "GR"].map(c => {
-    const v = mval(c + "10m", lastM);
-    return `<tr><td>${esc(nm(c))}</td><td>${pc(v)}</td><td>${c === "DE" ? "—" : pts(v - de, true)}</td><td>${c === "FR" ? "—" : pts(v - fr, true)}</td></tr>`;
+    const cm = lastOf(c), v = mval(c + "10m", cm);
+    const deAt = mval("DE10m", cm), frAt = mval("FR10m", cm);
+    return `<tr><td>${esc(nm(c))}${cm !== lastM ? ` <small class="muted">${esc(when(cm))}</small>` : ""}</td><td>${pc(v)}</td><td>${c === "DE" || deAt == null ? "—" : pts(v - deAt, true)}</td><td>${c === "FR" || frAt == null ? "—" : pts(v - frAt, true)}</td></tr>`;
   }).join("");
 }
 
@@ -506,10 +517,16 @@ function renderInflation() {
 // ============================================================
 //  政府债务（IMF）
 // ============================================================
-const Y0 = new Date().getFullYear() - 1;   // 最近一个完整的年份；之后是 IMF 的预测
+// 根据 IMF WEO 发布年份确定“最近一个完整实际年份”（例如 October 2026 → 2025，防止 2027-01-01 把 2026 预测误标为实际值）
+function fiscalY0() {
+  const src = D.F && D.F.sources && D.F.sources.debt || "";
+  const m = /\((\w+\s+)?(\d{4})\)/.exec(src);
+  return m ? Number(m[2]) - 1 : new Date().getFullYear() - 1;
+}
 const fv = (c, k, y) => { const d = D.F.data[c]; return d && d[k] && d[k][String(y)] != null ? d[k][String(y)] : null; };
 const interestShare = (c, y) => { const p = fv(c, "primary", y), b = fv(c, "balance", y), r = fv(c, "revenue", y); return p != null && b != null && r ? (p - b) / r * 100 : null; };
 function renderDebt() {
+  const Y0 = fiscalY0();
   $("dHead1").textContent = T(`债务 ${Y0}`, `Debt ${Y0}`);
   $("dHead2").textContent = T(`${Y0 + 1}（预测）`, `${Y0 + 1} (fcst)`);
   $("dHead3").textContent = T(`财政收支 ${Y0}`, `Budget balance ${Y0}`);
@@ -767,10 +784,10 @@ function renderHoldText() {
   const bojPctStr = bojPct == null ? "" : (bojPct > 0 ? "+" : bojPct < 0 ? "−" : "±") + Math.abs(bojPct) + "%";
   $("cbText").textContent = T(
     `美联储持有的美债从 ${when(f.pkT[0].slice(0, 7))}的 ${tn(f.pkT[2])} 万亿美元减到 ${when(f.loT[0].slice(0, 7))}的 ${tn(f.loT[2])} 万亿，少了约 ${((f.pkT[2] - f.loT[2]) / 1000).toFixed(1)} 万亿` +
-      (back ? `，之后又回升，最新（${when(f.now[0])}）是 ${tn(f.now[2])} 万亿。` : "。") +
+      (back ? `；2025 年 12 月 1 日正式停止缩表（QT）并启动短期国库券储备管理购买（RMPs，维持充足准备金的技术操作，不同于量化宽松 QE），最新（${when(f.now[0])}）为 ${tn(f.now[2])} 万亿。` : "。") +
       (b.pk && b.now ? `日本央行总资产从 ${when(b.pk[0])}的 ${Math.round(b.pk[1])} 万亿日元降到 ${when(b.now[0])}的 ${Math.round(b.now[1])} 万亿（${bojPctStr}）。` : ""),
     `Federal Reserve holdings of Treasuries fell from $${tn(f.pkT[2])}tn in ${when(f.pkT[0].slice(0, 7))} to $${tn(f.loT[2])}tn in ${when(f.loT[0].slice(0, 7))}, about $${((f.pkT[2] - f.loT[2]) / 1000).toFixed(1)}tn less` +
-      (back ? `, and have risen since — $${tn(f.now[2])}tn in the latest week (${when(f.now[0])}).` : ".") +
+      (back ? `; QT officially ended on 1 Dec 2025 and was followed by T-bill Reserve Management Purchases (RMPs — technical liquidity ops to keep reserves ample, not QE), bringing holdings to $${tn(f.now[2])}tn (${when(f.now[0])}).` : ".") +
       (b.pk && b.now ? ` Bank of Japan total assets fell from ¥${Math.round(b.pk[1])}tn in ${when(b.pk[0])} to ¥${Math.round(b.now[1])}tn in ${when(b.now[0])} (${bojPctStr}).` : ""));
 }
 
@@ -795,6 +812,9 @@ function renderFacts() {
   if (cn && cn.min && cn.min.date === cn.latest.date) add(T(
     `中国相反：10 年期 <b>${pc(cn.latest.value)}</b>，是 ${yr(cn.first)} 年有数据以来最低。`,
     `China is the opposite: its 10-year yield of <b>${pc(cn.latest.value)}</b> is the lowest since data began in ${yr(cn.first)}.`), "#now");
+  else if (cn && cn.min && cn.lo1y && cn.min.date === cn.lo1y.date) add(T(
+    `中国相反：10 年期最新 <b>${pc(cn.latest.value)}</b>，且在 ${esc(when(cn.lo1y.date))}创下 ${yr(cn.first)} 年有数据以来最低（<b>${pc(cn.lo1y.value)}</b>）。`,
+    `China is the opposite: its 10-year yield is <b>${pc(cn.latest.value)}</b>, and hit a record low since ${yr(cn.first)} of <b>${pc(cn.lo1y.value)}</b> on ${esc(when(cn.lo1y.date))}.`), "#now");
   else if (cn && cn.y1ago && cn.latest.value < cn.y1ago.value) add(T(
     `中国相反：10 年期 <b>${pc(cn.latest.value)}</b>，比一年前低 ${(cn.y1ago.value - cn.latest.value).toFixed(2)} 个百分点。`,
     `China is the opposite: its 10-year yield is <b>${pc(cn.latest.value)}</b>, ${(cn.y1ago.value - cn.latest.value).toFixed(2)} pts lower than a year ago.`), "#now");

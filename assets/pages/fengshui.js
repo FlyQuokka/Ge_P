@@ -2084,7 +2084,7 @@ async function runReverseStage1(scrollToIt) {
     const period = Number($("revPeriod").value) || FS.nowPeriod();
     const res = REV.rankSuburbs({
       suburbs: idx.all, state: orig.state, centerLat: orig.lat, centerLng: orig.lng,
-      maxDistKm, people: family.peopleForEval, period, main: mainKey()
+      maxDistKm, people: family.peopleForEval, period, main: mainKey(), familyWeight: st.familyWeight
     });
     revState = { stage1: { ...res, family, orig, period }, stage2: null, stage3: null, activeSubIdx: -1, activeStIdx: -1 };
     $("revStage2Box").hidden = true;
@@ -2188,7 +2188,7 @@ async function runReverseStage2(subEntry, subIdx = -1) {
     const direct = subIdx < 0 || !revState.stage1;
     const family = direct ? computeFamily() : revState.stage1.family;
     const period = Number($("revPeriod").value) || (revState.stage1 && revState.stage1.period) || FS.nowPeriod();
-    const profile = direct ? REV.buildFamilyProfile(family.peopleForEval, period, mainKey()) : revState.stage1.profile;
+    const profile = direct ? REV.buildFamilyProfile(family.peopleForEval, period, mainKey(), { familyWeight: st.familyWeight }) : revState.stage1.profile;
     if (direct) {
       const orig = resolveRevOrigin();
       revState.stage1 = { profile, family, orig, period, list: revState.stage1 ? revState.stage1.list : [] };

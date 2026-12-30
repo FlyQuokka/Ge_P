@@ -111,6 +111,7 @@ end
 
 def check
   errs = []
+  asset_versions = Hash.new { |h, k| h[k] = Hash.new { |h2, k2| h2[k2] = [] } }
   pages.each do |p|
     s = read_file(p)
     errs << "#{p}：缺少或不是最新的防火墙规则（跑 ruby scripts/site_guard.rb fix）" unless s.scan(CSP_RE).size == 1 && s.include?(CSP_META)
@@ -126,7 +127,15 @@ def check
       elsif !tag.include?(%(integrity="#{sri}")) || !tag.include?('crossorigin="anonymous"') then errs << "#{p}：#{url} 缺少完整性校验（跑 fix）"
       end
     end
-    s.scan(/(?:src|href)="((?:assets|data)\/[^"?#]+)/) { |m| errs << "#{p}：引用的文件不存在：#{m[0]}" unless File.exist?(File.join(ROOT, m[0])) }
+    s.scan(/(?:src|href)=["']((?:assets|data)\/[^"'?#]+)(?:\?v=([0-9]+))?/) do |m|
+      errs << "#{p}：引用的文件不存在：#{m[0]}" unless File.exist?(File.join(ROOT, m[0]))
+      asset_versions[m[0]][m[1] || "none"] << p if m[0].start_with?("assets/") && m[1]
+    end
+  end
+  asset_versions.each do |asset, by_v|
+    next if by_v.size <= 1
+    detail = by_v.map { |v, ps| "v=#{v} (#{ps.join(', ')})" }.join(" vs ")
+    errs << "跨页 ?v= 版本不一致：#{asset} -> #{detail}"
   end
   js, = Open3.capture2("git", "ls-files", "assets/*.js", "assets/**/*.js", chdir: ROOT)
   (js.split("\n") | Dir.glob("assets/**/*.js", base: ROOT)).uniq.each do |f|
@@ -134,7 +143,7 @@ def check
     src = read_file(f)
     src.each_line.with_index(1) do |l, i|
       next if l =~ /^\s*\/\//
-      errs << "#{f}:#{i}：用了 eval / new Function（会被防火墙拦住）" if l =~ /\beval\(|new Function\(/
+      errs << "#{f}:#{i}：用了 eval / new Function（会被防火墙拦住）" if l =~ /(?:^|[^.\w])eval\(|(?:window|globalThis|self)\.eval\(|new Function\(/
       errs << "#{f}:#{i}：在拼出来的 HTML 里写了 on…= 事件（会被拦住；改用 addEventListener）" if l =~ /<[a-z][^<>]*\son(click|error|load|change|input|submit|mouse\w+|key\w+|focus|blur)\s*=/i
       errs << "#{f}:#{i}：用了 setAttribute(\"on…\")（会被拦住；改用 addEventListener）" if l =~ /\.setAttribute\s*\(\s*["'`]on[a-z]+["'`]/i
       errs << "#{f}:#{i}：给 setTimeout/setInterval 传了字符串（会被防火墙拦住）" if l =~ /\b(?:setTimeout|setInterval)\s*\(\s*["'`]/

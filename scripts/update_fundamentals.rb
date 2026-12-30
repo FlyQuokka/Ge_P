@@ -85,7 +85,8 @@ def days(k)
 end
 
 # 到 e 为止 12 个月的数：有一整年的就用它；否则 = 上一个年报 + 今年累计 − 去年同期累计
-def twelve(by, e)
+# 尽量只用同一份报告（或相同拆股口径）里的数字，避免拆股前后跨报告混算（例如 NFLX 10 拆 1 导致 eps0 异常）
+def twelve(by, e, kind = nil)
   dur = by.keys.select { |k| k[0] }
   k = dur.find { |x| x[1] == e && (350..380).cover?(days(x)) }
   return by[k][0] if k
@@ -94,7 +95,21 @@ def twelve(by, e)
   st = Date.parse(ytd[0])
   fy = dur.find { |x| (350..380).cover?(days(x)) && ((Date.parse(x[1]) + 1) - st).to_i.abs <= 7 }
   pr = dur.find { |x| (days(x) - days(ytd)).abs <= 7 && ((Date.parse(e) - Date.parse(x[1])).to_i - 365).abs <= 10 }
-  fy && pr ? by[fy][0] + by[ytd][0] - by[pr][0] : nil
+  return nil unless fy && pr
+  # 对每股收益（EPS）做防拆股混算保护：如果 fy 与 ytd/pr 不是同一份报告且量级突变 > 3 倍，放弃跨期拼接
+  if kind == "eps"
+    fy_v, ytd_v, pr_v = by[fy][0], by[ytd][0], by[pr][0]
+    same_ytd_pr = by[ytd][3] == by[pr][3]
+    if !same_ytd_pr && pr_v.abs > 0.01 && ytd_v.abs > 0.01
+      ratio = (ytd_v / days(ytd)) / (pr_v / days(pr))
+      return nil if ratio.abs > 4 || ratio.abs < 0.25
+    end
+    if by[fy][3] != by[ytd][3] && fy_v.abs > 0.01 && ytd_v.abs > 0.01
+      ratio = (ytd_v / days(ytd)) / (fy_v / days(fy))
+      return nil if ratio.abs > 4 || ratio.abs < 0.25
+    end
+  end
+  by[fy][0] + by[ytd][0] - by[pr][0]
 end
 
 # 一年前那个对应的结束日期
@@ -111,20 +126,24 @@ def extract(docs)
   e = ends.find { |x| twelve(ni_by, x) }
   raise "算不出最近 12 个月的净利润" unless e
   e0 = year_before(ni_by, e)
-  quarterly = ni_by.any? { |k, v| v[1].start_with?("10-") && k[0] }
   src = ni_by.select { |k, _| k[1] == e && k[0] }.values.max_by { |v| v[2] }
+  quarterly = src[1].start_with?("10-")
   out = { "cur" => cur, "basis" => quarterly ? "ttm" : "fy", "end" => e, "form" => src[1], "filed" => src[2],
           "url" => "https://www.sec.gov/Archives/edgar/data/#{src[4]}/#{src[3].delete('-')}/#{src[3]}-index.htm",
-          "ni" => twelve(ni_by, e), "ni0" => e0 && twelve(ni_by, e0) }
+          "ni" => twelve(ni_by, e, "ni"), "ni0" => e0 && twelve(ni_by, e0, "ni") }
   %w[rev eps].each do |k|
     by, = series(docs, k, cur)
     next unless by
-    out[k] = twelve(by, e)
-    out["#{k}0"] = e0 && twelve(by, e0)
+    out[k] = twelve(by, e, k)
+    out["#{k}0"] = e0 && twelve(by, e0, k)
+  end
+  # 如果上年每股收益和净利润符号相反且上年盈利明显，多半是拆股混算，丢掉 eps0
+  if out["eps0"] && out["ni0"] && out["ni0"] > 0 && out["eps0"] < 0
+    out.delete("eps0")
   end
   eq_by, = series(docs, "eq", cur)
   if eq_by
-    k = eq_by.keys.select { |x| x[0].nil? && x[1] <= e }.max_by(&:last)
+    k = eq_by.keys.select { |x| x[0].nil? && x[1] <= e && (Date.parse(e) - Date.parse(x[1])).to_i <= 400 }.max_by(&:last)
     out["eq"], out["eq_end"] = eq_by[k][0], k[1] if k
   end
   %w[ni ni0 rev rev0 eq].each { |k| out[k] = out[k].round if out[k] }

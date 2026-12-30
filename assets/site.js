@@ -27,6 +27,7 @@
     "arrow-right": '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
     "check": '<path d="m5 12.5 4.2 4.2L19 7"/>',
     "alert": '<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 16.8v.2"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     "search": '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
     "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
     "moon": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
@@ -196,7 +197,10 @@
     by("US", "美债10年", "US 10Y"); by("AU", "澳债10年", "AU 10Y");
     const ar = rates && rates.areas || {};
     [["AU", "澳联储", "RBA"], ["US", "美联储", "Fed"]].forEach(([k, zh, en_]) => {
-      if (ar[k] && isFinite(ar[k].rate)) items.push({ zh, en: en_, v: nf(ar[k].rate, 2) + "%", chg: null, href: "rates.html" });
+      if (ar[k] && isFinite(ar[k].rate)) {
+        const rv = k === "US" ? `${nf(ar[k].rate - 0.125, 2)}–${nf(ar[k].rate + 0.125, 2)}%` : `${nf(ar[k].rate, 2)}%`;
+        items.push({ zh, en: en_, v: rv, chg: null, href: "rates.html" });
+      }
     });
     if (monthly) {
       let best = null;

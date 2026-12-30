@@ -521,7 +521,7 @@ function build(keep) {
     LG.push({ l: T("唐奇安", "Donchian"), c: C.amber, a: d.mid, x: i => [d.up[i], d.lo[i]] });
   }
   let avSeries = null, avData = null;
-  if (st.ind.avwap) {
+  if (st.ind.avwap && hasVol) {
     if (!CUR.av || CUR.av < time[0]) {   // 默认从最近一年的最低点开始
       let k = Math.max(0, n - (tf === "D" ? 250 : tf === "W" ? 52 : 12));
       for (let i = k; i < n; i++) if (b.l[i] < b.l[k]) k = i;
@@ -552,7 +552,7 @@ function build(keep) {
         vp.vol.forEach((v, k) => {
           const pLo = vp.lo + k * vp.size, pHi = pLo + vp.size, y1 = Y(pHi), y2 = Y(pLo);
           if (y1 == null || y2 == null) return;
-          const w = W * v / maxV, inVA = pLo >= vp.vaLo - 1e-9 && pHi <= vp.vaHi + 1e-9;
+          const w = W * v / maxV, tol = vp.size * 1e-6, inVA = pLo >= vp.vaLo - tol && pHi <= vp.vaHi + tol;
           ctx.fillStyle = inVA ? C.vpIn : C.vpOut;
           ctx.fillRect(size.width - w, Math.min(y1, y2) + 0.5, w, Math.max(1, Math.abs(y2 - y1) - 1));
         });
@@ -900,7 +900,7 @@ function renderSignals() {
       <div class="bt">${bt.n ? T(`过去 ${bt.n} 次，${HN[1][0]}后${word}的有 <b>${share(h)}</b>（平时 ${share(bs)}），平均 ${pctS(bt.mean, 1)}（平时 ${pctS(bt.baseMean, 1)}）→ `,
         `${bt.n} times before: ${word} ${HN[1][1]} later <b>${share(h)}</b> of the time (usually ${share(bs)}), average ${pctS(bt.mean, 1)} (usually ${pctS(bt.baseMean, 1)}) → `) : T("以前没出现过 → ", "never seen before → ")}<b>${vd[0]}</b></div>
     </li>`;
-  }).join("") : `<li class="none">${T(`最近 ${RECENT[tf]} 根 K 线里没有出现这 30 种信号中的任何一种。`, `None of the 30 signals fired on the last ${RECENT[tf]} bars.`)}</li>`;
+  }).join("") : `<li class="none">${T(`最近 ${RECENT[tf]} 根 K 线里没有出现这 ${S.SIGNALS.length} 种信号中的任何一种。`, `None of the ${S.SIGNALS.length} signals fired on the last ${RECENT[tf]} bars.`)}</li>`;
 
   // 全部信号的表
   const rows = all.map(s => ({ s, e: S.edgeOf(s.bt[mid], s.dir) })).sort((a, z) => (z.s.bt[mid].n >= 8) - (a.s.bt[mid].n >= 8) || (z.e ?? -9) - (a.e ?? -9));

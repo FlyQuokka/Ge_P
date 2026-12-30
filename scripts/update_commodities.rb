@@ -143,8 +143,8 @@ step("每日金价") do
   raise "金价不合理：#{price}" unless price.between?(500, 20_000)
   day  = j["updatedAt"] ? Time.parse(j["updatedAt"]).utc.to_date : Date.today
   date = day.to_s
-  if day.saturday? || day.sunday?
-    puts "每日金价：#{date} 是周末，市场休市，不记（保留周五以前的）"
+  if day.saturday? || day.sunday? || [[12, 25], [1, 1]].include?([day.month, day.day])
+    puts "每日金价：#{date} 是周末或主要全球休市日，不记（保留上一个交易日）"
     next
   end
   rows = old_rows("#{DIR}/gold_daily.csv").reject { |l| l.start_with?(date + ",") }

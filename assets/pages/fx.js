@@ -468,7 +468,7 @@ function kindStats() {
 function renderEvents() {
   // 接下来
   const now = Date.now();
-  const up = D.cal.filter(e => Date.parse(e.utc) > now - 864e5 && relevantBank(CAL_BANK[e.bank])).slice(0, 10);
+  const up = D.cal.filter(e => Date.parse(e.utc) > now - 3600e3 && relevantBank(CAL_BANK[e.bank])).slice(0, 10);
   const stats = kindStats();
   document.getElementById("upcoming").innerHTML = up.length ? up.map(e => {
     const b = CAL_BANK[e.bank], list = D.book[b] || [], cur = list.length ? last(list) : null, prev = list.length > 1 ? list[list.length - 2] : null;

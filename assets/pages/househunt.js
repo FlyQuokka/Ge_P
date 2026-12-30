@@ -4194,7 +4194,7 @@ function candCard(c, sc) {
       <button class="btn small" type="button" data-act="loan">${T("详细计算 ↓", "Full calculation ↓")}</button></div>` : "";
   const typeOpts = `<option value="">—</option>` + Object.entries(TYPES).map(([v, t]) => `<option value="${v}"${c.type === v ? " selected" : ""}>${t}</option>`).join("");
   const val = v => v == null ? "" : esc(v);
-  return `<div class="cand${c.id === focusedId ? " focus" : ""}" id="cand-${c.id}" data-id="${c.id}">
+  return `<div class="cand${c.id === focusedId ? " focus" : ""}" id="cand-${esc(c.id)}" data-id="${esc(c.id)}">
     <div class="cand-head">
       <div class="cand-title"><span class="no">${c.no}</span><h3>${esc(c.address)}</h3></div>
       ${verdict}
@@ -4380,7 +4380,7 @@ function transferDutyWA(v, o) {
     const B = [[120000, 0, 1.90, 0], [150000, 2280, 2.85, 120000], [360000, 3135, 3.80, 150000], [725000, 11115, 4.75, 360000], [Infinity, 28453, 5.15, 725000]];
     for (const [cap, base, rate, from] of B) if (x <= cap) return base + per100(x - from, rate);
   };
-  if (o.firstHome) {
+  if (o.firstHome && o.ppr) {
     if (o.land) {
       if (v <= 450000) return { amount: 0, rule: T("首次置业：空地 $45 万以下免印花税", "First home buyer: no duty on vacant land up to $450k") };
       if (v <= 550000) return { amount: per100(v - 450000, 20.14), rule: T("首次置业：空地 $45–55 万有减免", "First home buyer: reduced duty on vacant land $450k–$550k") };
@@ -4400,11 +4400,11 @@ function transferDutyNSW(v, o) {
                [1290000, 11602, 4.50, 387000], [Infinity, 52237, 5.50, 1290000]];
     for (const [cap, base, rate, from] of B) if (x <= cap) return Math.max(20, base + per100(x - from, rate));
   };
-  if (o.firstHome) {
-    // 首次置业：全免到 $80 万（空地 $35 万），之后到 $100 万（空地 $45 万）有减免。减免部分按直线估算，准确数字用 Revenue NSW 计算器
+  if (o.firstHome && o.ppr) {
+    // 首次置业：全免到 $80 万（空地 $35 万），之后到 $100 万（空地 $45 万）按 Revenue NSW 公式递减
     const [free, upto] = o.land ? [350000, 450000] : [800000, 1000000];
     if (v <= free) return { amount: 0, rule: T(`首次置业：$${free / 10000} 万以下免印花税`, `First home buyer: no duty up to $${free / 1000}k`) };
-    if (v < upto) return { amount: Math.round(general(upto) * (v - free) / (upto - free)), rule: T(`首次置业：$${free / 10000}–${upto / 10000} 万有减免（估算）`, `First home buyer: reduced duty $${free / 1000}k–$${upto / 1000}k (estimate)`) };
+    if (v < upto) return { amount: Math.max(0, general(v) - Math.round(((upto - v) / (upto - free)) * general(free))), rule: T(`首次置业：$${free / 10000}–${upto / 10000} 万有减免`, `First home buyer: reduced duty $${free / 1000}k–$${upto / 1000}k`) };
   }
   if (!o.land && v > 3870000) return { amount: 194137 + per100(v - 3870000, 7.00), rule: T("超过 $387 万的住宅按高价房税率", "Premium rate for homes over $3.87M") };
   return { amount: general(v), rule: T("一般税率（新州没有一般的自住优惠）", "General rate (NSW has no general concession for a home to live in)") };
@@ -4415,9 +4415,9 @@ function transferDutyVIC(v, o) {
                      : x <= 2000000 ? x * 0.055 : 110000 + (x - 2000000) * 0.065;
   // 自住（principal place of residence）且 $55 万以下：$13–55 万这一段税率低一些
   const ppr = x => x <= 130000 ? general(x) : x <= 440000 ? 2870 + (x - 130000) * 0.05 : 18370 + (x - 440000) * 0.06;
-  const usePpr = (o.ppr || o.firstHome) && !o.land && v <= 550000;
+  const usePpr = o.ppr && !o.land && v <= 550000;
   const base = usePpr ? ppr(v) : general(v);
-  if (o.firstHome) {
+  if (o.firstHome && o.ppr) {
     // 维州首次置业：住宅和空地都是 $60 万以下免、$60–75 万按比例减免（SRO Victoria）
     const free = 600000, upto = 750000;
     if (v <= free) return { amount: 0, rule: T(`首次置业：$${free / 10000} 万以下免印花税`, `First home buyer: no duty up to $${free / 1000}k`) };
@@ -4433,7 +4433,7 @@ function transferDutyQLD(v, o) {
   // 自住（home concession）：前 $35 万按 1%
   const home = x => x <= 350000 ? per100(x, 1) : x <= 540000 ? 3500 + per100(x - 350000, 3.5)
                   : x <= 1000000 ? 10150 + per100(x - 540000, 4.5) : 30850 + per100(x - 1000000, 5.75);
-  if (o.firstHome) {
+  if (o.firstHome && o.ppr) {
     if (o.land) return { amount: 0, rule: T("首次置业买地自建：免印花税（2025 年 5 月 1 日起，不限价）", "First home buyer, land to build on: no duty (from 1 May 2025, no price cap)") };
     // 首次置业买二手房：自住税率减去一个固定额（$71 万以下 $17,350，之后每 $1 万少 $1,735，$80 万起没有）
     const cut = v < 710000 ? 17350 : v < 800000 ? 17350 - 1735 * Math.floor((v - 700000) / 10000) : 0;
@@ -4447,8 +4447,9 @@ function transferDutyQLD(v, o) {
 function transferDutySA(v, o) {
   const B = [[12000, 0, 1, 0], [30000, 120, 2, 12000], [50000, 480, 3, 30000], [100000, 1080, 3.5, 50000], [200000, 2830, 4, 100000],
              [250000, 6830, 4.25, 200000], [300000, 8955, 4.75, 250000], [500000, 11330, 5, 300000], [Infinity, 21330, 5.5, 500000]];
-  const general = x => { for (const [cap, base, rate, from] of B) if (x <= cap) return Math.round(base + (x - from) / 100 * rate); };
-  if (o.firstHome && o.land) return { amount: 0, rule: T("首次置业买地自建：免印花税（2024 年 6 月 6 日起，不限价）", "First home buyer, land to build on: no duty (from 6 June 2024, no price cap)") };
+  const per100 = (amount, rate) => Math.ceil(amount / 100) * rate;
+  const general = x => { for (const [cap, base, rate, from] of B) if (x <= cap) return Math.round(base + per100(x - from, rate)); };
+  if (o.firstHome && o.ppr && o.land) return { amount: 0, rule: T("首次置业买地自建：免印花税（2024 年 6 月 6 日起，不限价）", "First home buyer, land to build on: no duty (from 6 June 2024, no price cap)") };
   return { amount: general(v), rule: T(o.firstHome ? "一般税率（首次置业只有买新房或买地才免；买新房免）" : "一般税率（南澳没有自住优惠）", o.firstHome ? "General rate (first home buyers pay no duty only on a new home or vacant land)" : "General rate (SA has no concession for a home to live in)") };
 }
 // 塔州印花税（property transfer duty），SRO Tasmania 现行税率（2013 年 10 月 21 日起没变）；"每 $100 或不足 $100" 按 $100 算；塔州没有自住优惠
@@ -4513,10 +4514,11 @@ function renderLoan() {
     T(`利率高 3%（${(ln.rate + 3).toFixed(2)}%）时每月约 ${money(ln.stress)}。银行审批时一般按比实际利率高 3% 来测算你还不还得起。`, `At a rate 3% higher (${(ln.rate + 3).toFixed(2)}%), about ${money(ln.stress)} a month. Banks usually test whether you could still repay at 3% above the actual rate.`),
     T(`${o.years} 年一共要付利息约 ${money(ln.interest)}（假设利率一直不变）。`, `Total interest over ${o.years} years: about ${money(ln.interest)} (assuming the rate never changes).`)
   ];
-  if (ln.lvr > 80) notes.push(T("首付不到 20%，银行通常会收 LMI（贷款保险，可能几千到几万元，没有算在上面）。首次置业可以了解联邦政府的 " +
-    `<a href="https://www.housingaustralia.gov.au/home-guarantee-scheme" target="_blank" rel="noopener">5% 首付担保计划</a>，可以免 LMI。`,
+  if (ln.lvr > 80) notes.push(T("首付不到 20%，银行通常会收 LMI（贷款保险，可能几千到几万元，没有算在上面）。首次置业可了解联邦政府的 " +
+    `<a href="https://www.housingaustralia.gov.au/home-guarantee-scheme" target="_blank" rel="noopener">5% 首付担保计划</a>（已取消收入与名额限制，仍设各地房价上限，免 LMI）以及共有产权 <b>Help to Buy</b>（最低 2% 首付，新房最高 40% / 二手房 30%，限澳洲公民及收入上限）。`,
     "With less than a 20% deposit, banks usually charge LMI (lenders mortgage insurance, from a few thousand to tens of thousands of dollars, not included above). First home buyers can look at the federal " +
-    `<a href="https://www.housingaustralia.gov.au/home-guarantee-scheme" target="_blank" rel="noopener">5% Deposit Scheme</a>, which avoids LMI.`));
+    `<a href="https://www.housingaustralia.gov.au/home-guarantee-scheme" target="_blank" rel="noopener">5% Deposit Scheme</a> (income and place caps removed; city price caps still apply, avoids LMI) and shared-equity <b>Help to Buy</b> (2% min deposit, up to 40% new / 30% existing, Australian citizens only, income caps apply).`));
+  if (o.firstHome && !o.ppr) notes.push(T("提示：各州首次置业免税/减免均要求自住，请勾选「自住」后再按首次置业测算。", "Note: state first-home duty concessions require owner-occupancy — tick 'Will live in it' to apply them."));
   const nsw = state.region === "NSW";
   if (o.firstHome) notes.push(state.region === "TAS"
     ? T("首次置业：买二手房的免印花税只适用于 2026 年 6 月 30 日或以前交割的，现在已经结束；买新房（或自建）可以申请 $20,000 的 " +
@@ -4823,7 +4825,7 @@ function renderOwn(ln) {
       "Maintenance uses a common rule of thumb: about 1% of the building's value (without the land) each year. Most of a house's value in cities like Perth and Sydney is the land, so the default building share is 40%; for strata it's 70% at 0.5% a year (common property repairs come out of the levies). New homes need less, older homes and pools more; some years cost almost nothing, others need a new roof, hot water system or air conditioner."));
   if (wa && !o.ppr) notes.push(T(`不自住（投资或空着）要交 land tax：约 ${money(own.ltax)} / 年，按土地价值约 ${money(own.landVal)}（房价 × ${100 - own.bld}%，Landgate 的估值可能不一样）和 ${lt} 的税率表算，含都会区 MRIT（超过 $30 万的部分 0.14%）。你名下所有土地合起来算，自住的房子免。`,
     `Not living in it (an investment or left empty) means land tax: about ${money(own.ltax)} a year, from a land value of about ${money(own.landVal)} (price × ${100 - own.bld}%; Landgate's valuation may differ) and the ${lt} scale, including the metropolitan region improvement tax (0.14% above $300k). All the land in your name is added together; the home you live in is exempt.`));
-  else if (!o.ppr && (state.region === "VIC" || state.region === "QLD")) notes.push(T("不自住要交 land tax：这个州的还没有算进去。", "Not living in it means land tax; it isn't included for this state yet."));
+  else if (!o.ppr) notes.push(T("不自住通常要交 land tax：这个州的税率尚未计入（各州另对海外/缺席业主加收土地税附加）。", "Not living in it usually attracts state land tax (not calculated for this state yet; extra foreign/absentee surcharges may apply)."));
   $("ownNotes").innerHTML = notes.map(n => `<li>${n}</li>`).join("");
 
   // 买 / 租对比
@@ -4852,8 +4854,8 @@ function renderOwn(ln) {
       `Price changes aren't included: each 1% rise adds ${money(ln.price / 100)} to your home's value (about ${money(ln.price / 1200)} a month), and a fall takes it away. "Break even" is the gap × 12 ÷ the price.`),
     T(`只算第一年：以后利息越来越少、本金越来越多；租金一般会涨（西澳同一处房子 12 个月最多加一次），浮动利率也可能变。利率每高 1%，第一年每月利息约多 ${money(ln.loan / 1200)}。`,
       `This is the first year only: interest falls and principal grows over time; rents usually rise (in WA at most once every 12 months for the same home) and variable rates can change. Each 1% higher rate adds about ${money(ln.loan / 1200)} a month of interest in the first year.`),
-    T(`没有算：将来卖房的中介费和广告费（一般是房价的 2–3%，约 ${money(ln.price * 0.02)}–${money(ln.price * 0.03)}）、搬家、LMI、首次置业补助、税（自住房卖出一般不交资本利得税；投资房另有一套）。租房省下的现金存起来或投资也会有收益，这里也没算。`,
-      `Not included: agent and marketing costs when you sell one day (usually 2–3% of the price, about ${money(ln.price * 0.02)}–${money(ln.price * 0.03)}), moving, LMI, first home grants and tax (selling your own home is usually free of capital gains tax; investment property has other rules). The cash a renter saves could also earn something if saved or invested; that isn't included either.`)
+    T(`没有算：将来卖房的中介费和广告费（一般是房价的 2–3%，约 ${money(ln.price * 0.02)}–${money(ln.price * 0.03)}）、搬家、LMI、首次置业补助、税（自住房卖出一般不交资本利得税；投资房另按税制计算——<b>2026 年 5 月联邦预算已立法、2027 年 7 月 1 日生效</b>：2026-05-12 晚 7:30 AEST 后购入的二手投资房负扣税将隔离至租金/房租资本利得，50% CGT 折扣改为 CPI 成本指数化并设 30% 最低税率，此前持有房产及新建住宅有豁免/过渡）。租房省下的现金存起来或投资也会有收益，这里也没算。`,
+      `Not included: agent and marketing costs when you sell (usually 2–3%, about ${money(ln.price * 0.02)}–${money(ln.price * 0.03)}), moving, LMI, first-home grants and tax (your main home is usually CGT-exempt; for investment property, note the <b>enacted May 2026 Budget reforms effective 1 July 2027</b>: negative gearing for established homes bought after 7:30pm AEST 12 May 2026 is quarantined to rental income/gains, and the 50% CGT discount is replaced by CPI indexation with a 30% minimum tax rate, with grandfathering/new-build carve-outs). Savings invested by a renter are not included either.`)
   ];
   if (!o.ppr && (wa || state.region === "VIC" || state.region === "QLD")) cn.push(T("你没勾「自住」：这里还是按自己住来比较。投资房有租金收入、可以抵税，要另外算。", "\"Will live in it\" isn't ticked: this still compares as if you lived there. An investment property earns rent and has tax deductions, which need a separate calculation."));
   if (cmp.useM) cn.push(T("西澳的租约一般让租客付用水费（供水、排污这些固定费用由房东付），所以租房这边也加了同样的用水费。", "WA leases usually have the tenant pay for water use (the landlord pays the fixed service charges), so the same water use is added to the renting side."));

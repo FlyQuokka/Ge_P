@@ -212,7 +212,10 @@ def read_qps(path, cols_of)
 end
 
 step("昆州犯罪统计") do
-  raise "区域名单没有准备好" if QLD_SUBURBS.empty?
+  if QLD_SUBURBS.empty?
+    warn "昆州犯罪统计：跳过（前置的区域名单未准备好），保留现有数据"
+    next
+  end
   stamp = [last_modified(QPS_NUM), last_modified(QPS_RATE), last_modified(QPS_DIVS)]
   old = (JSON.parse(File.read(QLD_CRIME_FILE)) rescue nil)
   if old && stamp.include?(nil)

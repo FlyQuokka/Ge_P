@@ -15,7 +15,7 @@
   },
   "symbols": [
     { "y": "^GSPC",     "src": "sina_us:.INX",        "em": "100.SPX",    "m": "US", "t": "index", "zh": "标普 500", "en": "S&P 500", "tv": "OANDA:SPX500USD" },
-    { "y": "^IXIC",     "src": "sina_us:.IXIC",       "em": "100.NDX",    "m": "US", "t": "index", "zh": "纳斯达克综合", "en": "Nasdaq Composite", "tv": "OANDA:NAS100USD" },
+    { "y": "^IXIC",     "src": "sina_us:.IXIC",       "em": "100.IXIC",   "m": "US", "t": "index", "zh": "纳斯达克综合", "en": "Nasdaq Composite", "tv": "NASDAQ:IXIC" },
     { "y": "^DJI",      "src": "sina_us:.DJI",        "em": "100.DJIA",   "m": "US", "t": "index", "zh": "道琼斯工业", "en": "Dow Jones", "tv": "OANDA:US30USD" },
     { "y": "QQQ",       "src": "sina_us:QQQ",         "em": "105.QQQ",    "m": "US", "t": "index", "zh": "纳斯达克 100 ETF（QQQ）", "en": "Nasdaq-100 ETF (QQQ)", "tv": "NASDAQ:QQQ", "full": true },
     { "y": "000001.SS", "src": "sina_cn:sh000001",    "em": "1.000001",   "m": "CN", "t": "index", "zh": "上证指数", "en": "SSE Composite", "tv": "SSE:000001" },

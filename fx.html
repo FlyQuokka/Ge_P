@@ -282,7 +282,7 @@
 <body>
 <header class="site-header" id="siteHeader" data-page="fx"></header>
 <script src="assets/tools.js?v=17"></script>
-<script src="assets/site.js?v=12"></script>
+<script src="assets/site.js?v=13"></script>
 <main>
   <h1 data-en="Exchange rate helper">汇率助手</h1>
   <p class="sub" id="latest" data-en="Loading…">加载中…</p>
@@ -455,14 +455,12 @@
     需要换汇时，按自己的用钱时间安排，大额可以分几次换，并比较银行和换汇机构的实际报价。</p>
     <p class="disclaim" data-l="en"><b>Not financial advice.</b> This page shows technical indicators and historical statistics worked out from public data. Short-term exchange rate moves are hard to predict, as the track records above show, and big events never play out the same way twice.
     If you need to exchange money, plan around when you need it, consider splitting a large amount into several transfers, and compare real quotes from banks and transfer services.</p>
-    <p data-l="zh"><b>汇率</b>：每日数据是<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">欧洲央行 (ECB) 参考汇率</a>（1999 年起，人民币 2005 年 4 月起），每个工作日欧洲中部时间下午 2 点多公布；
+    <p data-l="zh"><b>汇率</b>：每日数据是<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">欧洲央行 (ECB) 参考汇率</a>（1999 年起，人民币 2005 年 4 月起），按每个工作日欧洲中部时间约 14:15 的参考价采样、约 16:00 公布；
     两种非欧元货币之间的汇率按欧元换算。20 年和“全部”的图用<a href="https://data.bis.org/topics/XRU" target="_blank" rel="noopener">国际清算银行 (BIS)</a> 的月平均汇率（1957 年起；1999 年以前的欧元是 BIS 的合成欧元）。</p>
-    <p data-l="en"><b>Exchange rates</b>: daily figures are the <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">European Central Bank (ECB) reference rates</a> (since 1999; the yuan since April 2005), published a little after 2 pm Central European time each working day;
+    <p data-l="en"><b>Exchange rates</b>: daily figures are the <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">European Central Bank (ECB) reference rates</a> (since 1999; the yuan since April 2005), based on a 14:15 CET concertation snapshot and published around 16:00 CET each working day;
     rates between two non-euro currencies are worked out through the euro. The 20-year and "All" charts use <a href="https://data.bis.org/topics/XRU" target="_blank" rel="noopener">Bank for International Settlements (BIS)</a> monthly averages (since 1957; the euro before 1999 is the BIS synthetic euro).</p>
-    <p data-l="zh"><b>利率</b>：四家央行的政策利率来自 <a href="https://data.bis.org/topics/CBPOL" target="_blank" rel="noopener">BIS</a>：澳洲是现金利率目标，美国是联邦基金利率目标区间的中间值，欧元区现在是存款便利利率（早年是主要再融资利率），中国 2019 年 8 月以后是 1 年期贷款市场报价利率 (LPR)、之前是 1 年期贷款基准利率。
-    <b>议息日期</b>来自<a href="https://www.rba.gov.au/schedules-events/board-meeting-schedules.html" target="_blank" rel="noopener">澳储行</a>、<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">美联储</a>、<a href="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html" target="_blank" rel="noopener">欧洲央行</a>官网；中国 LPR 每月 20 日上午 9 点公布（遇周末、节假日顺延）。</p>
-    <p data-l="en"><b>Interest rates</b>: the four central banks' policy rates come from the <a href="https://data.bis.org/topics/CBPOL" target="_blank" rel="noopener">BIS</a>: the cash rate target for Australia, the middle of the federal funds target range for the US, the deposit facility rate for the euro area (the main refinancing rate in earlier years), and for China the 1-year Loan Prime Rate since August 2019 (the 1-year benchmark lending rate before that).
-    <b>Meeting dates</b> come from the <a href="https://www.rba.gov.au/schedules-events/board-meeting-schedules.html" target="_blank" rel="noopener">RBA</a>, <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">Federal Reserve</a> and <a href="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html" target="_blank" rel="noopener">ECB</a> websites; China's LPR is announced at 9 am on the 20th of each month (later if that falls on a weekend or holiday).</p>
+    <p data-l="zh"><b>利率与汇率理论说明</b>：四家央行的政策利率来自 <a href="https://data.bis.org/topics/CBPOL" target="_blank" rel="noopener">BIS</a>：澳洲是现金利率目标（2024 年起每年 8 次议息，2025 年 3 月起由专门的货币政策委员会决定），美国是联邦基金利率目标区间中点，欧元区 2024 年 9 月 18 日起以存款便利利率（DFR）为主锚（之前为主要再融资利率 MRO，两者利差由 50 bp 收窄至 15 bp；事件统计已按 DFR 实际降息 25 bp 处理）。中国数据是 BIS 收录的 1 年期 LPR（2019 年 8 月起；商业贷款参考基准），注意人民银行已于 2024 年将主要短期政策利率切至 7 天逆回购，并自 <b>2026 年 11 月 2 日</b>起进一步转向每日固定利率（1.25%）隔夜逆回购。利差驱动短期资本流动，但实际套利受抛补利率平价（CIP）、交叉货币基差、购买力平价（PPP）和贸易条件（如铁矿石对澳元）共同影响。</p>
+    <p data-l="en"><b>Interest rates &amp; FX theory</b>: the four central banks' policy rates come from the <a href="https://data.bis.org/topics/CBPOL" target="_blank" rel="noopener">BIS</a>: Australia's cash rate target (8 meetings/yr since 2024; set by the dedicated Monetary Policy Board from March 2025), the midpoint of the US federal funds target range, and the euro area's deposit facility rate (DFR) since 18 Sep 2024 (previously MRO; MRO–DFR spread narrowed from 50 bp to 15 bp; event stats adjust the switch to the actual 25 bp DFR cut). China's series is the 1-year LPR lending benchmark carried by BIS (since Aug 2019); note the PBOC moved its main short-term policy anchor to the 7-day reverse repo in 2024 and further to the daily fixed-rate (1.25%) <b>overnight reverse repo from 2 November 2026</b>. Rate gaps drive short-term flows, alongside covered interest parity (CIP), cross-currency basis, PPP and terms of trade (e.g., iron ore for AUD).</p>
     <p data-l="zh"><b>国债利差和实际利差</b>：10 年 / 2 年期国债收益率和<a href="bonds.html">国债页</a>是同一份每日数据（澳洲、美国、中国、德国；欧元用德国国债作基准，2 年期也叫 Schatz、10 年期叫 Bund）。实际利率用<a href="rates.html">利率页</a>同一份月度数据：政策利率（BIS 月平均）减去最近一次公布的同比 CPI（最多往回找 6 个月；欧元用欧元区）。
     CPI 一般晚 1–3 个月公布，澳洲一个季度一次，而且用的是过去的通胀、不是市场预期的通胀，所以这只是<b>近似、滞后</b>的实际利率。</p>
     <p data-l="en"><b>Bond and real-rate gaps</b>: 10-year and 2-year government bond yields are the same daily data as the <a href="bonds.html">bonds page</a> (Australia, the US, China and Germany; the euro uses German bonds as its benchmark — the 2-year Schatz and the 10-year Bund). Real rates use the same monthly data as the <a href="rates.html">rates page</a>: the policy rate (BIS monthly average) minus the latest published annual CPI inflation (looking back at most 6 months; the euro area for the euro).
@@ -477,8 +475,8 @@
 <script src="assets/apply_lang.js?v=1"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="assets/fx.js?v=2"></script>
-<script src="assets/watchlist.js?v=2"></script>
-<script src="assets/pages/fx.js?v=5"></script>
+<script src="assets/fx.js?v=3"></script>
+<script src="assets/watchlist.js?v=3"></script>
+<script src="assets/pages/fx.js?v=6"></script>
 </body>
 </html>

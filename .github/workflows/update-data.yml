@@ -52,6 +52,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     # 和新闻更新（update-news.yml）排队运行，不同时改仓库（两边同时上传会互相冲突，这边的整天数据就存不进去）
     concurrency:
       group: ge-p-data

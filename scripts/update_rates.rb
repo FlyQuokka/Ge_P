@@ -338,13 +338,18 @@ step("10 年期国债（OECD 长期利率）") do
   by = Hash.new { |h, k| h[k] = {} }
   rows.each { |c| v = num(c[iv]); by[c[ia]][c[it]] = v.round(3) if v }
   raise "只有 #{by.size} 个国家" if by.size < OECD.size - 1
-  # 日本 1989 年以前、中国 2014 年以前，OECD 没有：用国债页每日数据的月平均（日本财务省、中债）补上
+  # 日本 1989 年以前、中国 2014 年以前，以及各主要国家 OECD 尚未发布但国债页已有月均值的最新月份，用 data/bonds/monthly.csv 补上
   bh, br = read_csv("data/bonds/monthly.csv")
-  { "JP" => "JP10d", "CN" => "CN10d" }.each do |a, col|
+  { "JP" => "JP10d", "CN" => "CN10d", "AU" => "AU10d", "DE" => "DE10d", "GB" => "GB10d", "US" => "US10d" }.each do |a, col|
     i = bh.index(col) or next
     h = by[OECD[a]]
     first = h.keys.min
-    br.each { |c| v = num(c[i]); h[c[0]] = v if v && (first.nil? || c[0] < first) }
+    last  = h.keys.max
+    br.each do |c|
+      v = num(c[i])
+      next unless v
+      h[c[0]] = v if (%w[JP CN].include?(a) && (first.nil? || c[0] < first)) || (last && c[0] > last)
+    end
   end
   OECD.each { |a, o| setcol(monthly, "#{a}10", by[o].to_a) unless by[o].empty? }
   setcol(monthly, "EA10", by["DEU"].select { |m, _| m >= "1999-01" }.to_a)   # 欧元区没有统一的国债：用德国 10 年期（基准）

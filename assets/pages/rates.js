@@ -16,15 +16,15 @@ const SHORT = { AU: ["澳储行", "RBA"], US: ["美联储", "Fed"], EA: ["欧洲
                 KR: ["韩国央行", "BoK"], HK: ["金管局", "HKMA"] };
 // 各央行：政策利率叫什么、多久决定一次、通胀目标（中文、英文）
 const BANK_INFO = {
-  AU: [["现金利率目标", "Cash rate target"], ["一年 8 次（2024 年起）", "8 a year (since 2024)"], ["2–3%，以 2.5% 为中心", "2–3%, aiming for the 2.5% midpoint"]],
+  AU: [["现金利率目标", "Cash rate target"], ["一年 8 次（2024 年起）；2025 年 3 月起由专门的货币政策委员会决定", "8 a year (since 2024); set by a dedicated Monetary Policy Board from March 2025"], ["2–3%，以 2.5% 为中心", "2–3%, aiming for the 2.5% midpoint"]],
   US: [["联邦基金利率目标区间（图上用区间的中点）", "Federal funds target range (charts use the midpoint)"], ["一年 8 次", "8 a year"], ["2%（个人消费支出物价），同时要充分就业", "2% (PCE prices), alongside maximum employment"]],
-  EA: [["存款便利利率（2024 年 9 月起正式作为政策利率）", "Deposit facility rate (formally the policy rate since September 2024)"], ["一年 8 次（约每 6 周）", "8 a year (about every six weeks)"], ["2%（中期）", "2% over the medium term"]],
+  EA: [["存款便利利率（2024 年 9 月起正式作为政策利率，MRO−DFR 利差收窄至 15 bp）", "Deposit facility rate (formally the policy rate since Sep 2024; MRO–DFR spread narrowed to 15 bp)"], ["一年 8 次（约每 6 周）", "8 a year (about every six weeks)"], ["2%（中期）", "2% over the medium term"]],
   DE: [["贴现率、伦巴第利率、回购利率（不同时期）", "Discount, Lombard and repo rates at different times"], ["—", "—"], ["1999 年起由欧洲央行定利率", "Rates set by the ECB from 1999"]],
   GB: [["银行利率（Bank Rate）", "Bank Rate"], ["一年 8 次", "8 a year"], ["2%（消费物价，政府定）", "2% CPI, set by the government"]],
   JP: [["无担保隔夜拆借利率的引导水平", "Guideline for the uncollateralised overnight call rate"], ["一年 8 次", "8 a year"], ["2%（2013 年起）", "2% (since 2013)"]],
-  CN: [["图上是 1 年期贷款利率（2019 年 8 月起是 1 年期贷款市场报价利率 LPR）；现在的主要政策利率是 7 天逆回购利率", "Charts use the 1-year lending rate (the 1-year Loan Prime Rate since August 2019); the main policy rate is now the 7-day reverse repo rate"],
-       ["货币政策委员会每季开会；LPR 每月 20 日公布", "Monetary policy committee meets quarterly; the LPR is published on the 20th of each month"],
-       ["政府每年定的物价涨幅目标（2025 年是 2% 左右，之前多年是 3% 左右）", "An annual consumer price goal set by the government (around 2% in 2025, around 3% in earlier years)"]],
+  CN: [["图上是 1 年期贷款利率（2019 年 8 月起是 1 年期 LPR）；人民银行主要短期政策利率 2024 年转向 7 天逆回购，2026 年 11 月 2 日起转向隔夜逆回购（1.25%）", "Charts use the 1-year lending rate (1-year LPR since Aug 2019); the PBOC shifted its primary short-term policy anchor to the 7-day reverse repo in 2024 and the overnight reverse repo (1.25%) from 2 Nov 2026"],
+       ["货币政策委员会每季开会；隔夜逆回购每个工作日招标；LPR 每月 20 日公布", "Monetary policy committee meets quarterly; daily overnight reverse repo; LPR published on the 20th of each month"],
+       ["政府每年定的物价涨幅目标（2025、2026 年都是 2% 左右，之前多年是 3% 左右）", "An annual consumer price goal set by the government (around 2% in 2025 and 2026, around 3% in earlier years)"]],
   CA: [["隔夜利率目标", "Target for the overnight rate"], ["一年 8 次", "8 a year"], ["2%（1–3% 区间的中点）", "2%, the midpoint of a 1–3% range"]],
   NZ: [["官方现金利率（OCR）", "Official Cash Rate (OCR)"], ["一年 7 次", "7 a year"], ["1–3%，以 2% 为中心", "1–3%, aiming for the 2% midpoint"]],
   CH: [["瑞士央行政策利率", "SNB policy rate"], ["一年 4 次（每季）", "4 a year (quarterly)"], ["0–2%（低于 2% 算物价稳定）", "0–2% (price stability means below 2%)"]],
@@ -529,7 +529,7 @@ const ERAS = [
   { from: 2021, to: 2024, t: ["通胀回来，快速加息", "Inflation returns; rapid rises"],
     d: ["疫情后通胀升到 40 年来最高，各国在一年多里加息 4–5 个百分点，是 1980 年代以来最快的一轮之一（见 ⑤）。",
         "Post-pandemic inflation reached 40-year highs, and many central banks raised rates by 4–5 points in little more than a year — among the fastest since the 1980s (see 5)."] },
-  { from: 2024, to: null, t: ["降息之后", "After the cuts"], d: null }
+  { from: 2024, to: null, t: ["降息与 2026 重新加息", "Cuts and the 2026 tightening"], d: null }
 ];
 function eraText(i) {
   const e = ERAS[i];
@@ -537,8 +537,8 @@ function eraText(i) {
   // 最近这段：按当天的数据写
   const day = asOfDay(), yearAgo = (Number(day.slice(0, 4)) - 1) + day.slice(4);
   const ups = NOW_AREAS.filter(a => movesSince(a, yearAgo).up);
-  return T(`2024–25 年多数央行降息。最近 12 个月里加过息的有 ${ups.map(nm).join("、") || "没有"}（数据到 ${when(day)}）。`,
-           `Most central banks cut in 2024–25. Those that have raised rates in the past 12 months: ${ups.map(nm).join(", ") || "none"} (data to ${when(day)}).`);
+  return T(`2024–25 年多数央行降息；2026 年通胀反弹后多家重新加息。最近 12 个月里加过息的有 ${ups.map(nm).join("、") || "没有"}（数据到 ${when(day)}）。`,
+           `Most central banks cut in 2024–25 before several tightened again in 2026. Raised rates in the past 12 months: ${ups.map(nm).join(", ") || "none"} (data to ${when(day)}).`);
 }
 function renderEras() {
   $("eras").innerHTML = ERAS.map((e, i) => `<li><span class="yrs">${e.from}–${e.to ? e.to : T("现在", "now")}</span>

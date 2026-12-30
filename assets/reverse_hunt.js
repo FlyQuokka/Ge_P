@@ -62,7 +62,10 @@
     const nowP = FS.nowPeriod ? FS.nowPeriod() : period, oldChart = period !== nowP;
     const replaceMode = opts.replace == null ? "auto" : opts.replace;
     const hasPeople = Array.isArray(people) && people.length > 0;
-    const weights = hasPeople ? people.map(p => ROLE_WEIGHT[p.role] || 0.75) : [1];
+    const fwMode = opts.familyWeight || "balanced";
+    const weights = hasPeople
+      ? people.map((p, idx) => people.length === 1 ? 1 : fwMode === "equal" ? 1 : fwMode === "lead" ? (idx === 0 ? 0.5 + 0.5 / people.length : 0.5 / people.length) : (ROLE_WEIGHT[p.role] || 0.75))
+      : [1];
     const wSum = weights.reduce((a, b) => a + b, 0);
     const flipMain = main === "flip";
     const mix = (s, f) => Math.round(flipMain ? (f * 2 + s) / 3 : (s * 2 + f) / 3);
@@ -242,9 +245,9 @@
   }
 
   // ---------- 第 1 级：全城扫描各区（Suburb） ----------
-  function rankSuburbs({ suburbs, state, centerLat, centerLng, maxDistKm = 35, people, period, main = "std", date = new Date(), replace = "auto" }) {
+  function rankSuburbs({ suburbs, state, centerLat, centerLng, maxDistKm = 35, people, period, main = "std", date = new Date(), replace = "auto", familyWeight = "balanced" }) {
     const FS = window.FengShui;
-    const profile = buildFamilyProfile(people, period, main, { replace });
+    const profile = buildFamilyProfile(people, period, main, { replace, familyWeight });
     const centerDecl = FS.declination(centerLat, centerLng, date);
     const scored = [];
 
@@ -413,9 +416,9 @@
   }, 0);
 
   // ---------- 第 2 级：区内筛好街 + 峦头避煞 ----------
-  async function scanSuburbStreets({ subEntry, people, period, profile, main = "std", replace = "auto", date = new Date() }) {
+  async function scanSuburbStreets({ subEntry, people, period, profile, main = "std", replace = "auto", familyWeight = "balanced", date = new Date() }) {
     const FS = window.FengShui, Addr = window.GEPAddr;
-    const prof = profile || buildFamilyProfile(people, period, main, { replace });
+    const prof = profile || buildFamilyProfile(people, period, main, { replace, familyWeight });
     const b = subEntry.bbox;
     const cLng = (b[0] + b[2]) / 2, cLat = (b[1] + b[3]) / 2;
     const decl = FS.declination(cLat, cLng, date);

@@ -1848,7 +1848,7 @@
   }
 
   // 各方位适合做什么 & 适合哪位家人（按某一套方法的盘）：卧室、书房看山星；大门、客厅看向星；凶星的方位放厕所、储物
-  function roomAdvice(dv, per, personEls, peopleList, dirIdx, flip) {
+  function roomAdvice(dv, per, personEls, peopleList, dirIdx, flip, useChartFlip) {
     const ms = starState(dv.mtn, per), fs = starState(dv.fac, per), c = combo(dv.mtn, dv.fac);
     const uses = [];
     if (goodState(ms)) uses.push(T("卧室、书房", "bedroom, study"));
@@ -1862,9 +1862,9 @@
     if (Array.isArray(peopleList) && peopleList.length && dirIdx != null) {
       let sumP = 0;
       for (const m of peopleList) {
-        const pv = memberPv(m, flip);   // 和 evaluate 一样：房子对调不连带对调八字（除非 m.useChartFlip）
+        const pv = memberPv(m, flip, useChartFlip);
         if (!pv) continue;
-        const zw = memberZw(m, flip);
+        const zw = memberZw(m, flip, useChartFlip);
         const zd = zw ? (flip ? zw.dirsFlip : zw.dirsStd) : null;
         const baziFav = pv.fav.includes(triEl), baziAvoid = pv.avoid.includes(triEl);
         const zwFav = zd ? zd.favDirs.includes(dirIdx) : false;

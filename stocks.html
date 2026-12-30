@@ -369,7 +369,7 @@
 <body>
 <header class="site-header" id="siteHeader" data-page="stocks"></header>
 <script src="assets/tools.js?v=17"></script>
-<script src="assets/site.js?v=12"></script>
+<script src="assets/site.js?v=13"></script>
 
 <main>
   <h1 data-en="Stocks">股票</h1>
@@ -479,9 +479,9 @@
     </div></div>
     <ul class="sigs" id="sigs"></ul>
     <details class="more" id="sigMore">
-      <summary data-en="All 30 signals on this symbol">全部 30 种信号在这只上的表现</summary>
+      <summary data-en="All 28 signals on this symbol">全部 28 种信号在这只上的表现</summary>
       <div class="tblwrap" style="margin-top:10px"><table class="tbl" id="sigTable"></table></div>
-      <p class="note" style="margin-top:8px" data-en="For bullish signals the figure is how often the price was higher afterwards; for bearish signals, how often it was lower. “Usual” is the same figure for buying on any day in the same period. A signal is only useful if it clearly beats the usual figure, over many occurrences.">看涨信号写的是之后上涨的比例，看跌信号写的是之后下跌的比例；“平时”是同一段时间里随便哪天买入的同一个比例。次数多、又明显比平时好的信号才算有用。</p>
+      <p class="note" style="margin-top:8px" data-en="For bullish signals the figure is how often the price was higher afterwards; for bearish signals, how often it was lower. “Usual” is the same figure for buying on any day in the same period. A signal is only useful if it clearly beats the usual figure, over many occurrences. Note: testing 28 signals × 3 horizons × 3 timeframes creates multiple-testing false positives, and ignores transaction costs, slippage and overlapping windows.">看涨信号写的是之后上涨的比例，看跌信号写的是之后下跌的比例；“平时”是同一段时间里随便哪天买入的同一个比例。次数多、又明显比平时好的信号才算有用。注意：同时检验 28 种信号 × 3 个周期 × 3 种 K 线容易出现偶然显著的假信号，且未计入手续费、滑点与样本重叠。</p>
     </details>
   </section>
 
@@ -533,13 +533,13 @@
     <p class="disclaim" data-l="en"><b>Not financial advice.</b> This page shows technical indicators and statistics worked out from past prices only; it ignores earnings, valuation and news. Most of the time technical signals do little better than buying on a random day, as the track records above show, and past patterns may not hold in future.
     Do your own research or talk to a licensed adviser before buying or selling, and only invest money you can afford to lose.</p>
     <p data-l="zh"><b>价格</b>：日 K 线（开、高、低、收、成交量）每天从<a href="https://finance.sina.com.cn/" target="_blank" rel="noopener">新浪财经</a>（美股、A 股、日韩欧指数）和<a href="https://gu.qq.com/" target="_blank" rel="noopener">腾讯财经</a>（港股）下载，较早的历史是 2026 年 12 月从<a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">东方财富</a>下载的。本站按拆股、送转调整（用这些网站的拆股记录，或者比较“不复权”和“复权”两份价格算出每次拆股的日子和比例），不按分红调整；指数从有数据开始，个股从 2010 年开始。
-    这些网站没有日本、韩国、欧洲本地上市的个股，这几个市场的个股用的是这些公司<b>在美国上市的存托凭证（ADR）</b>，价格是美元：走势和本地股票大体一样，但会受汇率影响。
+    这些网站没有日本、韩国、欧洲本地上市的个股，这几个市场的个股用的是这些公司<b>在美国上市的存托凭证（ADR）</b>，价格是美元：走势和本地股票大体一样，但会受汇率影响。另外请注意：样本仅包含当前仍存续的大型股（存在<b>幸存者偏差</b>）；德国 <code>^GDAXI</code> 为含股息再投资的全收益指数，与其他价格指数口径不同；个别分拆事件（如 SKM、STLA）未作复权。
     每天收盘后由 GitHub Actions 自动下载；各市场收盘时间不同，所以最新日期可能不一样。读不到时，那几只先保留前一天的数据。
     “基本面”是美国证监会 <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener">SEC EDGAR</a> 公开的公司财报数据（只有美股和日、韩、欧的 ADR），每周更新；外币用<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">欧洲央行</a>的参考汇率换成美元。
     K 线图用 <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>（开源）；指标、信号和评分是本站按常用公式自己算的，和别的软件可能有小差别（比如复权方式不同）。
     “TradingView 官方图”是 <a href="https://www.tradingview.com/widget-docs/" target="_blank" rel="noopener">TradingView 的免费嵌入图</a>，数据由 TradingView 提供；香港的个股交易所不允许嵌入，只能在 TradingView 网站上看。</p>
     <p data-l="en"><b>Prices</b>: daily bars (open, high, low, close, volume) are downloaded each day from <a href="https://finance.sina.com.cn/" target="_blank" rel="noopener">Sina Finance</a> (US, China A-shares and the Japanese, Korean and European indices) and <a href="https://gu.qq.com/" target="_blank" rel="noopener">Tencent Finance</a> (Hong Kong); older history was downloaded from <a href="https://quote.eastmoney.com/" target="_blank" rel="noopener">East Money</a> in December 2026. This site adjusts them for splits and bonus shares (from these sites' split records, or by comparing their unadjusted and adjusted prices to work out the date and ratio of each split) but not for dividends; indices go back as far as the data does, stocks to 2010.
-    These sites have no local listings for Japanese, Korean or European single stocks, so for those markets the stocks are the companies' <b>US-listed depositary receipts (ADRs)</b>, priced in US dollars: they move much like the local shares but are also affected by exchange rates.
+    These sites have no local listings for Japanese, Korean or European single stocks, so for those markets the stocks are the companies' <b>US-listed depositary receipts (ADRs)</b>, priced in US dollars: they move much like the local shares but are also affected by exchange rates. Note: the list contains only surviving mega-caps (<b>survivorship bias</b>); Germany's <code>^GDAXI</code> is a total-return index mixed with price indices; and select spin-offs (e.g. SKM, STLA) are unadjusted.
     They are downloaded by GitHub Actions after each day's close; markets close at different times, so the latest date can differ between them. If a source can't be reached on a day, the affected symbols keep the previous day's data.
     “Fundamentals” come from the company filings data published by the US Securities and Exchange Commission (<a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener">SEC EDGAR</a>; US stocks and the Japanese, Korean and European ADRs only), updated weekly; other currencies are converted to US dollars at the <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">European Central Bank</a>'s reference rates.
     Charts use <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts</a> (open source); indicators, signals and ratings are worked out on this site with the usual formulas and may differ slightly from other software (for example in how prices are adjusted).
@@ -550,8 +550,8 @@
 <script src="assets/apply_lang.js?v=1"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.2.1/dist/lightweight-charts.standalone.production.js" integrity="sha384-KkYqTZlM13Zya6fVUF3IGCBOQ1ehFeJVVgxaVvD/0MebineF9EI8Jkd3NnWNChqN" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="assets/stocks.js?v=1"></script>
-<script src="assets/watchlist.js?v=2"></script>
-<script src="assets/pages/stocks.js?v=3"></script>
+<script src="assets/stocks.js?v=2"></script>
+<script src="assets/watchlist.js?v=3"></script>
+<script src="assets/pages/stocks.js?v=4"></script>
 </body>
 </html>

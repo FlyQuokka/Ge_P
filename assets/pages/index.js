@@ -221,7 +221,10 @@ const METRICS = {
     if (last(pts) !== i) pts.push(i);
     const dirTxt = d => d > 0 ? T("▲ 上涨", "▲ up") : d < 0 ? T("▼ 下跌", "▼ down") : T("▶ 横盘", "▶ flat");
     const hz = [["short", T("短期", "Short")], ["mid", T("中期", "Medium")], ["long", T("长期", "Long")]];
-    const others = F.CURS.filter(k => k !== a && k !== b).map(k => sym[k] + f(F.dailySeries(rows.slice(-10), a, k).v.slice(-1)[0]));
+    const others = F.CURS.filter(k => k !== a && k !== b).map(k => {
+      const val = F.dailySeries(rows.slice(-10), a, k).v.slice(-1)[0];
+      return isFinite(val) ? sym[k] + f(val) : null;
+    }).filter(Boolean);
     return {
       label: T(`${nm[a]}兑${nm[b]} · 1 ${nm[a]}换多少${nm[b]}`, `${a}/${b} · ${b} per ${a}`), value: sym[b] + f(v), unit: nm[a],
       deltas: [[T("1 个月", "1 month"), ch(21)], [T("1 年", "1 year"), ch(252)]],
@@ -364,13 +367,25 @@ function drawSpark(el, pts) {
 }
 
 // 数据源最近的更新情况（data/run_status.json）
+function isPaused(st, s) {
+  return !!(s && s.fail_days > 0 && s.paused_until && st && st.checked && st.checked.slice(0, 10) < s.paused_until);
+}
 function statusHtml(st, sources) {
   const list = (sources || []).map(k => st && st.sources && st.sources[k]).filter(Boolean);
   if (!list.length) return "";
-  const bad = list.filter(s => s.fail_days > 0);
-  const days = Math.max(...bad.map(s => s.fail_days));
-  if (bad.length) return `<span class="status attn">${icon("alert")}${T(`最近 ${days} 天没更新成功，显示的是之前的数据`,
-    `Not updated for ${days} day${days > 1 ? "s" : ""} — showing earlier data`)}</span>`;
+  const bad = list.filter(s => s.fail_days > 0 && !isPaused(st, s));
+  if (bad.length) {
+    const days = Math.max(...bad.map(s => s.fail_days));
+    return `<span class="status attn">${icon("alert")}${T(`最近 ${days} 天没更新成功，显示的是之前的数据`,
+      `Not updated for ${days} day${days > 1 ? "s" : ""} — showing earlier data`)}</span>`;
+  }
+  const paused = list.filter(s => isPaused(st, s));
+  if (paused.length) {
+    const until = paused.map(s => s.paused_until).sort()[0];
+    const reason = paused.map(s => s.pause_reason || s.last_error).filter(Boolean).join("；");
+    return `<span class="status" title="${esc(reason)}">${icon("clock")}${T(`上游维护暂缓至 ${until}，暂显示旧数据`,
+      `Upstream maintenance until ${until} — showing earlier data`)}</span>`;
+  }
   const t = list.map(s => s.last_success).filter(Boolean).sort()[0];
   const pt = t ? perthTime(t) : null;
   return `<span class="status ok">${icon("check")}${T("数据正常", "Data OK")}${pt ? " · " + T(pt + " 更新", "updated " + pt) : ""}</span>`;
@@ -404,11 +419,15 @@ function render() {
 async function renderHero() {
   const st = await loadStatus();
   if (st && st.sources) {
-    const all = Object.values(st.sources), bad = all.filter(s => s.fail_days > 0);
+    const all = Object.values(st.sources);
+    const bad = all.filter(s => s.fail_days > 0 && !isPaused(st, s));
+    const paused = all.filter(s => isPaused(st, s));
     const when = perthTime(st.checked);
     $("heroStatus").textContent = bad.length
-      ? T(`有 ${bad.length} 项数据最近没更新成功，其余正常`, `${bad.length} data source${bad.length > 1 ? "s" : ""} recently failed to update; the rest are fine`)
-      : T(`数据正常 · ${when ? when + "（珀斯时间）" : ""}自动更新`, `Data OK · updated automatically${when ? " " + when + " (Perth time)" : ""}`);
+      ? T(`有 ${bad.length} 项数据最近没更新成功${paused.length ? `（另有 ${paused.length} 项上游维护中）` : ""}，其余正常`, `${bad.length} data source${bad.length > 1 ? "s" : ""} failed recently${paused.length ? ` (${paused.length} in upstream maintenance)` : ""}; the rest are fine`)
+      : paused.length
+        ? T(`其余正常 · ${paused.length} 项因官方上游维护暂显示旧数据`, `Core feeds OK · ${paused.length} source${paused.length > 1 ? "s" : ""} paused for upstream maintenance`)
+        : T(`数据正常 · ${when ? when + "（珀斯时间）" : ""}自动更新`, `Data OK · updated automatically${when ? " " + when + " (Perth time)" : ""}`);
     if (bad.length) $("heroPulse").classList.add("attn");
     if (when) $("lastChecked").textContent = when + T("（珀斯时间）", " (Perth time)");
   }

@@ -626,8 +626,15 @@ function renderHome() {
   }
   const dayCard = x => `<div class="day ${x.avoid ? "" : "good"}"><b>${md.getMonth() + 1}/${x.d}</b> ${T("周", "")}${WEEK[x.date.getDay()]} · ${esc(en ? CAL.gzText(x.P.day) : x.P.day.name)} · ${esc(x.jcName)}
     <div>${x.good.map(esc).join(SEP)}${x.bad.length ? `<div class="hint">${x.bad.map(esc).join(SEP)}</div>` : ""}</div></div>`;
-  // 找房候选
-  const cands = huntCandidates();
+  // 找房候选（合并风水页保存的手动朝向覆盖）
+  const FS = window.FengShui;
+  const cands = huntCandidates().map(c => {
+    const ov = FS && FS.hhOverride ? FS.hhOverride(c.id) : null;
+    if (ov && ov.facing != null && c.fengshui && c.fengshui.fs) {
+      return { ...c, fengshui: { ...c.fengshui, fs: { ...c.fengshui.fs, facing: ov.facing } } };
+    }
+    return c;
+  });
   const fits = cands.map(c => ({ c, std: F.houseFit(ch, c, false), flp: F.houseFit(ch, c, true) })).filter(x => x.std);
   fits.sort((a, b) => b.std.total - a.std.total);
   const hhHtml = !cands.length

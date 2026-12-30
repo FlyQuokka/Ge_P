@@ -165,7 +165,7 @@
           if (!ok) continue;
           for (const m of levels) score += W_LEVEL[m] * r[m];
           score /= wsum;
-          if (opt.amp) score *= r.ampF;
+          if (opt.amp) score = (score + 1) * r.ampF - 1;
           count++;
           onCand(score, si, e, sc, r);
         }
@@ -226,7 +226,7 @@
     const rs = [];
     for (const ser of pool) {
       const lim = Math.min(ser.last, cut == null ? Infinity : cut), step = Math.max(ser.ms || 7, H / 25);
-      const from = Math.max(ser.d0, ser.dense);
+      const from = ser.d0;
       for (let e = from; e + H <= lim && (endMax == null || e <= endMax); e += step) rs.push(diffOf(ser, at(ser, e + H), at(ser, e)));
     }
     if (rs.length < 20) return null;
@@ -288,19 +288,32 @@
       const gauss = () => { let u = 0, v = 0; while (!u) u = rand(); v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
       const fake = pool.map(ser => {
         const pts = [];
+        const dense = Math.min(ser.last, Math.max(ser.d0, ser.dense));
         if (!ser.own) {
           let c = 100;
-          for (let d = Math.max(ser.d0, ser.dense); d <= ser.last; d += 7) { pts.push([d, c]); c *= Math.exp(ser.mu + ser.sd * gauss()); }
-          return pts.length > 30 ? makeSeries(ser.id, pts) : null;   // 随机走势全是周线
+          if (ser.d0 < dense) {
+            const S0 = Math.max(7, Math.round(ser.pre || 30.4)), ratio = S0 / 7;
+            for (let d = ser.d0; d < dense; d += S0) { pts.push([d, c]); c *= Math.exp(ser.mu * ratio + ser.sd * Math.sqrt(ratio) * gauss()); }
+          }
+          for (let d = dense; d <= ser.last; d += 7) { pts.push([d, c]); c *= Math.exp(ser.mu + ser.sd * gauss()); }
+          return pts.length > 30 ? makeSeries(ser.id, pts, { dense, pre: ser.pre }) : null;
         }
         // 明确传了 mode 的序列：按自己的数据间隔；level 是从 0 开始逐步加减（利率可以变成负数），log 是逐步乘
         const S = Math.max(7, Math.round(ser.step)), lv = ser.mode === "level";
         let c = lv ? 0 : 100;
-        for (let d = Math.max(ser.d0, ser.dense); d <= ser.last; d += S) {
+        if (ser.d0 < dense) {
+          const S0 = Math.max(7, Math.round(ser.pre || S)), ratio = S0 / S;
+          for (let d = ser.d0; d < dense; d += S0) {
+            pts.push([d, c]);
+            if (lv) c += ser.mu * ratio + ser.sd * Math.sqrt(ratio) * gauss();
+            else c *= Math.exp(ser.mu * ratio + ser.sd * Math.sqrt(ratio) * gauss());
+          }
+        }
+        for (let d = dense; d <= ser.last; d += S) {
           pts.push([d, c]);
           if (lv) c += ser.mu + ser.sd * gauss(); else c *= Math.exp(ser.mu + ser.sd * gauss());
         }
-        return pts.length >= (ser.minPts || MINPTS) + 2 ? makeSeries(ser.id, pts, { mode: ser.mode, step: S, minPts: ser.minPts }) : null;
+        return pts.length >= (ser.minPts || MINPTS) + 2 ? makeSeries(ser.id, pts, { mode: ser.mode, step: S, dense, pre: ser.pre, minPts: ser.minPts }) : null;
       }).filter(Boolean);
       const col = collector();
       scan(T, fake, Object.assign({}, opt, { before: false, endMax: null, a: Infinity, b: -Infinity }), col.add);   // 随机走势不用避开目标那一段

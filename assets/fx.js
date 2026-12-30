@@ -124,13 +124,23 @@
 
   // ---------- 趋势 ----------
   // 三项各投一票：价格在均线上方 / 下方、均线往上 / 往下、这段时间涨跌够不够大（和平时的波动比）
+  // 随机游走下均线斜率与偏离度的精确标准差系数（单位每日波动率 σ = 1）
+  function rwDevSd(N) {
+    let s = 0; for (let j = 1; j < N; j++) { const w = j / N; s += w * w; }
+    return Math.sqrt(s);
+  }
+  function rwSlopeSd(N, k) {
+    let s = (N - k + 1) * k * k;
+    for (let m = 1; m < k; m++) s += 2 * m * m;
+    return Math.sqrt(s) / N;
+  }
   function trendAt(ctx, i, h) {
     const H = HZ[h], v = ctx.v, ma = ctx.ma[H.ma];
     if (i < H.ret || i - H.lag < 0 || ma[i] == null || ma[i - H.lag] == null) return null;
     const sig = ctx.vol[i];
     if (!sig) return null;
-    const dev = Math.log(v[i] / ma[i]), zDev = dev / (sig * Math.sqrt(H.lag));
-    const zSlope = Math.log(ma[i] / ma[i - H.lag]) / (sig * Math.sqrt(H.lag));
+    const dev = Math.log(v[i] / ma[i]), zDev = dev / (sig * rwDevSd(H.ma));
+    const zSlope = Math.log(ma[i] / ma[i - H.lag]) / (sig * rwSlopeSd(H.ma, H.lag));
     const zRet = Math.log(v[i] / v[i - H.ret]) / (sig * Math.sqrt(H.ret));
     const s1 = zDev > 0.25 ? 1 : zDev < -0.25 ? -1 : 0;
     const s2 = zSlope > 0.3 ? 1 : zSlope < -0.3 ? -1 : 0;
@@ -405,11 +415,13 @@
       const list = book[bank] || [];
       let lastDir = 0, lastDate = null;
       for (let k = 1; k < list.length; k++) {
-        const size = list[k].rate - list[k - 1].rate;
+        // 欧洲央行 2024-09-18 从 MRO（4.25%）切换为 DFR（3.50%）：真实操作是 DFR 下调 25 bp（3.75%→3.50%），同时利差从 50 bp 收窄到 15 bp
+        const isEcbSwitch = bank === "XM" && list[k - 1].date < "2024-09-18" && list[k].date === "2024-09-18";
+        const size = isEcbSwitch ? -0.25 : list[k].rate - list[k - 1].rate;
         if (Math.abs(size) < 0.01) continue;
         const dir = Math.sign(size);
         const turn = lastDir !== 0 && dir !== lastDir || (lastDate && (Date.parse(list[k].date) - Date.parse(lastDate)) / 864e5 > 365);
-        out.push({ bank, date: list[k].date, day: addDays(list[k].date, NEWS_LAG[bank] || 0), dir, size, rate: list[k].rate, prev: list[k - 1].rate, turn: !!turn });
+        out.push({ bank, date: list[k].date, day: addDays(list[k].date, NEWS_LAG[bank] || 0), dir, size, rate: list[k].rate, prev: isEcbSwitch ? 3.75 : list[k - 1].rate, turn: !!turn, regimeBreak: isEcbSwitch || undefined });
         lastDir = dir; lastDate = list[k].date;
       }
     }

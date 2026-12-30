@@ -431,8 +431,14 @@ function renderMonthlyChart() {
   const hPts = actualTypePoints(city, "house");
   const uPts = actualTypePoints(city, "unit");
   const sets = [];
-  if (type === "split" || type === "house") sets.push({ label: T("独立屋 House", "Houses"), color: "--series-1", points: hPts });
-  if (type === "split" || type === "unit") sets.push({ label: T("公寓 Unit", "Units"), color: type === "split" ? "--series-2" : "--series-1", points: uPts });
+  const pushSplit = (pts, baseLabel, color) => {
+    const abs = pts.filter(o => o.src !== "proptrack");
+    const pt = pts.filter(o => o.src === "proptrack");
+    if (abs.length) sets.push({ label: `${baseLabel} (ABS)`, color, points: abs });
+    if (pt.length) sets.push({ label: `${baseLabel} (PropTrack)`, color, dash: [5, 4], pointRadius: 3, points: pt });
+  };
+  if (type === "split" || type === "house") pushSplit(hPts, T("独立屋", "Houses"), "--series-1");
+  if (type === "split" || type === "unit") pushSplit(uPts, T("公寓", "Units"), type === "split" ? "--series-2" : "--series-1");
 
   const allX = sets.flatMap(s => s.points.map(o => o.x));
   const maxX = allX.length ? Math.max(...allX) : 2027;
@@ -444,11 +450,13 @@ function renderMonthlyChart() {
     type === "split" ? T("独立屋 vs 公寓实际成交价", "houses vs units median price")
     : type === "house" ? T("独立屋实际成交价", "house median price")
     : T("公寓实际成交价", "unit median price");
-  hint.textContent = T("ABS 季度真实成交中位价（2002 年起）衔接 PropTrack 最新月度报告价格，直接看买房实价",
-                       "ABS quarterly actual median sale prices (from 2002) joined with latest PropTrack monthly medians");
-  leg.innerHTML = sets.map(s => `<span><i style="background:var(${s.color})"></i>${s.label}</span>`).join("");
+  hint.textContent = T("实线 = ABS 季度过户成交中位价（2002 起）；虚线/圆点 = PropTrack 月度报告中位价（两者统计口径不同，不直接连线）",
+                       "Solid = ABS quarterly settlement medians (from 2002); dashed/dots = PropTrack monthly report medians (different methodology, shown unjoined)");
+  leg.innerHTML = (type === "split" || type === "house" ? `<span><i style="background:var(--series-1)"></i>${T("独立屋 House", "Houses")}</span>` : "") +
+    (type === "split" || type === "unit" ? `<span><i style="background:var(${type === "split" ? "--series-2" : "--series-1"})"></i>${T("公寓 Unit", "Units")}</span>` : "") +
+    `<span><i class="dashed"></i>${T("PropTrack 月度报告（不同口径）", "PropTrack monthly (different basis)")}</span>`;
 
-  xyChart("monthlyChart", sets, { start, value: money, axis: moneyShort, showSource: true, events: false });
+  xyChart("monthlyChart", sets, { start, value: money, axis: moneyShort, showSource: true, events: false, perDataset: true });
 
   if (type === "split" && hPts.length && uPts.length) {
     const lh = last(hPts), lu = last(uPts), gap = lh.y - lu.y, pctGap = (gap / lu.y) * 100;
@@ -457,7 +465,7 @@ function renderMonthlyChart() {
       `Latest (${periodLabel(lh.p)}): houses <b>${money(lh.y)}</b> vs units <b>${money(lu.y)}</b> — houses cost <b>${money(gap)}</b> (${pctGap.toFixed(0)}%) more`
     );
   } else {
-    const pts = sets[0].points.filter(o => o.x >= start);
+    const pts = (type === "unit" ? uPts : hPts).filter(o => o.x >= start);
     if (pts.length >= 2) {
       const a = pts[0], b = last(pts), diff = b.y - a.y, chg = (diff / a.y) * 100;
       const sign = diff >= 0 ? "+" : "-";
@@ -565,13 +573,15 @@ function renderGrowthChart() {
   const years = growthView.months ? growthView.months / 12 : 0;
   const start = years ? Math.max(minX, maxX - years) : Math.floor(minX);
 
-  hintEl.textContent = T("ABS 季度实际成交中位价（2002 年起）衔接 PropTrack 最新月度报告，直观对比两城实际买价",
-                         "ABS quarterly actual median sale prices (from 2002) joined with latest PropTrack monthly medians");
-  legEl.innerHTML = `<span><i style="background:var(--series-1)"></i>Perth</span><span><i style="background:var(--series-2)"></i>${other}</span>`;
+  hintEl.textContent = T("实线 = ABS 季度过户成交中位价（2002 起）；虚线/圆点 = PropTrack 月度报告中位价（口径不同，不直接连线）",
+                         "Solid = ABS quarterly settlement medians (from 2002); dashed/dots = PropTrack monthly report medians (different basis, unjoined)");
+  legEl.innerHTML = `<span><i style="background:var(--series-1)"></i>Perth</span><span><i style="background:var(--series-2)"></i>${other}</span><span><i class="dashed"></i>${T("PropTrack 月度报告", "PropTrack monthly")}</span>`;
   xyChart("growthChart", [
-    { label: "Perth", color: "--series-1", points: pPts },
-    { label: other, color: "--series-2", points: oPts }
-  ], { start, value: money, axis: moneyShort, showSource: true, events: false });
+    { label: "Perth (ABS)", color: "--series-1", points: pPts.filter(o => o.src !== "proptrack") },
+    { label: "Perth (PropTrack)", color: "--series-1", dash: [5, 4], pointRadius: 3, points: pPts.filter(o => o.src === "proptrack") },
+    { label: `${other} (ABS)`, color: "--series-2", points: oPts.filter(o => o.src !== "proptrack") },
+    { label: `${other} (PropTrack)`, color: "--series-2", dash: [5, 4], pointRadius: 3, points: oPts.filter(o => o.src === "proptrack") }
+  ].filter(s => s.points.length), { start, value: money, axis: moneyShort, showSource: true, events: false, perDataset: true });
 
   if (pPts.length && oPts.length) {
     const lp = last(pPts), lo = last(oPts), diff = lp.y - lo.y;
@@ -856,12 +866,13 @@ function xyChart(canvasId, sets, opt) {
           borderColor: css(s.color),
           backgroundColor: css(s.color),
           borderWidth: 2,
-          pointRadius: 0,
+          borderDash: s.dash || [],
+          pointRadius: s.pointRadius || 0,
           pointHoverRadius: 5,
           pointHoverBorderWidth: 2,
           pointHoverBorderColor: css("--surface"),
           tension: 0.15,
-          spanGaps: true
+          spanGaps: s.spanGaps !== false
         };
       })
     },
