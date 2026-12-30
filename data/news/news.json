@@ -1,100 +1,150 @@
 {
-  "updated": "2026-12-30T20:30:12Z",
+  "updated": "2026-12-30T23:46:21Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 51,
-      "at": "2026-12-30T20:30:12Z",
-      "last_ok": "2026-12-30T20:30:12Z"
+      "n": 53,
+      "at": "2026-12-30T23:46:21Z",
+      "last_ok": "2026-12-30T23:46:21Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 11,
-      "at": "2026-12-30T20:30:12Z",
-      "last_ok": "2026-12-30T20:30:12Z"
+      "at": "2026-12-30T23:46:21Z",
+      "last_ok": "2026-12-30T23:46:21Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-30T20:30:12Z",
-      "last_ok": "2026-12-30T20:30:12Z"
+      "at": "2026-12-30T23:46:21Z",
+      "last_ok": "2026-12-30T23:46:21Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-30T20:30:12Z",
-      "last_ok": "2026-12-30T20:30:12Z"
+      "at": "2026-12-30T23:46:21Z",
+      "last_ok": "2026-12-30T23:46:21Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-30T20:30:12Z",
-      "last_ok": "2026-12-30T20:30:12Z"
+      "at": "2026-12-30T23:46:21Z",
+      "last_ok": "2026-12-30T23:46:21Z"
     },
     "boj": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-30T20:30:12Z",
-      "last_ok": "2026-12-30T20:30:12Z"
+      "at": "2026-12-30T23:46:21Z",
+      "last_ok": "2026-12-30T23:46:21Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-30T20:30:12Z",
-      "last_ok": "2026-12-30T20:30:12Z"
+      "at": "2026-12-30T23:46:21Z",
+      "last_ok": "2026-12-30T23:46:21Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-30T20:30:12Z",
-      "last_ok": "2026-12-30T20:30:12Z"
+      "at": "2026-12-30T23:46:21Z",
+      "last_ok": "2026-12-30T23:46:21Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-30T20:30:12Z",
-      "last_ok": "2026-12-30T20:30:12Z"
+      "at": "2026-12-30T23:46:21Z",
+      "last_ok": "2026-12-30T23:46:21Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-30T20:30:12Z",
-      "last_ok": "2026-12-30T20:30:12Z"
+      "at": "2026-12-30T23:46:21Z",
+      "last_ok": "2026-12-30T23:46:21Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-30T20:30:12Z",
-      "last_ok": "2026-12-30T20:30:12Z"
+      "at": "2026-12-30T23:46:21Z",
+      "last_ok": "2026-12-30T23:46:21Z"
     },
     "rbnz": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-30T20:30:12Z",
-      "last_ok": "2026-12-30T20:30:12Z"
+      "at": "2026-12-30T23:46:21Z",
+      "last_ok": "2026-12-30T23:46:21Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-30T20:30:12Z",
-      "last_ok": "2026-12-30T20:30:12Z"
+      "at": "2026-12-30T23:46:21Z",
+      "last_ok": "2026-12-30T23:46:21Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-30T20:30:12Z",
-      "last_ok": "2026-12-30T20:30:12Z"
+      "at": "2026-12-30T23:46:21Z",
+      "last_ok": "2026-12-30T23:46:21Z"
     },
     "wto": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-30T20:30:12Z",
-      "last_ok": "2026-12-30T20:30:12Z"
+      "at": "2026-12-30T23:46:21Z",
+      "last_ok": "2026-12-30T23:46:21Z"
     }
   },
   "items": [
+    {
+      "id": "we-fdd80cc27365",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-30",
+      "title": "Donald Trump has formally notified the Congress of the United States government of his military action in Cuba, calling airstrikes on a naval shipyard in Havana \"consistent with my responsibility to protect Americans and the United States' interests both at home and abroad and in furtherance of the United States' national security\".",
+      "url": "https://apnews.com/article/trump-cuba-castro-congress-b782ff947a267a61e2a59167f03ff15a",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/trump-cuba-castro-congress-b782ff947a267a61e2a59167f03ff15a"
+        ]
+      ],
+      "topic": "Operation Southern Spear · 2026 United States fuel blockade on Cuba · 2026 United States attack on Cuba",
+      "topic_url": "https://en.wikipedia.org/wiki/Operation_Southern_Spear",
+      "seen": "2026-12-30T23:46:21Z",
+      "k": "2026-12-30T23:46:21Z"
+    },
+    {
+      "id": "we-ae429e8a9b4d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-30",
+      "title": "The Filiz Sultan barge carrying the first of two floating power plants from the Turkish Karpowership energy company arrives in Lake Maracaibo in Zulia, Venezuela, to help ease daily blackouts, including major nationwide events in 2019 and 2024. It will start supplying energy to the Venezuelan national grid in one week.",
+      "url": "https://www.turkishminute.com/2026/12/30/turkish-energy-company-sends-first-floating-power-plant-to-venezuela/",
+      "via": [
+        [
+          "Turkish Minute",
+          "https://www.turkishminute.com/2026/12/30/turkish-energy-company-sends-first-floating-power-plant-to-venezuela/"
+        ],
+        [
+          "Bloomberg News",
+          "https://www.bloomberg.com/news/articles/2026-12-29/turkey-s-karpowership-deploys-first-power-barge-in-venezuela"
+        ]
+      ],
+      "topic": "Energy crisis in Venezuela, Turkey–Venezuela relations · Zulia energy collapse",
+      "topic_url": "https://en.wikipedia.org/wiki/Energy_crisis_in_Venezuela",
+      "seen": "2026-12-30T23:46:21Z",
+      "k": "2026-12-30T23:46:21Z"
+    },
     {
       "id": "fed-8655541140e0",
       "src": "fed",
@@ -278,12 +328,12 @@
       "url": "https://www.arabnews.com/middle-east/houthi-missile-kills-civilians-in-taiz-as-yemeni-forces-press-offensive-3018278",
       "via": [
         [
-          "Arab News",
+          "AFP via Arab News",
           "https://www.arabnews.com/middle-east/houthi-missile-kills-civilians-in-taiz-as-yemeni-forces-press-offensive-3018278"
         ]
       ],
-      "topic": "Yemeni civil war · 2026 Yemen offensives · Siege of Taiz",
-      "topic_url": "https://en.wikipedia.org/wiki/Yemeni_civil_war_%282014%E2%80%93present%29",
+      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives · Siege of Taiz",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-30T17:30:16Z",
       "k": "2026-12-30T17:30:16Z"
     },
@@ -298,15 +348,19 @@
       "sec": "conflict",
       "d": "2026-12-30",
       "title": "The Saudi-led coalition intercepts two drones and two cruise missiles fired by the Houthis towards Saudi Arabia.",
-      "url": "https://www.middleeastmonitor.com/20261230-saudi-led-coalition-intercepts-2-houthi-drones-2-cruise-missiles-targeting-saudi-arabia/",
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages",
       "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages"
+        ],
         [
           "Middle East Monitor",
           "https://www.middleeastmonitor.com/20261230-saudi-led-coalition-intercepts-2-houthi-drones-2-cruise-missiles-targeting-saudi-arabia/"
         ]
       ],
-      "topic": "Yemeni civil war · 2026 Yemen offensives · Houthi–Saudi conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Yemeni_civil_war_%282014%E2%80%93present%29",
+      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives · Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-30T17:30:16Z",
       "k": "2026-12-30T17:30:16Z"
     },
