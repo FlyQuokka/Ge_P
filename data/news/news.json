@@ -1,100 +1,120 @@
 {
-  "updated": "2026-12-30T01:57:38Z",
+  "updated": "2026-12-30T09:33:17Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 38,
-      "at": "2026-12-30T01:57:38Z",
-      "last_ok": "2026-12-30T01:57:38Z"
+      "n": 40,
+      "at": "2026-12-30T09:33:17Z",
+      "last_ok": "2026-12-30T09:33:17Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 11,
-      "at": "2026-12-30T01:57:38Z",
-      "last_ok": "2026-12-30T01:57:38Z"
+      "at": "2026-12-30T09:33:17Z",
+      "last_ok": "2026-12-30T09:33:17Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-30T01:57:38Z",
-      "last_ok": "2026-12-30T01:57:38Z"
+      "at": "2026-12-30T09:33:17Z",
+      "last_ok": "2026-12-30T09:33:17Z"
     },
     "fed": {
       "ok": true,
       "n": 4,
-      "at": "2026-12-30T01:57:38Z",
-      "last_ok": "2026-12-30T01:57:38Z"
+      "at": "2026-12-30T09:33:17Z",
+      "last_ok": "2026-12-30T09:33:17Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-30T01:57:38Z",
-      "last_ok": "2026-12-30T01:57:38Z"
+      "at": "2026-12-30T09:33:17Z",
+      "last_ok": "2026-12-30T09:33:17Z"
     },
     "boj": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-30T01:57:38Z",
-      "last_ok": "2026-12-30T01:57:38Z"
+      "at": "2026-12-30T09:33:17Z",
+      "last_ok": "2026-12-30T09:33:17Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-30T01:57:38Z",
-      "last_ok": "2026-12-30T01:57:38Z"
+      "at": "2026-12-30T09:33:17Z",
+      "last_ok": "2026-12-30T09:33:17Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-30T01:57:38Z",
-      "last_ok": "2026-12-30T01:57:38Z"
+      "at": "2026-12-30T09:33:17Z",
+      "last_ok": "2026-12-30T09:33:17Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-30T01:57:38Z",
-      "last_ok": "2026-12-30T01:57:38Z"
+      "at": "2026-12-30T09:33:17Z",
+      "last_ok": "2026-12-30T09:33:17Z"
     },
     "boe": {
       "ok": true,
       "n": 26,
-      "at": "2026-12-30T01:57:38Z",
-      "last_ok": "2026-12-30T01:57:38Z"
+      "at": "2026-12-30T09:33:17Z",
+      "last_ok": "2026-12-30T09:33:17Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-30T01:57:38Z",
-      "last_ok": "2026-12-30T01:57:38Z"
+      "at": "2026-12-30T09:33:17Z",
+      "last_ok": "2026-12-30T09:33:17Z"
     },
     "rbnz": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-30T01:57:38Z",
-      "last_ok": "2026-12-30T01:57:38Z"
+      "at": "2026-12-30T09:33:17Z",
+      "last_ok": "2026-12-30T09:33:17Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-30T01:57:38Z",
-      "last_ok": "2026-12-30T01:57:38Z"
+      "at": "2026-12-30T09:33:17Z",
+      "last_ok": "2026-12-30T09:33:17Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-30T01:57:38Z",
-      "last_ok": "2026-12-30T01:57:38Z"
+      "at": "2026-12-30T09:33:17Z",
+      "last_ok": "2026-12-30T09:33:17Z"
     },
     "wto": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-30T01:57:38Z",
-      "last_ok": "2026-12-30T01:57:38Z"
+      "at": "2026-12-30T09:33:17Z",
+      "last_ok": "2026-12-30T09:33:17Z"
     }
   },
   "items": [
+    {
+      "id": "we-bc04e1ea2659",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-30",
+      "title": "The bodies of the last people reported missing after a four-storey building collapsed two days ago in Leverkusen, North Rhine-Westphalia, Germany, are found under debris, bringing the final death toll to eight. The event seems to be intentional, with a resident being suspected.",
+      "url": "https://www.euronews.com/2026/12/30/german-building-collapse-death-toll-rises-to-eight-police-in-leverkusen-say",
+      "via": [
+        [
+          "Euronews",
+          "https://www.euronews.com/2026/12/30/german-building-collapse-death-toll-rises-to-eight-police-in-leverkusen-say"
+        ]
+      ],
+      "seen": "2026-12-30T09:33:17Z",
+      "k": "2026-12-30T09:33:17Z"
+    },
     {
       "id": "we-97287460cb56",
       "src": "wiki_en",
@@ -353,6 +373,50 @@
       "k": "2026-12-29T12:00:00Z"
     },
     {
+      "id": "we-c0f12a8116a4",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2026-12-29",
+      "title": "Iraqi prime minister Ali al-Zaidi orders formations of the militia Harakat Hezbollah al-Nujaba to be detached and placed under the command of the Popular Mobilization Forces, as part of a campaign against Iranian-backed factions.",
+      "url": "https://www.thenationalnews.com/news/mena/2026/12/29/iraq-pm-orders-pmfs-baghdad-belt-command-and-12th-brigade-to-split-from-iran-backed-nujaba-militia/",
+      "via": [
+        [
+          "The National",
+          "https://www.thenationalnews.com/news/mena/2026/12/29/iraq-pm-orders-pmfs-baghdad-belt-command-and-12th-brigade-to-split-from-iran-backed-nujaba-militia/"
+        ]
+      ],
+      "seen": "2026-12-30T01:57:38Z",
+      "k": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "we-bf3481b819cf",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-29",
+      "title": "Iran warns the South Korean navy that it will be held responsible for the consequences of expanding its naval operations closer to the Strait of Hormuz, after the Korean parliament approved the move following months of pressure from the United States.",
+      "url": "https://www.reuters.com/world/asia-pacific/south-korean-parliament-approves-expanded-naval-mission-near-hormuz-2026-12-29/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/asia-pacific/south-korean-parliament-approves-expanded-naval-mission-near-hormuz-2026-12-29/"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · 2026 Iran war · 2026 Strait of Hormuz crisis, Iran–South Korea relations",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2026-12-30T09:33:17Z",
+      "k": "2026-12-29T12:00:00Z"
+    },
+    {
       "id": "we-bb7a0b21103f",
       "src": "wiki_en",
       "lang": "en",
@@ -398,28 +462,7 @@
       "k": "2026-12-29T12:00:00Z"
     },
     {
-      "id": "we-a32c82819d70",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-29",
-      "title": "Iraqi Prime Minister Ali al-Zaidi orders formations of the militia Harakat Hezbollah al-Nujaba to be detached and placed under the command of the Popular Mobilization Forces, as part of a campaign against Iranian-backed factions.",
-      "url": "https://www.thenationalnews.com/news/mena/2026/12/29/iraq-pm-orders-pmfs-baghdad-belt-command-and-12th-brigade-to-split-from-iran-backed-nujaba-militia/",
-      "via": [
-        [
-          "The National",
-          "https://www.thenationalnews.com/news/mena/2026/12/29/iraq-pm-orders-pmfs-baghdad-belt-command-and-12th-brigade-to-split-from-iran-backed-nujaba-militia/"
-        ]
-      ],
-      "seen": "2026-12-30T01:57:38Z",
-      "k": "2026-12-29T12:00:00Z"
-    },
-    {
-      "id": "we-73395d95a2c4",
+      "id": "we-7eee1f5783af",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -428,7 +471,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-29",
-      "title": "The Federal Aviation Administration scales back its ban on airlines traveling and from Cuba following U.S. strikes a day earlier.",
+      "title": "The Federal Aviation Administration scales back its ban on airlines traveling to and from Cuba following U.S. strikes a day earlier.",
       "url": "https://www.miamiherald.com/news/business/article318773303.html",
       "via": [
         [
@@ -544,15 +587,19 @@
       "sec": "conflict",
       "d": "2026-12-29",
       "title": "The Houthis update the death toll from the Saudi Arabian airstrike on Mocha, Yemen, to 37 people killed.",
-      "url": "https://www.reuters.com/world/middle-east/houthi-run-saba-says-more-than-10-killed-reported-saudi-strike-yemens-mocha-2026-12-28/",
+      "url": "https://www.aljazeera.com/amp/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports",
       "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/amp/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports"
+        ],
         [
           "Reuters",
           "https://www.reuters.com/world/middle-east/houthi-run-saba-says-more-than-10-killed-reported-saudi-strike-yemens-mocha-2026-12-28/"
         ]
       ],
-      "topic": "Yemeni civil war · Houthi–Saudi conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Yemeni_civil_war_%282014%E2%80%93present%29",
+      "topic": "Middle Eastern crisis · Yemeni Civil War · Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-29T04:42:52Z",
       "k": "2026-12-29T04:42:52Z"
     },
@@ -580,29 +627,6 @@
       "k": "2026-12-28T20:31:49Z"
     },
     {
-      "id": "we-8d7a03036524",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-28",
-      "title": "The Gazan health ministry reports that the total death toll of people killed in Israeli military operations in the Gaza Strip since the start of the war in 2023 has surpassed 75,000 people. This number does not include those killed from cold, malnutrition, disease, severe weather, or building collapses.",
-      "url": "https://www.gulf-times.com/article/741062/region/gaza-war-death-toll-reaches-75000-health-ministry",
-      "via": [
-        [
-          "AFP via Gulf Times",
-          "https://www.gulf-times.com/article/741062/region/gaza-war-death-toll-reaches-75000-health-ministry"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Gaza war",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-28T20:31:49Z",
-      "k": "2026-12-28T20:31:49Z"
-    },
-    {
       "id": "we-8d658ec37b1d",
       "src": "wiki_en",
       "lang": "en",
@@ -622,6 +646,29 @@
       ],
       "topic": "Operation Southern Spear · 2026 United States fuel blockade on Cuba · 2026 United States attack on Cuba",
       "topic_url": "https://en.wikipedia.org/wiki/Operation_Southern_Spear",
+      "seen": "2026-12-28T20:31:49Z",
+      "k": "2026-12-28T20:31:49Z"
+    },
+    {
+      "id": "we-5a9b6d65a6ab",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-28",
+      "title": "The Gaza Health Ministry reports that the total death toll of people killed in Israeli military operations in the Gaza Strip since the start of the war in 2023 has surpassed 75,000 people. This number does not include those killed from cold, malnutrition, disease, severe weather, or building collapses.",
+      "url": "https://www.gulf-times.com/article/741062/region/gaza-war-death-toll-reaches-75000-health-ministry",
+      "via": [
+        [
+          "AFP via Gulf Times",
+          "https://www.gulf-times.com/article/741062/region/gaza-war-death-toll-reaches-75000-health-ministry"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Gaza war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2026-12-28T20:31:49Z",
       "k": "2026-12-28T20:31:49Z"
     },
@@ -1427,7 +1474,7 @@
       "k": "2026-12-27T12:00:00Z"
     },
     {
-      "id": "wz-9b7ab5402f1d",
+      "id": "wz-bf51de2dc9c3",
       "src": "wiki_zh",
       "lang": "zh",
       "cat": [
@@ -1435,7 +1482,7 @@
         "politics"
       ],
       "d": "2026-12-27",
-      "title": "美国总统唐纳德·特朗普在圣诞节期间对国会议员表示“台湾是中国的一部分”，并警告《芯片管制法案》将导致中国大陆侵略台湾。",
+      "title": "美国总统唐纳德·特朗普在圣诞节期间对国会议员表示“台湾就是中国”，并警告《芯片管制法案》将导致中国大陆侵略台湾。",
       "url": "https://udn.com/news/story/6809/9965946",
       "via": [
         [
@@ -3527,7 +3574,7 @@
       "k": "2026-12-24T03:47:00Z"
     },
     {
-      "id": "wz-937fdb851120",
+      "id": "wz-38d75539942c",
       "src": "wiki_zh",
       "lang": "zh",
       "cat": [
@@ -3535,7 +3582,7 @@
         "politics"
       ],
       "d": "2026-12-23",
-      "title": "塞尔维亚学生名单提名德扬·肖什基奇任塞尔维亚总理。",
+      "title": "塞尔维亚学生名单提名德扬·绍什基奇任塞尔维亚总理。",
       "url": "https://vreme.com/vesti/dejan-soskic-mandatar-premijer-nova-vlada/",
       "via": [
         [
