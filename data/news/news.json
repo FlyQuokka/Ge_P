@@ -1,122 +1,134 @@
 {
-  "updated": "2026-12-30T23:46:21Z",
+  "updated": "2026-12-31T06:50:13Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 53,
-      "at": "2026-12-30T23:46:21Z",
-      "last_ok": "2026-12-30T23:46:21Z"
+      "n": 33,
+      "at": "2026-12-31T06:50:13Z",
+      "last_ok": "2026-12-31T06:50:13Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 11,
-      "at": "2026-12-30T23:46:21Z",
-      "last_ok": "2026-12-30T23:46:21Z"
+      "n": 9,
+      "at": "2026-12-31T06:50:13Z",
+      "last_ok": "2026-12-31T06:50:13Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-30T23:46:21Z",
-      "last_ok": "2026-12-30T23:46:21Z"
+      "at": "2026-12-31T06:50:13Z",
+      "last_ok": "2026-12-31T06:50:13Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-30T23:46:21Z",
-      "last_ok": "2026-12-30T23:46:21Z"
+      "at": "2026-12-31T06:50:13Z",
+      "last_ok": "2026-12-31T06:50:13Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-30T23:46:21Z",
-      "last_ok": "2026-12-30T23:46:21Z"
+      "at": "2026-12-31T06:50:13Z",
+      "last_ok": "2026-12-31T06:50:13Z"
     },
     "boj": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-30T23:46:21Z",
-      "last_ok": "2026-12-30T23:46:21Z"
+      "at": "2026-12-31T06:50:13Z",
+      "last_ok": "2026-12-31T06:50:13Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-30T23:46:21Z",
-      "last_ok": "2026-12-30T23:46:21Z"
+      "at": "2026-12-31T06:50:13Z",
+      "last_ok": "2026-12-31T06:50:13Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-30T23:46:21Z",
-      "last_ok": "2026-12-30T23:46:21Z"
+      "at": "2026-12-31T06:50:13Z",
+      "last_ok": "2026-12-31T06:50:13Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-30T23:46:21Z",
-      "last_ok": "2026-12-30T23:46:21Z"
+      "at": "2026-12-31T06:50:13Z",
+      "last_ok": "2026-12-31T06:50:13Z"
     },
     "boe": {
       "ok": true,
-      "n": 26,
-      "at": "2026-12-30T23:46:21Z",
-      "last_ok": "2026-12-30T23:46:21Z"
+      "n": 25,
+      "at": "2026-12-31T06:50:13Z",
+      "last_ok": "2026-12-31T06:50:13Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-30T23:46:21Z",
-      "last_ok": "2026-12-30T23:46:21Z"
+      "at": "2026-12-31T06:50:13Z",
+      "last_ok": "2026-12-31T06:50:13Z"
     },
     "rbnz": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-30T23:46:21Z",
-      "last_ok": "2026-12-30T23:46:21Z"
+      "at": "2026-12-31T06:50:13Z",
+      "last_ok": "2026-12-31T06:50:13Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-30T23:46:21Z",
-      "last_ok": "2026-12-30T23:46:21Z"
+      "at": "2026-12-31T06:50:13Z",
+      "last_ok": "2026-12-31T06:50:13Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-30T23:46:21Z",
-      "last_ok": "2026-12-30T23:46:21Z"
+      "at": "2026-12-31T06:50:13Z",
+      "last_ok": "2026-12-31T06:50:13Z"
     },
     "wto": {
       "ok": true,
-      "n": 3,
-      "at": "2026-12-30T23:46:21Z",
-      "last_ok": "2026-12-30T23:46:21Z"
+      "n": 2,
+      "at": "2026-12-31T06:50:13Z",
+      "last_ok": "2026-12-31T06:50:13Z"
     }
   },
   "items": [
     {
-      "id": "we-fdd80cc27365",
+      "id": "un_zh-6d0a7f291b95",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-31T12:00:00Z",
+      "d": "2026-12-31",
+      "title": "【子午播报】2026年12月31日",
+      "sum": "纽约时间零点，北京时间13点，欢迎收看《联合国子午播报》。2026年12月31日是联合国秘书长古特雷斯10年任期的最后一天。纽约联合国总部30日举行纪念活动，送别古特雷斯。从2017到2026，古特雷斯的联合国十年，经历了疫情、战争与撕裂。今天，他正式告别。身后，是一个比十年前更加分裂的世界；面前，是一个仍在等待下一任掌舵人的联合国。再见，秘书长先生！但联合国的未来，又将驶向何方？",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143432",
+      "seen": "2026-12-31T06:50:13Z",
+      "k": "2026-12-31T12:00:00Z"
+    },
+    {
+      "id": "we-11d8fdff8e14",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
-        "hot",
-        "politics"
+        "hot"
       ],
-      "sec": "conflict",
-      "d": "2026-12-30",
-      "title": "Donald Trump has formally notified the Congress of the United States government of his military action in Cuba, calling airstrikes on a naval shipyard in Havana \"consistent with my responsibility to protect Americans and the United States' interests both at home and abroad and in furtherance of the United States' national security\".",
-      "url": "https://apnews.com/article/trump-cuba-castro-congress-b782ff947a267a61e2a59167f03ff15a",
+      "sec": "disaster",
+      "d": "2026-12-31",
+      "title": "23 people are killed and 25 others are injured after a tour bus crashed and plunged down a cliff in Erzurum, Erzurum Province, Turkey.",
+      "url": "https://www.trthaber.com/haber/turkiye/erzurumda-sarampole-devrilen-otobusteki-23-kisi-oldu-968525.html",
       "via": [
         [
-          "AP",
-          "https://apnews.com/article/trump-cuba-castro-congress-b782ff947a267a61e2a59167f03ff15a"
+          "TRT Haber",
+          "https://www.trthaber.com/haber/turkiye/erzurumda-sarampole-devrilen-otobusteki-23-kisi-oldu-968525.html"
         ]
       ],
-      "topic": "Operation Southern Spear · 2026 United States fuel blockade on Cuba · 2026 United States attack on Cuba",
-      "topic_url": "https://en.wikipedia.org/wiki/Operation_Southern_Spear",
-      "seen": "2026-12-30T23:46:21Z",
-      "k": "2026-12-30T23:46:21Z"
+      "seen": "2026-12-31T06:50:13Z",
+      "k": "2026-12-31T06:50:13Z"
     },
     {
       "id": "we-ae429e8a9b4d",
@@ -248,29 +260,6 @@
       "k": "2026-12-30T17:30:16Z"
     },
     {
-      "id": "we-bd97496b403b",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-30",
-      "title": "Kursk Oblast governor Alexander Khinshtein reports at least ten deaths and over 25 injuries from a Ukrainian strike in Lgov, Russia.",
-      "url": "https://edition.cnn.com/2026/12/30/europe/russia-strikes-ukraine-power-new-year-ceasefire-intl-hnk",
-      "via": [
-        [
-          "CNN",
-          "https://edition.cnn.com/2026/12/30/europe/russia-strikes-ukraine-power-new-year-ceasefire-intl-hnk"
-        ]
-      ],
-      "topic": "Russo-Ukrainian war · Attacks in Russia during the Russo-Ukrainian war",
-      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
-      "seen": "2026-12-30T17:30:16Z",
-      "k": "2026-12-30T17:30:16Z"
-    },
-    {
       "id": "we-af23009fda51",
       "src": "wiki_en",
       "lang": "en",
@@ -328,12 +317,12 @@
       "url": "https://www.arabnews.com/middle-east/houthi-missile-kills-civilians-in-taiz-as-yemeni-forces-press-offensive-3018278",
       "via": [
         [
-          "AFP via Arab News",
+          "Arab News",
           "https://www.arabnews.com/middle-east/houthi-missile-kills-civilians-in-taiz-as-yemeni-forces-press-offensive-3018278"
         ]
       ],
-      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives · Siege of Taiz",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "topic": "Yemeni civil war · 2026 Yemen offensives · Siege of Taiz",
+      "topic_url": "https://en.wikipedia.org/wiki/Yemeni_civil_war_%282014%E2%80%93present%29",
       "seen": "2026-12-30T17:30:16Z",
       "k": "2026-12-30T17:30:16Z"
     },
@@ -348,19 +337,15 @@
       "sec": "conflict",
       "d": "2026-12-30",
       "title": "The Saudi-led coalition intercepts two drones and two cruise missiles fired by the Houthis towards Saudi Arabia.",
-      "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages",
+      "url": "https://www.middleeastmonitor.com/20261230-saudi-led-coalition-intercepts-2-houthi-drones-2-cruise-missiles-targeting-saudi-arabia/",
       "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages"
-        ],
         [
           "Middle East Monitor",
           "https://www.middleeastmonitor.com/20261230-saudi-led-coalition-intercepts-2-houthi-drones-2-cruise-missiles-targeting-saudi-arabia/"
         ]
       ],
-      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives · Houthi–Saudi conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "topic": "Yemeni civil war · 2026 Yemen offensives · Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Yemeni_civil_war_%282014%E2%80%93present%29",
       "seen": "2026-12-30T17:30:16Z",
       "k": "2026-12-30T17:30:16Z"
     },
@@ -388,6 +373,106 @@
       "k": "2026-12-30T17:30:16Z"
     },
     {
+      "id": "we-fc512d920e8d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-30",
+      "title": "Three people are killed and five others are injured during unrest at a Seyi Vibez concert in Lagos, Nigeria. Police have launched a manhunt for the singer.",
+      "url": "https://punchng.com/police-launch-manhunt-for-seyi-vibez-after-three-die-at-lagos-concert/",
+      "via": [
+        [
+          "The Punch",
+          "https://punchng.com/police-launch-manhunt-for-seyi-vibez-after-three-die-at-lagos-concert/"
+        ]
+      ],
+      "seen": "2026-12-31T06:50:13Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "we-d8ad640dfc53",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "arts",
+      "d": "2026-12-30",
+      "title": "The Rose Parade in Pasadena, California, United States, is postponed for the first time in its history due to bad weather.",
+      "url": "https://www.cnn.com/weather/live-news/california-storms-rain-snow-el-nino",
+      "via": [
+        [
+          "CNN",
+          "https://www.cnn.com/weather/live-news/california-storms-rain-snow-el-nino"
+        ]
+      ],
+      "topic": "2026–2027 El Niño event",
+      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+      "seen": "2026-12-31T06:50:13Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "we-72a596210ec3",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-30",
+      "title": "At least two people are killed and three others are injured when an Ecuadorian Air Force Beechcraft Super King Air overshoots the runway and crashes into a building.",
+      "url": "https://gulfnews.com/world/americas/ecuador-military-plane-crashes-near-cuenca-airport-leaving-dead-and-injured-1.500801129",
+      "via": [
+        [
+          "Gulf News",
+          "https://gulfnews.com/world/americas/ecuador-military-plane-crashes-near-cuenca-airport-leaving-dead-and-injured-1.500801129"
+        ]
+      ],
+      "seen": "2026-12-31T06:50:13Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "we-18bdd041e446",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-30",
+      "title": "Kursk Oblast governor Alexander Khinshtein reports at least 18 deaths and over 40 injuries from a Ukrainian strike in Lgov, Russia.",
+      "url": "https://kyivindependent.com/russian-governor-claims-ukrainian-attack-on-kursk-oblast-killed-18-injured-40/",
+      "via": [
+        [
+          "The Kyiv Independent",
+          "https://kyivindependent.com/russian-governor-claims-ukrainian-attack-on-kursk-oblast-killed-18-injured-40/"
+        ]
+      ],
+      "topic": "Russo-Ukrainian war · Attacks in Russia during the Russo-Ukrainian war",
+      "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
+      "seen": "2026-12-31T06:50:13Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "un_zh-f237019ab307",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-30T12:00:00Z",
+      "d": "2026-12-30",
+      "title": "刚果（金）埃博拉疫情确诊病例超1.4万例，死亡人数超7000人",
+      "sum": "据刚果（金）卫生部门统计，自本轮埃博拉疫情暴发以来，该国八个省份累计报告确诊病例超过1.4万例，死亡人数达7184人。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143427",
+      "seen": "2026-12-31T06:50:13Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
       "id": "un_zh-f0e76a158a36",
       "src": "un_zh",
       "lang": "zh",
@@ -400,6 +485,111 @@
       "sum": "联合国秘书长古特雷斯周三发表声明，呼吁也门胡塞事实上的当局立即无条件释放所有被任意拘留的联合国和人道主义人员，并允许对所有被拘留人员进行无障碍探视，提供适当的医疗护理，确保他们定期与家人联系。",
       "url": "https://news.un.org/feed/view/zh/story/2026/12/1143425",
       "seen": "2026-12-30T20:30:12Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "un_zh-a99609e53337",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-30T12:00:00Z",
+      "d": "2026-12-30",
+      "title": "难民署和国际移民组织赞扬泰国营救240名难民和移民",
+      "sum": "联合国难民署和国际移民组织周三赞扬泰国当局成功营救甲米省近海岛屿上的240人，其中包括罗兴亚难民和孟加拉国公民，并呼吁为获救人员提供必要的人道主义援助和保护。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143426",
+      "seen": "2026-12-31T06:50:13Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "un_zh-a009dd7a3aeb",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-30T12:00:00Z",
+      "d": "2026-12-30",
+      "title": "【专题报道】十年岁月，深情道别：联合国人讲述他们眼中的古特雷斯",
+      "sum": "2026年12月31日是古特雷斯秘书长10年任期的最后一天，30日他来到纽约总部缅怀维和人员以身殉职的纪念墙区域最后一次以秘书长身份向这些为了联合国事业献身的工作人员敬献花圈，并随后与前来为他送别的联合国员工、外交官和其他人士告别。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143429",
+      "seen": "2026-12-31T06:50:13Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "un_zh-9aafcb200b1e",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-30T12:00:00Z",
+      "d": "2026-12-30",
+      "title": "古特雷斯呼吁全面执行安理会决议 停止敌对行动并维护黎巴嫩主权",
+      "sum": "古特雷斯秘书长周三在联合国驻黎巴嫩临时部队的任务期限届满之际，再次呼吁各方全面执行安理会决议，停止敌对行动，确保以色列军队从“蓝线”以北所有地区撤出，并将黎巴嫩国家管辖权扩展至全部领土，所有武装团体解除武装。他同时强调，必须保障联黎部队缩编和撤离期间联合国人员的安全及行动自由。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143431",
+      "seen": "2026-12-31T06:50:13Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "un_zh-802b64235d65",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-30T12:00:00Z",
+      "d": "2026-12-30",
+      "title": "【现场直击】再见，古特雷斯秘书长！",
+      "sum": "2026年12月31日是联合国秘书长古特雷斯10年任期的最后一天。纽约联合国总部30日举行纪念活动，送别古特雷斯。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143433",
+      "seen": "2026-12-31T06:50:13Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "un_zh-7cb90822b196",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-30T12:00:00Z",
+      "d": "2026-12-30",
+      "title": "难民署：2026年全球至少4400人在海上迁移中死亡或失踪",
+      "sum": "联合国难民署周三发布数据显示，2026年全球六条主要海上迁移航线上至少有4400名难民和移民死亡或失踪，平均每周近90人。尽管经海路抵达的人数有所减少，但部分航线的死亡和失踪人数仍在上升。难民署指出，实际伤亡人数可能更高。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143428",
+      "seen": "2026-12-31T06:50:13Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "un_zh-280b20b7e980",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-30T12:00:00Z",
+      "d": "2026-12-30",
+      "title": "古特雷斯谴责莫桑比克北部暴力袭击事件",
+      "sum": "古特雷斯秘书长周三通过发言人发表声明，谴责非国家武装团体在莫桑比克北部各省扩大和加剧暴力行为，以及由此对平民造成的影响。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143430",
+      "seen": "2026-12-31T06:50:13Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "un_en-c8ca7f27e77a",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-30T12:00:00Z",
+      "d": "2026-12-30",
+      "title": "UN chief lays wreath in honour of fallen UN personnel and bids farewell to staff at the close of his tenure",
+      "sum": "The outgoing UN Secretary-General has paid tribute to United Nations personnel who lost their lives in the line of duty and said goodbye to staff, as he prepared to end a decade at the helm of the Organization.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169091",
+      "seen": "2026-12-31T06:50:13Z",
       "k": "2026-12-30T12:00:00Z"
     },
     {
@@ -464,6 +654,8 @@
           "https://www.euronews.com/2026/12/30/german-building-collapse-death-toll-rises-to-eight-police-in-leverkusen-say"
         ]
       ],
+      "topic": "2026 Leverkusen building collapse",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Leverkusen_building_collapse",
       "seen": "2026-12-30T09:33:17Z",
       "k": "2026-12-30T09:33:17Z"
     },
@@ -505,7 +697,7 @@
           "https://www.rfi.fr/en/international-news/20261229-north-cyprus-new-pro-reunification-govt-takes-office"
         ],
         [
-          "Al Jazerra",
+          "Al Jazeera",
           "https://www.aljazeera.com/news/2026/12/25/pro-unification-parties-agree-to-form-northern-cyprus-government"
         ]
       ],
@@ -3982,286 +4174,6 @@
       "k": "2026-12-24T03:47:00Z"
     },
     {
-      "id": "wz-38d75539942c",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-23",
-      "title": "塞尔维亚学生名单提名德扬·绍什基奇任塞尔维亚总理。",
-      "url": "https://vreme.com/vesti/dejan-soskic-mandatar-premijer-nova-vlada/",
-      "via": [
-        [
-          "Kad Srbija može da očekuje novu Vladu",
-          "https://vreme.com/vesti/dejan-soskic-mandatar-premijer-nova-vlada/"
-        ]
-      ],
-      "seen": "2026-12-23T23:14:32Z",
-      "k": "2026-12-23T23:14:32Z"
-    },
-    {
-      "id": "wz-2e18b66ba13f",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-23",
-      "title": "日本参议院通过众议院比例代表议席削减法案。",
-      "url": "https://www.asahi.com/articles/ASVDR0VC5VDRUTFK010M.html?iref=ogimage_rek",
-      "via": [
-        [
-          "朝日新闻",
-          "https://www.asahi.com/articles/ASVDR0VC5VDRUTFK010M.html?iref=ogimage_rek"
-        ]
-      ],
-      "seen": "2026-12-23T23:14:32Z",
-      "k": "2026-12-23T23:14:32Z"
-    },
-    {
-      "id": "we-e94826bffbee",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-23",
-      "title": "At least six Palestinians are killed by Israeli strikes in the previous 24 hours, according to Gaza's health ministry.",
-      "url": "https://aje.news/uocksi?update=5271436",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://aje.news/uocksi?update=5271436"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Gaza war · Israeli bombing of the Gaza Strip",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-23T23:14:32Z",
-      "k": "2026-12-23T23:14:32Z"
-    },
-    {
-      "id": "we-cd742ba68244",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-23",
-      "title": "The Islamic Revolutionary Guard Corps Navy says that four oil tankers caught fire after hitting naval mines near the Strait of Hormuz.",
-      "url": "https://aje.news/uocksi?update=5271828",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://aje.news/uocksi?update=5271828"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · 2026 Iran war · 2026 Strait of Hormuz crisis",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-23T23:14:32Z",
-      "k": "2026-12-23T23:14:32Z"
-    },
-    {
-      "id": "we-c327bf5d68d6",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-23",
-      "title": "Houthi-led government spokesman Yahya Saree says that Saudi warplanes have launched 156 airstrikes and missile attacks in the past 24 hours, including at Sanaa, causing \"dozens\" of casualties.",
-      "url": "https://aje.news/uocksi?update=5272045",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://aje.news/uocksi?update=5272045"
-        ],
-        [
-          "Al Jazeera",
-          "https://aje.news/uocksi?update=5271944"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-23T23:14:32Z",
-      "k": "2026-12-23T23:14:32Z"
-    },
-    {
-      "id": "we-bb33e2fafab1",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-23",
-      "title": "Three oil tankers are attacked by projectiles in Iraqi territorial waters near the Basra Oil Terminal. The Basra Provincial Council reports that the attacks did not originate in Iraqi territory.",
-      "url": "https://aje.news/uocksi?update=5271402",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://aje.news/uocksi?update=5271402"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · 2026 Iran war · Iraq in the 2026 Iran war",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-23T23:14:32Z",
-      "k": "2026-12-23T23:14:32Z"
-    },
-    {
-      "id": "we-9b49d615df38",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "intl",
-      "d": "2026-12-23",
-      "title": "Saudi Arabia provides US$59.6 million (224 million SAR) in funding to Yemen's internationally-recognized government for economic stability and development in the country, and to strengthen state institutions, according to Yemeni president Rashad al-Alimi.",
-      "url": "https://english.alarabiya.net/News/middle-east/2026/12/23/saudi-arabia-provides-over-596-mln-in-fresh-budget-support-to-yemen",
-      "via": [
-        [
-          "Al Arabiya",
-          "https://english.alarabiya.net/News/middle-east/2026/12/23/saudi-arabia-provides-over-596-mln-in-fresh-budget-support-to-yemen"
-        ],
-        [
-          "Al Jazeera",
-          "https://aje.news/uocksi?update=5271398"
-        ]
-      ],
-      "topic": "Saudi Arabia–Yemen relations",
-      "topic_url": "https://en.wikipedia.org/wiki/Saudi_Arabia%E2%80%93Yemen_relations",
-      "seen": "2026-12-23T23:14:32Z",
-      "k": "2026-12-23T23:14:32Z"
-    },
-    {
-      "id": "we-7f032794ea2a",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-23",
-      "title": "Saudi Arabia intercepts four drones launched by the Houthis towards the Riyadh Governorate.",
-      "url": "https://aje.news/uocksi?update=5272238",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://aje.news/uocksi?update=5272238"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Yemeni civil war · Houthi–Saudi conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-23T23:14:32Z",
-      "k": "2026-12-23T23:14:32Z"
-    },
-    {
-      "id": "we-26f6b60edc53",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-23",
-      "title": "At least 8 civilians are killed and 19 are injured, according to the United Nations, by a Pakistani airstrike in Afghanistan, which Pakistan says targeted militants. The Afghan Taliban government says that most of the victims were women and children.",
-      "url": "https://www.reuters.com/world/asia-pacific/pakistani-airstrike-afghanistan-kills-12-taliban-government-says-2026-12-23/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/asia-pacific/pakistani-airstrike-afghanistan-kills-12-taliban-government-says-2026-12-23/"
-        ]
-      ],
-      "topic": "2026 Afghanistan–Pakistan war",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Afghanistan%E2%80%93Pakistan_war",
-      "seen": "2026-12-23T23:14:32Z",
-      "k": "2026-12-23T23:14:32Z"
-    },
-    {
-      "id": "we-24ccd791ee83",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "health",
-      "d": "2026-12-23",
-      "title": "Kenya's Ministry of Health declares the country Ebola-free after forty-two days of no new infections.",
-      "url": "https://www.dw.com/en/kenya-ebola-outbreak-over-says-health-ministry/a-80283318",
-      "via": [
-        [
-          "DW",
-          "https://www.dw.com/en/kenya-ebola-outbreak-over-says-health-ministry/a-80283318"
-        ],
-        [
-          "Reuters",
-          "https://www.reuters.com/business/healthcare-pharmaceuticals/kenya-declares-end-ebola-outbreak-after-42-day-countdown-2026-12-23/"
-        ]
-      ],
-      "topic": "2026 Ebola epidemic",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Ebola_epidemic",
-      "seen": "2026-12-23T23:14:32Z",
-      "k": "2026-12-23T23:14:32Z"
-    },
-    {
-      "id": "we-18479849b01c",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "intl",
-      "d": "2026-12-23",
-      "title": "Catherine Pollard of Guyana is sworn in to a two-month caretaker term as United Nations Secretary-General.",
-      "url": "https://www.euronews.com/2026/12/23/un-appoints-catherine-pollard-as-interim-secretary-general",
-      "via": [
-        [
-          "Euronews",
-          "https://www.euronews.com/2026/12/23/un-appoints-catherine-pollard-as-interim-secretary-general"
-        ]
-      ],
-      "topic": "2026 United Nations Secretary-General selection",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_United_Nations_Secretary-General_selection",
-      "seen": "2026-12-23T23:14:32Z",
-      "k": "2026-12-23T23:14:32Z"
-    },
-    {
-      "id": "we-14638c2ee1e9",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-23",
-      "title": "Five civilians are injured by shelling in Taiz, Yemen.",
-      "url": "https://aje.news/uocksi?update=5271627",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://aje.news/uocksi?update=5271627"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives, Siege of Taiz",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-23T23:14:32Z",
-      "k": "2026-12-23T23:14:32Z"
-    },
-    {
       "id": "boe-d8c70e020091",
       "src": "boe",
       "lang": "en",
@@ -4276,375 +4188,6 @@
       "url": "https://www.bankofengland.co.uk/minutes/2026/december/court-minutes-22-october-2026",
       "seen": "2026-12-23T17:14:59Z",
       "k": "2026-12-23T14:00:00Z"
-    },
-    {
-      "id": "we-f39271a93171",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "health",
-      "d": "2026-12-23",
-      "title": "Chile's Ministry of Mining orders the Los Bronces mine to remain closed until it complies with four safety requirements following repeated discharges of acidic solution into a tributary of the Mapocho River, contaminating Santiago's drinking water.",
-      "url": "https://www.afp.com/en/chile-closes-anglo-american-mine-over-toxic-spill",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/chile-closes-anglo-american-mine-over-toxic-spill"
-        ]
-      ],
-      "seen": "2026-12-24T11:42:11Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "we-93e2237fbfc9",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-23",
-      "title": "Six people are killed and eleven more injured during a lightning strike at a sports field in Raphahlelo, Limpopo, South Africa.",
-      "url": "https://apnews.com/article/south-africa-lightning-deaths-soccer-tournament-301551d5a367b71904a35561d833d2c3",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/south-africa-lightning-deaths-soccer-tournament-301551d5a367b71904a35561d833d2c3"
-        ]
-      ],
-      "seen": "2026-12-25T14:53:48Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "we-931c89780d1a",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "finance"
-      ],
-      "sec": "business",
-      "d": "2026-12-23",
-      "title": "United States president Donald Trump announces that China and the U.S. have agreed to extend their trade truce under the Busan Agreement for six months, maintaining existing tariff rates until July 10, 2027.",
-      "url": "https://www.afp.com/en/us-says-china-trade-truce-extended-until-july-10",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/us-says-china-trade-truce-extended-until-july-10"
-        ]
-      ],
-      "topic": "China–United States trade war",
-      "topic_url": "https://en.wikipedia.org/wiki/China%E2%80%93United_States_trade_war",
-      "seen": "2026-12-24T11:42:11Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "we-8f3840fa5723",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-23",
-      "title": "A Finnish Air Force F/A-18 Hornet fighter jet shoots down a Russian Kh-101 cruise missile near the town of Pihtipudas in Central Finland.",
-      "url": "https://yle.fi/a/74-20263893",
-      "via": [
-        [
-          "Yle",
-          "https://yle.fi/a/74-20263893"
-        ],
-        [
-          "Yle",
-          "https://yle.fi/a/74-20264001"
-        ]
-      ],
-      "topic": "2026 drone incursions into the Baltic states and Finland, Finland–Russia relations",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_drone_incursions_into_the_Baltic_states_and_Finland",
-      "seen": "2026-12-25T14:53:48Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "we-8851a765e591",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-23",
-      "title": "A vehicle ramming attack involving a runaway bus damages at least 45 vehicles across the Central and Bukit Timah Expressways in Singapore, causing 21 injuries. The bus driver involved in the crash was fatally shot by the police around two hours later.",
-      "url": "https://www.straitstimes.com/singapore/driver-of-bus-involved-in-multiple-accidents-secured-by-police-on-bke-no-evidence-of-terror-act",
-      "via": [
-        [
-          "The Straits Times",
-          "https://www.straitstimes.com/singapore/driver-of-bus-involved-in-multiple-accidents-secured-by-police-on-bke-no-evidence-of-terror-act"
-        ]
-      ],
-      "topic": "2026 BKE-CTE bus attack",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_BKE-CTE_bus_attack",
-      "seen": "2026-12-24T11:42:11Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "we-7fdeffeb3b75",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-23",
-      "title": "Yemen's internationally-recognized government says that 649 Houthis have been eliminated and 116 pieces of equipment have been destroyed in recent operations across Yemen, the majority of which were in Taiz.",
-      "url": "https://www.arabnews.com/middle-east/yemeni-forces-launch-913-operations-against-houthis-neutralizing-649-targets-3017569",
-      "via": [
-        [
-          "Arab News",
-          "https://www.arabnews.com/middle-east/yemeni-forces-launch-913-operations-against-houthis-neutralizing-649-targets-3017569"
-        ],
-        [
-          "Middle East Eye",
-          "https://www.middleeasteye.net/live-blog/live-blog-update/strikes-sanaa-taiz-intensify-injuring-several-people"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives, Siege of Taiz",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-24T03:28:10Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "we-6d560aa91261",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-23",
-      "title": "The Nigerian Court of Appeal upholds a ruling invalidating the African Democratic Congress's nomination of former vice president Atiku Abubakar for the 2027 presidential election over a party leadership dispute. The party maintains that he remains its candidate.",
-      "url": "https://www.france24.com/en/live-news/20261223-nigeria-court-upholds-bar-on-opposition-presidential-hopeful-abubakar",
-      "via": [
-        [
-          "AFP via France 24",
-          "https://www.france24.com/en/live-news/20261223-nigeria-court-upholds-bar-on-opposition-presidential-hopeful-abubakar"
-        ]
-      ],
-      "topic": "2027 Nigerian presidential election",
-      "topic_url": "https://en.wikipedia.org/wiki/2027_Nigerian_presidential_election",
-      "seen": "2026-12-24T11:42:11Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "we-55a0fa0be7dc",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-23",
-      "title": "Three people are killed and several others are seriously injured when a helicopter crashes near Inoni Falaise, Democratic Republic of the Congo.",
-      "url": "https://english.news.cn/20261224/d00086806a5445a99a83320bd7f7fba0/c.html",
-      "via": [
-        [
-          "Xinhua",
-          "https://english.news.cn/20261224/d00086806a5445a99a83320bd7f7fba0/c.html"
-        ]
-      ],
-      "seen": "2026-12-24T23:36:06Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "we-4bd81bd7d0ae",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-23",
-      "title": "At least two people are killed, another is injured and five are reported missing in a massive explosion at a chemical plant in Xinjiang County, Shanxi, China.",
-      "url": "https://apnews.com/article/china-explosion-chemical-plant-shanxi-dexin-yuncheng-d01b7036356b9b1ea9f406787e017bca",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/china-explosion-chemical-plant-shanxi-dexin-yuncheng-d01b7036356b9b1ea9f406787e017bca"
-        ]
-      ],
-      "seen": "2026-12-24T23:36:06Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "un_zh-e7e2f0c19ba3",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-23T12:00:00Z",
-      "d": "2026-12-23",
-      "title": "联合国调查团：伊朗镇压抗议活动持续升级",
-      "sum": "联合国伊朗问题独立国际实况调查团周三警告称，在2025年12月底因经济困境引发的全国性抗议活动遭到政府大规模镇压近一年后，伊朗的暴力镇压仍在持续并不断加剧。当局以与美国和以色列的敌对关系为借口，通过扩大惩罚性法律的适用和死刑判决，进一步压制异议声音。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143407",
-      "seen": "2026-12-24T11:42:11Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "un_zh-bb8d7c481898",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-23T12:00:00Z",
-      "d": "2026-12-23",
-      "title": "古特雷斯呼吁冲突各方选择和平，确保人道主义援助通道畅通",
-      "sum": "联合国秘书长古特雷斯周三在纽约联合国总部表示，世界各地许多人正准备庆祝圣诞节并迎接新年，但对于身陷冲突的数百万人来说，却几乎没有什么值得庆祝。他呼吁有能力制止战火的人选择和平，阻碍救命援助通行的人开辟通道，并敦促拥有缓解苦难资源的人立即行动。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143404",
-      "seen": "2026-12-24T11:42:11Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "un_zh-6e8d6cb86898",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-23T12:00:00Z",
-      "d": "2026-12-23",
-      "title": "肯尼亚连续42天无新增埃博拉病例 达到疫情结束标准",
-      "sum": "随着最后一名感染本迪布焦病毒的埃博拉确诊患者出院，肯尼亚连续42天未报告新增病例，达到了世界卫生组织用于宣布此次疫情结束的标准。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143406",
-      "seen": "2026-12-24T11:42:11Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "un_zh-4456c8088380",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-23T12:00:00Z",
-      "d": "2026-12-23",
-      "title": "世卫组织盘点2026年全球卫生领域12项积极进展",
-      "sum": "尽管全球面临冲突、危机和资金压力，各国仍通过疫苗接种、疾病防控、医疗创新和公共卫生合作取得进展。世卫组织盘点了2026年全球卫生领域的12项积极进展。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143408",
-      "seen": "2026-12-24T11:42:11Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "un_zh-006ca6040642",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-23T12:00:00Z",
-      "d": "2026-12-23",
-      "title": "联合国大会任命凯瑟琳·波拉德为代理秘书长",
-      "sum": "联合国大会周三任命凯瑟琳·波拉德为代理秘书长，任期自2027年1月1日起，为期两个月。由此，波拉德成为首位担任联合国秘书长职务的女性。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143405",
-      "seen": "2026-12-24T11:42:11Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "un_en-e9a1ace825a3",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-23T12:00:00Z",
-      "d": "2026-12-23",
-      "title": "World News in Brief: Deadly attacks in Ukraine, civilians killed in Afghanistan airstrike, Haiti appeal, record West Bank settler attacks",
-      "sum": "At least 20 civilians were reportedly killed and more than 70 injured across Ukraine over the past day, as large-scale attacks hit the cities of Kyiv and Zaporizhzhia and hostilities continued in front-line areas, the…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169066",
-      "seen": "2026-12-23T23:14:32Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "un_en-cb201eb7d685",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-23T12:00:00Z",
-      "d": "2026-12-23",
-      "title": "WHO congratulates Kenya on ending Ebola, but upholds need for vigilance",
-      "sum": "The World Health Organization (WHO) on Wednesday commended Kenya for being free of Ebola after completing 42 days without a confirmed case while underlining the need to remain alert amid ongoing transmission in the…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169060",
-      "seen": "2026-12-23T17:14:59Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "un_en-be4005ef9027",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-23T12:00:00Z",
-      "d": "2026-12-23",
-      "title": "UN chief: ‘Choose peace’ as millions face war this holiday season",
-      "sum": "“Peace is not a seasonal gesture,” Secretary-General António Guterres told reporters at UN Headquarters in New York on Wednesday, calling for an end to war as millions of people are living through conflict while others…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169064",
-      "seen": "2026-12-23T17:14:59Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "un_en-a1b89af4986b",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics",
-        "finance"
-      ],
-      "t": "2026-12-23T12:00:00Z",
-      "d": "2026-12-23",
-      "title": "Iran: Repression intensifies a year after protest crackdown",
-      "sum": "Nearly a year after Iran’s brutal crackdown on nationwide protests over economic hardship, a UN Independent International Fact-Finding Mission warned on Wednesday that the violent repression has continued and…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169062",
-      "seen": "2026-12-23T17:14:59Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "un_en-8896d5482f4e",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-23T12:00:00Z",
-      "d": "2026-12-23",
-      "title": "UN General Assembly appoints Catherine Pollard as Caretaker Secretary-General",
-      "sum": "Catherine Pollard has become the first woman to lead the United Nations, following her appointment by the General Assembly as Caretaker Secretary-General for a two-month period beginning on 1 January 2027.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169065",
-      "seen": "2026-12-23T23:14:32Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "un_en-65eb12f4b770",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-23T12:00:00Z",
-      "d": "2026-12-23",
-      "title": "Sudan: 380,000 people now displaced by the escalation amid ‘colossal’ needs",
-      "sum": "Fighting in Sudan’s Darfur, Kordofan and Blue Nile states continues to drive people away and cut entire communities off from all humanitarian aid, UN agencies said on Wednesday.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169061",
-      "seen": "2026-12-23T17:14:59Z",
-      "k": "2026-12-23T12:00:00Z"
     },
     {
       "id": "rate-4a78cc71a3bf",
@@ -4665,46 +4208,6 @@
       "url": "rates.html",
       "seen": "2026-12-21T02:20:14Z",
       "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "mkt-day-5af0198ae9b8",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-23",
-      "title": "市场一览（12 月 23 日收盘）：标普 500 7,378（+0.8%）；纳斯达克 25,029（+1.1%）；欧洲斯托克 50 6,242（+1.1%）；上证指数 3,584（+0.1%）；恒生指数 22,697（+0.5%）；日经 225 60,615（+0.7%）；KOSPI 5,223（+1.0%）；黄金 $3,634（+1.3%）；布伦特原油 $93.05（+1.1%）；澳元 0.6517 美元（+0.31%）；美元 / 人民币 6.6791；美国 10 年期国债 5.03%（+1 基点）",
-      "title_en": "Markets at the close (23 Dec): S&P 500 7,378 (+0.8%); Nasdaq 25,029 (+1.1%); Euro Stoxx 50 6,242 (+1.1%); Shanghai Composite 3,584 (+0.1%); Hang Seng 22,697 (+0.5%); Nikkei 225 60,615 (+0.7%); KOSPI 5,223 (+1.0%); gold $3,634 (+1.3%); Brent $93.05 (+1.1%); AUD/USD 0.6517 (+0.31%); USD/CNY 6.6791; US 10-year yield 5.03% (+1 bp)",
-      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
-      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
-      "url": "stocks.html",
-      "seen": "2026-12-24T16:59:46Z",
-      "k": "2026-12-23T12:00:00Z"
-    },
-    {
-      "id": "we-ddb3887cffb2",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "politics",
-      "d": "2026-12-23",
-      "title": "The Philippine Congress confirms senator Tito Sotto as vice president, succeeding Sara Duterte who was convicted by impeachment and removed from office.",
-      "url": "https://www.reuters.com/world/asia-pacific/philippine-congress-approves-vicente-sotto-vice-president-2026-12-23/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/asia-pacific/philippine-congress-approves-vicente-sotto-vice-president-2026-12-23/"
-        ]
-      ],
-      "topic": "2026 Philippine vice presidential confirmation",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Philippine_vice_presidential_confirmation",
-      "seen": "2026-12-23T10:26:23Z",
-      "k": "2026-12-23T10:26:23Z"
     },
     {
       "id": "boj-1db5c4d0e276",
