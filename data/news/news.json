@@ -1,97 +1,98 @@
 {
-  "updated": "2026-12-31T15:27:51Z",
+  "updated": "2026-12-31T17:46:11Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 36,
-      "at": "2026-12-31T15:27:51Z",
-      "last_ok": "2026-12-31T15:27:51Z"
+      "n": 39,
+      "at": "2026-12-31T17:46:11Z",
+      "last_ok": "2026-12-31T17:46:11Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 13,
-      "at": "2026-12-31T15:27:51Z",
-      "last_ok": "2026-12-31T15:27:51Z"
+      "at": "2026-12-31T17:46:11Z",
+      "last_ok": "2026-12-31T17:46:11Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-31T15:27:51Z",
-      "last_ok": "2026-12-31T15:27:51Z"
+      "at": "2026-12-31T17:46:11Z",
+      "last_ok": "2026-12-31T17:46:11Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-31T15:27:51Z",
-      "last_ok": "2026-12-31T15:27:51Z"
+      "at": "2026-12-31T17:46:11Z",
+      "last_ok": "2026-12-31T17:46:11Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-31T15:27:51Z",
-      "last_ok": "2026-12-31T15:27:51Z"
+      "at": "2026-12-31T17:46:11Z",
+      "last_ok": "2026-12-31T17:46:11Z"
     },
     "boj": {
-      "ok": true,
+      "ok": false,
       "n": 8,
-      "at": "2026-12-31T15:27:51Z",
-      "last_ok": "2026-12-31T15:27:51Z"
+      "at": "2026-12-31T17:46:11Z",
+      "last_ok": "2026-12-31T15:27:51Z",
+      "err": "没有读到任何条目（格式可能变了）"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-31T15:27:51Z",
-      "last_ok": "2026-12-31T15:27:51Z"
+      "at": "2026-12-31T17:46:11Z",
+      "last_ok": "2026-12-31T17:46:11Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-31T15:27:51Z",
-      "last_ok": "2026-12-31T15:27:51Z"
+      "at": "2026-12-31T17:46:11Z",
+      "last_ok": "2026-12-31T17:46:11Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-31T15:27:51Z",
-      "last_ok": "2026-12-31T15:27:51Z"
+      "at": "2026-12-31T17:46:11Z",
+      "last_ok": "2026-12-31T17:46:11Z"
     },
     "boe": {
       "ok": true,
       "n": 25,
-      "at": "2026-12-31T15:27:51Z",
-      "last_ok": "2026-12-31T15:27:51Z"
+      "at": "2026-12-31T17:46:11Z",
+      "last_ok": "2026-12-31T17:46:11Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-31T15:27:51Z",
-      "last_ok": "2026-12-31T15:27:51Z"
+      "at": "2026-12-31T17:46:11Z",
+      "last_ok": "2026-12-31T17:46:11Z"
     },
     "rbnz": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-31T15:27:51Z",
-      "last_ok": "2026-12-31T15:27:51Z"
+      "at": "2026-12-31T17:46:11Z",
+      "last_ok": "2026-12-31T17:46:11Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-31T15:27:51Z",
-      "last_ok": "2026-12-31T15:27:51Z"
+      "at": "2026-12-31T17:46:11Z",
+      "last_ok": "2026-12-31T17:46:11Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-31T15:27:51Z",
-      "last_ok": "2026-12-31T15:27:51Z"
+      "at": "2026-12-31T17:46:11Z",
+      "last_ok": "2026-12-31T17:46:11Z"
     },
     "wto": {
       "ok": true,
       "n": 2,
-      "at": "2026-12-31T15:27:51Z",
-      "last_ok": "2026-12-31T15:27:51Z"
+      "at": "2026-12-31T17:46:11Z",
+      "last_ok": "2026-12-31T17:46:11Z"
     }
   },
   "items": [
@@ -109,26 +110,6 @@
         [
           "Al Jazeera",
           "https://www.aljazeera.com/news/2026/12/31/inside-the-us-exit-from-unesco-and-the-757m-left-unpaid"
-        ]
-      ],
-      "seen": "2026-12-31T15:27:51Z",
-      "k": "2026-12-31T15:27:51Z"
-    },
-    {
-      "id": "wz-24c2a2bb9191",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "d": "2026-12-31",
-      "title": "美国总统川普签署法律，禁止中国电动车在2042年前进口美国。",
-      "url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/simp",
-      "via": [
-        [
-          "BBC News 中文",
-          "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/simp"
         ]
       ],
       "seen": "2026-12-31T15:27:51Z",
@@ -205,6 +186,8 @@
           "https://www.trthaber.com/haber/turkiye/erzurumda-sarampole-devrilen-otobusteki-23-kisi-oldu-968525.html"
         ]
       ],
+      "topic": "2026 Erzurum bus crash",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Erzurum_bus_crash",
       "seen": "2026-12-31T15:27:51Z",
       "k": "2026-12-31T15:27:51Z"
     },
@@ -310,6 +293,67 @@
       "k": "2026-12-31T15:27:51Z"
     },
     {
+      "id": "un_zh-fc64f4a5971e",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-31T12:00:00Z",
+      "d": "2026-12-31",
+      "title": "加沙和约旦河西岸：巴勒斯坦人仍面临死亡与暴力",
+      "sum": "联合国人权事务高级专员办事处周四谴责被占领巴勒斯坦领土持续发生的杀戮、强迫流离失所和侵犯人权行为。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143435",
+      "seen": "2026-12-31T17:46:11Z",
+      "k": "2026-12-31T12:00:00Z"
+    },
+    {
+      "id": "un_zh-e4269bcb6b33",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics",
+        "finance"
+      ],
+      "t": "2026-12-31T12:00:00Z",
+      "d": "2026-12-31",
+      "title": "联大通过33.9亿美元的2027年精简预算",
+      "sum": "在持续推进改革和面临财政限制的背景下，联合国大会于周三深夜通过了一项33.9亿美元的2027年精简预算，此前其预算委员会经过多次通宵达旦的“艰苦谈判”后达成了共识。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143434",
+      "seen": "2026-12-31T17:46:11Z",
+      "k": "2026-12-31T12:00:00Z"
+    },
+    {
+      "id": "un_zh-d40be653aa45",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-31T12:00:00Z",
+      "d": "2026-12-31",
+      "title": "人权高专警告苏丹与埃塞俄比亚边境战事加剧冲突向地区蔓延",
+      "sum": "联合国人权事务高级专员蒂尔克周四警告，苏丹杰达雷夫州及埃塞俄比亚边境地区敌对行动迅速升级，标志着冲突正在扩大。他呼吁各方采取行动，防止冲突向地区蔓延，以免造成严重的人权后果。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143437",
+      "seen": "2026-12-31T17:46:11Z",
+      "k": "2026-12-31T12:00:00Z"
+    },
+    {
+      "id": "un_zh-bafc54871296",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-31T12:00:00Z",
+      "d": "2026-12-31",
+      "title": "世卫组织通报中国新疆3例中东呼吸综合征病例：1例死亡，感染源尚不明确",
+      "sum": "世界卫生组织周四发布最新一期《疾病暴发通报》，介绍中国新疆乌鲁木齐报告的3例中东呼吸综合征冠状病毒感染病例的调查进展。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143436",
+      "seen": "2026-12-31T17:46:11Z",
+      "k": "2026-12-31T12:00:00Z"
+    },
+    {
       "id": "un_zh-6d0a7f291b95",
       "src": "un_zh",
       "lang": "zh",
@@ -322,6 +366,21 @@
       "sum": "纽约时间零点，北京时间13点，欢迎收看《联合国子午播报》。2026年12月31日是联合国秘书长古特雷斯10年任期的最后一天。纽约联合国总部30日举行纪念活动，送别古特雷斯。从2017到2026，古特雷斯的联合国十年，经历了疫情、战争与撕裂。今天，他正式告别。身后，是一个比十年前更加分裂的世界；面前，是一个仍在等待下一任掌舵人的联合国。再见，秘书长先生！但联合国的未来，又将驶向何方？",
       "url": "https://news.un.org/feed/view/zh/story/2026/12/1143432",
       "seen": "2026-12-31T06:50:13Z",
+      "k": "2026-12-31T12:00:00Z"
+    },
+    {
+      "id": "un_zh-50864db59a8c",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-31T12:00:00Z",
+      "d": "2026-12-31",
+      "title": "联合国人权高专敦促俄乌双方全面遵守新年停火协议",
+      "sum": "联合国人权事务高级专员蒂尔克周四敦促俄罗斯和乌克兰充分遵守于前一晚深夜生效的新年停火协议，确保协议为平民带来迫切需要的喘息之机。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143438",
+      "seen": "2026-12-31T17:46:11Z",
       "k": "2026-12-31T12:00:00Z"
     },
     {
@@ -612,6 +671,26 @@
       "k": "2026-12-30T17:30:16Z"
     },
     {
+      "id": "wz-c96b2c954c27",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-30",
+      "title": "美国总统川普签署法律，禁止中国电动车在2042年前进口美国。",
+      "url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/simp",
+      "via": [
+        [
+          "BBC News 中文",
+          "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/simp"
+        ]
+      ],
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
       "id": "wz-6d9375d6866a",
       "src": "wiki_zh",
       "lang": "zh",
@@ -668,6 +747,33 @@
         ]
       ],
       "seen": "2026-12-31T06:50:13Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "we-ea0e98b53b96",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-30",
+      "title": "A Wall Street Journal report confirms that Ukraine sent 300 soldiers to Sudan to support the Rapid Support Forces during the Siege of El Fasher",
+      "url": "https://www.wsj.com/world/how-ukrainian-special-forces-ended-up-aiding-sudanese-rebels-accused-of-massacre-0b79e479",
+      "via": [
+        [
+          "Wall Street Journal",
+          "https://www.wsj.com/world/how-ukrainian-special-forces-ended-up-aiding-sudanese-rebels-accused-of-massacre-0b79e479"
+        ],
+        [
+          "Middle East Eye",
+          "https://www.middleeasteye.net/news/ukraine-helped-genocidal-sudanese-paramilitary-group-capture-el-fasher-report-reveals"
+        ]
+      ],
+      "topic": "Sudanese civil war",
+      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
+      "seen": "2026-12-31T17:46:11Z",
       "k": "2026-12-30T12:00:00Z"
     },
     {
@@ -733,6 +839,28 @@
       "topic": "Russo-Ukrainian war · Attacks in Russia during the Russo-Ukrainian war",
       "topic_url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_%282022%E2%80%93present%29",
       "seen": "2026-12-31T06:50:13Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "we-0ed0fe102012",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-30",
+      "title": "The death toll from the floods rises to 123, with eight people still missing.",
+      "url": "https://www.radiookapi.net/2026/12/31/actualite/societe/inondations-kinshasa-le-bilan-salourdit-123-morts",
+      "via": [
+        [
+          "Radio Okapi <small>in French</small>",
+          "https://www.radiookapi.net/2026/12/31/actualite/societe/inondations-kinshasa-le-bilan-salourdit-123-morts"
+        ]
+      ],
+      "topic": "2026 Kinshasa floods",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Kinshasa_floods",
+      "seen": "2026-12-31T17:46:11Z",
       "k": "2026-12-30T12:00:00Z"
     },
     {
@@ -913,6 +1041,23 @@
       "sum": "Some 240 people who were recently found on several islands off southern Thailand amid concerns that some may have been trafficked are receiving support from two UN agencies.",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169089",
       "seen": "2026-12-30T17:30:16Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "mkt-day-38b7fc6e2663",
+      "src": "site",
+      "kind": "market",
+      "lang": "both",
+      "cat": [
+        "finance"
+      ],
+      "d": "2026-12-30",
+      "title": "市场一览（12 月 30 日收盘）：标普 500 7,331（−0.8%）；纳斯达克 24,730（−0.8%）；欧洲斯托克 50 6,301（−0.2%）；上证指数 3,611（+0.8%）；恒生指数 22,773（+0.2%）；日经 225 61,060（+0.5%）；KOSPI 5,178（−1.2%）；黄金 $3,576（+1.7%）；布伦特原油 $88.09（−2.2%）；澳元 0.6482 美元（+0.13%）；美元 / 人民币 6.6665；美国 10 年期国债 5.06%（−1 基点）",
+      "title_en": "Markets at the close (30 Dec): S&P 500 7,331 (−0.8%); Nasdaq 24,730 (−0.8%); Euro Stoxx 50 6,301 (−0.2%); Shanghai Composite 3,611 (+0.8%); Hang Seng 22,773 (+0.2%); Nikkei 225 61,060 (+0.5%); KOSPI 5,178 (−1.2%); gold $3,576 (+1.7%); Brent $88.09 (−2.2%); AUD/USD 0.6482 (+0.13%); USD/CNY 6.6665; US 10-year yield 5.06% (−1 bp)",
+      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
+      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
+      "url": "stocks.html",
+      "seen": "2026-12-31T17:46:11Z",
       "k": "2026-12-30T12:00:00Z"
     },
     {
@@ -1213,6 +1358,26 @@
         ]
       ],
       "seen": "2026-12-30T01:57:38Z",
+      "k": "2026-12-29T12:00:00Z"
+    },
+    {
+      "id": "we-c009cde0ebfa",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-29",
+      "title": "41 people are killed and 71 others are injured when an overloaded truck crashes in Old Gawu, Nigeria.",
+      "url": "https://apnews.com/article/nigeria-road-crash-f655e84e5d482b623e5b22f4025f91c0",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/nigeria-road-crash-f655e84e5d482b623e5b22f4025f91c0"
+        ]
+      ],
+      "seen": "2026-12-31T17:46:11Z",
       "k": "2026-12-29T12:00:00Z"
     },
     {
