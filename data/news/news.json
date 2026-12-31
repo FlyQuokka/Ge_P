@@ -1,100 +1,314 @@
 {
-  "updated": "2026-12-31T06:50:13Z",
+  "updated": "2026-12-31T15:27:51Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 33,
-      "at": "2026-12-31T06:50:13Z",
-      "last_ok": "2026-12-31T06:50:13Z"
+      "n": 36,
+      "at": "2026-12-31T15:27:51Z",
+      "last_ok": "2026-12-31T15:27:51Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 9,
-      "at": "2026-12-31T06:50:13Z",
-      "last_ok": "2026-12-31T06:50:13Z"
+      "n": 13,
+      "at": "2026-12-31T15:27:51Z",
+      "last_ok": "2026-12-31T15:27:51Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-31T06:50:13Z",
-      "last_ok": "2026-12-31T06:50:13Z"
+      "at": "2026-12-31T15:27:51Z",
+      "last_ok": "2026-12-31T15:27:51Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-31T06:50:13Z",
-      "last_ok": "2026-12-31T06:50:13Z"
+      "at": "2026-12-31T15:27:51Z",
+      "last_ok": "2026-12-31T15:27:51Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-31T06:50:13Z",
-      "last_ok": "2026-12-31T06:50:13Z"
+      "at": "2026-12-31T15:27:51Z",
+      "last_ok": "2026-12-31T15:27:51Z"
     },
     "boj": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-31T06:50:13Z",
-      "last_ok": "2026-12-31T06:50:13Z"
+      "at": "2026-12-31T15:27:51Z",
+      "last_ok": "2026-12-31T15:27:51Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-31T06:50:13Z",
-      "last_ok": "2026-12-31T06:50:13Z"
+      "at": "2026-12-31T15:27:51Z",
+      "last_ok": "2026-12-31T15:27:51Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-31T06:50:13Z",
-      "last_ok": "2026-12-31T06:50:13Z"
+      "at": "2026-12-31T15:27:51Z",
+      "last_ok": "2026-12-31T15:27:51Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-31T06:50:13Z",
-      "last_ok": "2026-12-31T06:50:13Z"
+      "at": "2026-12-31T15:27:51Z",
+      "last_ok": "2026-12-31T15:27:51Z"
     },
     "boe": {
       "ok": true,
       "n": 25,
-      "at": "2026-12-31T06:50:13Z",
-      "last_ok": "2026-12-31T06:50:13Z"
+      "at": "2026-12-31T15:27:51Z",
+      "last_ok": "2026-12-31T15:27:51Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-31T06:50:13Z",
-      "last_ok": "2026-12-31T06:50:13Z"
+      "at": "2026-12-31T15:27:51Z",
+      "last_ok": "2026-12-31T15:27:51Z"
     },
     "rbnz": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-31T06:50:13Z",
-      "last_ok": "2026-12-31T06:50:13Z"
+      "at": "2026-12-31T15:27:51Z",
+      "last_ok": "2026-12-31T15:27:51Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-31T06:50:13Z",
-      "last_ok": "2026-12-31T06:50:13Z"
+      "at": "2026-12-31T15:27:51Z",
+      "last_ok": "2026-12-31T15:27:51Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-31T06:50:13Z",
-      "last_ok": "2026-12-31T06:50:13Z"
+      "at": "2026-12-31T15:27:51Z",
+      "last_ok": "2026-12-31T15:27:51Z"
     },
     "wto": {
       "ok": true,
       "n": 2,
-      "at": "2026-12-31T06:50:13Z",
-      "last_ok": "2026-12-31T06:50:13Z"
+      "at": "2026-12-31T15:27:51Z",
+      "last_ok": "2026-12-31T15:27:51Z"
     }
   },
   "items": [
+    {
+      "id": "wz-d545046a4cd8",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-31",
+      "title": "美国退出UNESCO。",
+      "url": "https://www.aljazeera.com/news/2026/12/31/inside-the-us-exit-from-unesco-and-the-757m-left-unpaid",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/31/inside-the-us-exit-from-unesco-and-the-757m-left-unpaid"
+        ]
+      ],
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T15:27:51Z"
+    },
+    {
+      "id": "wz-24c2a2bb9191",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-31",
+      "title": "美国总统川普签署法律，禁止中国电动车在2042年前进口美国。",
+      "url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/simp",
+      "via": [
+        [
+          "BBC News 中文",
+          "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/simp"
+        ]
+      ],
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T15:27:51Z"
+    },
+    {
+      "id": "we-7cf7c333587b",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-31",
+      "title": "Three civilians, including an Al Jazeera cameraman, are killed following an airstrike on a hotel in Gedaref, Sudan.",
+      "url": "https://sudantribune.com/article/322974",
+      "via": [
+        [
+          "Sudan Tribune",
+          "https://sudantribune.com/article/322974"
+        ]
+      ],
+      "topic": "Sudanese civil war",
+      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T15:27:51Z"
+    },
+    {
+      "id": "we-7394152ec65a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-31",
+      "title": "Bangladesh Bank announces the liquidation of Padma Bank after roughly 89% of its loans defaulted, the first closure of a commercial bank in the country.",
+      "url": "https://www.thedailystar.net/business/news/bangladesh-bank-liquidate-padma-bank-4374446",
+      "via": [
+        [
+          "The Daily Star",
+          "https://www.thedailystar.net/business/news/bangladesh-bank-liquidate-padma-bank-4374446"
+        ],
+        [
+          "bdnews24",
+          "https://bdnews24.com/business/aty6841w1s"
+        ]
+      ],
+      "topic": "Economy of Bangladesh",
+      "topic_url": "https://en.wikipedia.org/wiki/Economy_of_Bangladesh",
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T15:27:51Z"
+    },
+    {
+      "id": "we-3424b2d6bcab",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-31",
+      "title": "Twenty-three people are killed and 25 others are injured when a tour bus crashes and plunges down a cliff in Erzurum, Erzurum Province, Turkey.",
+      "url": "https://apnews.com/article/bus-crash-turkey-highway-aa53702c518c654ac41fb3e0f4e53b88",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/bus-crash-turkey-highway-aa53702c518c654ac41fb3e0f4e53b88"
+        ],
+        [
+          "TRT Haber",
+          "https://www.trthaber.com/haber/turkiye/erzurumda-sarampole-devrilen-otobusteki-23-kisi-oldu-968525.html"
+        ]
+      ],
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T15:27:51Z"
+    },
+    {
+      "id": "we-0af42365443a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-31",
+      "title": "At least 65 people are killed and dozens are reported missing after an avalanche struck yesterday in Gurez, Jammu and Kashmir, India.",
+      "url": "https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir"
+        ],
+        [
+          "DW",
+          "https://www.dw.com/en/india-news-scores-feared-dead-after-avalanche-buries-kashmir-village/live-80323748"
+        ]
+      ],
+      "topic": "2026 Gurez avalanche",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Gurez_avalanche",
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T15:27:51Z"
+    },
+    {
+      "id": "bis-feb9513fc202",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-31",
+      "title": "Gabriel Makhlouf: Opening remarks - Economics Winter Workshop",
+      "sum": "Opening remarks by Mr Gabriel Makhlouf, Governor of the Central Bank of Ireland, at the Central Bank of Ireland's Economics Winter Workshop, Dublin, 21 December 2026.",
+      "url": "https://www.bis.org/speeches/20261231-opening-remarks-economics-winter-workshop",
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T15:27:51Z"
+    },
+    {
+      "id": "bis-f4eb93daccd2",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-31",
+      "title": "Michelle W Bowman: Cross currents in the US economy and outlook for monetary policy",
+      "sum": "Speech by Ms Michelle W Bowman, Vice Chair for Supervision of the Board of Governors of the Federal Reserve System, at the Yale CEO Summit \"Balancing innovation with ideals and integrity: evolution and revolution with…",
+      "url": "https://www.bis.org/speeches/20261231-cross-currents-us-economy-and-outlook-monetary-policy",
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T15:27:51Z"
+    },
+    {
+      "id": "bis-9563f7692c3f",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-31",
+      "title": "Michelle W Bowman: Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”",
+      "sum": "Opening remarks by Ms Michelle W Bowman, Vice Chair for Supervision of the Board of Governors of the Federal Reserve System, at the Policy Roundtable “A discussion with federal and state financial regulators and…",
+      "url": "https://www.bis.org/speeches/20261231-opening-remarks-policy-roundtable-discussion-federal-and-state-financial-regulators-and-industry-leaders",
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T15:27:51Z"
+    },
+    {
+      "id": "bis-8ba515091c95",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-31",
+      "title": "Agnès Bénassy-Quéré: The economist serving the policymaker",
+      "sum": "Speech by Ms Agnès Bénassy-Quéré, Second Deputy Governor of the Bank of France, at the CEPR (Centre for Economic Policy Research) Paris Symposium, Paris, 4 December 2026.",
+      "url": "https://www.bis.org/speeches/20261231-economist-serving-policymaker",
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T15:27:51Z"
+    },
+    {
+      "id": "bis-68a001a76f5b",
+      "src": "bis",
+      "lang": "en",
+      "cat": [
+        "cb"
+      ],
+      "kind": "speech",
+      "d": "2026-12-31",
+      "title": "Brian Langrin: Regulatory perspectives on agentic banking, commerce and the new payments stack",
+      "sum": "Opening remarks by Mr Brian Langrin, Governor of the Bank of Jamaica, for the panel at the TBRX 2026, Green Island, 4 December 2026.",
+      "url": "https://www.bis.org/speeches/20261231-regulatory-perspectives-agentic-banking-commerce-and-new-payments-stack",
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T15:27:51Z"
+    },
     {
       "id": "un_zh-6d0a7f291b95",
       "src": "un_zh",
@@ -111,24 +325,49 @@
       "k": "2026-12-31T12:00:00Z"
     },
     {
-      "id": "we-11d8fdff8e14",
-      "src": "wiki_en",
+      "id": "un_en-ed45acccc3dd",
+      "src": "un_en",
       "lang": "en",
       "cat": [
-        "hot"
+        "politics"
       ],
-      "sec": "disaster",
+      "t": "2026-12-31T12:00:00Z",
       "d": "2026-12-31",
-      "title": "23 people are killed and 25 others are injured after a tour bus crashed and plunged down a cliff in Erzurum, Erzurum Province, Turkey.",
-      "url": "https://www.trthaber.com/haber/turkiye/erzurumda-sarampole-devrilen-otobusteki-23-kisi-oldu-968525.html",
-      "via": [
-        [
-          "TRT Haber",
-          "https://www.trthaber.com/haber/turkiye/erzurumda-sarampole-devrilen-otobusteki-23-kisi-oldu-968525.html"
-        ]
+      "title": "Gaza farmers slowly return to damaged fields",
+      "sum": "Farmers in the Gaza Strip are gradually bringing small areas of damaged cropland back to production despite extensive destruction of agricultural infrastructure during the Israel-Hamas war and continued restrictions on…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169094",
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T12:00:00Z"
+    },
+    {
+      "id": "un_en-63a850376707",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
       ],
-      "seen": "2026-12-31T06:50:13Z",
-      "k": "2026-12-31T06:50:13Z"
+      "t": "2026-12-31T12:00:00Z",
+      "d": "2026-12-31",
+      "title": "General Assembly adopts trimmed $3.39 billion budget for 2027",
+      "sum": "Amid continued reform efforts and financial constraints, the UN General Assembly adopted late Wednesday night a trimmed $3.39 billion budget for 2027 after its budget committee reached consensus following many late…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169093",
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T12:00:00Z"
+    },
+    {
+      "id": "un_en-1e55cb7ff3b3",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-31T12:00:00Z",
+      "d": "2026-12-31",
+      "title": "Refugee and migrant deaths at sea rise despite fewer crossings",
+      "sum": "At least 4,400 refugees and migrants were reported dead or missing across six major maritime routes this year, equivalent to almost 90 people a week, the UN refugee agency, UNHCR, said in a fresh call for action to save…",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169092",
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T12:00:00Z"
     },
     {
       "id": "we-ae429e8a9b4d",
@@ -373,6 +612,45 @@
       "k": "2026-12-30T17:30:16Z"
     },
     {
+      "id": "wz-6d9375d6866a",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2026-12-30",
+      "title": "厄瓜多尔空军一架飞机在昆卡降落时冲出跑道坠毁，造成两人死亡、三人受伤。",
+      "url": "https://www.rte.ie/news/2026/1231/1604378-ecuador-crash/",
+      "via": [
+        [
+          "rte.ie",
+          "https://www.rte.ie/news/2026/1231/1604378-ecuador-crash/"
+        ]
+      ],
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "wz-6a423a855489",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-30",
+      "title": "美国总统川普签署“豪猪法案”。",
+      "url": "https://news.pts.org.tw/article/842594",
+      "via": [
+        [
+          "公视新闻 PNN",
+          "https://news.pts.org.tw/article/842594"
+        ]
+      ],
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
       "id": "we-fc512d920e8d",
       "src": "wiki_en",
       "lang": "en",
@@ -393,25 +671,25 @@
       "k": "2026-12-30T12:00:00Z"
     },
     {
-      "id": "we-d8ad640dfc53",
+      "id": "we-d94e3ab9cef3",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
         "hot"
       ],
-      "sec": "arts",
+      "sec": "law",
       "d": "2026-12-30",
-      "title": "The Rose Parade in Pasadena, California, United States, is postponed for the first time in its history due to bad weather.",
-      "url": "https://www.cnn.com/weather/live-news/california-storms-rain-snow-el-nino",
+      "title": "A Panamanian court sentences former president Ricardo Martinelli in absentia to ten years in prison and imposes an US$11 million fine for money laundering involving Brazilian construction company Odebrecht. Martinelli resides in Colombia under political asylum.",
+      "url": "https://www.afp.com/en/ex-panama-president-hit-10-year-jail-term-money-laundering",
       "via": [
         [
-          "CNN",
-          "https://www.cnn.com/weather/live-news/california-storms-rain-snow-el-nino"
+          "AFP",
+          "https://www.afp.com/en/ex-panama-president-hit-10-year-jail-term-money-laundering"
         ]
       ],
-      "topic": "2026–2027 El Niño event",
-      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
-      "seen": "2026-12-31T06:50:13Z",
+      "topic": "Odebrecht case",
+      "topic_url": "https://en.wikipedia.org/wiki/Odebrecht_case",
+      "seen": "2026-12-31T15:27:51Z",
       "k": "2026-12-30T12:00:00Z"
     },
     {
