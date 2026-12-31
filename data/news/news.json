@@ -1,101 +1,123 @@
 {
-  "updated": "2026-12-31T17:46:11Z",
+  "updated": "2026-12-31T21:57:28Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
       "n": 39,
-      "at": "2026-12-31T17:46:11Z",
-      "last_ok": "2026-12-31T17:46:11Z"
+      "at": "2026-12-31T21:57:28Z",
+      "last_ok": "2026-12-31T21:57:28Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 13,
-      "at": "2026-12-31T17:46:11Z",
-      "last_ok": "2026-12-31T17:46:11Z"
+      "at": "2026-12-31T21:57:28Z",
+      "last_ok": "2026-12-31T21:57:28Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-31T17:46:11Z",
-      "last_ok": "2026-12-31T17:46:11Z"
+      "at": "2026-12-31T21:57:28Z",
+      "last_ok": "2026-12-31T21:57:28Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-31T17:46:11Z",
-      "last_ok": "2026-12-31T17:46:11Z"
+      "at": "2026-12-31T21:57:28Z",
+      "last_ok": "2026-12-31T21:57:28Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-31T17:46:11Z",
-      "last_ok": "2026-12-31T17:46:11Z"
+      "at": "2026-12-31T21:57:28Z",
+      "last_ok": "2026-12-31T21:57:28Z"
     },
     "boj": {
-      "ok": false,
+      "ok": true,
       "n": 8,
-      "at": "2026-12-31T17:46:11Z",
-      "last_ok": "2026-12-31T15:27:51Z",
-      "err": "没有读到任何条目（格式可能变了）"
+      "at": "2026-12-31T21:57:28Z",
+      "last_ok": "2026-12-31T21:57:28Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-31T17:46:11Z",
-      "last_ok": "2026-12-31T17:46:11Z"
+      "at": "2026-12-31T21:57:28Z",
+      "last_ok": "2026-12-31T21:57:28Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-31T17:46:11Z",
-      "last_ok": "2026-12-31T17:46:11Z"
+      "at": "2026-12-31T21:57:28Z",
+      "last_ok": "2026-12-31T21:57:28Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-31T17:46:11Z",
-      "last_ok": "2026-12-31T17:46:11Z"
+      "at": "2026-12-31T21:57:28Z",
+      "last_ok": "2026-12-31T21:57:28Z"
     },
     "boe": {
       "ok": true,
       "n": 25,
-      "at": "2026-12-31T17:46:11Z",
-      "last_ok": "2026-12-31T17:46:11Z"
+      "at": "2026-12-31T21:57:28Z",
+      "last_ok": "2026-12-31T21:57:28Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-31T17:46:11Z",
-      "last_ok": "2026-12-31T17:46:11Z"
+      "at": "2026-12-31T21:57:28Z",
+      "last_ok": "2026-12-31T21:57:28Z"
     },
     "rbnz": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-31T17:46:11Z",
-      "last_ok": "2026-12-31T17:46:11Z"
+      "at": "2026-12-31T21:57:28Z",
+      "last_ok": "2026-12-31T21:57:28Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-31T17:46:11Z",
-      "last_ok": "2026-12-31T17:46:11Z"
+      "at": "2026-12-31T21:57:28Z",
+      "last_ok": "2026-12-31T21:57:28Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-31T17:46:11Z",
-      "last_ok": "2026-12-31T17:46:11Z"
+      "at": "2026-12-31T21:57:28Z",
+      "last_ok": "2026-12-31T21:57:28Z"
     },
     "wto": {
       "ok": true,
       "n": 2,
-      "at": "2026-12-31T17:46:11Z",
-      "last_ok": "2026-12-31T17:46:11Z"
+      "at": "2026-12-31T21:57:28Z",
+      "last_ok": "2026-12-31T21:57:28Z"
     }
   },
   "items": [
+    {
+      "id": "we-d2b78046f018",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-31",
+      "title": "The Saudi-led coalition and Yemen's internationally-recognized government announce that the Houthis have started laying naval mines in the southern Red Sea. The coalition's naval forces disarmed 26 mines along international shipping routes, and the Yemeni Navy found four mines washed ashore in the Midi district.",
+      "url": "https://www.reuters.com/world/middle-east/saudi-led-coalition-says-yemens-houthis-have-begun-laying-naval-mines-southern-2026-12-31/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/middle-east/saudi-led-coalition-says-yemens-houthis-have-begun-laying-naval-mines-southern-2026-12-31/"
+        ]
+      ],
+      "topic": "Yemeni civil war · Red Sea crisis, Houthi–Saudi conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Yemeni_civil_war_%282014%E2%80%93present%29",
+      "seen": "2026-12-31T21:57:28Z",
+      "k": "2026-12-31T21:57:28Z"
+    },
     {
       "id": "wz-d545046a4cd8",
       "src": "wiki_zh",
@@ -166,6 +188,32 @@
       "k": "2026-12-31T15:27:51Z"
     },
     {
+      "id": "we-446d3b792479",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-31",
+      "title": "At least 65 people are killed and dozens are reported missing after an avalanche struck in the past days in Gurez, Jammu and Kashmir, India.",
+      "url": "https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir"
+        ],
+        [
+          "DW",
+          "https://www.dw.com/en/india-news-scores-feared-dead-after-avalanche-buries-kashmir-village/live-80323748"
+        ]
+      ],
+      "topic": "2026 Gurez avalanche",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Gurez_avalanche",
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T15:27:51Z"
+    },
+    {
       "id": "we-3424b2d6bcab",
       "src": "wiki_en",
       "lang": "en",
@@ -186,34 +234,6 @@
           "https://www.trthaber.com/haber/turkiye/erzurumda-sarampole-devrilen-otobusteki-23-kisi-oldu-968525.html"
         ]
       ],
-      "topic": "2026 Erzurum bus crash",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Erzurum_bus_crash",
-      "seen": "2026-12-31T15:27:51Z",
-      "k": "2026-12-31T15:27:51Z"
-    },
-    {
-      "id": "we-0af42365443a",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-31",
-      "title": "At least 65 people are killed and dozens are reported missing after an avalanche struck yesterday in Gurez, Jammu and Kashmir, India.",
-      "url": "https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir"
-        ],
-        [
-          "DW",
-          "https://www.dw.com/en/india-news-scores-feared-dead-after-avalanche-buries-kashmir-village/live-80323748"
-        ]
-      ],
-      "topic": "2026 Gurez avalanche",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Gurez_avalanche",
       "seen": "2026-12-31T15:27:51Z",
       "k": "2026-12-31T15:27:51Z"
     },
@@ -384,6 +404,21 @@
       "k": "2026-12-31T12:00:00Z"
     },
     {
+      "id": "un_en-f3bb4e4f91b9",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-31T12:00:00Z",
+      "d": "2026-12-31",
+      "title": "Gaza and West Bank: Palestinians still facing death and violence",
+      "sum": "The UN human rights office denounced on Thursday the ongoing killings, forced displacement and rights violations in the Occupied Palestinian Territory, covering war-ravaged Gaza and the restive West Bank.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169096",
+      "seen": "2026-12-31T21:57:28Z",
+      "k": "2026-12-31T12:00:00Z"
+    },
+    {
       "id": "un_en-ed45acccc3dd",
       "src": "un_en",
       "lang": "en",
@@ -426,6 +461,21 @@
       "sum": "At least 4,400 refugees and migrants were reported dead or missing across six major maritime routes this year, equivalent to almost 90 people a week, the UN refugee agency, UNHCR, said in a fresh call for action to save…",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169092",
       "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T12:00:00Z"
+    },
+    {
+      "id": "un_en-08f23fb1fd72",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-31T12:00:00Z",
+      "d": "2026-12-31",
+      "title": "World News in Brief: Escalating violence in Sudan’s Gedaref state, ‘Gruesome killings’ in Mozambique, UN peacekeepers in Lebanon begin withdrawal",
+      "sum": "Escalating violence in Gedaref state, in the eastern part of Sudan, is taking a devastating toll on civilians and driving further displacement, the UN humanitarian coordination office, OCHA, said on Thursday.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169098",
+      "seen": "2026-12-31T21:57:28Z",
       "k": "2026-12-31T12:00:00Z"
     },
     {
@@ -750,33 +800,6 @@
       "k": "2026-12-30T12:00:00Z"
     },
     {
-      "id": "we-ea0e98b53b96",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-30",
-      "title": "A Wall Street Journal report confirms that Ukraine sent 300 soldiers to Sudan to support the Rapid Support Forces during the Siege of El Fasher",
-      "url": "https://www.wsj.com/world/how-ukrainian-special-forces-ended-up-aiding-sudanese-rebels-accused-of-massacre-0b79e479",
-      "via": [
-        [
-          "Wall Street Journal",
-          "https://www.wsj.com/world/how-ukrainian-special-forces-ended-up-aiding-sudanese-rebels-accused-of-massacre-0b79e479"
-        ],
-        [
-          "Middle East Eye",
-          "https://www.middleeasteye.net/news/ukraine-helped-genocidal-sudanese-paramilitary-group-capture-el-fasher-report-reveals"
-        ]
-      ],
-      "topic": "Sudanese civil war",
-      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
-      "seen": "2026-12-31T17:46:11Z",
-      "k": "2026-12-30T12:00:00Z"
-    },
-    {
       "id": "we-d94e3ab9cef3",
       "src": "wiki_en",
       "lang": "en",
@@ -816,6 +839,33 @@
         ]
       ],
       "seen": "2026-12-31T06:50:13Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "we-40ebd4d3fc84",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-30",
+      "title": "A Wall Street Journal report confirms that Ukraine sent 300 soldiers to Sudan to support the Rapid Support Forces during the siege of El Fasher.",
+      "url": "https://www.wsj.com/world/how-ukrainian-special-forces-ended-up-aiding-sudanese-rebels-accused-of-massacre-0b79e479",
+      "via": [
+        [
+          "Wall Street Journal",
+          "https://www.wsj.com/world/how-ukrainian-special-forces-ended-up-aiding-sudanese-rebels-accused-of-massacre-0b79e479"
+        ],
+        [
+          "Middle East Eye",
+          "https://www.middleeasteye.net/news/ukraine-helped-genocidal-sudanese-paramilitary-group-capture-el-fasher-report-reveals"
+        ]
+      ],
+      "topic": "Sudanese civil war",
+      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
+      "seen": "2026-12-31T17:46:11Z",
       "k": "2026-12-30T12:00:00Z"
     },
     {
@@ -1358,26 +1408,6 @@
         ]
       ],
       "seen": "2026-12-30T01:57:38Z",
-      "k": "2026-12-29T12:00:00Z"
-    },
-    {
-      "id": "we-c009cde0ebfa",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-29",
-      "title": "41 people are killed and 71 others are injured when an overloaded truck crashes in Old Gawu, Nigeria.",
-      "url": "https://apnews.com/article/nigeria-road-crash-f655e84e5d482b623e5b22f4025f91c0",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/nigeria-road-crash-f655e84e5d482b623e5b22f4025f91c0"
-        ]
-      ],
-      "seen": "2026-12-31T17:46:11Z",
       "k": "2026-12-29T12:00:00Z"
     },
     {
