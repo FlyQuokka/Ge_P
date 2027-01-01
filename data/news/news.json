@@ -1,102 +1,167 @@
 {
-  "updated": "2026-12-31T21:57:28Z",
+  "updated": "2027-01-01T02:52:39Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 39,
-      "at": "2026-12-31T21:57:28Z",
-      "last_ok": "2026-12-31T21:57:28Z"
+      "n": 24,
+      "at": "2027-01-01T02:52:39Z",
+      "last_ok": "2027-01-01T02:52:39Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 13,
-      "at": "2026-12-31T21:57:28Z",
-      "last_ok": "2026-12-31T21:57:28Z"
+      "n": 12,
+      "at": "2027-01-01T02:52:39Z",
+      "last_ok": "2027-01-01T02:52:39Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2026-12-31T21:57:28Z",
-      "last_ok": "2026-12-31T21:57:28Z"
+      "at": "2027-01-01T02:52:39Z",
+      "last_ok": "2027-01-01T02:52:39Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2026-12-31T21:57:28Z",
-      "last_ok": "2026-12-31T21:57:28Z"
+      "at": "2027-01-01T02:52:39Z",
+      "last_ok": "2027-01-01T02:52:39Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2026-12-31T21:57:28Z",
-      "last_ok": "2026-12-31T21:57:28Z"
+      "at": "2027-01-01T02:52:39Z",
+      "last_ok": "2027-01-01T02:52:39Z"
     },
     "boj": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-31T21:57:28Z",
-      "last_ok": "2026-12-31T21:57:28Z"
+      "at": "2027-01-01T02:52:39Z",
+      "last_ok": "2027-01-01T02:52:39Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-31T21:57:28Z",
-      "last_ok": "2026-12-31T21:57:28Z"
+      "at": "2027-01-01T02:52:39Z",
+      "last_ok": "2027-01-01T02:52:39Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2026-12-31T21:57:28Z",
-      "last_ok": "2026-12-31T21:57:28Z"
+      "at": "2027-01-01T02:52:39Z",
+      "last_ok": "2027-01-01T02:52:39Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2026-12-31T21:57:28Z",
-      "last_ok": "2026-12-31T21:57:28Z"
+      "at": "2027-01-01T02:52:39Z",
+      "last_ok": "2027-01-01T02:52:39Z"
     },
     "boe": {
       "ok": true,
       "n": 25,
-      "at": "2026-12-31T21:57:28Z",
-      "last_ok": "2026-12-31T21:57:28Z"
+      "at": "2027-01-01T02:52:39Z",
+      "last_ok": "2027-01-01T02:52:39Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2026-12-31T21:57:28Z",
-      "last_ok": "2026-12-31T21:57:28Z"
+      "at": "2027-01-01T02:52:39Z",
+      "last_ok": "2027-01-01T02:52:39Z"
     },
     "rbnz": {
       "ok": true,
       "n": 8,
-      "at": "2026-12-31T21:57:28Z",
-      "last_ok": "2026-12-31T21:57:28Z"
+      "at": "2027-01-01T02:52:39Z",
+      "last_ok": "2027-01-01T02:52:39Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-31T21:57:28Z",
-      "last_ok": "2026-12-31T21:57:28Z"
+      "at": "2027-01-01T02:52:39Z",
+      "last_ok": "2027-01-01T02:52:39Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2026-12-31T21:57:28Z",
-      "last_ok": "2026-12-31T21:57:28Z"
+      "at": "2027-01-01T02:52:39Z",
+      "last_ok": "2027-01-01T02:52:39Z"
     },
     "wto": {
       "ok": true,
-      "n": 2,
-      "at": "2026-12-31T21:57:28Z",
-      "last_ok": "2026-12-31T21:57:28Z"
+      "n": 0,
+      "at": "2027-01-01T02:52:39Z",
+      "last_ok": "2027-01-01T02:52:39Z"
     }
   },
   "items": [
     {
-      "id": "we-d2b78046f018",
+      "id": "wz-4c1a8cbe58f1",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2027-01-01",
+      "title": "伊尼亚齐奥·卡西斯就任瑞士联邦主席（总统），阿尔贝特·罗斯蒂就任联邦副主席（副总统）。",
+      "url": "https://ch.uschinaren.com/news/swiss-handover-cassis-presidency-chiesa-20261226/",
+      "via": [
+        [
+          "瑞士华人网",
+          "https://ch.uschinaren.com/news/swiss-handover-cassis-presidency-chiesa-20261226/"
+        ]
+      ],
+      "seen": "2027-01-01T02:52:39Z",
+      "k": "2027-01-01T02:52:39Z"
+    },
+    {
+      "id": "we-abfe42a4e6a6",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "health",
+      "d": "2027-01-01",
+      "title": "The Tobacco and Vapes Act 2026 enters into force in the United Kingdom, banning the sale of cigarettes and tobacco products to anyone born in 2009 or later.",
+      "url": "https://www.rnz.co.nz/news/world/3397366/law-creating-smoke-free-generation-enters-force-in-uk",
+      "via": [
+        [
+          "AFP via Radio New Zealand",
+          "https://www.rnz.co.nz/news/world/3397366/law-creating-smoke-free-generation-enters-force-in-uk"
+        ]
+      ],
+      "topic": "Smoking in the United Kingdom",
+      "topic_url": "https://en.wikipedia.org/wiki/Smoking_in_the_United_Kingdom",
+      "seen": "2027-01-01T02:52:39Z",
+      "k": "2027-01-01T02:52:39Z"
+    },
+    {
+      "id": "we-9604d654d717",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "intl",
+      "d": "2027-01-01",
+      "title": "The exemption of Singaporean citizens from the Malaysia Digital Arrival Card ends, requiring them to fill out an online form before crossing the Malaysia–Singapore border.",
+      "url": "https://www.straitstimes.com/asia/smooth-start-to-malaysia-digital-arrival-card-rollout-for-singaporeans-but-enforcement-unclear",
+      "via": [
+        [
+          "The Straits Times",
+          "https://www.straitstimes.com/asia/smooth-start-to-malaysia-digital-arrival-card-rollout-for-singaporeans-but-enforcement-unclear"
+        ]
+      ],
+      "topic": "Malaysia–Singapore relations",
+      "topic_url": "https://en.wikipedia.org/wiki/Malaysia%E2%80%93Singapore_relations",
+      "seen": "2027-01-01T02:52:39Z",
+      "k": "2027-01-01T02:52:39Z"
+    },
+    {
+      "id": "we-dd74d25ede74",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -105,7 +170,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-31",
-      "title": "The Saudi-led coalition and Yemen's internationally-recognized government announce that the Houthis have started laying naval mines in the southern Red Sea. The coalition's naval forces disarmed 26 mines along international shipping routes, and the Yemeni Navy found four mines washed ashore in the Midi district.",
+      "title": "The Saudi-led coalition and Yemen's internationally-recognized government announce that the Houthis have started laying naval mines in the southern Red Sea, and that the coalition's naval forces disarmed 26 mines along international shipping routes, while the Yemeni Navy found four mines washed ashore in the Midi district.",
       "url": "https://www.reuters.com/world/middle-east/saudi-led-coalition-says-yemens-houthis-have-begun-laying-naval-mines-southern-2026-12-31/",
       "via": [
         [
@@ -132,6 +197,30 @@
         [
           "Al Jazeera",
           "https://www.aljazeera.com/news/2026/12/31/inside-the-us-exit-from-unesco-and-the-757m-left-unpaid"
+        ]
+      ],
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T15:27:51Z"
+    },
+    {
+      "id": "we-c1180d4b75ea",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-31",
+      "title": "23 people are killed and 25 others are injured when a tour bus crashes and plunges down a cliff in Erzurum, Erzurum Province, Turkey.",
+      "url": "https://apnews.com/article/bus-crash-turkey-highway-aa53702c518c654ac41fb3e0f4e53b88",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/bus-crash-turkey-highway-aa53702c518c654ac41fb3e0f4e53b88"
+        ],
+        [
+          "TRT Haber",
+          "https://www.trthaber.com/haber/turkiye/erzurumda-sarampole-devrilen-otobusteki-23-kisi-oldu-968525.html"
         ]
       ],
       "seen": "2026-12-31T15:27:51Z",
@@ -210,30 +299,6 @@
       ],
       "topic": "2026 Gurez avalanche",
       "topic_url": "https://en.wikipedia.org/wiki/2026_Gurez_avalanche",
-      "seen": "2026-12-31T15:27:51Z",
-      "k": "2026-12-31T15:27:51Z"
-    },
-    {
-      "id": "we-3424b2d6bcab",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-31",
-      "title": "Twenty-three people are killed and 25 others are injured when a tour bus crashes and plunges down a cliff in Erzurum, Erzurum Province, Turkey.",
-      "url": "https://apnews.com/article/bus-crash-turkey-highway-aa53702c518c654ac41fb3e0f4e53b88",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/bus-crash-turkey-highway-aa53702c518c654ac41fb3e0f4e53b88"
-        ],
-        [
-          "TRT Haber",
-          "https://www.trthaber.com/haber/turkiye/erzurumda-sarampole-devrilen-otobusteki-23-kisi-oldu-968525.html"
-        ]
-      ],
       "seen": "2026-12-31T15:27:51Z",
       "k": "2026-12-31T15:27:51Z"
     },
@@ -325,6 +390,21 @@
       "sum": "联合国人权事务高级专员办事处周四谴责被占领巴勒斯坦领土持续发生的杀戮、强迫流离失所和侵犯人权行为。",
       "url": "https://news.un.org/feed/view/zh/story/2026/12/1143435",
       "seen": "2026-12-31T17:46:11Z",
+      "k": "2026-12-31T12:00:00Z"
+    },
+    {
+      "id": "un_zh-eeb74649c933",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2026-12-31T12:00:00Z",
+      "d": "2026-12-31",
+      "title": "【世界进行时】2026年12月31日",
+      "sum": "本期要点：联合国安理会紧急审议美国对古巴发动军事打击；古特雷斯秘书长结束十年任期，正式告别联合国；乌克兰、苏丹等地冲突持续，联合国就平民保护、人道主义危机和全球公共卫生问题发出警告。",
+      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143441",
+      "seen": "2027-01-01T02:52:39Z",
       "k": "2026-12-31T12:00:00Z"
     },
     {
@@ -800,6 +880,33 @@
       "k": "2026-12-30T12:00:00Z"
     },
     {
+      "id": "we-ecd83bad2792",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-30",
+      "title": "A Wall Street Journal report claims that Ukraine sent 300 soldiers to Sudan to support the Rapid Support Forces during the siege of El Fasher.",
+      "url": "https://www.wsj.com/world/how-ukrainian-special-forces-ended-up-aiding-sudanese-rebels-accused-of-massacre-0b79e479",
+      "via": [
+        [
+          "Wall Street Journal",
+          "https://www.wsj.com/world/how-ukrainian-special-forces-ended-up-aiding-sudanese-rebels-accused-of-massacre-0b79e479"
+        ],
+        [
+          "Middle East Eye",
+          "https://www.middleeasteye.net/news/ukraine-helped-genocidal-sudanese-paramilitary-group-capture-el-fasher-report-reveals"
+        ]
+      ],
+      "topic": "Sudanese civil war",
+      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
+      "seen": "2026-12-31T17:46:11Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
       "id": "we-d94e3ab9cef3",
       "src": "wiki_en",
       "lang": "en",
@@ -839,33 +946,6 @@
         ]
       ],
       "seen": "2026-12-31T06:50:13Z",
-      "k": "2026-12-30T12:00:00Z"
-    },
-    {
-      "id": "we-40ebd4d3fc84",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-30",
-      "title": "A Wall Street Journal report confirms that Ukraine sent 300 soldiers to Sudan to support the Rapid Support Forces during the siege of El Fasher.",
-      "url": "https://www.wsj.com/world/how-ukrainian-special-forces-ended-up-aiding-sudanese-rebels-accused-of-massacre-0b79e479",
-      "via": [
-        [
-          "Wall Street Journal",
-          "https://www.wsj.com/world/how-ukrainian-special-forces-ended-up-aiding-sudanese-rebels-accused-of-massacre-0b79e479"
-        ],
-        [
-          "Middle East Eye",
-          "https://www.middleeasteye.net/news/ukraine-helped-genocidal-sudanese-paramilitary-group-capture-el-fasher-report-reveals"
-        ]
-      ],
-      "topic": "Sudanese civil war",
-      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
-      "seen": "2026-12-31T17:46:11Z",
       "k": "2026-12-30T12:00:00Z"
     },
     {
@@ -4013,610 +4093,6 @@
       "k": "2026-12-25T06:27:15Z"
     },
     {
-      "id": "we-f3f0bb14efab",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-24",
-      "title": "The district court in Amsterdam, Netherlands, bans sales of Meta smart glasses in the country over privacy concerns and prohibits the company from using recordings of Dutch residents to train artificial intelligence models.",
-      "url": "https://edition.cnn.com/2026/12/24/europe/dutch-court-meta-smart-glasses-intl",
-      "via": [
-        [
-          "CNN",
-          "https://edition.cnn.com/2026/12/24/europe/dutch-court-meta-smart-glasses-intl"
-        ]
-      ],
-      "seen": "2026-12-24T23:36:06Z",
-      "k": "2026-12-24T23:36:06Z"
-    },
-    {
-      "id": "we-999aac5ccef1",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-24",
-      "title": "Three people are killed and seven others are injured in a car bombing in Mezzeh, Damascus, Syria.",
-      "url": "https://www.aljazeera.com/news/2026/12/24/several-injured-in-car-explosion-in-the-syrias-damascus",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/24/several-injured-in-car-explosion-in-the-syrias-damascus"
-        ]
-      ],
-      "topic": "Aftermath of the Syrian civil war",
-      "topic_url": "https://en.wikipedia.org/wiki/Aftermath_of_the_Syrian_civil_war",
-      "seen": "2026-12-24T23:36:06Z",
-      "k": "2026-12-24T23:36:06Z"
-    },
-    {
-      "id": "we-9971cc468292",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-24",
-      "title": "Indian police arrest two executives of the Innovative Mining Projects over the December 13 explosion at the Chinakuri coal mine in Kulti, West Bengal, which killed at least 42 workers, bringing total arrests to ten.",
-      "url": "https://www.rnz.co.nz/news/world/3351375/indian-police-arrest-two-more-over-fatal-coal-mine-blast",
-      "via": [
-        [
-          "AFP via RNZ",
-          "https://www.rnz.co.nz/news/world/3351375/indian-police-arrest-two-more-over-fatal-coal-mine-blast"
-        ]
-      ],
-      "topic": "2026 Kulti coal mine disaster",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Kulti_coal_mine_disaster",
-      "seen": "2026-12-24T23:36:06Z",
-      "k": "2026-12-24T23:36:06Z"
-    },
-    {
-      "id": "we-7fa24e7810d1",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-24",
-      "title": "The Houthis attempt to storm Taiz after capturing the highest point near the city, resulting in the deaths of at least 25 troops of Yemen's internationally-recognized government and 92 Houthi fighters, the latter mostly from Saudi-led coalition airstrikes.",
-      "url": "https://www.timesofisrael.com/iran-backed-houthis-seize-key-peak-overlooking-besieged-yemen-city/",
-      "via": [
-        [
-          "The Times of Israel",
-          "https://www.timesofisrael.com/iran-backed-houthis-seize-key-peak-overlooking-besieged-yemen-city/"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives, Siege of Taiz",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-24T23:36:06Z",
-      "k": "2026-12-24T23:36:06Z"
-    },
-    {
-      "id": "we-6206610a630d",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-24",
-      "title": "The Islamic Revolutionary Guard Corps Navy says it destroyed a United States Navy autonomous unmanned surface vessel in the Strait of Hormuz.",
-      "url": "https://english.aawsat.com/world/5356343-iran%E2%80%99s-revolutionary-guards-say-they-destroyed-us-unmanned-vessel-strait-hormuz",
-      "via": [
-        [
-          "Asharq al-Awsat",
-          "https://english.aawsat.com/world/5356343-iran%E2%80%99s-revolutionary-guards-say-they-destroyed-us-unmanned-vessel-strait-hormuz"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · 2026 Iran war · 2026 Strait of Hormuz crisis",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-24T23:36:06Z",
-      "k": "2026-12-24T23:36:06Z"
-    },
-    {
-      "id": "we-51701cf76269",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-24",
-      "title": "In Singapore, the personal data of 1.1 million NHG Health customers is accessed without authorisation, including their National Registration Identity Card numbers.",
-      "url": "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791",
-      "via": [
-        [
-          "CNA",
-          "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791"
-        ]
-      ],
-      "seen": "2026-12-24T23:36:06Z",
-      "k": "2026-12-24T23:36:06Z"
-    },
-    {
-      "id": "we-4f211aa188a3",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-24",
-      "title": "A tanker is attacked while transiting the Strait of Hormuz.",
-      "url": "https://www.iranintl.com/en/202612241188",
-      "via": [
-        [
-          "Iran International",
-          "https://www.iranintl.com/en/202612241188"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · 2026 Iran war · 2026 Strait of Hormuz crisis",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-24T23:36:06Z",
-      "k": "2026-12-24T23:36:06Z"
-    },
-    {
-      "id": "we-31c46dece5ab",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-24",
-      "title": "Five people are killed after airstrikes against two vehicles targeting Kata'ib Hezbollah militants in Jurf al-Sakhar, Iraq.",
-      "url": "https://www.aljazeera.com/news/2026/12/24/drone-strikes-hit-vehicles-in-former-kataib-hezbollah-stronghold-in-iraq",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/24/drone-strikes-hit-vehicles-in-former-kataib-hezbollah-stronghold-in-iraq"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · 2026 Iran war · Iraq in the 2026 Iran war",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-24T23:36:06Z",
-      "k": "2026-12-24T23:36:06Z"
-    },
-    {
-      "id": "we-2d5a5bb68ce0",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-24",
-      "title": "The toll from significant flooding in recent days across Kinshasa, Democratic Republic of the Congo, rises to 115 people killed and 12 others are missing.",
-      "url": "https://english.news.cn/20261225/7b6a9830586d4c10b451ffe880f4228c/c.html",
-      "via": [
-        [
-          "Xinhua",
-          "https://english.news.cn/20261225/7b6a9830586d4c10b451ffe880f4228c/c.html"
-        ]
-      ],
-      "topic": "2026 Kinshasa floods",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Kinshasa_floods",
-      "seen": "2026-12-24T23:36:06Z",
-      "k": "2026-12-24T23:36:06Z"
-    },
-    {
-      "id": "wz-e80416423b55",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-24",
-      "title": "中华人民共和国陕西省西安市发生计程车冲撞人群事件，部分媒体引述署名西安警方的通报称造成39人死亡、77人受伤。",
-      "url": "https://www.worldjournal.com/wj/story/121344/9965794?from=wj_catelistnews",
-      "via": [
-        [
-          "世界新闻网",
-          "https://www.worldjournal.com/wj/story/121344/9965794?from=wj_catelistnews"
-        ]
-      ],
-      "seen": "2026-12-28T11:52:57Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "wz-2c2c97cddd55",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-24",
-      "title": "特立尼达和多巴哥宣布与古巴断交。",
-      "url": "https://www.cna.com.tw/news/aopl/202612250059.aspx",
-      "via": [
-        [
-          "古巴稱千里達及托巴哥斷交　譴責屈服於美國政策",
-          "https://www.cna.com.tw/news/aopl/202612250059.aspx"
-        ]
-      ],
-      "seen": "2026-12-25T14:53:48Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "we-e77c7d1027a1",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-24",
-      "title": "Nine illegal miners are found shot and killed in Johannesburg, South Africa, with reports of a shootout with police.",
-      "url": "https://apnews.com/article/south-africa-shooting-illegal-mining-police-5dd6d081df64953a8c7dd7f1cd19139e",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/south-africa-shooting-illegal-mining-police-5dd6d081df64953a8c7dd7f1cd19139e"
-        ]
-      ],
-      "seen": "2026-12-25T14:53:48Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "we-d81a03f3aeef",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-24",
-      "title": "Over 100 people, including at least 17 police officers, are injured during clashes between Awami League and Bangladesh Nationalist Party supporters, and police in Barguna, Bangladesh, during which over 100 crude bombs are detonated and a district BNP office is set on fire.",
-      "url": "https://www.newagebd.net/post/law-order/328395/17-cops-among-over-100-hurt-as-al-police-bnp-clash-in-barguna",
-      "via": [
-        [
-          "New Age",
-          "https://www.newagebd.net/post/law-order/328395/17-cops-among-over-100-hurt-as-al-police-bnp-clash-in-barguna"
-        ],
-        [
-          "The Daily Star",
-          "https://www.thedailystar.net/news/crime-justice/news/awami-league-activists-clash-bnp-police-barguna-bnp-office-set-fire-4368631"
-        ]
-      ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-25T20:39:15Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "we-8a5eec51bdea",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-24",
-      "title": "The Seoul High Court in South Korea increases Unification Church leader Hak Ja Han's prison sentence from two years to 28 months for bribery, embezzlement, and illegal political contributions involving former president Yoon Suk Yeol's administration.",
-      "url": "https://www.reuters.com/world/asia-pacific/seoul-appeals-court-gives-2-years-4-months-jail-term-unification-church-leader-2026-12-24/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/asia-pacific/seoul-appeals-court-gives-2-years-4-months-jail-term-unification-church-leader-2026-12-24/"
-        ]
-      ],
-      "topic": "Corruption in South Korea",
-      "topic_url": "https://en.wikipedia.org/wiki/Corruption_in_South_Korea",
-      "seen": "2026-12-26T14:58:54Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "we-7c2b9e8c8539",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-24",
-      "title": "The death toll from a landslide two days ago in San Gaban District, Puno, Peru, increases to 64 people.",
-      "url": "https://www.aljazeera.com/news/2026/12/25/peru-landslide-death-toll-climbs-to-64-as-rescue-operations-continue",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/25/peru-landslide-death-toll-climbs-to-64-as-rescue-operations-continue"
-        ]
-      ],
-      "seen": "2026-12-25T14:53:48Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "we-743c2e8a2833",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-24",
-      "title": "At least 56 Chadian soldiers are killed and 145 others are injured in an attack by Boko Haram in the Lake Chad region. The military also reports that more than 200 Boko Haram fighters died and 79 others sustained injuries during the fighting.",
-      "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military",
-      "via": [
-        [
-          "AFP via The Guardian",
-          "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military"
-        ]
-      ],
-      "topic": "Boko Haram insurgency",
-      "topic_url": "https://en.wikipedia.org/wiki/Boko_Haram_insurgency",
-      "seen": "2026-12-26T14:58:54Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "we-66bd6a11ab69",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "finance"
-      ],
-      "sec": "business",
-      "d": "2026-12-24",
-      "title": "Libya reopens Tripoli International Airport to commercial aviation 12 years after fighting during the country's civil war severely damaged the facility. Prime minister Abdul Hamid Dbeibeh also announces construction of a second airport terminal.",
-      "url": "https://www.dw.com/en/libya-reopens-tripoli-airport-after-12-year-closure-due-to-conflict/a-80293705",
-      "via": [
-        [
-          "DW",
-          "https://www.dw.com/en/libya-reopens-tripoli-airport-after-12-year-closure-due-to-conflict/a-80293705"
-        ]
-      ],
-      "topic": "Libyan crisis",
-      "topic_url": "https://en.wikipedia.org/wiki/Libyan_crisis",
-      "seen": "2026-12-26T14:58:54Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "un_zh-f2e736c0ce0a",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-24T12:00:00Z",
-      "d": "2026-12-24",
-      "title": "人权高专呼吁美国停止驱逐索马里难民计划",
-      "sum": "联合国人权事务高级专员蒂尔克周四就美国政府计划遣返尚未获得永久居留权的索马里难民发表评论，呼吁美国停止实施这一计划，并遵守国际人权法和难民法规定的义务。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143410",
-      "seen": "2026-12-25T06:27:15Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "un_zh-af9e2c95f012",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-24T12:00:00Z",
-      "d": "2026-12-24",
-      "title": "世卫组织审议新疆三例中东呼吸综合征病例",
-      "sum": "针对近期中国新疆乌鲁木齐发现三例经实验室确诊的中东呼吸综合征病例，世界卫生组织病毒进化技术咨询小组周三审议了最新科学证据，并呼吁加强中亚地区病毒监测。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143409",
-      "seen": "2026-12-25T06:27:15Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "un_zh-6b5d2d88cc66",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-24T12:00:00Z",
-      "d": "2026-12-24",
-      "title": "网络犯罪威胁日益加剧，联合国敦促各国批准《打击网络犯罪公约》",
-      "sum": "联合国毒品和犯罪问题办公室周四表示，各国必须紧急提高对网络诈骗、网络招募和人口贩运危害的认识，并加强合作以应对这些跨境威胁。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143411",
-      "seen": "2026-12-25T06:27:15Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "un_zh-66fc5c85ceb2",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-24T12:00:00Z",
-      "d": "2026-12-24",
-      "title": "联合国人权专家呼吁推动种族正义结构性变革",
-      "sum": "联合国人权事务副高级专员阿瓦·达博在日内瓦举行的人权理事会第63届会议上表示，实现种族正义需要一场范式转变。她警告说，在一些机构、法律和政策框架遭到削弱之际，部分有权势的领导人正在助长种族主义。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143412",
-      "seen": "2026-12-25T06:27:15Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "un_zh-1e2f8c62763d",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-24T12:00:00Z",
-      "d": "2026-12-24",
-      "title": "让圣诞奇迹照亮乌克兰前线社区",
-      "sum": "在乌克兰赫尔松州的马拉·谢斯特尼亚村，五名孩子给圣尼古拉斯写了信。他们除了希望收到心仪的玩具，还提出了一个任何父母都无法满足的愿望：希望战争早日结束，让他们不再生活在恐惧之中。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143413",
-      "seen": "2026-12-25T06:27:15Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "un_en-e970f73067ac",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-24T12:00:00Z",
-      "d": "2026-12-24",
-      "title": "War-torn Sudan launches polio vaccine drive in 12 states",
-      "sum": "Despite the ongoing war, Sudan’s health ministry wrapped up on Thursday the launch of a second round of a polio vaccination campaign across 12 states to reach around 6.6 million children under age five, with support…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169070",
-      "seen": "2026-12-24T16:59:46Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "un_en-996529db433a",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-24T12:00:00Z",
-      "d": "2026-12-24",
-      "title": "Making Christmas miracles possible in Ukraine’s frontline communities",
-      "sum": "In the Ukrainian village of Mala Shesternia, in the Kherson region, five children have written letters to Saint Nicholas. Alongside the toys they have long dreamed of, they have asked for something that no parent can…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169063",
-      "seen": "2026-12-24T23:36:06Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "un_en-5b8b42226a13",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-24T12:00:00Z",
-      "d": "2026-12-24",
-      "title": "WHO supports national emergency medical teams in conflict-ravaged Yemen",
-      "sum": "As the conflict in Yemen grinds on, struggling healthcare services are to continue receiving urgently needed expert medical support across three governorates from the UN World Health Organization (WHO), the UN agency…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169071",
-      "seen": "2026-12-24T16:59:46Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "un_en-4b657bf88b5e",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-24T12:00:00Z",
-      "d": "2026-12-24",
-      "title": "UN urges ratification of cybercrime treaty as threat grows",
-      "sum": "Countries must urgently raise awareness of the dangers of online fraud, recruitment and human trafficking and strengthen cooperation to combat these cross-border threats, the UN Office on Drugs and Crime (UNODC) said on…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169069",
-      "seen": "2026-12-24T16:59:46Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "un_en-1172a9602ffd",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-24T12:00:00Z",
-      "d": "2026-12-24",
-      "title": "UN rights chief ‘appalled’ by US plan to deport Somali refugees",
-      "sum": "UN human rights chief Volker Türk said on Thursday he was “appalled” by a United States decision to remove Somali refugees who have not obtained permanent resident status, urging the US Administration to drop the plan.",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169073",
-      "seen": "2026-12-24T23:36:06Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "mkt-day-34f414944e6e",
-      "src": "site",
-      "kind": "market",
-      "lang": "both",
-      "cat": [
-        "finance"
-      ],
-      "d": "2026-12-24",
-      "title": "市场一览（12 月 24 日收盘）：标普 500 7,431（+0.7%）；纳斯达克 25,187（+0.6%）；欧洲斯托克 50 6,291（+0.5%）；上证指数 3,554（−0.1%）；恒生指数 22,384（−1.4%）；日经 225 59,947（−0.5%）；KOSPI 5,246（+0.4%）；黄金 $3,591（−1.3%）；布伦特原油 $93.05（+1.1%）；澳元 0.6501 美元（−0.24%）；美元 / 人民币 6.6831；美国 10 年期国债 5.04%（+1 基点）",
-      "title_en": "Markets at the close (24 Dec): S&P 500 7,431 (+0.7%); Nasdaq 25,187 (+0.6%); Euro Stoxx 50 6,291 (+0.5%); Shanghai Composite 3,554 (−0.1%); Hang Seng 22,384 (−1.4%); Nikkei 225 59,947 (−0.5%); KOSPI 5,246 (+0.4%); gold $3,591 (−1.3%); Brent $93.05 (+1.1%); AUD/USD 0.6501 (−0.24%); USD/CNY 6.6831; US 10-year yield 5.04% (+1 bp)",
-      "sum": "各市场按自己最近一个交易日；黄金、原油、汇率、国债也是各自最新的一天。数据和图见股票、黄金石油、汇率、国债页。",
-      "sum_en": "Each market as of its latest trading day; gold, oil, currencies and bonds also show their own latest day. Charts on the stocks, gold & oil, currencies and bonds pages.",
-      "url": "stocks.html",
-      "seen": "2026-12-25T17:10:11Z",
-      "k": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "we-fc76e76c2afa",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-24",
-      "title": "The Hong Kong Court of Final Appeal grants eleven pro-democracy activists permission to appeal their 2024 convictions for conspiracy to commit subversion in connection with their involvement in an unofficial primary election in 2020.",
-      "url": "https://www.afp.com/en/11-hong-kong-democracy-activists-cleared-appeal-convictions",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/11-hong-kong-democracy-activists-cleared-appeal-convictions"
-        ]
-      ],
-      "seen": "2026-12-24T11:42:11Z",
-      "k": "2026-12-24T11:42:11Z"
-    },
-    {
-      "id": "we-b6d7398e9110",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-24",
-      "title": "An unknown suicide bomber blows himself up at a funeral in Qambar Khel, Khyber Pakhtunkhwa, Pakistan, killing 27 people and injuring several others.",
-      "url": "https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan"
-        ]
-      ],
-      "topic": "Insurgency in Khyber Pakhtunkhwa · 2026 Qambar Khel funeral bombing",
-      "topic_url": "https://en.wikipedia.org/wiki/Insurgency_in_Khyber_Pakhtunkhwa",
-      "seen": "2026-12-24T11:42:11Z",
-      "k": "2026-12-24T11:42:11Z"
-    },
-    {
-      "id": "we-6c51d0c26695",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-24",
-      "title": "The Tokyo District Court in Japan sentences a former army officer to 18 months in prison, suspended for four years, for unlawfully entering the Chinese embassy in Tokyo and threatening its diplomats.",
-      "url": "https://www.rfi.fr/en/international-news/20261224-suspended-sentence-for-japanese-patriot-who-stormed-china-embassy",
-      "via": [
-        [
-          "AFP via RFI",
-          "https://www.rfi.fr/en/international-news/20261224-suspended-sentence-for-japanese-patriot-who-stormed-china-embassy"
-        ]
-      ],
-      "topic": "2026 intrusion at the Embassy of China, Tokyo",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_intrusion_at_the_Embassy_of_China%2C_Tokyo",
-      "seen": "2026-12-24T11:42:11Z",
-      "k": "2026-12-24T11:42:11Z"
-    },
-    {
       "id": "ecb-34ab6f169b48",
       "src": "ecb",
       "lang": "en",
@@ -5980,53 +5456,6 @@
       "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/11/rbnz-governor-outlines-inflation-outlook-amid-uneven-recovery",
       "seen": "2026-12-15T04:25:37Z",
       "k": "2026-11-18T11:00:00Z"
-    },
-    {
-      "id": "rbnz-bdeb6cc316bf",
-      "src": "rbnz",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "bank": "NZ",
-      "t": "2026-11-16T11:00:00Z",
-      "d": "2026-11-16",
-      "title": "Financial system remains resilient as global risks increase",
-      "sum": "New Zealand’s financial system remains resilient despite increasing global risks, the Reserve Bank of New Zealand – Te Pūtea Matua concludes in its Financial Stability Report today.",
-      "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/11/financial-system-remains-resilient-as-global-risks-increase",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-11-16T11:00:00Z"
-    },
-    {
-      "id": "boc-9fec26a85d70",
-      "src": "boc",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "bank": "CA",
-      "t": "2026-11-16T10:00:04Z",
-      "d": "2026-11-16",
-      "title": "Bank of Canada Governor Tiff Macklem to step down in June 2027",
-      "sum": "The Board of Directors of the Bank of Canada announced today that Governor Tiff Macklem has informed them that he will not seek a second term as Governor when his seven-year term expires on June 2, 2027.",
-      "url": "https://www.bankofcanada.ca/2026/11/bank-of-canada-governor-tiff-macklem-to-step-down-in-june-2027/",
-      "seen": "2026-12-15T04:25:37Z",
-      "k": "2026-11-16T10:00:04Z"
-    },
-    {
-      "id": "boj-87adc45efce2",
-      "src": "boj",
-      "lang": "en",
-      "cat": [
-        "cb"
-      ],
-      "bank": "JP",
-      "t": "2026-11-16T08:00:00Z",
-      "d": "2026-11-16",
-      "title": "Highlights of the Outlook for Economic Activity and Prices (October 2026)",
-      "url": "https://www.boj.or.jp/en/mopo/outlook/highlight/ten202610.htm",
-      "seen": "2026-12-13T06:07:03Z",
-      "k": "2026-11-16T08:00:00Z"
     }
   ]
 }
