@@ -1,100 +1,120 @@
 {
-  "updated": "2027-01-01T02:52:39Z",
+  "updated": "2027-01-01T11:26:36Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 24,
-      "at": "2027-01-01T02:52:39Z",
-      "last_ok": "2027-01-01T02:52:39Z"
+      "n": 33,
+      "at": "2027-01-01T11:26:36Z",
+      "last_ok": "2027-01-01T11:26:36Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 12,
-      "at": "2027-01-01T02:52:39Z",
-      "last_ok": "2027-01-01T02:52:39Z"
+      "n": 13,
+      "at": "2027-01-01T11:26:36Z",
+      "last_ok": "2027-01-01T11:26:36Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2027-01-01T02:52:39Z",
-      "last_ok": "2027-01-01T02:52:39Z"
+      "at": "2027-01-01T11:26:36Z",
+      "last_ok": "2027-01-01T11:26:36Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2027-01-01T02:52:39Z",
-      "last_ok": "2027-01-01T02:52:39Z"
+      "at": "2027-01-01T11:26:36Z",
+      "last_ok": "2027-01-01T11:26:36Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2027-01-01T02:52:39Z",
-      "last_ok": "2027-01-01T02:52:39Z"
+      "at": "2027-01-01T11:26:36Z",
+      "last_ok": "2027-01-01T11:26:36Z"
     },
     "boj": {
       "ok": true,
-      "n": 8,
-      "at": "2027-01-01T02:52:39Z",
-      "last_ok": "2027-01-01T02:52:39Z"
+      "n": 7,
+      "at": "2027-01-01T11:26:36Z",
+      "last_ok": "2027-01-01T11:26:36Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2027-01-01T02:52:39Z",
-      "last_ok": "2027-01-01T02:52:39Z"
+      "at": "2027-01-01T11:26:36Z",
+      "last_ok": "2027-01-01T11:26:36Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2027-01-01T02:52:39Z",
-      "last_ok": "2027-01-01T02:52:39Z"
+      "at": "2027-01-01T11:26:36Z",
+      "last_ok": "2027-01-01T11:26:36Z"
     },
     "site": {
       "ok": true,
       "n": 7,
-      "at": "2027-01-01T02:52:39Z",
-      "last_ok": "2027-01-01T02:52:39Z"
+      "at": "2027-01-01T11:26:36Z",
+      "last_ok": "2027-01-01T11:26:36Z"
     },
     "boe": {
       "ok": true,
       "n": 25,
-      "at": "2027-01-01T02:52:39Z",
-      "last_ok": "2027-01-01T02:52:39Z"
+      "at": "2027-01-01T11:26:36Z",
+      "last_ok": "2027-01-01T11:26:36Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2027-01-01T02:52:39Z",
-      "last_ok": "2027-01-01T02:52:39Z"
+      "at": "2027-01-01T11:26:36Z",
+      "last_ok": "2027-01-01T11:26:36Z"
     },
     "rbnz": {
       "ok": true,
       "n": 8,
-      "at": "2027-01-01T02:52:39Z",
-      "last_ok": "2027-01-01T02:52:39Z"
+      "at": "2027-01-01T11:26:36Z",
+      "last_ok": "2027-01-01T11:26:36Z"
     },
     "un_zh": {
       "ok": true,
       "n": 30,
-      "at": "2027-01-01T02:52:39Z",
-      "last_ok": "2027-01-01T02:52:39Z"
+      "at": "2027-01-01T11:26:36Z",
+      "last_ok": "2027-01-01T11:26:36Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2027-01-01T02:52:39Z",
-      "last_ok": "2027-01-01T02:52:39Z"
+      "at": "2027-01-01T11:26:36Z",
+      "last_ok": "2027-01-01T11:26:36Z"
     },
     "wto": {
       "ok": true,
       "n": 0,
-      "at": "2027-01-01T02:52:39Z",
-      "last_ok": "2027-01-01T02:52:39Z"
+      "at": "2027-01-01T11:26:36Z",
+      "last_ok": "2027-01-01T11:26:36Z"
     }
   },
   "items": [
+    {
+      "id": "we-e94e19bb8bb9",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2027-01-01",
+      "title": "One person is killed and two others are injured in a stabbing attack in Slough, Berkshire, England. Two men are arrested in connection.",
+      "url": "https://www.independent.co.uk/news/uk/home-news/slough-thames-valley-cctv-press-association-dave-clark-b3110948.html",
+      "via": [
+        [
+          "The Independent",
+          "https://www.independent.co.uk/news/uk/home-news/slough-thames-valley-cctv-press-association-dave-clark-b3110948.html"
+        ]
+      ],
+      "seen": "2027-01-01T11:26:36Z",
+      "k": "2027-01-01T11:26:36Z"
+    },
     {
       "id": "wz-4c1a8cbe58f1",
       "src": "wiki_zh",
@@ -203,30 +223,6 @@
       "k": "2026-12-31T15:27:51Z"
     },
     {
-      "id": "we-c1180d4b75ea",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-31",
-      "title": "23 people are killed and 25 others are injured when a tour bus crashes and plunges down a cliff in Erzurum, Erzurum Province, Turkey.",
-      "url": "https://apnews.com/article/bus-crash-turkey-highway-aa53702c518c654ac41fb3e0f4e53b88",
-      "via": [
-        [
-          "AP",
-          "https://apnews.com/article/bus-crash-turkey-highway-aa53702c518c654ac41fb3e0f4e53b88"
-        ],
-        [
-          "TRT Haber",
-          "https://www.trthaber.com/haber/turkiye/erzurumda-sarampole-devrilen-otobusteki-23-kisi-oldu-968525.html"
-        ]
-      ],
-      "seen": "2026-12-31T15:27:51Z",
-      "k": "2026-12-31T15:27:51Z"
-    },
-    {
       "id": "we-7cf7c333587b",
       "src": "wiki_en",
       "lang": "en",
@@ -299,6 +295,30 @@
       ],
       "topic": "2026 Gurez avalanche",
       "topic_url": "https://en.wikipedia.org/wiki/2026_Gurez_avalanche",
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T15:27:51Z"
+    },
+    {
+      "id": "we-3424b2d6bcab",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-31",
+      "title": "Twenty-three people are killed and 25 others are injured when a tour bus crashes and plunges down a cliff in Erzurum, Erzurum Province, Turkey.",
+      "url": "https://apnews.com/article/bus-crash-turkey-highway-aa53702c518c654ac41fb3e0f4e53b88",
+      "via": [
+        [
+          "AP",
+          "https://apnews.com/article/bus-crash-turkey-highway-aa53702c518c654ac41fb3e0f4e53b88"
+        ],
+        [
+          "TRT Haber",
+          "https://www.trthaber.com/haber/turkiye/erzurumda-sarampole-devrilen-otobusteki-23-kisi-oldu-968525.html"
+        ]
+      ],
       "seen": "2026-12-31T15:27:51Z",
       "k": "2026-12-31T15:27:51Z"
     },
@@ -376,6 +396,157 @@
       "url": "https://www.bis.org/speeches/20261231-regulatory-perspectives-agentic-banking-commerce-and-new-payments-stack",
       "seen": "2026-12-31T15:27:51Z",
       "k": "2026-12-31T15:27:51Z"
+    },
+    {
+      "id": "wz-27ecb7b1db66",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "d": "2026-12-31",
+      "title": "广州中级人民法院裁定恒大地产集团破产。",
+      "url": "https://finance.eastmoney.com/a/202701013969805780.html?jumph5=1",
+      "via": [
+        [
+          "finance.eastmoney.com",
+          "https://finance.eastmoney.com/a/202701013969805780.html?jumph5=1"
+        ]
+      ],
+      "seen": "2027-01-01T11:26:36Z",
+      "k": "2026-12-31T12:00:00Z"
+    },
+    {
+      "id": "we-fba817255823",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-31",
+      "title": "At least 35 protesters and several Lebanese Armed Forces soldiers are injured in clashes with Hezbollah supporters in Beirut, Lebanon.",
+      "url": "https://english.news.cn/20270101/5cdaf8a9052344479228abf8d9b49d16/c.html",
+      "via": [
+        [
+          "Xinhua",
+          "https://english.news.cn/20270101/5cdaf8a9052344479228abf8d9b49d16/c.html"
+        ]
+      ],
+      "topic": "2026 Lebanese protests",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Lebanese_protests",
+      "seen": "2027-01-01T11:26:36Z",
+      "k": "2026-12-31T12:00:00Z"
+    },
+    {
+      "id": "we-f0385583f605",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "law",
+      "d": "2026-12-31",
+      "title": "The Council for a Democratic Transition in Cuba reports that authorities transferred opposition activist Manuel Cuesta Morúa from detention to house arrest and impose a fine over alleged incitement following a United States airstrike in Havana.",
+      "url": "https://www.france24.com/en/live-news/20261231-cuba-releases-dissident-detained-after-us-airstrike",
+      "via": [
+        [
+          "AFP via France 24",
+          "https://www.france24.com/en/live-news/20261231-cuba-releases-dissident-detained-after-us-airstrike"
+        ]
+      ],
+      "topic": "2026 United States attack on Cuba",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_United_States_attack_on_Cuba",
+      "seen": "2027-01-01T11:26:36Z",
+      "k": "2026-12-31T12:00:00Z"
+    },
+    {
+      "id": "we-cefa42f176ed",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-31",
+      "title": "One person is killed and ten others are injured after a structural collapse at a bar in Salvador, Bahia, Brazil.",
+      "url": "https://g1.globo.com/ba/bahia/noticia/2027/01/01/desabamento-morte-feridos-durante-festa-de-reveillon-em-salvador.ghtml",
+      "via": [
+        [
+          "g1",
+          "https://g1.globo.com/ba/bahia/noticia/2027/01/01/desabamento-morte-feridos-durante-festa-de-reveillon-em-salvador.ghtml"
+        ]
+      ],
+      "seen": "2027-01-01T11:26:36Z",
+      "k": "2026-12-31T12:00:00Z"
+    },
+    {
+      "id": "we-a59fa60889a4",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-31",
+      "title": "U.S. president Trump issues a proclamation terminating Rwanda's and South Africa's preferential trade benefits under the African Growth and Opportunity Act, effective January 1, 2027, citing their alleged failure to meet the program's eligibility requirements.",
+      "url": "https://www.afp.com/en/trump-removes-south-africa-rwanda-africa-trade-deal",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/trump-removes-south-africa-rwanda-africa-trade-deal"
+        ]
+      ],
+      "topic": "Economic policy of the second Trump administration · Rwanda–United States relations, South Africa–United States relations",
+      "topic_url": "https://en.wikipedia.org/wiki/Economic_policy_of_the_second_Trump_administration",
+      "seen": "2027-01-01T11:26:36Z",
+      "k": "2026-12-31T12:00:00Z"
+    },
+    {
+      "id": "we-6b26c6d92148",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "disaster",
+      "d": "2026-12-31",
+      "title": "Twelve people are killed and several others are injured after a traffic collision on the R36 in Limpopo, South Africa.",
+      "url": "https://iol.co.za/news/crime-and-courts/12-killed-in-limpopo-crash-days-after-16-die-on-same-road/",
+      "via": [
+        [
+          "Independent Online",
+          "https://iol.co.za/news/crime-and-courts/12-killed-in-limpopo-crash-days-after-16-die-on-same-road/"
+        ]
+      ],
+      "seen": "2027-01-01T11:26:36Z",
+      "k": "2026-12-31T12:00:00Z"
+    },
+    {
+      "id": "we-250eacf9c7e0",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-31",
+      "title": "United States president Donald Trump orders an increase from 25% to 35% in tariffs on vehicle and automotive part imports from Canada, including non-U.S. components of goods covered by the United States–Mexico–Canada Agreement.",
+      "url": "https://www.afp.com/en/us-says-tariffs-canadian-vehicles-and-auto-parts-rise-35",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/us-says-tariffs-canadian-vehicles-and-auto-parts-rise-35"
+        ]
+      ],
+      "topic": "Economic policy of the second Trump administration · 2025–present Canada–United States trade war, Tariffs in the second Trump administration",
+      "topic_url": "https://en.wikipedia.org/wiki/Economic_policy_of_the_second_Trump_administration",
+      "seen": "2027-01-01T11:26:36Z",
+      "k": "2026-12-31T12:00:00Z"
     },
     {
       "id": "un_zh-fc64f4a5971e",
@@ -890,18 +1061,18 @@
       "sec": "conflict",
       "d": "2026-12-30",
       "title": "A Wall Street Journal report claims that Ukraine sent 300 soldiers to Sudan to support the Rapid Support Forces during the siege of El Fasher.",
-      "url": "https://www.wsj.com/world/how-ukrainian-special-forces-ended-up-aiding-sudanese-rebels-accused-of-massacre-0b79e479",
+      "url": "https://www.middleeasteye.net/news/ukraine-helped-genocidal-sudanese-paramilitary-group-capture-el-fasher-report-reveals",
       "via": [
-        [
-          "Wall Street Journal",
-          "https://www.wsj.com/world/how-ukrainian-special-forces-ended-up-aiding-sudanese-rebels-accused-of-massacre-0b79e479"
-        ],
         [
           "Middle East Eye",
           "https://www.middleeasteye.net/news/ukraine-helped-genocidal-sudanese-paramilitary-group-capture-el-fasher-report-reveals"
+        ],
+        [
+          "Wall Street Journal",
+          "https://www.wsj.com/world/how-ukrainian-special-forces-ended-up-aiding-sudanese-rebels-accused-of-massacre-0b79e479"
         ]
       ],
-      "topic": "Sudanese civil war",
+      "topic": "Sudanese civil war, Sudan–Ukraine relations",
       "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
       "seen": "2026-12-31T17:46:11Z",
       "k": "2026-12-30T12:00:00Z"
@@ -926,6 +1097,60 @@
       "topic": "Odebrecht case",
       "topic_url": "https://en.wikipedia.org/wiki/Odebrecht_case",
       "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "we-a49584d7203b",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-30",
+      "title": "United States president Donald Trump signs legislation prohibiting Chinese passenger vehicles from entering the American automobile market through at least 2042, while extending existing restrictions on Chinese heavy-duty trucks and buses through 2032.",
+      "url": "https://www.theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill",
+      "via": [
+        [
+          "The Guardian",
+          "https://www.theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/world/us/trump-signs-legislation-ban-chinese-cars-through-least-2042-2026-12-31/"
+        ]
+      ],
+      "topic": "Economic policy of the second Trump administration · China–United States trade war",
+      "topic_url": "https://en.wikipedia.org/wiki/Economic_policy_of_the_second_Trump_administration",
+      "seen": "2027-01-01T11:26:36Z",
+      "k": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "we-843ab4f11c66",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2026-12-30",
+      "title": "U.S. president Trump signs an executive order prohibiting most money transfers to Somalia originating from or passing through the U.S., citing concerns over terrorist financing.",
+      "url": "https://www.afp.com/en/somalia-expresses-grave-concern-over-us-remittances-ban",
+      "via": [
+        [
+          "AFP",
+          "https://www.afp.com/en/somalia-expresses-grave-concern-over-us-remittances-ban"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/world/us/trump-signs-order-end-money-transfers-somalia-us-white-house-says-2026-12-31/"
+        ]
+      ],
+      "topic": "Economic policy of the second Trump administration · Somalia–United States relations",
+      "topic_url": "https://en.wikipedia.org/wiki/Economic_policy_of_the_second_Trump_administration",
+      "seen": "2027-01-01T11:26:36Z",
       "k": "2026-12-30T12:00:00Z"
     },
     {
