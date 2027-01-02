@@ -1,102 +1,225 @@
 {
-  "updated": "2027-01-01T17:55:29Z",
+  "updated": "2027-01-02T01:18:11Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 36,
-      "at": "2027-01-01T17:55:29Z",
-      "last_ok": "2027-01-01T17:55:29Z"
+      "n": 30,
+      "at": "2027-01-02T01:18:11Z",
+      "last_ok": "2027-01-02T01:18:11Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 13,
-      "at": "2027-01-01T17:55:29Z",
-      "last_ok": "2027-01-01T17:55:29Z"
+      "n": 17,
+      "at": "2027-01-02T01:18:11Z",
+      "last_ok": "2027-01-02T01:18:11Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2027-01-01T17:55:29Z",
-      "last_ok": "2027-01-01T17:55:29Z"
+      "at": "2027-01-02T01:18:11Z",
+      "last_ok": "2027-01-02T01:18:11Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2027-01-01T17:55:29Z",
-      "last_ok": "2027-01-01T17:55:29Z"
+      "at": "2027-01-02T01:18:11Z",
+      "last_ok": "2027-01-02T01:18:11Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2027-01-01T17:55:29Z",
-      "last_ok": "2027-01-01T17:55:29Z"
+      "at": "2027-01-02T01:18:11Z",
+      "last_ok": "2027-01-02T01:18:11Z"
     },
     "boj": {
       "ok": true,
       "n": 7,
-      "at": "2027-01-01T17:55:29Z",
-      "last_ok": "2027-01-01T17:55:29Z"
+      "at": "2027-01-02T01:18:11Z",
+      "last_ok": "2027-01-02T01:18:11Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2027-01-01T17:55:29Z",
-      "last_ok": "2027-01-01T17:55:29Z"
+      "at": "2027-01-02T01:18:11Z",
+      "last_ok": "2027-01-02T01:18:11Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2027-01-01T17:55:29Z",
-      "last_ok": "2027-01-01T17:55:29Z"
+      "at": "2027-01-02T01:18:11Z",
+      "last_ok": "2027-01-02T01:18:11Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2027-01-01T17:55:29Z",
-      "last_ok": "2027-01-01T17:55:29Z"
+      "at": "2027-01-02T01:18:11Z",
+      "last_ok": "2027-01-02T01:18:11Z"
     },
     "boe": {
       "ok": true,
       "n": 25,
-      "at": "2027-01-01T17:55:29Z",
-      "last_ok": "2027-01-01T17:55:29Z"
+      "at": "2027-01-02T01:18:11Z",
+      "last_ok": "2027-01-02T01:18:11Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2027-01-01T17:55:29Z",
-      "last_ok": "2027-01-01T17:55:29Z"
+      "at": "2027-01-02T01:18:11Z",
+      "last_ok": "2027-01-02T01:18:11Z"
     },
     "rbnz": {
       "ok": true,
       "n": 8,
-      "at": "2027-01-01T17:55:29Z",
-      "last_ok": "2027-01-01T17:55:29Z"
+      "at": "2027-01-02T01:18:11Z",
+      "last_ok": "2027-01-02T01:18:11Z"
     },
     "un_zh": {
       "ok": true,
-      "n": 30,
-      "at": "2027-01-01T17:55:29Z",
-      "last_ok": "2027-01-01T17:55:29Z"
+      "n": 29,
+      "at": "2027-01-02T01:18:11Z",
+      "last_ok": "2027-01-02T01:18:11Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2027-01-01T17:55:29Z",
-      "last_ok": "2027-01-01T17:55:29Z"
+      "at": "2027-01-02T01:18:11Z",
+      "last_ok": "2027-01-02T01:18:11Z"
     },
     "wto": {
       "ok": true,
       "n": 0,
-      "at": "2027-01-01T17:55:29Z",
-      "last_ok": "2027-01-01T17:55:29Z"
+      "at": "2027-01-02T01:18:11Z",
+      "last_ok": "2027-01-02T01:18:11Z"
     }
   },
   "items": [
     {
-      "id": "we-4a164cc6cf50",
+      "id": "we-7b8c79a0eb60",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-02",
+      "title": "The strike on Mashhad targeted a high-ranking official in a building reportedly housing Supreme Leader Mojtaba Khamenei.",
+      "url": "https://www.timesofisrael.com/liveblog_entry/apparent-strike-in-irans-mashhad-targeted-high-ranking-official-saudi-outlet-reports/",
+      "via": [
+        [
+          "Times of Israel",
+          "https://www.timesofisrael.com/liveblog_entry/apparent-strike-in-irans-mashhad-targeted-high-ranking-official-saudi-outlet-reports/"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Iran war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-02T01:18:11Z"
+    },
+    {
+      "id": "we-39780fec483a",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-02",
+      "title": "The United States and Israel resume aerial offensives against Iran, launching strikes on Mashhad, Tehran, Ilam, Qazvin, and Marivan.",
+      "url": "https://www.timesofisrael.com/liveblog_entry/several-blasts-reportedly-heard-in-irans-mashhad-reason-for-explosions-unknown/",
+      "via": [
+        [
+          "Times of Israel",
+          "https://www.timesofisrael.com/liveblog_entry/several-blasts-reportedly-heard-in-irans-mashhad-reason-for-explosions-unknown/"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Iran war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-02T01:18:11Z"
+    },
+    {
+      "id": "wz-f1714177bfae",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2027-01-01",
+      "title": "冬季风暴埃里克袭击法国大部分地区，共造成约5万户家庭断电，已有66个省发布了橙色预警。在受影响最为严重的布列塔尼已有1.8万户家庭断电。",
+      "url": "https://informat.ro/international/furtuna-eric-franta-anul-nou-vreme-severa-bordeaux-154450",
+      "via": [
+        [
+          "informat.ro",
+          "https://informat.ro/international/furtuna-eric-franta-anul-nou-vreme-severa-bordeaux-154450"
+        ]
+      ],
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "wz-d09c592084e5",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2027-01-01",
+      "title": "印控克什米尔地区发生雪崩，已造成72人死亡及10人失踪。",
+      "url": "https://www.reuters.com/business/environment/deep-snow-bad-weather-hamper-rescue-efforts-indian-kashmir-avalanche-site-2027-01-01/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/business/environment/deep-snow-bad-weather-hamper-rescue-efforts-indian-kashmir-avalanche-site-2027-01-01/"
+        ]
+      ],
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "wz-432a19f7fb55",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2027-01-01",
+      "title": "一名男子在斯特拉斯堡主教座堂内大喊“真主至大”引发恐慌，警方不久后逮捕两名嫌疑人。",
+      "url": "https://www.ewtnnews.com/es/mundo/europa/panico-francia-evacuar-catedral-estrasburgo",
+      "via": [
+        [
+          "EWTN News",
+          "https://www.ewtnnews.com/es/mundo/europa/panico-francia-evacuar-catedral-estrasburgo"
+        ]
+      ],
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "wz-38eaf5f5f55b",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot"
+      ],
+      "d": "2027-01-01",
+      "title": "去年九月因涉嫌从事传销活动而在中国广西被捕的52名新加坡人中有19人已被中国当局释放，这些人在履行完相关法律及监管手续后，就可以离开中国。",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20270101-10235458",
+      "via": [
+        [
+          "www.zaobao.com.sg",
+          "https://www.zaobao.com.sg/news/singapore/story20270101-10235458"
+        ]
+      ],
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "we-f5b62e0a49c8",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -105,21 +228,21 @@
       ],
       "sec": "conflict",
       "d": "2027-01-01",
-      "title": "The Yemeni Air Force launches five airstrikes on the Houthis in the Taiz Governorate, Yemen.",
-      "url": "https://aje.news/xmjeo3?update=5296343",
+      "title": "A truck explodes outside a military base in Pamplona, Colombia, killing two people and wounding 10 more. Authorities blame the National Liberation Army.",
+      "url": "https://punchng.com/bomb-attack-kills-two-injures-six-in-colombia/",
       "via": [
         [
-          "Al Jazeera",
-          "https://aje.news/xmjeo3?update=5296343"
+          "The Punch",
+          "https://punchng.com/bomb-attack-kills-two-injures-six-in-colombia/"
         ]
       ],
-      "topic": "Middle Eastern crisis · Yemeni civil war · 2026–2027 Yemen offensives",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2027-01-01T17:55:29Z",
-      "k": "2027-01-01T17:55:29Z"
+      "topic": "Colombian conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Colombian_conflict",
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
     },
     {
-      "id": "we-488b9d2d2a33",
+      "id": "we-ed3778b13679",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -128,38 +251,336 @@
       ],
       "sec": "conflict",
       "d": "2027-01-01",
-      "title": "At least 19 Palestinians are killed by Israeli attacks across Gaza.",
-      "url": "https://aje.news/xmjeo3?update=5297143",
+      "title": "At least six people are killed and at least 20 others are injured in clashes between law enforcement and Awami League supporters in Tungipara Upazila, Gopalganj District, Bangladesh, causing authorities to impose Section 144 restrictions across the district.",
+      "url": "https://www.newagebd.net/post/law-order/329653/6-killed-20-injured-in-clash-between-joint-forces-al-activists-in-gopalganj",
+      "via": [
+        [
+          "New Age",
+          "https://www.newagebd.net/post/law-order/329653/6-killed-20-injured-in-clash-between-joint-forces-al-activists-in-gopalganj"
+        ],
+        [
+          "The Business Standard",
+          "https://www.tbsnews.net/bangladesh/death-toll-gopalganj-clash-rises-six-20-injured-1649086"
+        ]
+      ],
+      "topic": "2026–2027 Bangladesh political violence",
+      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "we-d0fecc632145",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-01",
+      "title": "Iran launches attacks on Israel. Explosions are reported in Tel Aviv.",
+      "url": "https://aje.news/xmjeo3?update=5297889",
       "via": [
         [
           "Al Jazeera",
-          "https://aje.news/xmjeo3?update=5297143"
+          "https://aje.news/xmjeo3?update=5297889"
+        ],
+        [
+          "Al Jazeera",
+          "https://aje.news/xmjeo3?update=5297921"
         ]
       ],
-      "topic": "Middle Eastern crisis · Gaza war · Israeli bombing of the Gaza Strip",
+      "topic": "Middle Eastern crisis · Iran war",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2027-01-01T17:55:29Z",
-      "k": "2027-01-01T17:55:29Z"
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
     },
     {
-      "id": "we-e94e19bb8bb9",
+      "id": "we-c34aefa9597b",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
         "hot"
       ],
-      "sec": "law",
+      "sec": "disaster",
       "d": "2027-01-01",
-      "title": "One person is killed and two others are injured in a stabbing attack in Slough, Berkshire, England. Two men are arrested in connection.",
-      "url": "https://www.independent.co.uk/news/uk/home-news/slough-thames-valley-cctv-press-association-dave-clark-b3110948.html",
+      "title": "The FAA issues a ground stop at Fort Lauderdale-Hollywood International Airport after a Jetblue flight lands with its nose gear up and slid partially off the runway.",
+      "url": "https://www.nytimes.com/2027/01/01/us/jetblue-plane-crash-fort-lauderdale.html",
       "via": [
         [
-          "The Independent",
-          "https://www.independent.co.uk/news/uk/home-news/slough-thames-valley-cctv-press-association-dave-clark-b3110948.html"
+          "New York Times",
+          "https://www.nytimes.com/2027/01/01/us/jetblue-plane-crash-fort-lauderdale.html"
         ]
       ],
-      "seen": "2027-01-01T11:26:36Z",
-      "k": "2027-01-01T11:26:36Z"
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "we-b778f5be11e1",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-01",
+      "title": "Israeli sources confirm that the country's air force struck Mashhad in an attempt to assassinate Iranian Supreme Leader Mojtaba Khamenei.",
+      "url": "https://www.axios.com/2027/01/01/khameni-assassination-attempt-israel",
+      "via": [
+        [
+          "Axios",
+          "https://www.axios.com/2027/01/01/khameni-assassination-attempt-israel"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/world/middle-east/israel-tried-assassinate-iran-supreme-leader-mojtaba-khamenei-axios-reports-2027-01-01/"
+        ],
+        [
+          "The Times of Israel",
+          "https://www.timesofisrael.com/liveblog_entry/israel-tried-to-assassinate-irans-supreme-leader-mojtaba-khamenei/"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Iran war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "we-97d1674bb6ee",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "arts",
+      "d": "2027-01-01",
+      "title": "Public Domain Day occurs in international copyright law. Works newly entering the public domain include the 1931 American films Frankenstein and Dracula, the first named appearance of the Disney character Pluto, and the first appearance of the French children's book character Babar the Elephant.",
+      "url": "https://www.smithsonianmag.com/arts-culture/happy-public-domain-day-starting-in-2027-you-will-be-free-to-summon-boris-karloffs-frankenstein-and-bela-lugosis-dracula-from-the-grave-180990117/",
+      "via": [
+        [
+          "Smithsonian",
+          "https://www.smithsonianmag.com/arts-culture/happy-public-domain-day-starting-in-2027-you-will-be-free-to-summon-boris-karloffs-frankenstein-and-bela-lugosis-dracula-from-the-grave-180990117/"
+        ],
+        [
+          "CBS News",
+          "https://www.cbsnews.com/news/notable-works-public-domain-list-2027/"
+        ]
+      ],
+      "topic": "2027 in public domain",
+      "topic_url": "https://en.wikipedia.org/wiki/2027_in_public_domain",
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "we-8c8efa004e62",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-01",
+      "title": "The Yemeni Air Force launches five airstrikes on Houthis in Taiz Governorate, Yemen.",
+      "url": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?update=5296343",
+      "via": [
+        [
+          "Al Jazeera English",
+          "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?update=5296343"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · 2026–2027 Yemen offensives",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "we-893fa30979cb",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-01",
+      "title": "The Colombian military bombs what President Abelardo de la Espriella calls \"high-value strategic narco-terrorist targets\" in the country, killing or wounding at least 29 people.",
+      "url": "https://www.cnn.com/2027/01/01/americas/colombia-strike-armed-group-latam-intl?utm_source=cnn_Breaking_News&utm_medium=email",
+      "via": [
+        [
+          "CNN",
+          "https://www.cnn.com/2027/01/01/americas/colombia-strike-armed-group-latam-intl?utm_source=cnn_Breaking_News&utm_medium=email"
+        ]
+      ],
+      "topic": "Colombian conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Colombian_conflict",
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "we-86b935b6e538",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "finance"
+      ],
+      "sec": "business",
+      "d": "2027-01-01",
+      "title": "An intermediate people's court in Guangzhou, China, declares Hengda Real Estate Group, Evergrande Group's principal property development subsidiary, bankrupt after determining that the company cannot repay its debts and lacks sufficient assets to cover its liabilities.",
+      "url": "https://www.afp.com/en/china-court-declares-main-evergrande-property-unit-bankrupt",
+      "via": [
+        [
+          "Agence France-Presse",
+          "https://www.afp.com/en/china-court-declares-main-evergrande-property-unit-bankrupt"
+        ]
+      ],
+      "topic": "Collapse of Evergrande Group",
+      "topic_url": "https://en.wikipedia.org/wiki/Collapse_of_Evergrande_Group",
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "we-62057a025e8c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-01",
+      "title": "The Israel Defense Forces says that they have killed five Hamas and Palestinian Islamic Jihad militants in its recent attacks, including a Hamas sniper who took part in the October 7 attacks.",
+      "url": "https://www.jpost.com/israel-news/defense-news/article-920058",
+      "via": [
+        [
+          "The Jerusalem Post",
+          "https://www.jpost.com/israel-news/defense-news/article-920058"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Gaza war · Israeli bombing of the Gaza Strip",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "we-6126fcfee984",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-01",
+      "title": "A Saudi Arabian airstrike in 'Amran, Yemen, kills 11 people and injures 17.",
+      "url": "https://www.reuters.com/world/middle-east/yemens-houthi-run-al-masirah-tv-says-11-killed-saudi-airstrike-north-sanaa-2027-01-01/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/middle-east/yemens-houthi-run-al-masirah-tv-says-11-killed-saudi-airstrike-north-sanaa-2027-01-01/"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · 2026–2027 Yemen offensives",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "we-423d3d04cf2c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-01",
+      "title": "Israel launches airstrikes and artillery attacks across the Gaza Strip in Palestine, killing at least 20 Palestinians, including two children and a paramedic.",
+      "url": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?update=5297143",
+      "via": [
+        [
+          "Al Jazeera English",
+          "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?update=5297143"
+        ],
+        [
+          "BBC News",
+          "https://www.bbc.com/news/articles/cmzxx0gyj8k0o"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Gaza war · Israeli bombing of the Gaza Strip",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "we-39365bcb3dbb",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-01",
+      "title": "The United States military and Israeli Air Force launch renewed attacks upon multiple targets in Tehran. Explosions are also reported in other Iranian cities, including Isfahan, Mashhad, and Qazvin.",
+      "url": "https://www.aljazeera.com/news/2027/1/1/explosions-heard-in-tehran-mashhad-and-other-iranian-cities",
+      "via": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2027/1/1/explosions-heard-in-tehran-mashhad-and-other-iranian-cities"
+        ],
+        [
+          "AP",
+          "https://apnews.com/article/iran-us-strikes-explosions-3bc20ac4ffa4604c708d16c3c0dfce1a"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/world/europe/iran-renews-threats-hit-global-economy-if-us-strikes-again-2027-01-01/"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Iran war",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "we-1f8917e6e4f8",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot"
+      ],
+      "sec": "sports",
+      "d": "2027-01-01",
+      "title": "In American college football, organizers for the Rose Bowl Game postpone the matchup, traditionally played on New Year's Day, to January 2, due to severe weather. It is the first time the game has been postponed in its 125-year history.",
+      "url": "https://www.cnn.com/weather/live-news/california-storms-rain-snow-el-nino?t=1798830587859&post-id=cmydclxad00013b6ttz7qs8hi&utm_source=cnn_Breaking_News&utm_medium=email",
+      "via": [
+        [
+          "CNN",
+          "https://www.cnn.com/weather/live-news/california-storms-rain-snow-el-nino?t=1798830587859&post-id=cmydclxad00013b6ttz7qs8hi&utm_source=cnn_Breaking_News&utm_medium=email"
+        ]
+      ],
+      "topic": "2027 Rose Bowl",
+      "topic_url": "https://en.wikipedia.org/wiki/2027_Rose_Bowl",
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "un_en-92c80d92e0ea",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2027-01-01T12:00:00Z",
+      "d": "2027-01-01",
+      "title": "The tour guides who open the UN’s doors to the world",
+      "sum": "In 1962, a visitor to the UN Headquarters named Ray sent a postcard from New York to Freddie Harrington in Massachusetts, writing “This is the United Nations, where people from all over the world come together to keep…",
+      "url": "https://news.un.org/feed/view/en/story/2027/01/1169095",
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
     },
     {
       "id": "wz-4c1a8cbe58f1",
@@ -191,11 +612,11 @@
       "sec": "health",
       "d": "2027-01-01",
       "title": "The Tobacco and Vapes Act 2026 enters into force in the United Kingdom, banning the sale of cigarettes and tobacco products to anyone born in 2009 or later.",
-      "url": "https://www.rnz.co.nz/news/world/3397366/law-creating-smoke-free-generation-enters-force-in-uk",
+      "url": "https://www.afp.com/en/law-creating-smoke-free-generation-enters-force-uk",
       "via": [
         [
           "AFP via Radio New Zealand",
-          "https://www.rnz.co.nz/news/world/3397366/law-creating-smoke-free-generation-enters-force-in-uk"
+          "https://www.afp.com/en/law-creating-smoke-free-generation-enters-force-uk"
         ]
       ],
       "topic": "Smoking in the United Kingdom",
@@ -442,6 +863,26 @@
       "url": "https://www.bis.org/speeches/20261231-regulatory-perspectives-agentic-banking-commerce-and-new-payments-stack",
       "seen": "2026-12-31T15:27:51Z",
       "k": "2026-12-31T15:27:51Z"
+    },
+    {
+      "id": "wz-ed9160154a32",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2026-12-31",
+      "title": "美国总统川普提名李·泽尔丁任驻联合国大使。",
+      "url": "https://www.axios.com/2026/12/31/trump-zeldin-un-ambassador",
+      "via": [
+        [
+          "Axios",
+          "https://www.axios.com/2026/12/31/trump-zeldin-un-ambassador"
+        ]
+      ],
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2026-12-31T12:00:00Z"
     },
     {
       "id": "wz-27ecb7b1db66",
@@ -3922,466 +4363,6 @@
       "k": "2026-12-26T12:00:00Z"
     },
     {
-      "id": "we-5f481202dce6",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-25",
-      "title": "A local Bangladesh Nationalist Party leader is killed and over 50 others, including MP Sarowar Alamgir, an Upazila Nirbahi Officer, and seven police, are injured in clashes over the reopening of a mosque in Fatikchhari Upazila, Chattogram District, leading authorities to impose Section 144.",
-      "url": "https://www.tbsnews.net/bangladesh/bnp-leader-killed-ctg-2-mp-among-over-50-hurt-fatikchhari-mosque-clash-section-144",
-      "via": [
-        [
-          "The Business Standard",
-          "https://www.tbsnews.net/bangladesh/bnp-leader-killed-ctg-2-mp-among-over-50-hurt-fatikchhari-mosque-clash-section-144"
-        ],
-        [
-          "The Daily Star",
-          "https://www.thedailystar.net/news/crime-justice/news/1-killed-mp-uno-oc-injured-clash-after-mosque-reopening-fatikchhari-section-144-imposed-4369361"
-        ]
-      ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-25T20:39:15Z",
-      "k": "2026-12-25T20:39:15Z"
-    },
-    {
-      "id": "we-ff8373152ac4",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-25",
-      "title": "Nineteen people are killed and 12 more injured in a crowd crush in Calabar, Cross River State, Nigeria, amid erroneous information circulated about a rice distribution.",
-      "url": "https://www.reuters.com/world/africa/crowd-crush-kills-19-nigeria-after-false-report-christmas-food-handout-2026-12-25/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/africa/crowd-crush-kills-19-nigeria-after-false-report-christmas-food-handout-2026-12-25/"
-        ]
-      ],
-      "topic": "2026 Calabar crowd crush",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Calabar_crowd_crush",
-      "seen": "2026-12-25T17:10:11Z",
-      "k": "2026-12-25T17:10:11Z"
-    },
-    {
-      "id": "we-9d7468c433bc",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-25",
-      "title": "A Saudi-led coalition airstrike hits a vessel unloading fuel at a port in the Houthi-controlled territory of Yemen, killing two people and injuring ten others.",
-      "url": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port"
-        ],
-        [
-          "AFP via The New Arab",
-          "https://www.newarab.com/news/vessel-struck-yemens-ras-isa-port"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Yemeni civil war · 2026 Yemen offensives, Houthi–Saudi conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-25T17:10:11Z",
-      "k": "2026-12-25T17:10:11Z"
-    },
-    {
-      "id": "we-77466227c4b3",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-25",
-      "title": "A residential building collapses in Asyut, Egypt, killing two people and wounding six more.",
-      "url": "https://www.aljazeera.com/amp/video/newsfeed/2026/12/25/moment-building-collapses-in-egypts-assiut-governorate",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/amp/video/newsfeed/2026/12/25/moment-building-collapses-in-egypts-assiut-governorate"
-        ]
-      ],
-      "seen": "2026-12-25T14:53:48Z",
-      "k": "2026-12-25T14:53:48Z"
-    },
-    {
-      "id": "wz-c43119489c66",
-      "src": "wiki_zh",
-      "lang": "zh",
-      "cat": [
-        "hot"
-      ],
-      "d": "2026-12-25",
-      "title": "伊朗把澳洲皇家海军列入恐怖组织。",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/26/iran-designates-australian-navy-as-terrorist-organisation-in-political-retaliation-ntwnfb",
-      "via": [
-        [
-          "The Guardians",
-          "https://www.theguardian.com/australia-news/2026/dec/26/iran-designates-australian-navy-as-terrorist-organisation-in-political-retaliation-ntwnfb"
-        ]
-      ],
-      "seen": "2026-12-26T14:58:54Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "we-fa5a673d615f",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-25",
-      "title": "Israeli Defense Minister Avigdor Lieberman sets a April 15 deadline for Hamas to disarm.",
-      "url": "https://www.jns.org/news/israel-news/israel-sets-april-15-date-for-hamas-disarmament-with-idf-prepared-to-act",
-      "via": [
-        [
-          "JNS",
-          "https://www.jns.org/news/israel-news/israel-sets-april-15-date-for-hamas-disarmament-with-idf-prepared-to-act"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Gaza war · Gaza peace plan",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2026-12-27T22:57:55Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "we-f4e964dc6ca3",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-25",
-      "title": "Several people are injured in a large fireworks explosion in Quecholac, Puebla, Mexico.",
-      "url": "https://news.cgtn.com/news/2026-12-26/news-1TbJaeOCAPC/p.html",
-      "via": [
-        [
-          "CGTN",
-          "https://news.cgtn.com/news/2026-12-26/news-1TbJaeOCAPC/p.html"
-        ]
-      ],
-      "seen": "2026-12-26T23:45:53Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "we-96c9f0ae6e41",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-25",
-      "title": "Three people are killed in a restaurant fire in Sarajevo, Bosnia and Herzegovina.",
-      "url": "https://www.turkiyetoday.com/region/2-turkish-nationals-among-3-killed-in-sarajevo-restaurant-fire-3235239?s=1",
-      "via": [
-        [
-          "Türkiye Today",
-          "https://www.turkiyetoday.com/region/2-turkish-nationals-among-3-killed-in-sarajevo-restaurant-fire-3235239?s=1"
-        ]
-      ],
-      "seen": "2026-12-26T19:28:40Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "we-868ac99ec65e",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-25",
-      "title": "The Ugandan military releases former commander and Alliance for National Transformation leader Mugisha Muntu without charge following his December 15 arrest over alleged activities threatening national security.",
-      "url": "https://www.reuters.com/world/africa/detained-former-ugandan-military-chief-opposition-leader-released-2026-12-25/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/africa/detained-former-ugandan-military-chief-opposition-leader-released-2026-12-25/"
-        ]
-      ],
-      "seen": "2026-12-26T07:25:46Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "we-7387f1e43d87",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-25",
-      "title": "Ten people are injured in a residential house explosion in Bockau, Saxony, Germany.",
-      "url": "https://www.merkur.de/welt/explosionen-an-weihnachten-in-juelich-und-bockau-viele-verletzte-zr-94654128.html",
-      "via": [
-        [
-          "Merkur",
-          "https://www.merkur.de/welt/explosionen-an-weihnachten-in-juelich-und-bockau-viele-verletzte-zr-94654128.html"
-        ]
-      ],
-      "seen": "2026-12-26T19:28:40Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "we-5861d4276d1d",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-25",
-      "title": "A fire at a retirement home in Porto Belo, Santa Catarina, Brazil, kills 14 people and injures seven others.",
-      "url": "https://www.reuters.com/world/americas/least-13-killed-7-injured-brazil-retirement-home-fire-afp-reports-2026-12-26/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/americas/least-13-killed-7-injured-brazil-retirement-home-fire-afp-reports-2026-12-26/"
-        ]
-      ],
-      "seen": "2026-12-26T07:25:46Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "we-3ce3648769ad",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "law",
-      "d": "2026-12-25",
-      "title": "The South Korean customs service reports that a suspected artificial intelligence-assisted cyberattack on its online customs declaration system may have exposed the personal data of approximately 860,000 travellers.",
-      "url": "https://www.reuters.com/world/south-korea-customs-agency-says-suspected-ai-hack-exposed-data-about-860000-2026-12-25/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/south-korea-customs-agency-says-suspected-ai-hack-exposed-data-about-860000-2026-12-25/"
-        ]
-      ],
-      "seen": "2026-12-26T07:25:46Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "we-38618e73955e",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-25",
-      "title": "Fifteen people are killed when an air ambulance helicopter of the South Sudan Air Force crashes in Tonj East County, Warrap State, South Sudan.",
-      "url": "https://aviation-safety.net/wikibase/589119",
-      "via": [
-        [
-          "ASN",
-          "https://aviation-safety.net/wikibase/589119"
-        ]
-      ],
-      "seen": "2026-12-26T14:58:54Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "we-2e6a221f5588",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-25",
-      "title": "The Sudanese Armed Forces defeats a cross-border attack from Ethiopia by the Rapid Support Forces and claims to have killed and wounded dozens of militants.",
-      "url": "https://www.aljazeera.com/news/2026/12/25/sudan-says-army-clashing-with-rsf-fighters-who-crossed-border-from-ethiopia",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://www.aljazeera.com/news/2026/12/25/sudan-says-army-clashing-with-rsf-fighters-who-crossed-border-from-ethiopia"
-        ],
-        [
-          "Reuters",
-          "https://www.reuters.com/world/africa/sudans-military-says-rsf-crossed-border-ethiopia-fighting-continues-2026-12-25/"
-        ]
-      ],
-      "topic": "Sudanese civil war",
-      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
-      "seen": "2026-12-26T07:25:46Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "we-21460d967587",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-25",
-      "title": "A Paraguayan Army official reports that storms and floods associated with El Niño have killed at least 28 people nationwide since December 8, while the Paraguay River reaches a record level of 9.02 m in Asunción.",
-      "url": "https://www.afp.com/en/el-nino-rains-push-paraguay-river-record-high-storm-deaths-mount",
-      "via": [
-        [
-          "AFP",
-          "https://www.afp.com/en/el-nino-rains-push-paraguay-river-record-high-storm-deaths-mount"
-        ]
-      ],
-      "topic": "2026–2027 El Niño event",
-      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
-      "seen": "2026-12-26T19:28:40Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "we-1e3f705ddb23",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-25",
-      "title": "Landslides caused by heavy rainfall associated with El Niño kill at least 17 people in Atacames and Esmeraldas, Ecuador.",
-      "url": "https://www.reuters.com/business/environment/ecuador-landslides-triggered-by-heavy-rains-kill-17-2026-12-26/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/business/environment/ecuador-landslides-triggered-by-heavy-rains-kill-17-2026-12-26/"
-        ]
-      ],
-      "topic": "2026–2027 El Niño event",
-      "topic_url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
-      "seen": "2026-12-26T07:25:46Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "we-175007018578",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-25",
-      "title": "At least eight workers are killed and several others are feared trapped following an explosion at an illicit rat-hole coal mine in East Jaintia Hills district, Meghalaya, India.",
-      "url": "https://www.newindianexpress.com/india/2026/Dec/25/meghalaya-illegal-coal-mine-blast",
-      "via": [
-        [
-          "The New Indian Express",
-          "https://www.newindianexpress.com/india/2026/Dec/25/meghalaya-illegal-coal-mine-blast"
-        ],
-        [
-          "The Business Standard",
-          "https://www.tbsnews.net/world/south-asia/8-killed-meghalaya-coal-mine-explosion-several-feared-trapped-1643006"
-        ]
-      ],
-      "seen": "2026-12-26T07:25:46Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "we-00d744c89658",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-25",
-      "title": "At least five police officers are injured during clashes with Awami League supporters attempting to free a detained party leader in Shayestaganj Upazila, Habiganj District, Bangladesh.",
-      "url": "https://www.thedailystar.net/news/politics/news/awami-league-activists-clash-police-over-leaders-detention-habiganj-5-cops-injured-4369426",
-      "via": [
-        [
-          "The Daily Star",
-          "https://www.thedailystar.net/news/politics/news/awami-league-activists-clash-police-over-leaders-detention-habiganj-5-cops-injured-4369426"
-        ],
-        [
-          "The Business Standard",
-          "https://www.tbsnews.net/bangladesh/oc-among-5-policemen-injured-attack-free-arrested-al-leader-habiganj-1642986"
-        ]
-      ],
-      "topic": "2026 Bangladesh political violence",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-      "seen": "2026-12-26T07:25:46Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "un_zh-8f3021e611ea",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-25T12:00:00Z",
-      "d": "2026-12-25",
-      "title": "【世界进行时】2026年12月25日",
-      "sum": "本期要点：联合国大会任命凯瑟琳·波拉德为代理秘书长；强厄尔尼诺现象预计明年1月达到峰值；联合国警告乌克兰平民和儿童面临日益严重的袭击威胁；世卫组织审议新疆三例中东呼吸综合征病例；国际海事组织谴责袭击商船；肯尼亚埃博拉疫情结束；人权高专呼吁美国停止驱逐索马里难民计划。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143416",
-      "seen": "2026-12-25T17:10:11Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "un_zh-17c4f94efc3b",
-      "src": "un_zh",
-      "lang": "zh",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-25T12:00:00Z",
-      "d": "2026-12-25",
-      "title": "【子午播报】2026年12月25日",
-      "sum": "纽约时间零点，北京时间13点，欢迎收看《联合国子午播报》。本期节目您将看到，联大任命圭亚那人波拉德为代理秘书长，波拉德宣誓成为联合国首位女性领导人；新年将至，古特雷斯发出了一份沉重的假期呼吁；子午聚焦：勇气和行动照亮流离失所者之路。",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143414",
-      "seen": "2026-12-25T06:27:15Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "un_en-d9fd5ad32c75",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-25T12:00:00Z",
-      "d": "2026-12-25",
-      "title": "Yemen: Women forced into roadside births amid funding cuts",
-      "sum": "As fighting displaces hundreds of thousands and humanitarian access becomes increasingly restricted in Yemen, pregnant women are delivering babies without medical care while funding shortages threaten vital services for…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169056",
-      "seen": "2026-12-25T17:10:11Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
-      "id": "un_en-2c222c84706f",
-      "src": "un_en",
-      "lang": "en",
-      "cat": [
-        "politics"
-      ],
-      "t": "2026-12-25T12:00:00Z",
-      "d": "2026-12-25",
-      "title": "Christmas in Gaza: Wishes of peace and justice for all",
-      "sum": "At the Church of the Holy Family in the Old City of Gaza, Palestinians gathered to celebrate Christmas Eve mass on Thursday under difficult humanitarian conditions, carrying wishes for peace and for their children to be…",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169074",
-      "seen": "2026-12-25T20:39:15Z",
-      "k": "2026-12-25T12:00:00Z"
-    },
-    {
       "id": "boj-1a0a397f0d8c",
       "src": "boj",
       "lang": "en",
@@ -4395,28 +4376,6 @@
       "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261225a.pdf",
       "seen": "2026-12-25T14:53:48Z",
       "k": "2026-12-25T08:00:00Z"
-    },
-    {
-      "id": "we-4ff6b02163c7",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2026-12-25",
-      "title": "A state of emergency is declared in Christchurch and neighbouring Selwyn District in New Zealand as a bushfire threatens West Melton, burning through 2,300 hectares and destroying homes.",
-      "url": "https://www.1news.co.nz/2026/12/25/homes-destroyed-as-blaze-continues-to-burn-in-canterbury/",
-      "via": [
-        [
-          "One News New Zealand",
-          "https://www.1news.co.nz/2026/12/25/homes-destroyed-as-blaze-continues-to-burn-in-canterbury/"
-        ]
-      ],
-      "topic": "2026 Canterbury wildfires",
-      "topic_url": "https://en.wikipedia.org/wiki/2026_Canterbury_wildfires",
-      "seen": "2026-12-25T06:27:15Z",
-      "k": "2026-12-25T06:27:15Z"
     },
     {
       "id": "ecb-34ab6f169b48",
