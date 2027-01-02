@@ -1,100 +1,212 @@
 {
-  "updated": "2027-01-02T01:18:11Z",
+  "updated": "2027-01-02T07:51:21Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 30,
-      "at": "2027-01-02T01:18:11Z",
-      "last_ok": "2027-01-02T01:18:11Z"
+      "n": 33,
+      "at": "2027-01-02T07:51:21Z",
+      "last_ok": "2027-01-02T07:51:21Z"
     },
     "wiki_zh": {
       "ok": true,
-      "n": 17,
-      "at": "2027-01-02T01:18:11Z",
-      "last_ok": "2027-01-02T01:18:11Z"
+      "n": 18,
+      "at": "2027-01-02T07:51:21Z",
+      "last_ok": "2027-01-02T07:51:21Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2027-01-02T01:18:11Z",
-      "last_ok": "2027-01-02T01:18:11Z"
+      "at": "2027-01-02T07:51:21Z",
+      "last_ok": "2027-01-02T07:51:21Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2027-01-02T01:18:11Z",
-      "last_ok": "2027-01-02T01:18:11Z"
+      "at": "2027-01-02T07:51:21Z",
+      "last_ok": "2027-01-02T07:51:21Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2027-01-02T01:18:11Z",
-      "last_ok": "2027-01-02T01:18:11Z"
+      "at": "2027-01-02T07:51:21Z",
+      "last_ok": "2027-01-02T07:51:21Z"
     },
     "boj": {
       "ok": true,
       "n": 7,
-      "at": "2027-01-02T01:18:11Z",
-      "last_ok": "2027-01-02T01:18:11Z"
+      "at": "2027-01-02T07:51:21Z",
+      "last_ok": "2027-01-02T07:51:21Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2027-01-02T01:18:11Z",
-      "last_ok": "2027-01-02T01:18:11Z"
+      "at": "2027-01-02T07:51:21Z",
+      "last_ok": "2027-01-02T07:51:21Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2027-01-02T01:18:11Z",
-      "last_ok": "2027-01-02T01:18:11Z"
+      "at": "2027-01-02T07:51:21Z",
+      "last_ok": "2027-01-02T07:51:21Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2027-01-02T01:18:11Z",
-      "last_ok": "2027-01-02T01:18:11Z"
+      "at": "2027-01-02T07:51:21Z",
+      "last_ok": "2027-01-02T07:51:21Z"
     },
     "boe": {
       "ok": true,
       "n": 25,
-      "at": "2027-01-02T01:18:11Z",
-      "last_ok": "2027-01-02T01:18:11Z"
+      "at": "2027-01-02T07:51:21Z",
+      "last_ok": "2027-01-02T07:51:21Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2027-01-02T01:18:11Z",
-      "last_ok": "2027-01-02T01:18:11Z"
+      "at": "2027-01-02T07:51:21Z",
+      "last_ok": "2027-01-02T07:51:21Z"
     },
     "rbnz": {
       "ok": true,
       "n": 8,
-      "at": "2027-01-02T01:18:11Z",
-      "last_ok": "2027-01-02T01:18:11Z"
+      "at": "2027-01-02T07:51:21Z",
+      "last_ok": "2027-01-02T07:51:21Z"
     },
     "un_zh": {
       "ok": true,
       "n": 29,
-      "at": "2027-01-02T01:18:11Z",
-      "last_ok": "2027-01-02T01:18:11Z"
+      "at": "2027-01-02T07:51:21Z",
+      "last_ok": "2027-01-02T07:51:21Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2027-01-02T01:18:11Z",
-      "last_ok": "2027-01-02T01:18:11Z"
+      "at": "2027-01-02T07:51:21Z",
+      "last_ok": "2027-01-02T07:51:21Z"
     },
     "wto": {
       "ok": true,
       "n": 0,
-      "at": "2027-01-02T01:18:11Z",
-      "last_ok": "2027-01-02T01:18:11Z"
+      "at": "2027-01-02T07:51:21Z",
+      "last_ok": "2027-01-02T07:51:21Z"
     }
   },
   "items": [
+    {
+      "id": "wz-291eec3f7987",
+      "src": "wiki_zh",
+      "lang": "zh",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "d": "2027-01-02",
+      "title": "美国和以色列空袭伊朗。",
+      "url": "https://clashreport.com/world/articles/iranian-media-report-saeed-jalili-and-his-family-killed-in-u-s-israeli-strikes-ue7juf0qhif",
+      "via": [
+        [
+          "Clash Report",
+          "https://clashreport.com/world/articles/iranian-media-report-saeed-jalili-and-his-family-killed-in-u-s-israeli-strikes-ue7juf0qhif"
+        ]
+      ],
+      "seen": "2027-01-02T07:51:21Z",
+      "k": "2027-01-02T07:51:21Z"
+    },
+    {
+      "id": "we-c8e662f720b7",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-02",
+      "title": "Iran says it will target any oil tanker that docks in the Persian Gulf or the Gulf of Oman after 5 p.m. local time Saturday.",
+      "url": "https://informat.ro/en/international/iran-threatens-gulf-oil-tankers-in-response-to-us-israeli-attacks-154471",
+      "via": [
+        [
+          "Informat",
+          "https://informat.ro/en/international/iran-threatens-gulf-oil-tankers-in-response-to-us-israeli-attacks-154471"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T07:51:21Z",
+      "k": "2027-01-02T07:51:21Z"
+    },
+    {
+      "id": "we-897d3c72ffab",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-02",
+      "title": "Iraq's Popular Mobilization Forces report multiple deaths and injuries from strikes at four locations, including the headquarters in Baghdad's Green Zone.",
+      "url": "https://www.reuters.com/world/middle-east/people-have-been-killed-attacks-iraq-popular-mobilisation-forces-it-says-2027-01-02/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/middle-east/people-have-been-killed-attacks-iraq-popular-mobilisation-forces-it-says-2027-01-02/"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Iran war · United States-led conflict with pro-Iranian Iraqi militias",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T07:51:21Z",
+      "k": "2027-01-02T07:51:21Z"
+    },
+    {
+      "id": "we-39d6a09f7f72",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-02",
+      "title": "The Tasnim media agency reports that a strike kills former chief nuclear negotiator and assembly member Saeed Jalili along with his wife and son in Tehran.",
+      "url": "https://www.timesofisrael.com/liveblog_entry/top-hardliner-jalili-killed-with-family-in-strike-on-tehran-iranian-media-says/",
+      "via": [
+        [
+          "Times Of Israel",
+          "https://www.timesofisrael.com/liveblog_entry/top-hardliner-jalili-killed-with-family-in-strike-on-tehran-iranian-media-says/"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T07:51:21Z",
+      "k": "2027-01-02T07:51:21Z"
+    },
+    {
+      "id": "we-058337355901",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-02",
+      "title": "An airstrike destroys Urmia Lake Bridge, the largest and longest bridge in Iran.",
+      "url": "https://gulfnews.com/world/mena/iran-state-tv-says-main-highway-cut-in-northwest-iran-after-bridges-destroyed-1.500802935",
+      "via": [
+        [
+          "Gulf News",
+          "https://gulfnews.com/world/mena/iran-state-tv-says-main-highway-cut-in-northwest-iran-after-bridges-destroyed-1.500802935"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T07:51:21Z",
+      "k": "2027-01-02T07:51:21Z"
+    },
     {
       "id": "we-7b8c79a0eb60",
       "src": "wiki_en",
@@ -113,7 +225,7 @@
           "https://www.timesofisrael.com/liveblog_entry/apparent-strike-in-irans-mashhad-targeted-high-ranking-official-saudi-outlet-reports/"
         ]
       ],
-      "topic": "Middle Eastern crisis · Iran war",
+      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2027-01-02T01:18:11Z",
       "k": "2027-01-02T01:18:11Z"
@@ -136,7 +248,7 @@
           "https://www.timesofisrael.com/liveblog_entry/several-blasts-reportedly-heard-in-irans-mashhad-reason-for-explosions-unknown/"
         ]
       ],
-      "topic": "Middle Eastern crisis · Iran war",
+      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2027-01-02T01:18:11Z",
       "k": "2027-01-02T01:18:11Z"
@@ -219,7 +331,7 @@
       "k": "2027-01-01T12:00:00Z"
     },
     {
-      "id": "we-f5b62e0a49c8",
+      "id": "we-ee715866bdee",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -228,17 +340,17 @@
       ],
       "sec": "conflict",
       "d": "2027-01-01",
-      "title": "A truck explodes outside a military base in Pamplona, Colombia, killing two people and wounding 10 more. Authorities blame the National Liberation Army.",
-      "url": "https://punchng.com/bomb-attack-kills-two-injures-six-in-colombia/",
+      "title": "The United States Central Command confirms it dropped a GBU-43/B MOAB on Iran to target military commanders, missile launch sites, and the nuclear program.",
+      "url": "https://www.airandspaceforces.com/us-israel-attack-iran-large-scale-airstrikes-renewing-conflict/",
       "via": [
         [
-          "The Punch",
-          "https://punchng.com/bomb-attack-kills-two-injures-six-in-colombia/"
+          "Air & Space Forces Magazine",
+          "https://www.airandspaceforces.com/us-israel-attack-iran-large-scale-airstrikes-renewing-conflict/"
         ]
       ],
-      "topic": "Colombian conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Colombian_conflict",
-      "seen": "2027-01-02T01:18:11Z",
+      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T07:51:21Z",
       "k": "2027-01-01T12:00:00Z"
     },
     {
@@ -269,7 +381,7 @@
       "k": "2027-01-01T12:00:00Z"
     },
     {
-      "id": "we-d0fecc632145",
+      "id": "we-d38eb88b478f",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -278,54 +390,7 @@
       ],
       "sec": "conflict",
       "d": "2027-01-01",
-      "title": "Iran launches attacks on Israel. Explosions are reported in Tel Aviv.",
-      "url": "https://aje.news/xmjeo3?update=5297889",
-      "via": [
-        [
-          "Al Jazeera",
-          "https://aje.news/xmjeo3?update=5297889"
-        ],
-        [
-          "Al Jazeera",
-          "https://aje.news/xmjeo3?update=5297921"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Iran war",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2027-01-02T01:18:11Z",
-      "k": "2027-01-01T12:00:00Z"
-    },
-    {
-      "id": "we-c34aefa9597b",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot"
-      ],
-      "sec": "disaster",
-      "d": "2027-01-01",
-      "title": "The FAA issues a ground stop at Fort Lauderdale-Hollywood International Airport after a Jetblue flight lands with its nose gear up and slid partially off the runway.",
-      "url": "https://www.nytimes.com/2027/01/01/us/jetblue-plane-crash-fort-lauderdale.html",
-      "via": [
-        [
-          "New York Times",
-          "https://www.nytimes.com/2027/01/01/us/jetblue-plane-crash-fort-lauderdale.html"
-        ]
-      ],
-      "seen": "2027-01-02T01:18:11Z",
-      "k": "2027-01-01T12:00:00Z"
-    },
-    {
-      "id": "we-b778f5be11e1",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2027-01-01",
-      "title": "Israeli sources confirm that the country's air force struck Mashhad in an attempt to assassinate Iranian Supreme Leader Mojtaba Khamenei.",
+      "title": "Israeli sources confirm that the country's air force struck Mashhad in an attempt to assassinate Iranian supreme leader Mojtaba Khamenei.",
       "url": "https://www.axios.com/2027/01/01/khameni-assassination-attempt-israel",
       "via": [
         [
@@ -341,7 +406,30 @@
           "https://www.timesofisrael.com/liveblog_entry/israel-tried-to-assassinate-irans-supreme-leader-mojtaba-khamenei/"
         ]
       ],
-      "topic": "Middle Eastern crisis · Iran war",
+      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "we-cbfb7532eba4",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-01",
+      "title": "A Saudi Arabian airstrike in 'Amran, Yemen, kills eleven people and injures 17.",
+      "url": "https://www.reuters.com/world/middle-east/yemens-houthi-run-al-masirah-tv-says-11-killed-saudi-airstrike-north-sanaa-2027-01-01/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/middle-east/yemens-houthi-run-al-masirah-tv-says-11-killed-saudi-airstrike-north-sanaa-2027-01-01/"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Yemeni civil war · 2026–2027 Yemen offensives",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2027-01-02T01:18:11Z",
       "k": "2027-01-01T12:00:00Z"
@@ -396,29 +484,6 @@
       "k": "2027-01-01T12:00:00Z"
     },
     {
-      "id": "we-893fa30979cb",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2027-01-01",
-      "title": "The Colombian military bombs what President Abelardo de la Espriella calls \"high-value strategic narco-terrorist targets\" in the country, killing or wounding at least 29 people.",
-      "url": "https://www.cnn.com/2027/01/01/americas/colombia-strike-armed-group-latam-intl?utm_source=cnn_Breaking_News&utm_medium=email",
-      "via": [
-        [
-          "CNN",
-          "https://www.cnn.com/2027/01/01/americas/colombia-strike-armed-group-latam-intl?utm_source=cnn_Breaking_News&utm_medium=email"
-        ]
-      ],
-      "topic": "Colombian conflict",
-      "topic_url": "https://en.wikipedia.org/wiki/Colombian_conflict",
-      "seen": "2027-01-02T01:18:11Z",
-      "k": "2027-01-01T12:00:00Z"
-    },
-    {
       "id": "we-86b935b6e538",
       "src": "wiki_en",
       "lang": "en",
@@ -432,12 +497,39 @@
       "url": "https://www.afp.com/en/china-court-declares-main-evergrande-property-unit-bankrupt",
       "via": [
         [
-          "Agence France-Presse",
+          "AFP",
           "https://www.afp.com/en/china-court-declares-main-evergrande-property-unit-bankrupt"
+        ],
+        [
+          "Reuters",
+          "https://www.reuters.com/legal/litigation/china-court-declares-evergrandes-main-property-unit-bankrupt-2027-01-01/"
         ]
       ],
       "topic": "Collapse of Evergrande Group",
       "topic_url": "https://en.wikipedia.org/wiki/Collapse_of_Evergrande_Group",
+      "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "we-64f5ecb7cf3d",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-01",
+      "title": "A truck explodes outside a military base in Pamplona, Norte de Santander, Colombia, killing two people and wounding 10 more. Authorities blame the National Liberation Army.",
+      "url": "https://punchng.com/bomb-attack-kills-two-injures-six-in-colombia/",
+      "via": [
+        [
+          "The Punch",
+          "https://punchng.com/bomb-attack-kills-two-injures-six-in-colombia/"
+        ]
+      ],
+      "topic": "Colombian conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Colombian_conflict",
       "seen": "2027-01-02T01:18:11Z",
       "k": "2027-01-01T12:00:00Z"
     },
@@ -465,7 +557,7 @@
       "k": "2027-01-01T12:00:00Z"
     },
     {
-      "id": "we-6126fcfee984",
+      "id": "we-5091523e9995",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -474,15 +566,19 @@
       ],
       "sec": "conflict",
       "d": "2027-01-01",
-      "title": "A Saudi Arabian airstrike in 'Amran, Yemen, kills 11 people and injures 17.",
-      "url": "https://www.reuters.com/world/middle-east/yemens-houthi-run-al-masirah-tv-says-11-killed-saudi-airstrike-north-sanaa-2027-01-01/",
+      "title": "Iran launches attacks on Israel, with explosions reported in Tel Aviv.",
+      "url": "https://aje.news/xmjeo3?update=5297889",
       "via": [
         [
-          "Reuters",
-          "https://www.reuters.com/world/middle-east/yemens-houthi-run-al-masirah-tv-says-11-killed-saudi-airstrike-north-sanaa-2027-01-01/"
+          "Al Jazeera",
+          "https://aje.news/xmjeo3?update=5297889"
+        ],
+        [
+          "Al Jazeera",
+          "https://aje.news/xmjeo3?update=5297921"
         ]
       ],
-      "topic": "Middle Eastern crisis · Yemeni civil war · 2026–2027 Yemen offensives",
+      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2027-01-02T01:18:11Z",
       "k": "2027-01-01T12:00:00Z"
@@ -501,7 +597,7 @@
       "url": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?update=5297143",
       "via": [
         [
-          "Al Jazeera English",
+          "Al Jazeera",
           "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?update=5297143"
         ],
         [
@@ -540,31 +636,32 @@
           "https://www.reuters.com/world/europe/iran-renews-threats-hit-global-economy-if-us-strikes-again-2027-01-01/"
         ]
       ],
-      "topic": "Middle Eastern crisis · Iran war",
+      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2027-01-02T01:18:11Z",
       "k": "2027-01-01T12:00:00Z"
     },
     {
-      "id": "we-1f8917e6e4f8",
+      "id": "we-0773833f854e",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
-        "hot"
+        "hot",
+        "politics"
       ],
-      "sec": "sports",
+      "sec": "conflict",
       "d": "2027-01-01",
-      "title": "In American college football, organizers for the Rose Bowl Game postpone the matchup, traditionally played on New Year's Day, to January 2, due to severe weather. It is the first time the game has been postponed in its 125-year history.",
-      "url": "https://www.cnn.com/weather/live-news/california-storms-rain-snow-el-nino?t=1798830587859&post-id=cmydclxad00013b6ttz7qs8hi&utm_source=cnn_Breaking_News&utm_medium=email",
+      "title": "The Colombian military bombs what President Abelardo de la Espriella calls \"high-value strategic narco-terrorist targets\" in La Guajira, killing at least 31 people, including two civilians.",
+      "url": "https://www.france24.com/en/live-news/20270101-colombia-military-kills-29-in-strike-on-drug-trafficking-group-president",
       "via": [
         [
-          "CNN",
-          "https://www.cnn.com/weather/live-news/california-storms-rain-snow-el-nino?t=1798830587859&post-id=cmydclxad00013b6ttz7qs8hi&utm_source=cnn_Breaking_News&utm_medium=email"
+          "AFP via France 24",
+          "https://www.france24.com/en/live-news/20270101-colombia-military-kills-29-in-strike-on-drug-trafficking-group-president"
         ]
       ],
-      "topic": "2027 Rose Bowl",
-      "topic_url": "https://en.wikipedia.org/wiki/2027_Rose_Bowl",
-      "seen": "2027-01-02T01:18:11Z",
+      "topic": "Colombian conflict",
+      "topic_url": "https://en.wikipedia.org/wiki/Colombian_conflict",
+      "seen": "2027-01-02T07:51:21Z",
       "k": "2027-01-01T12:00:00Z"
     },
     {
@@ -615,8 +712,12 @@
       "url": "https://www.afp.com/en/law-creating-smoke-free-generation-enters-force-uk",
       "via": [
         [
-          "AFP via Radio New Zealand",
+          "AFP",
           "https://www.afp.com/en/law-creating-smoke-free-generation-enters-force-uk"
+        ],
+        [
+          "BBC News",
+          "https://www.bbc.com/news/articles/crvgg0ll4wyko"
         ]
       ],
       "topic": "Smoking in the United Kingdom",
@@ -640,6 +741,10 @@
         [
           "The Straits Times",
           "https://www.straitstimes.com/asia/smooth-start-to-malaysia-digital-arrival-card-rollout-for-singaporeans-but-enforcement-unclear"
+        ],
+        [
+          "FMT",
+          "https://www.freemalaysiatoday.com/category/nation/2027/01/01/smooth-rollout-of-digital-arrival-card-system-for-s-poreans-entering-malaysia"
         ]
       ],
       "topic": "Malaysia–Singapore relations",
@@ -686,29 +791,6 @@
           "https://www.aljazeera.com/news/2026/12/31/inside-the-us-exit-from-unesco-and-the-757m-left-unpaid"
         ]
       ],
-      "seen": "2026-12-31T15:27:51Z",
-      "k": "2026-12-31T15:27:51Z"
-    },
-    {
-      "id": "we-7cf7c333587b",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2026-12-31",
-      "title": "Three civilians, including an Al Jazeera cameraman, are killed following an airstrike on a hotel in Gedaref, Sudan.",
-      "url": "https://sudantribune.com/article/322974",
-      "via": [
-        [
-          "Sudan Tribune",
-          "https://sudantribune.com/article/322974"
-        ]
-      ],
-      "topic": "Sudanese civil war",
-      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
       "seen": "2026-12-31T15:27:51Z",
       "k": "2026-12-31T15:27:51Z"
     },
@@ -786,6 +868,29 @@
           "https://www.trthaber.com/haber/turkiye/erzurumda-sarampole-devrilen-otobusteki-23-kisi-oldu-968525.html"
         ]
       ],
+      "seen": "2026-12-31T15:27:51Z",
+      "k": "2026-12-31T15:27:51Z"
+    },
+    {
+      "id": "we-0f1f4840736c",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2026-12-31",
+      "title": "Three civilians, including an Al Jazeera cameraman, are killed in an airstrike on a hotel in Gedaref, Sudan.",
+      "url": "https://sudantribune.com/article/322974",
+      "via": [
+        [
+          "Sudan Tribune",
+          "https://sudantribune.com/article/322974"
+        ]
+      ],
+      "topic": "Sudanese civil war",
+      "topic_url": "https://en.wikipedia.org/wiki/Sudanese_civil_war_%282023%E2%80%93present%29",
       "seen": "2026-12-31T15:27:51Z",
       "k": "2026-12-31T15:27:51Z"
     },
@@ -971,7 +1076,7 @@
       "k": "2026-12-31T12:00:00Z"
     },
     {
-      "id": "we-a12f8e6d992f",
+      "id": "we-9e827733dd10",
       "src": "wiki_en",
       "lang": "en",
       "cat": [
@@ -980,7 +1085,7 @@
       ],
       "sec": "conflict",
       "d": "2026-12-31",
-      "title": "A number of people are killed or wounded by the Houthi shelling of a mosque in Taiz, Yemen.",
+      "title": "Several people are killed or wounded by the Houthi shelling of a mosque in Taiz, Yemen.",
       "url": "https://english.alarabiya.net/News/middle-east/2027/01/01/yemen-says-houthis-shelled-mosque-in-taiz-killing-and-wounding-dozens",
       "via": [
         [
