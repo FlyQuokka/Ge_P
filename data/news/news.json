@@ -1,100 +1,222 @@
 {
-  "updated": "2027-01-02T07:51:21Z",
+  "updated": "2027-01-02T15:29:43Z",
   "keep_days": 7,
   "keep_cb_days": 45,
   "sources": {
     "wiki_en": {
       "ok": true,
-      "n": 33,
-      "at": "2027-01-02T07:51:21Z",
-      "last_ok": "2027-01-02T07:51:21Z"
+      "n": 38,
+      "at": "2027-01-02T15:29:43Z",
+      "last_ok": "2027-01-02T15:29:43Z"
     },
     "wiki_zh": {
       "ok": true,
       "n": 18,
-      "at": "2027-01-02T07:51:21Z",
-      "last_ok": "2027-01-02T07:51:21Z"
+      "at": "2027-01-02T15:29:43Z",
+      "last_ok": "2027-01-02T15:29:43Z"
     },
     "rba": {
       "ok": true,
       "n": 1,
-      "at": "2027-01-02T07:51:21Z",
-      "last_ok": "2027-01-02T07:51:21Z"
+      "at": "2027-01-02T15:29:43Z",
+      "last_ok": "2027-01-02T15:29:43Z"
     },
     "fed": {
       "ok": true,
       "n": 5,
-      "at": "2027-01-02T07:51:21Z",
-      "last_ok": "2027-01-02T07:51:21Z"
+      "at": "2027-01-02T15:29:43Z",
+      "last_ok": "2027-01-02T15:29:43Z"
     },
     "ecb": {
       "ok": true,
       "n": 15,
-      "at": "2027-01-02T07:51:21Z",
-      "last_ok": "2027-01-02T07:51:21Z"
+      "at": "2027-01-02T15:29:43Z",
+      "last_ok": "2027-01-02T15:29:43Z"
     },
     "boj": {
       "ok": true,
       "n": 7,
-      "at": "2027-01-02T07:51:21Z",
-      "last_ok": "2027-01-02T07:51:21Z"
+      "at": "2027-01-02T15:29:43Z",
+      "last_ok": "2027-01-02T15:29:43Z"
     },
     "snb": {
       "ok": true,
       "n": 8,
-      "at": "2027-01-02T07:51:21Z",
-      "last_ok": "2027-01-02T07:51:21Z"
+      "at": "2027-01-02T15:29:43Z",
+      "last_ok": "2027-01-02T15:29:43Z"
     },
     "bis": {
       "ok": true,
       "n": 50,
-      "at": "2027-01-02T07:51:21Z",
-      "last_ok": "2027-01-02T07:51:21Z"
+      "at": "2027-01-02T15:29:43Z",
+      "last_ok": "2027-01-02T15:29:43Z"
     },
     "site": {
       "ok": true,
       "n": 8,
-      "at": "2027-01-02T07:51:21Z",
-      "last_ok": "2027-01-02T07:51:21Z"
+      "at": "2027-01-02T15:29:43Z",
+      "last_ok": "2027-01-02T15:29:43Z"
     },
     "boe": {
       "ok": true,
       "n": 25,
-      "at": "2027-01-02T07:51:21Z",
-      "last_ok": "2027-01-02T07:51:21Z"
+      "at": "2027-01-02T15:29:43Z",
+      "last_ok": "2027-01-02T15:29:43Z"
     },
     "boc": {
       "ok": true,
       "n": 3,
-      "at": "2027-01-02T07:51:21Z",
-      "last_ok": "2027-01-02T07:51:21Z"
+      "at": "2027-01-02T15:29:43Z",
+      "last_ok": "2027-01-02T15:29:43Z"
     },
     "rbnz": {
       "ok": true,
       "n": 8,
-      "at": "2027-01-02T07:51:21Z",
-      "last_ok": "2027-01-02T07:51:21Z"
+      "at": "2027-01-02T15:29:43Z",
+      "last_ok": "2027-01-02T15:29:43Z"
     },
     "un_zh": {
       "ok": true,
-      "n": 29,
-      "at": "2027-01-02T07:51:21Z",
-      "last_ok": "2027-01-02T07:51:21Z"
+      "n": 30,
+      "at": "2027-01-02T15:29:43Z",
+      "last_ok": "2027-01-02T15:29:43Z"
     },
     "un_en": {
       "ok": true,
       "n": 30,
-      "at": "2027-01-02T07:51:21Z",
-      "last_ok": "2027-01-02T07:51:21Z"
+      "at": "2027-01-02T15:29:43Z",
+      "last_ok": "2027-01-02T15:29:43Z"
     },
     "wto": {
       "ok": true,
       "n": 0,
-      "at": "2027-01-02T07:51:21Z",
-      "last_ok": "2027-01-02T07:51:21Z"
+      "at": "2027-01-02T15:29:43Z",
+      "last_ok": "2027-01-02T15:29:43Z"
     }
   },
   "items": [
+    {
+      "id": "we-ca1287d08b15",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-02",
+      "title": "Three Egyptians are killed by falling shrapnel in Kuwait.",
+      "url": "https://english.aawsat.com/gulf/5359460-3-egyptians-killed-attacks-kuwait",
+      "via": [
+        [
+          "Al Sharq al awsat",
+          "https://english.aawsat.com/gulf/5359460-3-egyptians-killed-attacks-kuwait"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Iran war · 2027 United States–Israeli strikes on Iran",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T15:29:43Z",
+      "k": "2027-01-02T15:29:43Z"
+    },
+    {
+      "id": "we-9b04619bce69",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-02",
+      "title": "The government of Cyprus issues warnings to the population of Limassol, and air-raid sirens sound at the British bases in Akrotiri as missiles are fired from Iran, eventually falling into the Mediterranean Sea. The Greek government sends a frigate to the country.",
+      "url": "https://www.politico.com/news/2027/01/02/iranian-missiles-trigger-alert-in-cyprus-greece-sends-warship",
+      "via": [
+        [
+          "Politico",
+          "https://www.politico.com/news/2027/01/02/iranian-missiles-trigger-alert-in-cyprus-greece-sends-warship"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Iran war · 2027 United States–Israeli strikes on Iran",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T15:29:43Z",
+      "k": "2027-01-02T15:29:43Z"
+    },
+    {
+      "id": "we-8ca993629dfc",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-02",
+      "title": "At least 12 people are killed and 13 others injured by falling debris from two intercepted Iranian ballistic missiles targeting Riyadh, Saudi Arabia.",
+      "url": "https://www.turkiyetoday.com/region/iranian-missile-debris-kills-12-injures-13-in-saudi-arabias-riyadh-3235759",
+      "via": [
+        [
+          "Turkiye Today",
+          "https://www.turkiyetoday.com/region/iranian-missile-debris-kills-12-injures-13-in-saudi-arabias-riyadh-3235759"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Iran war · 2027 United States–Israeli strikes on Iran",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T15:29:43Z",
+      "k": "2027-01-02T15:29:43Z"
+    },
+    {
+      "id": "we-2d35756608eb",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-02",
+      "title": "An airstrike kills the former Iranian Science Minister Kamran Daneshjoo along with his wife and child.",
+      "url": "https://www.ynetnews.com/article/hkkg6hlzqg",
+      "via": [
+        [
+          "Ynet News",
+          "https://www.ynetnews.com/article/hkkg6hlzqg"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Iran war · 2027 United States–Israeli strikes on Iran",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T15:29:43Z",
+      "k": "2027-01-02T15:29:43Z"
+    },
+    {
+      "id": "un_zh-5948000dcd55",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2027-01-02T12:00:00Z",
+      "d": "2027-01-02",
+      "title": "美以重启对伊朗军事打击 人权高专对局势升级深表痛惜",
+      "sum": "联合国人权事务高级专员蒂尔克周六发表声明，对美国、以色列和伊朗之间重燃战火所导致的地区局势升级深表痛惜。",
+      "url": "https://news.un.org/feed/view/zh/story/2027/01/1143444",
+      "seen": "2027-01-02T15:29:43Z",
+      "k": "2027-01-02T12:00:00Z"
+    },
+    {
+      "id": "un_en-39b6b05ac189",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2027-01-02T12:00:00Z",
+      "d": "2027-01-02",
+      "title": "Ghana’s unwanted textiles find new life as acoustic panels and speakers",
+      "sum": "In Ghana, textiles that are not selling are being turned into acoustic panels and speakers, showing how this West African country’s mounting clothing waste can become a resource.",
+      "url": "https://news.un.org/feed/view/en/story/2027/01/1169097",
+      "seen": "2027-01-02T15:29:43Z",
+      "k": "2027-01-02T12:00:00Z"
+    },
     {
       "id": "wz-291eec3f7987",
       "src": "wiki_zh",
@@ -133,30 +255,7 @@
           "https://informat.ro/en/international/iran-threatens-gulf-oil-tankers-in-response-to-us-israeli-attacks-154471"
         ]
       ],
-      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
-      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
-      "seen": "2027-01-02T07:51:21Z",
-      "k": "2027-01-02T07:51:21Z"
-    },
-    {
-      "id": "we-897d3c72ffab",
-      "src": "wiki_en",
-      "lang": "en",
-      "cat": [
-        "hot",
-        "politics"
-      ],
-      "sec": "conflict",
-      "d": "2027-01-02",
-      "title": "Iraq's Popular Mobilization Forces report multiple deaths and injuries from strikes at four locations, including the headquarters in Baghdad's Green Zone.",
-      "url": "https://www.reuters.com/world/middle-east/people-have-been-killed-attacks-iraq-popular-mobilisation-forces-it-says-2027-01-02/",
-      "via": [
-        [
-          "Reuters",
-          "https://www.reuters.com/world/middle-east/people-have-been-killed-attacks-iraq-popular-mobilisation-forces-it-says-2027-01-02/"
-        ]
-      ],
-      "topic": "Middle Eastern crisis · Iran war · United States-led conflict with pro-Iranian Iraqi militias",
+      "topic": "Middle Eastern crisis · Iran war · 2027 United States–Israeli strikes on Iran",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2027-01-02T07:51:21Z",
       "k": "2027-01-02T07:51:21Z"
@@ -175,11 +274,34 @@
       "url": "https://www.timesofisrael.com/liveblog_entry/top-hardliner-jalili-killed-with-family-in-strike-on-tehran-iranian-media-says/",
       "via": [
         [
-          "Times Of Israel",
+          "The Times of Israel",
           "https://www.timesofisrael.com/liveblog_entry/top-hardliner-jalili-killed-with-family-in-strike-on-tehran-iranian-media-says/"
         ]
       ],
-      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
+      "topic": "Middle Eastern crisis · Iran war · 2027 United States–Israeli strikes on Iran",
+      "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
+      "seen": "2027-01-02T07:51:21Z",
+      "k": "2027-01-02T07:51:21Z"
+    },
+    {
+      "id": "we-149e68e901b9",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "conflict",
+      "d": "2027-01-02",
+      "title": "Ten members of the Popular Mobilization Forces are killed and ten more injured during American strikes at four locations in Iraq, including the headquarters in Baghdad's Green Zone.",
+      "url": "https://www.reuters.com/world/middle-east/people-have-been-killed-attacks-iraq-popular-mobilisation-forces-it-says-2027-01-02/",
+      "via": [
+        [
+          "Reuters",
+          "https://www.reuters.com/world/middle-east/people-have-been-killed-attacks-iraq-popular-mobilisation-forces-it-says-2027-01-02/"
+        ]
+      ],
+      "topic": "Middle Eastern crisis · Iran war · United States-led conflict with pro-Iranian Iraqi militias",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2027-01-02T07:51:21Z",
       "k": "2027-01-02T07:51:21Z"
@@ -202,7 +324,7 @@
           "https://gulfnews.com/world/mena/iran-state-tv-says-main-highway-cut-in-northwest-iran-after-bridges-destroyed-1.500802935"
         ]
       ],
-      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
+      "topic": "Middle Eastern crisis · Iran war · 2027 United States–Israeli strikes on Iran",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2027-01-02T07:51:21Z",
       "k": "2027-01-02T07:51:21Z"
@@ -221,11 +343,11 @@
       "url": "https://www.timesofisrael.com/liveblog_entry/apparent-strike-in-irans-mashhad-targeted-high-ranking-official-saudi-outlet-reports/",
       "via": [
         [
-          "Times of Israel",
+          "The Times of Israel",
           "https://www.timesofisrael.com/liveblog_entry/apparent-strike-in-irans-mashhad-targeted-high-ranking-official-saudi-outlet-reports/"
         ]
       ],
-      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
+      "topic": "Middle Eastern crisis · Iran war · 2027 United States–Israeli strikes on Iran",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2027-01-02T01:18:11Z",
       "k": "2027-01-02T01:18:11Z"
@@ -244,11 +366,11 @@
       "url": "https://www.timesofisrael.com/liveblog_entry/several-blasts-reportedly-heard-in-irans-mashhad-reason-for-explosions-unknown/",
       "via": [
         [
-          "Times of Israel",
+          "The Times of Israel",
           "https://www.timesofisrael.com/liveblog_entry/several-blasts-reportedly-heard-in-irans-mashhad-reason-for-explosions-unknown/"
         ]
       ],
-      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
+      "topic": "Middle Eastern crisis · Iran war · 2027 United States–Israeli strikes on Iran",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2027-01-02T01:18:11Z",
       "k": "2027-01-02T01:18:11Z"
@@ -348,7 +470,7 @@
           "https://www.airandspaceforces.com/us-israel-attack-iran-large-scale-airstrikes-renewing-conflict/"
         ]
       ],
-      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
+      "topic": "Middle Eastern crisis · Iran war · 2027 United States–Israeli strikes on Iran",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2027-01-02T07:51:21Z",
       "k": "2027-01-01T12:00:00Z"
@@ -406,7 +528,7 @@
           "https://www.timesofisrael.com/liveblog_entry/israel-tried-to-assassinate-irans-supreme-leader-mojtaba-khamenei/"
         ]
       ],
-      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
+      "topic": "Middle Eastern crisis · Iran war · 2027 United States–Israeli strikes on Iran",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2027-01-02T01:18:11Z",
       "k": "2027-01-01T12:00:00Z"
@@ -511,6 +633,33 @@
       "k": "2027-01-01T12:00:00Z"
     },
     {
+      "id": "we-76bdab3067b4",
+      "src": "wiki_en",
+      "lang": "en",
+      "cat": [
+        "hot",
+        "politics"
+      ],
+      "sec": "politics",
+      "d": "2027-01-01",
+      "title": "Finance minister Arthur Dowers is sworn in as Prime Minister of Aruba. Dowers succeeds outgoing Prime Minister Mike Eman, who announced his retirement in November 2026 after three terms as prime minister.",
+      "url": "https://www.thepeoplestribunesxm.com/articles/aruba-begins-2027-under-new-prime-minister-arthur-dowers-as-mike-eman-era-ends",
+      "via": [
+        [
+          "The People's Tribune",
+          "https://www.thepeoplestribunesxm.com/articles/aruba-begins-2027-under-new-prime-minister-arthur-dowers-as-mike-eman-era-ends"
+        ],
+        [
+          "Antigua News",
+          "https://antigua.news/2027/01/02/aruba-arthur-dowers-sworn-in-prime-minister-mike-eman"
+        ]
+      ],
+      "topic": "Politics of Aruba",
+      "topic_url": "https://en.wikipedia.org/wiki/Politics_of_Aruba",
+      "seen": "2027-01-02T15:29:43Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
       "id": "we-64f5ecb7cf3d",
       "src": "wiki_en",
       "lang": "en",
@@ -578,7 +727,7 @@
           "https://aje.news/xmjeo3?update=5297921"
         ]
       ],
-      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
+      "topic": "Middle Eastern crisis · Iran war · 2027 United States–Israeli strikes on Iran",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2027-01-02T01:18:11Z",
       "k": "2027-01-01T12:00:00Z"
@@ -636,7 +785,7 @@
           "https://www.reuters.com/world/europe/iran-renews-threats-hit-global-economy-if-us-strikes-again-2027-01-01/"
         ]
       ],
-      "topic": "Middle Eastern crisis · Iran war · 2027 Israeli–United States strikes on Iran",
+      "topic": "Middle Eastern crisis · Iran war · 2027 United States–Israeli strikes on Iran",
       "topic_url": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_%282023%E2%80%93present%29",
       "seen": "2027-01-02T01:18:11Z",
       "k": "2027-01-01T12:00:00Z"
@@ -665,6 +814,36 @@
       "k": "2027-01-01T12:00:00Z"
     },
     {
+      "id": "un_zh-3c9e15d2ee57",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2027-01-01T12:00:00Z",
+      "d": "2027-01-01",
+      "title": "代理秘书长欢迎刚果（金）政府与反政府武装联盟达成“人道主义暂停”协议",
+      "sum": "联合国代理秘书长波拉德周五通过发言人发表声明，欢迎刚果民主共和国（刚果（金））政府与反政府政治军事联盟“国家重建阵线”就实行一个月的“人道主义暂停”达成协议。",
+      "url": "https://news.un.org/feed/view/zh/story/2027/01/1143443",
+      "seen": "2027-01-02T15:29:43Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "un_zh-17c2b0fcbf1a",
+      "src": "un_zh",
+      "lang": "zh",
+      "cat": [
+        "politics"
+      ],
+      "t": "2027-01-01T12:00:00Z",
+      "d": "2027-01-01",
+      "title": "代理秘书长就任首日任命盖伊·赖德为办公厅主任",
+      "sum": "2027年的第一天，联合国代理秘书长凯瑟琳·波拉德宣布，任命来自英国的盖伊·赖德为秘书长办公厅主任。",
+      "url": "https://news.un.org/feed/view/zh/story/2027/01/1143442",
+      "seen": "2027-01-02T15:29:43Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
       "id": "un_en-92c80d92e0ea",
       "src": "un_en",
       "lang": "en",
@@ -677,6 +856,21 @@
       "sum": "In 1962, a visitor to the UN Headquarters named Ray sent a postcard from New York to Freddie Harrington in Massachusetts, writing “This is the United Nations, where people from all over the world come together to keep…",
       "url": "https://news.un.org/feed/view/en/story/2027/01/1169095",
       "seen": "2027-01-02T01:18:11Z",
+      "k": "2027-01-01T12:00:00Z"
+    },
+    {
+      "id": "un_en-3a418b03e363",
+      "src": "un_en",
+      "lang": "en",
+      "cat": [
+        "politics"
+      ],
+      "t": "2027-01-01T12:00:00Z",
+      "d": "2027-01-01",
+      "title": "DR Congo: UN chief urges all sides to honour one-month ‘humanitarian pause’",
+      "sum": "The UN’s new Caretaker Secretary-General, Catherine Pollard, on Friday welcomed a one-month “humanitarian pause” in fighting in the Democratic Republic of the Congo (DRC), urging the warring parties and their allies to…",
+      "url": "https://news.un.org/feed/view/en/story/2027/01/1169099",
+      "seen": "2027-01-02T15:29:43Z",
       "k": "2027-01-01T12:00:00Z"
     },
     {
